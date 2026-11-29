@@ -37,45 +37,45 @@ export default async function AiguillagePage({ params }: { params: Promise<{ id:
         retour={retour}
         sousTitre="Quels dossiers ce circuit reçoit, et à quel service il les confie."
       />
-      <form method="POST" action={retour} id="form-principal" data-double-envoi>
+      <form
+        method="POST"
+        action={retour}
+        id="form-principal"
+        className="form-seul"
+        data-double-envoi
+      >
         <input type="hidden" name="csrf_token" value={page.csrf} />
         <input type="hidden" name="action" value="aiguillage" />
-        <div className="data-card">
-          {/* Une campagne a déjà son service : celui qui la conduit. */}
-          <SectionForm
-            titre={c.objet === "campagne" ? "Service (sans objet pour une campagne)" : "Service"}
-            icone="building-2"
-            aide="Le service auquel les dossiers de ce circuit sont confiés. Il figure sur le dossier et reçoit les étapes adressées « au service du dossier »."
-          >
-            <Select
-              label="Confier les dossiers à"
-              name="service_id"
-              options={services.map((s) => [String(s.id), s.name])}
-              valeur={c.definition.serviceId}
-              blank={`— aucun service : ${CYCLES[c.objet].sansService} —`}
-            />
+        {/* Une campagne a déjà son service : celui qui la conduit. */}
+        <SectionForm
+          titre={c.objet === "campagne" ? "Service (sans objet pour une campagne)" : "Service"}
+          icone="building-2"
+          aide="Le service auquel les dossiers de ce circuit sont confiés. Il figure sur le dossier et reçoit les étapes adressées « au service du dossier »."
+        >
+          <Select
+            label="Confier les dossiers à"
+            name="service_id"
+            options={services.map((s) => [String(s.id), s.name])}
+            valeur={c.definition.serviceId}
+            blank={`— aucun service : ${CYCLES[c.objet].sansService} —`}
+          />
+        </SectionForm>
+        {c.parDefaut ? (
+          <SectionForm titre="Règle d'aiguillage" icone="git-fork">
+            <p className="text-muted mb-0">
+              Ce circuit est le circuit par défaut : il reçoit tout dossier qu'aucun autre circuit
+              ne prend, et ne porte donc pas de règle.
+            </p>
           </SectionForm>
-          {c.parDefaut ? (
-            <SectionForm titre="Règle d'aiguillage" icone="git-fork">
-              <p className="text-muted mb-0">
-                Ce circuit est le circuit par défaut : il reçoit tout dossier qu'aucun autre circuit
-                ne prend, et ne porte donc pas de règle.
-              </p>
-            </SectionForm>
-          ) : (
-            <SectionForm
-              titre="Règle d'aiguillage"
-              icone="git-fork"
-              aide="Ne renseignez que les critères qui comptent ; les autres restent « Indifférent »."
-            >
-              <ChampsCondition
-                condition={c.definition.condition}
-                options={options}
-                objet={c.objet}
-              />
-            </SectionForm>
-          )}
-        </div>
+        ) : (
+          <SectionForm
+            titre="Règle d'aiguillage"
+            icone="git-fork"
+            aide="Ne renseignez que les critères qui comptent ; les autres restent « Indifférent »."
+          >
+            <ChampsCondition condition={c.definition.condition} options={options} objet={c.objet} />
+          </SectionForm>
+        )}
         <PiedForm retour={retour} />
       </form>
     </>

@@ -406,7 +406,10 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 .input-group-text { background: var(--inset); border-color: var(--line); color: var(--muted); border-radius: 10px; font-size: 0.82rem; }
 textarea.form-control { min-height: 90px; }
 .form-section { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px 18px 6px; margin-bottom: 16px; background: var(--surface); }
-.form-section-titre { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); float: none; width: auto; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+/* Le titre d'une section est dans le cadre, en haut : flottante et pleine largeur, la légende du
+   fieldset ne vient plus à cheval sur le contour. L'espace qui la suit fait la séparation. */
+.form-section-titre { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); float: left; width: 100%; padding: 0; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+.form-section-titre + * { clear: both; }
 .form-section-titre .lucide { color: var(--primary); }
 .form-section-aide { color: var(--muted); font-size: 0.78rem; margin: -6px 0 12px; }
 .grille { display: grid; gap: 12px 16px; margin-bottom: 12px; }
