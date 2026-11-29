@@ -21,7 +21,7 @@ import {
   type Objet,
   type Test,
 } from "@/lib/circuits";
-import { champ, parseFloat_, parseInt_ } from "@/lib/forms-util";
+import { champ, coche, parseFloat_, parseInt_ } from "@/lib/forms-util";
 import { prisma } from "@/server/db";
 import { UserFacingError } from "@/server/errors";
 
@@ -110,7 +110,7 @@ export function etapeDuFormulaire(
     ...(champ(form, "consigne")
       ? { consigne: champ(form, "consigne").slice(0, CONSIGNE_MAX) }
       : {}),
-    ...(champ(form, "joindre") === "1" ? { joindre: true } : {}),
+    ...(coche(form, "joindre") ? { joindre: true } : {}),
   };
 }
 

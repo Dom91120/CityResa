@@ -31,6 +31,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
           legalFirstName: e.legalFirstName,
           legalLastName: e.legalLastName,
           legalAppointedAt: e.legalAppointedAt,
+          conventionnee: e.conventionnee,
+          sportive: e.sportive,
           profilId: e.profilId,
           notes: e.notes,
         },

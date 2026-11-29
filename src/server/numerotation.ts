@@ -24,5 +24,5 @@ export async function prochainNumero(
 
 /** Le numéro est-il celui, provisoire, d'un dossier de subvention pas encore déposé ? */
 export function estNumeroProvisoire(numero: string): boolean {
-  return /^Pd{6,}$/.test(numero);
+  return /^P\d{6,}$/.test(numero);
 }

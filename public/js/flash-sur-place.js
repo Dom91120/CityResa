@@ -37,8 +37,11 @@
       a.addEventListener('closed.bs.alert', function () {
         if (!place.conteneur.querySelector('.alert')) place.bloc.remove();
       });
-      if (/alert-(success|info)/.test(a.className)) {
+      // Une seule fermeture programmée par message (theme.js en pose une sur les messages de la page).
+      if (/alert-(success|info)/.test(a.className) && !a.dataset.fermetureProgrammee) {
+        a.dataset.fermetureProgrammee = '1';
         setTimeout(function () {
+          if (!a.isConnected) return;
           if (window.bootstrap && bootstrap.Alert) bootstrap.Alert.getOrCreateInstance(a).close();
           else place.bloc.remove();
         }, 6000);

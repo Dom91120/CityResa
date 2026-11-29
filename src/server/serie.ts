@@ -134,7 +134,9 @@ export async function deplacerSerie(opts: {
   ).catch((e) => console.error("[liste d'attente]", e));
 
   let convention: BilanSerie["convention"] = null;
-  if (r.conventionDocumentId) {
+  // Un dossier signé reçoit un avenant même si le PDF de sa convention n'est pas enregistré
+  // (signature papier, reprise de données) : c'est la signature qui engage, pas le fichier.
+  if (r.conventionDocumentId || r.signedAt) {
     const maj = await chargerReservation(r.id);
     if (maj && r.signedAt) {
       // Convention signée : on ne la réécrit pas, un avenant formalise la modification.

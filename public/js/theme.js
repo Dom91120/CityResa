@@ -66,8 +66,12 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     document.querySelectorAll('.alert.js-autodismiss').forEach(function (el) {
-        if (/alert-(success|info)/.test(el.className)) {
+        // Une seule fermeture programmée par message : flash-sur-place.js en pose une aussi quand
+        // il déplace le message sous une ancre, et deux fermetures du même message lèvent une erreur.
+        if (/alert-(success|info)/.test(el.className) && !el.dataset.fermetureProgrammee) {
+            el.dataset.fermetureProgrammee = '1';
             setTimeout(function () {
+                if (!el.isConnected) return;
                 if (window.bootstrap && bootstrap.Alert) bootstrap.Alert.getOrCreateInstance(el).close();
                 else el.classList.remove('show');
             }, 6000);

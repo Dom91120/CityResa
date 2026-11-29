@@ -173,6 +173,14 @@ export default async function ReserverPage({
   const dateMax = todayParisISO(
     addParisDays(parisMidnight(todayParisISO()), espace.horizonMaxDays),
   );
+  // La fin de saison proposée par défaut à une récurrence ne dépasse pas l'horizon de l'espace :
+  // hors bornes, le champ (masqué tant que la récurrence est fermée) bloquait l'envoi sans message.
+  const finRecurrence =
+    saison?.fin && saison.fin > dateMax
+      ? dateMax
+      : saison?.fin && saison.fin >= dateMin
+        ? saison.fin
+        : "";
   const capacite = Math.max(espace.capacityStanding ?? 0, espace.capacitySeated ?? 0) || null;
   const pas = espace.slotStepMin || 15;
   const weekdays = v("weekday")
@@ -405,9 +413,9 @@ export default async function ReserverPage({
                         className="form-control"
                         min={dateMin}
                         max={dateMax}
-                        defaultValue={v("until") || saison?.fin || ""}
+                        defaultValue={v("until") || finRecurrence}
                       />
-                      {saison ? (
+                      {saison && finRecurrence === saison.fin ? (
                         <div className="form-text">Fin de la saison {saison.label} par défaut.</div>
                       ) : null}
                     </div>

@@ -34,7 +34,7 @@ import { type FichierLu, lireFichier } from "@/server/documents";
 import { UserFacingError } from "@/server/errors";
 import { creerFacture } from "@/server/factures";
 import { enabledIn } from "@/server/features";
-import { type CurrentUser, requireAdmin, requireEdit } from "@/server/guards";
+import { type CurrentUser, requireAdmin, requireAgent, requireEdit } from "@/server/guards";
 import { horairesSaisonDe } from "@/server/horaires";
 import { pasTrouve, redirigerAvecMessage } from "@/server/http";
 import { notifierLiberation } from "@/server/liste-attente";
@@ -660,11 +660,20 @@ export async function actionReservation(
   form: FormData,
 ): Promise<Response> {
   const cle = segments.join("/");
-  const user = cle === "supprimer" ? await requireAdmin() : await requireEdit("reservations");
+  // Écrire dans le fil demande l'écriture sur les réservations ou, à défaut, sur les messages :
+  // un rôle de suivi répond à l'usager sans pouvoir toucher au dossier.
+  const user =
+    cle === "supprimer"
+      ? await requireAdmin()
+      : cle === "message" && (await requireAgent()).canEdit("messages")
+        ? await requireEdit("messages")
+        : await requireEdit("reservations");
   const r = await chargerReservation(id);
   if (!r) return pasTrouve();
   const fiche = `/reservations/${id}`;
-  if (!user.gereEspace(r.espaceId))
+  // Le fil s'écrit dès que l'espace est dans le périmètre (comme la fiche l'affiche) ; tout
+  // autre geste demande de le gérer, donc l'écriture sur les réservations.
+  if (cle === "message" ? !user.voitEspace(r.espaceId) : !user.gereEspace(r.espaceId))
     return redirigerAvecMessage(
       fiche,
       "Cet espace n'est pas dans votre périmètre : vous ne pouvez pas agir sur ce dossier.",

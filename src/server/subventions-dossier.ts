@@ -432,7 +432,17 @@ export async function renvoyerIncomplet(
   if (!motif.trim()) throw new UserFacingError("Indiquez ce qui manque ou ce qui est à corriger.");
   await prisma.subvention.update({
     where: { id },
-    data: { status: "brouillon", instructeur: null },
+    // La signature tombe avec le renvoi : l'association atteste de nouveau le dossier corrigé,
+    // sans quoi il se redéposerait tel quel.
+    data: {
+      status: "brouillon",
+      instructeur: null,
+      signeAt: null,
+      signeNom: null,
+      signeQualite: null,
+      signeIp: null,
+      signeChannel: null,
+    },
   });
   await historiser(id, "Renvoyé comme incomplet", motif, acteur.name);
   invalidateNavCounts();

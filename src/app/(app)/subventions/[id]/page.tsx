@@ -48,6 +48,7 @@ import { prisma } from "@/server/db";
 import { docCategories, forParent } from "@/server/documents";
 import { idDeRoute } from "@/server/guards";
 import { contexteModule } from "@/server/module";
+import { estNumeroProvisoire } from "@/server/numerotation";
 import { dossierDe, enRedaction, manquesDe, pourManques } from "@/server/subventions-dossier";
 
 export const metadata = { title: "Dossier de subvention - CityRésa" };
@@ -147,7 +148,11 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
   const t = totaux(plan, { ...d.budget.charges, ...d.budget.produits });
   const ratio = ratioDemande(s.montantDemande, t.produitsDirects);
   const contactOrg = [nomRepresentant(org), org.email, org.phone].filter(Boolean).join(" · ");
-  const titre = redaction ? `Dossier ${s.exercice} en rédaction` : `Dossier ${s.numero}`;
+  // Un dossier renvoyé comme incomplet garde son numéro : seul un brouillon jamais déposé n'en a pas.
+  const sansNumero = estNumeroProvisoire(s.numero);
+  const titre = sansNumero
+    ? `Dossier ${s.exercice} en rédaction`
+    : `Dossier ${s.numero}${redaction ? " · en rédaction" : ""}`;
   return (
     <>
       <Entete
@@ -186,7 +191,7 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
             <a
               href={lienApercu(
                 pdfId ? `/documents/${pdfId}/view` : `${ici}/dossier.pdf`,
-                `Dossier ${redaction ? `${s.exercice} en rédaction` : s.numero} · ${s.organisation.name}`,
+                `Dossier ${sansNumero ? `${s.exercice} en rédaction` : s.numero} · ${s.organisation.name}`,
                 ici,
               )}
               className="btn btn-outline-secondary"
@@ -253,7 +258,7 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
         <div className="data-card">
           <Section titre="Cadre réservé à l'administration" icone="clipboard-check">
             <Lus intitule="75px">
-              <Lu label="Numéro" valeur={redaction ? null : s.numero} tiret />
+              <Lu label="Numéro" valeur={sansNumero ? null : s.numero} tiret />
               <Lu label="Reçu le" valeur={s.recuAt ? dateHeure(s.recuAt) : null} tiret />
               <Lu
                 label="Campagne"

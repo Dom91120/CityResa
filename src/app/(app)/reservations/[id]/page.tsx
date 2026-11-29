@@ -57,6 +57,8 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
   // Hors de son périmètre de gestion, la fiche se lit : ni fil, ni pièce, ni modification.
   const enConsultation = !voitEspace(user, r.espaceId);
   const peutEditer = user.canEdit("reservations") && !enConsultation;
+  // Le fil s'écrit aussi avec le seul droit d'écriture sur les messages (rôle de suivi).
+  const peutEcrire = (user.canEdit("reservations") || user.canEdit("messages")) && !enConsultation;
   const peutDecider = user.gereDossier(r);
   const aTraiter = r.status === "a_traiter" || r.status === "en_traitement";
 
@@ -232,7 +234,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
               userId={user.id}
             />
           ) : null}
-          <FilDiscussion r={r} messages={messages} csrf={csrf} peutEcrire={peutEditer} />
+          <FilDiscussion r={r} messages={messages} csrf={csrf} peutEcrire={peutEcrire} />
         </div>
         <div className="data-card">
           <SectionEvenement

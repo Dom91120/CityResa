@@ -1008,8 +1008,10 @@ export function FilDiscussion({
             })
           ) : (
             <p className="text-muted small text-center my-4">
-              Aucun message pour l'instant. Écrivez à l'usager ou laissez une note interne à vos
-              collègues.
+              Aucun message pour l'instant.
+              {peutEcrire
+                ? " Écrivez à l'usager ou laissez une note interne à vos collègues."
+                : null}
             </p>
           )}
         </div>

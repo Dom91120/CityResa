@@ -601,10 +601,66 @@ export async function creerReservation(
       { reservationId: r.id },
     );
   }
-  await courrielUsager(r, statut === "confirmee" ? "reservation_confirmee" : "reservation_recue", {
-    consignes: espace.instructions ?? "—",
-  });
+  // Un dossier qui naît acquis (saisie d'un agent, espace sans validation) a sa convention, comme
+  // après une approbation : sans elle, l'usager signerait un texte qu'il ne peut pas lire.
+  if (statut === "acceptee" || statut === "confirmee") {
+    const { genererConvention } = await import("@/server/convention");
+    await genererConvention(r, acteur).catch((err) => console.error("[convention]", err));
+    const apres = (await chargerReservation(r.id)) as ReservationComplete;
+    if (statut === "acceptee") {
+      await courrielUsager(apres, "reservation_acceptee", {
+        suite: signatureEnLigneIn(cfg)
+          ? "Il vous reste à signer la convention de mise à disposition depuis votre espace."
+          : "Il vous reste à nous retourner signée la convention de mise à disposition, que vous recevez par un second message.",
+      });
+      await courrielConventionASigner(apres);
+    } else {
+      await courrielUsager(apres, "reservation_confirmee", {
+        consignes: espace.instructions ?? "—",
+      });
+    }
+    return apres;
+  }
+  await courrielUsager(r, "reservation_recue", { consignes: espace.instructions ?? "—" });
   return r;
+}
+
+/**
+ * Une facture émise d'office (à la signature, à la confirmation) respecte le circuit du dossier :
+ * s'il soumet toute facture à un visa, le visa est demandé et la facture attend ; l'agent
+ * l'émettra depuis la fiche une fois la réponse reçue.
+ */
+async function factureRetenue(
+  r: ReservationComplete,
+  type: "acompte" | "solde",
+  acteur: string,
+): Promise<boolean> {
+  const { retenuAvant } = await import("@/server/circuits");
+  // L'étape peut joindre le document du dossier : un dossier signé sur papier sans convention
+  // éditée (reprise de données) reçoit la sienne avant que le visa soit demandé.
+  let dossier = r;
+  if (!dossier.conventionDocumentId) {
+    const { genererConvention } = await import("@/server/convention");
+    await genererConvention(dossier, acteur).catch((e) => console.error("[convention]", e));
+    dossier = ((await chargerReservation(r.id)) as ReservationComplete | null) ?? r;
+  }
+  const libelles = await retenuAvant(
+    dossier,
+    "avant_facture",
+    acteur,
+    `Facture envisagée : ${type} · dossier ${r.numero}`,
+  ).catch((e) => {
+    console.error("[circuit]", e);
+    return [] as string[];
+  });
+  if (!libelles.length) return false;
+  await historiser(
+    r.id,
+    "Facture en attente",
+    `La facture ${type === "acompte" ? "d'acompte" : "du solde"} sera émise après : ${libelles.join(", ")}`,
+    acteur,
+  );
+  return true;
 }
 
 /** Les variables communes aux courriels d'un dossier. */
@@ -885,11 +941,15 @@ export async function changerStatut(
       await genererConvention(maj, acteur.name).catch((e) => console.error("[convention]", e));
     }
     const apres = (await chargerReservation(id)) as ReservationComplete;
-    if (enabledIn(cfg, "paiements") && apres.montantTtc > 0 && !apres.factures.length) {
+    const premiere = apres.acompte > 0 ? "acompte" : "solde";
+    if (
+      enabledIn(cfg, "paiements") &&
+      apres.montantTtc > 0 &&
+      !apres.factures.length &&
+      !(await factureRetenue(apres, premiere, acteur.name))
+    ) {
       const { creerFacture } = await import("@/server/factures");
-      await creerFacture(apres, apres.acompte > 0 ? "acompte" : "solde", acteur.name).catch((e) =>
-        console.error("[facture]", e),
-      );
+      await creerFacture(apres, premiere, acteur.name).catch((e) => console.error("[facture]", e));
     }
     await courrielUsager(apres, "reservation_confirmee");
     return (await chargerReservation(id)) as ReservationComplete;
@@ -897,7 +957,12 @@ export async function changerStatut(
   if (effectif === "signee") {
     // Convention signée, acompte attendu : la facture d'acompte part tout de suite.
     const dejaAcompte = maj.factures.some((f) => f.type === "acompte" && f.status !== "annulee");
-    if (enabledIn(cfg, "paiements") && maj.acompte > 0 && !dejaAcompte) {
+    if (
+      enabledIn(cfg, "paiements") &&
+      maj.acompte > 0 &&
+      !dejaAcompte &&
+      !(await factureRetenue(maj, "acompte", acteur.name))
+    ) {
       const { creerFacture } = await import("@/server/factures");
       await creerFacture(maj, "acompte", acteur.name).catch((e) => console.error("[facture]", e));
       return (await chargerReservation(id)) as ReservationComplete;
