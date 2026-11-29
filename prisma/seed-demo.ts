@@ -6,8 +6,10 @@
  *   pnpm db:init             (d'abord : rôles, référentiels, modèles, administrateur)
  *   pnpm db:demo             (idempotent : ne fait rien si un site existe déjà)
  *   pnpm db:demo --reset     (vide les tables métier et recharge le jeu de démonstration ;
- *                             l'administrateur, les rôles, les référentiels, la configuration
- *                             et les modèles de courriel sont conservés)
+ *                             l'administrateur, les rôles d'origine, les référentiels, la
+ *                             configuration et les modèles de courriel sont conservés ; les
+ *                             comptes d'agents en @exemple.fr, hors administrateurs, et les
+ *                             rôles sur mesure sans porteur sont retirés)
  *
  * Les dates sont relatives au jour du lancement (−3 mois / +3 mois) ; les horaires sont
  * ronds en heure de Paris. Les dossiers sont écrits directement avec Prisma (aucun courriel
@@ -22,7 +24,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { saisonDe } from "@/lib/calendrier";
 import { datesParDefaut, labelCampagne } from "@/lib/campagne-subvention";
 import type { ReservationStatus } from "@/lib/constantes";
-import { COULEURS_ESPACE, FACTURE_TYPES, RESERVATION_STATUS } from "@/lib/constantes";
+import { COULEURS_ESPACE, FACTURE_TYPES, RESERVATION_STATUS, ROLE_SEEDS } from "@/lib/constantes";
 import { bornes, developperRecurrence, type Intervalle, type Recurrence } from "@/lib/creneaux";
 import { parseYmdUtc } from "@/lib/date-utc";
 import { type DossierSubvention, dossierVide } from "@/lib/dossier-subvention";
@@ -321,8 +323,25 @@ const EMAILS_AGENTS_DEMO = [
 async function remettreAZero(): Promise<void> {
   console.log("→ Remise à zéro des tables métier…");
   // Les comptes de démonstration d'abord (sessions et identifiants suivent en cascade).
+  // Avec eux, les comptes d'essai créés en jouant les scénarios : tout agent du domaine fictif
+  // « @exemple.fr », hors administrateurs (un compte resté là recevrait les visas de la régie
+  // ou empêcherait de recréer le sien).
   await prisma.user.deleteMany({
-    where: { OR: [{ kind: "usager" }, { email: { in: EMAILS_AGENTS_DEMO } }] },
+    where: {
+      OR: [
+        { kind: "usager" },
+        { email: { in: EMAILS_AGENTS_DEMO } },
+        { kind: "agent", email: { endsWith: "@exemple.fr" }, role: { not: "admin" } },
+      ],
+    },
+  });
+  // Les rôles sur mesure que plus aucun compte ne porte (les rôles d'origine sont gardés).
+  const portes = await prisma.user.findMany({ select: { role: true }, distinct: ["role"] });
+  await prisma.role.deleteMany({
+    where: {
+      isAdmin: false,
+      name: { notIn: [...ROLE_SEEDS.map((r) => r.name), ...portes.map((u) => u.role)] },
+    },
   });
   // TRUNCATE sans CASCADE : la table `user` référence `organisation`, un CASCADE la viderait
   // (administrateur compris). Toutes les tables qui se référencent entre elles sont listées.

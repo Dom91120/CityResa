@@ -43,8 +43,12 @@ const visaGratuite = (delegationId: number): Etape => ({
 
 const regle = (...tests: Condition["tests"]): Condition => ({ mode: "tous", tests });
 
-/** Le dossier de démonstration sur lequel un visa attend l'élu. */
-const DOSSIER_VISA = "R260008";
+/**
+ * Le dossier de démonstration sur lequel un visa attend l'élu : la demande de salle d'une
+ * association extérieure (GAMA), confiée à la Vie associative. Repéré par son objet et non par
+ * son numéro, qui glisse dès qu'une réservation s'ajoute au jeu de démonstration.
+ */
+const DOSSIER_VISA = "Démonstration et initiation à l'aïkido";
 const FONDEMENT = "Manifestation caritative ouverte aux Châtillonnais";
 
 /**
@@ -53,8 +57,9 @@ const FONDEMENT = "Manifestation caritative ouverte aux Châtillonnais";
  */
 async function creerEtapeDemo(): Promise<number> {
   if ((await prisma.dossierEtape.count()) > 0) return 0;
-  const r = await prisma.reservation.findUnique({
-    where: { numero: DOSSIER_VISA },
+  const r = await prisma.reservation.findFirst({
+    where: { title: DOSSIER_VISA },
+    orderBy: { id: "asc" },
     include: { circuitVersion: true },
   });
   if (!r?.circuitVersion || r.status !== "a_traiter") return 0;

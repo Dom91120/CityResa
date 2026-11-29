@@ -125,8 +125,10 @@ par `scripts/flouter-visages.py`, détecteur YuNet d'OpenCV),
 6 matériels, une cinquantaine de réservations à tous les statuts sur −3 / +3 mois (dont des
 récurrences hebdomadaires et mensuelle), des messages, des factures et paiements, 4 demandes de
 subvention et des notifications. Les dossiers « acceptés » se signent avec le code **`123456`**.
-`pnpm db:demo --reset` vide les tables métier et recharge le jeu (l'administrateur, les rôles,
-les référentiels et la configuration sont conservés).
+`pnpm db:demo --reset` vide les tables métier et recharge le jeu (l'administrateur, les rôles
+d'origine, les référentiels et la configuration sont conservés). Les comptes d'agents du domaine
+fictif `@exemple.fr`, hors administrateurs, et les rôles sur mesure que plus personne ne porte
+sont retirés : ce sont les comptes d'essai créés en jouant les scénarios.
 
 ## Commandes
 
