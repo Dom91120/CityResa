@@ -2,20 +2,42 @@
  * Met en page les scénarios de test et de prise en main (docs/SCENARIOS.md) en un PDF A4 :
  * docs/CityResa-scenarios.pdf, avec la même présentation que le guide utilisateur.
  *
- *   node scripts/scenarios-pdf.mjs
+ *   node scripts/scenarios-pdf.mjs               version synthétique
+ *   node scripts/scenarios-pdf.mjs --pas-a-pas   version pas à pas (docs/scenarios-pas-a-pas/,
+ *                                                un fichier par scénario, README en tête) :
+ *                                                docs/CityResa-scenarios-pas-a-pas.pdf
  *
  * Conversion Markdown sans dépendance, comme scripts/guide-pdf.mjs, qui gère en plus les blocs
  * de code et les paragraphes placés sous un élément de liste (indentés).
  * Variables facultatives : CHROME_PATH, SCENARIOS_GARDER_HTML (garde le HTML intermédiaire).
  */
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer";
 
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PAS_A_PAS = process.argv.includes("--pas-a-pas");
 const SOURCE = path.join(racine, "docs", "SCENARIOS.md");
-const SORTIE = path.join(racine, "docs", "CityResa-scenarios.pdf");
+const DOSSIER_PAS_A_PAS = path.join(racine, "docs", "scenarios-pas-a-pas");
+const SORTIE = path.join(
+  racine,
+  "docs",
+  PAS_A_PAS ? "CityResa-scenarios-pas-a-pas.pdf" : "CityResa-scenarios.pdf",
+);
+const TITRE = PAS_A_PAS
+  ? "CityRésa — scénarios pas à pas"
+  : "CityRésa — scénarios de test et de prise en main";
+
+/** La version pas à pas : l'introduction (README), puis un fichier par scénario, dans l'ordre. */
+function lirePasAPas() {
+  const scenarios = readdirSync(DOSSIER_PAS_A_PAS)
+    .filter((f) => /^\d\d-.*\.md$/.test(f))
+    .sort();
+  return ["README.md", ...scenarios]
+    .map((f) => readFileSync(path.join(DOSSIER_PAS_A_PAS, f), "utf8").trim())
+    .join("\n\n");
+}
 
 const echap = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -121,19 +143,19 @@ function versHtml(md) {
   return out.join("\n");
 }
 
-const md = readFileSync(SOURCE, "utf8");
+const md = PAS_A_PAS ? lirePasAPas() : readFileSync(SOURCE, "utf8");
 const date = new Date().toLocaleDateString("fr-FR", {
   day: "numeric",
   month: "long",
   year: "numeric",
 });
-const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>CityRésa — scénarios</title>
+const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${TITRE}</title>
 <style>
   body { font: 10.5pt/1.5 "Segoe UI", system-ui, sans-serif; color: #1f2a24; }
   h1 { font-size: 20pt; color: #0f6b46; margin: 0 0 4pt; border-bottom: 2pt solid #0f6b46; padding-bottom: 4pt; }
   .date { color: #5b6b63; margin-bottom: 12pt; }
   h2 { font-size: 14pt; color: #0f6b46; margin: 18pt 0 6pt; break-after: avoid; }
-  h2:not(:first-of-type) { break-before: page; }
+  ${PAS_A_PAS ? "h1:not(:first-of-type) { break-before: page; }" : "h2:not(:first-of-type) { break-before: page; }"}
   h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
   p, li { orphans: 3; widows: 3; }
   li { margin: 2pt 0; }
@@ -168,8 +190,7 @@ try {
     printBackground: true,
     displayHeaderFooter: true,
     headerTemplate: "<span></span>",
-    footerTemplate:
-      '<div style="font:8pt Segoe UI,sans-serif;color:#5b6b63;width:100%;padding:0 16mm;display:flex;justify-content:space-between"><span>CityRésa — scénarios de test et de prise en main</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+    footerTemplate: `<div style="font:8pt Segoe UI,sans-serif;color:#5b6b63;width:100%;padding:0 16mm;display:flex;justify-content:space-between"><span>${TITRE}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
     margin: { top: "18mm", bottom: "20mm", left: "16mm", right: "16mm" },
   });
   console.log(`PDF : ${path.relative(racine, SORTIE)}`);

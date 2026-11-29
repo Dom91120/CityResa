@@ -1,0 +1,115 @@
+# Scénario 12 — Vie associative : la fin de l'année
+
+**Ce que l'on va faire** — En fin d'année, la Vie associative chiffre ce que la Ville a
+apporté à chaque association : les salles mises à disposition et les subventions. On contrôle
+le calcul, on fige l'exercice, on remet les attestations, puis on sort l'annexe et les
+statistiques.
+
+**Durée** — 15 minutes.
+
+**Comptes** — Sophie Martin, Sandra Da Silva.
+
+**Avant de commencer** — Le portail est ouvert. Gardez deux fenêtres : une fenêtre normale pour
+le back-office, une fenêtre de navigation privée pour le portail. Le scénario 5 a été joué (les
+présences constatées servent à l'étape 3). Le mot de passe commun des comptes de démonstration
+est dans le `README.md`.
+
+## A. Contrôler la valorisation
+
+> **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, responsable de la Vie associative).
+> Fenêtre du back-office, compte `sophie.martin@exemple.fr`.
+
+1. Connectez-vous au back-office (`http://localhost:3000`). Dans le menu de gauche, cliquez sur
+   **Valorisation**. Vérifiez que la liste **Exercice** est sur l'exercice en cours.
+
+   ✔ **Résultat attendu** : quatre compteurs, **Organisations aidées**, **Heures mises à
+   disposition**, **Avantages en nature** et **Total des aides (avec subventions)** ; à côté de
+   l'exercice, la pastille « Calcul en direct, exercice non figé ».
+
+2. Sur la ligne d'une association, cliquez sur le lien « N dossiers » pour déplier le détail.
+
+   ✔ **Résultat attendu** : chaque dossier de l'association, avec son numéro, son espace, ses
+   heures de l'exercice, sa valeur de référence et l'avantage qui en résulte (par exemple
+   « 230 € − 230 € dus → 0 € » pour un événement facturé).
+
+3. Comparez ce détail avec les réservations de l'association (un clic sur un numéro ouvre le
+   dossier) et avec les présences constatées au scénario 5. Sophie n'ouvre que les dossiers des
+   salles : ceux des gymnases, où les présences ont été constatées, se lisent avec le compte de
+   Karim Benali.
+
+   ✔ **Résultat attendu** : les heures constatées remplacent les heures prévues (un créneau de
+   2 h constaté « 1 h 30 » compte 1,5 h) ; une absence compte zéro. Seuls les créneaux de
+   l'exercice sont comptés.
+
+4. Au bout d'une ligne, cliquez sur l'icône d'attestation (**Attestation annuelle (PDF)**).
+
+   ✔ **Résultat attendu** : l'attestation annuelle de l'organisation s'ouvre en aperçu PDF.
+   Revenez ensuite à la page **Valorisation**.
+
+## B. Figer l'exercice et remettre les attestations
+
+5. En haut à droite, cliquez sur **Figer l'exercice et déposer les attestations**, puis
+   confirmez.
+
+   ✔ **Résultat attendu** : les montants sont arrêtés : la pastille indique « Montants arrêtés
+   le … », et chaque ligne rappelle son montant (« figé : … »). Une attestation est déposée sur
+   la fiche de chaque organisation. Le bouton est devenu **Refiger et rééditer les
+   attestations**.
+
+> **Vous êtes** Sandra Da Silva, usager (association Around dance). Fenêtre de navigation
+> privée, compte `sandra.da-silva@exemple.fr`.
+
+6. Dans la fenêtre privée, ouvrez `http://localhost:3000/portail`, cliquez sur **Se connecter**
+   et connectez-vous avec le compte de Sandra. En haut à droite, cliquez sur le prénom
+   **Sandra**, puis sur **Mon organisation**. Regardez la partie **Documents**.
+
+   ✔ **Résultat attendu** : l'attestation de valorisation est dans ses documents.
+
+## C. Un changement après coup
+
+> **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, responsable de la Vie associative).
+> Fenêtre du back-office, compte `sophie.martin@exemple.fr`.
+
+7. Dans la barre du haut, cliquez sur **+ Nouvelle réservation**. Choisissez une salle dans
+   **Espace à réserver** : le formulaire se recharge (sinon, cliquez sur **Appliquer**). Dans
+   **Demandeur**, liste **Usager (organisation ou particulier)**, choisissez Around dance. Dans
+   **Créneau**, saisissez une date de l'exercice en cours et des heures ; dans **Événement**,
+   saisissez un objet. Dans **Décision**, choisissez le **Statut initial** « Confirmée » ; si
+   la date est trop proche, cochez **Passer outre le délai et l'horizon**. Vérifiez que le
+   **Devis en direct** affiche un total de 0 €, puis cliquez sur **Créer la réservation**.
+
+   ✔ **Résultat attendu** : le message « Réservation R26… créée · Confirmée. » s'affiche : une
+   réservation gratuite de plus existe pour Around dance.
+
+8. Revenez à **Valorisation**.
+
+   ✔ **Résultat attendu** : la ligne d'Around dance compte un dossier de plus et porte la
+   pastille **écart** à côté de son montant figé ; en haut à droite, le bouton **Refiger et
+   rééditer les attestations** met les montants et les attestations à jour.
+
+## D. L'annexe et les statistiques
+
+9. En haut à droite, cliquez sur **Annexe (CSV)**.
+
+   ✔ **Résultat attendu** : un fichier est téléchargé : c'est l'annexe du compte
+   administratif.
+
+10. Dans le menu de gauche, cliquez sur **Statistiques**. Dans la liste **Période**, choisissez
+    **Cette année**.
+
+    ✔ **Résultat attendu** : la page se recharge d'elle-même et donne l'occupation par espace,
+    les recettes et la valeur des mises à disposition sur l'année.
+
+11. En haut à droite, cliquez sur **Classeur Excel**.
+
+    ✔ **Résultat attendu** : un classeur Excel est téléchargé, avec les mêmes chiffres.
+
+12. Déconnectez-vous : cliquez sur **Sophie Martin** en bas à gauche, puis sur **Déconnexion**.
+    Dans la fenêtre privée, cliquez sur le prénom **Sandra**, puis sur **Déconnexion**.
+
+## Ce qu'il faut retenir
+
+- L'avantage en nature se calcule dossier par dossier : valeur de référence moins redevance,
+  jamais négatif.
+- Au-delà de 23 000 € d'aides, une convention est obligatoire.
+- Au-delà de 153 000 € d'aides, les comptes doivent être certifiés.

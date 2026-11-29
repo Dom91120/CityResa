@@ -7,7 +7,8 @@ subvention des associations, pour la Ville de Châtillon. Même socle technique 
 maison, formulaires POST réécrits vers `/envoi`, CSP à nonce). Thème Vert.
 Les conventions de code vivent dans `docs/CONVENTIONS.md`, le périmètre fonctionnel dans
 `docs/CAHIER-DES-CHARGES.md` (organisation des services et écarts à traiter aux § 2 et § 8),
-les scénarios de test et de prise en main dans `docs/SCENARIOS.md`, le guide utilisateur (captures, parcours métier) dans `docs/guide/` :
+les scénarios de test et de prise en main dans `docs/SCENARIOS.md` (version synthétique) et
+`docs/scenarios-pas-a-pas/` (les mêmes, guidés action par action : à tenir à jour ensemble), le guide utilisateur (captures, parcours métier) dans `docs/guide/` :
 un changement visible à l'écran s'y reporte (texte, capture, PDF).
 
 ## Commandes
@@ -29,6 +30,7 @@ pnpm tsx scripts/executer-tache.ts <id>   # lance une tâche planifiée hors int
 node scripts/captures-guide.mjs [nom…]   # captures du guide (serveur dev + démo ; GUIDE_ADMIN / GUIDE_ADMIN_MDP pour l'administration)
 node scripts/guide-pdf.mjs   # rassemble docs/guide en CityResa-guide-utilisateur.pdf
 node scripts/scenarios-pdf.mjs   # met docs/SCENARIOS.md en page dans docs/CityResa-scenarios.pdf
+node scripts/scenarios-pdf.mjs --pas-a-pas   # la version guidée (docs/scenarios-pas-a-pas/) dans docs/CityResa-scenarios-pas-a-pas.pdf
 pnpm tsx scripts/audit-accessibilite.ts [pages…]   # audit d'accessibilité (règles RGAA maison, Chromium) ; AUDIT_EMAIL / AUDIT_MDP pour les pages connectées
 ```
 
