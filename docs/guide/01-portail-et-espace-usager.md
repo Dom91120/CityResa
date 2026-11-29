@@ -163,7 +163,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 **Ce que l'on voit**
 - Le menu de l'espace usager : **Espaces**, **Mes réservations**, **Mes vœux**, **Mes messages** et, pour une association, **Mes subventions**. À droite, le bouton à votre prénom ouvre **Mon organisation**, **Mon compte** et **Déconnexion** (sur un petit écran, tout se trouve dans le menu ☰). Le chiffre à côté de **Mes réservations** compte les conventions à signer ; celui de **Mes messages**, les messages non lus.
 - Le bouton **Nouvelle demande** et les onglets **En cours** et **Passées et archivées**, avec leur nombre de dossiers.
-- Une ligne par dossier : photo, objet, statut (Confirmée, Acceptée, À traiter…), espace, date et horaires, numéro (N° R260025) et bouton **Voir le dossier**.
+- Une ligne par dossier : photo, objet, statut (Confirmée, Acceptée, À traiter…), espace, date et horaires, numéro (N° R260026) et bouton **Voir le dossier**.
 - Sous chaque dossier, la phrase « prochaine étape » et une frise en quatre étapes : Demande, Signature, Confirmée, Terminée.
 
 **Comment faire**
@@ -510,7 +510,7 @@ Pendant le dépôt (la figure montre la page après sa clôture) :
 - Un dossier incomplet ne peut pas être déposé : chaque manque renvoie vers la fiche concernée.
 - Modifier une fiche après la signature annule celle-ci : il faut signer à nouveau.
 - Le montant demandé ne peut pas dépasser le total des produits prévisionnels.
-- Après le dépôt, le dossier ne se modifie plus, sauf si la Ville le renvoie comme incomplet (vous recevez un courriel avec ses remarques).
+- Après le dépôt, le dossier ne se modifie plus, sauf si la Ville le renvoie comme incomplet (vous recevez un courriel avec ses remarques) : vous le corrigez, signez de nouveau l'attestation, puis le déposez à nouveau.
 
 ## 1.20 Suivre un dossier déposé
 

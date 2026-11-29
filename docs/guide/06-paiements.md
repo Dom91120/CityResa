@@ -20,7 +20,7 @@ Ce chapitre décrit le suivi des factures émises pour les réservations (acompt
   - **En retard** : le montant des factures dont l'échéance est dépassée ;
   - **Encaissé** sur le mois en cours et le nombre de règlements ;
   - **Factures émises**, toutes périodes.
-- Les onglets **À payer**, **En retard**, **Payées**, **Annulées** et **Toutes**.
+- Les onglets **À payer**, **En retard**, **À rembourser** (les avoirs en attente), **Payées**, **Annulées** et **Toutes**.
 - La recherche (numéro, dossier, débiteur) et les filtres **Tous les types**, **Toutes périodes**, **Toutes les organisations**, puis **Filtrer**. Quand des services sont décrits (chapitre 12), chaque ligne indique sous le dossier le **service** auquel il est confié, et un filtre **Tous les services** retient les factures d'un service, ou celles **Sans service** (dossier sans service, facture libre) ; l'export CSV le suit. Le PDF d'une facture porte alors « Dossier suivi par », avec le service et ses coordonnées.
 - Pour chaque facture : **Numéro** et date d'émission, **Type** (pastille Acompte, Solde, Caution, Frais d'annulation, Avoir), **Dossier** lié, **Débiteur** et son contact, **Montant TTC**, **Payé**, **Reste** (en rouge s'il reste une somme due) et **Échéance** (avec le nombre de jours restants).
 
@@ -49,7 +49,7 @@ Chaque facture est produite en PDF, jointe au dossier et envoyée par courriel �
 
 - **Acompte** : un pourcentage du montant TTC du dossier, réglé dans les paramètres.
 - **Solde** : le montant TTC du dossier moins les acomptes déjà facturés.
-- Si le circuit du dossier prévoit un visa avant l'émission d'une facture (chapitre 12), l'émission est retenue : l'étape est demandée d'office, et vous émettez la facture une fois l'accord donné. Le visa accordé vaut pour les factures suivantes du même dossier. Dans le jeu de démonstration, la régie vise la facturation d'une location d'au moins 1 000 €.
+- Si le circuit du dossier prévoit un visa avant l'émission d'une facture (chapitre 12), l'émission est retenue : l'étape est demandée d'office, et vous émettez la facture une fois l'accord donné. Le visa accordé vaut pour les factures suivantes du même dossier. La règle vaut aussi pour la facture qui part d'ordinaire toute seule, à la signature ou à la confirmation : elle attend le visa, l'historique du dossier porte « Facture en attente », et vous l'émettez depuis la section **Factures** une fois l'accord donné. Dans le jeu de démonstration, la régie vise la facturation d'une location d'au moins 1 000 €.
 - **Caution** : le montant de caution de l'espace, facturé à part, sans TVA. Une fois réglée, elle est marquée encaissée sur le dossier ; elle est ensuite restituée (la facture passe alors à « Remboursée ») ou retenue en tout ou partie après l'état des lieux de sortie.
 - **Frais d'annulation** : lorsqu'un dossier accepté, signé ou confirmé est annulé, les factures encore dues sont annulées et, si la Ville a défini un barème, une facture « Frais d'annulation » est émise selon le délai restant avant l'événement. L'agent voit le montant prévu avant de confirmer l'annulation et peut annuler sans frais.
 - L'échéance est fixée par défaut à 30 jours après l'émission.
@@ -120,7 +120,8 @@ Chaque facture est produite en PDF, jointe au dossier et envoyée par courriel �
 
 - Comme le rappelle le formulaire, les factures d'un particulier passent normalement par son dossier de réservation : réservez la facture libre aux cas qui n'ont pas de dossier.
 - La TVA éventuelle est calculée à partir du montant TTC ; une caution et un avoir n'en portent pas.
-- L'envoi ne part que si l'organisation a une adresse de courriel ; vous pouvez renvoyer la facture plus tard depuis sa fiche.
+- Un avoir est une somme que la collectivité doit à l'usager : il naît **À rembourser**, sans échéance (le champ **Échéance** disparaît du formulaire dès que vous choisissez « Avoir »). Il ne s'encaisse pas, ne compte ni dans la carte **À encaisser** ni dans les relances, et son PDF comme son courriel disent à l'usager qu'il n'a rien à régler. Une fois le remboursement fait par la régie, cliquez sur **Marquer remboursé** sur sa fiche : il passe à **Remboursée**. Tant qu'il n'est pas remboursé, il peut être annulé depuis le menu « … ».
+- L'envoi ne part que si l'organisation a une adresse de courriel ; vous pouvez renvoyer la facture plus tard depuis sa fiche. Une facture libre et un avoir ont chacun leur modèle de courriel (« Facture libre émise » et « Avoir émis », chapitre 9.17), distincts de celui des factures d'un dossier.
 
 ## 6.5 Les relances
 

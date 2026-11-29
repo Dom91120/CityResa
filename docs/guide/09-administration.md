@@ -286,7 +286,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 **Qui** — Administrateurs. Les gestionnaires voient la même liste, limitée à leur équipe, dans **Mon équipe** (chapitre 5) ; l'administrateur n'a pas cette entrée dans son menu.
 
 ![Liste des comptes](captures/utilisateurs.webp)
-*Figure — L'écran Comptes : les quatre comptes du back-office avec leur rôle, leur secteur, leurs espaces, leur sécurité et leur dernière connexion.*
+*Figure — L'écran Comptes : les sept comptes du back-office avec leur rôle, leur secteur, leur service, leurs espaces, leur sécurité et leur dernière connexion. La clé orange à côté d'un rôle signale un compte aux droits personnalisés.*
 
 **Ce que l'on voit**
 
@@ -327,7 +327,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 **Qui** — Administrateurs.
 
 ![Fiche d'un compte](captures/utilisateur.webp)
-*Figure — La fiche de Karim Benali, agent instructeur : compte, sécurité, huit espaces en charge, données liées et journal.*
+*Figure — La fiche de Karim Benali, agent instructeur : compte (avec son service), sécurité, droits domaine par domaine, espaces en charge, données liées et journal.*
 
 **Ce que l'on voit**
 
@@ -501,7 +501,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 **Qui** — Administrateurs.
 
 ![Liste des modèles de courriel](captures/modeles-courriel.webp)
-*Figure — La liste des 35 modèles de courriel, chacun avec son nom, son identifiant et la circonstance de son envoi.*
+*Figure — La liste des modèles de courriel, chacun avec son nom, son identifiant et la circonstance de son envoi.*
 
 **Ce que l'on voit**
 

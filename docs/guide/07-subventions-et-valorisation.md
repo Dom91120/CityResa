@@ -78,7 +78,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 1. Sur un dossier **Déposé** ou **En instruction**, cliquez sur **Renvoyer comme incomplet**.
 2. Le champ **Ce qui manque ou est à corriger** est pré-rempli avec les manques détectés ; complétez-le.
-3. Cliquez sur **Renvoyer à l'association** : le dossier repasse en rédaction, garde son numéro, et l'association reçoit un courriel avec vos remarques et la date limite. Elle le redépose depuis le portail.
+3. Cliquez sur **Renvoyer à l'association** : le dossier repasse en rédaction, garde son numéro, et l'association reçoit un courriel avec vos remarques et la date limite. Sa signature tombe avec le renvoi : elle corrige, signe de nouveau l'attestation, puis redépose depuis le portail.
 
 **Comment faire — compléter un dossier au nom de l'association**
 

@@ -9,7 +9,9 @@
  * Sans argument, refait toutes les captures ; sinon seulement celles nommées.
  *
  * Variables facultatives : CITYRESA_URL (défaut http://localhost:3000), CHROME_PATH,
- * GUIDE_SI_TEXTE (ne refait que les écrans où ce texte apparaît), GUIDE_SANS_ADMIN (laisse de
+ * GUIDE_SI_TEXTE (ne refait que les écrans où ce texte apparaît), GUIDE_SI_SELECTEUR (ne refait
+ * que les écrans où un élément visible répond à ce sélecteur CSS : « .form-section-titre » après
+ * une retouche du style des formulaires, par exemple), GUIDE_SANS_ADMIN (laisse de
  * côté les écrans d'administration quand on n'a pas le mot de passe de l'administrateur).
  * Pour ajouter un écran : une ligne dans CAPTURES ci-dessous, puis la référencer dans le guide.
  */
@@ -77,13 +79,13 @@ const CAPTURES = [
   {
     nom: "processus-simulation",
     compte: "admin",
-    url: "/processus/simulation?numero=R260006&gratuit=1",
+    url: "/processus/simulation?numero=R260007&gratuit=1",
     hauteur: 1400,
   },
   { nom: "etapes-elu", compte: "elu", url: "/etapes", hauteur: 900 },
   { nom: "etapes-circuits", compte: "gestionnaire", url: "/etapes?vue=circuits", hauteur: 1500 },
   { nom: "etapes-delais", compte: "gestionnaire", url: "/etapes?vue=delais", hauteur: 1100 },
-  { nom: "reservation-circuit", compte: "gestionnaire", url: "/reservations/8", hauteur: 1300 },
+  { nom: "reservation-circuit", compte: "gestionnaire", url: "/reservations/9", hauteur: 1300 },
 
   // Accès
   { nom: "connexion", compte: null, url: "/connexion", hauteur: 900 },
@@ -116,13 +118,13 @@ const CAPTURES = [
   {
     nom: "usager-dossier-a-signer",
     compte: "particulier",
-    url: "/portail/mes-reservations/17",
+    url: "/portail/mes-reservations/18",
     hauteur: 2600,
   },
   {
     nom: "usager-dossier-confirme",
     compte: "particulier",
-    url: "/portail/mes-reservations/25",
+    url: "/portail/mes-reservations/26",
     hauteur: 2600,
   },
   { nom: "usager-messages", compte: "particulier", url: "/portail/mes-messages", hauteur: 1400 },
@@ -175,7 +177,7 @@ const CAPTURES = [
   {
     nom: "asso-dossier-recurrent",
     compte: "association",
-    url: "/portail/mes-reservations/2",
+    url: "/portail/mes-reservations/3",
     hauteur: 2600,
   },
   { nom: "asso-a-valider", compte: "avalider", url: "/portail/mon-organisation", hauteur: 1800 },
@@ -184,7 +186,7 @@ const CAPTURES = [
   {
     nom: "entreprise-dossier-signe",
     compte: "entreprise",
-    url: "/portail/mes-reservations/19",
+    url: "/portail/mes-reservations/20",
     hauteur: 2600,
   },
 
@@ -203,9 +205,9 @@ const CAPTURES = [
     url: "/reservations?statut=a_traiter",
     hauteur: 1100,
   },
-  { nom: "reservation-a-traiter", compte: "gestionnaire", url: "/reservations/4", hauteur: 3200 },
-  { nom: "reservation-acceptee", compte: "gestionnaire", url: "/reservations/17", hauteur: 3200 },
-  { nom: "reservation-confirmee", compte: "gestionnaire", url: "/reservations/25", hauteur: 3600 },
+  { nom: "reservation-a-traiter", compte: "gestionnaire", url: "/reservations/5", hauteur: 3200 },
+  { nom: "reservation-acceptee", compte: "gestionnaire", url: "/reservations/18", hauteur: 3200 },
+  { nom: "reservation-confirmee", compte: "gestionnaire", url: "/reservations/26", hauteur: 3600 },
   { nom: "reservation-recurrente", compte: "gestionnaire", url: "/reservations/1", hauteur: 3200 },
   {
     nom: "reservation-nouvelle",
@@ -216,7 +218,7 @@ const CAPTURES = [
   {
     nom: "reservation-modifier",
     compte: "gestionnaire",
-    url: "/reservations/4/modifier",
+    url: "/reservations/5/modifier",
     hauteur: 2400,
   },
   {
@@ -229,7 +231,7 @@ const CAPTURES = [
     nom: "creneau-requisition",
     compte: "gestionnaire",
     // L'identifiant du créneau dépend du jeu chargé : on suit le lien de réquisition de la fiche.
-    url: "/reservations/25",
+    url: "/reservations/26",
     lienVers: "/requisition",
     hauteur: 1800,
   },
@@ -495,6 +497,15 @@ try {
         // biome-ignore lint/performance/useDomNodeTextContent: seul le texte AFFICHÉ compte (pas celui des fenêtres et menus fermés)
         (t) => document.body.innerText.includes(t),
         process.env.GUIDE_SI_TEXTE,
+      ))
+    )
+      continue;
+    // GUIDE_SI_SELECTEUR : ne refaire que les écrans qui montrent un élément donné.
+    if (
+      process.env.GUIDE_SI_SELECTEUR &&
+      !(await page.evaluate(
+        (sel) => [...document.querySelectorAll(sel)].some((e) => e.getClientRects().length > 0),
+        process.env.GUIDE_SI_SELECTEUR,
       ))
     )
       continue;
