@@ -6,6 +6,7 @@
 import type { Prisma } from "@/generated/prisma/client";
 import { FACTURE_STATUS, FACTURE_TYPES, PAIEMENT_MODES } from "@/lib/constantes";
 import { parseYmdUtc } from "@/lib/date-utc";
+import { modalitesFacture, modeleFacture, nomFacture, statutInitialFacture } from "@/lib/factures";
 import { champ, champOuNull, coche, idOuNull, parseDate, parseFloat_ } from "@/lib/forms-util";
 import { dateCourte, montant } from "@/lib/libelles";
 import { parisDateTimeToInstant, todayParisISO } from "@/lib/paris-time";
@@ -72,7 +73,7 @@ export function resteDe(f: {
   montantTtc: number;
   paiements: { montant: number }[];
 }) {
-  if (f.status === "annulee" || f.status === "remboursee") return 0;
+  if (f.status === "annulee" || f.status === "remboursee" || f.status === "a_rembourser") return 0;
   return Math.max(0, Math.round((f.montantTtc - payeDe(f)) * 100) / 100);
 }
 
@@ -117,6 +118,7 @@ export type FiltresFactures = {
 export const ONGLETS_FACTURES: [string, string][] = [
   ["a_payer", "À payer"],
   ["retard", "En retard"],
+  ["a_rembourser", "À rembourser"],
   ["payee", "Payées"],
   ["annulee", "Annulées"],
   ["", "Toutes"],
@@ -368,7 +370,9 @@ export async function creerFactureLibre(e: FactureLibreEntree, acteur: CurrentUs
       montantHt: ht,
       tva: Math.round((e.montantTtc - ht) * 100) / 100,
       montantTtc: e.montantTtc,
-      dueAt: e.dueAt ?? new Date(Date.now() + 30 * 86_400_000),
+      // Un avoir se rembourse : ni « À payer », ni échéance.
+      status: statutInitialFacture(e.type),
+      dueAt: e.type === "avoir" ? null : (e.dueAt ?? new Date(Date.now() + 30 * 86_400_000)),
       createdBy: acteur.name,
     },
   });
@@ -426,16 +430,15 @@ export async function envoyerFacture(factureId: number): Promise<boolean> {
     console.error("[paiements] PDF impossible :", e);
   }
   return envoyerDepuisModele(
-    "facture_emise",
+    modeleFacture(f),
     to,
     {
       ...vars,
-      type_facture: (FACTURE_TYPES[f.type] ?? "Facture").toLowerCase(),
+      type_facture: nomFacture(f.type),
       numero_facture: f.numero,
       montant: montant(f.montantTtc),
       echeance: f.dueAt ? dateCourte(f.dueAt) : "—",
-      modalites:
-        "règlement en régie, par chèque à l'ordre du Trésor public ou par virement (coordonnées sur la facture).",
+      modalites: modalitesFacture(f.type),
     },
     {
       reservationId: f.reservationId,

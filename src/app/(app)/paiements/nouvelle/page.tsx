@@ -77,7 +77,13 @@ export default async function NouvelleFacturePage() {
               min="0.01"
               requis
             />
-            <Champ label="Échéance" name="due_at" type="date" valeur={echeance} />
+            <Champ
+              label="Échéance"
+              name="due_at"
+              type="date"
+              valeur={echeance}
+              attrs={{ "data-masque-si": "#f-type=avoir" }}
+            />
           </Grille>
         </SectionForm>
         <SectionForm titre="Envoi" icone="send">

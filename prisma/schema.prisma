@@ -1213,7 +1213,7 @@ model Facture {
   montantHt      Float         @default(0) @map("montant_ht")
   tva            Float         @default(0)
   montantTtc     Float         @default(0) @map("montant_ttc")
-  /// a_payer | payee | annulee | remboursee
+  /// a_payer | payee | annulee | a_rembourser (avoir) | remboursee
   status         String        @default("a_payer") @db.VarChar(12)
   dueAt          DateTime?     @map("due_at") @db.Date
   paidAt         DateTime?     @map("paid_at") @db.Timestamptz

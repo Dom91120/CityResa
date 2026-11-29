@@ -6,6 +6,7 @@
 //   [data-filtre-cases]         filtre une liste de cases à cocher par un champ texte
 //   [data-copier]               copie le texte du data-copier dans le presse-papiers
 //   [data-double-envoi]         désactive le bouton à l'envoi (anti double-clic)
+//   [data-masque-si="#sel=val"] masque le champ (et ne l'envoie pas) quand la liste #sel vaut val
 (function () {
     'use strict';
 
@@ -129,6 +130,19 @@
             form.addEventListener('change', function (e) {
                 if (e.target.matches('select, input[type="date"], input[type="checkbox"], input[type="radio"], input[type="month"]')) form.requestSubmit();
             });
+        });
+
+        document.querySelectorAll('[data-masque-si]').forEach(function (champ) {
+            var regle = champ.dataset.masqueSi.split('=');
+            var liste = document.querySelector(regle[0]);
+            if (!liste) return;
+            var maj = function () {
+                var masque = liste.value === regle[1];
+                champ.disabled = masque;
+                if (champ.parentElement) champ.parentElement.hidden = masque;
+            };
+            liste.addEventListener('change', maj);
+            maj();
         });
 
         document.querySelectorAll('form[data-double-envoi]').forEach(function (form) {

@@ -14,6 +14,7 @@ import { Icone } from "@/components/icones";
 import { Avatar, Chip, StatutFacture, StatutResa } from "@/components/macros";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { FACTURE_TYPES, PAIEMENT_MODES } from "@/lib/constantes";
+import { aRembourser } from "@/lib/factures";
 import { dateCourte, dateHeure, heure, montant, nomCourt, plage, pluriel } from "@/lib/libelles";
 import { todayParisISO } from "@/lib/paris-time";
 import { aujourdhuiUtc, enRetard, payeDe, resteDe } from "@/modules/paiements/server";
@@ -50,7 +51,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
   return (
     <>
       <Entete
-        titre={`Facture ${f.numero}`}
+        titre={`${f.type === "avoir" ? "Avoir" : "Facture"} ${f.numero}`}
         sousTitre={f.libelle}
         retour="/paiements"
         badges={
@@ -72,6 +73,18 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                 libelle="Enregistrer un paiement"
                 icone="banknote"
               />
+            ) : null}
+            {peutEditer && aRembourser(f) ? (
+              <form method="POST" action={`${ici}/rembourser`}>
+                <input type="hidden" name="csrf_token" value={page.csrf} />
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  data-confirm={`Marquer l'avoir ${f.numero} (${montant(f.montantTtc)}) comme remboursé à l'usager ?`}
+                >
+                  <Icone nom="banknote" taille={14} /> Marquer remboursé
+                </button>
+              </form>
             ) : null}
             <a
               href={lienApercu(`${ici}/pdf`, `Facture ${f.numero}`, ici)}
@@ -108,8 +121,8 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
               icone="building-2"
             />
           ) : null,
-          peutEditer && f.status === "a_payer" ? <MenuSep key="sep" /> : null,
-          peutEditer && f.status === "a_payer" ? (
+          peutEditer && (f.status === "a_payer" || aRembourser(f)) ? <MenuSep key="sep" /> : null,
+          peutEditer && (f.status === "a_payer" || aRembourser(f)) ? (
             <MenuPost
               key="annuler"
               url={`${ici}/annuler`}
@@ -136,7 +149,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
               <Lu label="Émise le" valeur={dateCourte(f.createdAt)} />
               <Lu label="Échéance" valeur={<Echeance f={f} aujourdhui={auj} enLigne />} tiret />
               <Lu
-                label="Débiteur"
+                label={f.type === "avoir" ? "Bénéficiaire" : "Débiteur"}
                 valeur={
                   client ? (
                     <a href={`/usagers/${client.id}`}>{client.name}</a>
@@ -147,7 +160,11 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                 tiret
               />
               <Lu label="Créée par" valeur={f.createdBy} />
-              <Lu label="Payée le" valeur={f.paidAt ? dateHeure(f.paidAt) : null} pleine />
+              <Lu
+                label={f.type === "avoir" ? "Remboursé le" : "Payée le"}
+                valeur={f.paidAt ? dateHeure(f.paidAt) : null}
+                pleine
+              />
               <Lu
                 label="Contact"
                 valeur={
@@ -348,9 +365,11 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                 <p className="mb-0">
                   {f.status === "a_payer"
                     ? `Reste à encaisser : ${montant(reste)}.`
-                    : f.status === "annulee"
-                      ? "Cette facture est annulée."
-                      : "Rien à encaisser."}
+                    : aRembourser(f)
+                      ? `Un avoir ne s'encaisse pas : ${montant(f.montantTtc)} à rembourser à l'usager.`
+                      : f.status === "annulee"
+                        ? "Cette facture est annulée."
+                        : "Rien à encaisser."}
                 </p>
               </div>
             )}

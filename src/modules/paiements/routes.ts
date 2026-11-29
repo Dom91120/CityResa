@@ -13,7 +13,12 @@ import {
 import { auditRecord } from "@/server/audit";
 import { prisma } from "@/server/db";
 import { UserFacingError } from "@/server/errors";
-import { annulerFacture, chargerFacture, enregistrerPaiement } from "@/server/factures";
+import {
+  annulerFacture,
+  chargerFacture,
+  enregistrerPaiement,
+  rembourserAvoir,
+} from "@/server/factures";
 import type { CurrentUser } from "@/server/guards";
 import { pasTrouve, redirigerAvecMessage, suite } from "@/server/http";
 import { invalidateNavCounts } from "@/server/nav";
@@ -94,6 +99,21 @@ export async function annuler(user: CurrentUser, id: number, form: FormData): Pr
   }
 }
 
+/** POST /paiements/[id]/rembourser : l'avoir a été remboursé à l'usager. */
+export async function rembourser(user: CurrentUser, id: number, form: FormData): Promise<Response> {
+  const retour = suite(form, `/paiements/${id}`);
+  try {
+    const f = await chargerFacture(id);
+    if (!f) return pasTrouve();
+    exigerService(user, f.reservation?.serviceId);
+    await rembourserAvoir(id, user.email);
+    invalidateNavCounts();
+    return redirigerAvecMessage(retour, `Avoir ${f.numero} marqué remboursé.`, "success");
+  } catch (e) {
+    return erreur(e, retour);
+  }
+}
+
 /** POST /paiements/[id]/renvoyer */
 export async function renvoyer(user: CurrentUser, id: number, form: FormData): Promise<Response> {
   const retour = suite(form, `/paiements/${id}`);
@@ -120,7 +140,13 @@ export async function renvoyer(user: CurrentUser, id: number, form: FormData): P
 export async function creerLibre(user: CurrentUser, form: FormData): Promise<Response> {
   try {
     const f = await creerFactureLibre(lireFactureLibre(form), user);
-    return redirigerAvecMessage(`/paiements/${f.id}`, `Facture ${f.numero} émise.`, "success");
+    return redirigerAvecMessage(
+      `/paiements/${f.id}`,
+      f.type === "avoir"
+        ? `Avoir ${f.numero} émis : il reste à rembourser l'usager.`
+        : `Facture ${f.numero} émise.`,
+      "success",
+    );
   } catch (e) {
     return erreur(e, "/paiements/nouvelle");
   }

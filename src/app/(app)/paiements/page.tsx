@@ -102,7 +102,8 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
             label,
             count: onglets[cle],
             active: fl.statut === cle,
-            teinte: cle === "a_payer" || cle === "retard" ? undefined : "muted",
+            teinte:
+              cle === "a_payer" || cle === "retard" || cle === "a_rembourser" ? undefined : "muted",
           }))}
         />
 
@@ -300,7 +301,9 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                         ? "Aucune échéance dépassée : tout est à jour."
                         : fl.statut === "a_payer"
                           ? "Aucune facture en attente de règlement."
-                          : "Aucune facture pour l'instant : elles sont émises à la confirmation des réservations."
+                          : fl.statut === "a_rembourser"
+                            ? "Aucun avoir à rembourser."
+                            : "Aucune facture pour l'instant : elles sont émises à la confirmation des réservations."
                   }
                   urlAjout={
                     peutEditer && !fl.q && !fl.statut && !fl.type ? "/paiements/nouvelle" : null

@@ -3,6 +3,7 @@
  */
 
 import { FACTURE_TYPES, PAIEMENT_MODES } from "@/lib/constantes";
+import { aRembourser, encaissable, modalitesFacture, nomFacture } from "@/lib/factures";
 import { dateCourte, montant, plage } from "@/lib/libelles";
 import { auditRecord } from "@/server/audit";
 import { getSettings } from "@/server/config-store";
@@ -104,13 +105,11 @@ export async function creerFacture(
     console.error("[facture] PDF impossible :", e);
   }
   await courrielUsager(r, "facture_emise", {
-    type_facture:
-      type === "frais" ? "facture de frais d'annulation" : FACTURE_TYPES[type].toLowerCase(),
+    type_facture: nomFacture(type),
     numero_facture: numero,
     montant: montant(ttc),
     echeance: f.dueAt ? dateCourte(f.dueAt) : "—",
-    modalites:
-      "règlement en régie, par chèque à l'ordre du Trésor public ou par virement (coordonnées sur la facture).",
+    modalites: modalitesFacture(type),
   });
   return f;
 }
@@ -127,6 +126,12 @@ export async function enregistrerPaiement(
   const f = await chargerFacture(factureId);
   if (!f) throw new UserFacingError("Facture introuvable.");
   if (f.status === "annulee") throw new UserFacingError("Facture annulée.");
+  if (!encaissable(f))
+    throw new UserFacingError(
+      f.type === "avoir"
+        ? "Un avoir ne s'encaisse pas : il se rembourse."
+        : "Cette facture n'attend plus de règlement.",
+    );
   if (!(mode in PAIEMENT_MODES)) throw new UserFacingError("Mode de paiement inconnu.");
   if (!(montantPaye > 0)) throw new UserFacingError("Montant invalide.");
   await prisma.paiement.create({
@@ -196,6 +201,23 @@ export async function annulerFacture(factureId: number, acteur: string): Promise
   await auditRecord("annulation facture", f.numero, "paiements", acteur);
 }
 
+/** Marque un avoir remboursé à l'usager. */
+export async function rembourserAvoir(factureId: number, acteur: string): Promise<void> {
+  const f = await prisma.facture.findUnique({ where: { id: factureId } });
+  if (!f) throw new UserFacingError("Facture introuvable.");
+  if (!aRembourser(f)) throw new UserFacingError("Cet avoir n'attend pas de remboursement.");
+  await prisma.facture.update({
+    where: { id: factureId },
+    data: { status: "remboursee", paidAt: new Date() },
+  });
+  await auditRecord(
+    "remboursement avoir",
+    `${f.numero} · ${montant(f.montantTtc)}`,
+    "paiements",
+    acteur,
+  );
+}
+
 function p(s: string | null | undefined): string {
   return escapeHtml(s ?? "");
 }
@@ -225,12 +247,17 @@ export async function pdfFacture(id: number): Promise<Buffer | null> {
 <div class="bloc"><span class="muted">Objet</span><br>${r ? `Réservation <strong>${p(r.numero)}</strong><br>${p(r.espace.name)}, ${p(r.espace.site.name)}<br>${plage(r.startAt, r.endAt)}${suivi}` : p(f.libelle)}</div></div>
 <table><thead><tr><th>Désignation</th><th class="num">Montant HT</th><th class="num">TVA</th><th class="num">Montant TTC</th></tr></thead><tbody>
 <tr><td>${p(f.libelle)}</td><td class="num">${montant(f.montantHt)}</td><td class="num">${montant(f.tva)}</td><td class="num">${montant(f.montantTtc)}</td></tr>
-<tr class="total"><td colspan="3" class="num">Net à payer</td><td class="num">${montant(f.montantTtc)}</td></tr>
+<tr class="total"><td colspan="3" class="num">${f.type === "avoir" ? "Montant à vous rembourser" : "Net à payer"}</td><td class="num">${montant(f.montantTtc)}</td></tr>
 ${paye ? `<tr><td colspan="3" class="num">Déjà réglé</td><td class="num">${montant(paye)}</td></tr><tr><td colspan="3" class="num">Reste dû</td><td class="num">${montant(Math.max(0, f.montantTtc - paye))}</td></tr>` : ""}
 </tbody></table>
 ${f.status === "payee" ? `<p style="margin-top:12px"><span class="cachet">Acquittée le ${f.paidAt ? dateCourte(f.paidAt) : ""}</span></p>` : ""}
-<h2>Modalités de règlement</h2>
-<p>En régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${p(f.numero)}.</p>
+${f.type === "avoir" && f.status === "remboursee" ? `<p style="margin-top:12px"><span class="cachet">Remboursé le ${f.paidAt ? dateCourte(f.paidAt) : ""}</span></p>` : ""}
+${
+  f.type === "avoir"
+    ? "<h2>Remboursement</h2><p>Ce montant vous est dû par la collectivité : il vous sera remboursé par la régie. Vous n'avez rien à régler.</p>"
+    : `<h2>Modalités de règlement</h2>
+<p>En régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${p(f.numero)}.</p>`
+}
 ${f.type === "caution" ? '<p class="muted">Caution restituée après état des lieux de sortie, sous réserve de dégradations.</p>' : ""}
 <div class="pied">${p(cfg.COLLECTIVITE_NOM)} · ${p(f.numero)} · CityRésa</div>
 </body></html>`;

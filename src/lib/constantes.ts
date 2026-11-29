@@ -265,6 +265,8 @@ export const FACTURE_STATUS: Record<string, { label: string; teinte: string }> =
   a_payer: { label: "À payer", teinte: "amber" },
   payee: { label: "Payée", teinte: "emerald" },
   annulee: { label: "Annulée", teinte: "slate" },
+  // Un avoir : la collectivité doit la somme à l'usager.
+  a_rembourser: { label: "À rembourser", teinte: "violet" },
   remboursee: { label: "Remboursée", teinte: "sky" },
 };
 export const PAIEMENT_MODES: Record<string, string> = {

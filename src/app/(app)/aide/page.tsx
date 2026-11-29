@@ -52,7 +52,7 @@ const FAQ: { q: string; r: React.ReactNode; lien?: [string, string] }[] = [
   },
   {
     q: "Quand les factures sont-elles émises ?",
-    r: "L'acompte à la signature, le solde à la clôture, la caution à la demande. Depuis Paiements, enregistrez un règlement (régie, virement, chèque, mandat) : l'usager reçoit un accusé. Une facture peut être annulée par un avoir.",
+    r: "L'acompte à la signature, le solde à la clôture, la caution à la demande. Depuis Paiements, enregistrez un règlement (régie, virement, chèque, mandat) : l'usager reçoit un accusé. Une facture réglée se corrige par un avoir, qui reste « À rembourser » jusqu'au remboursement.",
     lien: ["/paiements", "Paiements"],
   },
   {

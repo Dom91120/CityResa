@@ -264,11 +264,29 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
   {
     key: "facture_emise",
     label: "Facture émise (usager)",
-    subject: "{{type_facture}} {{numero_facture}} · réservation {{numero}}",
+    subject: "Votre {{type_facture}} {{numero_facture}} · réservation {{numero}}",
     body:
       '<p>Bonjour {{prenom}},</p><p>Une {{type_facture}} d\'un montant de <strong>{{montant}}</strong> a été émise pour votre réservation <strong>{{numero}}</strong> ({{espace}}, {{dates}}). Échéance : {{echeance}}.</p><p>Modalités de règlement : {{modalites}}</p><p>Dossier : <a href="{{lien}}">{{lien}}</a></p>' +
       SIGNATURE,
     aide: "Envoyé à l'émission d'une facture.",
+  },
+  {
+    key: "facture_libre",
+    label: "Facture libre émise (usager)",
+    subject: "Facture {{numero_facture}} · {{titre}}",
+    body:
+      "<p>Bonjour {{prenom}},</p><p>Une {{type_facture}} d'un montant de <strong>{{montant}}</strong> a été émise au nom de <strong>{{organisation}}</strong> : {{titre}}. Échéance : {{echeance}}.</p><p>Modalités de règlement : {{modalites}}</p><p>Vous la trouverez en pièce jointe.</p>" +
+      SIGNATURE,
+    aide: "Envoyé à l'émission d'une facture hors dossier de réservation.",
+  },
+  {
+    key: "avoir_emis",
+    label: "Avoir émis (usager)",
+    subject: "Avoir {{numero_facture}} · {{titre}}",
+    body:
+      "<p>Bonjour {{prenom}},</p><p>Un avoir d'un montant de <strong>{{montant}}</strong> a été émis en faveur de <strong>{{organisation}}</strong> : {{titre}}.</p><p>Ce montant vous sera remboursé par la régie : vous n'avez rien à régler. Vous trouverez l'avoir en pièce jointe.</p>" +
+      SIGNATURE,
+    aide: "Envoyé à l'émission d'un avoir : la collectivité doit la somme à l'usager.",
   },
   {
     key: "paiement_recu",
@@ -436,6 +454,14 @@ export function versTexte(html: string): string {
  * modifié par la collectivité est laissé tel quel.
  */
 export const EMAIL_TEMPLATE_ANCIENS: Record<string, { subject: string; body: string }[]> = {
+  facture_emise: [
+    {
+      subject: "{{type_facture}} {{numero_facture}} · réservation {{numero}}",
+      body:
+        '<p>Bonjour {{prenom}},</p><p>Une {{type_facture}} d\'un montant de <strong>{{montant}}</strong> a été émise pour votre réservation <strong>{{numero}}</strong> ({{espace}}, {{dates}}). Échéance : {{echeance}}.</p><p>Modalités de règlement : {{modalites}}</p><p>Dossier : <a href="{{lien}}">{{lien}}</a></p>' +
+        SIGNATURE,
+    },
+  ],
   etape_demandee: [
     {
       subject: "Votre réponse est attendue : {{etape}} · {{numero}}",
