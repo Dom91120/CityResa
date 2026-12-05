@@ -216,7 +216,7 @@ des variantes.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 12 | Martine | **Mes réservations** : une pastille rose « à signer » signale la convention à signer. Ouvrez le dossier, **Lire la convention (PDF)**. | La convention reprend la salle, la date, le devis et l'identité de la Ville. |
+| 12 | Martine | **Mes réservations** : une pastille rose porte le nombre de conventions à signer. Ouvrez le dossier, **Lire la convention (PDF)**. | La convention reprend la salle, la date, le devis et l'identité de la Ville. |
 | 13 | Martine | Demandez le code ; lisez-le dans la console du serveur ; saisissez-le avec votre nom, cochez, **Signer la convention**. | Statut **Signée**. Phrase : « votre réservation sera confirmée à réception de l'acompte ». Une **facture d'acompte** (30 %) est dans Factures, « À payer ». |
 | 14 | Martine | Essayez un mauvais code avant le bon. | Refus, avec le nombre d'essais restants. |
 | 15 | Sophie | Sur le dossier : section **Convention & signature**. | « Signée le… », signataire, mode électronique, adresse IP. |

@@ -49,8 +49,9 @@ export default async function PortailLayout({ children }: { children: React.Reac
     : [{}, null, 0];
   const nonLus = counts.messages ?? 0;
 
-  // `quoi` dit ce que compte la pastille (« 1 à signer ») : elle prend alors le rose du statut « Acceptée », une
-  // action étant attendue de l'usager. Sans lui, un simple nombre (messages non lus).
+  // `quoi` dit ce que compte la pastille (« à signer ») : elle prend alors le rose du statut
+  // « Acceptée », une action étant attendue de l'usager, et n'affiche que le nombre (le mot est
+  // dans l'infobulle). Sans lui, un simple nombre vert (messages non lus).
   type Lien = { href: string; label: string; icone: string; nb?: number; quoi?: string };
   // « Espaces » mène au catalogue : inutile sur le catalogue lui-même pour un visiteur, dont
   // c'est la seule entrée du menu. Un usager connecté le garde (repère parmi ses pages).
@@ -108,8 +109,8 @@ export default async function PortailLayout({ children }: { children: React.Reac
           title={l.quoi ? `${l.nb} ${l.quoi}` : undefined}
         >
           {l.nb}
-          {/* Le mot s'efface quand la barre manque de place (cityresa.css). */}
-          {l.quoi ? <span className="chip-quoi"> {l.quoi}</span> : null}
+          {/* Le mot n'est pas affiché (pastille trop longue) : infobulle et lecteurs d'écran. */}
+          {l.quoi ? <span className="visually-hidden"> {l.quoi}</span> : null}
         </span>
       ) : null}
     </a>

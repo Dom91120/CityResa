@@ -164,8 +164,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 
     ✔ **Résultat attendu** : la pastille rose à côté de **Mes réservations**, dans la barre du
     haut, compte les conventions à signer. Elle a augmenté d'un : Martine avait déjà une
-    convention en attente dans le jeu de démonstration, elle passe donc de « 1 à signer » à
-    « 2 à signer ».
+    convention en attente dans le jeu de démonstration, elle passe donc de 1 à 2.
 
 23. Cliquez sur **Voir le dossier**. Dans la carte **Signer la convention**, cliquez sur **Lire
     la convention (PDF)**.

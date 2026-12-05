@@ -982,8 +982,6 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .portail-compte .dropdown-menu a { display: flex; align-items: center; gap: 8px; border-radius: 0; }
 .portail-nav a:not(.btn):hover { background: var(--inset); color: var(--strong); }
 .portail-nav a.active { color: var(--primary); }
-/* Pastille « 1 à signer » : sur une barre étroite (cinq rubriques d'une association), seul le nombre reste, toujours en rose. */
-@media (max-width: 1139.98px) { .portail-nav .chip-quoi { display: none; } }
 .portail-main { flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 24px 20px 64px; }
 .portail-footer { border-top: 1px solid var(--line); background: var(--surface); padding: 20px; text-align: center; color: var(--muted); font-size: 0.76rem; }
 .hero { border-radius: 24px; overflow: hidden; position: relative; min-height: 300px; display: flex; align-items: center; padding: 36px 40px; color: #fff; background: linear-gradient(135deg, #006e46 0%, #268462 50%, #59a187 100%); margin-bottom: 28px; }
