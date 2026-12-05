@@ -25,7 +25,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Demande reçue (usager)",
     subject: "Votre demande de réservation {{numero}} a bien été reçue",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Nous avons bien reçu votre demande de réservation <strong>{{numero}}</strong> pour <strong>{{espace}}</strong> ({{dates}}).</p><p>Elle sera examinée dans les meilleurs délais. Vous pouvez suivre son avancement et échanger avec nos services depuis votre espace : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Nous avons bien reçu votre demande de réservation <strong>{{numero}}</strong> pour <strong>{{espace}}</strong> ({{dates}}).</p><p>Elle sera examinée dans les meilleurs délais. Vous pouvez suivre son avancement et échanger avec nos services depuis votre espace : <a href="{{lien}}">Suivre ma demande</a></p>' +
       SIGNATURE,
     aide: "Envoyé à l'usager dès le dépôt de sa demande.",
   },
@@ -41,7 +41,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Informations demandées (usager)",
     subject: "Votre demande {{numero}} : des précisions sont nécessaires",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Pour instruire votre demande <strong>{{numero}}</strong> ({{espace}}, {{dates}}), nous avons besoin de précisions :</p><blockquote>{{message}}</blockquote><p>Répondez directement depuis votre espace : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Pour instruire votre demande <strong>{{numero}}</strong> ({{espace}}, {{dates}}), nous avons besoin de précisions :</p><blockquote>{{message}}</blockquote><p>Répondez directement depuis votre espace : <a href="{{lien}}">Répondre à la demande</a></p>' +
       SIGNATURE,
     aide: "Envoyé quand un agent passe la demande « en traitement » avec un message.",
   },
@@ -50,7 +50,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Demande acceptée (usager)",
     subject: "Votre demande {{numero}} est acceptée",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Bonne nouvelle : votre demande <strong>{{numero}}</strong> pour <strong>{{espace}}</strong> ({{dates}}) est acceptée.</p><p>{{suite}}</p><p>Retrouvez votre dossier : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Bonne nouvelle : votre demande <strong>{{numero}}</strong> pour <strong>{{espace}}</strong> ({{dates}}) est acceptée.</p><p>{{suite}}</p><p>Retrouvez votre dossier : <a href="{{lien}}">Ouvrir mon dossier</a></p>' +
       SIGNATURE,
     aide: "La variable {{suite}} indique l'étape suivante (signature, paiement ou rien).",
   },
@@ -59,7 +59,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Convention à signer (usager)",
     subject: "Convention à signer pour la réservation {{numero}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>La convention de mise à disposition de <strong>{{espace}}</strong> ({{dates}}) est prête. Merci de la lire puis de la signer électroniquement depuis votre espace : <a href="{{lien}}">{{lien}}</a></p><p>Votre code de signature vous sera adressé au moment de la signature.</p>' +
+      '<p>Bonjour {{prenom}},</p><p>La convention de mise à disposition de <strong>{{espace}}</strong> ({{dates}}) est prête. Merci de la lire puis de la signer électroniquement depuis votre espace : <a href="{{lien}}">Signer la convention</a></p><p>Votre code de signature vous sera adressé au moment de la signature.</p>' +
       SIGNATURE,
     aide: "Envoyé à l'acceptation quand la signature électronique est active.",
   },
@@ -95,7 +95,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Convention signée (usager)",
     subject: "Convention {{numero}} signée",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Votre convention pour <strong>{{espace}}</strong> ({{dates}}) a bien été signée le {{date_signature}}. Vous la retrouverez dans votre espace : <a href="{{lien}}">{{lien}}</a></p><p>{{suite}}</p>' +
+      '<p>Bonjour {{prenom}},</p><p>Votre convention pour <strong>{{espace}}</strong> ({{dates}}) a bien été signée le {{date_signature}}. Vous la retrouverez dans votre espace : <a href="{{lien}}">Voir ma convention</a></p><p>{{suite}}</p>' +
       SIGNATURE,
     aide: "Accusé de signature.",
   },
@@ -104,7 +104,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Réservation confirmée (usager)",
     subject: "Réservation {{numero}} confirmée : {{espace}}, {{dates}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Votre réservation <strong>{{numero}}</strong> est confirmée.</p><ul><li>Espace : {{espace}}</li><li>Dates : {{dates}}</li><li>Consignes : {{consignes}}</li></ul><p>Dossier : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Votre réservation <strong>{{numero}}</strong> est confirmée.</p><ul><li>Espace : {{espace}}</li><li>Dates : {{dates}}</li><li>Consignes : {{consignes}}</li></ul><p>Dossier : <a href="{{lien}}">Ouvrir mon dossier</a></p>' +
       SIGNATURE,
     aide: "Tout est en ordre : l'espace est réservé.",
   },
@@ -131,7 +131,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Fermeture exceptionnelle (usager)",
     subject: "Fermeture exceptionnelle de {{espace}} : votre réservation {{numero}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>{{espace}} sera exceptionnellement fermé ({{fermeture}}). Motif : {{motif}}.</p><p>Votre réservation <strong>{{numero}}</strong> est concernée : {{occurrences}}.</p><p>{{suite}}</p><p>Pour convenir d\'un report, répondez-nous depuis votre dossier : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>{{espace}} sera exceptionnellement fermé ({{fermeture}}). Motif : {{motif}}.</p><p>Votre réservation <strong>{{numero}}</strong> est concernée : {{occurrences}}.</p><p>{{suite}}</p><p>Pour convenir d\'un report, répondez-nous depuis votre dossier : <a href="{{lien}}">Ouvrir mon dossier</a></p>' +
       SIGNATURE,
     aide: "Envoyé aux usagers dont des créneaux tombent pendant une fermeture exceptionnelle. {{occurrences}} liste les créneaux concernés, {{suite}} dit s'ils sont annulés.",
   },
@@ -140,7 +140,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Créneaux modifiés (usager)",
     subject: "Réservation {{numero}} : nouveaux horaires",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Les horaires de votre réservation <strong>{{numero}}</strong> ({{titre}}, {{espace}}) ont été modifiés par nos services : {{modifications}}.</p><p>{{suite}}</p><p>Votre dossier à jour : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Les horaires de votre réservation <strong>{{numero}}</strong> ({{titre}}, {{espace}}) ont été modifiés par nos services : {{modifications}}.</p><p>{{suite}}</p><p>Votre dossier à jour : <a href="{{lien}}">Voir les nouveaux créneaux</a></p>' +
       SIGNATURE,
     aide: "Envoyé à l'usager quand un agent déplace un ou plusieurs créneaux de son dossier. {{modifications}} liste les anciens et nouveaux horaires, {{suite}} dit si le montant change.",
   },
@@ -149,7 +149,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Priorité municipale : créneau réquisitionné (usager)",
     subject: "Réservation {{numero}} : la Ville a besoin de {{espace}} le {{creneau}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>La Ville organise <strong>{{evenement}}</strong> ({{motif}}) et doit disposer de {{espace}} le {{creneau}}, créneau de votre réservation <strong>{{numero}}</strong> ({{titre}}).</p><p>{{suite}}</p><p>Nous vous prions de nous excuser pour la gêne occasionnée. Votre dossier : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>La Ville organise <strong>{{evenement}}</strong> ({{motif}}) et doit disposer de {{espace}} le {{creneau}}, créneau de votre réservation <strong>{{numero}}</strong> ({{titre}}).</p><p>{{suite}}</p><p>Nous vous prions de nous excuser pour la gêne occasionnée. Votre dossier : <a href="{{lien}}">Ouvrir mon dossier</a></p>' +
       SIGNATURE,
     aide: "Envoyé à l'usager quand un agent réquisitionne un créneau de son dossier pour un événement de la Ville. {{suite}} dit si le créneau est déplacé (nouvel horaire, avenant) ou annulé sans frais.",
   },
@@ -158,7 +158,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Avenant à signer (usager)",
     subject: "Avenant {{avenant}} à votre convention {{numero}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Les créneaux de votre réservation <strong>{{numero}}</strong> ({{titre}}, {{espace}}) ont changé après la signature de la convention. L\'avenant {{avenant}} ci-joint formalise cette modification : {{objet}}.</p><p>{{suite}}</p><p>Votre dossier : <a href="{{lien}}">{{lien}}</a></p>' +
+      "<p>Bonjour {{prenom}},</p><p>Les créneaux de votre réservation <strong>{{numero}}</strong> ({{titre}}, {{espace}}) ont changé après la signature de la convention. L'avenant {{avenant}} ci-joint formalise cette modification : {{objet}}.</p><p>{{suite}}</p><p>Votre dossier : <a href=\"{{lien}}\">Signer l'avenant</a></p>" +
       SIGNATURE,
     aide: "Envoyé avec le PDF de l'avenant quand les créneaux d'une convention signée sont modifiés, puis en relance. {{objet}} décrit la modification, {{suite}} explique comment signer.",
   },
@@ -176,7 +176,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Avenant signé (usager)",
     subject: "Avenant {{avenant}} à la convention {{numero}} signé",
     body:
-      '<p>Bonjour {{prenom}},</p><p>L\'avenant {{avenant}} à la convention <strong>{{numero}}</strong> est signé le {{date_signature}}. Le document signé est disponible dans votre dossier : <a href="{{lien}}">{{lien}}</a></p>' +
+      "<p>Bonjour {{prenom}},</p><p>L'avenant {{avenant}} à la convention <strong>{{numero}}</strong> est signé le {{date_signature}}. Le document signé est disponible dans votre dossier : <a href=\"{{lien}}\">Voir l'avenant signé</a></p>" +
       SIGNATURE,
     aide: "Confirmation envoyée après la signature d'un avenant, en ligne ou sur papier.",
   },
@@ -194,7 +194,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Caution retenue (usager)",
     subject: "Retenue sur votre caution · réservation {{numero}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>À la suite de l\'état des lieux de sortie de la réservation <strong>{{numero}}</strong> ({{espace}}, {{dates}}), la collectivité retient <strong>{{montant_retenu}}</strong> sur votre caution de {{montant_caution}}.</p><p>Motif : {{motif}}</p><p>{{reste}} Les constats et photos sont consultables depuis votre dossier : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>À la suite de l\'état des lieux de sortie de la réservation <strong>{{numero}}</strong> ({{espace}}, {{dates}}), la collectivité retient <strong>{{montant_retenu}}</strong> sur votre caution de {{montant_caution}}.</p><p>Motif : {{motif}}</p><p>{{reste}} Les constats et photos sont consultables depuis votre dossier : <a href="{{lien}}">Voir les constats</a></p>' +
       SIGNATURE,
     aide: "Envoyé quand une retenue sur caution est décidée (ou validée, au-delà du seuil). {{reste}} précise le solde restitué.",
   },
@@ -203,7 +203,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Option : relance avant échéance (usager)",
     subject: "Votre option sur {{espace}} expire le {{echeance}}",
     body:
-      "<p>Bonjour {{prenom}},</p><p>Votre réservation <strong>{{numero}}</strong> ({{titre}}, {{espace}}, {{dates}}) est posée en option jusqu'au <strong>{{echeance}}</strong>. {{suite}}</p><p>Passé ce délai, le créneau est libéré d'office pour d'autres demandeurs.</p><p>Votre dossier : <a href=\"{{lien}}\">{{lien}}</a></p>" +
+      "<p>Bonjour {{prenom}},</p><p>Votre réservation <strong>{{numero}}</strong> ({{titre}}, {{espace}}, {{dates}}) est posée en option jusqu'au <strong>{{echeance}}</strong>. {{suite}}</p><p>Passé ce délai, le créneau est libéré d'office pour d'autres demandeurs.</p><p>Votre dossier : <a href=\"{{lien}}\">Ouvrir mon dossier</a></p>" +
       SIGNATURE,
     aide: "Envoyé quelques jours avant l'échéance d'une option (réglage OPTION_RELANCE_JOURS). {{suite}} dit ce qui est attendu de l'usager (signer, répondre).",
   },
@@ -212,7 +212,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Liste d'attente : créneau libéré (usager)",
     subject: "{{espace}} : le créneau du {{creneau}} se libère",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Vous souhaitiez être prévenu si <strong>{{espace}}</strong> se libérait le {{creneau}} : c\'est le cas. Déposez votre demande dès maintenant, le créneau reste ouvert à tous : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Vous souhaitiez être prévenu si <strong>{{espace}}</strong> se libérait le {{creneau}} : c\'est le cas. Déposez votre demande dès maintenant, le créneau reste ouvert à tous : <a href="{{lien}}">Déposer ma demande</a></p>' +
       SIGNATURE,
     aide: "Envoyé une seule fois aux inscrits en liste d'attente dont le créneau souhaité se libère (annulation, refus, option expirée, créneau déplacé).",
   },
@@ -221,7 +221,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Campagne de créneaux : décisions (usager)",
     subject: "{{campagne}} : réponse à vos vœux de créneaux",
     body:
-      '<p>Bonjour {{prenom}},</p><p>La collectivité a arbitré les vœux de créneaux déposés par {{organisation}} pour la campagne <strong>{{campagne}}</strong>.</p><p style="white-space:pre-line">{{attribues}}</p><p style="white-space:pre-line">{{refuses}}</p><p>{{suite}}</p><p>Vos réservations : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>La collectivité a arbitré les vœux de créneaux déposés par {{organisation}} pour la campagne <strong>{{campagne}}</strong>.</p><p style="white-space:pre-line">{{attribues}}</p><p style="white-space:pre-line">{{refuses}}</p><p>{{suite}}</p><p>Vos réservations : <a href="{{lien}}">Voir mes réservations</a></p>' +
       SIGNATURE,
     aide: "Un seul courriel par organisation, envoyé depuis la campagne une fois les décisions prises. {{attribues}} et {{refuses}} listent les créneaux (une ligne par vœu, avec le dossier ou le motif), {{suite}} dit quoi faire ensuite.",
   },
@@ -230,7 +230,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Compte inactif : préavis avant anonymisation (usager)",
     subject: "Votre compte CityRésa sera anonymisé le {{date}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Vous ne vous êtes pas connecté à votre compte depuis plus de {{mois}} mois. Conformément à notre politique de conservation des données, il sera <strong>anonymisé le {{date}}</strong> : vos coordonnées seront effacées et vous ne pourrez plus vous y connecter ; vos réservations passées resteront dans nos archives, sans votre identité.</p><p>Pour conserver votre compte, il vous suffit de vous connecter avant cette date : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Vous ne vous êtes pas connecté à votre compte depuis plus de {{mois}} mois. Conformément à notre politique de conservation des données, il sera <strong>anonymisé le {{date}}</strong> : vos coordonnées seront effacées et vous ne pourrez plus vous y connecter ; vos réservations passées resteront dans nos archives, sans votre identité.</p><p>Pour conserver votre compte, il vous suffit de vous connecter avant cette date : <a href="{{lien}}">Me connecter</a></p>' +
       SIGNATURE,
     aide: "Envoyé une fois par la tâche RGPD quand un compte usager dépasse la durée d’inactivité ; une connexion annule l’anonymisation.",
   },
@@ -239,7 +239,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Nouveau message",
     subject: "Nouveau message sur la réservation {{numero}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>{{auteur}} vous a écrit au sujet de la réservation <strong>{{numero}}</strong> :</p><blockquote>{{message}}</blockquote><p>Répondre : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>{{auteur}} vous a écrit au sujet de la réservation <strong>{{numero}}</strong> :</p><blockquote>{{message}}</blockquote><p>Répondre : <a href="{{lien}}">Lire le message et répondre</a></p>' +
       SIGNATURE,
     aide: "Envoyé à l'autre partie à chaque message du fil de discussion.",
   },
@@ -248,7 +248,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Rappel J-7 (usager)",
     subject: "Dans 7 jours : {{espace}}, {{dates}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Votre réservation <strong>{{numero}}</strong> approche : <strong>{{espace}}</strong>, {{dates}}.</p><p>Consignes d\'accès : {{consignes}}</p><p>Dossier : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Votre réservation <strong>{{numero}}</strong> approche : <strong>{{espace}}</strong>, {{dates}}.</p><p>Consignes d\'accès : {{consignes}}</p><p>Dossier : <a href="{{lien}}">Ouvrir mon dossier</a></p>' +
       SIGNATURE,
     aide: "Rappel une semaine avant l'événement.",
   },
@@ -266,7 +266,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Facture émise (usager)",
     subject: "Votre {{type_facture}} {{numero_facture}} · réservation {{numero}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Une {{type_facture}} d\'un montant de <strong>{{montant}}</strong> a été émise pour votre réservation <strong>{{numero}}</strong> ({{espace}}, {{dates}}). Échéance : {{echeance}}.</p><p>Modalités de règlement : {{modalites}}</p><p>Dossier : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Une {{type_facture}} d\'un montant de <strong>{{montant}}</strong> a été émise pour votre réservation <strong>{{numero}}</strong> ({{espace}}, {{dates}}). Échéance : {{echeance}}.</p><p>Modalités de règlement : {{modalites}}</p><p>Dossier : <a href="{{lien}}">Voir la facture</a></p>' +
       SIGNATURE,
     aide: "Envoyé à l'émission d'une facture.",
   },
@@ -302,7 +302,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Compte créé (usager)",
     subject: "Bienvenue sur l'espace réservation de {{collectivite}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Votre compte est créé. Vous pouvez dès maintenant consulter les espaces disponibles et déposer vos demandes : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Votre compte est créé. Vous pouvez dès maintenant consulter les espaces disponibles et déposer vos demandes : <a href="{{lien}}">Découvrir les espaces</a></p>' +
       SIGNATURE,
     aide: "Envoyé à l'inscription sur le portail ou à la création par un agent.",
   },
@@ -320,7 +320,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Demande de subvention reçue",
     subject: "Votre dossier de subvention {{numero}} est enregistré",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Votre dossier de demande de subvention <strong>{{numero}}</strong> ({{objet}}, {{montant}}) est bien enregistré pour l\'exercice {{exercice}} ({{campagne}}). Il sera instruit après la clôture de la campagne ({{date_limite}}). Vous pouvez le consulter et télécharger son PDF : <a href="{{lien}}">{{lien}}</a>.</p>' +
+      '<p>Bonjour {{prenom}},</p><p>Votre dossier de demande de subvention <strong>{{numero}}</strong> ({{objet}}, {{montant}}) est bien enregistré pour l\'exercice {{exercice}} ({{campagne}}). Il sera instruit après la clôture de la campagne ({{date_limite}}). Vous pouvez le consulter et télécharger son PDF : <a href="{{lien}}">Ouvrir mon dossier de subvention</a>.</p>' +
       SIGNATURE,
     aide: "Module ASSO : accusé de réception du dépôt.",
   },
@@ -329,7 +329,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Dossier de subvention à compléter",
     subject: "Votre dossier de subvention {{numero}} est à compléter",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Votre dossier de demande de subvention <strong>{{numero}}</strong> (exercice {{exercice}}) ne peut pas être instruit en l\'état :</p><p><em>{{motif}}</em></p><p>Merci de le compléter puis de le déposer à nouveau avant le {{date_limite}} : <a href="{{lien}}">{{lien}}</a>.</p>' +
+      '<p>Bonjour {{prenom}},</p><p>Votre dossier de demande de subvention <strong>{{numero}}</strong> (exercice {{exercice}}) ne peut pas être instruit en l\'état :</p><p><em>{{motif}}</em></p><p>Merci de le compléter puis de le déposer à nouveau avant le {{date_limite}} : <a href="{{lien}}">Compléter mon dossier</a>.</p>' +
       SIGNATURE,
     aide: "Module ASSO : renvoi d'un dossier incomplet à l'association.",
   },
@@ -397,7 +397,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Pièce justificative à renouveler (usager)",
     subject: "{{piece}} : {{echeance}}",
     body:
-      '<p>Bonjour,</p><p>La pièce <strong>{{piece}}</strong> de <strong>{{organisation}}</strong> {{echeance_phrase}}.</p><p>Merci de déposer la nouvelle version depuis votre espace : <a href="{{lien}}">{{lien}}</a></p>' +
+      '<p>Bonjour,</p><p>La pièce <strong>{{piece}}</strong> de <strong>{{organisation}}</strong> {{echeance_phrase}}.</p><p>Merci de déposer la nouvelle version depuis votre espace : <a href="{{lien}}">Déposer la pièce</a></p>' +
       SIGNATURE,
     aide: "Envoyé à l'approche de la fin de validité d'une pièce datée (attestation d'assurance…), puis le jour de son expiration.",
   },
@@ -453,6 +453,23 @@ export function versTexte(html: string): string {
  * encore l'un d'eux n'a jamais été édité et reçoit le texte courant à l'amorçage ; un modèle
  * modifié par la collectivité est laissé tel quel.
  */
+/**
+ * Les formes qu'a pu avoir un corps par défaut avant ses dernières retouches générales, sans que
+ * son texte ait changé : l'ancienne signature, et le lien du portail écrit en toutes lettres
+ * (`{{lien}}` comme texte du lien) là où il porte aujourd'hui un libellé. Un modèle resté sous
+ * l'une de ces formes n'a pas été édité : l'amorçage le remet à jour.
+ */
+export function formesAnciennes(body: string): string[] {
+  const lienBrut = body.replace(
+    /<a href="\{\{lien\}\}">[^<]*<\/a>/g,
+    '<a href="{{lien}}">{{lien}}</a>',
+  );
+  const signatureAvant = (b: string) => b.split(SIGNATURE).join(SIGNATURE_AVANT);
+  return [...new Set([lienBrut, signatureAvant(body), signatureAvant(lienBrut)])].filter(
+    (b) => b !== body,
+  );
+}
+
 export const EMAIL_TEMPLATE_ANCIENS: Record<string, { subject: string; body: string }[]> = {
   facture_emise: [
     {

@@ -3,6 +3,7 @@
  * demande à traiter. Chaque alerte porte un compteur et le lien vers la liste filtrée
  * correspondante ; elle n'est montrée qu'aux agents qui ont le droit de voir le domaine.
  */
+import { adresseSiteAVerifier } from "@/lib/adresse-site";
 import { parseYmdUtc } from "@/lib/date-utc";
 import { libelleARepondre } from "@/lib/messages";
 import { STATUTS_OPTION } from "@/lib/options";
@@ -84,6 +85,26 @@ function alerteConditions(user: CurrentUser, cfg: AppSettings): Alerte[] {
   ];
 }
 
+/**
+ * Installation en service dont l'adresse désigne encore le poste local : les liens des courriels
+ * ne mènent nulle part. Pour l'administrateur ; jamais en développement.
+ */
+function alerteAdresseSite(user: CurrentUser, cfg: AppSettings): Alerte[] {
+  if (!user.isAdmin) return [];
+  if (!adresseSiteAVerifier(cfg.APP_BASE_URL, process.env.NODE_ENV === "production")) return [];
+  return [
+    {
+      cle: "adresse_site_locale",
+      niveau: "danger",
+      icone: "link",
+      titre: "Les liens des courriels pointent vers ce poste",
+      detail: `L'adresse du site est ${cfg.APP_BASE_URL} : les usagers ne peuvent pas ouvrir les liens qu'ils reçoivent. À corriger dans le fichier .env (APP_URL), puis redémarrer. Voir Paramètres › Messagerie.`,
+      nb: 1,
+      href: "/parametres#messagerie",
+    },
+  ];
+}
+
 /** Pièces datées des usagers : expirées (urgent) et bientôt expirées. */
 async function alertesPieces(
   user: CurrentUser,
@@ -153,6 +174,7 @@ export async function nbAlertesUrgentes(
 ): Promise<number> {
   const today = todayParisISO(now);
   const toutes = [
+    ...alerteAdresseSite(user, cfg),
     ...alerteConditions(user, cfg),
     ...(await alertesPieces(user, cfg, today)),
     ...(await alerteFactures(user, cfg, today)),
@@ -170,7 +192,7 @@ export async function alertes(
   const minuit = parisMidnight(today);
   const out: Alerte[] = [];
 
-  out.push(...alerteConditions(user, cfg));
+  out.push(...alerteAdresseSite(user, cfg), ...alerteConditions(user, cfg));
   out.push(...(await alertesPieces(user, cfg, today)));
 
   if (features.subventions && user.canView("subventions")) {

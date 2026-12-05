@@ -164,6 +164,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 **Ce que l'on voit**
 
 - Un encadré d'avertissement tant que l'envoi n'est pas configuré : les courriels sont alors **simulés** (enregistrés mais pas envoyés).
+- L'**adresse du site dans les liens des courriels**, en lecture seule : c'est celle que portent les liens envoyés aux usagers (suivi d'une demande, invitation, mot de passe, agenda). Elle se définit à l'installation (`APP_URL` du fichier `.env`), pas ici. Tant qu'elle désigne le poste local (`localhost`), un encadré le rappelle ; sur une installation en service, la même alerte figure en tête du bloc **Alertes** du tableau de bord.
 - L'interrupteur **Envoi des courriels activé** et l'interrupteur **Connexion chiffrée (STARTTLS)** (le port 465 utilise toujours une connexion chiffrée).
 - **Serveur SMTP**, **Port**, **Expéditeur**, **Identifiant**, **Mot de passe**.
 - **Envoyer un courriel de test à** et le bouton **Enregistrer et envoyer un test**.

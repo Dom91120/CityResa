@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { EMAIL_TEMPLATE_SEEDS, escapeHtml, rendre, versTexte } from "@/server/email-templates";
+import {
+  EMAIL_TEMPLATE_SEEDS,
+  escapeHtml,
+  formesAnciennes,
+  rendre,
+  SIGNATURE,
+  SIGNATURE_AVANT,
+  versTexte,
+} from "@/server/email-templates";
 
 describe("escapeHtml", () => {
   it("échappe les caractères dangereux", () => {
@@ -130,5 +138,29 @@ describe("EMAIL_TEMPLATE_SEEDS", () => {
       "mot_de_passe",
     ])
       expect(keys.has(k), k).toBe(true);
+  });
+});
+
+describe("formesAnciennes", () => {
+  const recue = EMAIL_TEMPLATE_SEEDS.find((s) => s.key === "reservation_recue");
+  if (!recue) throw new Error("modèle reservation_recue absent");
+
+  it("retrouve le corps d'avant le libellé du lien, avec l'une ou l'autre signature", () => {
+    expect(recue.body).toContain('<a href="{{lien}}">Suivre ma demande</a>');
+    const brut = recue.body.replace("Suivre ma demande</a>", "{{lien}}</a>");
+    const formes = formesAnciennes(recue.body);
+    expect(formes).toContain(brut);
+    expect(formes).toContain(brut.replace(SIGNATURE, SIGNATURE_AVANT));
+    expect(formes).not.toContain(recue.body);
+  });
+
+  it("ne reconnaît pas un modèle retouché par la collectivité", () => {
+    expect(formesAnciennes(recue.body)).not.toContain(recue.body.replace("Bonjour", "Madame"));
+  });
+
+  it("la version texte garde l'adresse derrière le libellé", () => {
+    expect(versTexte('<p><a href="https://v.fr/d/1">Suivre ma demande</a></p>')).toBe(
+      "Suivre ma demande (https://v.fr/d/1)",
+    );
   });
 });

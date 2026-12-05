@@ -15,8 +15,7 @@ import { prisma } from "@/server/db";
 import {
   EMAIL_TEMPLATE_ANCIENS,
   EMAIL_TEMPLATE_SEEDS,
-  SIGNATURE,
-  SIGNATURE_AVANT,
+  formesAnciennes,
 } from "@/server/email-templates";
 import { hashPassword, verifyPassword } from "@/server/password";
 
@@ -83,14 +82,15 @@ export async function seedEmailTemplates(): Promise<void> {
       });
       continue;
     }
-    // Périmé : une ancienne version connue, ou la version courante avec l'ancienne signature.
+    // Périmé : une ancienne version connue, ou la version courante dans une forme d'avant
+    // (ancienne signature, lien écrit en toutes lettres au lieu de son libellé).
     const perime =
       (EMAIL_TEMPLATE_ANCIENS[s.key] ?? []).some(
         (a) => a.subject === existe.subject && a.body === existe.body,
       ) ||
       (existe.subject === s.subject &&
         existe.body !== s.body &&
-        existe.body === s.body.split(SIGNATURE).join(SIGNATURE_AVANT));
+        formesAnciennes(s.body).includes(existe.body));
     if (perime)
       await prisma.emailTemplate.update({
         where: { id: existe.id },

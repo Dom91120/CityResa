@@ -8,6 +8,7 @@ import { BoutonOuvrir } from "@/components/fiche";
 import { Champ, Grille, Interrupteur, Select, Zone } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
 import { ETATS_ACCESSIBILITE } from "@/lib/accessibilite";
+import { estAdresseLocale } from "@/lib/adresse-site";
 import { decrireBareme, lireBareme } from "@/lib/annulation";
 import { JOURS_ISO } from "@/lib/constantes";
 import { lireReglePieces, REGLES_PIECES } from "@/lib/pieces";
@@ -447,6 +448,30 @@ export function VoletMessagerie({ cfg, emailTest }: { cfg: AppSettings; emailTes
           </span>
         </div>
       ) : null}
+      {/* L'adresse que portent les liens des courriels : en lecture seule, elle se définit à
+          l'installation (src/lib/adresse-site.ts). */}
+      <div className="mb-3">
+        <div className="form-label mb-1">Adresse du site dans les liens des courriels</div>
+        <div className="d-flex align-items-center gap-2 flex-wrap">
+          <code>{cfg.APP_BASE_URL}</code>
+          <span className="text-muted small">
+            Définie à l'installation (<code>APP_URL</code> du fichier <code>.env</code>), non
+            modifiable ici.
+          </span>
+        </div>
+        {estAdresseLocale(cfg.APP_BASE_URL) ? (
+          <div
+            className={`alert ${process.env.NODE_ENV === "production" ? "alert-danger" : "alert-warning"} mt-2 mb-0`}
+          >
+            <Icone nom="triangle-alert" taille={15} />{" "}
+            <strong>Cette adresse désigne ce poste.</strong> Les liens envoyés aux usagers (suivi
+            d'une demande, invitation, mot de passe, agenda) ne s'ouvrent que depuis lui.{" "}
+            {process.env.NODE_ENV === "production"
+              ? "Faites renseigner l'adresse publique du site dans le fichier .env, puis redémarrer l'application."
+              : "C'est normal en développement ; à remplacer par l'adresse publique à la mise en service."}
+          </div>
+        ) : null}
+      </div>
       <div className="mb-3 d-flex flex-column gap-2">
         <Interrupteur
           label="Envoi des courriels activé"
