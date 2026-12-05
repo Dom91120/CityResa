@@ -240,8 +240,8 @@ export default async function UtilisateurPage({ params }: { params: Promise<{ id
                       <thead>
                         <tr>
                           <th>Domaine</th>
-                          <th>Rôle</th>
-                          <th>Ce compte</th>
+                          <th>Droit du rôle</th>
+                          <th>Droit de ce compte</th>
                         </tr>
                       </thead>
                       <tbody>

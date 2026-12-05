@@ -132,7 +132,9 @@ export function SegTabs({
         <a key={t.href} className={`seg-tab${t.active ? " active" : ""}`} href={t.href}>
           {t.label}
           {t.count !== undefined && t.count !== null ? (
-            <span className={`seg-tab-count${t.teinte === "muted" || !t.count ? " muted" : ""}`}>
+            <span
+              className={`seg-tab-count${t.teinte === "muted" || !t.count ? " muted" : t.teinte === "rose" ? " rose" : ""}`}
+            >
               {t.count}
             </span>
           ) : null}

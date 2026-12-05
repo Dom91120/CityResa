@@ -184,10 +184,13 @@ function Liste({
   return (
     <div className="data-card">
       <div className="card-header-custom">
-        <h6>
-          <Icone nom={ICONES_KIND[kind] ?? "list"} taille={16} classes="text-primary" />{" "}
-          {REFERENTIAL_KINDS[kind]}
-        </h6>
+        <div className="min-w-0">
+          <h6>
+            <Icone nom={ICONES_KIND[kind] ?? "list"} taille={16} classes="text-primary" />{" "}
+            {REFERENTIAL_KINDS[kind]}
+          </h6>
+          {AIDES[kind] ? <div className="text-muted small mt-1">{AIDES[kind]}</div> : null}
+        </div>
         <BoutonOuvrir
           cible={`modal-ajout-${kind}`}
           libelle="Ajouter une valeur"
@@ -195,7 +198,6 @@ function Liste({
           classe="btn-primary btn-sm"
         />
       </div>
-      {AIDES[kind] ? <div className="px-3 pt-2 text-muted small">{AIDES[kind]}</div> : null}
       {valeurs.length ? (
         <div className="table-responsive">
           <table className="table table-hover">

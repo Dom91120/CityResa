@@ -63,7 +63,7 @@ export default async function MesMessagesPage() {
                 <div style={{ minWidth: 0 }}>
                   <div className="d-flex align-items-center gap-2 flex-wrap">
                     <span className="titre">{d.title}</span>
-                    <StatutResa status={d.status} />
+                    <StatutResa status={d.status} usager={{ signature: page.features.signature }} />
                     {nonLus ? (
                       <span className="chip chip-primary">
                         {nonLus} nouveau{nonLus > 1 ? "x" : ""}

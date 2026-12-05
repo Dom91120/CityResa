@@ -45,7 +45,7 @@ sont données en relatif : choisissez un jour hors jours fériés.
    réservation**, puis cliquez sur **Envoyer ma demande**.
 
    ✔ **Résultat attendu** : la fiche du dossier s'ouvre, avec le message « Demande envoyée » et
-   le statut **À traiter**. Le dossier figure désormais dans **Mes réservations**.
+   le statut **À l'étude**. Le dossier figure désormais dans **Mes réservations**.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, responsable de la Vie associative).
 > Fenêtre du back-office, compte `sophie.martin@exemple.fr`.

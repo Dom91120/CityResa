@@ -23,6 +23,7 @@ import type { EspacePortail, MoisDispo } from "@/modules/portail/catalogue";
 import { libelleReserveA, photoPrincipale, profilAutorise } from "@/modules/portail/catalogue";
 import { type Etape, prochaineEtape, type ReservationUsager } from "@/modules/portail/suivi";
 import type { AppSettings } from "@/server/config-store";
+import { enabledIn } from "@/server/features";
 
 /** Une carte du catalogue. */
 export function EspaceCarte({
@@ -400,7 +401,7 @@ export function CarteReservation({ r, cfg }: { r: ReservationUsager; cfg: AppSet
       <div style={{ minWidth: 0 }}>
         <div className="d-flex align-items-center gap-2 flex-wrap">
           <span className="titre">{r.title}</span>
-          <StatutResa status={r.status} />
+          <StatutResa status={r.status} usager={{ signature: enabledIn(cfg, "signature") }} />
         </div>
         <div className="meta">
           <span>

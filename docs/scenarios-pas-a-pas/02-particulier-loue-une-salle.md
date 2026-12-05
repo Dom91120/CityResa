@@ -74,7 +74,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
    réservation**, puis cliquez sur **Envoyer ma demande**.
 
    ✔ **Résultat attendu** : la page du dossier s'ouvre avec le message « Demande envoyée : vous
-   recevrez une réponse par courriel. », au statut **À traiter**, avec la phrase « Votre
+   recevrez une réponse par courriel. », au statut **À l'étude**, avec la phrase « Votre
    demande est bien reçue… » ; ses **Montants** indiquent l'acompte de 30 % et la caution. Le
    dossier figure aussi dans **Mes réservations**. Notez son numéro. Dans la console du serveur,
    une ligne « Courriel (simulé) → … » montre le courriel d'accusé de réception.
@@ -162,9 +162,10 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 
 22. Dans la fenêtre privée, cliquez sur **Mes réservations**.
 
-    ✔ **Résultat attendu** : le chiffre à côté de **Mes réservations**, dans la barre du haut,
-    compte les conventions à signer. Il a augmenté d'un : Martine avait déjà une convention en
-    attente dans le jeu de démonstration, il passe donc de 1 à 2.
+    ✔ **Résultat attendu** : la pastille rose à côté de **Mes réservations**, dans la barre du
+    haut, compte les conventions à signer. Elle a augmenté d'un : Martine avait déjà une
+    convention en attente dans le jeu de démonstration, elle passe donc de « 1 à signer » à
+    « 2 à signer ».
 
 23. Cliquez sur **Voir le dossier**. Dans la carte **Signer la convention**, cliquez sur **Lire
     la convention (PDF)**.

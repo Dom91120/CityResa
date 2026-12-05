@@ -176,6 +176,23 @@ export const RESERVATION_STATUS: Record<
   archivee: { label: "Archivée", teinte: "slate", aide: "Dossier clos et archivé.", actif: false },
 };
 
+/**
+ * Le mot et l'aide d'un statut pour l'USAGER (portail). Deux statuts y changent de nom, pour
+ * dire ce qui se passe de son point de vue : « À traiter » est le mot de l'agent (pour l'usager,
+ * sa demande est « À l'étude ») et un dossier accepté attend sa signature (« À signer »), si la
+ * signature de la convention est suivie (`signature`). La couleur reste celle du statut.
+ */
+export function statutUsager(
+  status: ReservationStatus,
+  signature: boolean,
+): { label: string; aide: string } {
+  if (status === "a_traiter")
+    return { label: "À l'étude", aide: "Demande reçue : la collectivité l'étudie." };
+  if (status === "acceptee" && signature)
+    return { label: "À signer", aide: "Demande acceptée : il vous reste à signer la convention." };
+  return RESERVATION_STATUS[status];
+}
+
 /** Statuts qui occupent l'espace (bloquent le créneau pour les autres). */
 export const STATUTS_OCCUPANTS: ReservationStatus[] = [
   "a_traiter",

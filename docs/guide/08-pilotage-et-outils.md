@@ -43,7 +43,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
 **Qui** — Tous les agents. Le contenu s'adapte au rôle et aux espaces dont vous avez la charge (voir 8.3 et 8.4).
 
 ![Tableau de bord d'une gestionnaire](captures/tableau-de-bord.webp)
-*Figure — Le tableau de bord de Sophie Martin, gestionnaire : indicateurs du mois, occupation des espaces, répartition des usagers, alertes, notifications, demandes à traiter et graphique sur 12 mois.*
+*Figure — Le tableau de bord de Sophie Martin, gestionnaire : indicateurs du mois, demandes à traiter, occupation des espaces, répartition des usagers, alertes, notifications et graphique sur 12 mois.*
 
 **Ce que l'on voit**
 
@@ -54,15 +54,15 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
   - **Réservations confirmées** : dossiers confirmés, signés ou terminés dont l'événement tombe dans la période ;
   - **Annulées ou refusées** pendant la période.
   
-  Le petit badge en haut à droite d'une carte compare avec la période précédente de même durée (par exemple « −72,7 % ») ; « = » signifie aucune variation. Chaque carte est cliquable et ouvre la liste correspondante.
-- **Occupation des espaces** : les huit espaces les plus occupés, avec le nombre de créneaux, les heures réservées et un taux (heures réservées rapportées aux heures d'ouverture). Le bouton **Détail** ouvre les statistiques.
-- **Répartition des usagers** : un anneau qui montre la part des réservations par type d'usager (association, particulier, entreprise, service de la collectivité).
+  Le pied de chaque carte, sous un filet, rappelle à gauche la période comptée (« Décembre 2026 », « 4e trimestre 2026 », « 30 derniers jours »…) ; **Espaces en ligne**, qui ne dépend pas de la période, porte « Aujourd'hui ». À droite du pied, un petit badge compare avec la période précédente de même durée (par exemple « −72,7 % ») ; « = » signifie aucune variation, et le badge est absent quand la période précédente ne compte rien. Chaque carte est cliquable et ouvre la liste correspondante.
+- **À traiter** : les demandes en attente de décision, les plus anciennes en tête, avec l'intitulé, le numéro, la date de réception, l'espace et le demandeur. **Tout voir** ouvre la liste filtrée des demandes à traiter.
+- **Occupation des espaces** : les huit espaces les plus occupés, avec le nombre de créneaux, les heures réservées et un taux (heures réservées rapportées aux heures d'ouverture). La période comptée est rappelée à côté du titre. Le bouton **Détail** ouvre les statistiques.
+- **Répartition des usagers** : un anneau qui montre la part des réservations par type d'usager (association, particulier, entreprise, service de la collectivité), sur la période rappelée à côté du titre.
 - **Alertes** : voir la section 8.3.
 - **Notifications** : vos cinq dernières notifications, avec le nombre de non lues.
-- **À traiter** : les demandes en attente de décision, les plus anciennes en tête, avec l'intitulé, le numéro, la date de réception, l'espace et le demandeur. **Tout voir** ouvre la liste filtrée des demandes à traiter.
 - **Les 7 prochains jours** : les prochains créneaux réservés, avec l'espace, la date et l'heure. **Planning** ouvre le planning.
 - **En un coup d'œil** : le nombre de conventions à signer, de factures à encaisser, de conversations à répondre, et le rappel du compte connecté.
-- **Demandes et revenus sur 12 mois** : un graphique avec, en barres vertes, le nombre de demandes par mois et, en courbe bleue, les sommes encaissées (hors cautions). Le total encaissé sur la période est rappelé en haut à droite.
+- **Demandes et revenus sur 12 mois** : un graphique avec, en barres vertes, le nombre de demandes par mois et, en courbe bleue, les sommes encaissées (hors cautions). Le total encaissé sur la période est rappelé en haut à droite, suivi du nom de cette période (« Encaissé : 160,30 € · Décembre 2026 »).
 
 **Comment faire**
 
@@ -150,7 +150,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 **Qui** — Tous les agents (l'entrée **Statistiques** est visible par tous les rôles du back-office).
 
 ![Page Statistiques](captures/statistiques.webp)
-*Figure — Les statistiques de novembre 2026 : neuf indicateurs, occupation des espaces, nature des événements, demandes et revenus, répartition des usagers, statuts, carte des créneaux par jour et tranche horaire, classements et mises à disposition gracieuses.*
+*Figure — Les statistiques de décembre 2026 : neuf indicateurs, occupation des espaces, nature des événements, demandes et revenus, répartition des usagers, statuts, carte des créneaux par jour et tranche horaire, classements et mises à disposition gracieuses.*
 
 **Ce que l'on voit**
 
@@ -180,7 +180,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 
 **Règles à connaître**
 
-- Les badges en pourcentage sur les indicateurs comparent avec la période précédente de même durée.
+- Les badges en pourcentage, à droite du pied des cartes indicateurs comme sur le tableau de bord, comparent avec la période précédente de même durée.
 - Une réservation compte dans la période quand **son événement** tombe dans la période (et non sa date de dépôt), sauf pour l'indicateur **Demandes reçues**.
 
 ## 8.6 Les notifications

@@ -198,7 +198,7 @@ des variantes.
 | 1 | Martine | **Espaces** › Salle Gabriel Péri : lisez la fiche, simulez un tarif (ch. 1.5). | Les tarifs affichés sont ceux du profil « Particulier de la commune » (35 € l'heure, 120 € la demi-journée, 200 € la journée). |
 | 2 | Martine | **Demander une réservation** : essayez d'abord une date dans **trois jours**. | Refus : la salle demande au moins 10 jours de délai. |
 | 3 | Martine | Reprenez avec un samedi dans **trois semaines**, de 14 h à 22 h 30 (fermeture de la salle le samedi) ; objet « Anniversaire », 40 participants ; cochez une option (ménage) ; ajoutez du matériel (tables, chaises). | Le **devis** se met à jour à chaque choix. L'unité la moins chère est retenue d'office (ici la journée plutôt que huit heures et demie). La caution de 400 € est annoncée ; l'acompte de 30 % apparaît dans les montants du dossier, une fois la demande envoyée. |
-| 4 | Martine | Cochez l'acceptation du règlement, **Envoyer ma demande**. | La page du dossier s'ouvre (« Demande envoyée… ») ; il figure dans **Mes réservations**, statut **À traiter**, avec la phrase « Votre demande est bien reçue… ». Dans la console : le courriel d'accusé de réception. |
+| 4 | Martine | Cochez l'acceptation du règlement, **Envoyer ma demande**. | La page du dossier s'ouvre (« Demande envoyée… ») ; il figure dans **Mes réservations**, statut **À l'étude** (« À traiter » côté agent), avec la phrase « Votre demande est bien reçue… ». Dans la console : le courriel d'accusé de réception. |
 
 ### B. L'instruction
 
@@ -216,7 +216,7 @@ des variantes.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 12 | Martine | **Mes réservations** : un chiffre signale la convention à signer. Ouvrez le dossier, **Lire la convention (PDF)**. | La convention reprend la salle, la date, le devis et l'identité de la Ville. |
+| 12 | Martine | **Mes réservations** : une pastille rose « à signer » signale la convention à signer. Ouvrez le dossier, **Lire la convention (PDF)**. | La convention reprend la salle, la date, le devis et l'identité de la Ville. |
 | 13 | Martine | Demandez le code ; lisez-le dans la console du serveur ; saisissez-le avec votre nom, cochez, **Signer la convention**. | Statut **Signée**. Phrase : « votre réservation sera confirmée à réception de l'acompte ». Une **facture d'acompte** (30 %) est dans Factures, « À payer ». |
 | 14 | Martine | Essayez un mauvais code avant le bon. | Refus, avec le nombre d'essais restants. |
 | 15 | Sophie | Sur le dossier : section **Convention & signature**. | « Signée le… », signataire, mode électronique, adresse IP. |
@@ -306,7 +306,7 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | --- | --- | --- | --- |
 | 1 | Sandra | **Mon organisation** (menu à son prénom, ch. 1.15). | Profil « Association de la commune » ; pièces attendues (statuts, assurance) avec leur état (ici « Manquante »). |
 | 2 | Sandra | **Espaces** › Salle de la Folie Desmares › demande pour un samedi dans **un mois**, 14 h – 22 h, « Gala de fin d'année », événement **ouvert au public**. | Le devis affiche un total de **0 €** (salle annoncée « Gratuit ») : le tarif du profil est nul. Aucun acompte ; la caution (600 €) est rappelée. |
-| 3 | Sandra | Envoyez la demande. | Statut **À traiter**. |
+| 3 | Sandra | Envoyez la demande. | Statut **À l'étude**. |
 | 4 | Sophie | Ouvrez le dossier : section **Montants**. | Lignes à zéro, total « Gratuit ». Section Demandeur : profil « Association de la commune ». |
 | 5 | Sophie | **Approuver**. | Statut **Acceptée**, convention à signer. |
 | 6 | Sandra | Signez la convention. | Le dossier passe **directement Confirmée** : pas d'acompte attendu, donc pas d'étape « Signée ». Aucune facture. |
@@ -692,7 +692,7 @@ le décrit, on le simule, on le publie, on le vérifie.
 | 5 | Administrateur | **Simuler**, numéro d'un dossier d'association ouvert au public, case **Avec les brouillons**. | Circuit retenu, raison de l'écart des autres, étape « Relecture » qui s'ouvrirait et personnes sollicitées. Sans la case : l'étape n'apparaît pas. |
 | 5a | Administrateur | Toujours dans **Simuler** : videz le numéro et choisissez la campagne « Créneaux annuels 2026-2027 ». | Circuit « Campagnes de créneaux », conduite par la Vie associative, visa de l'élu avant de prévenir les demandeurs. |
 | 6 | Administrateur | **Publier**, avec une note de version. | « v2 en service ». Section Versions : v1 archivée. |
-| 7 | Sandra | Portail : nouvelle demande de salle, **ouverte au public**. | Dossier « À traiter ». |
+| 7 | Sandra | Portail : nouvelle demande de salle, **ouverte au public**. | Dossier « À l'étude ». |
 | 8 | Sophie | Ouvrez le dossier : carte **Circuit** en v2, étape « Relecture » à demander. **Approuver**. | Acceptation retenue (message jaune), relecture demandée d'office. |
 | 9 | Communication | **Mes étapes** : ouvrez le dossier, **Relu, bon pour envoi**. | Le compte lit le dossier ; Sophie est prévenue. |
 | 10 | Sophie | **Approuver** de nouveau. | **Acceptée**. Historique : relecture demandée, relue, acceptée. |

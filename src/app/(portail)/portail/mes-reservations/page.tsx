@@ -27,11 +27,16 @@ export default async function MesReservationsPage({
   ]);
   const passees = sp.onglet === "passees";
   const ongletBrouillons = sp.onglet === "brouillons";
+  const ongletASigner = sp.onglet === "a-signer";
   const actives = toutes.filter((r) => enCours(r.status));
+  // Même décompte que la pastille « Mes réservations » du menu (layout du portail) : les
+  // dossiers acceptés, dont la convention attend la signature de l'usager.
+  // Rien à signer si la collectivité ne suit pas la signature des conventions.
+  const aSigner = page.features.signature ? actives.filter((r) => r.status === "acceptee") : [];
   const closes = toutes
     .filter((r) => !enCours(r.status))
     .sort((a, b) => b.startAt.getTime() - a.startAt.getTime());
-  const liste = passees ? closes : actives;
+  const liste = passees ? closes : ongletASigner ? aSigner : actives;
   return (
     <>
       <div className="page-header">
@@ -53,8 +58,23 @@ export default async function MesReservationsPage({
             href: "/portail/mes-reservations",
             label: "En cours",
             count: actives.length,
-            active: !passees && !ongletBrouillons,
+            active: !passees && !ongletBrouillons && !ongletASigner,
+            // En gris, sélectionné ou non : seul « À signer », qui attend une action, est en couleur.
+            teinte: "muted",
           },
+          // Masqué quand il n'y a rien à signer, comme « Brouillons » ; il reste visible si
+          // l'usager y est encore (dernière convention signée, lien gardé en favori).
+          ...(aSigner.length || ongletASigner
+            ? [
+                {
+                  href: "/portail/mes-reservations?onglet=a-signer",
+                  label: "À signer",
+                  count: aSigner.length,
+                  active: ongletASigner,
+                  teinte: "rose",
+                },
+              ]
+            : []),
           {
             href: "/portail/mes-reservations?onglet=passees",
             label: "Passées et archivées",
@@ -91,14 +111,22 @@ export default async function MesReservationsPage({
         ) : (
           <BlocVide
             icone="clipboard-list"
-            titre={passees ? "Aucune réservation passée" : "Aucune réservation en cours"}
+            titre={
+              passees
+                ? "Aucune réservation passée"
+                : ongletASigner
+                  ? "Aucune convention à signer"
+                  : "Aucune réservation en cours"
+            }
             texte={
               passees
                 ? "Vos réservations terminées, refusées ou annulées apparaîtront ici."
-                : "Choisissez un espace dans le catalogue pour déposer votre première demande."
+                : ongletASigner
+                  ? "Une demande acceptée par la collectivité apparaît ici tant que vous n'avez pas signé sa convention."
+                  : "Choisissez un espace dans le catalogue pour déposer votre première demande."
             }
             action={
-              passees ? null : (
+              passees || ongletASigner ? null : (
                 <a href="/portail" className="btn btn-primary">
                   <Icone nom="door-open" taille={14} /> Voir les espaces
                 </a>

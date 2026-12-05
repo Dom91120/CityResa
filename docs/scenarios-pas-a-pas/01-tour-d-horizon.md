@@ -107,8 +107,7 @@ le back-office, une fenêtre de navigation privée pour le portail.
 15. Dans la rubrique **ADMINISTRATION**, cliquez sur **Comptes**.
 
     ✔ **Résultat attendu** : les sept comptes du back-office, avec les colonnes **Rôle**,
-    **Secteur**, **Service**, **Espaces gérés**, **Contact**, **Sécurité** et **Dernière
-    connexion**.
+    **Secteur**, **Service**, **Espaces gérés**, **Contact**, **Sécurité** et **Connexion**.
 
 16. Cliquez sur le nom **Sophie Martin**.
 

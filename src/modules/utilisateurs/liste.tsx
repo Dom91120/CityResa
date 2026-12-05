@@ -204,7 +204,7 @@ export async function ListeComptes({
                 {admin ? <th>Sécurité</th> : null}
                 <Th
                   col="connexion"
-                  label="Dernière connexion"
+                  label="Connexion"
                   pathname={page.pathname}
                   search={page.search}
                 />
@@ -232,7 +232,7 @@ export async function ListeComptes({
                             )}
                             <small
                               className="text-truncate"
-                              style={{ maxWidth: 360 }}
+                              style={{ maxWidth: 200 }}
                               title={a.fonction ?? undefined}
                             >
                               {a.fonction ?? ""}
@@ -313,7 +313,9 @@ export async function ListeComptes({
                       </td>
                       <td className="small">
                         <span className="cell2">
-                          <a href={`mailto:${a.email}`}>{a.email}</a>
+                          <a href={`mailto:${a.email}`} title={a.email} style={{ maxWidth: 150 }}>
+                            {a.email}
+                          </a>
                           {a.phone ? <small>{a.phone}</small> : null}
                         </span>
                       </td>

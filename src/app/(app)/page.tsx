@@ -81,6 +81,7 @@ export default async function DashboardPage({
       label: "Espaces en ligne",
       valeur: kpi.espaces,
       delta: null as number | null,
+      detail: "Aujourd'hui",
     },
     {
       href: "/reservations",
@@ -89,6 +90,7 @@ export default async function DashboardPage({
       label: "Demandes de réservation",
       valeur: kpi.demandes.valeur,
       delta: kpi.demandes.delta,
+      detail: p.label,
     },
     {
       href: "/reservations?statut=confirmee",
@@ -97,6 +99,7 @@ export default async function DashboardPage({
       label: "Réservations confirmées",
       valeur: kpi.confirmees.valeur,
       delta: kpi.confirmees.delta,
+      detail: p.label,
     },
     {
       href: "/reservations?statut=annulee",
@@ -105,6 +108,7 @@ export default async function DashboardPage({
       label: "Annulées ou refusées",
       valeur: kpi.annulees.valeur,
       delta: kpi.annulees.delta,
+      detail: p.label,
     },
   ];
   return (
@@ -126,16 +130,9 @@ export default async function DashboardPage({
           <form method="GET" className="d-flex align-items-center gap-2" data-auto-submit>
             <select
               name="periode"
-              className="form-select filtre-select fw-medium"
+              className="form-select filtre-select periode-select fw-medium"
               defaultValue={p.cle}
               aria-label="Période"
-              style={{
-                fontSize: "1.05rem",
-                border: 0,
-                paddingLeft: 0,
-                background: "transparent",
-                color: "var(--strong)",
-              }}
             >
               {PERIODES.map(([k, l]) => (
                 <option key={k} value={k}>
@@ -171,116 +168,18 @@ export default async function DashboardPage({
             teinte={c.teinte}
             label={c.label}
             valeur={c.valeur}
-            droite={c.delta !== null ? <Delta valeur={c.delta} /> : undefined}
+            pied={
+              <>
+                <span>{c.detail}</span>
+                {c.delta !== null ? <Delta valeur={c.delta} /> : null}
+              </>
+            }
           />
         ))}
       </div>
 
       <div className="dash-grid">
         <div className="dash-col">
-          <div className="row g-3">
-            <div className="col-lg-7">
-              <div className="data-card h-100">
-                <div className="card-header-custom">
-                  <h6>Occupation des espaces</h6>
-                  <a href="/statistiques" className="btn btn-ghost btn-sm">
-                    Détail
-                  </a>
-                </div>
-                {occupationTop.length ? (
-                  <div className="py-2">
-                    {occupationTop.map((e) => (
-                      <div key={e.id} className="occupation-ligne">
-                        <span className="d-flex align-items-center gap-2 min-w-0">
-                          <PastilleEspace couleur={e.color} />
-                          <span className="cell2">
-                            <a
-                              href={`/espaces/${e.id}`}
-                              className="fw-medium"
-                              style={{ color: "var(--strong)" }}
-                            >
-                              {nomCourt(e)}
-                            </a>
-                            <small>
-                              {e.nb} créneau{e.nb > 1 ? "x" : ""} · {e.heures} h
-                            </small>
-                          </span>
-                        </span>
-                        <span className="barre">
-                          <span style={{ width: `${e.taux}%`, background: e.color }} />
-                        </span>
-                        <span className="taux">{String(e.taux).replace(".", ",")} %</span>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="p-4 text-center text-muted small">
-                    Aucun espace : commencez par en créer un.
-                  </div>
-                )}
-              </div>
-            </div>
-            <div className="col-lg-5">
-              <div className="data-card h-100">
-                <div className="card-header-custom">
-                  <h6>Répartition des usagers</h6>
-                </div>
-                <div className="card-body-custom">
-                  {totalUsagers ? (
-                    <>
-                      <div className="graph-wrap" style={{ height: 180 }}>
-                        <canvas
-                          data-graphique="graph-usagers"
-                          aria-label="Répartition des usagers"
-                        />
-                      </div>
-                      <ul className="legende list-unstyled mt-3 mb-0">
-                        {Object.entries(usagers)
-                          .sort((a, b) => b[1] - a[1])
-                          .map(([t, n]) => (
-                            <li key={t}>
-                              <span
-                                className="pt"
-                                style={{ background: COULEURS_TYPES[t] ?? "#9ca3af" }}
-                              />
-                              {ORGANISATION_TYPES[t] ?? t}
-                              <strong className="ms-auto">
-                                {Math.round((n / totalUsagers) * 100)} %
-                              </strong>
-                            </li>
-                          ))}
-                      </ul>
-                      <DonneesGraphique
-                        id="graph-usagers"
-                        config={{
-                          type: "doughnut",
-                          data: {
-                            labels: Object.keys(usagers).map((t) => ORGANISATION_TYPES[t] ?? t),
-                            datasets: [
-                              {
-                                data: Object.values(usagers),
-                                backgroundColor: Object.keys(usagers).map(
-                                  (t) => COULEURS_TYPES[t] ?? "#9ca3af",
-                                ),
-                                borderWidth: 0,
-                                hoverOffset: 4,
-                              },
-                            ],
-                          },
-                          options: { cutout: "70%", plugins: { legend: { display: false } } },
-                        }}
-                      />
-                    </>
-                  ) : (
-                    <div className="text-center text-muted small py-4">
-                      Aucune réservation sur la période.
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div className="data-card">
             <div className="card-header-custom">
               <h6>
@@ -383,11 +282,120 @@ export default async function DashboardPage({
             )}
           </div>
 
+          <div className="row g-3">
+            <div className="col-lg-7">
+              <div className="data-card h-100">
+                <div className="card-header-custom">
+                  <h6 className="flex-wrap">
+                    Occupation des espaces
+                    <span className="periode-rappel">· {p.label}</span>
+                  </h6>
+                  <a href="/statistiques" className="btn btn-ghost btn-sm">
+                    Détail
+                  </a>
+                </div>
+                {occupationTop.length ? (
+                  <div className="py-2">
+                    {occupationTop.map((e) => (
+                      <div key={e.id} className="occupation-ligne">
+                        <span className="d-flex align-items-center gap-2 min-w-0">
+                          <PastilleEspace couleur={e.color} />
+                          <span className="cell2">
+                            <a
+                              href={`/espaces/${e.id}`}
+                              className="fw-medium"
+                              style={{ color: "var(--strong)" }}
+                            >
+                              {nomCourt(e)}
+                            </a>
+                            <small>
+                              {e.nb} créneau{e.nb > 1 ? "x" : ""} · {e.heures} h
+                            </small>
+                          </span>
+                        </span>
+                        <span className="barre">
+                          <span style={{ width: `${e.taux}%`, background: e.color }} />
+                        </span>
+                        <span className="taux">{String(e.taux).replace(".", ",")} %</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-4 text-center text-muted small">
+                    Aucun espace : commencez par en créer un.
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="col-lg-5">
+              <div className="data-card h-100">
+                <div className="card-header-custom">
+                  <h6 className="flex-wrap">
+                    Répartition des usagers
+                    <span className="periode-rappel">· {p.label}</span>
+                  </h6>
+                </div>
+                <div className="card-body-custom">
+                  {totalUsagers ? (
+                    <>
+                      <div className="graph-wrap" style={{ height: 180 }}>
+                        <canvas
+                          data-graphique="graph-usagers"
+                          aria-label="Répartition des usagers"
+                        />
+                      </div>
+                      <ul className="legende list-unstyled mt-3 mb-0">
+                        {Object.entries(usagers)
+                          .sort((a, b) => b[1] - a[1])
+                          .map(([t, n]) => (
+                            <li key={t}>
+                              <span
+                                className="pt"
+                                style={{ background: COULEURS_TYPES[t] ?? "#9ca3af" }}
+                              />
+                              {ORGANISATION_TYPES[t] ?? t}
+                              <strong className="ms-auto">
+                                {Math.round((n / totalUsagers) * 100)} %
+                              </strong>
+                            </li>
+                          ))}
+                      </ul>
+                      <DonneesGraphique
+                        id="graph-usagers"
+                        config={{
+                          type: "doughnut",
+                          data: {
+                            labels: Object.keys(usagers).map((t) => ORGANISATION_TYPES[t] ?? t),
+                            datasets: [
+                              {
+                                data: Object.values(usagers),
+                                backgroundColor: Object.keys(usagers).map(
+                                  (t) => COULEURS_TYPES[t] ?? "#9ca3af",
+                                ),
+                                borderWidth: 0,
+                                hoverOffset: 4,
+                              },
+                            ],
+                          },
+                          options: { cutout: "70%", plugins: { legend: { display: false } } },
+                        }}
+                      />
+                    </>
+                  ) : (
+                    <div className="text-center text-muted small py-4">
+                      Aucune réservation sur la période.
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="data-card">
             <div className="card-header-custom">
               <h6>Demandes et revenus sur 12 mois</h6>
-              <span className="text-muted small">
-                Encaissé sur la période : <strong>{montant(kpi.revenus.valeur)}</strong>
+              <span className="periode-rappel">
+                Encaissé : <strong>{montant(kpi.revenus.valeur)}</strong> · {p.label}
               </span>
             </div>
             <div className="card-body-custom">

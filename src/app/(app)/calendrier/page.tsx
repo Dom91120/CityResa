@@ -92,8 +92,7 @@ export default async function CalendrierPage() {
               <thead>
                 <tr>
                   <th>Saison</th>
-                  <th>Du</th>
-                  <th>Au</th>
+                  <th>Période</th>
                   <th>Vacances</th>
                   <th>Jours fériés</th>
                   <th>État</th>
@@ -107,12 +106,15 @@ export default async function CalendrierPage() {
                   const nbFer = ps.filter((p) => p.kind === "ferie").length;
                   return (
                     <tr key={s.id}>
-                      <td className="fw-medium" style={{ color: "var(--strong)" }}>
+                      <td className="fw-medium text-nowrap" style={{ color: "var(--strong)" }}>
                         {s.label}
                       </td>
-                      <td>{fr(s.debut)}</td>
-                      <td>{fr(s.fin)}</td>
-                      <td>
+                      <td className="text-nowrap">
+                        du {fr(s.debut)}
+                        <br />
+                        au {fr(s.fin)}
+                      </td>
+                      <td className="text-nowrap">
                         {nbVac ? (
                           `${nbVac} période${nbVac > 1 ? "s" : ""}`
                         ) : (
@@ -135,7 +137,7 @@ export default async function CalendrierPage() {
                             cible={`modal-import-${s.id}`}
                             libelle="Importer les vacances"
                             icone="download"
-                            classe="btn-outline-secondary btn-sm"
+                            classe="btn-outline-secondary btn-sm me-auto"
                           />
                           {!s.isActive ? (
                             <form

@@ -290,7 +290,17 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 .fiche-colonnes > .d-flex.flex-column { gap: 14px !important; }
 .d-flex.flex-column > .data-card + .data-card { margin-top: 0; }
 .card-header-custom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+/* Un tableau suit : le filet de ses en-têtes de colonnes sépare déjà le titre du contenu. */
+.card-header-custom:has(+ .table-responsive thead), .card-header-custom:has(+ table thead) { border-bottom: 0; padding-bottom: 6px; }
 .card-header-custom h6, .card-titre { margin: 0; font-size: 0.95rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+/* Sélecteur de période du tableau de bord : il se lit comme un titre, sans cadre ni fond, mais
+   garde le chevron ; la liste ouverte reste à la taille des autres listes. */
+.form-select.filtre-select.periode-select:not([multiple]):not([size]) { font-size: 1.05rem; line-height: 1.3; border: 0; padding: 1px 24px 1px 0; background-color: transparent; background-position: right 2px center; color: var(--strong); min-width: 0; field-sizing: content; }
+.filtre-select.periode-select option { font-size: 0.875rem; font-weight: 400; }
+/* Rappel de la période comptée, à côté du titre d'un bloc ou du chiffre d'un en-tête. */
+.periode-rappel { color: var(--muted); font-size: 0.766rem; font-weight: 400; }
+/* Dans un titre, l'écart du flex (8px) ferait un blanc plus large avant le « · » qu'après. */
+.card-header-custom h6 .periode-rappel { margin-left: -4px; }
 .card-body-custom { padding: 18px; }
 .card-pied { padding: 12px 18px; border-top: 1px solid var(--line); background: var(--zebra); }
 
@@ -463,6 +473,8 @@ textarea.form-control { min-height: 90px; }
 .seg-tab.active { border-color: var(--strong); color: var(--strong); font-weight: 600; }
 .seg-tab-count { font-size: 0.68rem; background: var(--primary); color: #fff; border-radius: var(--radius-pill); min-width: 18px; height: 18px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center; }
 .seg-tab.active .seg-tab-count, .seg-tab-count.muted { background: var(--slate-dim); color: var(--slate-text); }
+/* Compteur qui reprend la couleur d'un statut (« À signer » du portail : le rose de « Acceptée ») ; il la garde quand l'onglet est sélectionné. */
+.seg-tab .seg-tab-count.rose { background: var(--rose-dim); color: var(--rose-text); }
 /* Variante alignée sur un bouton de filtre voisin (.btn-outline-secondary.btn-sm) : même contour,
    même hauteur, même graisse ; la liste reste native, à choix unique. */
 .filtre-select.filtre-select--bouton { border-color: var(--line); color: var(--body); font-size: 0.78rem; font-weight: 500; letter-spacing: -0.05em; padding: 5px 28px 5px 12px; min-width: 0; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 12px; }
@@ -515,7 +527,9 @@ textarea.form-control { min-height: 90px; }
 .table-roles .col-role strong { white-space: normal; }
 .table-roles .col-role small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; }
 .table-roles th.col-niveau, .table-roles td.col-niveau { padding-left: 2px; padding-right: 2px; white-space: normal; line-height: 1.15; }
-.table-roles .col-niveau .form-select { width: 89px; min-width: 0; margin: 0 auto; padding: 3px 12px 3px 4px; font-size: 0.72rem; letter-spacing: -0.02em; background-position: right 3px center; background-size: 10px; }
+/* Les onze colonnes de domaines ont la même largeur, réglée sur l'en-tête le plus long. */
+.table-roles th.col-niveau { width: 76px; min-width: 76px; max-width: 76px; font-size: 0.68rem; letter-spacing: -0.02em; }
+.table-roles .col-niveau .form-select { width: 70px; min-width: 0; margin: 0 auto; padding: 3px 12px 3px 4px; font-size: 0.72rem; letter-spacing: -0.02em; background-position: right 3px center; background-size: 10px; }
 .table-roles .col-niveau .chip { padding-left: 7px; padding-right: 7px; }
 /* Largeurs fixes (colgroup) : le tableau tient dans sa carte, les textes longs sont tronqués ;
    en dessous de 660 px il défile. */
@@ -664,6 +678,9 @@ textarea.form-control { min-height: 90px; }
 
 /* Alertes flash */
 .alert { border-radius: var(--radius); border: 1px solid transparent; font-size: 0.84rem; padding: 10px 14px; }
+/* La croix de Bootstrap est calée en haut pour une alerte plus haute que les nôtres : on la
+   centre sur la hauteur réelle du bandeau. */
+.alert-dismissible:not(.alert-sur-place) .btn-close { top: 50%; transform: translateY(-50%); padding: 10px 14px; }
 .alert-success { background: var(--success-dim); color: var(--success-text); border-color: rgba(16,185,129,.2); }
 .alert-danger { background: var(--danger-dim); color: var(--danger-text); border-color: rgba(239,68,68,.2); }
 .alert-warning { background: var(--warning-dim); color: var(--warning-text); border-color: rgba(245,158,11,.25); }
@@ -687,11 +704,17 @@ a.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); c
 .stat-card--ligne .stat-texte .stat-number { margin-top: 2px; }
 .stat-card--ligne .stat-droite { flex: 0 0 auto; margin-left: auto; display: inline-flex; align-items: center; }
 .stat-card--ligne .stat-detail { margin: 0; }
+/* Pied de carte : il prend la hauteur restante, pour que les filets s'alignent d'une carte à
+   l'autre même quand le texte d'un pied passe sur deux lignes. */
+.stat-card--ligne .stat-pied { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; flex: 1 0 auto; margin-bottom: -6px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.766rem; }
 .stat-ico { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
 .stat-label { color: var(--muted); font-size: 0.78rem; letter-spacing: -0.02em; }
 .stat-ligne { display: flex; align-items: baseline; gap: 10px; }
 .stat-number { font-size: 1.6rem; font-weight: 600; color: var(--strong); line-height: 1; }
 .delta { font-size: 0.7rem; font-weight: 600; border-radius: 6px; padding: 2px 6px; }
+/* Dans un pied de carte, le fond du badge paraît bas par rapport à ses chiffres (sans jambage) :
+   on remonte le fond d'un pixel, le texte reste aligné sur la période à gauche. */
+.stat-pied .delta { position: relative; top: -1px; padding: 3px 6px 1px; flex: 0 0 auto; white-space: nowrap; }
 .delta-up { background: var(--emerald-dim); color: var(--emerald-text); }
 .delta-down { background: var(--red-dim); color: var(--red-text); }
 .delta-flat { background: var(--slate-dim); color: var(--slate-text); }
@@ -959,6 +982,8 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .portail-compte .dropdown-menu a { display: flex; align-items: center; gap: 8px; border-radius: 0; }
 .portail-nav a:not(.btn):hover { background: var(--inset); color: var(--strong); }
 .portail-nav a.active { color: var(--primary); }
+/* Pastille « 1 à signer » : sur une barre étroite (cinq rubriques d'une association), seul le nombre reste, toujours en rose. */
+@media (max-width: 1139.98px) { .portail-nav .chip-quoi { display: none; } }
 .portail-main { flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 24px 20px 64px; }
 .portail-footer { border-top: 1px solid var(--line); background: var(--surface); padding: 20px; text-align: center; color: var(--muted); font-size: 0.76rem; }
 .hero { border-radius: 24px; overflow: hidden; position: relative; min-height: 300px; display: flex; align-items: center; padding: 36px 40px; color: #fff; background: linear-gradient(135deg, #006e46 0%, #268462 50%, #59a187 100%); margin-bottom: 28px; }

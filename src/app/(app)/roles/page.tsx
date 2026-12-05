@@ -18,6 +18,8 @@ export default async function RolesPage() {
   ]);
   const nbParRole = Object.fromEntries(comptes.map((c) => [c.role, c._count._all]));
   const niveaux = Object.entries(PERMISSION_LEVELS).map(([v, l]) => [v, l] as [string, string]);
+  // Onze colonnes de niveaux : le libellé le plus long est abrégé pour que la grille tienne.
+  const court = (l: string) => (l === "Suppression" ? "Suppr." : l);
   return (
     <>
       <div className="page-header">
@@ -27,7 +29,7 @@ export default async function RolesPage() {
           </h1>
           <p className="page-subtitle">
             Pour chaque rôle, le niveau d'accès par domaine : aucun, lecture, écriture ou
-            suppression (les niveaux sont cumulatifs).
+            suppression, abrégée « Suppr. » dans le tableau (les niveaux sont cumulatifs).
           </p>
         </div>
         <div className="page-actions">
@@ -98,7 +100,9 @@ export default async function RolesPage() {
                       return (
                         <td key={c} className="text-center col-niveau">
                           {fige ? (
-                            <Chip teinte={TEINTES_NIVEAU[niveau]}>{PERMISSION_LEVELS[niveau]}</Chip>
+                            <Chip teinte={TEINTES_NIVEAU[niveau]} titre={PERMISSION_LEVELS[niveau]}>
+                              {court(PERMISSION_LEVELS[niveau])}
+                            </Chip>
                           ) : (
                             <select
                               name={`perm_${c}`}
@@ -108,8 +112,8 @@ export default async function RolesPage() {
                               aria-label={`${r.label} · ${CATEGORY_LABELS[c]}`}
                             >
                               {niveaux.map(([v, l]) => (
-                                <option key={v} value={v}>
-                                  {l}
+                                <option key={v} value={v} title={l}>
+                                  {court(l)}
                                 </option>
                               ))}
                             </select>

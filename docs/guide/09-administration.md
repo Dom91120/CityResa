@@ -292,7 +292,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 
 - Les boutons **Rôles** (vers 9.14) et **Nouveau compte**.
 - Un champ de recherche (nom, courriel, fonction, rôle, secteur) et, dès qu'un compte est désactivé, les onglets **Actifs** et **Inactifs**.
-- Le tableau : **Nom** (et fonction), **Rôle**, **Secteur** (Salles, Sports ou Transversal), **Service** (une pastille par service de l'agent, quand le module Processus et circuits est en service ; survolez-la pour lire à quel titre il agit ; un tiret s'il n'en a aucun), **Espaces gérés**, **Contact**, **Sécurité** (pastille **2FA** si la double authentification est activée), **Dernière connexion**. Les colonnes portant deux flèches se trient d'un clic.
+- Le tableau : **Nom** (et fonction), **Rôle**, **Secteur** (Salles, Sports ou Transversal), **Service** (une pastille par service de l'agent, quand le module Processus et circuits est en service ; survolez-la pour lire à quel titre il agit ; un tiret s'il n'en a aucun), **Espaces gérés**, **Contact**, **Sécurité** (pastille **2FA** si la double authentification est activée), **Connexion** (date de la dernière connexion). Les colonnes portant deux flèches se trient d'un clic.
 - En bout de ligne, l'icône de porte (**Espaces gérés**) pour répartir les espaces, comme dans Mon équipe (chapitre 5).
 - En bas : la pagination et le nombre de lignes par page.
 
@@ -347,7 +347,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 3. Enregistrez.
 
 *Donner à un compte des droits différents de son rôle*
-1. Dans la section **Droits**, sur la ligne du domaine, choisissez le niveau voulu dans **Ce compte** : **Aucun**, **Lecture**, **Écriture** ou **Suppression**. Vous pouvez ouvrir un domaine que le rôle ferme, ou en retirer un qu'il donne.
+1. Dans la section **Droits**, sur la ligne du domaine, choisissez le niveau voulu dans **Droit de ce compte** (la colonne **Droit du rôle**, à côté, rappelle ce que le rôle accorde) : **Aucun**, **Lecture**, **Écriture** ou **Suppression**. Vous pouvez ouvrir un domaine que le rôle ferme, ou en retirer un qu'il donne.
 2. Laissez **Comme le rôle** sur les autres domaines : ils suivront le rôle, y compris s'il change plus tard.
 3. Cliquez sur **Enregistrer les droits**. Le changement vaut dès la page suivante de l'agent, sans qu'il se reconnecte.
 4. **Revenir aux droits du rôle** efface toutes les dérogations du compte.
@@ -382,7 +382,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 - Le bouton **Nouveau rôle**.
 - Un encadré : les rôles **Administrateur** (accès total, Paramètres et Comptes compris) et **Usager** (portail) sont fixes ; un agent perd un domaine entier quand le module correspondant est désactivé.
 - Ce tableau règle les droits de tous les comptes d'un rôle. Pour un seul agent, la section **Droits** de la fiche de son compte (9.13) permet d'y déroger sans créer de rôle.
-- Une ligne par rôle (nom, puis nombre de comptes ayant ce rôle et description ; survolez la description pour la lire en entier) et une colonne par domaine : **Réservations**, **Planning**, **Sites et espaces**, **Matériel**, **Usagers**, **Messages**, **Paiements**, **Subventions**, **Mon équipe**, **Personnel de service**, **Processus et circuits**. Sur un écran étroit, faites défiler le tableau vers la droite pour voir les derniers domaines.
+- Une ligne par rôle (nom, puis nombre de comptes ayant ce rôle et description ; survolez la description pour la lire en entier) et une colonne par domaine : **Réservations**, **Planning**, **Sites et espaces**, **Matériel**, **Usagers**, **Messages**, **Paiements**, **Subventions**, **Mon équipe**, **Personnel de service**, **Processus et circuits**. Pour gagner de la place, le niveau **Suppression** y est abrégé « Suppr. » (le mot entier s'affiche au survol). Sur un écran étroit, faites défiler le tableau vers la droite pour voir les derniers domaines.
 - Pour les rôles figés, le niveau est une étiquette ; pour les autres, une liste déroulante.
 
 **Les quatre niveaux** (cumulatifs : chaque niveau comprend les précédents)
@@ -466,7 +466,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 **Ce que l'on voit**
 
 - Le bouton **Nouvelle saison**.
-- Le bloc **Saisons** : nom, dates **Du** et **Au**, nombre de périodes de vacances et de jours fériés, **État** (Active, Passée…). Sur chaque ligne : **Importer les vacances**, une étoile (**Rendre active**, absente sur la saison déjà active), le crayon et la corbeille.
+- Le bloc **Saisons** : nom, **Période** (« du 01/09/2026 au 31/08/2027 », sur deux lignes), nombre de périodes de vacances et de jours fériés, **État** (Active, Passée…). Sur chaque ligne : **Importer les vacances**, une étoile (**Rendre active**, absente sur la saison déjà active), le crayon et la corbeille.
 - Le bloc **Vacances scolaires et jours fériés** : un onglet par saison et le bouton **Ajouter une période**. Pour chaque période : **Type** (Vacances ou Férié), **Libellé**, **Dates**, nombre de **Jours**, **Origine** (« Importé · Zone C », « Calculé » ou saisi à la main), le crayon et la corbeille.
 
 **Comment faire**

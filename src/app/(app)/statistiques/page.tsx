@@ -259,8 +259,12 @@ export default async function StatistiquesPage({
             teinte={c.teinte}
             label={c.label}
             valeur={c.valeur}
-            detail={c.detail}
-            droite={c.delta !== undefined ? <Delta valeur={c.delta} /> : undefined}
+            pied={
+              <>
+                <span>{c.detail}</span>
+                {c.delta !== undefined ? <Delta valeur={c.delta} /> : null}
+              </>
+            }
           />
         ))}
       </div>
@@ -539,7 +543,10 @@ export default async function StatistiquesPage({
                 <table className="table" style={{ fontSize: ".78rem" }}>
                   <thead>
                     <tr>
-                      <th>Tranche</th>
+                      {/* 1 % : la colonne se réduit à son libellé, les jours se partagent le reste. */}
+                      <th className="text-nowrap" style={{ width: "1%" }}>
+                        Tranche
+                      </th>
                       {grille.jours.map((j) => (
                         <th key={j} className="text-center">
                           {j}
@@ -595,7 +602,14 @@ export default async function StatistiquesPage({
             </div>
             {espacesTop.length ? (
               <div className="table-responsive">
-                <table className="table table-hover">
+                {/* Largeurs fixes : un nom long se tronque au lieu de faire défiler le tableau. */}
+                <table className="table table-hover" style={{ tableLayout: "fixed" }}>
+                  <colgroup>
+                    <col />
+                    <col style={{ width: 76 }} />
+                    <col style={{ width: 72 }} />
+                    <col style={{ width: 112 }} />
+                  </colgroup>
                   <thead>
                     <tr>
                       <th>Espace</th>
@@ -608,12 +622,15 @@ export default async function StatistiquesPage({
                     {espacesTop.map((e, i) => (
                       <tr key={e.id}>
                         <td>
-                          <span className="d-flex align-items-center gap-2">
-                            <span className="text-faint tabular" style={{ width: 18 }}>
+                          <span className="d-flex align-items-center gap-2 min-w-0">
+                            <span
+                              className="text-faint tabular flex-shrink-0"
+                              style={{ width: 18 }}
+                            >
                               {i + 1}
                             </span>
                             <PastilleEspace couleur={e.couleur} />
-                            <span className="cell2">
+                            <span className="cell2" title={e.nom}>
                               <a href={`/espaces/${e.id}`} style={{ color: "var(--strong)" }}>
                                 {e.nom}
                               </a>
@@ -644,7 +661,14 @@ export default async function StatistiquesPage({
             </div>
             {orgsTop.length ? (
               <div className="table-responsive">
-                <table className="table table-hover">
+                {/* Largeurs fixes : un nom long se tronque au lieu de faire défiler le tableau. */}
+                <table className="table table-hover" style={{ tableLayout: "fixed" }}>
+                  <colgroup>
+                    <col />
+                    <col style={{ width: 72 }} />
+                    <col style={{ width: 76 }} />
+                    <col style={{ width: 112 }} />
+                  </colgroup>
                   <thead>
                     <tr>
                       <th>Organisation</th>
@@ -657,11 +681,14 @@ export default async function StatistiquesPage({
                     {orgsTop.map((o, i) => (
                       <tr key={o.id ?? "particuliers"}>
                         <td>
-                          <span className="d-flex align-items-center gap-2">
-                            <span className="text-faint tabular" style={{ width: 18 }}>
+                          <span className="d-flex align-items-center gap-2 min-w-0">
+                            <span
+                              className="text-faint tabular flex-shrink-0"
+                              style={{ width: 18 }}
+                            >
                               {i + 1}
                             </span>
-                            <span className="cell2">
+                            <span className="cell2" title={o.nom}>
                               {o.id ? (
                                 <a href={`/usagers/${o.id}`} style={{ color: "var(--strong)" }}>
                                   {o.nom}

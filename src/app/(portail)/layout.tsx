@@ -39,12 +39,19 @@ export default async function PortailLayout({ children }: { children: React.Reac
               select: { type: true },
             })
           : null,
-        prisma.reservation.count({ where: { AND: [whereUsager(usager), { status: "acceptee" }] } }),
+        // Les conventions à signer ; aucune si la collectivité ne suit pas leur signature.
+        features.signature
+          ? prisma.reservation.count({
+              where: { AND: [whereUsager(usager), { status: "acceptee" }] },
+            })
+          : 0,
       ])
     : [{}, null, 0];
   const nonLus = counts.messages ?? 0;
 
-  type Lien = { href: string; label: string; icone: string; nb?: number };
+  // `quoi` dit ce que compte la pastille (« 1 à signer ») : elle prend alors le rose du statut « Acceptée », une
+  // action étant attendue de l'usager. Sans lui, un simple nombre (messages non lus).
+  type Lien = { href: string; label: string; icone: string; nb?: number; quoi?: string };
   // « Espaces » mène au catalogue : inutile sur le catalogue lui-même pour un visiteur, dont
   // c'est la seule entrée du menu. Un usager connecté le garde (repère parmi ses pages).
   const surCatalogue = ctx.pathname === "/portail";
@@ -58,6 +65,7 @@ export default async function PortailLayout({ children }: { children: React.Reac
       label: "Mes réservations",
       icone: "clipboard-list",
       nb: aSigner,
+      quoi: "à signer",
     });
     if (features.campagnes && org)
       liens.push({ href: "/portail/mes-voeux", label: "Mes vœux", icone: "calendar-check" });
@@ -94,7 +102,16 @@ export default async function PortailLayout({ children }: { children: React.Reac
   const lienNav = (l: Lien, classes = "") => (
     <a key={l.href} href={l.href} className={`${classes}${actif(l.href) ? " active" : ""}`}>
       <Icone nom={l.icone} taille={15} /> {l.label}
-      {l.nb ? <span className="chip chip-primary ms-1">{l.nb}</span> : null}
+      {l.nb ? (
+        <span
+          className={`chip ${l.quoi ? "chip-rose" : "chip-primary"} ms-1`}
+          title={l.quoi ? `${l.nb} ${l.quoi}` : undefined}
+        >
+          {l.nb}
+          {/* Le mot s'efface quand la barre manque de place (cityresa.css). */}
+          {l.quoi ? <span className="chip-quoi"> {l.quoi}</span> : null}
+        </span>
+      ) : null}
     </a>
   );
 

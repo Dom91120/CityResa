@@ -11,6 +11,7 @@ import {
   RESERVATION_STATUS,
   type ReservationStatus,
   SUBVENTION_STATUS,
+  statutUsager,
 } from "@/lib/constantes";
 import { initiales } from "@/lib/libelles";
 
@@ -40,13 +41,25 @@ export function Chip({
   );
 }
 
-/** Le statut d'une réservation : UN mot, UNE couleur, partout. */
-export function StatutResa({ status, lg = false }: { status: string; lg?: boolean }) {
+/**
+ * Le statut d'une réservation : UN mot, UNE couleur, partout dans le back-office. Sur le
+ * portail (`usager`), deux statuts prennent le mot de l'usager (statutUsager), même couleur.
+ */
+export function StatutResa({
+  status,
+  lg = false,
+  usager,
+}: {
+  status: string;
+  lg?: boolean;
+  usager?: { signature: boolean };
+}) {
   const s = RESERVATION_STATUS[status as ReservationStatus];
   if (!s) return <Chip lg={lg}>{status}</Chip>;
+  const mot = usager ? statutUsager(status as ReservationStatus, usager.signature) : s;
   return (
-    <Chip teinte={s.teinte} lg={lg} titre={s.aide}>
-      {s.label}
+    <Chip teinte={s.teinte} lg={lg} titre={mot.aide}>
+      {mot.label}
     </Chip>
   );
 }

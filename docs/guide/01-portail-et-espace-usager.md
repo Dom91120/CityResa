@@ -161,9 +161,10 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 *Figure — « Mes réservations » de Martine Dupont : trois dossiers en cours, chacun à une étape différente.*
 
 **Ce que l'on voit**
-- Le menu de l'espace usager : **Espaces**, **Mes réservations**, **Mes vœux**, **Mes messages** et, pour une association, **Mes subventions**. À droite, le bouton à votre prénom ouvre **Mon organisation**, **Mon compte** et **Déconnexion** (sur un petit écran, tout se trouve dans le menu ☰). Le chiffre à côté de **Mes réservations** compte les conventions à signer ; celui de **Mes messages**, les messages non lus.
-- Le bouton **Nouvelle demande** et les onglets **En cours** et **Passées et archivées**, avec leur nombre de dossiers.
-- Une ligne par dossier : photo, objet, statut (Confirmée, Acceptée, À traiter…), espace, date et horaires, numéro (N° R260026) et bouton **Voir le dossier**.
+- Le menu de l'espace usager : **Espaces**, **Mes réservations**, **Mes vœux**, **Mes messages** et, pour une association, **Mes subventions**. À droite, le bouton à votre prénom ouvre **Mon organisation**, **Mon compte** et **Déconnexion** (sur un petit écran, tout se trouve dans le menu ☰). La pastille rose à côté de **Mes réservations** (« 1 à signer ») compte les conventions à signer et disparaît quand il n'y en a plus (sur une fenêtre étroite, elle se réduit au nombre) ; le chiffre à côté de **Mes messages** compte les messages non lus.
+- Le bouton **Nouvelle demande** et les onglets **En cours**, **À signer** et **Passées et archivées**, avec leur nombre de dossiers. **À signer** ne montre que les demandes acceptées dont la convention attend votre signature : son chiffre est celui de la pastille « à signer » de **Mes réservations** dans le menu, et l'onglet n'apparaît que s'il y a au moins une convention à signer.
+- Une ligne par dossier : photo, objet, statut (Confirmée, À signer, À l'étude…), espace, date et horaires, numéro (N° R260026) et bouton **Voir le dossier**.
+- Deux statuts portent ici le mot de l'usager : **À l'étude** (la Ville lit « À traiter » dans son outil) et **À signer** (« Acceptée » pour la Ville). Les autres sont les mêmes des deux côtés.
 - Sous chaque dossier, la phrase « prochaine étape » et une frise en quatre étapes : Demande, Signature, Confirmée, Terminée.
 
 **Comment faire**

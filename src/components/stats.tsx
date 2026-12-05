@@ -3,7 +3,7 @@ import { Icone, IconePastille } from "@/components/icones";
 /**
  * Une carte de synthèse : sur la première ligne l'icône, centrée sur le libellé et le chiffre,
  * puis à droite une flèche (carte cliquable) ou un indicateur d'évolution ; le détail en dessous,
- * sur toute la largeur.
+ * sur toute la largeur ; un pied facultatif, sous un filet, calé en bas de la carte.
  */
 export function CarteStat({
   href,
@@ -13,6 +13,7 @@ export function CarteStat({
   valeur,
   detail,
   droite,
+  pied,
 }: {
   href?: string;
   icone: string;
@@ -21,6 +22,8 @@ export function CarteStat({
   valeur: React.ReactNode;
   detail?: React.ReactNode;
   droite?: React.ReactNode;
+  /** Pied de carte sous un filet : à gauche ce que le chiffre compte, à droite son évolution. */
+  pied?: React.ReactNode;
 }) {
   const corps = (
     <>
@@ -35,6 +38,7 @@ export function CarteStat({
         </span>
       </div>
       {detail ? <div className="stat-detail text-muted small">{detail}</div> : null}
+      {pied ? <div className="stat-pied">{pied}</div> : null}
     </>
   );
   return href ? (

@@ -241,9 +241,9 @@ le compte en place et connectez l'autre.
     à la section **Droits**.
 
     ✔ **Résultat attendu** : onze domaines, avec pour chacun le niveau du rôle Agent ; dans la
-    colonne **Ce compte**, tous les menus sont sur **Comme le rôle**.
+    colonne **Droit de ce compte**, tous les menus sont sur **Comme le rôle**.
 
-30. Sur la ligne **Paiements**, choisissez **Aucun** dans le menu **Ce compte**. Sur la ligne
+30. Sur la ligne **Paiements**, choisissez **Aucun** dans le menu **Droit de ce compte**. Sur la ligne
     **Mon équipe**, choisissez **Lecture**. Cliquez sur **Enregistrer les droits**.
 
     ✔ **Résultat attendu** : le message « Droits de Nadia Lefèvre enregistrés : 2 domaines
