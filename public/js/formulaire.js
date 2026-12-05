@@ -41,11 +41,17 @@
                 if (d.devis) {
                     html += '<table class="montants w-100"><tbody>';
                     d.devis.lignes.forEach(function (l) {
-                        html += '<tr><td>' + l.libelle + '</td><td class="text-end">' + euros(l.montant) + '</td></tr>';
+                        // Même règle que intituleLigne (src/lib/tarification.ts) : la quantité devant ce qui se compte,
+                        // dès 1 (« 6 × Chaises pliantes »), les heures derrière une option à l'heure (« Régisseur · 5,5 h »).
+                        var q = String(l.quantite).replace('.', ',');
+                        var intitule = l.parUnite ? q + ' × ' + l.libelle : (l.type === 'option' && l.quantite > 1 ? l.libelle + ' · ' + q + ' h' : l.libelle);
+                        html += '<tr><td>' + intitule + '</td><td class="text-end">' + euros(l.montant) + '</td></tr>';
                     });
                     if (!d.devis.lignes.length) html += '<tr><td class="text-muted">Aucune redevance</td><td></td></tr>';
                     if (d.devis.tva) html += '<tr><td>TVA</td><td class="text-end">' + euros(d.devis.tva) + '</td></tr>';
                     html += '<tr class="total"><td>Total' + (d.devis.tva ? ' TTC' : '') + '</td><td class="text-end">' + (d.devis.gratuit ? 'Gratuit' : euros(d.devis.ttc)) + '</td></tr>';
+                    // Comme sur la fiche du dossier : l'acompte demandé à la signature, sous le total.
+                    if (d.devis.acompte && !d.devis.gratuit) html += '<tr><td class="text-muted">dont acompte à la signature</td><td class="text-end text-muted">' + euros(d.devis.acompte) + '</td></tr>';
                     if (d.devis.caution) html += '<tr><td class="text-muted">Caution</td><td class="text-end text-muted">' + euros(d.devis.caution) + '</td></tr>';
                     if (d.nbCreneaux > 1) html += '<tr><td class="text-muted" colspan="2">' + d.nbCreneaux + ' créneaux' + (d.recurrence ? ' · ' + d.recurrence : '') + '</td></tr>';
                     html += '</tbody></table>';

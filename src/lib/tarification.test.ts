@@ -7,6 +7,7 @@ import {
   type EntreeDevis,
   grilleEnVigueur,
   grillePour,
+  intituleLigne,
   type LigneTarif,
   prixCreneau,
   tarifMateriel,
@@ -221,7 +222,19 @@ describe("calculerDevis — options et matériel", () => {
     expect(d.lignes.filter((l) => l.type === "option")).toEqual([
       { libelle: "Ménage", quantite: 1, unitaire: 80, montant: 80, type: "option" },
       { libelle: "Régisseur", quantite: 5.5, unitaire: 35, montant: 192.5, type: "option" },
-      { libelle: "Tables", quantite: 10, unitaire: 1.5, montant: 15, type: "option" },
+      {
+        libelle: "Tables",
+        quantite: 10,
+        unitaire: 1.5,
+        montant: 15,
+        type: "option",
+        parUnite: true,
+      },
+    ]);
+    expect(d.lignes.filter((l) => l.type === "option").map(intituleLigne)).toEqual([
+      "Ménage",
+      "Régisseur · 5,5 h",
+      "10 × Tables",
     ]);
     expect(d.options).toBe(287.5);
   });
@@ -251,6 +264,14 @@ describe("calculerDevis — options et matériel", () => {
       50, 50, 180, 40, 0,
     ]);
     expect(d.materiel).toBe(320);
+    // La quantité devant le matériel, même à l'unité.
+    expect(d.lignes.filter((l) => l.type === "materiel").map(intituleLigne)).toEqual([
+      "100 × Chaises",
+      "1 × Vidéoprojecteur",
+      "2 × Barnum",
+      "2 × Sono",
+      "20 × Grilles",
+    ]);
   });
 });
 

@@ -27,7 +27,23 @@ export type Ligne = {
   unitaire: number;
   montant: number;
   type: "espace" | "option" | "materiel" | "caution";
+  /** Ligne comptée en unités (tout matériel, option « par unité ») : sa quantité s'affiche, même 1. */
+  parUnite?: true;
 };
+
+/**
+ * L'intitulé d'une ligne pour un devis à deux colonnes (portail, devis en direct) : la quantité
+ * devant ce qui se compte (« 6 × Chaises pliantes », dès 1), les heures derrière une option à
+ * l'heure (« Régisseur · 5,5 h »). public/js/formulaire.js applique la même règle.
+ */
+export function intituleLigne(
+  l: Pick<Ligne, "libelle" | "quantite" | "type" | "parUnite">,
+): string {
+  const q = String(l.quantite).replace(".", ",");
+  if (l.parUnite) return `${q} × ${l.libelle}`;
+  if (l.type === "option" && l.quantite > 1) return `${l.libelle} · ${q} h`;
+  return l.libelle;
+}
 
 export type Devis = {
   lignes: Ligne[];
@@ -226,6 +242,7 @@ export function calculerDevis(e: EntreeDevis): Devis {
       unitaire: o.montant,
       montant: arrondi(m),
       type: "option",
+      ...(o.unite === "unite" ? { parUnite: true as const } : {}),
     });
     options += m;
   }
@@ -243,6 +260,7 @@ export function calculerDevis(e: EntreeDevis): Devis {
       unitaire: m.montant,
       montant: arrondi(montant),
       type: "materiel",
+      parUnite: true,
     });
     materiel += montant;
   }

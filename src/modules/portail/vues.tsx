@@ -18,7 +18,7 @@ import {
   pluriel,
 } from "@/lib/libelles";
 import type { Devis } from "@/lib/tarification";
-import { aPartirDe } from "@/lib/tarification";
+import { aPartirDe, intituleLigne } from "@/lib/tarification";
 import type { EspacePortail, MoisDispo } from "@/modules/portail/catalogue";
 import { libelleReserveA, photoPrincipale, profilAutorise } from "@/modules/portail/catalogue";
 import { type Etape, prochaineEtape, type ReservationUsager } from "@/modules/portail/suivi";
@@ -521,12 +521,7 @@ export function Montants({ devis, gratuit }: { devis: Devis; gratuit: boolean })
       <tbody>
         {devis.lignes.map((l, i) => (
           <tr key={i}>
-            <td>
-              {l.libelle}
-              {l.quantite > 1 && l.type !== "espace" ? (
-                <span className="text-muted"> × {l.quantite}</span>
-              ) : null}
-            </td>
+            <td>{intituleLigne(l)}</td>
             <td className="text-end">{montant(l.montant)}</td>
           </tr>
         ))}
