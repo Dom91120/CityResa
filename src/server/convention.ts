@@ -9,11 +9,19 @@ import { ORGANISATION_TYPES, TARIF_UNITES } from "@/lib/constantes";
 import { nomRepresentant, qualiteRepresentant } from "@/lib/dossier-usager";
 import { dateCourte, dateHeure, montant, plage } from "@/lib/libelles";
 import { lignesSignataire, signataireEnLigne } from "@/lib/services";
+import {
+  bandeauActe,
+  documentActe,
+  enteteActe,
+  MARGES_ACTE,
+  signaturesActe,
+  va,
+} from "@/server/acte-pdf";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { enregistrerPdf } from "@/server/documents";
 import { escapeHtml } from "@/server/email-templates";
-import { CSS_EDITION, htmlVersPdf } from "@/server/pdf";
+import { htmlVersPdf } from "@/server/pdf";
 import { chargerReservation, deviser, type ReservationComplete } from "@/server/reservations";
 import { signataireDossier } from "@/server/services";
 
@@ -56,60 +64,75 @@ export async function htmlConvention(r: ReservationComplete): Promise<string> {
     r.organisation?.profilId ? t.profilId === r.organisation.profilId : t.profilId === null,
   );
   const signature = r.signedAt
-    ? `<div class="signature"><strong>L'occupant</strong><br><span class="cachet">Signé électroniquement</span><br><small>par ${p(r.signerName)} le ${dateHeure(r.signedAt)}${r.signerIp ? ` (IP ${p(r.signerIp)})` : ""}</small></div>`
-    : `<div class="signature"><strong>L'occupant</strong><br><small class="muted">Signature électronique en attente</small></div>`;
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS_EDITION}</style></head><body>
-<div class="entete"><div>${cfg.COLLECTIVITE_LOGO ? `<img class="logo" src="${cfg.COLLECTIVITE_LOGO}" alt="">` : ""}<div class="coll">${p(cfg.COLLECTIVITE_NOM)}</div><div class="muted">${p(cfg.COLLECTIVITE_ADRESSE)}</div>${cfg.COLLECTIVITE_EMAIL ? `<div class="muted">${p(cfg.COLLECTIVITE_EMAIL)}${cfg.COLLECTIVITE_TELEPHONE ? ` · ${p(cfg.COLLECTIVITE_TELEPHONE)}` : ""}</div>` : ""}</div>
-<div class="doc"><strong>Convention de mise à disposition</strong><br>N° ${p(r.numero)}<br>Éditée le ${dateCourte(new Date())}</div></div>
-<h1>Convention de mise à disposition</h1>
-<p class="muted">${p(r.espace.name)} · ${p(r.espace.site.name)}</p>
+    ? `<span class="signe">Signé électroniquement</span><br><span class="petit">par ${va(r.signerName)} le ${va(dateHeure(r.signedAt))}${r.signerIp ? ` (IP ${p(r.signerIp)})` : ""}</span>`
+    : `<span class="petit i">Signature électronique en attente</span>`;
+  // Un site d'un seul espace porte souvent le même nom que lui : on ne l'écrit qu'une fois.
+  const memeNom = r.espace.name.trim() === r.espace.site.name.trim();
+  const lieu = [
+    r.espace.site.address,
+    [r.espace.site.postalCode, r.espace.site.city].filter(Boolean).join(" "),
+  ]
+    .filter(Boolean)
+    .join(", ");
+  return documentActe(`${enteteActe({
+    collectivite: cfg.COLLECTIVITE_NOM,
+    logo: cfg.COLLECTIVITE_LOGO,
+    titre: ["Convention", "de mise", "à disposition"],
+    references: [
+      ["Numéro de dossier", r.numero],
+      ["Éditée le", dateCourte(new Date())],
+      ...(r.service ? ([["Service", r.service.name]] as [string, string][]) : []),
+    ],
+    cartoucheHaut: `Convention de mise à disposition d'un espace municipal<br><br><span style="text-decoration:underline">${p(r.espace.name).toUpperCase()}</span>${memeNom ? "" : `<br>${p(r.espace.site.name)}`}`,
+    cartoucheBas: p(r.title),
+  })}
 
-<h2>Entre</h2>
-<p><strong>${p(cfg.COLLECTIVITE_NOM)}</strong>, représentée par ${p(signataireEnLigne(signataire))}, ci-après « la collectivité »,</p>
-<p>et <strong>${occupant}</strong>${adresse ? `, ${p(adresse)}` : ""}${r.user?.email ? ` (${p(r.user.email)})` : ""}, ci-après « l'occupant ».</p>
+${bandeauActe(1, "Les parties")}
+<p class="st" style="margin-top:0">Entre</p>
+<p class="ligne"><strong>${p(cfg.COLLECTIVITE_NOM)}</strong>${cfg.COLLECTIVITE_ADRESSE ? `, ${p(cfg.COLLECTIVITE_ADRESSE)}` : ""}, représentée par ${p(signataireEnLigne(signataire))}, ci-après « la collectivité »,</p>
+<p class="st">Et</p>
+<p class="ligne"><span class="v"><strong>${occupant}</strong>${adresse ? `, ${p(adresse)}` : ""}${r.user?.email ? ` (${p(r.user.email)})` : ""}</span>, ci-après « l'occupant ».</p>
+${r.service ? `<p class="petit">Dossier suivi par : ${p(r.service.name)}${r.service.email || r.service.phone ? ` (${p([r.service.email, r.service.phone].filter(Boolean).join(" · "))})` : ""}.</p>` : ""}
 
-${r.service ? `<p class="muted">Dossier suivi par : <strong>${p(r.service.name)}</strong>${r.service.email || r.service.phone ? ` (${p([r.service.email, r.service.phone].filter(Boolean).join(" · "))})` : ""}.</p>` : ""}
-
-<h2>Objet</h2>
-<div class="grille">
-<div><span class="muted">Espace</span><br><strong>${p(r.espace.name)}</strong>, ${p(r.espace.site.name)}${r.espace.site.address ? `<br>${p(r.espace.site.address)}, ${p(r.espace.site.postalCode)} ${p(r.espace.site.city)}` : ""}</div>
-<div><span class="muted">Événement</span><br><strong>${p(r.title)}</strong>${r.nature ? `<br>${p(r.nature.label)}` : ""}${r.participants ? `<br>${r.participants} participant(s) attendu(s)` : ""}</div>
-</div>
-<h3>Créneaux (${creneaux.length})</h3>
-<table><thead><tr><th>Date et horaires</th><th class="num">Durée</th></tr></thead><tbody>
-${creneaux.map((c) => `<tr><td>${plage(c.startAt, c.endAt)}</td><td class="num">${Math.round(((c.endAt.getTime() - c.startAt.getTime()) / 36e5) * 10) / 10} h</td></tr>`).join("")}
+${bandeauActe(2, "Objet de la mise à disposition")}
+<table><tbody>
+<tr><td class="lib">Espace :</td><td>${va(r.espace.name)}${memeNom ? "" : `, ${va(r.espace.site.name)}`}${lieu ? `<br>${va(lieu)}` : ""}</td></tr>
+<tr><td class="lib">Événement :</td><td>${va(r.title)}${r.nature ? `<br>${va(r.nature.label)}` : ""}</td></tr>
+${r.participants ? `<tr><td class="lib">Participants attendus :</td><td>${va(String(r.participants))}</td></tr>` : ""}
+</tbody></table>
+<p class="st">Créneaux (${creneaux.length})</p>
+<table><thead><tr><th>Date et horaires</th><th class="num" style="width:18%">Durée</th></tr></thead><tbody>
+${creneaux.map((c) => `<tr><td>${va(plage(c.startAt, c.endAt))}</td><td class="num"><span class="v">${(Math.round(((c.endAt.getTime() - c.startAt.getTime()) / 36e5) * 10) / 10).toLocaleString("fr-FR")} h</span></td></tr>`).join("")}
 </tbody></table>
 
-<h2>Conditions financières</h2>
-${r.gratuit ? `<p><strong>Mise à disposition à titre gracieux.</strong>${r.gratuitMotif ? ` Fondement : ${p(r.gratuitMotif)}.` : ""}</p>` : ""}
-<table><thead><tr><th>Désignation</th><th class="num">Qté</th><th class="num">Prix unitaire</th><th class="num">Montant</th></tr></thead><tbody>
-${devis.lignes.map((l) => `<tr><td>${p(l.libelle)}</td><td class="num">${l.quantite}</td><td class="num">${montant(l.unitaire)}</td><td class="num">${montant(l.montant)}</td></tr>`).join("")}
-${devis.lignes.length ? "" : `<tr><td colspan="4" class="muted">Aucune redevance.</td></tr>`}
-<tr><td colspan="3" class="num">Total HT</td><td class="num">${montant(devis.ht)}</td></tr>
-${devis.tva ? `<tr><td colspan="3" class="num">TVA (${cfg.TVA_TAUX} %)</td><td class="num">${montant(devis.tva)}</td></tr>` : ""}
-<tr class="total"><td colspan="3" class="num">Total TTC</td><td class="num">${montant(devis.ttc)}</td></tr>
-${devis.acompte ? `<tr><td colspan="3" class="num">dont acompte à la confirmation</td><td class="num">${montant(devis.acompte)}</td></tr>` : ""}
-${devis.caution ? `<tr><td colspan="3" class="num">Caution (restituée après état des lieux)</td><td class="num">${montant(devis.caution)}</td></tr>` : ""}
+${bandeauActe(3, "Conditions financières")}
+${r.gratuit ? `<p><strong>Mise à disposition à titre gracieux.</strong>${r.gratuitMotif ? ` Fondement : ${va(r.gratuitMotif)}.` : ""}</p>` : ""}
+<table class="entier"><thead><tr><th>Désignation</th><th class="num" style="width:9%">Qté</th><th class="num" style="width:18%">Prix unitaire</th><th class="num" style="width:18%">Montant</th></tr></thead><tbody>
+${devis.lignes.map((l) => `<tr><td>${va(l.libelle)}</td><td class="num">${va(String(l.quantite))}</td><td class="num">${va(montant(l.unitaire))}</td><td class="num">${va(montant(l.montant))}</td></tr>`).join("")}
+${devis.lignes.length ? "" : `<tr><td colspan="4" class="i">Aucune redevance.</td></tr>`}
+<tr><td colspan="3" class="num">Total HT</td><td class="num">${va(montant(devis.ht))}</td></tr>
+${devis.tva ? `<tr><td colspan="3" class="num">TVA (${cfg.TVA_TAUX} %)</td><td class="num">${va(montant(devis.tva))}</td></tr>` : ""}
+<tr class="total"><td colspan="3" class="num">Total TTC</td><td class="num">${va(montant(devis.ttc))}</td></tr>
+${devis.acompte ? `<tr><td colspan="3" class="num">dont acompte à la confirmation</td><td class="num">${va(montant(devis.acompte))}</td></tr>` : ""}
+${devis.caution ? `<tr><td colspan="3" class="num">Caution (restituée après état des lieux)</td><td class="num">${va(montant(devis.caution))}</td></tr>` : ""}
 </tbody></table>
-${grille.length ? `<p class="muted" style="margin-top:6px;font-size:9.5pt">Grille appliquée${r.organisation?.profil ? ` (${p(r.organisation.profil.label)})` : ""} : ${grille.map((t) => `${TARIF_UNITES[t.unite] ?? t.unite} ${montant(t.montant)}`).join(" · ")}</p>` : ""}
+${grille.length ? `<p class="petit">Grille appliquée${r.organisation?.profil ? ` (${p(r.organisation.profil.label)})` : ""} : ${grille.map((t) => `${TARIF_UNITES[t.unite] ?? t.unite} ${montant(t.montant)}`).join(" · ")}</p>` : ""}
 
-<h2>Conditions de mise à disposition</h2>
-<div class="pre">${p(cfg.CONVENTION_TEXTE)}</div>
-${r.espace.rules ? `<h3>Règlement propre à l'espace</h3><div class="pre">${p(r.espace.rules)}</div>` : ""}
-${r.espace.instructions ? `<h3>Consignes d'accès</h3><div class="pre">${p(r.espace.instructions)}</div>` : ""}
+${bandeauActe(4, "Conditions de mise à disposition")}
+<div class="pre justifie">${p(cfg.CONVENTION_TEXTE)}</div>
+${r.espace.rules ? `<p class="st">Règlement propre à l'espace</p><div class="pre justifie">${p(r.espace.rules)}</div>` : ""}
+${r.espace.instructions ? `<p class="st">Consignes d'accès</p><div class="pre justifie">${p(r.espace.instructions)}</div>` : ""}
 
-<div class="signatures">
-<div class="signature"><strong>Pour la collectivité</strong><br>${lignesSignataire(signataire).map(p).join("<br>")}<br><small class="muted">Accepté le ${r.decisionAt ? dateCourte(r.decisionAt) : dateCourte(new Date())}${r.decisionBy ? ` par ${p(r.decisionBy)}` : ""}</small></div>
-${signature}
-</div>
-<div class="pied">${p(cfg.COLLECTIVITE_NOM)} · Convention ${p(r.numero)} · CityRésa</div>
-</body></html>`;
+${signaturesActe(
+  `${lignesSignataire(signataire).map(p).join("<br>")}<br><span class="petit">Accepté le ${r.decisionAt ? dateCourte(r.decisionAt) : dateCourte(new Date())}${r.decisionBy ? ` par ${p(r.decisionBy)}` : ""}</span>`,
+  signature,
+)}`);
 }
 
 /** Génère (ou régénère) le PDF de la convention et l'accroche au dossier. */
 export async function genererConvention(r: ReservationComplete, acteur: string): Promise<number> {
   const html = await htmlConvention(r);
-  const pdf = await htmlVersPdf(html);
+  const pdf = await htmlVersPdf(html, MARGES_ACTE, { numeroPages: true });
   if (r.conventionDocumentId) {
     await prisma.document.delete({ where: { id: r.conventionDocumentId } }).catch(() => {});
   }
@@ -136,5 +159,5 @@ export async function genererConvention(r: ReservationComplete, acteur: string):
 export async function pdfConvention(id: number): Promise<Buffer | null> {
   const r = await chargerReservation(id);
   if (!r) return null;
-  return htmlVersPdf(await htmlConvention(r));
+  return htmlVersPdf(await htmlConvention(r), MARGES_ACTE, { numeroPages: true });
 }

@@ -11,6 +11,14 @@ import { ORGANISATION_TYPES } from "@/lib/constantes";
 import { nomRepresentant, qualiteRepresentant } from "@/lib/dossier-usager";
 import { dateCourte, dateHeure, montant, plage } from "@/lib/libelles";
 import { lignesSignataire, signataireEnLigne } from "@/lib/services";
+import {
+  bandeauActe,
+  documentActe,
+  enteteActe,
+  MARGES_ACTE,
+  signaturesActe,
+  va,
+} from "@/server/acte-pdf";
 import { auditRecord } from "@/server/audit";
 import { getSettings } from "@/server/config-store";
 import { codeNumerique, hmacSign, timingSafeEqualStr } from "@/server/crypto";
@@ -21,7 +29,7 @@ import { UserFacingError } from "@/server/errors";
 import { enabledIn, signatureEnLigneIn } from "@/server/features";
 import { type Attachment, envoyerDepuisModele } from "@/server/mailer";
 import { notifierAgents } from "@/server/notifications";
-import { CSS_EDITION, htmlVersPdf } from "@/server/pdf";
+import { htmlVersPdf } from "@/server/pdf";
 import {
   chargerReservation,
   courrielUsager,
@@ -71,43 +79,49 @@ export async function htmlAvenant(r: ReservationComplete, a: Avenant): Promise<s
     .split(" ; ")
     .filter(Boolean);
   const signature = a.signedAt
-    ? `<div class="signature"><strong>L'occupant</strong><br><span class="cachet">Signé électroniquement</span><br><small>par ${p(a.signerName)} le ${dateHeure(a.signedAt)}${a.signerIp ? ` (IP ${p(a.signerIp)})` : ""}</small></div>`
-    : `<div class="signature"><strong>L'occupant</strong><br><small class="muted">Signature en attente</small></div>`;
-  const titre = `Avenant ${libelleAvenant(a)} à la convention de mise à disposition`;
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS_EDITION}</style></head><body>
-<div class="entete"><div>${cfg.COLLECTIVITE_LOGO ? `<img class="logo" src="${cfg.COLLECTIVITE_LOGO}" alt="">` : ""}<div class="coll">${p(cfg.COLLECTIVITE_NOM)}</div><div class="muted">${p(cfg.COLLECTIVITE_ADRESSE)}</div></div>
-<div class="doc"><strong>Avenant ${libelleAvenant(a)}</strong><br>Convention N° ${p(r.numero)}<br>Édité le ${dateCourte(a.createdAt)}</div></div>
-<h1>${titre}</h1>
-<p class="muted">${p(r.espace.name)} · ${p(r.espace.site.name)} · convention N° ${p(r.numero)}${r.signedAt ? ` signée le ${dateCourte(r.signedAt)}${r.signerName ? ` par ${p(r.signerName)}` : ""}` : ""}</p>
+    ? `<span class="signe">Signé électroniquement</span><br><span class="petit">par ${va(a.signerName)} le ${va(dateHeure(a.signedAt))}${a.signerIp ? ` (IP ${p(a.signerIp)})` : ""}</span>`
+    : `<span class="petit i">Signature en attente</span>`;
+  return documentActe(`${enteteActe({
+    collectivite: cfg.COLLECTIVITE_NOM,
+    logo: cfg.COLLECTIVITE_LOGO,
+    titre: [`Avenant ${libelleAvenant(a)}`, "à la convention"],
+    references: [
+      ["Numéro de dossier", r.numero],
+      ["Avenant", libelleAvenant(a)],
+      ["Édité le", dateCourte(a.createdAt)],
+    ],
+    cartoucheHaut: `Avenant ${libelleAvenant(a)} à la convention de mise à disposition N° ${p(r.numero)}${r.signedAt ? `<br><span style="font-weight:400">signée le ${dateCourte(r.signedAt)}${r.signerName ? ` par ${p(r.signerName)}` : ""}</span>` : ""}<br><br><span style="text-decoration:underline">${p(r.espace.name).toUpperCase()}</span>${r.espace.name.trim() === r.espace.site.name.trim() ? "" : `<br>${p(r.espace.site.name)}`}`,
+    cartoucheBas: p(r.title),
+  })}
 
-<h2>Entre</h2>
-<p><strong>${p(cfg.COLLECTIVITE_NOM)}</strong>, représentée par ${p(signataireEnLigne(signataire))}, ci-après « la collectivité »,</p>
-<p>et <strong>${occupant}</strong>, ci-après « l'occupant », parties à la convention N° ${p(r.numero)} relative à « ${p(r.title)} ».</p>
+${bandeauActe(1, "Les parties")}
+<p class="st" style="margin-top:0">Entre</p>
+<p class="ligne"><strong>${p(cfg.COLLECTIVITE_NOM)}</strong>, représentée par ${p(signataireEnLigne(signataire))}, ci-après « la collectivité »,</p>
+<p class="st">Et</p>
+<p class="ligne"><span class="v"><strong>${occupant}</strong></span>, ci-après « l'occupant », parties à la convention N° ${va(r.numero)} relative à « ${va(r.title)} ».</p>
 
-<h2>Article 1 — Objet</h2>
+${bandeauActe(2, "Objet de l'avenant")}
 <p>Les parties conviennent de modifier les créneaux de mise à disposition comme suit :</p>
-<ul>${lignesObjet.map((l) => `<li>${p(l)}</li>`).join("")}</ul>
+<ul>${lignesObjet.map((l) => `<li>${va(l)}</li>`).join("")}</ul>
 
-<h2>Article 2 — Créneaux après avenant (${creneaux.length})</h2>
-<table><thead><tr><th>Date et horaires</th><th class="num">Durée</th></tr></thead><tbody>
-${creneaux.map((c) => `<tr><td>${plage(c.startAt, c.endAt)}</td><td class="num">${Math.round(((c.endAt.getTime() - c.startAt.getTime()) / 36e5) * 10) / 10} h</td></tr>`).join("")}
+${bandeauActe(3, `Créneaux après avenant (${creneaux.length})`)}
+<table><thead><tr><th>Date et horaires</th><th class="num" style="width:18%">Durée</th></tr></thead><tbody>
+${creneaux.map((c) => `<tr><td>${va(plage(c.startAt, c.endAt))}</td><td class="num"><span class="v">${(Math.round(((c.endAt.getTime() - c.startAt.getTime()) / 36e5) * 10) / 10).toLocaleString("fr-FR")} h</span></td></tr>`).join("")}
 </tbody></table>
 
-<h2>Article 3 — Conditions financières</h2>
-<p>${r.gratuit ? "La mise à disposition demeure consentie à titre gracieux." : `La redevance est portée à <strong>${montant(devis.ttc)} TTC</strong>${devis.acompte ? ` (dont acompte ${montant(devis.acompte)})` : ""}, selon la grille appliquée à la convention.`}</p>
+${bandeauActe(4, "Conditions financières")}
+<p>${r.gratuit ? "La mise à disposition demeure consentie à titre gracieux." : `La redevance est portée à <strong>${va(`${montant(devis.ttc)} TTC`)}</strong>${devis.acompte ? ` (dont acompte ${va(montant(devis.acompte))})` : ""}, selon la grille appliquée à la convention.`}</p>
 <p>Les autres clauses de la convention demeurent inchangées.</p>
 
-<div class="signatures">
-<div class="signature"><strong>Pour la collectivité</strong><br>${lignesSignataire(signataire).map(p).join("<br>")}<br><small class="muted">Édité le ${dateCourte(a.createdAt)}${a.createdBy ? ` par ${p(a.createdBy)}` : ""}</small></div>
-${signature}
-</div>
-<div class="pied">${p(cfg.COLLECTIVITE_NOM)} · Avenant ${libelleAvenant(a)} · Convention ${p(r.numero)} · CityRésa</div>
-</body></html>`;
+${signaturesActe(
+  `${lignesSignataire(signataire).map(p).join("<br>")}<br><span class="petit">Édité le ${dateCourte(a.createdAt)}${a.createdBy ? ` par ${p(a.createdBy)}` : ""}</span>`,
+  signature,
+)}`);
 }
 
 /** (Re)produit le PDF de l'avenant et le remplace dans les pièces du dossier. */
 async function ecrirePdfAvenant(r: ReservationComplete, a: Avenant): Promise<number> {
-  const pdf = await htmlVersPdf(await htmlAvenant(r, a));
+  const pdf = await htmlVersPdf(await htmlAvenant(r, a), MARGES_ACTE, { numeroPages: true });
   if (a.documentId) await prisma.document.delete({ where: { id: a.documentId } }).catch(() => {});
   const doc = await enregistrerPdf(
     "reservation",
