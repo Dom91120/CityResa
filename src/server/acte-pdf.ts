@@ -39,6 +39,11 @@ function logoParDefaut(): string | null {
   return logoVille;
 }
 
+/** Le logo d'une édition : celui de Paramètres, à défaut celui de la Ville. */
+export function logoEdition(logo: string | null | undefined): string | null {
+  return logo || logoParDefaut();
+}
+
 export const CSS_ACTE = `
 * { box-sizing: border-box; }
 body { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 11pt; color: #000; line-height: 1.2; margin: 0; }
@@ -113,20 +118,25 @@ export function enteteActe(a: {
   titre: string[];
   /** Les lignes du cadre : libellé et valeur (non échappée). */
   references: [string, string][];
+  /** Remplace le cadre des références (le QR code d'une feuille de salle). */
+  droite?: string;
   cartoucheHaut: string;
   cartoucheBas: string;
 }): string {
-  const logo = a.logo || logoParDefaut();
+  const logo = logoEdition(a.logo);
   return `<div class="tete">
 <div class="marque">${logo ? `<img src="${logo}" alt="${pa(a.collectivite)}">` : `<div class="nom">${pa(a.collectivite)}</div>`}<h1>${a.titre.map(pa).join("<br>")}</h1></div>
-<div class="cadre"><div class="t">Références</div>${a.references.map(([l, x]) => `${pa(l)} : ${va(x)}`).join("<br>")}</div>
+${a.droite ?? `<div class="cadre"><div class="t">Références</div>${a.references.map(([l, x]) => `${pa(l)} : ${va(x)}`).join("<br>")}</div>`}
 </div>
 <div class="cartouche"><div class="haut">${a.cartoucheHaut}</div><div class="bas">${a.cartoucheBas}</div></div>`;
 }
 
-/** Le document complet d'un acte ; `serre` resserre les espacements d'une pièce d'une page. */
-export function documentActe(corps: string, serre = false): string {
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS_ACTE}</style></head><body><div class="corps${serre ? " serre" : ""}">
+/**
+ * Le document complet d'un acte ; `serre` resserre les espacements d'une pièce d'une page, `css`
+ * ajoute les règles propres à une édition.
+ */
+export function documentActe(corps: string, serre = false, css = ""): string {
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS_ACTE}${css}</style></head><body><div class="corps${serre ? " serre" : ""}">
 ${corps}
 </div></body></html>`;
 }
