@@ -162,6 +162,12 @@ export default async function ModeleCourrielPage({ params }: { params: Promise<{
               <div className="courriel-cadre">
                 <div className="courriel-carte">
                   <div className="courriel-bandeau">
+                    {/* Comme à l'envoi : le logo sur une pastille blanche, devant le nom. */}
+                    {cfg.COLLECTIVITE_LOGO ? (
+                      <span className="courriel-logo">
+                        <img src="/logo" alt="" />
+                      </span>
+                    ) : null}
                     {cfg.COLLECTIVITE_NOM} · Réservation d'espaces
                   </div>
                   <div

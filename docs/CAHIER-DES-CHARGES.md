@@ -479,7 +479,7 @@ disposition gracieuses accordées aux associations, top organisations ; export *
 ### Administration
 
 - **Paramètres** : identité de la collectivité (nom, adresse, signataire, logo ou blason
-  affiché dans l'application et en en-tête des conventions et factures), couleur, textes du
+  affiché dans l'application et en en-tête des conventions et factures, dans le bandeau des courriels), couleur, textes du
   portail, SMTP, SMS, modules (portail, inscription, paiements, signature, matériel,
   subventions, documents, campagnes, personnel de service), TVA, pourcentage d'acompte,
   rappels, relances, archivage, délai

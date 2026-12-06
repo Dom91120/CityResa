@@ -9,6 +9,7 @@ import { type AppSettings, getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { EMAIL_TEMPLATE_SEEDS, escapeHtml, rendre, versTexte } from "@/server/email-templates";
 import { journal } from "@/server/log";
+import { decoderLogo } from "@/server/logo";
 
 export type Attachment = { filename: string; content: Buffer; contentType?: string };
 
@@ -22,13 +23,24 @@ export type Courriel = {
   attachments?: Attachment[];
 };
 
-/** Habillage commun : en-tête à la couleur de la collectivité, pied de page. */
-export function habiller(cfg: AppSettings, corps: string): string {
+/** L'identifiant du logo joint au courriel : l'en-tête l'affiche par « cid: », sans appel extérieur. */
+const CID_LOGO = "logo-collectivite";
+
+/**
+ * Habillage commun : en-tête à la couleur de la collectivité, pied de page. `logo` est l'adresse de
+ * l'image du logo (« cid:… » à l'envoi) ; elle se pose sur une pastille blanche, pour rester
+ * lisible quelle que soit la couleur du bandeau.
+ */
+export function habiller(cfg: AppSettings, corps: string, logo?: string | null): string {
   const couleur = cfg.UI_PRIMARY_COLOR || "#006e46";
+  const titre = `${escapeHtml(cfg.COLLECTIVITE_NOM)} · Réservation d'espaces`;
+  const bandeau = logo
+    ? `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#fff;border-radius:10px;padding:3px;line-height:0"><img src="${logo}" alt="" height="46" style="display:block;height:46px;width:auto;max-width:110px;border:0"></td><td style="padding-left:14px;color:#fff;font-size:18px;font-weight:600">${titre}</td></tr></table>`
+    : titre;
   return `<!doctype html><html lang="fr"><body style="margin:0;background:#f6f6f8;font-family:Poppins,Segoe UI,Arial,sans-serif;color:#1f2937">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06)">
-<tr><td style="background:${couleur};color:#fff;padding:18px 24px;font-size:18px;font-weight:600">${escapeHtml(cfg.COLLECTIVITE_NOM)} · Réservation d'espaces</td></tr>
+<tr><td style="background:${couleur};color:#fff;padding:${logo ? "14px" : "18px"} 24px;font-size:18px;font-weight:600">${bandeau}</td></tr>
 <tr><td style="padding:24px;font-size:15px;line-height:1.55">${corps}</td></tr>
 <tr><td style="padding:14px 24px;background:#fafafa;color:#6b7280;font-size:12px">${escapeHtml(cfg.COLLECTIVITE_NOM)}${cfg.COLLECTIVITE_ADRESSE ? ` · ${escapeHtml(cfg.COLLECTIVITE_ADRESSE)}` : ""}${cfg.COLLECTIVITE_EMAIL ? ` · ${escapeHtml(cfg.COLLECTIVITE_EMAIL)}` : ""}</td></tr>
 </table></td></tr></table></body></html>`;
@@ -73,7 +85,9 @@ export async function envoyerMail(c: Courriel): Promise<boolean> {
   const cfg = await getSettings();
   const to = Array.isArray(c.to) ? c.to.filter(Boolean) : [c.to].filter(Boolean);
   if (!to.length) return false;
-  const html = habiller(cfg, c.html);
+  // Le logo voyage avec le courriel, en image jointe affichée dans l'en-tête.
+  const logo = decoderLogo(cfg.COLLECTIVITE_LOGO);
+  const html = habiller(cfg, c.html, logo ? `cid:${CID_LOGO}` : null);
   const text = c.text ?? versTexte(c.html);
   const simule = !cfg.MAIL_ENABLED || !cfg.MAIL_SERVER || cfg.MAIL_SERVER === "localhost";
   if (simule) {
@@ -96,11 +110,23 @@ export async function envoyerMail(c: Courriel): Promise<boolean> {
       subject: c.subject,
       html,
       text,
-      attachments: c.attachments?.map((a) => ({
-        filename: a.filename,
-        content: a.content,
-        contentType: a.contentType,
-      })),
+      attachments: [
+        ...(logo
+          ? [
+              {
+                filename: `logo.${logo.mime.split("/")[1]?.replace("svg+xml", "svg") ?? "png"}`,
+                content: logo.octets,
+                contentType: logo.mime,
+                cid: CID_LOGO,
+              },
+            ]
+          : []),
+        ...(c.attachments ?? []).map((a) => ({
+          filename: a.filename,
+          content: a.content,
+          contentType: a.contentType,
+        })),
+      ],
     });
     await tracer(c, "sent");
     return true;
