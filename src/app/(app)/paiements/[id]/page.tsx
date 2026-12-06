@@ -313,7 +313,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
           >
             {f.paiements.length ? (
               <div className="table-responsive">
-                <table className="table table-serree">
+                <table className="table table-serree table-courte">
                   <thead>
                     <tr>
                       <th>Date</th>
