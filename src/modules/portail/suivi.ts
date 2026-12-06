@@ -37,7 +37,7 @@ export type ReservationUsager = Prisma.ReservationGetPayload<{
 /** Les dossiers visibles par l'usager. */
 export async function reservationsUsager(user: CurrentUser): Promise<ReservationUsager[]> {
   return prisma.reservation.findMany({
-    where: { AND: [whereUsager(user), { status: { not: "brouillon" } }] },
+    where: whereUsager(user),
     include: INCLUDE_RESERVATION_USAGER,
     orderBy: { startAt: "asc" },
   });
@@ -83,8 +83,6 @@ export function prochaineEtape(
   const s = r.status as ReservationStatus;
   const facturesDues = r.factures.filter((f) => f.status === "a_payer");
   switch (s) {
-    case "brouillon":
-      return { texte: "Demande non envoyée.", icone: "pencil", teinte: "slate" };
     case "a_traiter":
       return {
         texte:

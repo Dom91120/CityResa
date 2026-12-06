@@ -3,6 +3,7 @@ import {
   acompteAttendu,
   ETAPES,
   etapesFrise,
+  issueDossier,
   RESERVATION_STATUS,
   statutAgent,
   statutUsager,
@@ -82,5 +83,18 @@ describe("acompteAttendu", () => {
     expect(acompteAttendu({ montantTtc: 200, acompte: 60 }, false)).toBe(false);
     expect(acompteAttendu({ montantTtc: 200, acompte: 0 }, true)).toBe(false);
     expect(acompteAttendu({ montantTtc: 0, acompte: 60 }, true)).toBe(false);
+  });
+});
+
+describe("issueDossier", () => {
+  it("rend le statut d'un dossier vivant", () => {
+    expect(issueDossier({ status: "confirmee", refusalReason: "x" })).toBe("confirmee");
+  });
+  it("retrouve l'issue d'un dossier archivé", () => {
+    expect(issueDossier({ status: "archivee", cancelledAt: new Date() })).toBe("annulee");
+    expect(issueDossier({ status: "archivee", refusalReason: "Salle indisponible" })).toBe(
+      "refusee",
+    );
+    expect(issueDossier({ status: "archivee" })).toBe("archivee");
   });
 });

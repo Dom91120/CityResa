@@ -83,7 +83,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 **Règles à connaître**
 
-- La suppression d'un dossier est réservée à un administrateur, et seulement pour un dossier brouillon, annulé ou refusé. Elle efface définitivement créneaux, messages et pièces.
+- La suppression d'un dossier est réservée à un administrateur, et seulement pour un dossier annulé ou refusé. Elle efface définitivement créneaux, messages et pièces.
 - Les montants affichés sont recalculés avec les tarifs du moment. Si l'écart avec le montant enregistré est réel, un bandeau jaune vous invite à **Recalculer**.
 
 ## 2.4 Le cycle des statuts
@@ -96,7 +96,6 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 | Statut | Signification | Peut devenir |
 | --- | --- | --- |
-| Brouillon | Demande non envoyée | À traiter, Annulée |
 | À traiter | Demande reçue, en attente d'une décision | Complément demandé, Signature attendue, Confirmée, Refusée, Annulée |
 | Complément demandé | Des informations ont été demandées à l'usager | À traiter, Signature attendue, Confirmée, Refusée, Annulée |
 | Signature attendue | Demande acceptée : convention à signer | Signée, Confirmée, Annulée, Complément demandé |
@@ -105,7 +104,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 | Terminée | L'événement a eu lieu | Archivée |
 | Refusée | Demande déclinée (avec motif) | Archivée, À traiter (réouverture) |
 | Annulée | Par l'usager ou la collectivité (avec motif) | Archivée |
-| Archivée | Dossier clos | — |
+| Archivée | Dossier clos, non modifiable. Sa frise garde l'issue du dossier : complète après l'événement, « Refusée » ou « Annulée » sinon | — |
 
 « Signature attendue » est le mot affiché pour une demande acceptée ; la décision, elle, garde son mot : le bouton **Approuver**, le statut initial « Acceptée » d'une saisie directe et la ligne « acceptée » de l'historique.
 

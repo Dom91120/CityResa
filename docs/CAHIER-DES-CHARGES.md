@@ -557,7 +557,6 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
 
 | Statut | Signification | Vers |
 | --- | --- | --- |
-| brouillon | non envoyée | à traiter, annulée |
 | **à traiter** | reçue, en attente de décision | complément demandé, acceptée, confirmée, refusée, annulée |
 | **complément demandé** | précisions demandées à l'usager | à traiter, acceptée, confirmée, refusée, annulée |
 | **acceptée** | approuvée, convention à signer | signée, confirmée, annulée, complément demandé |
@@ -566,7 +565,7 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
 | terminée | l'événement a eu lieu | archivée |
 | refusée | déclinée (motif) | archivée, à traiter |
 | annulée | par l'usager ou la collectivité (motif) | archivée |
-| archivée | dossier clos | — |
+| archivée | dossier clos ; l'archivage automatique attend que factures, avoirs et caution soient soldés | — |
 
 - Les statuts **à traiter, complément demandé, acceptée, signée, confirmée** occupent l'espace
   (bloquent le créneau) ; **acceptée, signée, confirmée** sont fermes pour l'usager.

@@ -891,6 +891,8 @@ export async function changerStatut(
   if (r.status === "refusee" && effectif === "a_traiter") {
     data.decisionAt = null;
     data.decisionBy = null;
+    // Le motif reste dans l'historique ; sur le dossier, il dirait encore « refusé » une fois archivé.
+    data.refusalReason = null;
   }
   if (effectif === "refusee") data.refusalReason = opts.motif ?? null;
   if (effectif === "annulee") {

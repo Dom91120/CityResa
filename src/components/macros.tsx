@@ -7,6 +7,7 @@ import {
   acompteAttendu,
   etapesFrise,
   FACTURE_STATUS,
+  issueDossier,
   ORGANISATION_TYPE_TEINTES,
   ORGANISATION_TYPES,
   RESERVATION_STATUS,
@@ -126,10 +127,16 @@ export async function Frise({
 }: {
   status: string;
   grande?: boolean;
-  dossier?: { montantTtc: number; acompte: number };
+  dossier?: {
+    montantTtc: number;
+    acompte: number;
+    cancelledAt?: Date | null;
+    refusalReason?: string | null;
+  };
   acompte?: boolean;
 }) {
-  const st = status as ReservationStatus;
+  // Un dossier archivé après un refus ou une annulation garde la frise de son issue.
+  const st = dossier ? issueDossier({ ...dossier, status }) : (status as ReservationStatus);
   if (["refusee", "annulee"].includes(st)) {
     return (
       <div className={`frise${grande ? " frise--grande" : ""}`}>

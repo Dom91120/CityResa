@@ -125,7 +125,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
   }
 
   const nb = r.creneaux.filter((c) => c.status === "prevu").length;
-  const supprimable = user.isAdmin && ["brouillon", "annulee", "refusee"].includes(r.status);
+  const supprimable = user.isAdmin && ["annulee", "refusee"].includes(r.status);
   const datePlanning = isoParis(r.startAt).date;
 
   return (

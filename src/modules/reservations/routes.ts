@@ -622,8 +622,8 @@ async function recalculer({ user, r, fiche }: Contexte): Promise<Response> {
 }
 
 async function supprimer({ user, r, fiche }: Contexte): Promise<Response> {
-  if (!["brouillon", "annulee", "refusee"].includes(r.status))
-    throw new UserFacingError("Seul un dossier brouillon, annulé ou refusé peut être supprimé.");
+  if (!["annulee", "refusee"].includes(r.status))
+    throw new UserFacingError("Seul un dossier annulé ou refusé peut être supprimé.");
   await prisma.reservation.delete({ where: { id: r.id } });
   invalidateNavCounts();
   await auditRecord(

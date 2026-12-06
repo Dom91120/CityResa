@@ -244,28 +244,6 @@ export function CarteDecision({
   let aide: React.ReactNode = null;
 
   switch (st) {
-    case "brouillon":
-      titre = "Brouillon";
-      texte = "Cette demande n'a pas encore été déposée.";
-      boutons = (
-        <>
-          <BoutonStatut
-            id={r.id}
-            statut="a_traiter"
-            libelle="Déposer la demande"
-            icone="send"
-            classe="btn-primary"
-            csrf={csrf}
-          />
-          <BoutonOuvrir
-            cible="modal-annuler"
-            libelle="Annuler"
-            icone="x"
-            classe="btn-outline-secondary"
-          />
-        </>
-      );
-      break;
     case "a_traiter":
     case "en_traitement":
       titre = st === "a_traiter" ? "Une décision est attendue" : "En attente de l'usager";
@@ -1962,7 +1940,7 @@ export function SectionConvention({
   csrf: string;
   peutDecider: boolean;
 }) {
-  const sansObjet = ["brouillon", "a_traiter", "en_traitement"].includes(r.status);
+  const sansObjet = ["a_traiter", "en_traitement"].includes(r.status);
   const aSigner = r.avenants.filter((a) => !a.signedAt);
   return (
     <Section titre="Convention & signature" icone="file-signature" ouverte={!sansObjet}>

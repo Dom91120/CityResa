@@ -107,7 +107,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 - **Acompte (% du montant)** (30) : le taux général. À 0, aucun acompte : la convention signée confirme le dossier.
 - **Acompte par type d'usager** : un taux propre pour l'association, l'entreprise, le particulier, le service de la collectivité, une autre collectivité ou « autre ». Un champ vide laisse le type au taux général ; 0 le dispense d'acompte. Un dossier sans organisation est celui d'un particulier. Le taux vaut pour les devis à venir : les dossiers déjà chiffrés gardent leur acompte.
 - **Taux de TVA (%)** (0) : 0 pour une mise à disposition hors champ de la TVA.
-- **Archivage automatique (jours)** (30) : après ce délai, un dossier terminé, refusé ou annulé est archivé.
+- **Archivage automatique (jours)** (30) : après ce délai sans modification, un dossier terminé, refusé ou annulé est archivé, à condition d'être soldé : ni facture à payer, ni avoir à rembourser, ni caution encaissée encore à restituer ou à retenir. L'archivage à la main reste possible à tout moment.
 - **Relance de signature après (jours)** (3) et **Validité d'un code de signature (heures)** (72).
 - **Alerte d'expiration des pièces (jours avant)** (30) : une pièce datée qui expire dans ce délai apparaît dans les alertes et l'usager est prévenu par courriel.
 - **Pièces attendues manquantes ou expirées** : trois choix — **Signaler seulement (pastilles, alertes, relances)**, **Bloquer le dépôt d'une demande sur le portail**, **Bloquer le dépôt et l'acceptation par un agent**. Les pièces attendues sont les statuts et l'assurance pour une association, l'assurance pour une entreprise ou un particulier.
@@ -591,7 +591,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 | Tâche | Horaire | Ce qu'elle fait | Active si… |
 |---|---|---|---|
 | Sauvegarde de la base | 1 h 00 | Copie de sécurité complète des données | un dossier de sauvegarde est configuré (voir 9.21) |
-| Archivage des dossiers terminés | 2 h 00 | Archive les dossiers terminés, refusés ou annulés depuis le délai d'archivage (30 jours par défaut) | toujours |
+| Archivage des dossiers terminés | 2 h 00 | Archive les dossiers terminés, refusés ou annulés depuis le délai d'archivage (30 jours par défaut) et soldés ; le compte rendu indique combien attendent une facture, un avoir ou une caution | toujours |
 | Purge des vieilles notifications | 3 h 00 | Efface les notifications lues depuis plus de 90 jours et les traces de courriels de plus d'un an | toujours |
 | RGPD : préavis et anonymisation… | 3 h 30 | Prévient les usagers inactifs, anonymise les comptes en fin de préavis, purge les dossiers échus | une durée est réglée dans l'onglet Données personnelles |
 | Clôture des réservations passées | toutes les heures | Passe en « Terminée » les réservations confirmées dont l'événement est fini | toujours |

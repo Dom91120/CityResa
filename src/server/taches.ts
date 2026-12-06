@@ -1,6 +1,7 @@
 /**
  * Les tâches planifiées, et leur exécution tracée (scheduler_run).
  */
+import { CAUTIONS_DETENUES, FACTURES_EN_ATTENTE } from "@/lib/caution";
 import { DOCUMENT_KINDS, STATUTS_FERMES } from "@/lib/constantes";
 import { lireNiveaux, niveauEffectif } from "@/lib/droits";
 import { dateCourte, dateHeure, montant } from "@/lib/libelles";
@@ -156,6 +157,15 @@ async function terminer(): Promise<Resultat> {
   return { ok: true, message: `${passees.length} réservation(s) terminée(s)` };
 }
 
+/**
+ * Un dossier soldé : ni facture à payer, ni avoir à rembourser, ni caution encore détenue (la règle
+ * de `suitesASolder`, dite en requête). L'archivage automatique n'emporte que ceux-là.
+ */
+const SOLDE = {
+  cautionStatus: { notIn: CAUTIONS_DETENUES as string[] },
+  factures: { none: { status: { in: FACTURES_EN_ATTENTE } } },
+};
+
 async function archiver(): Promise<Resultat> {
   const cfg = await getSettings();
   const seuil = new Date(Date.now() - (cfg.ARCHIVAGE_AUTO_JOURS || 30) * 86_400_000);
@@ -164,10 +174,23 @@ async function archiver(): Promise<Resultat> {
       status: { in: ["terminee", "refusee", "annulee"] },
       updatedAt: { lt: seuil },
       archivedAt: null,
+      ...SOLDE,
     },
     data: { status: "archivee", archivedAt: new Date() },
   });
-  return { ok: true, message: `${r.count} dossier(s) archivé(s)` };
+  // Les dossiers que seul un reste à solder retient : dits dans le compte rendu de la tâche.
+  const retenus = await prisma.reservation.count({
+    where: {
+      status: { in: ["terminee", "refusee", "annulee"] },
+      updatedAt: { lt: seuil },
+      archivedAt: null,
+      NOT: SOLDE,
+    },
+  });
+  return {
+    ok: true,
+    message: `${r.count} dossier(s) archivé(s)${retenus ? ` ; ${retenus} en attente (facture, avoir ou caution à solder)` : ""}`,
+  };
 }
 
 async function purgeNotifications(): Promise<Resultat> {

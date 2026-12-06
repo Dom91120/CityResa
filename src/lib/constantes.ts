@@ -118,7 +118,6 @@ export const ROLE_LABELS: Record<string, string> = Object.fromEntries(
 
 // ── Réservations ──
 export type ReservationStatus =
-  | "brouillon"
   | "a_traiter"
   | "en_traitement"
   | "acceptee"
@@ -134,7 +133,6 @@ export const RESERVATION_STATUS: Record<
   ReservationStatus,
   { label: string; teinte: string; aide: string; actif: boolean }
 > = {
-  brouillon: { label: "Brouillon", teinte: "slate", aide: "Demande non envoyée.", actif: false },
   a_traiter: {
     label: "À traiter",
     teinte: "amber",
@@ -218,6 +216,21 @@ export function statutAgent(
   return RESERVATION_STATUS[status];
 }
 
+/**
+ * L'issue d'un dossier : son statut, ou pour un dossier archivé ce qu'il était avant de l'être
+ * quand il a été annulé ou refusé. Un dossier archivé après son événement reste « archivée ».
+ */
+export function issueDossier(r: {
+  status: string;
+  cancelledAt?: Date | null;
+  refusalReason?: string | null;
+}): ReservationStatus {
+  if (r.status !== "archivee") return r.status as ReservationStatus;
+  if (r.cancelledAt) return "annulee";
+  if (r.refusalReason) return "refusee";
+  return "archivee";
+}
+
 /** Statuts qui occupent l'espace (bloquent le créneau pour les autres). */
 export const STATUTS_OCCUPANTS: ReservationStatus[] = [
   "a_traiter",
@@ -231,7 +244,6 @@ export const STATUTS_FERMES: ReservationStatus[] = ["acceptee", "signee", "confi
 
 /** Transitions admises depuis chaque statut (le reste est refusé par le serveur). */
 export const TRANSITIONS: Record<ReservationStatus, ReservationStatus[]> = {
-  brouillon: ["a_traiter", "annulee"],
   a_traiter: ["en_traitement", "acceptee", "confirmee", "refusee", "annulee"],
   en_traitement: ["a_traiter", "acceptee", "confirmee", "refusee", "annulee"],
   acceptee: ["signee", "confirmee", "annulee", "en_traitement"],
@@ -245,7 +257,7 @@ export const TRANSITIONS: Record<ReservationStatus, ReservationStatus[]> = {
 
 /** Les étapes du suivi (frise d'avancement) : la position d'un statut sur la frise. */
 export const ETAPES: { cle: string; label: string; statuts: ReservationStatus[] }[] = [
-  { cle: "demande", label: "Demande", statuts: ["brouillon", "a_traiter", "en_traitement"] },
+  { cle: "demande", label: "Demande", statuts: ["a_traiter", "en_traitement"] },
   { cle: "signature", label: "Signature", statuts: ["acceptee"] },
   { cle: "confirmation", label: "Confirmée", statuts: ["signee", "confirmee"] },
   { cle: "terminee", label: "Terminée", statuts: ["terminee", "archivee"] },

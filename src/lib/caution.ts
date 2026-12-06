@@ -50,6 +50,30 @@ export function obstacleCloture(
   return null;
 }
 
+/** États d'une caution dont la collectivité détient encore la somme : à restituer ou à retenir. */
+export const CAUTIONS_DETENUES: CautionStatus[] = ["encaissee", "retenue_a_valider"];
+/** États d'une facture qui attendent encore un mouvement d'argent. */
+export const FACTURES_EN_ATTENTE = ["a_payer", "a_rembourser"];
+
+/**
+ * Ce qui reste à solder sur un dossier clos (vide = rien) : l'archivage automatique attend que
+ * la liste soit vide.
+ */
+export function suitesASolder(r: {
+  cautionStatus: string;
+  factures: readonly { status: string }[];
+}): string[] {
+  const suites: string[] = [];
+  const dues = r.factures.filter((f) => f.status === "a_payer").length;
+  const avoirs = r.factures.filter((f) => f.status === "a_rembourser").length;
+  if (dues) suites.push(dues > 1 ? `${dues} factures à payer` : "une facture à payer");
+  if (avoirs) suites.push(avoirs > 1 ? `${avoirs} avoirs à rembourser` : "un avoir à rembourser");
+  const caution = lireStatutCaution(r.cautionStatus);
+  if (caution === "encaissee") suites.push("la caution à restituer ou à retenir");
+  if (caution === "retenue_a_valider") suites.push("une retenue sur caution à valider");
+  return suites;
+}
+
 /** Une retenue au-delà du seuil attend un second regard (seuil 0 = jamais). */
 export function retenueAValider(montantRetenu: number, seuil: number): boolean {
   return seuil > 0 && montantRetenu > seuil;

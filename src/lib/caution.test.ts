@@ -5,6 +5,7 @@ import {
   lireStatutCaution,
   obstacleCloture,
   retenueAValider,
+  suitesASolder,
   verifierRetenue,
 } from "@/lib/caution";
 
@@ -75,5 +76,33 @@ describe("cycle de la caution", () => {
     expect(
       decrireCaution({ caution: 300, cautionStatus: "retenue_a_valider", cautionRetenue: 300 }),
     ).toBe("Caution de 300 € retenue en totalité (validation en attente)");
+  });
+});
+
+describe("suitesASolder", () => {
+  it("ne retient rien sur un dossier soldé", () => {
+    expect(suitesASolder({ cautionStatus: "restituee", factures: [{ status: "payee" }] })).toEqual(
+      [],
+    );
+    expect(suitesASolder({ cautionStatus: "aucune", factures: [{ status: "annulee" }] })).toEqual(
+      [],
+    );
+    // Une caution jamais encaissée : il n'y a rien à rendre.
+    expect(suitesASolder({ cautionStatus: "attendue", factures: [] })).toEqual([]);
+  });
+  it("nomme ce qui reste : factures, avoirs, caution détenue", () => {
+    expect(
+      suitesASolder({
+        cautionStatus: "encaissee",
+        factures: [{ status: "a_payer" }, { status: "a_payer" }, { status: "a_rembourser" }],
+      }),
+    ).toEqual([
+      "2 factures à payer",
+      "un avoir à rembourser",
+      "la caution à restituer ou à retenir",
+    ]);
+    expect(suitesASolder({ cautionStatus: "retenue_a_valider", factures: [] })).toEqual([
+      "une retenue sur caution à valider",
+    ]);
   });
 });
