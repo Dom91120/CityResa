@@ -10,13 +10,13 @@ Ce chapitre décrit le suivi des factures émises pour les réservations (acompt
 
 ![Liste des factures](captures/paiements.webp)
 
-*Figure — la page Paiements : quatre compteurs, les onglets par statut et la liste des 46 factures.*
+*Figure — la page Paiements : quatre compteurs, les onglets par statut et la liste des 37 factures.*
 
 **Ce que l'on voit**
 
 - En haut à droite, **Export CSV** et **Facture libre**.
 - Quatre cartes d'indicateurs (elles ne se cliquent pas : ce sont les onglets, juste en dessous, qui filtrent la liste) :
-  - **À encaisser** : le montant restant dû et le nombre de factures concernées (4 757,65 €, 11 factures) ;
+  - **À encaisser** : le montant restant dû et le nombre de factures concernées (3 474,15 €, 9 factures) ;
   - **En retard** : le montant des factures dont l'échéance est dépassée ;
   - **Encaissé** sur le mois en cours et le nombre de règlements ;
   - **Factures émises**, toutes périodes.
@@ -82,6 +82,8 @@ Chaque facture est produite en PDF, jointe au dossier et envoyée par courriel �
 4. Choisissez le **Mode** : Régie (sur place), Virement, Chèque, Carte bancaire, Mandat administratif ou Gratuité.
 5. Saisissez la **Référence** (numéro de chèque, de virement, de quittance).
 6. Cliquez sur **Enregistrer**.
+
+Pour une organisation qui **règle par virement, hors application** (interrupteur de sa fiche, ch. 5), un bouton **Marquer payée** précède **Enregistrer un paiement** : un clic enregistre le reste dû en « Virement » à la date du jour et solde la facture. Le formulaire complet reste disponible pour un règlement partiel ou une référence.
 
 **Comment faire — autres actions du menu « … »**
 

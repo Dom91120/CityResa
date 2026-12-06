@@ -98,7 +98,7 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
     **Approuver** ; ou cliquez sur **J'ai besoin d'informations**, rédigez le **Message à
     l'usager** et cliquez sur **Envoyer**.
 
-    ✔ **Résultat attendu** : la demande passe **Acceptée** ou **En traitement**.
+    ✔ **Résultat attendu** : la demande passe **Signature attendue** ou **Complément demandé**.
 
 13. Regardez le reste de l'application avec ce compte : le menu « … » d'un dossier, la page
     **Subventions**, le menu de gauche.

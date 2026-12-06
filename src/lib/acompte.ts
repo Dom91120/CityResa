@@ -1,0 +1,87 @@
+/**
+ * Le taux d'acompte d'une réservation : un taux général (réglage ACOMPTE_PCT) et, pour les types
+ * d'usager qui en ont un, un taux propre (réglage ACOMPTE_PAR_TYPE, « association:0;entreprise:50 »).
+ * Logique PURE : acompte.test.ts.
+ */
+import { ORGANISATION_TYPES } from "@/lib/constantes";
+
+/** Le type d'usager → son taux d'acompte, en % du montant TTC. */
+export type AcomptesParType = Record<string, number>;
+
+/**
+ * L'usager d'un devis : son profil tarifaire, son type (null : type inconnu, taux général) et,
+ * s'il règle ses factures par virement hors de l'application, `horsAppli` (aucun acompte).
+ */
+export type UsagerDevis = { profilId: number | null; type: string | null; horsAppli?: boolean };
+
+/** L'usager d'un devis depuis l'organisation du dossier ; sans organisation, un particulier. */
+export function usagerDevis(
+  org: { profilId: number | null; type: string; paiementHorsAppli: boolean } | null | undefined,
+): UsagerDevis {
+  return {
+    profilId: org?.profilId ?? null,
+    type: org?.type ?? "particulier",
+    horsAppli: org?.paiementHorsAppli ?? false,
+  };
+}
+
+/** Lit « association:0;entreprise:50 » ; les types inconnus et les taux invalides sont ignorés. */
+export function lireAcomptes(texte: string | null | undefined): AcomptesParType {
+  const out: AcomptesParType = {};
+  if (!texte) return out;
+  for (const part of texte.split(/[;\n]/)) {
+    const m = /^\s*([a-z_]+)\s*:\s*(\d+(?:[.,]\d+)?)\s*%?\s*$/.exec(part);
+    if (!m || !(m[1] in ORGANISATION_TYPES) || m[1] in out) continue;
+    out[m[1]] = Math.min(100, Math.max(0, Number(m[2].replace(",", "."))));
+  }
+  return out;
+}
+
+/** Les taux écrits, pour le réglage, dans l'ordre des types d'usager. */
+export function ecrireAcomptes(a: AcomptesParType): string {
+  return Object.keys(ORGANISATION_TYPES)
+    .filter((t) => t in a)
+    .map((t) => `${t}:${a[t]}`)
+    .join(";");
+}
+
+/** Le taux d'un usager : celui de son type s'il en a un, sinon le taux général. */
+export function tauxAcompte(
+  general: number,
+  parType: AcomptesParType,
+  type: string | null,
+): number {
+  return type !== null && type in parType ? parType[type] : general;
+}
+
+/**
+ * Le taux d'acompte d'un usager : aucun s'il règle hors de l'application (rien n'attend son
+ * règlement), sinon le taux de son type ou le taux général.
+ */
+export function tauxAcompteDe(
+  general: number,
+  parType: AcomptesParType,
+  usager: UsagerDevis,
+): number {
+  return usager.horsAppli ? 0 : tauxAcompte(general, parType, usager.type);
+}
+
+/**
+ * Les associations sont-elles dispensées de payer sur ce secteur ? `paient` : le réglage par
+ * secteur (« Les associations paient ») ; un secteur absent paie.
+ */
+export function associationExoneree(
+  paient: Record<string, boolean>,
+  secteur: string,
+  type: string | null,
+): boolean {
+  return type === "association" && paient[secteur] === false;
+}
+
+/** Les taux en clair, pour l'aide du réglage et la page d'aide. */
+export function decrireAcomptes(general: number, parType: AcomptesParType): string {
+  const propres = Object.keys(ORGANISATION_TYPES)
+    .filter((t) => t in parType)
+    .map((t) => `${ORGANISATION_TYPES[t].toLowerCase()} ${parType[t]} %`);
+  return propres.length ? `${general} %, sauf ${propres.join(", ")}` : `${general} %`;
+}

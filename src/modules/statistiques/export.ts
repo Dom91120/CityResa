@@ -23,14 +23,18 @@ function entete(ws: ExcelJS.Worksheet) {
   ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: ws.columnCount } };
 }
 
-export async function construireClasseur(stats: Stats, p: Periode): Promise<Buffer> {
+export async function construireClasseur(
+  stats: Stats,
+  p: Periode,
+  signature = false,
+): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
   wb.creator = "CityRésa";
   wb.created = new Date();
 
   const r = wb.addWorksheet("Réservations");
   r.columns = COLONNES_EXPORT.map((c) => ({ header: c.label, key: c.cle, width: c.largeur }));
-  for (const resa of stats.reservations) r.addRow(ligneExport(resa, p));
+  for (const resa of stats.reservations) r.addRow(ligneExport(resa, p, signature));
   for (const cle of ["montantHt", "montantTtc"]) r.getColumn(cle).numFmt = FORMAT_EURO;
   entete(r);
 

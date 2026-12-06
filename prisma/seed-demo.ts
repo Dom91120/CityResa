@@ -43,7 +43,7 @@ import type { Montants } from "@/lib/plan-budget";
 import { affecterCreneaux, reverifierAffectations } from "@/server/affectation";
 import { amorcer, poserMotDePasse } from "@/server/amorcage";
 import { creerSaison, joursExclus, saisons } from "@/server/calendrier";
-import { getSettings } from "@/server/config-store";
+import { getSettings, saveSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { deposerDocument } from "@/server/documents";
 import { prochainNumero } from "@/server/numerotation";
@@ -1795,7 +1795,7 @@ function reservations(): ResaSpec[] {
       depuis: 5,
       source: "portail",
     },
-    // ── En traitement ──
+    // ── Complément demandé ──
     {
       espace: "mb-polyvalente",
       org: "atelier",
@@ -2715,6 +2715,7 @@ type Compte = { id: string; nom: string; email: string; phone: string | null };
 type OrgRow = {
   id: number;
   name: string;
+  type: string;
   profilId: number | null;
   user: Compte;
   cle: string;
@@ -2820,6 +2821,7 @@ async function creerUsagers(): Promise<Map<string, OrgRow>> {
     out.set(o.cle, {
       id: org.id,
       name: org.name,
+      type: org.type,
       profilId,
       user: { id: u.id, nom: u.name, email: u.email, phone: u.phone },
       cle: o.cle,
@@ -2928,7 +2930,8 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
     });
     const devis = await deviser(
       espace.id,
-      org.profilId,
+      // Le type compte : les associations ne paient pas sur le secteur Salles (réglage posé plus bas).
+      { profilId: org.profilId, type: org.type },
       creneaux,
       options,
       materiels,
@@ -4443,6 +4446,12 @@ async function main(): Promise<void> {
   await creerCalendrier();
   if (await poserConditionsDemo())
     console.log("→ Conditions d'utilisation d'exemple (Paramètres › Portail)…");
+  // Châtillon ne fait pas payer les associations sur les salles municipales ; elles paient sur
+  // les équipements sportifs, selon la grille. Posé avant les réservations : leurs devis en dépendent.
+  await saveSettings({ ASSOCIATIONS_PAIENT_SALLE: "false", ASSOCIATIONS_PAIENT_SPORT: "true" });
+  console.log(
+    "→ Associations : gratuité d'office sur le secteur Salles (Paramètres › Réservations)…",
+  );
   const cfg = await getSettings();
   const adminRow = await prisma.user.findFirst({
     where: { kind: "agent", role: "admin" },

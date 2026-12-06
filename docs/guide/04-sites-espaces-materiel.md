@@ -394,7 +394,7 @@ Le formulaire compte trois parties.
 2. Choisissez la période et, au besoin, une ou plusieurs catégories.
 3. Survolez une case pour lire le détail : unités retenues sur le stock, ce qui reste, et les dossiers concernés avec leur quantité.
 4. Cliquez sur une case : elle ouvre le dossier s'il est seul à retenir ce matériel ce jour-là, sinon la fiche du matériel et ses réservations à venir.
-5. Pour ne compter que les réservations acquises, cochez **Acceptée**, **Signée** et **Confirmée** dans le filtre des statuts.
+5. Pour ne compter que les réservations acquises, cochez **Signature attendue**, **Signée** et **Confirmée** dans le filtre des statuts.
 
 **Règles à connaître**
 

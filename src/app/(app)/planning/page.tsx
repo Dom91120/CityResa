@@ -77,7 +77,7 @@ export default async function PlanningPage({
   const creneaux = filtrerEvts(occupations.creneaux, filtresEvts);
   const masques = occupations.creneaux.length - creneaux.length;
   const secteur = filtres.secteur ?? "";
-  const resume = resumeFiltres(filtresEvts, secteur, services);
+  const resume = resumeFiltres(filtresEvts, secteur, services, page.features.signature);
   const aujourdhui = todayParisISO();
   const peutEditer = page.user.canEdit("reservations");
   const retour = `${page.pathname}${page.search.toString() ? `?${page.search.toString()}` : ""}`;
@@ -364,6 +364,7 @@ export default async function PlanningPage({
             secteur={secteur}
             secteurs={secteurs}
             services={services}
+            signature={page.features.signature}
             hrefAucun={lien({ secteur: null, statut: null, type: null, service: null, q: null })}
           />
           {!seGroupe && groupe ? <input type="hidden" name="groupe" value={groupe} /> : null}
@@ -383,9 +384,9 @@ export default async function PlanningPage({
           </a>
         </p>
       ) : null}
-      {legende(couleur).length ? (
+      {legende(couleur, page.features.signature).length ? (
         <ul className="list-inline small text-muted mb-2" aria-label="Légende des couleurs">
-          {legende(couleur).map(([l, c]) => (
+          {legende(couleur, page.features.signature).map(([l, c]) => (
             <li key={l} className="list-inline-item">
               <span className="legende-liseré" style={{ background: c }} /> {l}
             </li>

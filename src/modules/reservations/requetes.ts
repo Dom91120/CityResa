@@ -10,6 +10,7 @@ import {
   RESERVATION_SOURCES,
   RESERVATION_STATUS,
   type ReservationStatus,
+  statutAgent,
 } from "@/lib/constantes";
 import { nomRepresentant } from "@/lib/dossier-usager";
 import { dateHeure } from "@/lib/libelles";
@@ -363,7 +364,10 @@ export async function optionsFiltres(): Promise<{
 
 // ── Export CSV ──
 
-export function lignesCsv(rows: ReservationListe[]): (string | number | null)[][] {
+export function lignesCsv(
+  rows: ReservationListe[],
+  signature = false,
+): (string | number | null)[][] {
   const entete = [
     "Numéro",
     "Titre",
@@ -393,7 +397,9 @@ export function lignesCsv(rows: ReservationListe[]): (string | number | null)[][
     ...rows.map((r) => [
       r.numero,
       r.title,
-      RESERVATION_STATUS[r.status as ReservationStatus]?.label ?? r.status,
+      r.status in RESERVATION_STATUS
+        ? statutAgent(r.status as ReservationStatus, signature).label
+        : r.status,
       r.espace.name,
       r.espace.site.name,
       r.organisation?.name ?? "",

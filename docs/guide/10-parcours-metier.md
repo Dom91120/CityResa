@@ -29,8 +29,8 @@ Les niveaux de chaque rôle se règlent dans **Administration › Rôles & permi
 | 1 | Découverte | Consulte le catalogue, la fiche de l'espace, simule le tarif | — | — | — |
 | 2 | Compte | Crée son espace, complète sa fiche et ses pièces | Valide la fiche (si exigé) | Déduit le profil tarifaire | — |
 | 3 | Demande | Dépose la demande (devis en direct) | Ou saisit la demande à sa place | Accusé de réception, notification des agents de l'espace | À traiter |
-| 4 | Instruction | Répond aux questions dans le fil | Pose des questions, ajuste, pose une option | Relance et libération d'une option échue | En traitement |
-| 5 | Décision | — | **Approuver** ou **Décliner** (avec motif) | Revérifie la disponibilité, génère la convention | Acceptée / Refusée |
+| 4 | Instruction | Répond aux questions dans le fil | Pose des questions, ajuste, pose une option | Relance et libération d'une option échue | Complément demandé |
+| 5 | Décision | — | **Approuver** ou **Décliner** (avec motif) | Revérifie la disponibilité, génère la convention | Signature attendue / Refusée |
 | 6 | Signature | Signe avec le code reçu par SMS ou courriel | — | Relance de signature ; acompte facturé | Signée |
 | 7 | Paiement | Règle (régie, chèque, virement, mandat) | Enregistre le règlement | Confirme le dossier à réception de l'acompte | Confirmée |
 | 8 | Avant l'événement | Reçoit les consignes d'accès | Sort le matériel, état des lieux d'entrée | Rappels J-7 et J-1 | Confirmée |

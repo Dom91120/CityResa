@@ -70,7 +70,7 @@ choisissez un jour ouvré, hors jours fériés.
 10. Dans **Décision**, choisissez « Acceptée » dans **Statut initial** et saisissez dans
     **Option jusqu'au** une date dans dix jours. Cliquez sur **Créer la réservation**.
 
-    ✔ **Résultat attendu** : le dossier est créé au statut **Acceptée**. Dans la section
+    ✔ **Résultat attendu** : le dossier est créé au statut **Signature attendue**. Dans la section
     **Événement**, l'origine est « Back-office » et la ligne **Option** porte la pastille
     « Option jusqu'au… ».
 

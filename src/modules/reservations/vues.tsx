@@ -68,7 +68,7 @@ export function CarteResa({ r }: { r: ReservationListe }) {
         </div>
       </div>
       <div className="droite">
-        <Frise status={r.status} />
+        <Frise status={r.status} dossier={r} />
         <div className="d-flex align-items-center gap-2">
           <span className="text-faint small">reçue {depuis(r.createdAt)}</span>
           <a

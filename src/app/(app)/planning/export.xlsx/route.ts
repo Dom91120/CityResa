@@ -12,6 +12,7 @@ import {
   lireFiltresPlanning,
   occupationsPlanning,
 } from "@/modules/planning/server";
+import { signatureSuivie } from "@/server/features";
 import { requireView } from "@/server/guards";
 import type { Params } from "@/server/paging";
 import { optionsServices } from "@/server/services";
@@ -37,10 +38,16 @@ export async function GET(req: Request) {
   const lignes = lignesExport(
     lignesListe(filtrerEvts(occ.creneaux, filtresEvts), occ.blocages),
     new Map(espaces.map((e) => [e.id, { name: e.name, site: e.site.name }])),
+    await signatureSuivie(),
   );
   const octets = await classeurPlanning(lignes, {
     periode: fen.label,
-    filtres: resumeFiltres(filtresEvts, filtres.secteur, await optionsServices()),
+    filtres: resumeFiltres(
+      filtresEvts,
+      filtres.secteur,
+      await optionsServices(),
+      await signatureSuivie(),
+    ),
   });
   const fin = fen.jours.at(-1) ?? fen.date;
   return new Response(new Uint8Array(octets), {

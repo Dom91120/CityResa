@@ -56,6 +56,8 @@ export type Devis = {
   caution: number;
   acompte: number;
   gratuit: boolean;
+  /** Gratuit d'office : association sur un secteur qui ne fait pas payer les associations. */
+  exonere?: boolean;
 };
 
 function arrondi(n: number): number {

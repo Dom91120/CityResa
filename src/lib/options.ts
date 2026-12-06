@@ -1,6 +1,6 @@
 /**
  * Options (pré-réservations) et liste d'attente. Une option est un dossier non encore acquis
- * (à traiter, en traitement ou accepté à signer) assorti d'une date limite : relancé peu avant,
+ * (à traiter, complément demandé ou accepté à signer) assorti d'une date limite : relancé peu avant,
  * libéré d'office passée l'échéance. La liste d'attente retient qui veut être prévenu quand un
  * créneau occupé se libère. Logique PURE : testée dans options.test.ts.
  */

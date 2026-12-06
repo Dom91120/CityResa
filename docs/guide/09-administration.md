@@ -104,7 +104,8 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 **Ce que l'on voit** (valeurs de la figure entre parenthèses)
 
 - **Délai d'annulation par l'usager (jours)** (7) : au-delà, l'usager ne peut plus annuler seul.
-- **Acompte (% du montant)** (30).
+- **Acompte (% du montant)** (30) : le taux général. À 0, aucun acompte : la convention signée confirme le dossier.
+- **Acompte par type d'usager** : un taux propre pour l'association, l'entreprise, le particulier, le service de la collectivité, une autre collectivité ou « autre ». Un champ vide laisse le type au taux général ; 0 le dispense d'acompte. Un dossier sans organisation est celui d'un particulier. Le taux vaut pour les devis à venir : les dossiers déjà chiffrés gardent leur acompte.
 - **Taux de TVA (%)** (0) : 0 pour une mise à disposition hors champ de la TVA.
 - **Archivage automatique (jours)** (30) : après ce délai, un dossier terminé, refusé ou annulé est archivé.
 - **Relance de signature après (jours)** (3) et **Validité d'un code de signature (heures)** (72).
@@ -115,6 +116,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 - **Restitution de la caution : délai d'alerte (jours)** (30).
 - **Option : relance avant l'échéance (jours)** (3) : un dossier posé en option est relancé ce nombre de jours avant sa date limite, puis libéré d'office (les inscrits en liste d'attente sont prévenus).
 - **Valorisation : seuil de convention obligatoire (€)** (23000) et **Valorisation : seuil de certification des comptes (€)** (153000).
+- Les interrupteurs **Les associations paient sur le secteur Salles** et **Les associations paient sur le secteur Sports** (activés) : désactivé, toute réservation d'une association sur un espace de ce secteur est gratuite d'office, quelle que soit la grille tarifaire : ni redevance, ni acompte ; la caution de l'espace reste due, comme avec un tarif nul. Le jeu de démonstration désactive le secteur Salles. La fiche du dossier l'indique par la pastille **Gratuit pour les associations**. Ce n'est pas une gratuité accordée par un agent : elle ne demande pas de fondement et ne déclenche pas le critère « gratuité accordée » d'un circuit.
 - Les interrupteurs **Rappel aux usagers 7 jours avant**, **Rappel aux usagers la veille** et **Planning hebdomadaire par courriel aux gestionnaires** ; si le module Personnel de service est actif, **Planning de service par courriel au personnel** (chaque personne ayant une adresse reçoit ses vacations de la semaine, le même jour).
 - **Jour d'envoi du planning hebdomadaire** (Lundi) : du lundi au jeudi, la semaine en cours est envoyée ; du vendredi au dimanche, la semaine suivante.
 - **Adresses supplémentaires à notifier** : des adresses séparées par des virgules, qui reçoivent les nouvelles demandes en plus des gestionnaires des espaces.

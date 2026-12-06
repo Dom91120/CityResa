@@ -3,6 +3,7 @@ import { Entete, MenuLien, MenuPost, MenuSep } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { StatutResa } from "@/components/macros";
 import { ScriptDiffere } from "@/components/scripts";
+import { usagerDevis } from "@/lib/acompte";
 import { fraisPrevus, lireBareme } from "@/lib/annulation";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { isoParis, nomCourt, plage } from "@/lib/libelles";
@@ -104,7 +105,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
       : [],
     deviser(
       r.espaceId,
-      r.organisation?.profilId ?? null,
+      usagerDevis(r.organisation),
       r.creneaux.filter((c) => c.status === "prevu"),
       r.options.map((o) => ({ optionId: o.optionId, quantite: o.quantite })),
       r.materiels.map((m) => ({ materielId: m.materielId, quantite: m.quantite })),

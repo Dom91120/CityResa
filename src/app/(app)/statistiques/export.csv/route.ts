@@ -2,6 +2,7 @@ import { csvResponse } from "@/lib/csv";
 import { todayParisISO } from "@/lib/paris-time";
 import { INCLUDE_STATS, lignesCsv, periodeDepuisParams } from "@/modules/statistiques/server";
 import { prisma } from "@/server/db";
+import { signatureSuivie } from "@/server/features";
 import { requireAgent } from "@/server/guards";
 
 /** GET /statistiques/export.csv?periode=|de=&a= : les réservations de la période. */
@@ -16,5 +17,8 @@ export async function GET(req: Request) {
     include: INCLUDE_STATS,
     orderBy: { startAt: "asc" },
   });
-  return csvResponse(lignesCsv(rows, p), `reservations-${p.cle}-${todayParisISO()}.csv`);
+  return csvResponse(
+    lignesCsv(rows, p, await signatureSuivie()),
+    `reservations-${p.cle}-${todayParisISO()}.csv`,
+  );
 }

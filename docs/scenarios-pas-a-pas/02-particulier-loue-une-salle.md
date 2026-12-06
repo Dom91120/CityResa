@@ -101,7 +101,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 12. Dans la carte de décision, cliquez sur le lien **J'ai besoin d'informations**. Dans
     **Message à l'usager**, demandez l'attestation d'assurance, puis cliquez sur **Envoyer**.
 
-    ✔ **Résultat attendu** : le statut passe à **En traitement**. Le message figure dans le
+    ✔ **Résultat attendu** : le statut passe à **Complément demandé**. Le message figure dans le
     **Fil de discussion**.
 
 > **Vous êtes** Martine Dupont, usager (particulier de la commune). Fenêtre de navigation
@@ -148,7 +148,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     profil). Dans **Tarification**, laissez **Mise à disposition gratuite** désactivée. Dans
     **Message à l'usager**, saisissez des consignes, puis cliquez sur **Approuver**.
 
-    ✔ **Résultat attendu** : le statut passe à **Acceptée**. Dans la section **Caution & états
+    ✔ **Résultat attendu** : le statut passe à **Signature attendue**. Dans la section **Caution & états
     des lieux**, la caution est « attendue ».
 
 21. En haut de la fiche, ouvrez le menu « … », puis cliquez sur **Convention (PDF)**.
@@ -406,7 +406,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 
     ✔ **Résultat attendu** : la demande repasse « À traiter ».
 
-59. Ouvrez un dossier au statut **Acceptée** (onglet **Signature** de la liste des
+59. Ouvrez un dossier au statut **Signature attendue** (onglet **Signature** de la liste des
     réservations). Dans la carte **Convention à signer**, cliquez sur **Marquer signée
     (papier)**, saisissez le **Nom du signataire**, puis cliquez sur **Marquer signée**.
 
@@ -420,7 +420,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
   moins 10 jours à l'avance.
 - Le **profil tarifaire** est déduit du type d'usager et du code postal.
 - L'**unité la moins chère** est retenue d'office (la journée plutôt que huit heures et demie).
-- Les statuts s'enchaînent : À traiter, En traitement, Acceptée, Signée, Confirmée, Terminée.
+- Les statuts s'enchaînent : À traiter, Complément demandé, Signature attendue, Signée, Confirmée, Terminée.
 - L'**acompte réglé** confirme le dossier.
 - La **caution** a son propre cycle : attendue, encaissée, puis restituée ou retenue.
 - Les **manquants** de matériel ne sont pas facturés d'office : l'agent les retient sur la

@@ -44,7 +44,8 @@ export async function Simulateur({
     const conflits = await verifierDisponibilite(espace, [sim.creneau]);
     const devis = await deviser(
       espace.id,
-      profilId,
+      // Type d'usager inconnu ici : l'acompte simulé est au taux général.
+      { profilId, type: null },
       [sim.creneau],
       sim.optionIds
         .filter((id) => options.some((o) => o.id === id))

@@ -101,6 +101,14 @@ export default async function ModifierUsagerPage({ params }: { params: Promise<{
                 aide="Dossier de demande de subvention et plan de budget des associations sportives."
               />
             </div>
+            <div style={{ gridColumn: "1 / -1" }}>
+              <Interrupteur
+                label="Règle par virement, hors application"
+                name="paiement_hors_appli"
+                coche={org.paiementHorsAppli}
+                aide="Les factures sont émises, sans acompte : le dossier est confirmé dès la signature, sans attendre le règlement, et la facture se marque payée d'un clic."
+              />
+            </div>
           </Grille>
         </SectionForm>
         <SectionForm

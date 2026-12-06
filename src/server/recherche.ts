@@ -3,10 +3,11 @@
  * matériel, subventions. Sans casse ni accents, sur les champs texte principaux.
  */
 
-import { RESERVATION_STATUS, type ReservationStatus } from "@/lib/constantes";
+import { RESERVATION_STATUS, type ReservationStatus, statutAgent } from "@/lib/constantes";
 import { nomRepresentant } from "@/lib/dossier-usager";
 import { dateMoyenne } from "@/lib/libelles";
 import { prisma } from "@/server/db";
+import { signatureSuivie } from "@/server/features";
 import type { CurrentUser } from "@/server/guards";
 import { normaliser } from "@/server/paging";
 
@@ -31,6 +32,7 @@ export async function rechercher(
   limite = 60,
 ): Promise<Resultat[]> {
   const q = normaliser(texte.trim());
+  const signature = await signatureSuivie();
   if (q.length < 2) return [];
   const out: Resultat[] = [];
   const num = Number.parseInt(q.replace(/\D/g, ""), 10);
@@ -60,7 +62,10 @@ export async function rechercher(
         ) ||
         (num && r.numero.endsWith(String(num).padStart(4, "0")))
       ) {
-        const st = RESERVATION_STATUS[r.status as ReservationStatus];
+        const st =
+          r.status in RESERVATION_STATUS
+            ? statutAgent(r.status as ReservationStatus, signature)
+            : undefined;
         out.push({
           type: "reservation",
           typeLabel: "Réservation",

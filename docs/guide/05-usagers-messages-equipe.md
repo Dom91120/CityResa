@@ -37,7 +37,7 @@ Ce chapitre présente le fichier des usagers (organisations et leurs comptes), l
 **Ce que l'on voit** — Trois parties :
 
 - **Organisation** : **Type** (obligatoire), **Nom de l'organisation**, **Profil tarifaire** (« Automatique (type et code postal) » par défaut), **Adresse**, **Code postal**, **Ville**, **SIRET**, **RNA (associations)**, **Site web**, **Courriel de l'organisation**, **Téléphone de l'organisation**.
-- **Représentant légal** : **Prénom**, **Nom**, **Date de l'AG de nomination** (associations seulement) et l'interrupteur **Association conventionnée avec la Ville**.
+- **Représentant légal** : **Prénom**, **Nom**, **Date de l'AG de nomination** (associations seulement) et les interrupteurs **Association conventionnée avec la Ville**, **Association sportive** et **Règle par virement, hors application**.
 - **Premier compte d'accès** : **Prénom**, **Nom**, **Fonction**, **Courriel (identifiant)** et **Téléphone**.
 
 **Comment faire**
@@ -54,6 +54,7 @@ Ce chapitre présente le fichier des usagers (organisations et leurs comptes), l
 
 - **Profil tarifaire automatique** : il dépend du type et du code postal, comparé à celui de la Ville. Un particulier ou une association de Châtillon reçoit le profil « de la commune », sinon le profil « extérieur » ; une entreprise, un service de la Ville ou une autre collectivité reçoivent le profil correspondant. Le profil détermine les tarifs appliqués et les espaces accessibles.
 - **Données exigées avant toute demande** : une association doit avoir renseigné son nom, les coordonnées du contact, l'adresse de son siège, le président et la date de l'AG qui l'a nommé ; une entreprise sa raison sociale, son SIRET et son dirigeant ; un particulier ses seules coordonnées. Tant qu'il manque une donnée, le portail refuse le dépôt d'une demande et la fiche affiche « Dossier incomplet pour réserver ».
+- **Règle par virement, hors application** : pour une organisation qui paie la Ville par virement sans passer par l'application. Ses factures sont émises normalement, mais sans acompte : le dossier est confirmé dès la signature, sans attendre le règlement, et chaque facture porte un bouton **Marquer payée** (ch. 6). Le réglage vaut pour les devis à venir.
 - **Association conventionnée** : elle passe en priorité dans les campagnes annuelles de créneaux, après les services de la Ville et les autres collectivités. Ce drapeau sert aussi au suivi des seuils de valorisation (chapitre 7).
 - **Portail fermé** (Paramètres › Portail, chapitre 9.3) : le formulaire ne propose plus la partie « Premier compte d'accès » et la fiche se crée **sans compte**. Renseignez le **Courriel de l'organisation** et le représentant (pour un particulier, son prénom et son nom) : ils serviront à créer le compte à l'ouverture du portail. Sur la fiche, « Ajouter un membre » est masqué. Dans la liste, l'onglet **Sans compte** regroupe ces fiches ; portail ouvert, l'administrateur y trouve le bouton **Inviter les usagers sans compte**, qui crée leurs comptes et leur envoie l'invitation.
 

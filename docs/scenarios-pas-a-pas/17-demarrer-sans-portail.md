@@ -130,7 +130,7 @@ d'utilisation du jeu de démonstration doivent être en place (Paramètres, ongl
     ou la liste) et ouvrez-le.
 
     ✔ **Résultat attendu** : c'est la conférence « IA et collectivités » de l'Atelier Numérique
-    SAS, à l'état « Acceptée ». La carte **Convention à signer** indique que Julien Bernard doit
+    SAS, à l'état « Signature attendue ». La carte **Convention à signer** indique que Julien Bernard doit
     signer la convention **sur papier**, et que la convention lui est envoyée par courriel, à
     retourner signée.
 

@@ -8,9 +8,10 @@ import { BoutonOuvrir } from "@/components/fiche";
 import { Champ, Grille, Interrupteur, Select, Zone } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
 import { ETATS_ACCESSIBILITE } from "@/lib/accessibilite";
+import { lireAcomptes } from "@/lib/acompte";
 import { estAdresseLocale } from "@/lib/adresse-site";
 import { decrireBareme, lireBareme } from "@/lib/annulation";
-import { JOURS_ISO } from "@/lib/constantes";
+import { JOURS_ISO, ORGANISATION_TYPES } from "@/lib/constantes";
 import { lireReglePieces, REGLES_PIECES } from "@/lib/pieces";
 import { colorMix, contraste, normalizeColor } from "@/lib/theming";
 import type { AppSettings } from "@/server/config-store";
@@ -244,6 +245,7 @@ export function VoletPortail({ cfg }: { cfg: AppSettings }) {
 }
 
 export function VoletReservations({ cfg }: { cfg: AppSettings }) {
+  const acomptes = lireAcomptes(cfg.ACOMPTE_PAR_TYPE);
   return (
     <>
       <Grille colonnes={3}>
@@ -263,6 +265,7 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
           max={100}
           step="0.5"
           valeur={cfg.ACOMPTE_PCT}
+          aide="Taux général. À 0, aucun acompte : la convention signée confirme le dossier."
         />
         <Champ
           label="Taux de TVA (%)"
@@ -312,6 +315,29 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
           aide="Statuts et assurance pour une association, assurance pour une entreprise ou un particulier. Un dossier déjà accepté n'est jamais remis en cause."
           pleine
         />
+        <fieldset className="grille-pleine" style={{ gridColumn: "1 / -1" }}>
+          <legend className="form-label">Acompte par type d'usager (% du montant)</legend>
+          <Grille colonnes={3}>
+            {Object.entries(ORGANISATION_TYPES).map(([type, label]) => (
+              <Champ
+                key={type}
+                label={label}
+                name={`ACOMPTE_TYPE_${type}`}
+                type="number"
+                min={0}
+                max={100}
+                step="0.5"
+                valeur={acomptes[type] ?? ""}
+                placeholder={`Taux général (${cfg.ACOMPTE_PCT} %)`}
+              />
+            ))}
+          </Grille>
+          <div className="form-text">
+            Un champ vide laisse le type au taux général ; 0 dispense ce type d'acompte. Un dossier
+            sans organisation est celui d'un particulier. Le taux s'applique aux devis à venir : les
+            dossiers déjà chiffrés gardent leur acompte.
+          </div>
+        </fieldset>
         <Champ
           label="Barème de frais d'annulation"
           name="ANNULATION_BAREME"
@@ -365,6 +391,18 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
         />
       </Grille>
       <div className="d-flex flex-column gap-2 mt-2 mb-3">
+        <Interrupteur
+          label="Les associations paient sur le secteur Salles"
+          name="ASSOCIATIONS_PAIENT_SALLE"
+          coche={cfg.ASSOCIATIONS_PAIENT_SALLE}
+          aide="Désactivé : toute réservation d'une association sur un espace du secteur est gratuite d'office (ni redevance, ni acompte), quelle que soit la grille tarifaire ; la caution de l'espace reste due."
+        />
+        <Interrupteur
+          label="Les associations paient sur le secteur Sports"
+          name="ASSOCIATIONS_PAIENT_SPORT"
+          coche={cfg.ASSOCIATIONS_PAIENT_SPORT}
+          aide="Activé : la grille tarifaire de chaque espace s'applique."
+        />
         <Interrupteur
           label="Rappel aux usagers 7 jours avant"
           name="RAPPEL_J7"

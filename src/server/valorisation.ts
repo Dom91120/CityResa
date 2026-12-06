@@ -94,7 +94,7 @@ export async function calculerValorisation(exercice: number): Promise<LigneValor
         devisRef = (
           await deviser(
             r.espaceId,
-            null,
+            { profilId: null, type: null },
             part.dedans,
             r.options.map((o) => ({ optionId: o.optionId, quantite: o.quantite })),
             r.materiels.map((m) => ({ materielId: m.materielId, quantite: m.quantite })),

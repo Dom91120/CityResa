@@ -201,7 +201,7 @@ réception par courriel.
 
 Les agents concernés sont notifiés (cloche, courriel). Le dossier regroupe tout : demandeur et
 organisation, créneaux, devis, pièces, **fil de discussion** avec l'usager et **notes internes**,
-**historique** horodaté. L'agent peut demander des précisions (statut « en traitement »),
+**historique** horodaté. L'agent peut demander des précisions (statut « complément demandé »),
 accepter, refuser avec motif, annuler, réaffecter le dossier à un collègue, modifier les
 options ou accorder la gratuité (montants recalculés), forcer une demande hors délai. Le
 **planning** (jour / semaine / mois, par site et par espace, couleur par espace) montre
@@ -218,7 +218,7 @@ est confirmé directement.
 
 ### Étape 7 — Facturation et paiement
 
-Factures d'**acompte** (pourcentage paramétrable), de **solde** et de **caution**, numérotées
+Factures d'**acompte** (pourcentage paramétrable : un taux général et, au besoin, un taux par type d'usager), de **solde** et de **caution**, numérotées
 (F260001 : F, l'année sur deux chiffres, le rang sur quatre), PDF, envoyées par courriel avec échéance. Enregistrement des règlements
 (régie, chèque, virement, carte, mandat administratif, gratuité) ; l'acompte réglé confirme le
 dossier signé ; relances des factures échues ; avoirs. Les services de la ville et les
@@ -558,9 +558,9 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
 | Statut | Signification | Vers |
 | --- | --- | --- |
 | brouillon | non envoyée | à traiter, annulée |
-| **à traiter** | reçue, en attente de décision | en traitement, acceptée, confirmée, refusée, annulée |
-| **en traitement** | précisions demandées à l'usager | à traiter, acceptée, confirmée, refusée, annulée |
-| **acceptée** | approuvée, convention à signer | signée, confirmée, annulée, en traitement |
+| **à traiter** | reçue, en attente de décision | complément demandé, acceptée, confirmée, refusée, annulée |
+| **complément demandé** | précisions demandées à l'usager | à traiter, acceptée, confirmée, refusée, annulée |
+| **acceptée** | approuvée, convention à signer | signée, confirmée, annulée, complément demandé |
 | **signée** | convention signée, acompte attendu | confirmée, annulée |
 | **confirmée** | tout est en ordre, l'espace est réservé | terminée, annulée |
 | terminée | l'événement a eu lieu | archivée |
@@ -568,10 +568,21 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
 | annulée | par l'usager ou la collectivité (motif) | archivée |
 | archivée | dossier clos | — |
 
-- Les statuts **à traiter, en traitement, acceptée, signée, confirmée** occupent l'espace
+- Les statuts **à traiter, complément demandé, acceptée, signée, confirmée** occupent l'espace
   (bloquent le créneau) ; **acceptée, signée, confirmée** sont fermes pour l'usager.
 - Une acceptation (ou confirmation) revérifie la disponibilité : un autre dossier a pu être
   confirmé entre-temps.
+- Un dossier « acceptée » s'affiche « Signature attendue » dans le back-office et « À signer » sur le
+  portail : « Acceptée » reste le mot de la décision (bouton, statut initial, historique,
+  courriels).
+- Une organisation qui règle par virement hors de l'application (drapeau de sa fiche) ne doit
+  pas d'acompte : ses factures sont émises, le dossier est confirmé dès la signature et la
+  facture se marque payée d'un clic.
+- Une association ne paie pas sur un secteur dont le réglage « Les associations paient » est
+  désactivé : devis à zéro, caution de l'espace maintenue, sans que le dossier porte une
+  gratuité accordée.
+- La frise d'un dossier compte quatre étapes (Demande, Signature, Confirmée, Terminée) ; une
+  étape « Acompte » s'y intercale quand le dossier en attend un : « signée » y est en cours.
 - « Acceptée » sans module de signature devient directement « confirmée ». Une convention
   signée sans acompte attendu confirme d'office ; avec acompte, le dossier reste « signée »
   jusqu'au règlement.
@@ -620,7 +631,7 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
   est moins cher.
 - Options : forfait (une fois), à l'heure (sur la durée totale), à l'unité (quantité).
   Matériel : gratuit, forfait, par unité, par unité et par jour (nombre de créneaux).
-- TVA au taux paramétré ; **acompte** en pourcentage du TTC ; **caution** de l'espace, hors
+- TVA au taux paramétré ; **acompte** en pourcentage du TTC (taux du type d'usager s'il en a un, sinon taux général ; `src/lib/acompte.ts`) ; **caution** de l'espace, hors
   devis, facturée à part et restituée ; **gratuité** : tout à zéro, lignes conservées pour
   mémoire (valorisation des mises à disposition).
 
@@ -751,7 +762,7 @@ rencontre.
 | E5 *(traité, § 9 lot 3)* | **Subventions : quel service instruit ?** Les associations sportives relèvent du Service des sports, les autres de la Vie associative. | Les droits sur les subventions tiennent au **rôle** (Gestionnaire : tout ; Agent : lecture), pas au service. Un seul service de contact se règle dans les paramètres (« Service de la vie associative »). | Répartition de l'instruction par service selon la case « association sportive » ou le secteur d'instruction ; contact du service instructeur sur le dossier. |
 | E6 *(traité, § 9 lot 4)* | **Usagers : service de référence.** | Le fichier des usagers est commun à tous les agents : tout agent en écriture valide une fiche, vérifie des pièces ou modifie une organisation, quel que soit son secteur. | Service de référence déduit du type (et de la case « sportive ») ; fiches à valider et pièces à vérifier présentées au bon service. |
 | E7 *(traité, § 9 lots 1 et 5)* | **Nommer les services** dans les écrans et les documents. | Les services n'existent pas en tant que tels : l'application connaît deux secteurs (Salles, Sports) et la fonction saisie sur chaque compte. Convention, courriels et factures portent l'identité de la collectivité, pas celle du service. | Référentiel des services (nom, courriel, téléphone) ; service affiché sur le dossier, la convention et les courriels. |
-| E8 | **Gratuité des associations : périmètre exact.** | La gratuité tient à la grille : nulle pour une association de la commune, payante pour une association extérieure (150 € la journée salle Gabriel Péri dans le jeu de démonstration). | Confirmer la règle de la Ville : gratuité pour toutes les associations ou pour les seules associations châtillonnaises ; avec ou sans plafond annuel. |
+| E8 | **Gratuité des associations : périmètre exact.** | La gratuité tient à la grille : nulle pour une association de la commune, payante pour une association extérieure (150 € la journée salle Gabriel Péri dans le jeu de démonstration). | Confirmer la règle de la Ville : gratuité pour toutes les associations ou pour les seules associations châtillonnaises ; avec ou sans plafond annuel. Depuis le 5 décembre, un réglage par secteur (« Les associations paient sur le secteur Salles / Sports ») rend gratuite d'office toute réservation d'une association sur le secteur, sans passer par la grille. |
 | E9 *(traité, § 9 lot 2)* | **Facturation réservée au Service des fêtes.** | Les rôles Agent et Gestionnaire ont l'écriture sur les paiements dans les deux secteurs. | Droit « Paiements » par service, ou confirmation que la règle actuelle convient. |
 | E10 *(traité, § 9 lot 5)* | **Comptes de démonstration** par service. | Le jeu de démonstration compte une gestionnaire du secteur Salles (qui tient à la fois la Vie associative et le Service des fêtes), un agent du secteur Sports et un élu ; aucun compte Communication, aucun financier. | Un compte par service et par niveau, un élu par délégation, pour dérouler les scénarios à plusieurs mains. |
 | E11 *(traité, § 9 lot 4)* | **Campagnes de créneaux par service.** Le Service des sports mène celle des gymnases, la Vie associative celle des salles. | Les campagnes ne suivent pas le secteur : tout agent en écriture voit toutes les campagnes et peut ouvrir aux vœux n'importe quel espace. Seule la décision sur un vœu est limitée aux espaces dont l'agent a la charge. | Campagne rattachée à un secteur (ou à un service) ; liste des campagnes et choix des espaces limités au périmètre de l'agent. |

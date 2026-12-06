@@ -208,7 +208,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 26. Reconnectez-vous avec le compte de Sophie, rouvrez le dossier, cliquez de nouveau sur
     **Approuver** et validez le panneau.
 
-    ✔ **Résultat attendu** : le dossier passe à **Acceptée**. Son historique porte, dans
+    ✔ **Résultat attendu** : le dossier passe à **Signature attendue**. Son historique porte, dans
     l'ordre : relecture demandée, relue, acceptée.
 
 ## G. Exporter et importer un circuit

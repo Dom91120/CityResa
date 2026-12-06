@@ -2,7 +2,9 @@
  * Paramètres : les onglets, les clés que chacun enregistre, et la lecture d'un onglet
  * depuis son formulaire (booléens non cochés → "false", secret vide → inchangé).
  */
+import { ecrireAcomptes, lireAcomptes } from "@/lib/acompte";
 import { ecrireBareme, lireBareme } from "@/lib/annulation";
+import { ORGANISATION_TYPES } from "@/lib/constantes";
 import { coche } from "@/lib/forms-util";
 import { lireReglePieces } from "@/lib/pieces";
 import { normalizeColor } from "@/lib/theming";
@@ -63,6 +65,9 @@ export const ONGLETS: Onglet[] = [
     cles: [
       "DELAI_ANNULATION_JOURS",
       "ACOMPTE_PCT",
+      "ACOMPTE_PAR_TYPE",
+      "ASSOCIATIONS_PAIENT_SALLE",
+      "ASSOCIATIONS_PAIENT_SPORT",
       "TVA_TAUX",
       "ARCHIVAGE_AUTO_JOURS",
       "RELANCE_SIGNATURE_JOURS",
@@ -159,6 +164,19 @@ export function lireOnglet(form: FormData, o: Onglet): Record<string, string> {
     }
     if (key === "PIECES_REGLE") {
       maj[key] = lireReglePieces(v);
+      continue;
+    }
+    if (key === "ACOMPTE_PAR_TYPE") {
+      // Un champ par type d'usager ; un champ vide laisse le type au taux général.
+      maj[key] = ecrireAcomptes(
+        lireAcomptes(
+          Object.keys(ORGANISATION_TYPES)
+            .map((t) => [t, form.get(`ACOMPTE_TYPE_${t}`)] as const)
+            .filter(([, x]) => typeof x === "string" && x.trim() !== "")
+            .map(([t, x]) => `${t}:${String(x).trim()}`)
+            .join(";"),
+        ),
+      );
       continue;
     }
     if (key === "ANNULATION_BAREME") {

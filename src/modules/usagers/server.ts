@@ -51,6 +51,8 @@ export type OrganisationEntree = {
   conventionnee: boolean;
   /** Association sportive : dossier de subvention et plan de budget sportifs. */
   sportive: boolean;
+  /** Règle ses factures par virement, hors de l'application. */
+  paiementHorsAppli: boolean;
   profilId: number | null;
   notes: string | null;
 };
@@ -78,6 +80,7 @@ export function lireOrganisation(form: FormData): OrganisationEntree {
     legalAppointedAt: parseDate(form.get("legal_appointed_at")),
     conventionnee: type === "association" && coche(form, "conventionnee"),
     sportive: type === "association" && coche(form, "sportive"),
+    paiementHorsAppli: coche(form, "paiement_hors_appli"),
     profilId: idOuNull(form, "profil_id"),
     notes: champOuNull(form, "notes"),
   };

@@ -1,0 +1,96 @@
+import { describe, expect, it } from "vitest";
+import {
+  associationExoneree,
+  decrireAcomptes,
+  ecrireAcomptes,
+  lireAcomptes,
+  tauxAcompte,
+  tauxAcompteDe,
+  usagerDevis,
+} from "@/lib/acompte";
+
+describe("lireAcomptes", () => {
+  it("lit un taux par type d'usager", () => {
+    expect(lireAcomptes("association:0;entreprise:50")).toEqual({ association: 0, entreprise: 50 });
+    expect(lireAcomptes(" entreprise : 12,5 % ")).toEqual({ entreprise: 12.5 });
+  });
+
+  it("ignore les types inconnus, les taux invalides et les doublons, borne à 100", () => {
+    expect(lireAcomptes("club:10;association:abc;entreprise:150;entreprise:20")).toEqual({
+      entreprise: 100,
+    });
+    expect(lireAcomptes("")).toEqual({});
+    expect(lireAcomptes(null)).toEqual({});
+  });
+
+  it("se réécrit dans l'ordre des types", () => {
+    expect(ecrireAcomptes(lireAcomptes("entreprise:50;association:0"))).toBe(
+      "association:0;entreprise:50",
+    );
+    expect(ecrireAcomptes({})).toBe("");
+  });
+});
+
+describe("tauxAcompte", () => {
+  const parType = lireAcomptes("association:0;entreprise:50");
+
+  it("prend le taux du type quand il existe, zéro compris", () => {
+    expect(tauxAcompte(30, parType, "association")).toBe(0);
+    expect(tauxAcompte(30, parType, "entreprise")).toBe(50);
+  });
+
+  it("retombe sur le taux général pour un type sans taux propre ou inconnu", () => {
+    expect(tauxAcompte(30, parType, "particulier")).toBe(30);
+    expect(tauxAcompte(30, parType, null)).toBe(30);
+    expect(tauxAcompte(30, {}, "association")).toBe(30);
+  });
+});
+
+describe("usagerDevis", () => {
+  it("tient un dossier sans organisation pour celui d'un particulier", () => {
+    expect(usagerDevis(null)).toEqual({ profilId: null, type: "particulier", horsAppli: false });
+    expect(usagerDevis({ profilId: 4, type: "association", paiementHorsAppli: true })).toEqual({
+      profilId: 4,
+      type: "association",
+      horsAppli: true,
+    });
+  });
+});
+
+describe("decrireAcomptes", () => {
+  it("dit le taux général et les exceptions", () => {
+    expect(decrireAcomptes(30, {})).toBe("30 %");
+    expect(decrireAcomptes(30, lireAcomptes("entreprise:50;association:0"))).toBe(
+      "30 %, sauf association 0 %, entreprise 50 %",
+    );
+  });
+});
+
+describe("tauxAcompteDe", () => {
+  it("ne demande aucun acompte à qui règle hors de l'application", () => {
+    const parType = lireAcomptes("association:20");
+    expect(
+      tauxAcompteDe(30, parType, { profilId: null, type: "association", horsAppli: true }),
+    ).toBe(0);
+    expect(tauxAcompteDe(30, parType, { profilId: null, type: "association" })).toBe(20);
+    expect(
+      tauxAcompteDe(30, parType, { profilId: null, type: "entreprise", horsAppli: false }),
+    ).toBe(30);
+  });
+});
+
+describe("associationExoneree", () => {
+  const paient = { salle: false, sport: true };
+
+  it("dispense les associations sur le secteur qui ne les fait pas payer", () => {
+    expect(associationExoneree(paient, "salle", "association")).toBe(true);
+    expect(associationExoneree(paient, "sport", "association")).toBe(false);
+  });
+
+  it("ne dispense ni les autres types, ni un usager de type inconnu, ni un secteur absent", () => {
+    expect(associationExoneree(paient, "salle", "entreprise")).toBe(false);
+    expect(associationExoneree(paient, "salle", "particulier")).toBe(false);
+    expect(associationExoneree(paient, "salle", null)).toBe(false);
+    expect(associationExoneree({}, "salle", "association")).toBe(false);
+  });
+});

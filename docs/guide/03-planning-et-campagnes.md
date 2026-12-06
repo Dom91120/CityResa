@@ -31,7 +31,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 **Règles à connaître**
 
-- Une demande encore à traiter ou en traitement apparaît avec la mention « à traiter » et une bordure en pointillés : le créneau est déjà bloqué, mais la décision reste à prendre.
+- Une demande encore à traiter ou en attente d'un complément apparaît avec la mention « à traiter » et une bordure en pointillés : le créneau est déjà bloqué, mais la décision reste à prendre.
 - Les blocages (travaux, fermetures) apparaissent en grisé avec leur motif.
 - Un agent rattaché à certains espaces ne voit que ceux-ci.
 
@@ -142,7 +142,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 **Règles à connaître**
 
-- Seules les réservations à traiter, en traitement, acceptées, signées ou confirmées se déplacent.
+- Seules les réservations à traiter, en attente d'un complément, acceptées, signées ou confirmées se déplacent.
 - Le glisser-déposer déplace une seule séance à la fois, sans changer d'espace ; il ne permet pas de modifier la durée. Pour une série ou un changement d'horaire plus complet, utilisez le crayon du créneau sur la fiche du dossier.
 - Les mêmes contrôles que sur la fiche s'appliquent : horaires d'ouverture, disponibilité, régénération de la convention ou avenant si elle est signée.
 - L'usager est prévenu par le courriel « Créneaux modifiés ».
@@ -373,7 +373,7 @@ Quand un seul espace est affiché, un bouton **Feuille de salle** apparaît à c
 
 - L'ordre de priorité est le suivant : 1. Ville, 2. Collectivité ou scolaire, 3. Association conventionnée, 4. Association, 5. Entreprise, particulier ou autre. Le caractère « conventionnée » se coche sur la fiche de l'usager.
 - L'arbitrage automatique retient les vœux par priorité, puis par ancienneté de dépôt ; un vœu en conflit avec un vœu retenu est refusé avec le motif « Créneau attribué en priorité à… ».
-- Chaque vœu attribué crée un dossier sur toute la saison, chaque semaine le jour demandé, hors jours fériés et, si demandé, hors vacances scolaires. Le dossier est « Acceptée » (convention à signer) quand la signature électronique est active, sinon « Confirmée ».
+- Chaque vœu attribué crée un dossier sur toute la saison, chaque semaine le jour demandé, hors jours fériés et, si demandé, hors vacances scolaires. Le dossier est « Signature attendue » (convention à signer) quand la signature électronique est active, sinon « Confirmée ».
 - Si le créneau est déjà pris par une réservation (un conseil municipal, par exemple), le vœu reste en attente avec le motif.
 - Les vœux ne sont pas classés par ordre de préférence et aucun courriel n'annonce l'ouverture du dépôt : les usagers découvrent la campagne dans « Mes vœux ».
 

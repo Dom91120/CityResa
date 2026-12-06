@@ -120,6 +120,16 @@ export function allFlagsIn(settings: AppSettings): FeatureFlags {
   ) as FeatureFlags;
 }
 
+/** La signature des conventions est-elle suivie ? (le mot du statut « Acceptée » en dépend) */
+/** Le module Paiements est-il actif ? (pour l'étape « Acompte » de la frise) */
+export async function paiementsSuivis(): Promise<boolean> {
+  return enabledIn(await getSettings(), "paiements");
+}
+
+export async function signatureSuivie(): Promise<boolean> {
+  return enabledIn(await getSettings(), "signature");
+}
+
 export async function allFlags(): Promise<FeatureFlags> {
   return allFlagsIn(await getSettings());
 }

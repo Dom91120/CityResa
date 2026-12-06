@@ -53,7 +53,7 @@ lisez :
 - le texte des courriels reçus par l'usager (accusé de réception, acceptation, facture, rappel) ;
 - le **lien d'activation** d'un compte invité à l'ouverture du portail (scénario 17).
 
-Les dossiers « Acceptée » déjà présents dans le jeu de démonstration se signent avec le code
+Les dossiers « Signature attendue » déjà présents dans le jeu de démonstration se signent avec le code
 indiqué dans le `README.md` (section « Comptes de démonstration »).
 
 ### Les comptes
@@ -206,11 +206,11 @@ des variantes.
 | --- | --- | --- | --- |
 | 5 | Sophie | Regardez la cloche et le compteur vert de **Réservations**. | Une notification « nouvelle demande » ; le compteur a augmenté d'un. |
 | 6 | Sophie | **Réservations** › onglet **À traiter** › **Répondre** sur le dossier de Martine (ch. 2.5). | Carte « Une décision est attendue » ; à droite, Événement, Demandeur (profil tarifaire), Matériel « À sortir », Montants. |
-| 7 | Sophie | **J'ai besoin d'informations** : demandez l'attestation d'assurance. | Statut **En traitement**. Le message est dans le fil de discussion. |
+| 7 | Sophie | **J'ai besoin d'informations** : demandez l'attestation d'assurance. | Statut **Complément demandé**. Le message est dans le fil de discussion. |
 | 8 | Martine | Ouvrez le dossier : lisez le message, répondez dans **Messages**, déposez un fichier dans **Documents** (nature : attestation d'assurance). | Côté usager, la phrase devient « La collectivité vous a demandé des précisions… ». |
 | 9 | Sophie | **Messages** (ch. 5.6), puis rouvrez le dossier. | La conversation est « à répondre » ; la pièce est dans la section Documents. |
 | 10 | Sophie | Dans le fil, écrivez une **note interne**. | Elle porte la pastille « Note interne ». Vérifiez côté Martine : elle ne la voit pas. |
-| 11 | Sophie | **Approuver** : vérifiez le récapitulatif, laissez la tarification payante, ajoutez un message (consignes), validez. | Statut **Acceptée**. La convention PDF est générée (menu « … » › Convention). La caution passe « attendue ». |
+| 11 | Sophie | **Approuver** : vérifiez le récapitulatif, laissez la tarification payante, ajoutez un message (consignes), validez. | Statut **Signature attendue**. La convention PDF est générée (menu « … » › Convention). La caution passe « attendue ». |
 
 ### C. La signature et l'acompte
 
@@ -239,7 +239,7 @@ des variantes.
 | 25 | Sophie | Section **Historique** du dossier. | Chaque étape ci-dessus, horodatée, avec son auteur. |
 
 **Règles illustrées** — délai minimal de l'espace ; profil tarifaire déduit du type et du code
-postal ; unité la moins chère ; statuts À traiter › En traitement › Acceptée › Signée ›
+postal ; unité la moins chère ; statuts À traiter › Complément demandé › Signature attendue › Signée ›
 Confirmée › Terminée ; l'acompte réglé confirme le dossier ; la caution a son propre cycle ;
 les manquants ne sont pas facturés d'office.
 
@@ -268,7 +268,7 @@ d'horaire, puis annule tard.
 | --- | --- | --- | --- |
 | 1 | Administrateur | **Paramètres › Réservations** : barème de frais d'annulation `30:20;7:50;2:100`, **Enregistrer** (ch. 9.4). | La phrase sous le champ rappelle le barème : 20 % à moins de 30 jours, 50 % à moins de 7, 100 % à moins de 2. |
 | 2 | Sophie | **+ Nouvelle réservation** (ch. 2.11) : Salle EMB - Rez de chaussée, **Appliquer** ; demandeur Atelier Numérique SAS ; un jour de semaine dans **quatre semaines**, 9 h – 18 h ; objet « Séminaire annuel », 120 participants ; une option et du matériel. | Le devis en direct applique la grille **Entreprise** (1 200 € la journée) ; caution de 1 000 €. |
-| 3 | Sophie | Dans **Décision** : statut initial « Acceptée », **Option jusqu'au** dans dix jours. **Créer la réservation**. | Dossier **Acceptée**, origine « Back-office », pastille « Option jusqu'au… ». Le créneau est bloqué au planning. |
+| 3 | Sophie | Dans **Décision** : statut initial « Acceptée », **Option jusqu'au** dans dix jours. **Créer la réservation**. | Dossier **Signature attendue**, origine « Back-office », pastille « Option jusqu'au… ». Le créneau est bloqué au planning. |
 | 4 | Sophie | Recommencez l'étape 2 avec une date dans **dix jours**. | Refus (délai de 21 jours), sauf en cochant **Passer outre le délai et l'horizon**. Annulez la saisie. |
 | 5 | Sophie | Saisissez une autre réservation sur le **même créneau** que l'étape 2. | Conflit, avec l'encadré **Créneaux équivalents libres**. Annulez la saisie. |
 | 6 | Julien | Portail › dossier : l'échéance de l'option est affichée. Signez la convention (code dans la console). | Statut **Signée** ; l'option tombe ; facture d'acompte émise. |
@@ -308,7 +308,7 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | 2 | Sandra | **Espaces** › Salle de la Folie Desmares › demande pour un samedi dans **un mois**, 14 h – 22 h, « Gala de fin d'année », événement **ouvert au public**. | Le devis affiche un total de **0 €** (salle annoncée « Gratuit ») : le tarif du profil est nul. Aucun acompte ; la caution (600 €) est rappelée. |
 | 3 | Sandra | Envoyez la demande. | Statut **À l'étude**. |
 | 4 | Sophie | Ouvrez le dossier : section **Montants**. | Lignes à zéro, total « Gratuit ». Section Demandeur : profil « Association de la commune ». |
-| 5 | Sophie | **Approuver**. | Statut **Acceptée**, convention à signer. |
+| 5 | Sophie | **Approuver**. | Statut **Signature attendue**, convention à signer. |
 | 6 | Sandra | Signez la convention. | Le dossier passe **directement Confirmée** : pas d'acompte attendu, donc pas d'étape « Signée ». Aucune facture. |
 | 7 | Sophie | Section **Factures** du dossier. | Aucune facture, ni acompte ni solde à facturer ; seul **Facturer la caution (600 €)** est proposé. |
 | 8 | Sophie | **Valorisation** (ch. 7.5), exercice en cours, ligne Around dance, dépliez « N dossiers ». | Le dossier compte dans les heures mises à disposition et dans l'**avantage en nature** (valeur de référence moins redevance nulle). |
@@ -320,7 +320,7 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | 9 | Sophie | **+ Nouvelle réservation** pour **Martine Dupont** (particulier), Salle Gabriel Péri, dans trois semaines ; dans Décision, activez **Mise à disposition gratuite** sans fondement. | Refus : le fondement est obligatoire. |
 | 10 | Sophie | Réactivez **Mise à disposition gratuite** (remise à l'arrêt par le refus), saisissez le fondement (« Intérêt général – fête de quartier »), statut initial « Confirmée ». | Le dossier naît **À traiter**, pas « Confirmée » : son circuit soumet la gratuité accordée à la main au **visa de l'élu**. Carte **Circuit** : « L'acceptation attend : Visa de l'élu sur la gratuité », étape « En attente » ; historique « Dossier retenu par son circuit ». |
 | 10 bis | Pierre | **Mes étapes** (compteur à 2 avec R260009) : ouvrez le dossier, puis **Visa accordé** avec un commentaire. | L'étape passe « Visa accordé » ; Sophie est prévenue par la cloche. |
-| 10 ter | Sophie | Rouvrez le dossier, **Approuver** en laissant la gratuité et son fondement. | **Acceptée** ; pastille **Gratuité** dans Montants ; redevance et caution à zéro ; aucune facture. Essayez avant le visa : l'approbation est retenue avec un message jaune. |
+| 10 ter | Sophie | Rouvrez le dossier, **Approuver** en laissant la gratuité et son fondement. | **Signature attendue** ; pastille **Gratuité** dans Montants ; redevance et caution à zéro ; aucune facture. Essayez avant le visa : l'approbation est retenue avec un message jaune. |
 
 ### C. L'association extérieure à valider
 
@@ -329,7 +329,7 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | 11 | Josette | Portail › **Mon organisation**. | « En attente de validation » ; profil « Association extérieure » déduit du code postal. |
 | 12 | Sophie | **Usagers** › onglet **À valider**, puis cherchez GAMA dans **Tous**. | L'onglet est vide pour elle : GAMA est une association sportive, son service de référence est le Service des sports. Sur la fiche : « Service de référence : Service des sports », pas de bouton **Valider**. |
 | 13 | Karim | **Usagers** › onglet **À valider** › GAMA (ch. 5.3), puis **Valider**. | Pastille « À valider », pièces attendues manquantes ; la fiche est validée ; courriel aux membres dans la console. |
-| 14 | Josette | Demandez la Salle Gabriel Péri, une journée dans trois semaines. | Le devis est **payant** (150 € la journée) : la gratuité tient à la commune, pas au statut d'association. |
+| 14 | Josette | Demandez la Salle Gabriel Péri, une journée dans trois semaines. | Le devis est **gratuit** malgré le tarif « Association extérieure » (150 € la journée) : le jeu de démonstration ne fait pas payer les associations sur le secteur Salles (Paramètres › Réservations). La caution reste due. Sur un équipement sportif, la grille s'applique. |
 | 15 | Sophie | **Usagers** › onglet **Pièces à vérifier** (ch. 5.5). | Les organisations dont une pièce datée a expiré ou expire bientôt (une pièce manquante n'y figure pas : onglet vide sur le jeu de démonstration). |
 
 **Règles illustrées** — la gratuité d'une association châtillonnaise vient de la **grille**
@@ -695,7 +695,7 @@ le décrit, on le simule, on le publie, on le vérifie.
 | 7 | Sandra | Portail : nouvelle demande de salle, **ouverte au public**. | Dossier « À l'étude ». |
 | 8 | Sophie | Ouvrez le dossier : carte **Circuit** en v2, étape « Relecture » à demander. **Approuver**. | Acceptation retenue (message jaune), relecture demandée d'office. |
 | 9 | Communication | **Mes étapes** : ouvrez le dossier, **Relu, bon pour envoi**. | Le compte lit le dossier ; Sophie est prévenue. |
-| 10 | Sophie | **Approuver** de nouveau. | **Acceptée**. Historique : relecture demandée, relue, acceptée. |
+| 10 | Sophie | **Approuver** de nouveau. | **Signature attendue**. Historique : relecture demandée, relue, acceptée. |
 | 10a | Administrateur | Sur le circuit, menu « … » › **Exporter (fichier)**. Créez un circuit « Salles · essai » (réservations), puis menu « … » › **Importer un fichier…** avec le fichier téléchargé. | Le nouveau circuit reçoit en **brouillon** l'aiguillage et les étapes du premier ; rien n'est en service tant qu'il n'est pas publié. Importé dans un circuit de subvention, le fichier est refusé. Supprimez le circuit d'essai. |
 | 11 | Sophie | Ouvrez un dossier d'association **créé avant** la publication. | Sa carte Circuit affiche toujours **v1** et indique « la version 2 est en service ». |
 | 11a | Sophie | Sur ce dossier : **Passer à la version 2**, confirmez. | La carte affiche **v2** ; une étape déjà demandée y figure toujours avec sa réponse ; l'historique porte « Circuit : passage à la version 2 ». La relecture ajoutée à l'étape 3 s'applique désormais à ce dossier s'il est ouvert au public. |
@@ -795,7 +795,7 @@ en version 1 : après le scénario 14, rechargez le jeu de démonstration avant 
 | --- | --- | --- | --- |
 | 1 | Nadia | Tableau de bord, puis **Réservations** › **À traiter**. | Sa file ne contient que les demandes de particuliers et d'entreprises (Communication) ; le filtre des services affiche **Mes services**. |
 | 2 | Nadia | Ouvrez R260009 (association), via **Tous les services**. | Elle le lit ; la décision revient à la Vie associative. |
-| 3 | Nadia | Ouvrez une demande d'un particulier, **Approuver**. | Acceptée. Dans la console, le courriel à l'usager est signé « Communication, Ville de Châtillon », avec le courriel du service. |
+| 3 | Nadia | Ouvrez une demande d'un particulier, **Approuver**. | Signature attendue. Dans la console, le courriel à l'usager est signé « Communication, Ville de Châtillon », avec le courriel du service. |
 | 4 | Usager du dossier | Portail : le dossier, puis **Lire la convention (PDF)**. | « Votre interlocuteur : Communication » sur le dossier ; « Dossier suivi par : Communication » sur la convention. |
 | 4b | Sophie, puis Karim | Sophie : ouvrez R260003 (Around dance, Vie associative, confirmé) › section **Documents** › **Régénérer la convention**, puis l'**Aperçu PDF**. Karim : faites de même sur R260019 (Gymnase les Sablons). | La convention de la Vie associative est « représentée par Claire Vasseur, Directrice de la communication », qui figure aussi dans le bloc « Pour la collectivité » : c'est le signataire saisi sur ce service et sur la Communication (Administration › Processus et circuits › Services). Celle du Service des sports, qui n'en a pas, porte le signataire de la collectivité (« La Maire »). |
 | 4a | Nadia | **Planning** › **Présences**, puis, depuis la fiche de la **Salle de la Folie Desmares** (onglet **Indisponibilités** › **Bloquer une période**), bloquez-la du mercredi 16 décembre 17 h au jeudi 17 décembre 23 h. | Les créneaux de la Vie associative n'apparaissent pas dans ses présences. L'aperçu de fermeture marque R260004 « Vie associative · décide de l'annulation » ; après **Fermer l'espace**, seul le créneau sans service (le Conseil municipal, R260023) est annulé et Sophie reçoit « Fermeture exceptionnelle · R260004 ». |

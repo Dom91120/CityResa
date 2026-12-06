@@ -74,7 +74,7 @@ export default async function StatistiquesPage({
   const heures = heuresReservees(reservations, p);
   const encaisse = revenusEncaisses(paiements);
   const natures = parNature(reservations);
-  const statuts = parStatut(reservations);
+  const statuts = parStatut(reservations, page.features.signature);
   const espacesTop = topEspaces(reservations, paiements, p);
   const orgsTop = topOrganisations(reservations, p);
   const grille = heatmap(reservations, p);

@@ -55,7 +55,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
    Notez le nom du demandeur. Cliquez sur **Approuver**, vérifiez le récapitulatif dans le
    panneau qui s'ouvre, puis cliquez de nouveau sur **Approuver**.
 
-   ✔ **Résultat attendu** : le dossier passe **Acceptée**. Dans la console du serveur, les deux
+   ✔ **Résultat attendu** : le dossier passe **Signature attendue**. Dans la console du serveur, les deux
    courriels à l'usager (demande acceptée, convention à signer) sont signés « Communication »,
    « Ville de Châtillon », avec le courriel du service.
 
@@ -157,7 +157,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
 15. Déconnectez Camille et connectez-vous avec le compte de Sophie. Dans **Réservations**,
     ouvrez le dossier R260016 (« Repas de famille (baptême) », 1 141 €). Une facture ne
-    s'émet qu'une fois la convention signée : si le dossier est encore « Acceptée », marquez-le
+    s'émet qu'une fois la convention signée : si le dossier est encore « Signature attendue », marquez-le
     signé comme au scénario 14 (**Marquer signée (papier)**). Sur un dossier ordinaire,
     l'acompte part d'office à la signature ; ici, il attend le visa de la régie. Dans la
     section **Factures**, cliquez sur **Facturer l'acompte**.

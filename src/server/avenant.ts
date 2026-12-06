@@ -4,7 +4,9 @@
  * modification et la nouvelle liste des créneaux, puis est signé à son tour par l'usager
  * (code à usage unique, comme la convention) ou sur papier par un agent.
  */
+
 import type { Avenant } from "@/generated/prisma/client";
+import { usagerDevis } from "@/lib/acompte";
 import { ORGANISATION_TYPES } from "@/lib/constantes";
 import { nomRepresentant, qualiteRepresentant } from "@/lib/dossier-usager";
 import { dateCourte, dateHeure, montant, plage } from "@/lib/libelles";
@@ -53,7 +55,7 @@ export async function htmlAvenant(r: ReservationComplete, a: Avenant): Promise<s
   const creneaux = r.creneaux.filter((c) => c.status === "prevu");
   const devis = await deviser(
     r.espaceId,
-    r.organisation?.profilId ?? null,
+    usagerDevis(r.organisation),
     creneaux,
     r.options.map((o) => ({ optionId: o.optionId, quantite: o.quantite })),
     r.materiels.map((m) => ({ materielId: m.materielId, quantite: m.quantite })),

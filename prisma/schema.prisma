@@ -678,6 +678,9 @@ model Organisation {
   conventionnee    Boolean      @default(false)
   /// Association sportive : dossier de subvention et plan de budget sportifs.
   sportive         Boolean      @default(false)
+  /// Règle ses factures par virement, hors de l'application : pas d'acompte, le dossier est
+  /// confirmé dès la signature et la facture se marque payée d'un clic.
+  paiementHorsAppli Boolean     @default(false) @map("paiement_hors_appli")
   createdAt        DateTime     @default(now()) @map("created_at") @db.Timestamptz
   updatedAt        DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 

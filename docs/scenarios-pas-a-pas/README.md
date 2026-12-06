@@ -65,7 +65,7 @@ lisez :
 - le texte des courriels reçus par l'usager (accusé de réception, acceptation, facture, rappel) ;
 - le **lien d'activation** d'un compte invité à l'ouverture du portail (scénario 17).
 
-Les dossiers « Acceptée » déjà présents dans le jeu de démonstration se signent avec le code
+Les dossiers « Signature attendue » déjà présents dans le jeu de démonstration se signent avec le code
 indiqué dans le `README.md`, section « Comptes de démonstration ».
 
 ## Les comptes

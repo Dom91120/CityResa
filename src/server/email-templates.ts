@@ -43,7 +43,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     body:
       '<p>Bonjour {{prenom}},</p><p>Pour instruire votre demande <strong>{{numero}}</strong> ({{espace}}, {{dates}}), nous avons besoin de précisions :</p><blockquote>{{message}}</blockquote><p>Répondez directement depuis votre espace : <a href="{{lien}}">Répondre à la demande</a></p>' +
       SIGNATURE,
-    aide: "Envoyé quand un agent passe la demande « en traitement » avec un message.",
+    aide: "Envoyé quand un agent demande un complément à l'usager (statut « Complément demandé »).",
   },
   {
     key: "reservation_acceptee",

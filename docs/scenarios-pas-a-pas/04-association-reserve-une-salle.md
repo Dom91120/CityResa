@@ -64,7 +64,7 @@ sont données en relatif : choisissez un jour hors jours fériés.
 7. Cliquez sur **Approuver**. Dans le panneau qui s'ouvre, ne changez rien, puis cliquez sur
    **Approuver**.
 
-   ✔ **Résultat attendu** : le statut passe à **Acceptée** ; la carte de décision devient
+   ✔ **Résultat attendu** : le statut passe à **Signature attendue** ; la carte de décision devient
    **Convention à signer**.
 
 > **Vous êtes** Sandra Da Silva, usager (association Around dance). Fenêtre de navigation
@@ -167,7 +167,7 @@ sont données en relatif : choisissez un jour hors jours fériés.
     **Approuver**, laissez **Mise à disposition gratuite** activée avec son fondement, puis
     cliquez sur **Approuver**.
 
-    ✔ **Résultat attendu** : le statut passe à **Acceptée**. L'en-tête de la section
+    ✔ **Résultat attendu** : le statut passe à **Signature attendue**. L'en-tête de la section
     **Montants** porte la pastille **Gratuité**. La redevance et la caution sont à zéro. Aucune
     facture n'est émise.
 
@@ -223,8 +223,10 @@ sont données en relatif : choisissez un jour hors jours fériés.
     sur **Demander une réservation**. Saisissez une **Date** dans **trois semaines** et des
     heures qui couvrent la journée.
 
-    ✔ **Résultat attendu** : le devis est **payant** : 150 € la journée. La gratuité tient à la
-    commune, pas au statut d'association. Vous pouvez quitter le formulaire avec **Annuler**,
+    ✔ **Résultat attendu** : le devis est **gratuit**, malgré le tarif « Association
+    extérieure » de 150 € la journée : le jeu de démonstration ne fait pas payer les
+    associations sur le secteur Salles (Paramètres › Réservations). La caution reste due ; sur
+    un équipement sportif, la grille s'applique. Vous pouvez quitter le formulaire avec **Annuler**,
     sans envoyer la demande.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, responsable de la Vie associative).

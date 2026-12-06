@@ -115,7 +115,7 @@ Les alertes possibles, des plus urgentes (en rouge) aux simples informations :
 | Options arrivant à échéance | Une option approche de sa date limite ; sans confirmation, le créneau sera libéré d'office | Réservations à traiter |
 | Cautions à restituer ou retenir | Caution encaissée, événement passé depuis plus de 30 jours (par défaut) | Réservations, filtre caution |
 | Retenues sur caution à valider | Réservé aux administrateurs : retenue au-delà du seuil de double validation | Réservations, filtre caution |
-| Demandes sans réponse depuis plus de 7 jours | Demande à traiter ou en traitement depuis plus d'une semaine | Réservations à traiter |
+| Demandes sans réponse depuis plus de 7 jours | Demande à traiter ou en attente d'un complément depuis plus d'une semaine | Réservations à traiter |
 | Fiches d'usager à valider | Organisation inscrite mais pas encore validée | Usagers, filtre à valider |
 | Conversations à répondre | Fil de dossier où l'usager a écrit en dernier, sans réponse d'un agent | Messages |
 
@@ -228,7 +228,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 - Le titre **Recherche**, le nombre de résultats et le rappel du mot cherché.
 - Le champ de recherche, avec une croix pour l'effacer.
 - Les résultats **regroupés par type** : Réservation, Espace, Site, Usager, Compte usager, Matériel, Subvention, Membre de l'équipe. Chaque groupe indique son nombre de résultats.
-- Pour une réservation : le numéro, l'intitulé, l'espace, la date, le demandeur et une étiquette de statut (À traiter, Acceptée, Confirmée, Terminée, Archivée…).
+- Pour une réservation : le numéro, l'intitulé, l'espace, la date, le demandeur et une étiquette de statut (À traiter, Signature attendue, Confirmée, Terminée, Archivée…).
 
 **Comment faire**
 
@@ -310,7 +310,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 **Ce que l'on voit**
 
 - Le bouton **+ Nouvelle réservation** en haut à droite.
-- **Le parcours d'une demande** : une frise (Demande, Signature, Confirmée, Terminée) et un tableau des étapes **À traiter**, **En traitement**, **Acceptée**, **Signée**, **Confirmée**, **Terminée**, avec pour chacune qui agit et ce qui se passe. Une phrase rappelle qu'une demande peut être **Refusée** ou **Annulée** à tout moment avant l'événement.
+- **Le parcours d'une demande** : une frise (Demande, Signature, Confirmée, Terminée, avec l'étape Acompte si la collectivité en demande un) et un tableau des étapes **À traiter**, **Complément demandé**, **Signature attendue**, **Signée**, **Confirmée**, **Terminée**, avec pour chacune qui agit et ce qui se passe. Une phrase rappelle qu'une demande peut être **Refusée** ou **Annulée** à tout moment avant l'événement.
 - **Qui fait quoi** : une ligne par rôle (Administrateur, Gestionnaire, Agent, Financier, Élu, Lecteur, Usager) et le rappel qu'un agent peut être limité à certains espaces depuis **Mon équipe**.
 - **Questions fréquentes** : approuver une demande, signature électronique, émission des factures, lecture du planning, gestion du matériel, demandes de subvention, validation d'un nouvel usager, raccourci de recherche.
 - **Les écrans** (replié) : des raccourcis vers les principaux écrans.

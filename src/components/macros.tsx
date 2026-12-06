@@ -4,16 +4,19 @@
  */
 import { Icone } from "@/components/icones";
 import {
-  ETAPES,
+  acompteAttendu,
+  etapesFrise,
   FACTURE_STATUS,
   ORGANISATION_TYPE_TEINTES,
   ORGANISATION_TYPES,
   RESERVATION_STATUS,
   type ReservationStatus,
   SUBVENTION_STATUS,
+  statutAgent,
   statutUsager,
 } from "@/lib/constantes";
 import { initiales } from "@/lib/libelles";
+import { paiementsSuivis, signatureSuivie } from "@/server/features";
 
 /** Une pastille colorée : `<Chip teinte="rose">À traiter</Chip>`. */
 export function Chip({
@@ -42,10 +45,11 @@ export function Chip({
 }
 
 /**
- * Le statut d'une réservation : UN mot, UNE couleur, partout dans le back-office. Sur le
- * portail (`usager`), deux statuts prennent le mot de l'usager (statutUsager), même couleur.
+ * Le statut d'une réservation : UN mot, UNE couleur, partout dans le back-office (statutAgent :
+ * « Acceptée » s'y lit « Signature attendue » quand la signature est suivie). Sur le
+ * portail (`usager`), trois statuts prennent le mot de l'usager (statutUsager), même couleur.
  */
-export function StatutResa({
+export async function StatutResa({
   status,
   lg = false,
   usager,
@@ -56,7 +60,9 @@ export function StatutResa({
 }) {
   const s = RESERVATION_STATUS[status as ReservationStatus];
   if (!s) return <Chip lg={lg}>{status}</Chip>;
-  const mot = usager ? statutUsager(status as ReservationStatus, usager.signature) : s;
+  const mot = usager
+    ? statutUsager(status as ReservationStatus, usager.signature)
+    : statutAgent(status as ReservationStatus, await signatureSuivie());
   return (
     <Chip teinte={s.teinte} lg={lg} titre={mot.aide}>
       {mot.label}
@@ -107,8 +113,22 @@ export function Avatar({
   );
 }
 
-/** La frise d'avancement d'un dossier : Demande → Signature → Confirmée → Terminée. */
-export function Frise({ status, grande = false }: { status: string; grande?: boolean }) {
+/**
+ * La frise d'avancement d'un dossier : Demande → Signature → Confirmée → Terminée, avec une
+ * étape « Acompte » avant la confirmation quand le dossier en attend un (`dossier`), ou quand
+ * on la demande d'office (`acompte`, pour une frise d'exemple).
+ */
+export async function Frise({
+  status,
+  grande = false,
+  dossier,
+  acompte = false,
+}: {
+  status: string;
+  grande?: boolean;
+  dossier?: { montantTtc: number; acompte: number };
+  acompte?: boolean;
+}) {
   const st = status as ReservationStatus;
   if (["refusee", "annulee"].includes(st)) {
     return (
@@ -127,10 +147,13 @@ export function Frise({ status, grande = false }: { status: string; grande?: boo
       </div>
     );
   }
-  const index = ETAPES.findIndex((e) => e.statuts.includes(st));
+  const etapes = etapesFrise(
+    acompte || (dossier ? acompteAttendu(dossier, await paiementsSuivis()) : false),
+  );
+  const index = etapes.findIndex((e) => e.statuts.includes(st));
   return (
     <div className={`frise${grande ? " frise--grande" : ""}`}>
-      {ETAPES.map((e, i) => (
+      {etapes.map((e, i) => (
         <div
           key={e.cle}
           className={`frise-etape${i < index ? " faite" : i === index ? " courante" : ""}`}

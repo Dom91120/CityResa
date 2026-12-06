@@ -26,6 +26,8 @@ export const BOOL_KEYS = new Set([
   "PROCESSUS_ENABLED",
   "PLANNING_PERSONNEL_ENABLED",
   "RAPPEL_J7",
+  "ASSOCIATIONS_PAIENT_SALLE",
+  "ASSOCIATIONS_PAIENT_SPORT",
   "RAPPEL_J1",
   "PLANNING_HEBDO_ENABLED",
   "VALIDATION_COMPTE_USAGER",
@@ -66,6 +68,7 @@ export const MANAGED = new Set<string>([
   "COLLECTIVITE_EMAIL",
   "PIECES_REGLE",
   "ANNULATION_BAREME",
+  "ACOMPTE_PAR_TYPE",
   "COLLECTIVITE_TELEPHONE",
   "COLLECTIVITE_SITE_WEB",
   "COLLECTIVITE_SIGNATAIRE",
@@ -151,6 +154,12 @@ export type AppSettings = EnvOnly & {
   DOCUMENT_MAX_MB: number;
   TVA_TAUX: number;
   ACOMPTE_PCT: number;
+  /** Taux d'acompte propres à certains types d'usager : « association:0;entreprise:50 ». */
+  ACOMPTE_PAR_TYPE: string;
+  /** Les associations paient-elles sur les espaces du secteur Salles ? Sinon gratuit d'office. */
+  ASSOCIATIONS_PAIENT_SALLE: boolean;
+  /** Même réglage pour le secteur Sports. */
+  ASSOCIATIONS_PAIENT_SPORT: boolean;
   RAPPEL_J7: boolean;
   RAPPEL_J1: boolean;
   /** Planning hebdomadaire (PDF) envoyé aux gestionnaires de chaque espace. */
@@ -292,6 +301,9 @@ export function envDefaults(): AppSettings {
     DOCUMENT_MAX_MB: envInt("DOCUMENT_MAX_MB", 10),
     TVA_TAUX: envFloat("TVA_TAUX", 0),
     ACOMPTE_PCT: envFloat("ACOMPTE_PCT", 30),
+    ACOMPTE_PAR_TYPE: envStr("ACOMPTE_PAR_TYPE", ""),
+    ASSOCIATIONS_PAIENT_SALLE: envBool("ASSOCIATIONS_PAIENT_SALLE", true),
+    ASSOCIATIONS_PAIENT_SPORT: envBool("ASSOCIATIONS_PAIENT_SPORT", true),
     RAPPEL_J7: envBool("RAPPEL_J7", true),
     RAPPEL_J1: envBool("RAPPEL_J1", true),
     PLANNING_HEBDO_ENABLED: envBool("PLANNING_HEBDO_ENABLED", false),

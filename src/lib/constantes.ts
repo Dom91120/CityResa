@@ -142,7 +142,7 @@ export const RESERVATION_STATUS: Record<
     actif: true,
   },
   en_traitement: {
-    label: "En traitement",
+    label: "Complément demandé",
     teinte: "sky",
     aide: "Des informations ont été demandées à l'usager.",
     actif: true,
@@ -177,10 +177,11 @@ export const RESERVATION_STATUS: Record<
 };
 
 /**
- * Le mot et l'aide d'un statut pour l'USAGER (portail). Deux statuts y changent de nom, pour
+ * Le mot et l'aide d'un statut pour l'USAGER (portail). Trois statuts y changent de nom, pour
  * dire ce qui se passe de son point de vue : « À traiter » est le mot de l'agent (pour l'usager,
- * sa demande est « À l'étude ») et un dossier accepté attend sa signature (« À signer »), si la
- * signature de la convention est suivie (`signature`). La couleur reste celle du statut.
+ * sa demande est « À l'étude ») ; là où l'agent a demandé un complément, l'usager en a un « à
+ * fournir » ; un dossier accepté attend sa signature (« À signer »), si la signature de la
+ * convention est suivie (`signature`). La couleur reste celle du statut.
  */
 export function statutUsager(
   status: ReservationStatus,
@@ -188,8 +189,32 @@ export function statutUsager(
 ): { label: string; aide: string } {
   if (status === "a_traiter")
     return { label: "À l'étude", aide: "Demande reçue : la collectivité l'étudie." };
+  if (status === "en_traitement")
+    return {
+      label: "Complément à fournir",
+      aide: "La collectivité vous a demandé des précisions : répondez dans le fil de discussion.",
+    };
   if (status === "acceptee" && signature)
     return { label: "À signer", aide: "Demande acceptée : il vous reste à signer la convention." };
+  return RESERVATION_STATUS[status];
+}
+
+/**
+ * Le statut tel que l'AGENT le lit (back-office). « Acceptée » dit la décision prise ; quand la
+ * signature de la convention est suivie (`signature`), la pastille dit plutôt ce que le dossier
+ * attend : « Signature attendue ». La décision, elle, garde son mot (boutons, statut initial,
+ * historique, courriels). Sans module de signature, rien ne change.
+ */
+export function statutAgent(
+  status: ReservationStatus,
+  signature: boolean,
+): { label: string; teinte: string; aide: string; actif: boolean } {
+  if (status === "acceptee" && signature)
+    return {
+      ...RESERVATION_STATUS.acceptee,
+      label: "Signature attendue",
+      aide: "Demande acceptée : la signature de la convention est attendue.",
+    };
   return RESERVATION_STATUS[status];
 }
 
@@ -225,6 +250,30 @@ export const ETAPES: { cle: string; label: string; statuts: ReservationStatus[] 
   { cle: "confirmation", label: "Confirmée", statuts: ["signee", "confirmee"] },
   { cle: "terminee", label: "Terminée", statuts: ["terminee", "archivee"] },
 ];
+
+/**
+ * Les étapes de la frise d'un dossier. Quand un acompte est attendu, une étape « Acompte »
+ * s'intercale entre la signature et la confirmation : un dossier signé y attend son règlement.
+ */
+export function etapesFrise(acompte: boolean): typeof ETAPES {
+  if (!acompte) return ETAPES;
+  return ETAPES.flatMap((e) =>
+    e.cle === "confirmation"
+      ? [
+          { cle: "acompte", label: "Acompte", statuts: ["signee"] as ReservationStatus[] },
+          { ...e, statuts: ["confirmee"] as ReservationStatus[] },
+        ]
+      : [e],
+  );
+}
+
+/** Un acompte est-il attendu sur ce dossier ? (module Paiements actif, dossier payant) */
+export function acompteAttendu(
+  r: { montantTtc: number; acompte: number },
+  paiements: boolean,
+): boolean {
+  return paiements && r.montantTtc > 0 && r.acompte > 0;
+}
 
 export const RESERVATION_SOURCES: Record<string, string> = {
   portail: "Portail",

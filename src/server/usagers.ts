@@ -163,6 +163,7 @@ export async function creerOrganisationSeule(
     legalAppointedAt: Date | null;
     conventionnee: boolean;
     sportive: boolean;
+    paiementHorsAppli?: boolean;
     profilId: number | null;
     notes: string | null;
   },
@@ -195,6 +196,7 @@ export async function creerOrganisationSeule(
       legalAppointedAt: e.legalAppointedAt,
       conventionnee: e.conventionnee,
       sportive: e.sportive,
+      paiementHorsAppli: e.paiementHorsAppli ?? false,
       notes: e.notes,
       profilId: e.profilId ?? (await profilParDefaut(e.type, e.postalCode)),
       validatedAt: new Date(),

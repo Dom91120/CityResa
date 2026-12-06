@@ -1,7 +1,8 @@
 import { Section } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { Chip, Frise } from "@/components/macros";
-import { RESERVATION_STATUS, ROLE_SEEDS } from "@/lib/constantes";
+import { RESERVATION_STATUS, ROLE_SEEDS, statutAgent } from "@/lib/constantes";
+import { getSettings } from "@/server/config-store";
 import { contextePage } from "@/server/page";
 
 export const metadata = { title: "Astuces - CityRésa" };
@@ -89,6 +90,8 @@ const FAQ: { q: string; r: React.ReactNode; lien?: [string, string] }[] = [
 
 export default async function AidePage() {
   const page = await contextePage();
+  // La frise d'exemple porte l'étape « Acompte » quand la collectivité en demande un.
+  const acompte = page.features.paiements && (await getSettings()).ACOMPTE_PCT > 0;
   const roles = ROLE_SEEDS.filter((r) => !r.isUsager);
   return (
     <>
@@ -124,7 +127,7 @@ export default async function AidePage() {
 
       <Section titre="Le parcours d'une demande" icone="clipboard-list">
         <div className="mb-3">
-          <Frise status="signee" grande />
+          <Frise status="signee" acompte={acompte} grande />
         </div>
         <div className="table-responsive">
           <table className="table align-middle mb-0">
@@ -140,7 +143,7 @@ export default async function AidePage() {
                 <tr key={e.statut}>
                   <td>
                     <Chip teinte={RESERVATION_STATUS[e.statut].teinte}>
-                      {RESERVATION_STATUS[e.statut].label}
+                      {statutAgent(e.statut, page.features.signature).label}
                     </Chip>
                   </td>
                   <td className="small fw-medium">{e.qui}</td>

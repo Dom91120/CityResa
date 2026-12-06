@@ -513,7 +513,7 @@ export function CarteDecision({
           (la même frise que l'usager sur le portail), puis dit ce qu'il reste à faire. */}
       <h5>{titre}</h5>
       <div className="decision-frise">
-        <Frise status={r.status} grande />
+        <Frise status={r.status} dossier={r} grande />
       </div>
       <p className="mb-3" style={{ fontSize: ".88rem" }}>
         {texte}
@@ -782,7 +782,7 @@ export function ModalesDecision({
         csrf={csrf}
         bouton="Envoyer"
         icone="send"
-        aide="Le message est envoyé à l'usager ; la demande passe « En traitement » jusqu'à sa réponse."
+        aide="Le message est envoyé à l'usager ; la demande passe « Complément demandé »."
       >
         <input type="hidden" name="statut" value="en_traitement" />
         <label className="form-label" htmlFor="infos-message">
@@ -1471,6 +1471,13 @@ export function SectionMontants({
             </Chip>
             {r.gratuitMotif ? <small className="text-muted">{r.gratuitMotif}</small> : null}
           </span>
+        ) : devis.exonere ? (
+          <Chip
+            teinte="emerald"
+            titre="Les associations ne paient pas sur ce secteur (Paramètres › Réservations)."
+          >
+            Gratuit pour les associations
+          </Chip>
         ) : (
           <strong>{montant(r.montantTtc)}</strong>
         )

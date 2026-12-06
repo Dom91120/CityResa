@@ -13,6 +13,7 @@ import {
   type ReservationStatus,
   SECTEURS,
   STATUTS_OCCUPANTS,
+  statutAgent,
 } from "@/lib/constantes";
 import type { Intervalle } from "@/lib/creneaux";
 import { hm, parisParts, toParisWall } from "@/lib/paris-time";
@@ -49,7 +50,7 @@ export function couleurEvt(
 }
 
 /** La légende du mode : libellé → couleur CSS. */
-export function legende(mode: Couleur): [string, string][] {
+export function legende(mode: Couleur, signature = false): [string, string][] {
   if (mode === "statut")
     return (
       Object.entries(RESERVATION_STATUS) as [
@@ -60,7 +61,7 @@ export function legende(mode: Couleur): [string, string][] {
       .filter(([k]) =>
         ["a_traiter", "en_traitement", "acceptee", "signee", "confirmee"].includes(k),
       )
-      .map(([, v]) => [v.label, `var(--${v.teinte}-text)`]);
+      .map(([k, v]) => [statutAgent(k, signature).label, `var(--${v.teinte}-text)`]);
   if (mode === "usager")
     return Object.entries(ORGANISATION_TYPE_TEINTES).map(([k, t]) => [
       LIBELLES_TYPES[k] ?? k,
@@ -212,11 +213,13 @@ export function resumeFiltres(
   secteur = "",
   /** Les noms des services, pour dire le filtre en clair. */
   services: readonly [string, string][] = [],
+  /** La signature des conventions est suivie (le mot du statut « Acceptée » en dépend). */
+  signature = false,
 ): string {
   const parts: string[] = [];
   if (secteur && SECTEURS[secteur]) parts.push(`Secteur : ${SECTEURS[secteur].label}`);
   if (f.statuts.length)
-    parts.push(`Statut : ${f.statuts.map((s) => RESERVATION_STATUS[s].label).join(", ")}`);
+    parts.push(`Statut : ${f.statuts.map((s) => statutAgent(s, signature).label).join(", ")}`);
   if (f.types.length)
     parts.push(`Usagers : ${f.types.map((t) => ORGANISATION_TYPES[t] ?? t).join(", ")}`);
   if (f.services?.length) {
@@ -426,6 +429,7 @@ const jourUtc = (d: Date) => {
 export function lignesExport(
   lignes: readonly LigneListe[],
   espaces: ReadonlyMap<number, { name: string; site: string }>,
+  signature = false,
 ): LigneExport[] {
   return lignes.map((l) => {
     // Une fin à minuit pile appartient au jour qui s'achève, pas au suivant.
@@ -444,7 +448,9 @@ export function lignesExport(
       usager: l.qui,
       typeUsager: resa ? (ORGANISATION_TYPES[l.typeUsager ?? "particulier"] ?? "") : "",
       statut: l.status
-        ? (RESERVATION_STATUS[l.status as ReservationStatus]?.label ?? l.status)
+        ? l.status in RESERVATION_STATUS
+          ? statutAgent(l.status as ReservationStatus, signature).label
+          : l.status
         : "Bloqué",
     };
   });

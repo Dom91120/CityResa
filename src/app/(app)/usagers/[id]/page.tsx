@@ -236,6 +236,12 @@ export default async function UsagerPage({ params }: { params: Promise<{ id: str
                   />
                 </>
               ) : null}
+              {org.paiementHorsAppli ? (
+                <Lu
+                  label="Règlement"
+                  valeur={<Chip teinte="slate">Par virement, hors application</Chip>}
+                />
+              ) : null}
               <Lu
                 label="Téléphone"
                 valeur={org.phone ? <a href={`tel:${org.phone}`}>{org.phone}</a> : null}

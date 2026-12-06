@@ -1,3 +1,4 @@
+import { usagerDevis } from "@/lib/acompte";
 import {
   decrireRecurrence,
   developperRecurrence,
@@ -52,12 +53,12 @@ export async function POST(req: Request) {
     const org = d.organisationId
       ? await prisma.organisation.findUnique({
           where: { id: d.organisationId },
-          select: { profilId: true },
+          select: { profilId: true, type: true, paiementHorsAppli: true },
         })
       : null;
     const devis = await deviser(
       d.espaceId,
-      org?.profilId ?? null,
+      usagerDevis(org),
       creneaux,
       d.options,
       d.materiels,

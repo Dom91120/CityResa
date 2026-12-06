@@ -3,6 +3,7 @@ import { FormDocument, ListeDocuments } from "@/components/documents";
 import { BoutonOuvrir, FilRetour, Lu, Lus, ModalAction, Section } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { Chip, Frise, StatutFacture, StatutResa } from "@/components/macros";
+import { usagerDevis } from "@/lib/acompte";
 import { fraisPrevus, lireBareme } from "@/lib/annulation";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { decrireCaution } from "@/lib/caution";
@@ -43,7 +44,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
     forParent("reservation", r.id),
     deviser(
       r.espaceId,
-      r.organisation?.profilId ?? null,
+      usagerDevis(r.organisation),
       creneaux.length ? creneaux : r.creneaux,
       r.options.map((o) => ({ optionId: o.optionId, quantite: o.quantite })),
       r.materiels.map((m) => ({ materielId: m.materielId, quantite: m.quantite })),
@@ -111,7 +112,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="mb-3" style={{ maxWidth: 520 }}>
-        <Frise status={r.status} grande />
+        <Frise status={r.status} dossier={r} grande />
       </div>
 
       <EncartEtape etape={etape} lien={etape.action ? `#${etape.action}` : undefined} />

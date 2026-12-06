@@ -4,12 +4,15 @@
  * horaire. Le chargement est regroupé dans `chargerStatistiques` ; les calculs sont des
  * fonctions pures sur les lignes chargées.
  */
+
 import type { Prisma } from "@/generated/prisma/client";
 import {
   ORGANISATION_TYPES,
   RESERVATION_SOURCES,
   RESERVATION_STATUS,
+  type ReservationStatus,
   STATUTS_FERMES,
+  statutAgent,
 } from "@/lib/constantes";
 import { dateCourte, dateHeure, NOMS_JOURS_COURTS } from "@/lib/libelles";
 import {
@@ -153,7 +156,8 @@ export async function valeurGracieuse(rows: ResaStat[]): Promise<{
     try {
       const d = await deviser(
         r.espaceId,
-        r.organisation?.profilId ?? null,
+        // La valeur de référence : au tarif du profil, sans l'exonération du secteur.
+        { profilId: r.organisation?.profilId ?? null, type: null },
         creneaux,
         r.options.map((o) => ({ optionId: o.optionId, quantite: o.quantite })),
         r.materiels.map((m) => ({ materielId: m.materielId, quantite: m.quantite })),
@@ -259,9 +263,14 @@ export function parNature(rows: ResaStat[]): { label: string; nb: number }[] {
 /** Réservations par statut, dans l'ordre du cycle de vie. */
 export function parStatut(
   rows: { status: string }[],
+  signature = false,
 ): { cle: string; label: string; nb: number }[] {
-  return Object.entries(RESERVATION_STATUS)
-    .map(([cle, s]) => ({ cle, label: s.label, nb: rows.filter((r) => r.status === cle).length }))
+  return (Object.keys(RESERVATION_STATUS) as ReservationStatus[])
+    .map((cle) => ({
+      cle,
+      label: statutAgent(cle, signature).label,
+      nb: rows.filter((r) => r.status === cle).length,
+    }))
     .filter((x) => x.nb > 0);
 }
 
@@ -415,12 +424,19 @@ export const COLONNES_EXPORT: { cle: string; label: string; largeur: number }[] 
   { cle: "delai", label: "Délai (j)", largeur: 10 },
 ];
 
-export function ligneExport(r: ResaStat, p: Periode): Record<string, string | number> {
+export function ligneExport(
+  r: ResaStat,
+  p: Periode,
+  signature = false,
+): Record<string, string | number> {
   const prevus = r.creneaux.filter((c) => c.status === "prevu").length;
   return {
     numero: r.numero,
     titre: r.title,
-    statut: RESERVATION_STATUS[r.status as keyof typeof RESERVATION_STATUS]?.label ?? r.status,
+    statut:
+      r.status in RESERVATION_STATUS
+        ? statutAgent(r.status as ReservationStatus, signature).label
+        : r.status,
     espace: r.espace.name,
     site: r.espace.site.name,
     organisation: r.organisation?.name ?? "",
@@ -444,11 +460,11 @@ export function ligneExport(r: ResaStat, p: Periode): Record<string, string | nu
   };
 }
 
-export function lignesCsv(rows: ResaStat[], p: Periode): (string | number)[][] {
+export function lignesCsv(rows: ResaStat[], p: Periode, signature = false): (string | number)[][] {
   return [
     COLONNES_EXPORT.map((c) => c.label),
     ...rows.map((r) => {
-      const l = ligneExport(r, p);
+      const l = ligneExport(r, p, signature);
       return COLONNES_EXPORT.map((c) => l[c.cle]);
     }),
   ];

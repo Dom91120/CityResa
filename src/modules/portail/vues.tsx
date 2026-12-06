@@ -416,7 +416,7 @@ export function CarteReservation({ r, cfg }: { r: ReservationUsager; cfg: AppSet
           </span>
         </div>
         <div className="mt-2" style={{ maxWidth: 360 }}>
-          <Frise status={r.status} />
+          <Frise status={r.status} dossier={r} />
         </div>
       </div>
       <div className="droite">
@@ -540,7 +540,7 @@ export function Montants({ devis, gratuit }: { devis: Devis; gratuit: boolean })
         ) : null}
         <tr className="total">
           <td>Total{devis.tva ? " TTC" : ""}</td>
-          <td className="text-end">{gratuit ? "Gratuit" : montant(devis.ttc)}</td>
+          <td className="text-end">{gratuit || devis.exonere ? "Gratuit" : montant(devis.ttc)}</td>
         </tr>
         {devis.acompte && !gratuit ? (
           <tr>
@@ -558,6 +558,12 @@ export function Montants({ devis, gratuit }: { devis: Devis; gratuit: boolean })
           <tr>
             <td className="text-muted" colSpan={2}>
               Mise à disposition à titre gracieux.
+            </td>
+          </tr>
+        ) : devis.exonere ? (
+          <tr>
+            <td className="text-muted" colSpan={2}>
+              Gratuit pour les associations.
             </td>
           </tr>
         ) : null}

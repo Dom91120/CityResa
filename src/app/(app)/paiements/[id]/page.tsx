@@ -67,6 +67,22 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
         }
         actions={
           <>
+            {peutEditer && f.status === "a_payer" && client?.paiementHorsAppli && reste > 0 ? (
+              <form method="POST" action={`${ici}/paiement`}>
+                <input type="hidden" name="csrf_token" value={page.csrf} />
+                <input type="hidden" name="next" value={ici} />
+                <input type="hidden" name="montant" value={reste.toFixed(2)} />
+                <input type="hidden" name="mode" value="virement" />
+                <input type="hidden" name="date" value={todayParisISO()} />
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  title={`Règlement par virement reçu hors application : ${montant(reste)} à la date du jour`}
+                >
+                  <Icone nom="check" taille={15} /> Marquer payée
+                </button>
+              </form>
+            ) : null}
             {peutEditer && f.status === "a_payer" ? (
               <BoutonOuvrir
                 cible="modal-paiement"

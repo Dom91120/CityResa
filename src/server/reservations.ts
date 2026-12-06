@@ -5,6 +5,13 @@
  */
 
 import type { Prisma } from "@/generated/prisma/client";
+import {
+  associationExoneree,
+  lireAcomptes,
+  tauxAcompteDe,
+  type UsagerDevis,
+  usagerDevis,
+} from "@/lib/acompte";
 import { fraisPrevus, lireBareme } from "@/lib/annulation";
 import {
   RESERVATION_STATUS,
@@ -232,7 +239,7 @@ export type DemandeEntree = {
 /** Le devis d'une demande (pur calcul, sans écriture). */
 export async function deviser(
   espaceId: number,
-  profilId: number | null,
+  usager: UsagerDevis,
   creneaux: Intervalle[],
   options: { optionId: number; quantite: number }[],
   materiels: { materielId: number; quantite: number }[],
@@ -249,9 +256,16 @@ export async function deviser(
       ? prisma.materiel.findMany({ where: { id: { in: materiels.map((m) => m.materielId) } } })
       : [],
   ]);
-  return calculerDevis({
+  // Une association ne paie pas sur un secteur qui ne fait pas payer les associations : tout est
+  // à zéro, sans que ce soit une gratuité accordée par un agent (`gratuit` reste tel que demandé).
+  const exonere = associationExoneree(
+    { salle: cfg.ASSOCIATIONS_PAIENT_SALLE, sport: cfg.ASSOCIATIONS_PAIENT_SPORT },
+    espace.secteur,
+    usager.type,
+  );
+  const devis = calculerDevis({
     tarifs,
-    profilId,
+    profilId: usager.profilId,
     creneaux,
     options: opts.map((o) => ({
       label: o.label,
@@ -267,9 +281,13 @@ export async function deviser(
     })),
     tvaTaux: cfg.TVA_TAUX,
     caution: espace.cautionAmount,
-    gratuit,
-    acomptePct: cfg.ACOMPTE_PCT,
+    gratuit: gratuit || exonere,
+    acomptePct: tauxAcompteDe(cfg.ACOMPTE_PCT, lireAcomptes(cfg.ACOMPTE_PAR_TYPE), usager),
   });
+  if (!exonere) return devis;
+  // La caution n'est pas une redevance : elle reste due, comme avec un tarif nul dans la grille.
+  const caution = gratuit ? 0 : Math.round((espace.cautionAmount || 0) * 100) / 100;
+  return { ...devis, gratuit, exonere: true, caution };
 }
 
 /**
@@ -409,7 +427,7 @@ export async function creerReservation(
   }
   const devis = await deviser(
     espace.id,
-    org?.profilId ?? null,
+    usagerDevis(org),
     creneaux,
     e.options,
     e.materiels,
@@ -767,7 +785,7 @@ export async function poserOption(
 ): Promise<void> {
   if (!(STATUTS_OPTION as readonly string[]).includes(r.status))
     throw new UserFacingError(
-      "Une option se pose sur un dossier à traiter, en traitement ou accepté.",
+      "Une option se pose sur un dossier à traiter, en attente d'un complément ou accepté.",
     );
   if (expiresAt <= new Date()) throw new UserFacingError("L'échéance de l'option est déjà passée.");
   if (expiresAt > r.startAt)
@@ -1083,7 +1101,7 @@ export async function recalculerMontants(
   if (!r) throw new UserFacingError("Réservation introuvable.");
   const devis = await deviser(
     r.espaceId,
-    r.organisation?.profilId ?? null,
+    usagerDevis(r.organisation),
     r.creneaux.filter((c) => c.status === "prevu"),
     r.options.map((o) => ({ optionId: o.optionId, quantite: o.quantite })),
     r.materiels.map((m) => ({ materielId: m.materielId, quantite: m.quantite })),

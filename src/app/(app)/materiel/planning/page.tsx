@@ -1,7 +1,7 @@
 import { Icone } from "@/components/icones";
 import { urlAvec, VideBloc } from "@/components/liste";
 import { Chip } from "@/components/macros";
-import { JOURS_ISO, RESERVATION_STATUS, STATUTS_OCCUPANTS } from "@/lib/constantes";
+import { JOURS_ISO, STATUTS_OCCUPANTS, statutAgent } from "@/lib/constantes";
 import {
   chargeSurFenetre,
   libelleRattachement,
@@ -233,7 +233,10 @@ export default async function PlanningMaterielPage({
           <FiltreCases
             name="statut"
             icone="circle-check"
-            options={STATUTS_OCCUPANTS.map((s) => [s, RESERVATION_STATUS[s].label])}
+            options={STATUTS_OCCUPANTS.map((s) => [
+              s,
+              statutAgent(s, page.features.signature).label,
+            ])}
             choisis={statutsChoisis}
             tous="Tous les dossiers"
             plusieurs={(n) => `${n} statuts`}

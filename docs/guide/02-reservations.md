@@ -19,7 +19,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 - Une zone de recherche (numéro, titre, organisation, demandeur) et des filtres. **Tous les sites**, **Tous les espaces**, **Tous les types d'usager** et **Tous les agents** sont des boutons qui ouvrent des cases à cocher, comme sur le planning : vous pouvez retenir plusieurs sites, plusieurs espaces (ceux des sites cochés), plusieurs types ou plusieurs agents ; rien de coché = tous, et le bouton rappelle le choix (« 2 sites »). Si la Ville a déclaré ses services (chapitre 12), un bouton **Tous les services** s'y ajoute : pour un agent qui appartient à un service, il affiche **Mes services** et la liste se limite par défaut à ses dossiers. Viennent ensuite, sous la même forme de bouton mais à choix unique, la période (ce mois-ci, ce trimestre, cette année, 30 ou 90 derniers jours, 12 derniers mois) et l'ordre de tri.
 - Deux petits boutons à droite pour passer de l'affichage en **cartes** à l'affichage en **tableau**.
 - Chaque carte présente la photo de l'espace, le titre de l'événement, la pastille de statut, le numéro (de la forme R260001 : R pour réservation, l'année sur deux chiffres, puis le rang sur quatre), l'espace et son site, le demandeur avec son type (Particulier, Association, Entreprise…), la nature de l'événement, le nombre de participants, la date et les horaires (et le nombre de créneaux quand il y en a plusieurs).
-- À droite de chaque carte, une frise d'avancement en quatre étapes (Demande, Signature, Confirmée, Terminée), la date de réception et un bouton : **Répondre** pour une demande à traiter, **Suivre** pour un dossier accepté, signé ou confirmé, **Voir** pour les autres.
+- À droite de chaque carte, une frise d'avancement en quatre étapes (Demande, Signature, Confirmée, Terminée), cinq avec l'étape **Acompte** quand le dossier en attend un, la date de réception et un bouton : **Répondre** pour une demande à traiter, **Suivre** pour un dossier accepté, signé ou confirmé, **Voir** pour les autres.
 
 **Comment faire**
 
@@ -46,7 +46,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 **Ce que l'on voit**
 
-- Les dossiers « À traiter » (demande reçue, aucune décision) et « En traitement » (des précisions ont été demandées à l'usager).
+- Les dossiers « À traiter » (demande reçue, aucune décision) et « Complément demandé » (des précisions ont été demandées à l'usager).
 - Le tri par défaut « Dépôt : le plus ancien d'abord ».
 - Pour chaque demande, l'ancienneté de réception (« reçue il y a 5 j ») et le bouton **Répondre**.
 
@@ -97,9 +97,9 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 | Statut | Signification | Peut devenir |
 | --- | --- | --- |
 | Brouillon | Demande non envoyée | À traiter, Annulée |
-| À traiter | Demande reçue, en attente d'une décision | En traitement, Acceptée, Confirmée, Refusée, Annulée |
-| En traitement | Des informations ont été demandées à l'usager | À traiter, Acceptée, Confirmée, Refusée, Annulée |
-| Acceptée | Demande approuvée : convention à signer | Signée, Confirmée, Annulée, En traitement |
+| À traiter | Demande reçue, en attente d'une décision | Complément demandé, Signature attendue, Confirmée, Refusée, Annulée |
+| Complément demandé | Des informations ont été demandées à l'usager | À traiter, Signature attendue, Confirmée, Refusée, Annulée |
+| Signature attendue | Demande acceptée : convention à signer | Signée, Confirmée, Annulée, Complément demandé |
 | Signée | Convention signée : paiement ou confirmation en attente | Confirmée, Annulée |
 | Confirmée | Tout est en ordre : l'espace est réservé | Terminée, Annulée |
 | Terminée | L'événement a eu lieu | Archivée |
@@ -107,10 +107,12 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 | Annulée | Par l'usager ou la collectivité (avec motif) | Archivée |
 | Archivée | Dossier clos | — |
 
+« Signature attendue » est le mot affiché pour une demande acceptée ; la décision, elle, garde son mot : le bouton **Approuver**, le statut initial « Acceptée » d'une saisie directe et la ligne « acceptée » de l'historique.
+
 La carte de décision propose, selon le statut :
 
-- **À traiter / En traitement** : **Approuver**, **Décliner**, et le lien **J'ai besoin d'informations**.
-- **Acceptée** : **Relancer l'usager**, **Marquer signée (papier)** et le lien **Annuler la réservation**.
+- **À traiter / Complément demandé** : **Approuver**, **Décliner**, et le lien **J'ai besoin d'informations**.
+- **Signature attendue** : **Relancer l'usager**, **Marquer signée (papier)** et le lien **Annuler la réservation**.
 - **Signée** : **Confirmer** (sans attendre le paiement) et **Annuler** ; **Facturer l'acompte** si aucune facture d'acompte n'a encore été émise.
 - **Confirmée** : **Terminer** et **Annuler**.
 - **Terminée** : **Archiver**.
@@ -118,7 +120,7 @@ La carte de décision propose, selon le statut :
 
 **Règles à connaître**
 
-- Les dossiers à traiter, en traitement, acceptés, signés et confirmés occupent l'espace : le créneau n'est plus disponible pour quelqu'un d'autre.
+- Les dossiers à traiter, en attente d'un complément, acceptés, signés et confirmés occupent l'espace : le créneau n'est plus disponible pour quelqu'un d'autre.
 - Accepter ou confirmer revérifie la disponibilité : si un autre dossier a pris le créneau entre-temps, l'acceptation est refusée avec le nom du dossier en conflit.
 - Si la signature électronique est désactivée, une demande acceptée passe directement « Confirmée ».
 - Une convention signée sans acompte attendu confirme le dossier d'office ; avec un acompte, le dossier reste « Signée » jusqu'au règlement de l'acompte, qui le confirme automatiquement.
@@ -160,7 +162,7 @@ La carte de décision propose, selon le statut :
 
 1. Cliquez sur **J'ai besoin d'informations**.
 2. Rédigez le **Message à l'usager** (obligatoire), par exemple pour réclamer une attestation d'assurance.
-3. Cliquez sur **Envoyer**. Le message part dans le fil de discussion et par courriel ; la demande passe « En traitement ».
+3. Cliquez sur **Envoyer**. Le message part dans le fil de discussion et par courriel ; la demande passe « Complément demandé ».
 4. Quand l'usager a répondu, revenez sur le dossier et décidez avec **Approuver** ou **Décliner**.
 
 **Règles à connaître**
@@ -177,7 +179,7 @@ La carte de décision propose, selon le statut :
 
 ![Dossier accepté](captures/reservation-acceptee.webp)
 
-*Figure — un dossier « Acceptée » : convention à signer, code envoyé par SMS, sections Convention & signature et Caution & états des lieux dépliées.*
+*Figure — un dossier « Signature attendue » : convention à signer, code envoyé par SMS, sections Convention & signature et Caution & états des lieux dépliées.*
 
 **Ce que l'on voit**
 
@@ -244,7 +246,7 @@ La carte de décision propose, selon le statut :
 
 **Comment faire**
 
-1. Sur un dossier à traiter, en traitement ou accepté, cliquez sur **Poser une option**.
+1. Sur un dossier à traiter, en attente d'un complément ou accepté, cliquez sur **Poser une option**.
 2. Indiquez la **Date limite** et l'**Heure** (18 h par défaut).
 3. Cliquez sur **Poser l'option**.
 4. Pour supprimer l'échéance, cliquez sur **Lever**.
