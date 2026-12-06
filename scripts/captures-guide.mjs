@@ -208,7 +208,7 @@ const CAPTURES = [
   { nom: "reservation-a-traiter", compte: "gestionnaire", url: "/reservations/5", hauteur: 3200 },
   { nom: "reservation-acceptee", compte: "gestionnaire", url: "/reservations/18", hauteur: 3200 },
   { nom: "reservation-confirmee", compte: "gestionnaire", url: "/reservations/26", hauteur: 3600 },
-  { nom: "reservation-recurrente", compte: "gestionnaire", url: "/reservations/1", hauteur: 3200 },
+  { nom: "reservation-recurrente", compte: "gestionnaire", url: "/reservations/2", hauteur: 3200 },
   {
     nom: "reservation-nouvelle",
     compte: "gestionnaire",
@@ -224,7 +224,7 @@ const CAPTURES = [
   {
     nom: "creneau-modifier",
     compte: "gestionnaire",
-    url: "/reservations/1/creneaux/10/modifier",
+    url: "/reservations/2/creneaux/27/modifier",
     hauteur: 1600,
   },
   {

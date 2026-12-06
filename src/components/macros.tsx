@@ -152,7 +152,9 @@ export async function Frise({
   );
   const index = etapes.findIndex((e) => e.statuts.includes(st));
   return (
-    <div className={`frise${grande ? " frise--grande" : ""}`}>
+    <div
+      className={`frise frise--parcours${etapes.length === 4 ? " frise--quatre" : ""}${grande ? " frise--grande" : ""}`}
+    >
       {etapes.map((e, i) => (
         <div
           key={e.cle}

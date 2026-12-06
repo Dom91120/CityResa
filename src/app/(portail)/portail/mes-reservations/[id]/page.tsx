@@ -59,6 +59,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         icone: "pen-line",
         teinte: "rose",
         action: "avenant",
+        bouton: "Signer l'avenant",
       }
     : prochaineEtape(r, cfg);
   // Une étape du circuit en cours (visa, relecture) peut dire à l'usager où en est sa demande.

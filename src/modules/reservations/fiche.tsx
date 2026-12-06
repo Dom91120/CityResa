@@ -988,7 +988,7 @@ export function FilDiscussion({
                 <Fragment key={m.id}>
                   {separateur ? <div className="fil-date">{dateLongue(m.createdAt)}</div> : null}
                   <div
-                    className={`msg${m.isInternal ? " msg--interne" : ""}${m.authorKind === "systeme" ? " msg--systeme" : ""}`}
+                    className={`msg${m.isInternal ? " msg--interne" : ""}${m.authorKind === "systeme" ? " msg--systeme" : ""}${m.authorKind === "agent" ? " msg--moi" : ""}`}
                   >
                     <Avatar nom={nomAuteur(m, r)} taille="sm" agent={m.authorKind === "agent"} />
                     <div className="msg-corps">

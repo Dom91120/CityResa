@@ -165,7 +165,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - Le bouton **Nouvelle demande** et les onglets **En cours**, **À signer** et **Passées et archivées**, avec leur nombre de dossiers. **À signer** ne montre que les demandes acceptées dont la convention attend votre signature : son chiffre est celui de la pastille rose de **Mes réservations** dans le menu, et l'onglet n'apparaît que s'il y a au moins une convention à signer.
 - Une ligne par dossier : photo, objet, statut (Confirmée, À signer, À l'étude…), espace, date et horaires, numéro (N° R260026) et bouton **Voir le dossier**.
 - Trois statuts portent ici le mot de l'usager : **À l'étude** (la Ville lit « À traiter » dans son outil), **Complément à fournir** (« Complément demandé » pour la Ville) et **À signer** (« Signature attendue » pour la Ville). Les autres sont les mêmes des deux côtés.
-- Sous chaque dossier, la phrase « prochaine étape » et une frise en quatre étapes : Demande, Signature, Confirmée, Terminée. Quand un acompte est attendu, une étape **Acompte** s'intercale avant Confirmée : le dossier signé y reste jusqu'au règlement.
+- Sous chaque dossier, la phrase « prochaine étape », en gras et à la couleur du statut quand c'est à vous d'agir (répondre, signer, régler), et une frise en quatre étapes : Demande, Signature, Confirmée, Terminée. Quand un acompte est attendu, une étape **Acompte** s'intercale avant Confirmée : le dossier signé y reste jusqu'au règlement.
 
 **Comment faire**
 1. Lisez la phrase de chaque dossier : elle dit ce que vous devez faire, par exemple « il vous reste à signer la convention ».
@@ -224,7 +224,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 
 **Ce que l'on voit**
 - En tête : objet, statut, numéro, espace, la frise des étapes et le bouton **Annuler ma réservation**.
-- Le bandeau **Prochaine étape** avec le lien **Y aller**.
+- Le bandeau **Prochaine étape**. Quand c'est à vous d'agir, il prend la couleur du statut (bleu pour un complément à fournir, rose pour une convention à signer, violet ou vert pour une facture à régler) et porte un bouton : **Répondre**, **Signer**, **Signer l'avenant** ou **Voir la facture**. Sinon il reste vert, sans bouton.
 - La carte **Signer la convention** :
   - **Étape 1 · Recevoir mon code** : la confirmation de l'envoi par SMS et sa date limite, le **Téléphone mobile**, le bouton **Renvoyer un code** ;
   - **Étape 2 · Signer** : **Code reçu (6 chiffres)**, **Votre nom complet**, case **J'ai lu la convention et j'en accepte les termes**, bouton **Signer la convention**.
@@ -234,7 +234,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 1. Lisez la convention : quand elle est prête, un lien **Lire la convention (PDF)** apparaît dans la carte. Sur la capture, elle est encore « en cours de préparation ».
 2. Demandez le code : il arrive par SMS sur le mobile indiqué, ou par courriel à défaut. **Renvoyer un code** en envoie un nouveau.
 3. Saisissez le code à 6 chiffres et votre nom complet, cochez la case, puis cliquez sur **Signer la convention**.
-4. Pour poser une question, écrivez dans **Messages** puis cliquez sur **Envoyer**. La réponse arrive aussi par courriel.
+4. Pour poser une question, écrivez dans **Messages** puis cliquez sur **Envoyer**. La réponse arrive aussi par courriel. Vos messages (et ceux des autres membres de votre organisation) se rangent à droite, dans une bulle ; ceux de la Ville restent à gauche.
 5. Pour joindre une pièce (assurance, programme…), utilisez **Documents** : choisissez le fichier, sa **Nature** et un **Intitulé** facultatif, puis cliquez sur **Déposer**.
 
 **Règles à connaître**
@@ -288,7 +288,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - **Factures** : une seule facture d'acompte, « À payer », avec son échéance et son **PDF**.
 
 **Comment faire**
-1. Cliquez sur **Y aller** dans le bandeau : la page descend aux factures.
+1. Cliquez sur **Voir la facture** dans le bandeau : la page descend aux factures.
 2. Téléchargez la facture d'acompte avec **PDF** et réglez-la avant l'échéance.
 3. Dès que la Ville enregistre le paiement, le dossier passe en « Confirmée ».
 

@@ -363,18 +363,19 @@ export function BlocSignature({
 }
 
 export function EncartEtape({ etape, lien }: { etape: Etape; lien?: string }) {
+  const agir = Boolean(lien && etape.action);
   return (
-    <div className="astuce mb-3">
+    // L'usager doit agir : le bandeau prend la couleur du statut et porte un bouton.
+    <div className={`astuce mb-3${agir ? ` astuce-agir astuce-${etape.teinte}` : ""}`}>
       <Icone nom={etape.icone} taille={18} />
       <div className="flex-grow-1">
         <strong>Prochaine étape.</strong> {etape.texte}
-        {lien && etape.action ? (
-          <>
-            {" "}
-            <a href={lien}>Y aller</a>
-          </>
-        ) : null}
       </div>
+      {agir ? (
+        <a href={lien} className="btn btn-sm btn-primary flex-shrink-0">
+          {etape.bouton ?? "Y aller"}
+        </a>
+      ) : null}
     </div>
   );
 }
@@ -411,7 +412,12 @@ export function CarteReservation({ r, cfg }: { r: ReservationUsager; cfg: AppSet
             <Icone nom="calendar-days" taille={13} /> {plage(r.startAt, r.endAt)}
             {nb > 1 ? ` · ${pluriel(nb, "créneau", "créneaux")}` : ""}
           </span>
-          <span className={`text-${etape.teinte === "red" ? "danger" : "body"}`}>
+          <span
+            className={
+              etape.action ? "fw-semibold" : `text-${etape.teinte === "red" ? "danger" : "body"}`
+            }
+            style={etape.action ? { color: `var(--${etape.teinte}-text)` } : undefined}
+          >
             <Icone nom={etape.icone} taille={13} /> {etape.texte}
           </span>
         </div>
@@ -470,7 +476,9 @@ export function FilMessages({
             return (
               <div key={m.id}>
                 {sep ? <div className="fil-date mb-2">{dateMoyenne(m.createdAt)}</div> : null}
-                <div className={`msg${m.authorKind === "systeme" ? " msg--systeme" : ""}`}>
+                <div
+                  className={`msg${m.authorKind === "systeme" ? " msg--systeme" : ""}${m.authorKind === "usager" ? " msg--moi" : ""}`}
+                >
                   <Avatar nom={nom} taille="sm" agent={m.authorKind === "agent"} />
                   <div className="msg-corps">
                     <div className="msg-auteur">

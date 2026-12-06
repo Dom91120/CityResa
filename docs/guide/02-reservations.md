@@ -233,6 +233,7 @@ La carte de décision propose, selon le statut :
 **Règles à connaître**
 
 - Un message à l'usager lui est envoyé par courriel et apparaît dans ses notifications.
+- Les messages de la collectivité (les vôtres, ceux de vos collègues et les notes internes) se rangent à droite, dans une bulle ; ceux de l'usager restent à gauche.
 - Un message de l'usager prévient les agents de l'espace (cloche et courriel) et apparaît dans la boîte **Messages**.
 - Une note interne ne quitte pas le back-office. Le champ **Notes internes** du formulaire du dossier (voir 2.10) sert aux remarques durables.
 
@@ -382,7 +383,7 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 
 ![Dossier récurrent](captures/reservation-recurrente.webp)
 
-*Figure — un dossier hebdomadaire confirmé de 20 créneaux : séances passées, absence constatée, séances à venir et leurs boutons.*
+*Figure — un dossier hebdomadaire confirmé de 21 créneaux : séances passées, absence constatée, séances à venir et leurs boutons.*
 
 **Ce que l'on voit**
 

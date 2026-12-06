@@ -63,7 +63,17 @@ export async function possede(user: CurrentUser, id: number): Promise<boolean> {
   return Boolean(r);
 }
 
-export type Etape = { texte: string; icone: string; teinte: string; action?: string };
+/**
+ * `action` : l'usager doit agir (ancre de la rubrique où il le fait) ; le bandeau prend alors la
+ * couleur du statut et porte un bouton au libellé `bouton`. Sans action, il attend ou tout est en ordre.
+ */
+export type Etape = {
+  texte: string;
+  icone: string;
+  teinte: string;
+  action?: string;
+  bouton?: string;
+};
 
 /** La phrase « prochaine étape » d'un dossier, pour l'usager. */
 export function prochaineEtape(
@@ -89,6 +99,7 @@ export function prochaineEtape(
         icone: "message-circle",
         teinte: "sky",
         action: "messages",
+        bouton: "Répondre",
       };
     case "acceptee":
       return enabledIn(cfg, "signature")
@@ -98,6 +109,7 @@ export function prochaineEtape(
             icone: "pen-line",
             teinte: "rose",
             action: "signature",
+            bouton: "Signer",
           }
         : {
             texte: "Votre demande est acceptée : la collectivité finalise la convention.",
@@ -111,6 +123,7 @@ export function prochaineEtape(
             icone: "credit-card",
             teinte: "violet",
             action: "factures",
+            bouton: "Voir la facture",
           }
         : {
             texte: "Convention signée : la confirmation est en cours.",
@@ -124,6 +137,7 @@ export function prochaineEtape(
             icone: "credit-card",
             teinte: "emerald",
             action: "factures",
+            bouton: "Voir la facture",
           }
         : {
             texte: "Tout est en ordre : l'espace est réservé pour vous.",
