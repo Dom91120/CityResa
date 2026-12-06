@@ -422,7 +422,8 @@ export async function portailSigner(
       "success",
     );
   } catch (e) {
-    return erreur(e, retour);
+    // Le message s'affiche à côté du champ du code.
+    return erreur(e, `${retour}#signature-code`);
   }
 }
 

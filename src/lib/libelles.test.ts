@@ -10,6 +10,7 @@ import {
   depuis,
   diffJours,
   duree,
+  espaceEtSite,
   heure,
   initiales,
   isoParis,
@@ -214,5 +215,18 @@ describe("montantAuCentime", () => {
     expect(montantAuCentime(1141)).toBe("1 141,00 €");
     expect(montantAuCentime(-12.345)).toBe("-12,35 €");
     expect(montantAuCentime(null)).toBe("");
+  });
+});
+
+describe("espaceEtSite", () => {
+  it("accole le site à l'espace", () => {
+    expect(
+      espaceEtSite({ name: "Salle EMB - 2e étage", site: { name: "Espace Maison Blanche" } }),
+    ).toBe("Salle EMB - 2e étage · Espace Maison Blanche");
+  });
+  it("n'écrit qu'une fois un nom partagé par l'espace et son site", () => {
+    expect(espaceEtSite({ name: "Salle Gabriel Péri", site: { name: "Salle Gabriel Péri" } })).toBe(
+      "Salle Gabriel Péri",
+    );
   });
 });

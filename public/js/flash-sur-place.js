@@ -1,5 +1,9 @@
 // Actions « sur place » : la page ne se recharge pas et ne défile pas.
 //
+//   <div id="signature-code" data-flash-dedans data-flash-champ="f-code">
+//                                         zone qui reçoit le message à l'intérieur (à côté du champ
+//                                         nommé, marqué en erreur) quand la page arrive sur son ancre.
+//
 //   <form data-sur-place="creneau-12">   formulaire envoyé en arrière-plan ; la zone
 //                                         [data-zone-maj] qui contient la ligne #creneau-12
 //                                         est remplacée par sa version à jour, et le message
@@ -12,6 +16,8 @@
   'use strict';
 
   function ligneMessage(cible) {
+    // Une zone prévue pour recevoir le message (à côté d'un champ) : il s'y pose tel quel.
+    if (cible.hasAttribute('data-flash-dedans')) return { conteneur: cible, bloc: null };
     if (cible.tagName === 'TR') {
       var tr = document.createElement('tr');
       tr.className = 'flash-ligne';
@@ -35,7 +41,7 @@
       a.classList.add('alert-sur-place');
       place.conteneur.appendChild(a);
       a.addEventListener('closed.bs.alert', function () {
-        if (!place.conteneur.querySelector('.alert')) place.bloc.remove();
+        if (place.bloc && !place.conteneur.querySelector('.alert')) place.bloc.remove();
       });
       // Une seule fermeture programmée par message (theme.js en pose une sur les messages de la page).
       if (/alert-(success|info)/.test(a.className) && !a.dataset.fermetureProgrammee) {
@@ -43,10 +49,19 @@
         setTimeout(function () {
           if (!a.isConnected) return;
           if (window.bootstrap && bootstrap.Alert) bootstrap.Alert.getOrCreateInstance(a).close();
-          else place.bloc.remove();
+          else if (place.bloc) place.bloc.remove();
+          else a.remove();
         }, 6000);
       }
     });
+    // Le champ en cause est marqué et reprend la main, prêt pour une nouvelle saisie.
+    var champ = cible.getAttribute('data-flash-champ') && document.getElementById(cible.getAttribute('data-flash-champ'));
+    if (champ && place.conteneur.querySelector('.alert-danger')) {
+      champ.classList.add('is-invalid');
+      champ.setAttribute('aria-describedby', cible.id);
+      champ.addEventListener('input', function () { champ.classList.remove('is-invalid'); }, { once: true });
+      if (!champ.disabled) champ.focus({ preventScroll: true });
+    }
     cible.classList.add('cible-flash');
     setTimeout(function () { cible.classList.remove('cible-flash'); }, 2500);
   }

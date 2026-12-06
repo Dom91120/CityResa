@@ -235,6 +235,20 @@ export function nomCourt(e: { name: string; shortName?: string | null }): string
   return e.shortName?.trim() || e.name;
 }
 
+/**
+ * « Espace · Site ». Le site d'un seul espace porte souvent le même nom que lui : il n'est alors
+ * écrit qu'une fois.
+ */
+export function espaceEtSite(e: {
+  name: string;
+  shortName?: string | null;
+  site: { name: string };
+}): string {
+  const espace = nomCourt(e);
+  const site = e.site.name.trim();
+  return !site || site === e.name.trim() || site === espace ? espace : `${espace} · ${site}`;
+}
+
 /** Mots des actions du journal d'audit, enregistrées sans accents, et leur forme accentuée. */
 const ACCENTS_AUDIT: Record<string, string> = {
   acceptee: "acceptée",

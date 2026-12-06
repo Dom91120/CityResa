@@ -305,19 +305,23 @@ function BlocSignatureDossier({
               <label className="form-label" htmlFor="sig-code">
                 Code reçu (6 chiffres)
               </label>
-              <input
-                type="text"
-                name="code"
-                id="sig-code"
-                className="form-control form-control-lg"
-                inputMode="numeric"
-                pattern="[0-9 ]{6,7}"
-                maxLength={7}
-                required
-                autoComplete="one-time-code"
-                disabled={!codeEnCours}
-                placeholder="123456"
-              />
+              {/* Une erreur sur le code s'affiche à droite du champ (flash-sur-place.js). */}
+              <div className="code-signature">
+                <input
+                  type="text"
+                  name="code"
+                  id="sig-code"
+                  className="form-control form-control-lg"
+                  inputMode="numeric"
+                  pattern="[0-9 ]{6,7}"
+                  maxLength={7}
+                  required
+                  autoComplete="one-time-code"
+                  disabled={!codeEnCours}
+                  placeholder="123456"
+                />
+                <div id="signature-code" data-flash-dedans data-flash-champ="sig-code" />
+              </div>
               <div className="form-check mt-2 mb-3">
                 <input
                   className="form-check-input"
@@ -332,12 +336,22 @@ function BlocSignatureDossier({
                   de l'association.
                 </label>
               </div>
-              <button type="submit" className="btn btn-primary" disabled={!codeEnCours}>
+              {/* Grisé tant que la case n'est pas cochée (formulaire.js). */}
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={!codeEnCours}
+                data-actif-si="sig-lu"
+              >
                 <Icone nom="pen-line" taille={14} /> Signer
               </button>
-              {!codeEnCours ? (
+              {codeEnCours ? (
+                <div className="form-text" data-aide-si="sig-lu" hidden>
+                  Cochez la case ci-dessus pour signer.
+                </div>
+              ) : (
                 <div className="form-text">Demandez d'abord votre code (étape 1).</div>
-              ) : null}
+              )}
             </form>
           </div>
         </div>

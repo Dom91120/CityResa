@@ -70,5 +70,7 @@ export function verifierCode(portee: string, id: number, etat: EtatCode, saisi: 
 }
 
 export function messageCodeIncorrect(essaisFaits: number): string {
-  return `Code incorrect (${MAX_ESSAIS_SIGNATURE - essaisFaits - 1} essai(s) restant(s)).`;
+  const reste = MAX_ESSAIS_SIGNATURE - essaisFaits - 1;
+  if (reste <= 0) return "Code incorrect. Demandez un nouveau code.";
+  return `Code incorrect. Il vous reste ${reste} essai${reste > 1 ? "s" : ""}.`;
 }

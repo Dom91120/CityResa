@@ -10,6 +10,7 @@ import type { ReservationStatus } from "@/lib/constantes";
 import {
   dateMoyenne,
   depuis,
+  espaceEtSite,
   montantOuGratuit,
   nomCourt,
   plage,
@@ -49,7 +50,7 @@ export function CarteResa({ r }: { r: ReservationListe }) {
         <div className="meta">
           <span className="d-flex align-items-center gap-2">
             <PastilleEspace couleur={r.espace.color} />
-            {nomCourt(r.espace)} · {r.espace.site.name}
+            {espaceEtSite(r.espace)}
           </span>
           <span className="d-flex align-items-center gap-2 flex-wrap">
             <Icone nom="users" taille={13} />

@@ -20,6 +20,7 @@ import {
   va,
 } from "@/server/acte-pdf";
 import { auditRecord } from "@/server/audit";
+import { messageCodeIncorrect } from "@/server/code-signature";
 import { getSettings } from "@/server/config-store";
 import { codeNumerique, hmacSign, timingSafeEqualStr } from "@/server/crypto";
 import { prisma } from "@/server/db";
@@ -316,9 +317,7 @@ export async function signerAvenant(
       where: { id: a.id },
       data: { signatureAttempts: { increment: 1 } },
     });
-    throw new UserFacingError(
-      `Code incorrect (${MAX_ESSAIS - a.signatureAttempts - 1} essai(s) restant(s)).`,
-    );
+    throw new UserFacingError(messageCodeIncorrect(a.signatureAttempts));
   }
   const signe = await prisma.avenant.update({
     where: { id: a.id },

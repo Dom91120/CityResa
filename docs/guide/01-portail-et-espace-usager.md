@@ -227,7 +227,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - Le bandeau **Prochaine étape**. Quand c'est à vous d'agir, il prend la couleur du statut (bleu pour un complément à fournir, rose pour une convention à signer, violet ou vert pour une facture à régler) et porte un bouton : **Répondre**, **Signer**, **Signer l'avenant** ou **Voir la facture**. Sinon il reste vert, sans bouton.
 - La carte **Signer la convention** :
   - **Étape 1 · Recevoir mon code** : la confirmation de l'envoi par SMS et sa date limite, le **Téléphone mobile**, le bouton **Renvoyer un code** ;
-  - **Étape 2 · Signer** : **Code reçu (6 chiffres)**, **Votre nom complet**, case **J'ai lu la convention et j'en accepte les termes**, bouton **Signer la convention**.
+  - **Étape 2 · Signer** : **Code reçu (6 chiffres)**, **Votre nom complet**, case **J'ai lu la convention et j'en accepte les termes**, bouton **Signer la convention**, grisé tant que la case n'est pas cochée. Un code refusé est signalé à droite du champ, avec le nombre d'essais restants.
 - Les rubriques du dossier : **Événement**, **Montants** (repliée ici), **Messages**, **Documents**, **Factures**, **Historique**.
 
 **Comment faire**

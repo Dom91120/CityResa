@@ -9,7 +9,7 @@ import { lienApercu } from "@/lib/apercu-pdf";
 import { decrireCaution } from "@/lib/caution";
 import { FACTURE_TYPES, RESERVATION_SOURCES } from "@/lib/constantes";
 import { decrireRecurrence, lireRecurrence } from "@/lib/creneaux";
-import { dateCourte, dateHeure, montant, nomCourt, plage, pluriel } from "@/lib/libelles";
+import { dateCourte, dateHeure, espaceEtSite, montant, plage, pluriel } from "@/lib/libelles";
 import { decrireOption, estOption } from "@/lib/options";
 import {
   type Etape,
@@ -95,7 +95,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
               <StatutResa status={r.status} lg usager={{ signature: features.signature }} />
             </h1>
             <p className="page-subtitle">
-              N° {r.numero} · {nomCourt(r.espace)} · {r.espace.site.name}
+              N° {r.numero} · {espaceEtSite(r.espace)}
             </p>
           </div>
         </div>
@@ -173,7 +173,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
           <Lus intitule="87px">
             <Lu label="Objet" valeur={r.title} />
             <Lu label="Type" valeur={r.nature?.label} />
-            <Lu label="Espace" valeur={`${nomCourt(r.espace)} · ${r.espace.site.name}`} />
+            <Lu label="Espace" valeur={espaceEtSite(r.espace)} />
             <Lu
               label="Participants"
               valeur={r.participants ? `${r.participants} personnes` : null}

@@ -29,11 +29,11 @@ import {
   dateLongue,
   dateMoyenne,
   duree,
+  espaceEtSite,
   heure,
   isoParis,
   montant,
   montantOuGratuit,
-  nomCourt,
   plage,
   plageHoraire,
 } from "@/lib/libelles";
@@ -634,9 +634,7 @@ export function PanneauApprobation({
           <div className="recap mb-3">
             <dl className="mb-0">
               <dt>Espace</dt>
-              <dd>
-                {nomCourt(r.espace)} · {r.espace.site.name}
-              </dd>
+              <dd>{espaceEtSite(r.espace)}</dd>
               <dt>Dates</dt>
               <dd>
                 {plage(r.startAt, r.endAt)}

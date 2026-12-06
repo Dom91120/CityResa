@@ -342,6 +342,12 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 .alert.alert-sur-place > .lucide { width: 12px; height: 12px; }
 .alert.alert-sur-place .btn-close { position: static; padding: 0; width: 8px; height: 8px; background-size: 8px; margin-left: 4px; opacity: .55; }
 [id^="creneau-"] { scroll-margin-top: 140px; }
+/* Le code de signature : un champ à la mesure de six chiffres, le message d'erreur à sa droite. */
+.code-signature { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.code-signature > input { flex: 0 0 11rem; width: 11rem; letter-spacing: .12em; }
+.code-signature > [data-flash-dedans] { flex: 1 1 12rem; min-width: 0; scroll-margin-top: 220px; }
+.code-signature .alert.alert-sur-place { font-size: .82rem; padding: 6px 10px; }
+.code-signature .alert.alert-sur-place > .lucide { width: 14px; height: 14px; }
 .cible-flash > td { background: var(--primary-dim) !important; transition: background 1.5s ease; }
 .chip-sky { background: var(--sky-dim); color: var(--sky-text); }
 .chip-emerald { background: var(--emerald-dim); color: var(--emerald-text); }

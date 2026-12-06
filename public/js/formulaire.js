@@ -7,6 +7,9 @@
 //   [data-copier]               copie le texte du data-copier dans le presse-papiers
 //   [data-double-envoi]         désactive le bouton à l'envoi (anti double-clic)
 //   [data-masque-si="#sel=val"] masque le champ (et ne l'envoie pas) quand la liste #sel vaut val
+//   [data-actif-si="id"]        bouton grisé tant que la case #id n'est pas cochée ; [data-aide-si="id"]
+//                               est l'aide affichée pendant ce temps (cachée dans le HTML : sans
+//                               JavaScript le bouton reste actif et la case obligatoire joue seule)
 (function () {
     'use strict';
 
@@ -148,6 +151,21 @@
                 if (champ.parentElement) champ.parentElement.hidden = masque;
             };
             liste.addEventListener('change', maj);
+            maj();
+        });
+
+        document.querySelectorAll('button[data-actif-si]').forEach(function (bouton) {
+            var id = bouton.getAttribute('data-actif-si');
+            var coche = document.getElementById(id);
+            if (!coche || coche.disabled) return;
+            var aides = document.querySelectorAll('[data-aide-si="' + id + '"]');
+            var maj = function () {
+                bouton.disabled = !coche.checked;
+                aides.forEach(function (a) { a.hidden = coche.checked; });
+            };
+            coche.addEventListener('change', maj);
+            // Un retour arrière peut rendre la page avec la case déjà cochée.
+            window.addEventListener('pageshow', maj);
             maj();
         });
 

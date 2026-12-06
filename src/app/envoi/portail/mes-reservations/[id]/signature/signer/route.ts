@@ -30,7 +30,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       try {
         await signer(id, champ(form, "code"), champ(form, "nom"), await clientIp());
       } catch (e) {
-        if (e instanceof UserFacingError) return redirigerAvecMessage(retour, e.message, "danger");
+        // Les refus de la signature tiennent au code : le message s'affiche à côté du champ.
+        if (e instanceof UserFacingError)
+          return redirigerAvecMessage(`${retour}-code`, e.message, "danger");
         throw e;
       }
       await auditRecord("signature usager", `réservation #${id}`, "reservations", user.email);

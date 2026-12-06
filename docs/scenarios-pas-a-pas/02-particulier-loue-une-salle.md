@@ -180,8 +180,8 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     **Code reçu (6 chiffres)**. Vérifiez **Votre nom complet**, cochez **J'ai lu la convention
     et j'en accepte les termes**, puis cliquez sur **Signer la convention**.
 
-    ✔ **Résultat attendu** : la signature est refusée, avec le nombre d'essais restants : « Code
-    incorrect (… essai(s) restant(s)). »
+    ✔ **Résultat attendu** : la signature est refusée ; à droite du champ du code, passé en rouge,
+    le message donne le nombre d'essais restants : « Code incorrect. Il vous reste … essais. »
 
 26. Recommencez avec le bon code : saisissez-le dans **Code reçu (6 chiffres)**, vérifiez
     **Votre nom complet**, cochez la case, puis cliquez sur **Signer la convention**.

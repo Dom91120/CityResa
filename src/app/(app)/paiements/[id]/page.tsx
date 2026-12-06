@@ -15,7 +15,15 @@ import { Avatar, Chip, StatutFacture, StatutResa } from "@/components/macros";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { FACTURE_TYPES, PAIEMENT_MODES } from "@/lib/constantes";
 import { aRembourser } from "@/lib/factures";
-import { dateCourte, dateHeure, heure, montant, nomCourt, plage, pluriel } from "@/lib/libelles";
+import {
+  dateCourte,
+  dateHeure,
+  espaceEtSite,
+  heure,
+  montant,
+  plage,
+  pluriel,
+} from "@/lib/libelles";
 import { todayParisISO } from "@/lib/paris-time";
 import { aujourdhuiUtc, enRetard, payeDe, resteDe } from "@/modules/paiements/server";
 import { Echeance, TypeFacture } from "@/modules/paiements/vues";
@@ -249,11 +257,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                     }
                     pleine
                   />
-                  <Lu
-                    label="Espace"
-                    valeur={`${nomCourt(r.espace)} · ${r.espace.site.name}`}
-                    pleine
-                  />
+                  <Lu label="Espace" valeur={espaceEtSite(r.espace)} pleine />
                   <Lu label="Dates" valeur={plage(r.startAt, r.endAt)} pleine />
                   <Lu label="Statut" valeur={<StatutResa status={r.status} />} />
                   <Lu label="Montant" valeur={montant(r.montantTtc)} />

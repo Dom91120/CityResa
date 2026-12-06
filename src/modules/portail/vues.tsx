@@ -11,6 +11,7 @@ import {
   dateHeure,
   dateMoyenne,
   depuis,
+  espaceEtSite,
   montant,
   NOMS_MOIS,
   nomCourt,
@@ -309,19 +310,23 @@ export function BlocSignature({
               <label className="form-label" htmlFor={champ("code")}>
                 Code reçu (6 chiffres)
               </label>
-              <input
-                type="text"
-                name="code"
-                id={champ("code")}
-                className="form-control form-control-lg"
-                inputMode="numeric"
-                pattern="[0-9 ]{6,7}"
-                maxLength={7}
-                required
-                autoComplete="one-time-code"
-                disabled={!codeEnCours}
-                placeholder="123456"
-              />
+              {/* Une erreur sur le code s'affiche à droite du champ (flash-sur-place.js). */}
+              <div className="code-signature">
+                <input
+                  type="text"
+                  name="code"
+                  id={champ("code")}
+                  className="form-control form-control-lg"
+                  inputMode="numeric"
+                  pattern="[0-9 ]{6,7}"
+                  maxLength={7}
+                  required
+                  autoComplete="one-time-code"
+                  disabled={!codeEnCours}
+                  placeholder="123456"
+                />
+                <div id={`${id}-code`} data-flash-dedans data-flash-champ={champ("code")} />
+              </div>
               <label className="form-label mt-2" htmlFor={champ("nom")}>
                 Votre nom complet
               </label>
@@ -348,12 +353,22 @@ export function BlocSignature({
                   {libelleLu}
                 </label>
               </div>
-              <button type="submit" className="btn btn-primary" disabled={!codeEnCours}>
+              {/* Grisé tant que la case n'est pas cochée (formulaire.js). */}
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={!codeEnCours}
+                data-actif-si={champ("lu")}
+              >
                 <Icone nom="pen-line" taille={14} /> {libelleSigner}
               </button>
-              {!codeEnCours ? (
+              {codeEnCours ? (
+                <div className="form-text" data-aide-si={champ("lu")} hidden>
+                  Cochez la case ci-dessus pour signer.
+                </div>
+              ) : (
                 <div className="form-text">Demandez d'abord votre code (étape 1).</div>
-              ) : null}
+              )}
             </form>
           </div>
         </div>
@@ -406,7 +421,7 @@ export function CarteReservation({ r, cfg }: { r: ReservationUsager; cfg: AppSet
         </div>
         <div className="meta">
           <span>
-            <Icone nom="door-open" taille={13} /> {nomCourt(r.espace)} · {r.espace.site.name}
+            <Icone nom="door-open" taille={13} /> {espaceEtSite(r.espace)}
           </span>
           <span>
             <Icone nom="calendar-days" taille={13} /> {plage(r.startAt, r.endAt)}

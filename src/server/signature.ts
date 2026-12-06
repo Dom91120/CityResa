@@ -4,6 +4,7 @@
  * qu'en empreinte ; cinq essais, validité SIGNATURE_VALIDITE_HEURES.
  */
 import { auditRecord } from "@/server/audit";
+import { messageCodeIncorrect } from "@/server/code-signature";
 import { getSettings } from "@/server/config-store";
 import { codeNumerique, hmacSign, timingSafeEqualStr } from "@/server/crypto";
 import { prisma } from "@/server/db";
@@ -105,9 +106,7 @@ export async function signer(
       where: { id: r.id },
       data: { signatureAttempts: { increment: 1 } },
     });
-    throw new UserFacingError(
-      `Code incorrect (${MAX_ESSAIS - r.signatureAttempts - 1} essai(s) restant(s)).`,
-    );
+    throw new UserFacingError(messageCodeIncorrect(r.signatureAttempts));
   }
   await prisma.reservation.update({
     where: { id: r.id },
