@@ -18,12 +18,13 @@ import {
   sansConvention,
   valeurReference,
 } from "@/lib/valorisation";
+import { bandeauActe, documentActe, enteteActe, MARGES_ACTE, va } from "@/server/acte-pdf";
 import { auditRecord } from "@/server/audit";
 import { type AppSettings, getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { enregistrerPdf } from "@/server/documents";
 import { escapeHtml } from "@/server/email-templates";
-import { CSS_EDITION, htmlVersPdf } from "@/server/pdf";
+import { htmlVersPdf } from "@/server/pdf";
 import { deviser } from "@/server/reservations";
 
 const STATUTS_VALORISES = ["acceptee", "signee", "confirmee", "terminee", "archivee"];
@@ -156,30 +157,40 @@ export async function htmlAttestation(
     .sort((a, b) => a.numero.localeCompare(b.numero))
     .map(
       (d) =>
-        `<tr><td>${p(d.numero)}</td><td>${p(d.titre)}<br><span class="muted">${p(d.espace)}</span></td><td class="num">${d.heures.toLocaleString("fr-FR")} h</td><td class="num">${montant(d.valeurReference)}</td><td class="num">${montant(d.redevance)}</td><td class="num">${montant(d.avantage)}</td></tr>`,
+        `<tr><td>${va(d.numero)}</td><td>${va(d.titre)}<br><span class="petit">${p(d.espace)}</span></td><td class="num">${va(`${d.heures.toLocaleString("fr-FR")} h`)}</td><td class="num">${va(montant(d.valeurReference))}</td><td class="num">${va(montant(d.redevance))}</td><td class="num">${va(montant(d.avantage))}</td></tr>`,
     )
     .join("");
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS_EDITION}</style></head><body>
-<div class="entete"><div>${cfg.COLLECTIVITE_LOGO ? `<img class="logo" src="${cfg.COLLECTIVITE_LOGO}" alt="">` : ""}<div class="coll">${p(cfg.COLLECTIVITE_NOM)}</div><div class="muted">${p(cfg.COLLECTIVITE_ADRESSE)}</div></div>
-<div class="doc"><strong>Attestation de mise à disposition</strong><br>Exercice ${exercice}<br>Éditée le ${dateCourte(new Date())}</div></div>
-<h1>Attestation de valorisation des avantages en nature</h1>
-<p class="muted">Exercice ${exercice}${figee ? ` · montants arrêtés le ${dateCourte(figee.figeeAt)}` : " · montants provisoires"}</p>
-<p>${p(cfg.COLLECTIVITE_NOM)}, représentée par ${p(cfg.COLLECTIVITE_SIGNATAIRE || cfg.COLLECTIVITE_SIGNATAIRE_QUALITE)}, atteste avoir mis à disposition de <strong>${p(org.name)}</strong> (${ORGANISATION_TYPES[org.type] ?? org.type}${adresse ? `, ${p(adresse)}` : ""}) les équipements municipaux ci-dessous au cours de l'exercice ${exercice}.</p>
-<h2>Mises à disposition</h2>
-<table><thead><tr><th>Dossier</th><th>Objet et espace</th><th class="num">Heures</th><th class="num">Valeur de référence</th><th class="num">Redevance due</th><th class="num">Avantage en nature</th></tr></thead><tbody>
-${lignes || `<tr><td colspan="6" class="muted">Aucune mise à disposition sur l'exercice.</td></tr>`}
-<tr class="total"><td colspan="2">Total · ${ligne.nbDossiers} dossier${ligne.nbDossiers > 1 ? "s" : ""}</td><td class="num">${ligne.heures.toLocaleString("fr-FR")} h</td><td class="num">${montant(ligne.valeurReference)}</td><td class="num">${montant(ligne.redevance)}</td><td class="num">${montant(ligne.avantage)}</td></tr>
+  return documentActe(`${enteteActe({
+    collectivite: cfg.COLLECTIVITE_NOM,
+    logo: cfg.COLLECTIVITE_LOGO,
+    titre: ["Attestation", "de valorisation"],
+    references: [
+      ["Exercice", String(exercice)],
+      ["Éditée le", dateCourte(new Date())],
+      ["Montants", figee ? `arrêtés le ${dateCourte(figee.figeeAt)}` : "provisoires"],
+    ],
+    cartoucheHaut: `Attestation de valorisation des avantages en nature<br>au titre de l'exercice <span style="font-size:15pt">${exercice}</span><br><br><span style="text-decoration:underline">${p(org.name).toUpperCase()}</span>`,
+    cartoucheBas: `Total des aides : ${montant(ligne.total)}`,
+  })}
+
+${bandeauActe(1, "Objet de l'attestation")}
+<p class="justifie"><strong>${p(cfg.COLLECTIVITE_NOM)}</strong>, représentée par ${p(cfg.COLLECTIVITE_SIGNATAIRE || cfg.COLLECTIVITE_SIGNATAIRE_QUALITE)}, atteste avoir mis à disposition de <span class="v"><strong>${p(org.name)}</strong> (${ORGANISATION_TYPES[org.type] ?? org.type}${adresse ? `, ${p(adresse)}` : ""})</span> les équipements municipaux ci-dessous au cours de l'exercice ${exercice}.</p>
+
+${bandeauActe(2, "Mises à disposition")}
+<table class="serre"><thead><tr><th style="width:12%">Dossier</th><th>Objet et espace</th><th class="num" style="width:10%">Heures</th><th class="num" style="width:13%">Valeur de référence</th><th class="num" style="width:13%">Redevance due</th><th class="num" style="width:13%">Avantage en nature</th></tr></thead><tbody>
+${lignes || `<tr><td colspan="6" class="i">Aucune mise à disposition sur l'exercice.</td></tr>`}
+<tr class="total"><td colspan="2">Total · ${ligne.nbDossiers} dossier${ligne.nbDossiers > 1 ? "s" : ""}</td><td class="num">${va(`${ligne.heures.toLocaleString("fr-FR")} h`)}</td><td class="num">${va(montant(ligne.valeurReference))}</td><td class="num">${va(montant(ligne.redevance))}</td><td class="num">${va(montant(ligne.avantage))}</td></tr>
 </tbody></table>
-<h2>Récapitulatif des aides</h2>
-<table><tbody>
-<tr><td>Avantages en nature (mises à disposition)</td><td class="num">${montant(ligne.avantage)}</td></tr>
-<tr><td>Subventions en numéraire votées ou versées</td><td class="num">${montant(ligne.subventions)}</td></tr>
-<tr class="total"><td>Total des aides de l'exercice</td><td class="num">${montant(ligne.total)}</td></tr>
+
+<div class="ensemble">${bandeauActe(3, "Récapitulatif des aides")}
+<table class="entier"><tbody>
+<tr><td>Avantages en nature (mises à disposition)</td><td class="num" style="width:22%">${va(montant(ligne.avantage))}</td></tr>
+<tr><td>Subventions en numéraire votées ou versées</td><td class="num">${va(montant(ligne.subventions))}</td></tr>
+<tr class="total"><td>Total des aides de l'exercice</td><td class="num">${va(montant(ligne.total))}</td></tr>
 </tbody></table>
-<p class="muted" style="font-size:9.5pt">La valeur de référence correspond à la grille tarifaire « tous profils » de chaque espace, ou à sa valeur horaire de valorisation. L'avantage en nature est la différence entre cette valeur et la redevance due. Ces montants sont à faire figurer dans les comptes de l'association au titre des contributions volontaires en nature.</p>
-<div class="signatures"><div class="signature"><strong>Pour la collectivité</strong><br>${p(cfg.COLLECTIVITE_SIGNATAIRE_QUALITE)}${cfg.COLLECTIVITE_SIGNATAIRE ? `<br>${p(cfg.COLLECTIVITE_SIGNATAIRE)}` : ""}</div><div></div></div>
-<div class="pied">${p(cfg.COLLECTIVITE_NOM)} · Attestation de valorisation ${exercice} · ${p(org.name)} · CityRésa</div>
-</body></html>`;
+<p class="petit justifie">La valeur de référence correspond à la grille tarifaire « tous profils » de chaque espace, ou à sa valeur horaire de valorisation. L'avantage en nature est la différence entre cette valeur et la redevance due. Ces montants sont à faire figurer dans les comptes de l'association au titre des contributions volontaires en nature.</p>
+
+<div class="signatures seule"><div><div class="t">Pour la collectivité</div>${p(cfg.COLLECTIVITE_SIGNATAIRE_QUALITE)}${cfg.COLLECTIVITE_SIGNATAIRE ? `<br>${p(cfg.COLLECTIVITE_SIGNATAIRE)}` : ""}</div></div></div>`);
 }
 
 export async function pdfAttestation(
@@ -187,7 +198,9 @@ export async function pdfAttestation(
   exercice: number,
   figee: Valorisation | null,
 ): Promise<Buffer> {
-  return htmlVersPdf(await htmlAttestation(ligne, exercice, figee));
+  return htmlVersPdf(await htmlAttestation(ligne, exercice, figee), MARGES_ACTE, {
+    numeroPages: true,
+  });
 }
 
 /** Dépose (ou remplace) l'attestation d'une organisation sur sa fiche ; renvoie l'identifiant du document. */

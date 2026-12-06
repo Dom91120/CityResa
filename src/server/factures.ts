@@ -4,7 +4,8 @@
 
 import { FACTURE_TYPES, PAIEMENT_MODES } from "@/lib/constantes";
 import { aRembourser, encaissable, modalitesFacture, nomFacture } from "@/lib/factures";
-import { dateCourte, montant, plage } from "@/lib/libelles";
+import { dateCourte, espaceEtSite, montant, plage } from "@/lib/libelles";
+import { bandeauActe, documentActe, enteteActe, MARGES_ACTE, va } from "@/server/acte-pdf";
 import { auditRecord } from "@/server/audit";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
@@ -14,7 +15,7 @@ import { UserFacingError } from "@/server/errors";
 import { enabledIn } from "@/server/features";
 import { notifier } from "@/server/notifications";
 import { prochainNumero } from "@/server/numerotation";
-import { CSS_EDITION, htmlVersPdf } from "@/server/pdf";
+import { htmlVersPdf } from "@/server/pdf";
 import {
   chargerReservation,
   courrielUsager,
@@ -233,33 +234,78 @@ export async function pdfFacture(id: number): Promise<Buffer | null> {
   const paye = f.paiements.reduce((s, x) => s + x.montant, 0);
   // Le service auquel le dossier est confié (module Processus) : l'interlocuteur du débiteur.
   const service = enabledIn(cfg, "processus") ? r?.service : null;
-  const suivi = service
-    ? `<br><span class="muted">Dossier suivi par : <strong>${p(service.name)}</strong>${
-        service.email || service.phone
-          ? ` (${p([service.email, service.phone].filter(Boolean).join(" · "))})`
-          : ""
-      }</span>`
+  // « Facture d'acompte », « Avoir »… : le nom en toutes lettres, capitale en tête.
+  const nom = nomFacture(f.type);
+  const type = nom.charAt(0).toUpperCase() + nom.slice(1);
+  const avoir = f.type === "avoir";
+  const debiteur = client
+    ? client.name
+    : contact
+      ? `${contact.firstName} ${contact.lastName}`
+      : "—";
+  const adresse = client?.address
+    ? [client.address, [client.postalCode, client.city].filter(Boolean).join(" ")]
+        .filter(Boolean)
+        .join(", ")
     : "";
-  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS_EDITION}</style></head><body>
-<div class="entete"><div>${cfg.COLLECTIVITE_LOGO ? `<img class="logo" src="${cfg.COLLECTIVITE_LOGO}" alt="">` : ""}<div class="coll">${p(cfg.COLLECTIVITE_NOM)}</div><div class="muted">${p(cfg.COLLECTIVITE_ADRESSE)}</div></div>
-<div class="doc"><strong>${FACTURE_TYPES[f.type] ?? "Facture"}</strong><br>N° ${p(f.numero)}<br>Émise le ${dateCourte(f.createdAt)}${f.dueAt ? `<br>Échéance ${dateCourte(f.dueAt)}` : ""}</div></div>
-<div class="grille"><div class="bloc"><span class="muted">Débiteur</span><br><strong>${client ? p(client.name) : contact ? `${p(contact.firstName)} ${p(contact.lastName)}` : "—"}</strong>${client?.address ? `<br>${p(client.address)}<br>${p(client.postalCode)} ${p(client.city)}` : ""}${contact?.email ? `<br>${p(contact.email)}` : ""}</div>
-<div class="bloc"><span class="muted">Objet</span><br>${r ? `Réservation <strong>${p(r.numero)}</strong><br>${p(r.espace.name)}, ${p(r.espace.site.name)}<br>${plage(r.startAt, r.endAt)}${suivi}` : p(f.libelle)}</div></div>
-<table><thead><tr><th>Désignation</th><th class="num">Montant HT</th><th class="num">TVA</th><th class="num">Montant TTC</th></tr></thead><tbody>
-<tr><td>${p(f.libelle)}</td><td class="num">${montant(f.montantHt)}</td><td class="num">${montant(f.tva)}</td><td class="num">${montant(f.montantTtc)}</td></tr>
-<tr class="total"><td colspan="3" class="num">${f.type === "avoir" ? "Montant à vous rembourser" : "Net à payer"}</td><td class="num">${montant(f.montantTtc)}</td></tr>
-${paye ? `<tr><td colspan="3" class="num">Déjà réglé</td><td class="num">${montant(paye)}</td></tr><tr><td colspan="3" class="num">Reste dû</td><td class="num">${montant(Math.max(0, f.montantTtc - paye))}</td></tr>` : ""}
-</tbody></table>
-${f.status === "payee" ? `<p style="margin-top:12px"><span class="cachet">Acquittée le ${f.paidAt ? dateCourte(f.paidAt) : ""}</span></p>` : ""}
-${f.type === "avoir" && f.status === "remboursee" ? `<p style="margin-top:12px"><span class="cachet">Remboursé le ${f.paidAt ? dateCourte(f.paidAt) : ""}</span></p>` : ""}
+  const cachet =
+    f.status === "payee"
+      ? `Acquittée le ${f.paidAt ? dateCourte(f.paidAt) : ""}`
+      : avoir && f.status === "remboursee"
+        ? `Remboursé le ${f.paidAt ? dateCourte(f.paidAt) : ""}`
+        : "";
+  const ligne = (libelle: string, valeur: string) =>
+    `<tr><td class="lib">${libelle} :</td><td>${valeur}</td></tr>`;
+  const html = documentActe(
+    `${enteteActe({
+      collectivite: cfg.COLLECTIVITE_NOM,
+      logo: cfg.COLLECTIVITE_LOGO,
+      // « Facture » sur une ligne, sa nature sur la suivante.
+      titre: type.startsWith("Facture ") ? ["Facture", type.slice(8)] : [type],
+      references: [
+        ["Numéro", f.numero],
+        ["Émise le", dateCourte(f.createdAt)],
+        ...(f.dueAt ? ([["Échéance", dateCourte(f.dueAt)]] as [string, string][]) : []),
+        ...(r ? ([["Dossier", r.numero]] as [string, string][]) : []),
+      ],
+      cartoucheHaut: `${p(type)} N° ${p(f.numero)}<br><span style="text-decoration:underline">${p(debiteur).toUpperCase()}</span>${r ? `<br>${p(r.title)}` : ""}`,
+      cartoucheBas: `${avoir ? "Montant à vous rembourser" : "Net à payer"} : ${montant(f.montantTtc)}`,
+    })}
+
+${bandeauActe(1, "Les parties")}
+<table><thead><tr><th style="width:50%">Émetteur</th><th>Débiteur</th></tr></thead><tbody><tr>
+<td><strong>${p(cfg.COLLECTIVITE_NOM)}</strong>${cfg.COLLECTIVITE_ADRESSE ? `<br>${p(cfg.COLLECTIVITE_ADRESSE)}` : ""}</td>
+<td><span class="v"><strong>${p(debiteur)}</strong>${adresse ? `<br>${p(adresse)}` : ""}${contact?.email ? `<br>${p(contact.email)}` : ""}</span></td>
+</tr></tbody></table>
+
+${bandeauActe(2, "Objet")}
+<table><tbody>
 ${
-  f.type === "avoir"
-    ? "<h2>Remboursement</h2><p>Ce montant vous est dû par la collectivité : il vous sera remboursé par la régie. Vous n'avez rien à régler.</p>"
-    : `<h2>Modalités de règlement</h2>
-<p>En régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${p(f.numero)}.</p>`
+  r
+    ? `${ligne("Réservation", `${va(r.numero)} · ${va(r.title)}`)}
+${ligne("Espace", va(espaceEtSite(r.espace)))}
+${ligne("Période", va(plage(r.startAt, r.endAt)))}
+${service ? ligne("Dossier suivi par", `${p(service.name)}${service.email || service.phone ? ` (${p([service.email, service.phone].filter(Boolean).join(" · "))})` : ""}`) : ""}`
+    : ligne("Objet", va(f.libelle))
 }
-${f.type === "caution" ? '<p class="muted">Caution restituée après état des lieux de sortie, sous réserve de dégradations.</p>' : ""}
-<div class="pied">${p(cfg.COLLECTIVITE_NOM)} · ${p(f.numero)} · CityRésa</div>
-</body></html>`;
-  return htmlVersPdf(html);
+</tbody></table>
+
+${bandeauActe(3, "Décompte")}
+<table class="entier"><thead><tr><th>Désignation</th><th class="num" style="width:17%">Montant HT</th><th class="num" style="width:13%">TVA</th><th class="num" style="width:18%">Montant TTC</th></tr></thead><tbody>
+<tr><td>${va(f.libelle)}</td><td class="num">${va(montant(f.montantHt))}</td><td class="num">${va(montant(f.tva))}</td><td class="num">${va(montant(f.montantTtc))}</td></tr>
+<tr class="total"><td colspan="3" class="num">${avoir ? "Montant à vous rembourser" : "Net à payer"}</td><td class="num">${va(montant(f.montantTtc))}</td></tr>
+${paye ? `<tr><td colspan="3" class="num">Déjà réglé</td><td class="num">${va(montant(paye))}</td></tr><tr><td colspan="3" class="num">Reste dû</td><td class="num">${va(montant(Math.max(0, f.montantTtc - paye)))}</td></tr>` : ""}
+</tbody></table>
+${cachet ? `<p><span class="signe">${cachet}</span></p>` : ""}
+
+${
+  avoir
+    ? `${bandeauActe(4, "Remboursement")}<p class="justifie">Ce montant vous est dû par la collectivité : il vous sera remboursé par la régie. Vous n'avez rien à régler.</p>`
+    : `${bandeauActe(4, "Modalités de règlement")}
+<p class="justifie">En régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${va(f.numero)}.</p>`
+}
+${f.type === "caution" ? '<p class="petit i">Caution restituée après état des lieux de sortie, sous réserve de dégradations.</p>' : ""}`,
+    true,
+  );
+  return htmlVersPdf(html, MARGES_ACTE, { numeroPages: true });
 }

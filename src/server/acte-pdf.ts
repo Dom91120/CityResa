@@ -1,5 +1,6 @@
 /**
- * La présentation des actes signés (convention de mise à disposition, avenant), reprise du dossier
+ * La présentation des éditions (convention de mise à disposition, avenant, facture, attestation
+ * de valorisation), reprise du dossier
  * de demande de subvention, lui-même calqué sur le formulaire de la Ville : Arial noir, en-tête
  * avec le cadre de références, cartouche gris, articles sous bandeau noir, tableaux encadrés,
  * données du dossier à l'encre bleue, numéro de page en pied.
@@ -77,6 +78,22 @@ tr.total td { background: #d9d9d9; font-weight: 700; }
 .signatures > div { flex: 1; padding: 10px 8px; min-height: 130px; }
 .signatures > div + div { border-left: 0.6pt solid #000; }
 .signatures .t { font-weight: 700; text-decoration: underline; margin-bottom: 8px; }
+/* Une pièce d'une page (la facture) : mêmes éléments, espacements resserrés. */
+.serre .tete { margin-bottom: 0.6cm; }
+.serre .cartouche { margin-bottom: 12px; }
+.serre .cartouche .haut { padding: 9px 10px; }
+.serre .cartouche .bas { padding: 8px 10px; font-size: 14pt; }
+.serre .bandeau { font-size: 12pt; padding: 6px 9px; margin: 12px 0 8px; }
+.serre table { margin-bottom: 8px; }
+/* Une seule signature (attestation) : la case de la collectivité, à droite. */
+.signatures.seule { width: 50%; margin: 14px 1px 0 auto; }
+.signatures.seule > div { min-height: 95px; }
+/* Un ensemble qui ne se coupe pas : la signature ne part jamais seule sur une page. */
+.ensemble { break-inside: avoid; }
+/* Un tableau à nombreuses colonnes. */
+table.serre { font-size: 10pt; table-layout: fixed; }
+/* Les intitulés de montants passent sur deux lignes pour laisser la place au libellé. */
+table.serre th.num { white-space: normal; }
 .signe { display: inline-block; border: 2px solid #1f3a93; color: #1f3a93; padding: 3px 9px; font-weight: 700; margin: 6px 0; }
 `;
 
@@ -107,9 +124,9 @@ export function enteteActe(a: {
 <div class="cartouche"><div class="haut">${a.cartoucheHaut}</div><div class="bas">${a.cartoucheBas}</div></div>`;
 }
 
-/** Le document complet d'un acte. */
-export function documentActe(corps: string): string {
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS_ACTE}</style></head><body><div class="corps">
+/** Le document complet d'un acte ; `serre` resserre les espacements d'une pièce d'une page. */
+export function documentActe(corps: string, serre = false): string {
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS_ACTE}</style></head><body><div class="corps${serre ? " serre" : ""}">
 ${corps}
 </div></body></html>`;
 }
