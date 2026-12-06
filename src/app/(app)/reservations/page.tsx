@@ -89,7 +89,11 @@ export default async function ReservationsPage({
       {/* Onglets et barre de recherche sur une même ligne quand la place le permet. */}
       <div className="liste-entete">
         <SegTabs
-          tabs={ONGLETS.map((o) => ({
+          // Sans module Paiements, une convention signée confirme le dossier : l'onglet
+          // « Acompte » ne se montre que s'il lui reste des dossiers.
+          tabs={ONGLETS.filter(
+            (o) => o.cle !== "acompte" || page.features.paiements || (compteurs[o.cle] ?? 0) > 0,
+          ).map((o) => ({
             href: urlAvec(page.pathname, page.search, { statut: o.cle || null, page: null }),
             label: o.label,
             count: compteurs[o.cle] ?? 0,

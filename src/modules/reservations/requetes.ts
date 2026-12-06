@@ -52,7 +52,9 @@ const TOUS_SAUF_ARCHIVES = (Object.keys(RESERVATION_STATUS) as ReservationStatus
 export const ONGLETS: Onglet[] = [
   { cle: "", label: "Toutes", statuts: TOUS_SAUF_ARCHIVES, compteur: false },
   { cle: "a_traiter", label: "À traiter", statuts: ["a_traiter", "en_traitement"], compteur: true },
-  { cle: "signature", label: "Signature", statuts: ["acceptee", "signee"], compteur: true },
+  { cle: "signature", label: "Signature", statuts: ["acceptee"], compteur: true },
+  // Convention signée, acompte attendu : le règlement confirmera le dossier.
+  { cle: "acompte", label: "Acompte", statuts: ["signee"], compteur: true },
   { cle: "confirmee", label: "Confirmées", statuts: ["confirmee"], compteur: false },
   { cle: "terminee", label: "Terminées", statuts: ["terminee"], compteur: false },
   {

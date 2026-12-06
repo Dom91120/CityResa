@@ -15,7 +15,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 **Ce que l'on voit**
 
 - En haut à droite : **Exporter** (la liste filtrée en fichier tableur), **Planning** et **Nouvelle réservation**.
-- Une rangée d'onglets avec leur compteur : **Toutes**, **À traiter**, **Signature**, **Confirmées**, **Terminées**, **Refusées / annulées**, **Archivées**. L'onglet « Toutes » ne montre pas les dossiers archivés.
+- Une rangée d'onglets avec leur compteur : **Toutes**, **À traiter**, **Signature**, **Acompte**, **Confirmées**, **Terminées**, **Refusées / annulées**, **Archivées**. L'onglet « Toutes » ne montre pas les dossiers archivés.
 - Une zone de recherche (numéro, titre, organisation, demandeur) et des filtres. **Tous les sites**, **Tous les espaces**, **Tous les types d'usager** et **Tous les agents** sont des boutons qui ouvrent des cases à cocher, comme sur le planning : vous pouvez retenir plusieurs sites, plusieurs espaces (ceux des sites cochés), plusieurs types ou plusieurs agents ; rien de coché = tous, et le bouton rappelle le choix (« 2 sites »). Si la Ville a déclaré ses services (chapitre 12), un bouton **Tous les services** s'y ajoute : pour un agent qui appartient à un service, il affiche **Mes services** et la liste se limite par défaut à ses dossiers. Viennent ensuite, sous la même forme de bouton mais à choix unique, la période (ce mois-ci, ce trimestre, cette année, 30 ou 90 derniers jours, 12 derniers mois) et l'ordre de tri.
 - Deux petits boutons à droite pour passer de l'affichage en **cartes** à l'affichage en **tableau**.
 - Chaque carte présente la photo de l'espace, le titre de l'événement, la pastille de statut, le numéro (de la forme R260001 : R pour réservation, l'année sur deux chiffres, puis le rang sur quatre), l'espace et son site, le demandeur avec son type (Particulier, Association, Entreprise…), la nature de l'événement, le nombre de participants, la date et les horaires (et le nombre de créneaux quand il y en a plusieurs).
@@ -30,7 +30,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 **Règles à connaître**
 
-- L'onglet « Signature » regroupe les dossiers acceptés (convention à signer) et signés (en attente d'acompte ou de confirmation).
+- L'onglet « Signature » regroupe les dossiers acceptés, dont la convention reste à signer ; l'onglet « Acompte », les dossiers signés qui attendent leur acompte : le règlement les confirme. Tous deux portent un compteur vert, comme « À traiter ». Sans le module Paiements, l'onglet « Acompte » ne s'affiche pas.
 - L'onglet « Refusées / annulées » regroupe les deux statuts.
 - Le nombre de lignes par page est mémorisé pour chaque agent.
 
