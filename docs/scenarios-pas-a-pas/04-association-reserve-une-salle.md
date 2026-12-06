@@ -89,7 +89,7 @@ sont données en relatif : choisissez un jour hors jours fériés.
     **Factures**.
 
     ✔ **Résultat attendu** : la section est vide (0 facture). Ni acompte ni solde à facturer :
-    le seul bouton proposé est **Facturer la caution (600 €)**.
+    le seul bouton proposé est **Émettre la caution (600 €)**.
 
 11. Dans le menu de gauche, cliquez sur **Valorisation**. Vérifiez que l'**Exercice** affiché
     est celui de l'année du gala (changez-le au besoin). Sur la ligne **Around dance**, cliquez

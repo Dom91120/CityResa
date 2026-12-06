@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  cautionAttendue,
   cautionEnRetard,
   decrireCaution,
   lireStatutCaution,
@@ -104,5 +105,30 @@ describe("suitesASolder", () => {
     expect(suitesASolder({ cautionStatus: "retenue_a_valider", factures: [] })).toEqual([
       "une retenue sur caution à valider",
     ]);
+  });
+});
+
+describe("cautionAttendue", () => {
+  const base = { status: "confirmee", caution: 300, cautionStatus: "attendue", factures: [] };
+  it("à émettre tant qu'aucune pièce de caution n'est émise", () => {
+    expect(cautionAttendue(base, true)).toBe("a_emettre");
+    expect(
+      cautionAttendue({ ...base, factures: [{ type: "caution", status: "annulee" }] }, true),
+    ).toBe("a_emettre");
+    expect(
+      cautionAttendue({ ...base, factures: [{ type: "solde", status: "a_payer" }] }, true),
+    ).toBe("a_emettre");
+  });
+  it("à encaisser une fois facturée, ou sans le module Paiements", () => {
+    expect(
+      cautionAttendue({ ...base, factures: [{ type: "caution", status: "a_payer" }] }, true),
+    ).toBe("a_encaisser");
+    expect(cautionAttendue(base, false)).toBe("a_encaisser");
+  });
+  it("rien sans caution, une fois reçue, ou hors dossier confirmé", () => {
+    expect(cautionAttendue({ ...base, caution: 0 }, true)).toBeNull();
+    expect(cautionAttendue({ ...base, cautionStatus: "encaissee" }, true)).toBeNull();
+    expect(cautionAttendue({ ...base, status: "signee" }, true)).toBeNull();
+    expect(cautionAttendue({ ...base, status: "terminee" }, true)).toBeNull();
   });
 });

@@ -1,15 +1,16 @@
 /**
- * Numéros de dossier : R260001 pour une réservation, F260001 pour une facture, S260001 pour une
- * subvention (une lettre, l'année sur deux chiffres — l'exercice pour une subvention —, le rang
+ * Numéros de dossier : R260001 pour une réservation, F260001 pour une facture, C260001 pour une
+ * caution (un dépôt de garantie n'est pas une facture : il a sa propre suite et ne troue pas celle
+ * des factures), S260001 pour une subvention (une lettre, l'année sur deux chiffres — l'exercice pour une subvention —, le rang
  * sur quatre). Un dossier de subvention en rédaction porte un numéro provisoire, P270001, remplacé
  * par son numéro S au dépôt : les brouillons abandonnés ne trouent pas la numérotation. Un compteur
- * par préfixe et par année (table sequence, clés « RES-2026 », « FAC-2026 », « SUB-2026 »,
+ * par préfixe et par année (table sequence, clés « RES-2026 », « FAC-2026 », « CAU-2026 », « SUB-2026 »,
  * « PRO-2027 »), incrémenté atomiquement.
  */
 import { prisma } from "@/server/db";
 
 export async function prochainNumero(
-  prefixe: "RES" | "FAC" | "SUB" | "PRO",
+  prefixe: "RES" | "FAC" | "CAU" | "SUB" | "PRO",
   annee = new Date().getFullYear(),
 ): Promise<string> {
   const key = `${prefixe}-${annee}`;

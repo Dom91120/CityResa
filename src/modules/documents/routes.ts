@@ -5,7 +5,7 @@
  */
 
 import { RE_YMD } from "@/lib/calendrier";
-import { DOCUMENT_PARENTS } from "@/lib/constantes";
+import { DOCUMENT_PARENTS, DOCUMENTS_COMPTABLES } from "@/lib/constantes";
 import { parseYmdUtc } from "@/lib/date-utc";
 import { champ, coche, idOuNull, parseInt_ } from "@/lib/forms-util";
 import { auditRecord } from "@/server/audit";
@@ -150,7 +150,7 @@ export async function supprimer(user: CurrentUser, id: number, form: FormData): 
       "Vous n'avez pas les droits pour retirer cette pièce.",
       "danger",
     );
-  if (doc.kind === "convention" || doc.kind === "facture") {
+  if (doc.kind === "convention" || DOCUMENTS_COMPTABLES.includes(doc.kind)) {
     if (!user.isAgent)
       return redirigerAvecMessage(ou, "Ce document ne peut pas être retiré.", "danger");
   }

@@ -26,7 +26,7 @@ Ce chapitre décrit le suivi des factures émises pour les réservations (acompt
 
 **Règles à connaître**
 
-- Chaque facture porte un numéro unique de la forme F260001 (F pour facture, l'année sur deux chiffres, puis le rang sur quatre), attribué à l'émission.
+- Chaque facture porte un numéro unique de la forme F260001 (F pour facture, l'année sur deux chiffres, puis le rang sur quatre), attribué à l'émission. Une caution n'est pas une facture : elle porte un numéro de la forme C260001, dans sa propre suite, son PDF s'intitule « Dépôt de garantie » et il est rangé parmi les documents du dossier sous le type « Caution ».
 - Les services de la Ville et les mises à disposition gratuites ne génèrent aucune facture.
 
 ## 6.2 Les factures d'un dossier : acompte, solde, caution, frais d'annulation
@@ -41,7 +41,7 @@ La plupart des factures partent toutes seules :
 
 1. Quand un dossier est **confirmé**, CityRésa émet la facture d'**acompte** (si un acompte est prévu) ou directement la facture de **solde**.
 2. Quand l'usager **signe sa convention** et qu'un acompte est attendu, la facture d'acompte part immédiatement.
-3. Les autres factures s'émettent à la main depuis la section **Factures** de la fiche du dossier, avec les boutons **Facturer l'acompte**, **Facturer le solde** et **Facturer la caution**. Ces boutons n'apparaissent que pour un dossier signé, confirmé ou terminé, non gratuit, et seulement si la facture correspondante n'existe pas encore.
+3. Les autres factures s'émettent à la main depuis la section **Factures** de la fiche du dossier, avec les boutons **Facturer l'acompte**, **Facturer le solde** et **Émettre la caution**. Ces boutons n'apparaissent que pour un dossier signé, confirmé ou terminé, non gratuit, et seulement si la facture correspondante n'existe pas encore.
 
 Chaque facture est produite en PDF, jointe au dossier et envoyée par courriel à l'usager avec son échéance.
 

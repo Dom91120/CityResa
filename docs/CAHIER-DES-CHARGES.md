@@ -219,7 +219,7 @@ est confirmé directement.
 ### Étape 7 — Facturation et paiement
 
 Factures d'**acompte** (pourcentage paramétrable : un taux général et, au besoin, un taux par type d'usager), de **solde** et de **caution**, numérotées
-(F260001 : F, l'année sur deux chiffres, le rang sur quatre), PDF, envoyées par courriel avec échéance. Enregistrement des règlements
+(F260001 : F, l'année sur deux chiffres, le rang sur quatre ; une caution, qui n'est pas une facture, porte un numéro C260001 dans sa propre suite, son PDF s'intitule « Dépôt de garantie » et se classe sous le type de document « Caution »), PDF, envoyées par courriel avec échéance. Enregistrement des règlements
 (régie, chèque, virement, carte, mandat administratif, gratuité) ; l'acompte réglé confirme le
 dossier signé ; relances des factures échues ; avoirs. Les services de la ville et les
 mises à disposition gracieuses ne génèrent aucune facture.
@@ -561,7 +561,7 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
 | **complément demandé** | précisions demandées à l'usager | à traiter, acceptée, confirmée, refusée, annulée |
 | **acceptée** | approuvée, convention à signer | signée, confirmée, annulée, complément demandé |
 | **signée** | convention signée, acompte attendu | confirmée, annulée |
-| **confirmée** | tout est en ordre, l'espace est réservé | terminée, annulée |
+| **confirmée** | l'espace est réservé ; une caution pas encore reçue est signalée (fiche, liste, tableau de bord) sans changer le statut | terminée, annulée |
 | terminée | l'événement a eu lieu | archivée |
 | refusée | déclinée (motif) | archivée, à traiter |
 | annulée | par l'usager ou la collectivité (motif) | archivée |

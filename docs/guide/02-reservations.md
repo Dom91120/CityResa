@@ -16,9 +16,9 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 - En haut à droite : **Exporter** (la liste filtrée en fichier tableur), **Planning** et **Nouvelle réservation**.
 - Une rangée d'onglets avec leur compteur : **Toutes**, **À traiter**, **Signature**, **Acompte**, **Confirmées**, **Terminées**, **Refusées / annulées**, **Archivées**. L'onglet « Toutes » ne montre pas les dossiers archivés.
-- Une zone de recherche (numéro, titre, organisation, demandeur) et des filtres. **Tous les sites**, **Tous les espaces**, **Tous les types d'usager** et **Tous les agents** sont des boutons qui ouvrent des cases à cocher, comme sur le planning : vous pouvez retenir plusieurs sites, plusieurs espaces (ceux des sites cochés), plusieurs types ou plusieurs agents ; rien de coché = tous, et le bouton rappelle le choix (« 2 sites »). Si la Ville a déclaré ses services (chapitre 12), un bouton **Tous les services** s'y ajoute : pour un agent qui appartient à un service, il affiche **Mes services** et la liste se limite par défaut à ses dossiers. Viennent ensuite, sous la même forme de bouton mais à choix unique, la période (ce mois-ci, ce trimestre, cette année, 30 ou 90 derniers jours, 12 derniers mois) et l'ordre de tri.
+- Une zone de recherche (numéro, titre, organisation, demandeur) et des filtres. **Tous les sites**, **Tous les espaces**, **Tous les types d'usager** et **Tous les agents** sont des boutons qui ouvrent des cases à cocher, comme sur le planning : vous pouvez retenir plusieurs sites, plusieurs espaces (ceux des sites cochés), plusieurs types ou plusieurs agents ; rien de coché = tous, et le bouton rappelle le choix (« 2 sites »). Si la Ville a déclaré ses services (chapitre 12), un bouton **Tous les services** s'y ajoute : pour un agent qui appartient à un service, il affiche **Mes services** et la liste se limite par défaut à ses dossiers. Viennent ensuite, sous la même forme de bouton mais à choix unique, la période (ce mois-ci, ce trimestre, cette année, 30 ou 90 derniers jours, 12 derniers mois), le suivi des cautions (**Toutes les cautions**, attendues sur un dossier confirmé, à restituer ou retenir en retard, retenues à valider) et l'ordre de tri.
 - Deux petits boutons à droite pour passer de l'affichage en **cartes** à l'affichage en **tableau**.
-- Chaque carte présente la photo de l'espace, le titre de l'événement, la pastille de statut, le numéro (de la forme R260001 : R pour réservation, l'année sur deux chiffres, puis le rang sur quatre), l'espace et son site, le demandeur avec son type (Particulier, Association, Entreprise…), la nature de l'événement, le nombre de participants, la date et les horaires (et le nombre de créneaux quand il y en a plusieurs).
+- Chaque carte présente la photo de l'espace, le titre de l'événement, la pastille de statut, suivie sur un dossier confirmé de la pastille orange **Caution à émettre** ou **Caution à encaisser** tant que la caution n'est pas reçue, le numéro (de la forme R260001 : R pour réservation, l'année sur deux chiffres, puis le rang sur quatre), l'espace et son site, le demandeur avec son type (Particulier, Association, Entreprise…), la nature de l'événement, le nombre de participants, la date et les horaires (et le nombre de créneaux quand il y en a plusieurs).
 - À droite de chaque carte, une frise d'avancement en quatre étapes (Demande, Signature, Confirmée, Terminée), cinq avec l'étape **Acompte** quand le dossier en attend un, la date de réception et un bouton : **Répondre** pour une demande à traiter, **Suivre** pour un dossier accepté, signé ou confirmé, **Voir** pour les autres.
 
 **Comment faire**
@@ -100,7 +100,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 | Complément demandé | Des informations ont été demandées à l'usager | À traiter, Signature attendue, Confirmée, Refusée, Annulée |
 | Signature attendue | Demande acceptée : convention à signer | Signée, Confirmée, Annulée, Complément demandé |
 | Signée | Convention signée : paiement ou confirmation en attente | Confirmée, Annulée |
-| Confirmée | Tout est en ordre : l'espace est réservé | Terminée, Annulée |
+| Confirmée | L'espace est réservé ; la carte de décision signale la caution tant qu'elle n'est pas reçue | Terminée, Annulée |
 | Terminée | L'événement a eu lieu | Archivée |
 | Refusée | Demande déclinée (avec motif) | Archivée, À traiter (réouverture) |
 | Annulée | Par l'usager ou la collectivité (avec motif) | Archivée |
@@ -113,7 +113,7 @@ La carte de décision propose, selon le statut :
 - **À traiter / Complément demandé** : **Approuver**, **Décliner**, et le lien **J'ai besoin d'informations**.
 - **Signature attendue** : **Relancer l'usager**, **Marquer signée (papier)** et le lien **Annuler la réservation**.
 - **Signée** : **Confirmer** (sans attendre le paiement) et **Annuler** ; **Facturer l'acompte** si aucune facture d'acompte n'a encore été émise.
-- **Confirmée** : **Terminer** et **Annuler**.
+- **Confirmée** : **Terminer** et **Annuler**. Tant que la caution n'est pas reçue, la carte s'intitule « Confirmée, caution attendue », rappelle son montant et propose **Émettre la caution** (aucune pièce émise) ou **Enregistrer le règlement** (caution émise, en attente) ; sans le module Paiements, **Marquer la caution encaissée**.
 - **Terminée** : **Archiver**.
 - **Refusée** : **Archiver** et **Rouvrir** ; **Annulée** : **Archiver**.
 
@@ -202,7 +202,7 @@ La carte de décision propose, selon le statut :
 
 **Comment faire — les factures**
 
-1. Dans la section **Factures**, utilisez **Facturer l'acompte**, **Facturer le solde** ou **Facturer la caution** selon le besoin.
+1. Dans la section **Factures**, utilisez **Facturer l'acompte**, **Facturer le solde** ou **Émettre la caution** selon le besoin.
 2. Cliquez sur le numéro d'une facture pour l'ouvrir dans le module Paiements.
 
 **Règles à connaître**

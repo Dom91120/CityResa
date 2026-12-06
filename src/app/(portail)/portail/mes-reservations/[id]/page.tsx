@@ -7,7 +7,7 @@ import { usagerDevis } from "@/lib/acompte";
 import { fraisPrevus, lireBareme } from "@/lib/annulation";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { decrireCaution } from "@/lib/caution";
-import { FACTURE_TYPES, RESERVATION_SOURCES } from "@/lib/constantes";
+import { DOCUMENTS_OFFICIELS, FACTURE_TYPES, RESERVATION_SOURCES } from "@/lib/constantes";
 import { decrireRecurrence, lireRecurrence } from "@/lib/creneaux";
 import { dateCourte, dateHeure, espaceEtSite, montant, plage, pluriel } from "@/lib/libelles";
 import { decrireOption, estOption } from "@/lib/options";
@@ -77,8 +77,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
   const convention = r.conventionDocumentId
     ? pieces.find((d) => d.id === r.conventionDocumentId)
     : null;
-  const OFFICIELS = ["convention", "avenant", "facture"];
-  const documentsUsager = pieces.filter((d) => !OFFICIELS.includes(d.kind));
+  const documentsUsager = pieces.filter((d) => !DOCUMENTS_OFFICIELS.includes(d.kind));
   const recurrence = lireRecurrence(r.recurrence);
   const vivant = ["a_traiter", "en_traitement", "acceptee", "signee", "confirmee"].includes(
     r.status,
@@ -329,11 +328,11 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         </Section>
 
         <Section titre="Documents" icone="paperclip" id="documents" nb={pieces.length || null}>
-          {pieces.some((d) => OFFICIELS.includes(d.kind)) ? (
+          {pieces.some((d) => DOCUMENTS_OFFICIELS.includes(d.kind)) ? (
             <>
               <div className="form-label">Convention, avenants et factures</div>
               <ListeDocuments
-                documents={pieces.filter((d) => OFFICIELS.includes(d.kind))}
+                documents={pieces.filter((d) => DOCUMENTS_OFFICIELS.includes(d.kind))}
                 csrf={csrf}
                 next={`${ici}#documents`}
               />

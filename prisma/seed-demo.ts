@@ -3178,7 +3178,10 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
       ) => {
         if (ttc <= 0) return;
         const ht = type === "caution" ? ttc : Math.round((ttc / (1 + ctx.tva / 100)) * 100) / 100;
-        const numeroF = await prochainNumero("FAC", emiseLe.getFullYear());
+        const numeroF = await prochainNumero(
+          type === "caution" ? "CAU" : "FAC",
+          emiseLe.getFullYear(),
+        );
         const f = await prisma.facture.create({
           data: {
             numero: numeroF,

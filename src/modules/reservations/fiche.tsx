@@ -13,8 +13,9 @@ import { Avatar, Chip, Frise, OuiNon, StatutFacture, TypeOrganisation } from "@/
 import type { Option, Prisma, Referential, ReservationHistory } from "@/generated/prisma/client";
 import type { FraisPrevus } from "@/lib/annulation";
 import { lienApercu } from "@/lib/apercu-pdf";
-import { CAUTION_STATUS, lireStatutCaution } from "@/lib/caution";
+import { CAUTION_STATUS, cautionAttendue, lireStatutCaution } from "@/lib/caution";
 import {
+  DOCUMENTS_OFFICIELS,
   FACTURE_STATUS,
   FACTURE_TYPES,
   RESERVATION_SOURCES,
@@ -237,6 +238,8 @@ export function CarteDecision({
   const demandeur = contactDe(r);
   const acompteAttendu = features.paiements && r.montantTtc > 0 && r.acompte > 0;
   const factureAcompte = r.factures.find((f) => f.type === "acompte" && f.status !== "annulee");
+  const cautionDue = cautionAttendue(r, features.paiements);
+  const factureCaution = r.factures.find((f) => f.type === "caution" && f.status !== "annulee");
 
   let titre: string;
   let texte: React.ReactNode;
@@ -397,8 +400,26 @@ export function CarteDecision({
         );
       break;
     case "confirmee":
-      titre = "Réservation confirmée";
-      texte = (
+      titre = cautionDue ? "Confirmée, caution attendue" : "Réservation confirmée";
+      texte = cautionDue ? (
+        <>
+          L'espace est réservé pour <strong>{demandeur}</strong>.
+          <span className="d-block mt-1">
+            <Icone nom="triangle-alert" taille={14} classes="text-warning" /> Caution de{" "}
+            <strong>{montant(r.caution)}</strong>{" "}
+            {cautionDue === "a_emettre" ? (
+              "à émettre : aucune pièce n'est émise."
+            ) : factureCaution ? (
+              <>
+                à encaisser · {factureCaution.numero}{" "}
+                <StatutFacture status={factureCaution.status} />
+              </>
+            ) : (
+              "à encaisser : elle n'est pas encore reçue."
+            )}
+          </span>
+        </>
+      ) : (
         <>
           Tout est en ordre : l'espace est réservé pour <strong>{demandeur}</strong>. Une fois
           l'événement passé, terminez le dossier.
@@ -423,6 +444,29 @@ export function CarteDecision({
           />
         </>
       );
+      if (cautionDue === "a_emettre")
+        aide = (
+          <div className="decision-aide">
+            <Icone nom="receipt" taille={14} />
+            <BoutonPost
+              action={`/reservations/${r.id}/factures/creer`}
+              libelle="Émettre la caution"
+              icone="receipt"
+              classe="btn-link btn-sm p-0"
+              csrf={csrf}
+              champs={{ type: "caution" }}
+            />
+          </div>
+        );
+      else if (cautionDue)
+        aide = (
+          <div className="decision-aide">
+            <Icone nom="shield" taille={14} />
+            <a href={factureCaution ? `/paiements/${factureCaution.id}` : "#caution"}>
+              {factureCaution ? "Enregistrer le règlement" : "Marquer la caution encaissée"}
+            </a>
+          </div>
+        );
       break;
     case "terminee":
       titre = "Événement terminé";
@@ -1561,9 +1605,7 @@ export function SectionDocuments({
         documents={documents}
         csrf={csrf}
         next={next}
-        peutSupprimer={(d) =>
-          peutSupprimer && !["convention", "avenant", "facture"].includes(d.kind)
-        }
+        peutSupprimer={(d) => peutSupprimer && !DOCUMENTS_OFFICIELS.includes(d.kind)}
         vide="Aucune pièce sur ce dossier."
       />
       {documentsUsager.length ? (
@@ -2219,7 +2261,7 @@ export function SectionFactures({
           {!aCaution && r.caution > 0 ? (
             <BoutonPost
               action={`/reservations/${r.id}/factures/creer`}
-              libelle={`Facturer la caution (${montant(r.caution)})`}
+              libelle={`Émettre la caution (${montant(r.caution)})`}
               icone="shield"
               csrf={csrf}
               champs={{ type: "caution" }}

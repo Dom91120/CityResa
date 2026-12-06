@@ -9,6 +9,7 @@ import { libelleARepondre } from "@/lib/messages";
 import { STATUTS_OPTION } from "@/lib/options";
 import { addParisDays, parisMidnight, todayParisISO } from "@/lib/paris-time";
 import { etatValidite, type PieceJugee } from "@/lib/pieces";
+import { WHERE_CAUTION_ATTENDUE } from "@/modules/reservations/requetes";
 import { nbPropositions } from "@/server/affectation";
 import type { AppSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
@@ -291,6 +292,22 @@ export async function alertes(
   }
 
   if (user.canView("reservations")) {
+    const attendues = await prisma.reservation.count({
+      where: {
+        ...WHERE_CAUTION_ATTENDUE,
+        ...(user.espacesGeres.length ? { espaceId: { in: user.espacesGeres } } : {}),
+      },
+    });
+    if (attendues)
+      out.push({
+        cle: "cautions_attendues",
+        niveau: "warning",
+        icone: "shield",
+        titre: `${attendues} caution${attendues > 1 ? "s" : ""} attendue${attendues > 1 ? "s" : ""} sur ${attendues > 1 ? "des dossiers confirmés" : "un dossier confirmé"}`,
+        detail: "À émettre ou à encaisser avant l'événement.",
+        nb: attendues,
+        href: "/reservations?caution=attendue",
+      });
     const delai = cfg.CAUTION_DELAI_RESTITUTION_JOURS || 30;
     const retard = await prisma.reservation.count({
       where: {

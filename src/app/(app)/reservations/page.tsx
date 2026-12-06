@@ -7,6 +7,7 @@ import { FiltreCases, FiltreChoix, FiltreEspaces, FiltreSites } from "@/modules/
 import { espacesDuPerimetre } from "@/modules/planning/server";
 import {
   chargerListe,
+  FILTRES_CAUTION,
   lireFiltres,
   ONGLETS,
   optionsFiltres,
@@ -48,7 +49,8 @@ export default async function ReservationsPage({
       f.types.length ||
       f.agents.length ||
       f.services.length ||
-      f.periode,
+      f.periode ||
+      f.caution,
   );
   const filtreServices = page.features.processus && options.services.length > 0;
   const exportUrl = `/reservations/export.csv${page.search.toString() ? `?${page.search.toString()}` : ""}`;
@@ -115,6 +117,7 @@ export default async function ReservationsPage({
             agent: f.agents,
             service: f.services,
             periode: f.periode,
+            caution: f.caution,
             vue: f.vue === "table" ? "table" : null,
           }}
           filtres={
@@ -166,6 +169,13 @@ export default async function ReservationsPage({
                 titre="Période"
                 options={[["", "Toutes les dates"], ...PERIODES]}
                 choisi={f.periode}
+              />
+              <FiltreChoix
+                name="caution"
+                icone="shield"
+                titre="Caution"
+                options={FILTRES_CAUTION}
+                choisi={f.caution}
               />
               {f.vue === "cartes" ? (
                 <FiltreChoix
@@ -242,9 +252,14 @@ export default async function ReservationsPage({
             }
           />
         ) : f.vue === "table" ? (
-          <TableResa rows={lignes} pathname={page.pathname} search={page.search} />
+          <TableResa
+            rows={lignes}
+            pathname={page.pathname}
+            search={page.search}
+            paiements={page.features.paiements}
+          />
         ) : (
-          lignes.map((r) => <CarteResa key={r.id} r={r} />)
+          lignes.map((r) => <CarteResa key={r.id} r={r} paiements={page.features.paiements} />)
         )}
       </div>
       <PaginationBar p={p} pathname={page.pathname} search={page.search} />

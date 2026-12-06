@@ -226,7 +226,7 @@ des variantes.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 17 | Sophie | Sur le dossier, section Factures : **Facturer la caution** ; puis **Marquer encaissée** (section Caution). | Facture de caution de 400 €, sans TVA ; caution « encaissée ». |
+| 17 | Sophie | Sur le dossier, section Factures : **Émettre la caution** ; puis **Marquer encaissée** (section Caution). | Avant : la carte du dossier s'intitule « Confirmée, caution attendue » et la liste porte la pastille **Caution à émettre**. Après : facture de caution de 400 €, sans TVA ; caution « encaissée », le signalement disparaît. |
 | 18 | Sophie | **Planning** (ch. 3) : retrouvez le créneau. Filtrez sur la seule Salle Gabriel Péri, **Feuille de salle**. | Le créneau est sur la grille ; la feuille de salle s'ouvre en aperçu PDF. |
 | 19 | Sophie | Section **Matériel** : **Sortie** sur chaque article. | Pastille « Sorti » avec la date. |
 | 20 | Sophie | **Faire l'état des lieux** d'entrée (observations, nom de l'usager). | L'état des lieux est daté ; Martine le voit dans son dossier. |
@@ -310,7 +310,7 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | 4 | Sophie | Ouvrez le dossier : section **Montants**. | Lignes à zéro, total « Gratuit ». Section Demandeur : profil « Association de la commune ». |
 | 5 | Sophie | **Approuver**. | Statut **Signature attendue**, convention à signer. |
 | 6 | Sandra | Signez la convention. | Le dossier passe **directement Confirmée** : pas d'acompte attendu, donc pas d'étape « Signée ». Aucune facture. |
-| 7 | Sophie | Section **Factures** du dossier. | Aucune facture, ni acompte ni solde à facturer ; seul **Facturer la caution (600 €)** est proposé. |
+| 7 | Sophie | Section **Factures** du dossier. | Aucune facture, ni acompte ni solde à facturer ; seul **Émettre la caution (600 €)** est proposé. |
 | 8 | Sophie | **Valorisation** (ch. 7.5), exercice en cours, ligne Around dance, dépliez « N dossiers ». | Le dossier compte dans les heures mises à disposition et dans l'**avantage en nature** (valeur de référence moins redevance nulle). |
 
 ### B. La gratuité accordée à la main
@@ -605,7 +605,7 @@ plus, ce qui fait découvrir l'administration des comptes.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Sophie | **Paiements** (ch. 6.1) : onglets à payer, échues, payées. | Factures d'acompte, de solde, de caution, de frais d'annulation, numérotées F26…. Les associations de la commune et les services de la Ville n'en ont que pour leurs événements facturés, pas pour leurs créneaux mis à disposition. |
+| 1 | Sophie | **Paiements** (ch. 6.1) : onglets à payer, échues, payées. | Factures d'acompte, de solde, de frais d'annulation, numérotées F26…, et cautions numérotées C26…. Les associations de la commune et les services de la Ville n'en ont que pour leurs événements facturés, pas pour leurs créneaux mis à disposition. |
 | 2 | Sophie | Ouvrez une facture « À payer » : enregistrez un règlement **partiel**, puis le reste. | Reste dû mis à jour ; **Payée** quand le total est atteint. Une date de règlement future est refusée. |
 | 3 | Sophie | Sur une facture en partie réglée : essayez **Annuler la facture**. Ouvrez ensuite la facture d'acompte, payée, du dossier annulé au scénario 3. | Refus : elle porte un règlement. Sur la facture payée, le menu ne propose plus l'annulation. Il faut un **avoir** (ch. 6.4). |
 | 4 | Sophie | Émettez l'avoir correspondant. | L'avoir naît **À rembourser** (onglet du même nom), rattaché à l'organisation, sans échéance ; il ne compte pas dans **À encaisser**. **Marquer remboursé** le clôt. |

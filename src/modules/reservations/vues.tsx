@@ -6,6 +6,7 @@ import { Vignette } from "@/components/documents";
 import { Icone } from "@/components/icones";
 import { Th } from "@/components/liste";
 import { Frise, PastilleEspace, StatutResa, TypeOrganisation } from "@/components/macros";
+import { CAUTION_ATTENDUE, cautionAttendue } from "@/lib/caution";
 import type { ReservationStatus } from "@/lib/constantes";
 import {
   dateMoyenne,
@@ -27,7 +28,17 @@ export function libelleBouton(status: string): string {
   return "Voir";
 }
 
-export function CarteResa({ r }: { r: ReservationListe }) {
+/** La pastille d'une caution pas encore reçue sur un dossier confirmé. */
+function PastilleCaution({ r, paiements }: { r: ReservationListe; paiements: boolean }) {
+  const due = cautionAttendue(r, paiements);
+  return due ? (
+    <span className="chip chip-amber">
+      <Icone nom="shield" taille={12} /> {CAUTION_ATTENDUE[due]}
+    </span>
+  ) : null;
+}
+
+export function CarteResa({ r, paiements }: { r: ReservationListe; paiements: boolean }) {
   const libelle = libelleBouton(r.status);
   const nb = r._count.creneaux;
   return (
@@ -45,6 +56,7 @@ export function CarteResa({ r }: { r: ReservationListe }) {
             {r.title}
           </a>
           <StatutResa status={r.status} />
+          <PastilleCaution r={r} paiements={paiements} />
           <span className="text-faint small">{r.numero}</span>
         </div>
         <div className="meta">
@@ -88,8 +100,10 @@ export function TableResa({
   rows,
   pathname,
   search,
+  paiements,
 }: {
   rows: ReservationListe[];
+  paiements: boolean;
   pathname: string;
   search: URLSearchParams;
 }) {
@@ -156,7 +170,10 @@ export function TableResa({
                 </span>
               </td>
               <td>
-                <StatutResa status={r.status} />
+                <span className="d-flex flex-column align-items-start gap-1">
+                  <StatutResa status={r.status} />
+                  <PastilleCaution r={r} paiements={paiements} />
+                </span>
               </td>
               <td className="text-nowrap">
                 {r.agent ? (

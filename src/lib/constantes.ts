@@ -388,6 +388,10 @@ export const AVIS_LABELS: Record<string, { label: string; teinte: string }> = {
 };
 
 // ── Pièces jointes ──
+/** Les pièces comptables éditées par l'application : ni l'usager ni un agent ne les retire à la légère. */
+export const DOCUMENTS_COMPTABLES = ["facture", "caution"];
+/** Les documents officiels d'un dossier, édités par l'application. */
+export const DOCUMENTS_OFFICIELS = ["convention", "avenant", ...DOCUMENTS_COMPTABLES];
 export const DOCUMENT_KINDS: Record<string, string> = {
   photo: "Photo",
   reglement: "Règlement",
@@ -396,6 +400,7 @@ export const DOCUMENT_KINDS: Record<string, string> = {
   convention: "Convention",
   avenant: "Avenant",
   facture: "Facture",
+  caution: "Caution",
   etat_des_lieux: "État des lieux",
   attestation: "Attestation de valorisation",
   statuts: "Statuts",

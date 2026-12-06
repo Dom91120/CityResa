@@ -6,7 +6,7 @@
 import { Icone } from "@/components/icones";
 import type { Document, Referential } from "@/generated/prisma/client";
 import { estPdf, lienApercu } from "@/lib/apercu-pdf";
-import { DOCUMENT_KINDS } from "@/lib/constantes";
+import { DOCUMENT_KINDS, DOCUMENTS_COMPTABLES } from "@/lib/constantes";
 import { ymdUtc } from "@/lib/date-utc";
 import { dateCourte, tailleLabel } from "@/lib/libelles";
 import { todayParisISO } from "@/lib/paris-time";
@@ -37,7 +37,8 @@ export function ChipValidite({
 
 function icone(d: DocLigne): string {
   if (d.kind === "convention") return "file-signature";
-  if (d.kind === "facture") return "receipt";
+  if (d.kind === "caution") return "shield";
+  if (DOCUMENTS_COMPTABLES.includes(d.kind)) return "receipt";
   if (estImage(d)) return "image";
   if (d.filename.toLowerCase().endsWith(".pdf")) return "file-text";
   return "paperclip";

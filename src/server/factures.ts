@@ -65,7 +65,7 @@ export async function creerFacture(
   if (ttc <= 0) throw new UserFacingError("Rien à facturer.");
   const taux = cfg.TVA_TAUX || 0;
   const ht = type === "caution" ? ttc : Math.round((ttc / (1 + taux / 100)) * 100) / 100;
-  const numero = await prochainNumero("FAC");
+  const numero = await prochainNumero(type === "caution" ? "CAU" : "FAC");
   const f = await prisma.facture.create({
     data: {
       numero,
@@ -97,7 +97,8 @@ export async function creerFacture(
         r.id,
         `${numero}.pdf`,
         pdf,
-        "facture",
+        // Le dépôt de garantie n'est pas une facture : il a son propre type de document.
+        type === "caution" ? "caution" : "facture",
         `${FACTURE_TYPES[type]} ${numero}`,
       );
       await prisma.facture.update({ where: { id: f.id }, data: { pdfDocumentId: doc.id } });
@@ -234,8 +235,10 @@ export async function pdfFacture(id: number): Promise<Buffer | null> {
   const paye = f.paiements.reduce((s, x) => s + x.montant, 0);
   // Le service auquel le dossier est confié (module Processus) : l'interlocuteur du débiteur.
   const service = enabledIn(cfg, "processus") ? r?.service : null;
-  // « Facture d'acompte », « Avoir »… : le nom en toutes lettres, capitale en tête.
-  const nom = nomFacture(f.type);
+  // « Facture d'acompte », « Avoir »… : le nom en toutes lettres, capitale en tête. Une caution
+  // n'est pas une recette : sa pièce s'intitule « Dépôt de garantie ».
+  const depot = f.type === "caution";
+  const nom = depot ? "dépôt de garantie" : nomFacture(f.type);
   const type = nom.charAt(0).toUpperCase() + nom.slice(1);
   const avoir = f.type === "avoir";
   const debiteur = client
@@ -261,7 +264,11 @@ export async function pdfFacture(id: number): Promise<Buffer | null> {
       collectivite: cfg.COLLECTIVITE_NOM,
       logo: cfg.COLLECTIVITE_LOGO,
       // « Facture » sur une ligne, sa nature sur la suivante.
-      titre: type.startsWith("Facture ") ? ["Facture", type.slice(8)] : [type],
+      titre: depot
+        ? ["Dépôt", "de garantie"]
+        : type.startsWith("Facture ")
+          ? ["Facture", type.slice(8)]
+          : [type],
       references: [
         ["Numéro", f.numero],
         ["Émise le", dateCourte(f.createdAt)],
@@ -304,7 +311,7 @@ ${
     : `${bandeauActe(4, "Modalités de règlement")}
 <p class="justifie">En régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${va(f.numero)}.</p>`
 }
-${f.type === "caution" ? '<p class="petit i">Caution restituée après état des lieux de sortie, sous réserve de dégradations.</p>' : ""}`,
+${depot ? `<p class="petit i">Dépôt de garantie restitué après l'état des lieux de sortie, sous réserve de dégradations.</p>` : ""}`,
     true,
   );
   return htmlVersPdf(html, MARGES_ACTE, { numeroPages: true });

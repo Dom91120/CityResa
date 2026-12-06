@@ -216,16 +216,19 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, membre de la Communication). Fenêtre du
 > back-office, compte `sophie.martin@exemple.fr`.
 
-30. Rouvrez le dossier : dans le menu de gauche, cliquez sur **Réservations**, puis sur le titre
-    du dossier de Martine. Dans la section **Factures**, cliquez sur **Facturer la caution
-    (400 €)**.
+30. Rouvrez le dossier : dans le menu de gauche, cliquez sur **Réservations**. La carte du
+    dossier de Martine porte la pastille orange **Caution à émettre** ; cliquez sur son titre.
+    La carte de décision s'intitule « Confirmée, caution attendue ». Dans la section
+    **Factures**, cliquez sur **Émettre la caution (400 €)** (le lien **Émettre la caution**
+    de la carte de décision fait la même chose).
 
-    ✔ **Résultat attendu** : une facture de caution de 400 €, sans TVA, s'ajoute à la section
-    **Factures**.
+    ✔ **Résultat attendu** : une caution de 400 €, sans TVA, numérotée C26…, s'ajoute à la section
+    **Factures** ; la carte de décision indique maintenant la caution « à encaisser ».
 
 31. Dans la section **Caution & états des lieux**, cliquez sur **Marquer encaissée**.
 
-    ✔ **Résultat attendu** : la caution est « encaissée ».
+    ✔ **Résultat attendu** : la caution est « encaissée » ; la carte de décision redevient
+    « Réservation confirmée ».
 
 32. Dans le menu de gauche, cliquez sur **Planning**. Avec les flèches de la période, allez à la
     semaine de l'anniversaire.

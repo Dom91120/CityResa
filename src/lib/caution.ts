@@ -50,6 +50,37 @@ export function obstacleCloture(
   return null;
 }
 
+/** États d'une caution que la collectivité n'a pas encore reçue. */
+export const CAUTIONS_NON_RECUES: CautionStatus[] = ["aucune", "attendue"];
+
+export type CautionAttendue = "a_emettre" | "a_encaisser";
+
+export const CAUTION_ATTENDUE: Record<CautionAttendue, string> = {
+  a_emettre: "Caution à émettre",
+  a_encaisser: "Caution à encaisser",
+};
+
+/**
+ * Ce qu'il reste à faire de la caution d'un dossier confirmé (null = rien) : l'émettre, puis
+ * l'encaisser. Sans le module Paiements, il n'y a pas de facture : l'agent constate la réception.
+ */
+export function cautionAttendue(
+  r: {
+    status: string;
+    caution: number;
+    cautionStatus: string;
+    factures: readonly { type: string; status: string }[];
+  },
+  paiements: boolean,
+): CautionAttendue | null {
+  if (r.status !== "confirmee" || r.caution <= 0) return null;
+  if (!CAUTIONS_NON_RECUES.includes(lireStatutCaution(r.cautionStatus))) return null;
+  if (!paiements) return "a_encaisser";
+  return r.factures.some((f) => f.type === "caution" && f.status !== "annulee")
+    ? "a_encaisser"
+    : "a_emettre";
+}
+
 /** États d'une caution dont la collectivité détient encore la somme : à restituer ou à retenir. */
 export const CAUTIONS_DETENUES: CautionStatus[] = ["encaissee", "retenue_a_valider"];
 /** États d'une facture qui attendent encore un mouvement d'argent. */

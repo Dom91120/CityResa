@@ -5,6 +5,7 @@
 
 import { trier } from "@/components/liste";
 import type { Prisma } from "@/generated/prisma/client";
+import { CAUTIONS_NON_RECUES } from "@/lib/caution";
 import {
   ORGANISATION_TYPES,
   RESERVATION_SOURCES,
@@ -94,7 +95,10 @@ export type Filtres = {
    */
   services: string[];
   periode: string;
-  /** « retard » : cautions encaissées non clôturées après le délai ; « a_valider » : retenues à valider. */
+  /**
+   * « attendue » : cautions pas encore reçues sur un dossier confirmé ; « retard » : cautions
+   * encaissées non clôturées après le délai ; « a_valider » : retenues à valider.
+   */
   caution: string;
   q: string;
   vue: "cartes" | "table";
@@ -107,6 +111,21 @@ function valeurs(brut: string | string[] | undefined): string[] {
   const liste = Array.isArray(brut) ? brut : brut ? [brut] : [];
   return [...new Set(liste.map((v) => v.trim()).filter(Boolean))];
 }
+
+/** Les suivis de caution proposés dans la liste. */
+export const FILTRES_CAUTION: [string, string][] = [
+  ["", "Toutes les cautions"],
+  ["attendue", "Attendues (dossier confirmé)"],
+  ["retard", "À restituer ou retenir, en retard"],
+  ["a_valider", "Retenues à valider"],
+];
+
+/** Les dossiers confirmés dont la caution n'est pas encore reçue (cf. cautionAttendue). */
+export const WHERE_CAUTION_ATTENDUE = {
+  status: "confirmee",
+  caution: { gt: 0 },
+  cautionStatus: { in: CAUTIONS_NON_RECUES as string[] },
+} satisfies Prisma.ReservationWhereInput;
 
 export function lireFiltres(params: Params): Filtres {
   const per = param(params, "periode") ?? "";
@@ -124,7 +143,7 @@ export function lireFiltres(params: Params): Filtres {
       (s) => s === "tous" || s === "aucun" || /^\d+$/.test(s),
     ),
     periode: PERIODES.some(([k]) => k === per) ? per : "",
-    caution: ["retard", "a_valider"].includes(param(params, "caution") ?? "")
+    caution: FILTRES_CAUTION.some(([k]) => k && k === param(params, "caution"))
       ? (param(params, "caution") as string)
       : "",
     q: (param(params, "q") ?? "").trim(),
@@ -179,6 +198,7 @@ export function whereListe(f: Filtres, user: CurrentUser): Prisma.ReservationWhe
     const p = periode(f.periode);
     and.push({ startAt: { lt: p.a }, endAt: { gt: p.de } });
   }
+  if (f.caution === "attendue") and.push(WHERE_CAUTION_ATTENDUE);
   if (f.caution === "retard")
     and.push({
       cautionStatus: "encaissee",
@@ -204,6 +224,11 @@ export const INCLUDE_LISTE = {
   user: true,
   agent: true,
   nature: true,
+  // La facture de caution, pour dire si la caution reste à émettre ou à encaisser.
+  factures: {
+    where: { type: "caution", status: { not: "annulee" } },
+    select: { type: true, status: true },
+  },
   _count: { select: { creneaux: { where: { status: "prevu" } } } },
 } satisfies Prisma.ReservationInclude;
 

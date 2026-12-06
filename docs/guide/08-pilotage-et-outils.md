@@ -113,6 +113,7 @@ Les alertes possibles, des plus urgentes (en rouge) aux simples informations :
 | Créneaux réservés sans personne de service | Module Personnel de service : dans les 7 jours, un créneau accepté, signé ou confirmé qu'aucune vacation ne couvre entièrement | Personnel de service, onglet À couvrir |
 | Conventions en attente de signature | Toujours pas signée plusieurs jours après l'envoi (3 jours par défaut) | Réservations acceptées |
 | Options arrivant à échéance | Une option approche de sa date limite ; sans confirmation, le créneau sera libéré d'office | Réservations à traiter |
+| Cautions attendues sur des dossiers confirmés | Dossier confirmé dont la caution n'est pas encore reçue : à émettre ou à encaisser avant l'événement | Réservations, filtre caution |
 | Cautions à restituer ou retenir | Caution encaissée, événement passé depuis plus de 30 jours (par défaut) | Réservations, filtre caution |
 | Retenues sur caution à valider | Réservé aux administrateurs : retenue au-delà du seuil de double validation | Réservations, filtre caution |
 | Demandes sans réponse depuis plus de 7 jours | Demande à traiter ou en attente d'un complément depuis plus d'une semaine | Réservations à traiter |
