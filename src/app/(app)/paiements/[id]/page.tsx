@@ -20,6 +20,7 @@ import {
   annulableSimplement,
   aRembourser,
   montantRemboursement,
+  recuDe,
 } from "@/lib/factures";
 import {
   dateCourte,
@@ -55,6 +56,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
   if (!f) notFound();
   const auj = aujourdhuiUtc();
   const paye = payeDe(f);
+  const recu = recuDe(f);
   const reste = resteDe(f);
   const retard = enRetard(f, auj);
   const peutEditer = page.user.canEdit("paiements");
@@ -283,10 +285,12 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                   <td>Montant TTC</td>
                   <td className="text-end tabular">{montant(f.montantTtc)}</td>
                 </tr>
-                {paye ? (
+                {recu ? (
                   <tr>
-                    <td className="text-muted">Déjà réglé</td>
-                    <td className="text-end tabular text-muted">{montant(paye)}</td>
+                    <td className="text-muted">
+                      {paye ? "Déjà réglé" : "Reçu (constaté par l'agent)"}
+                    </td>
+                    <td className="text-end tabular text-muted">{montant(recu)}</td>
                   </tr>
                 ) : null}
                 {f.origine && retour > 0 ? (

@@ -9,6 +9,7 @@ import {
   modeleFacture,
   montantRemboursement,
   nomFacture,
+  recuDe,
   statutAvoirAnnulation,
   statutInitialFacture,
 } from "@/lib/factures";
@@ -89,5 +90,29 @@ describe("annulation par avoir", () => {
   it("le courriel d'un avoir sans remboursement le dit", () => {
     expect(modalitesFacture("avoir", 0)).toContain("solde la facture annulée");
     expect(modalitesFacture("avoir", 50)).toContain("remboursé");
+  });
+});
+
+describe("recuDe", () => {
+  const c = (status: string, paiements: number[] = [], type = "caution") => ({
+    type,
+    status,
+    montantTtc: 400,
+    paiements: paiements.map((montant) => ({ montant })),
+  });
+  it("additionne les règlements saisis", () => {
+    expect(recuDe(c("a_payer", [100, 50.5], "solde"))).toBe(150.5);
+    expect(recuDe(c("payee", [400]))).toBe(400);
+  });
+  it("compte le montant d'une caution constatée encaissée sans règlement", () => {
+    expect(recuDe(c("payee"))).toBe(400);
+    expect(recuDe(c("restit_part"))).toBe(400);
+    expect(recuDe(c("retenue"))).toBe(400);
+    expect(recuDe(c("remboursee"))).toBe(400);
+  });
+  it("ne compte rien pour une caution due ou annulée, ni pour une autre pièce", () => {
+    expect(recuDe(c("a_payer"))).toBe(0);
+    expect(recuDe(c("annulee"))).toBe(0);
+    expect(recuDe(c("payee", [], "solde"))).toBe(0);
   });
 });

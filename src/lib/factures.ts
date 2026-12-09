@@ -106,3 +106,18 @@ export function modalitesFacture(type: string, remboursement?: number | null): s
     ? "ce montant vous sera remboursé par la régie ; vous n'avez rien à régler."
     : "règlement en régie, par chèque à l'ordre du Trésor public ou par virement (coordonnées sur la facture).";
 }
+
+/**
+ * Ce que la collectivité a reçu pour une pièce. Une caution constatée encaissée par l'agent
+ * (chèque remis en main propre) est soldée sans règlement saisi : elle a reçu son montant.
+ */
+export function recuDe(f: {
+  type: string;
+  status: string;
+  montantTtc: number;
+  paiements: { montant: number }[];
+}): number {
+  const regle = Math.round(f.paiements.reduce((s, p) => s + p.montant, 0) * 100) / 100;
+  if (regle > 0 || f.type !== "caution") return regle;
+  return ["payee", "remboursee", "restit_part", "retenue"].includes(f.status) ? f.montantTtc : 0;
+}

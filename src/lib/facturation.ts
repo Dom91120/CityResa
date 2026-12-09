@@ -133,3 +133,11 @@ export function ecartFacturation(r: DossierFacture): number {
 export function mentionAcompte(ttc: number, acompte: number, sinon: string): string {
   return paieDAvance({ montantTtc: ttc, acompte }) ? "payable d'avance, à la signature" : sinon;
 }
+
+/**
+ * Un dossier refusé ou annulé n'a plus de créneau prévu : le recalculer ramènerait ses montants
+ * à zéro. Ils restent ceux arrêtés à la clôture, sans comparaison au tarif du jour.
+ */
+export function montantsFiges(status: string): boolean {
+  return status === "annulee" || status === "refusee";
+}

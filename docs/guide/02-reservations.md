@@ -86,6 +86,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 - La suppression d'un dossier est réservée à un administrateur, et seulement pour un dossier annulé ou refusé. Elle efface définitivement créneaux, messages et pièces.
 - Les montants affichés sont recalculés avec les tarifs du moment. Si l'écart avec le montant enregistré est réel, un bandeau jaune vous invite à **Recalculer**.
+- Sur un dossier refusé ou annulé, la section **Montants** ne montre que les montants arrêtés à la clôture, sans détail ni bouton **Recalculer** : ils ne changent plus.
 
 ## 2.4 Le cycle des statuts
 

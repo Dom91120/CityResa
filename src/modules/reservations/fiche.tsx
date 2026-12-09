@@ -34,6 +34,7 @@ import { nomRepresentant } from "@/lib/dossier-usager";
 import {
   ecartFacturation,
   mentionAcompte,
+  montantsFiges,
   paieDAvance,
   soldeNonFacture,
   TYPES_REDEVANCE,
@@ -1508,7 +1509,64 @@ export function SectionMontants({
   peutEditer: boolean;
   tvaTaux: number;
 }) {
-  const ecart = Math.abs(devis.ttc - r.montantTtc) > 0.005 || devis.gratuit !== r.gratuit;
+  const fige = montantsFiges(r.status);
+  const ecart =
+    !fige && (Math.abs(devis.ttc - r.montantTtc) > 0.005 || devis.gratuit !== r.gratuit);
+  // Dossier clos : plus aucun créneau à tarifer, on montre les montants arrêtés à la clôture.
+  if (fige) {
+    const tva = Math.round((r.montantTtc - r.montantHt) * 100) / 100;
+    return (
+      <Section
+        titre="Montants"
+        icone="euro"
+        droite={
+          r.gratuit ? (
+            <Chip teinte="emerald" titre={r.gratuitMotif ?? undefined}>
+              Gratuité
+            </Chip>
+          ) : (
+            <strong>{montant(r.montantTtc)}</strong>
+          )
+        }
+      >
+        <table className="montants w-100">
+          <tbody>
+            <tr>
+              <td>Total HT</td>
+              <td className="text-end">{montant(r.gratuit ? 0 : r.montantHt)}</td>
+            </tr>
+            {tva > 0 && !r.gratuit ? (
+              <tr>
+                <td>TVA</td>
+                <td className="text-end">{montant(tva)}</td>
+              </tr>
+            ) : null}
+            <tr className="total">
+              <td>Total TTC</td>
+              <td className="text-end">{montantOuGratuit(r.gratuit ? 0 : r.montantTtc)}</td>
+            </tr>
+            {r.acompte && !r.gratuit ? (
+              <tr>
+                <td className="text-muted">
+                  {mentionAcompte(r.montantTtc, r.acompte, "dont acompte à la signature")}
+                </td>
+                <td className="text-end text-muted">{montant(r.acompte)}</td>
+              </tr>
+            ) : null}
+            {r.caution ? (
+              <tr>
+                <td className="text-muted">Caution (restituée après état des lieux)</td>
+                <td className="text-end text-muted">{montant(r.caution)}</td>
+              </tr>
+            ) : null}
+          </tbody>
+        </table>
+        <p className="text-muted small mt-2 mb-0">
+          Montants arrêtés à la clôture du dossier : ils ne se recalculent plus.
+        </p>
+      </Section>
+    );
+  }
   return (
     <Section
       titre="Montants"

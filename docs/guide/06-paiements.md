@@ -122,6 +122,7 @@ Ce qui se passe alors :
 **Règles à connaître**
 
 - Une facture peut recevoir plusieurs règlements ; elle passe à **Payée** dès que leur total atteint son montant.
+- Une caution que l'agent marque encaissée sur le dossier (chèque remis en main propre) est soldée sans règlement saisi : la colonne **Payé** affiche alors son montant, et sa fiche la ligne **Reçu (constaté par l'agent)**.
 - Chaque règlement est inscrit dans l'historique du dossier, et l'usager reçoit un courriel et une notification « Paiement reçu ».
 - Une facture qui porte déjà un règlement s'annule comme les autres, par un avoir : la somme réglée revient à l'usager.
 

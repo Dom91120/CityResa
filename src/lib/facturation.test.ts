@@ -4,6 +4,7 @@ import {
   dejaFacture,
   ecartFacturation,
   mentionAcompte,
+  montantsFiges,
   paieDAvance,
   piecesDeDepart,
   resteAFacturer,
@@ -168,5 +169,14 @@ describe("ecartFacturation", () => {
     expect(
       ecartFacturation(dossier({ status: "annulee", montantTtc: 350, factures: complet })),
     ).toBe(0);
+  });
+});
+
+describe("montantsFiges", () => {
+  it("fige les montants d'un dossier refusé ou annulé seulement", () => {
+    expect(montantsFiges("annulee")).toBe(true);
+    expect(montantsFiges("refusee")).toBe(true);
+    expect(montantsFiges("confirmee")).toBe(false);
+    expect(montantsFiges("terminee")).toBe(false);
   });
 });

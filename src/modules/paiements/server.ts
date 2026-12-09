@@ -6,7 +6,13 @@
 import type { Prisma } from "@/generated/prisma/client";
 import { FACTURE_STATUS, FACTURE_TYPES, PAIEMENT_MODES } from "@/lib/constantes";
 import { parseYmdUtc } from "@/lib/date-utc";
-import { modalitesFacture, modeleFacture, nomFacture, statutInitialFacture } from "@/lib/factures";
+import {
+  modalitesFacture,
+  modeleFacture,
+  nomFacture,
+  recuDe,
+  statutInitialFacture,
+} from "@/lib/factures";
 import { champ, champOuNull, coche, idOuNull, parseDate, parseFloat_ } from "@/lib/forms-util";
 import { dateCourte, montant } from "@/lib/libelles";
 import { parisDateTimeToInstant, todayParisISO } from "@/lib/paris-time";
@@ -289,7 +295,7 @@ export function lignesCsv(factures: FactureLigne[], now = new Date()): (string |
       f.montantHt,
       f.tva,
       f.montantTtc,
-      payeDe(f),
+      recuDe(f),
       resteDe(f),
       dateCourte(f.createdAt),
       f.dueAt ? dateCourte(f.dueAt) : "",

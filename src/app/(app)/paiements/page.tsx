@@ -12,6 +12,7 @@ import {
 import { StatutFacture } from "@/components/macros";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { FACTURE_TYPES } from "@/lib/constantes";
+import { recuDe } from "@/lib/factures";
 import { dateCourte, montant } from "@/lib/libelles";
 import { PERIODES, periode } from "@/lib/periodes";
 import {
@@ -23,7 +24,6 @@ import {
   lireFiltres,
   ONGLETS_FACTURES,
   organisationsDe,
-  payeDe,
   resteDe,
   synthese,
 } from "@/modules/paiements/server";
@@ -229,7 +229,7 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                         <Debiteur f={f} />
                       </td>
                       <td className="text-end tabular fw-medium">{montant(f.montantTtc)}</td>
-                      <td className="text-end tabular">{montant(payeDe(f))}</td>
+                      <td className="text-end tabular">{montant(recuDe(f))}</td>
                       <td className="text-end tabular">
                         {reste > 0 ? (
                           <strong className="text-danger">{montant(reste)}</strong>

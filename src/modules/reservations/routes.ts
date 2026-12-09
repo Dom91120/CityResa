@@ -7,7 +7,7 @@
 import { STATUTS_DU_MOMENT } from "@/lib/circuits";
 import { FACTURE_TYPES, RESERVATION_STATUS, type ReservationStatus } from "@/lib/constantes";
 import { reglesAuCreneau, verifierRegles } from "@/lib/creneaux";
-import { ecartFacturation, paieDAvance, piecesDeDepart } from "@/lib/facturation";
+import { ecartFacturation, montantsFiges, paieDAvance, piecesDeDepart } from "@/lib/facturation";
 import { champ, champOuNull, coche, idOuNull, parseFloat_, parseInt_ } from "@/lib/forms-util";
 import { dateHeure, montant, plage } from "@/lib/libelles";
 import { lienSaisieVille, lireChoixRequisition, phraseBilan } from "@/lib/priorite";
@@ -644,6 +644,8 @@ async function facturer({ user, r, fiche }: Contexte, form: FormData): Promise<R
 }
 
 async function recalculer({ user, r, fiche }: Contexte): Promise<Response> {
+  if (montantsFiges(r.status))
+    throw new UserFacingError("Les montants d'un dossier refusé ou annulé ne se recalculent plus.");
   const devis = await recalculerMontants(r.id);
   await historiser(r.id, "Montants recalculés", `${montant(devis.ttc)} TTC`, user.name);
   return redirigerAvecMessage(fiche, `Montants recalculés : ${montant(devis.ttc)} TTC.`, "success");
