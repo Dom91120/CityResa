@@ -197,7 +197,7 @@ async function archiver(): Promise<Resultat> {
       caution: true,
       cautionStatus: true,
       gratuit: true,
-      factures: { select: { type: true, status: true, montantTtc: true } },
+      factures: { select: { type: true, status: true, montantTtc: true, origineId: true } },
     },
   });
   const paiements = cfg.PAIEMENTS_ENABLED;

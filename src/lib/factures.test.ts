@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  annulableParAvoir,
+  annulableSimplement,
   aRembourser,
   encaissable,
+  estAvoirAnnulation,
   modalitesFacture,
   modeleFacture,
+  montantRemboursement,
   nomFacture,
+  statutAvoirAnnulation,
   statutInitialFacture,
 } from "@/lib/factures";
 
@@ -44,5 +49,45 @@ describe("factures", () => {
   it("le courriel d'un avoir ne demande aucun règlement", () => {
     expect(modalitesFacture("avoir")).toContain("remboursé");
     expect(modalitesFacture("solde")).toContain("règlement");
+  });
+});
+
+describe("annulation par avoir", () => {
+  it("une facture, due ou réglée, s'annule par un avoir", () => {
+    expect(annulableParAvoir({ type: "acompte", status: "a_payer" })).toBe(true);
+    expect(annulableParAvoir({ type: "solde", status: "payee" })).toBe(true);
+    expect(annulableParAvoir({ type: "frais", status: "a_payer" })).toBe(true);
+    expect(annulableParAvoir({ type: "solde", status: "annulee" })).toBe(false);
+  });
+  it("ni une caution ni un avoir ne s'annulent par un avoir", () => {
+    expect(annulableParAvoir({ type: "caution", status: "a_payer" })).toBe(false);
+    expect(annulableParAvoir({ type: "avoir", status: "a_rembourser" })).toBe(false);
+  });
+  it("une caution non réglée et un avoir de trop-facturé s'annulent simplement", () => {
+    expect(annulableSimplement({ type: "caution", status: "a_payer" })).toBe(true);
+    expect(annulableSimplement({ type: "caution", status: "payee" })).toBe(false);
+    expect(annulableSimplement({ type: "avoir", status: "a_rembourser" })).toBe(true);
+    expect(annulableSimplement({ type: "avoir", status: "remboursee" })).toBe(false);
+    expect(annulableSimplement({ type: "acompte", status: "a_payer" })).toBe(false);
+  });
+  it("un avoir d'annulation ne s'annule pas", () => {
+    const a = { type: "avoir", status: "a_rembourser", origineId: 12 };
+    expect(estAvoirAnnulation(a)).toBe(true);
+    expect(annulableSimplement(a)).toBe(false);
+    expect(estAvoirAnnulation({ type: "avoir", origineId: null })).toBe(false);
+  });
+  it("sans règlement, l'avoir d'annulation n'attend aucun remboursement", () => {
+    expect(statutAvoirAnnulation(0)).toBe("imputee");
+    expect(statutAvoirAnnulation(50)).toBe("a_rembourser");
+  });
+  it("l'avoir d'annulation ne rembourse que ce qui avait été réglé", () => {
+    expect(montantRemboursement({ montantTtc: 120, remboursement: 50 })).toBe(50);
+    expect(montantRemboursement({ montantTtc: 120, remboursement: 0 })).toBe(0);
+    expect(montantRemboursement({ montantTtc: 80, remboursement: null })).toBe(80);
+    expect(montantRemboursement({ montantTtc: 80 })).toBe(80);
+  });
+  it("le courriel d'un avoir sans remboursement le dit", () => {
+    expect(modalitesFacture("avoir", 0)).toContain("solde la facture annulée");
+    expect(modalitesFacture("avoir", 50)).toContain("remboursé");
   });
 });

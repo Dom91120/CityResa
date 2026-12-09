@@ -1219,11 +1219,20 @@ model Facture {
   montantHt      Float         @default(0) @map("montant_ht")
   tva            Float         @default(0)
   montantTtc     Float         @default(0) @map("montant_ttc")
-  /// a_payer | payee | annulee | a_rembourser (avoir) | remboursee
+  /// a_payer | payee | annulee | a_rembourser (avoir) | remboursee | imputee (avoir sans remboursement)
   status         String        @default("a_payer") @db.VarChar(12)
   dueAt          DateTime?     @map("due_at") @db.Date
   paidAt         DateTime?     @map("paid_at") @db.Timestamptz
   pdfDocumentId  Int?          @map("pdf_document_id")
+  /// Avoir d'annulation : la facture qu'il annule (elle passe « annulee »).
+  origineId      Int?          @unique @map("origine_id")
+  origine        Facture?      @relation("AvoirAnnulation", fields: [origineId], references: [id])
+  avoir          Facture?      @relation("AvoirAnnulation")
+  /// Avoir d'annulation : pourquoi la facture est annulée.
+  motif          String?       @db.VarChar(300)
+  /// Avoir d'annulation : ce que l'usager avait réglé et qui lui revient (0 = rien à rembourser).
+  /// Null pour un avoir de trop-facturé : tout son montant se rembourse.
+  remboursement  Float?
   createdBy      String?       @map("created_by") @db.VarChar(160)
   createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz
   updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz

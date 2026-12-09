@@ -154,6 +154,33 @@ export function MenuPost({
   );
 }
 
+/** Une entrée de menu qui ouvre une fenêtre de la page (un geste qui demande une saisie). */
+export function MenuOuvrir({
+  cible,
+  libelle,
+  icone,
+  danger = false,
+}: {
+  cible: string;
+  libelle: string;
+  icone: string;
+  danger?: boolean;
+}) {
+  return (
+    <li>
+      <button
+        type="button"
+        className={`dropdown-item${danger ? " text-danger" : ""}`}
+        data-bs-toggle="modal"
+        data-bs-target={`#${cible}`}
+      >
+        <Icone nom={icone} taille={14} />
+        {libelle}
+      </button>
+    </li>
+  );
+}
+
 export function MenuSep() {
   return (
     <li>

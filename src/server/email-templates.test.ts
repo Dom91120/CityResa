@@ -125,6 +125,7 @@ describe("EMAIL_TEMPLATE_SEEDS", () => {
       "facture_emise",
       "facture_libre",
       "avoir_emis",
+      "facture_annulee",
       "paiement_recu",
       "compte_cree",
       "compte_valide",

@@ -427,7 +427,8 @@ disposition gracieuses accordées aux associations, top organisations ; export *
 ### Paiements
 
 - Factures d'acompte, de solde, de caution, avoirs ; statuts à payer / payée / annulée /
-  remboursée ; échéance ; PDF ; paiements multiples par facture avec mode et référence ;
+  remboursée ; une facture émise ne s'annule que par un avoir, qui la cite et porte le motif
+  (suite A…) ; une caution non réglée s'annule sans avoir ; échéance ; PDF ; paiements multiples par facture avec mode et référence ;
   relances des factures échues ; journal des paiements et export.
 
 ### Subventions (module ASSO)

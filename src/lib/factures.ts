@@ -19,6 +19,47 @@ export function aRembourser(f: { status: string }): boolean {
   return f.status === "a_rembourser";
 }
 
+/**
+ * Une facture émise ne s'efface pas : elle s'annule par un AVOIR D'ANNULATION, qui la cite, porte
+ * le motif et son montant. Ce que l'usager avait réglé lui revient (« À rembourser ») ; s'il
+ * n'avait rien réglé, l'avoir solde la facture et se clôt aussitôt (« Sans remboursement »).
+ * Une caution (dépôt de garantie) n'est pas une facture : elle s'annule sans avoir.
+ */
+export function estAvoirAnnulation(f: { type: string; origineId?: number | null }): boolean {
+  return f.type === "avoir" && f.origineId != null;
+}
+
+/** La pièce s'annule-t-elle par un avoir ? Une facture, encore due ou déjà réglée. */
+export function annulableParAvoir(f: { type: string; status: string }): boolean {
+  return f.type !== "caution" && f.type !== "avoir" && ["a_payer", "payee"].includes(f.status);
+}
+
+/**
+ * La pièce s'annule-t-elle d'un simple changement de statut ? Une caution que personne n'a
+ * réglée, ou un avoir de trop-facturé pas encore remboursé (un avoir d'annulation, lui, reste).
+ */
+export function annulableSimplement(f: {
+  type: string;
+  status: string;
+  origineId?: number | null;
+}): boolean {
+  if (f.type === "caution") return f.status === "a_payer";
+  return f.type === "avoir" && !estAvoirAnnulation(f) && f.status === "a_rembourser";
+}
+
+/** Le statut de l'avoir d'annulation à sa naissance, selon ce que l'usager avait réglé. */
+export function statutAvoirAnnulation(paye: number): "a_rembourser" | "imputee" {
+  return paye > 0.005 ? "a_rembourser" : "imputee";
+}
+
+/** Ce qu'un avoir fait revenir à l'usager : tout son montant, sauf avoir d'annulation. */
+export function montantRemboursement(f: {
+  montantTtc: number;
+  remboursement?: number | null;
+}): number {
+  return f.remboursement ?? f.montantTtc;
+}
+
 /** Le nom d'une facture dans une phrase (« Une facture d'acompte… a été émise »). */
 export function nomFacture(type: string): string {
   switch (type) {
@@ -44,13 +85,21 @@ export function nomFacture(type: string): string {
  * Le modèle de courriel d'une facture : celui des réservations quand elle tient à un dossier ;
  * un avoir a le sien (rien à régler), une facture libre aussi (pas de réservation à citer).
  */
-export function modeleFacture(f: { type: string; reservationId: number | null }): string {
+export function modeleFacture(f: {
+  type: string;
+  reservationId: number | null;
+  origineId?: number | null;
+}): string {
+  // L'avoir d'annulation a son propre courriel : il cite la facture annulée et son motif.
+  if (estAvoirAnnulation(f)) return "facture_annulee";
   if (f.type === "avoir") return "avoir_emis";
   return f.reservationId ? "facture_emise" : "facture_libre";
 }
 
 /** Les mots du courriel : un avoir se rembourse, une facture se règle, une caution se restitue. */
-export function modalitesFacture(type: string): string {
+export function modalitesFacture(type: string, remboursement?: number | null): string {
+  if (type === "avoir" && remboursement === 0)
+    return "cet avoir solde la facture annulée ; vous n'avez rien à régler.";
   if (type === "caution")
     return "règlement en régie, par chèque à l'ordre du Trésor public ou par virement (coordonnées sur le document joint). La caution vous est restituée après l'état des lieux de sortie, sous réserve de dégradations.";
   return type === "avoir"

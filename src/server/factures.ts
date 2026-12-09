@@ -5,10 +5,15 @@
 import { FACTURE_TYPES, PAIEMENT_MODES } from "@/lib/constantes";
 import { resteAFacturer } from "@/lib/facturation";
 import {
+  annulableParAvoir,
+  annulableSimplement,
   aRembourser,
   encaissable,
+  estAvoirAnnulation,
   modalitesFacture,
+  montantRemboursement,
   nomFacture,
+  statutAvoirAnnulation,
   statutInitialFacture,
 } from "@/lib/factures";
 import { dateCourte, espaceEtSite, montant, plage } from "@/lib/libelles";
@@ -45,6 +50,9 @@ export async function chargerFacture(id: number) {
         },
       },
       organisation: true,
+      // L'avoir qui annule cette facture ; pour un avoir d'annulation, la facture annulée.
+      avoir: { select: { id: true, numero: true, motif: true, createdAt: true } },
+      origine: { select: { id: true, numero: true, type: true, createdAt: true } },
     },
   });
 }
@@ -85,7 +93,10 @@ export async function creerFacture(
   const taux = cfg.TVA_TAUX || 0;
   const horsTva = type === "caution" || type === "avoir";
   const ht = horsTva ? ttc : Math.round((ttc / (1 + taux / 100)) * 100) / 100;
-  const numero = await prochainNumero(type === "caution" ? "CAU" : "FAC");
+  // La caution et l'avoir ont chacun leur suite : ils ne trouent pas celle des factures.
+  const numero = await prochainNumero(
+    type === "caution" ? "CAU" : type === "avoir" ? "AVO" : "FAC",
+  );
   const f = await prisma.facture.create({
     data: {
       numero,
@@ -219,11 +230,136 @@ export async function enregistrerPaiement(
   }
 }
 
+/**
+ * Annule d'un simple changement de statut ce qui n'est pas une facture : une caution que personne
+ * n'a réglée, un avoir de trop-facturé pas encore remboursé. Une facture, elle, s'annule par un
+ * avoir (`annulerParAvoir`).
+ */
 export async function annulerFacture(factureId: number, acteur: string): Promise<void> {
-  const f = await prisma.facture.findUnique({ where: { id: factureId } });
+  const f = await prisma.facture.findUnique({
+    where: { id: factureId },
+    include: { paiements: { select: { id: true } } },
+  });
   if (!f) throw new UserFacingError("Facture introuvable.");
+  if (annulableParAvoir(f))
+    throw new UserFacingError("Une facture émise ne s'annule que par un avoir.");
+  if (estAvoirAnnulation(f))
+    throw new UserFacingError("Un avoir d'annulation ne s'annule pas : il tient lieu de pièce.");
+  if (!annulableSimplement(f)) throw new UserFacingError("Cette pièce ne peut plus être annulée.");
+  if (f.paiements.length)
+    throw new UserFacingError(
+      "Cette caution porte déjà un règlement : elle se restitue, elle ne s'annule pas.",
+    );
   await prisma.facture.update({ where: { id: factureId }, data: { status: "annulee" } });
-  await auditRecord("annulation facture", f.numero, "paiements", acteur);
+  await auditRecord(
+    f.type === "caution" ? "annulation caution" : "annulation avoir",
+    f.numero,
+    "paiements",
+    acteur,
+  );
+}
+
+/**
+ * Annule une facture par un avoir : l'avoir (suite A…) la cite, reprend son montant et porte le
+ * motif ; la facture passe « Annulée ». Ce que l'usager avait réglé lui revient (avoir « À
+ * rembourser ») ; sans règlement, l'avoir solde la facture et se clôt aussitôt. Sauf `silencieux`,
+ * l'avoir part à l'usager avec son PDF.
+ */
+export async function annulerParAvoir(
+  factureId: number,
+  motif: string,
+  acteur: string,
+  opts: {
+    silencieux?: boolean;
+    /** Régularisation d'une facture annulée avant les avoirs : déjà « Annulée », sans courriel. */
+    retroactif?: boolean;
+  } = {},
+) {
+  const f = await prisma.facture.findUnique({
+    where: { id: factureId },
+    include: { paiements: { select: { montant: true } }, avoir: { select: { numero: true } } },
+  });
+  if (!f) throw new UserFacingError("Facture introuvable.");
+  if (f.avoir)
+    throw new UserFacingError(`Cette facture est déjà annulée par l'avoir ${f.avoir.numero}.`);
+  const regularisation =
+    opts.retroactif && f.status === "annulee" && f.type !== "caution" && f.type !== "avoir";
+  if (!regularisation && !annulableParAvoir(f))
+    throw new UserFacingError(
+      f.type === "caution"
+        ? "Une caution n'est pas une facture : elle s'annule sans avoir."
+        : f.status === "annulee"
+          ? "Cette facture est déjà annulée."
+          : "Cette pièce ne s'annule pas par un avoir.",
+    );
+  const raison = motif.trim().slice(0, 300);
+  if (!raison) throw new UserFacingError("Indiquez le motif de l'annulation.");
+  const paye = Math.round(f.paiements.reduce((s, p) => s + p.montant, 0) * 100) / 100;
+  const numero = await prochainNumero("AVO");
+  const [avoir] = await prisma.$transaction([
+    prisma.facture.create({
+      data: {
+        numero,
+        reservationId: f.reservationId,
+        organisationId: f.organisationId,
+        type: "avoir",
+        libelle: `Annulation de la facture ${f.numero} · ${f.libelle}`.slice(0, 200),
+        // L'avoir reprend le décompte de la facture qu'il annule, TVA comprise.
+        montantHt: f.montantHt,
+        tva: f.tva,
+        montantTtc: f.montantTtc,
+        status: statutAvoirAnnulation(paye),
+        remboursement: paye,
+        dueAt: null,
+        origineId: f.id,
+        motif: raison,
+        createdBy: acteur,
+      },
+    }),
+    prisma.facture.update({ where: { id: f.id }, data: { status: "annulee" } }),
+  ]);
+  if (f.reservationId)
+    await prisma.reservationHistory.create({
+      data: {
+        reservationId: f.reservationId,
+        action: `Facture ${f.numero} annulée par l'avoir ${numero}`,
+        comment: `${montant(f.montantTtc)} · ${raison}${paye ? ` · ${montant(paye)} à rembourser` : ""}`,
+        performedBy: acteur,
+      },
+    });
+  await auditRecord(
+    "annulation facture",
+    `${f.numero} par l'avoir ${numero} · ${montant(f.montantTtc)} · ${raison}`,
+    "paiements",
+    acteur,
+  );
+  let pdf: Buffer | null = null;
+  try {
+    pdf = await pdfFacture(avoir.id);
+    if (pdf && f.reservationId) {
+      const doc = await enregistrerPdf(
+        "reservation",
+        f.reservationId,
+        `${numero}.pdf`,
+        pdf,
+        "facture",
+        `Avoir ${numero}`,
+      );
+      await prisma.facture.update({ where: { id: avoir.id }, data: { pdfDocumentId: doc.id } });
+    }
+  } catch (e) {
+    console.error("[avoir] PDF impossible :", e);
+  }
+  if (!opts.silencieux && !regularisation) {
+    try {
+      const { envoyerFacture } = await import("@/modules/paiements/server");
+      await envoyerFacture(avoir.id);
+    } catch (e) {
+      // Pas d'adresse connue : l'avoir reste à remettre en main propre.
+      if (!(e instanceof UserFacingError)) console.error("[avoir] courriel impossible :", e);
+    }
+  }
+  return avoir;
 }
 
 /** Marque un avoir remboursé à l'usager. */
@@ -237,7 +373,7 @@ export async function rembourserAvoir(factureId: number, acteur: string): Promis
   });
   await auditRecord(
     "remboursement avoir",
-    `${f.numero} · ${montant(f.montantTtc)}`,
+    `${f.numero} · ${montant(montantRemboursement(f))}`,
     "paiements",
     acteur,
   );
@@ -264,6 +400,9 @@ export async function pdfFacture(id: number): Promise<Buffer | null> {
   const nom = depot ? "dépôt de garantie" : nomFacture(f.type);
   const type = nom.charAt(0).toUpperCase() + nom.slice(1);
   const avoir = f.type === "avoir";
+  // Un avoir d'annulation cite la facture annulée et ne rembourse que ce qui avait été réglé.
+  const origine = avoir ? f.origine : null;
+  const retour = montantRemboursement(f);
   const debiteur = client
     ? client.name
     : contact
@@ -279,7 +418,9 @@ export async function pdfFacture(id: number): Promise<Buffer | null> {
       ? `Acquittée le ${f.paidAt ? dateCourte(f.paidAt) : ""}`
       : avoir && f.status === "remboursee"
         ? `Remboursé le ${f.paidAt ? dateCourte(f.paidAt) : ""}`
-        : "";
+        : f.status === "annulee"
+          ? `Annulée${f.avoir ? ` par l'avoir ${f.avoir.numero}` : ""}`
+          : "";
   const ligne = (libelle: string, valeur: string) =>
     `<tr><td class="lib">${libelle} :</td><td>${valeur}</td></tr>`;
   const html = documentActe(
@@ -297,13 +438,18 @@ export async function pdfFacture(id: number): Promise<Buffer | null> {
         ["Émise le", dateCourte(f.createdAt)],
         ...(f.dueAt ? ([["Échéance", dateCourte(f.dueAt)]] as [string, string][]) : []),
         ...(r ? ([["Dossier", r.numero]] as [string, string][]) : []),
+        ...(origine ? ([["Annule", origine.numero]] as [string, string][]) : []),
       ],
       cartoucheHaut: `${p(type)} N° ${p(f.numero)}<br><span style="text-decoration:underline">${p(debiteur).toUpperCase()}</span>${r ? `<br>${p(r.title)}` : ""}`,
-      cartoucheBas: `${avoir ? "Montant à vous rembourser" : "Net à payer"} : ${montant(f.montantTtc)}`,
+      cartoucheBas: origine
+        ? `Facture ${origine.numero} annulée : ${montant(f.montantTtc)}`
+        : f.avoir
+          ? `Annulée par l'avoir ${f.avoir.numero}`
+          : `${avoir ? "Montant à vous rembourser" : "Net à payer"} : ${montant(f.montantTtc)}`,
     })}
 
 ${bandeauActe(1, "Les parties")}
-<table><thead><tr><th style="width:50%">Émetteur</th><th>Débiteur</th></tr></thead><tbody><tr>
+<table><thead><tr><th style="width:50%">Émetteur</th><th>${avoir ? "Bénéficiaire" : "Débiteur"}</th></tr></thead><tbody><tr>
 <td><strong>${p(cfg.COLLECTIVITE_NOM)}</strong>${cfg.COLLECTIVITE_ADRESSE ? `<br>${p(cfg.COLLECTIVITE_ADRESSE)}` : ""}</td>
 <td><span class="v"><strong>${p(debiteur)}</strong>${adresse ? `<br>${p(adresse)}` : ""}${contact?.email ? `<br>${p(contact.email)}` : ""}</span></td>
 </tr></tbody></table>
@@ -318,20 +464,32 @@ ${ligne("Période", va(plage(r.startAt, r.endAt)))}
 ${service ? ligne("Dossier suivi par", `${p(service.name)}${service.email || service.phone ? ` (${p([service.email, service.phone].filter(Boolean).join(" · "))})` : ""}`) : ""}`
     : ligne("Objet", va(f.libelle))
 }
+${origine ? `${ligne("Facture annulée", `${va(origine.numero)}, émise le ${dateCourte(origine.createdAt)}`)}${ligne("Motif", va(f.motif ?? ""))}` : ""}
+${f.avoir ? ligne("Annulée par", `l'avoir ${va(f.avoir.numero)} du ${dateCourte(f.avoir.createdAt)}`) : ""}
 </tbody></table>
 
 ${bandeauActe(3, "Décompte")}
 <table class="entier"><thead><tr><th>Désignation</th><th class="num" style="width:17%">Montant HT</th><th class="num" style="width:13%">TVA</th><th class="num" style="width:18%">Montant TTC</th></tr></thead><tbody>
 <tr><td>${va(f.libelle)}</td><td class="num">${va(montant(f.montantHt))}</td><td class="num">${va(montant(f.tva))}</td><td class="num">${va(montant(f.montantTtc))}</td></tr>
-<tr class="total"><td colspan="3" class="num">${avoir ? "Montant à vous rembourser" : "Net à payer"}</td><td class="num">${va(montant(f.montantTtc))}</td></tr>
-${paye ? `<tr><td colspan="3" class="num">Déjà réglé</td><td class="num">${va(montant(paye))}</td></tr><tr><td colspan="3" class="num">Reste dû</td><td class="num">${va(montant(Math.max(0, f.montantTtc - paye)))}</td></tr>` : ""}
+${
+  origine
+    ? `<tr class="total"><td colspan="3" class="num">Montant de l'avoir</td><td class="num">${va(montant(f.montantTtc))}</td></tr><tr><td colspan="3" class="num">Réglé sur la facture annulée</td><td class="num">${va(montant(retour))}</td></tr><tr><td colspan="3" class="num">Montant à vous rembourser</td><td class="num">${va(montant(retour))}</td></tr>`
+    : `<tr class="total"><td colspan="3" class="num">${avoir ? "Montant à vous rembourser" : "Net à payer"}</td><td class="num">${va(montant(f.montantTtc))}</td></tr>`
+}
+${paye && !f.avoir ? `<tr><td colspan="3" class="num">Déjà réglé</td><td class="num">${va(montant(paye))}</td></tr><tr><td colspan="3" class="num">Reste dû</td><td class="num">${va(montant(Math.max(0, f.montantTtc - paye)))}</td></tr>` : ""}
 </tbody></table>
 ${cachet ? `<p><span class="signe">${cachet}</span></p>` : ""}
 
 ${
   avoir
-    ? `${bandeauActe(4, "Remboursement")}<p class="justifie">Ce montant vous est dû par la collectivité : il vous sera remboursé par la régie. Vous n'avez rien à régler.</p>`
-    : `${bandeauActe(4, "Modalités de règlement")}
+    ? origine && retour === 0
+      ? `${bandeauActe(4, "Portée de l'avoir")}<p class="justifie">Cet avoir annule la facture ${va(origine.numero)}, qui n'est plus due. Vous n'avez rien à régler et aucun remboursement n'est attendu.</p>`
+      : origine
+        ? `${bandeauActe(4, "Remboursement")}<p class="justifie">Cet avoir annule la facture ${va(origine.numero)}. La somme que vous aviez réglée, ${va(montant(retour))}, vous sera remboursée par la régie. Vous n'avez rien à régler.</p>`
+        : `${bandeauActe(4, "Remboursement")}<p class="justifie">Ce montant vous est dû par la collectivité : il vous sera remboursé par la régie. Vous n'avez rien à régler.</p>`
+    : f.avoir
+      ? `${bandeauActe(4, "Annulation")}<p class="justifie">Cette facture est annulée par l'avoir ${va(f.avoir.numero)} du ${dateCourte(f.avoir.createdAt)} : elle n'est plus due.</p>`
+      : `${bandeauActe(4, "Modalités de règlement")}
 <p class="justifie">En régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${va(f.numero)}.</p>`
 }
 ${depot ? `<p class="petit i">Dépôt de garantie restitué après l'état des lieux de sortie, sous réserve de dégradations.</p>` : ""}`,

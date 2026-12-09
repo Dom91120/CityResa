@@ -75,7 +75,7 @@ export function resteDe(f: {
   montantTtc: number;
   paiements: { montant: number }[];
 }) {
-  if (f.status === "annulee" || f.status === "remboursee" || f.status === "a_rembourser") return 0;
+  if (["annulee", "remboursee", "a_rembourser", "imputee"].includes(f.status)) return 0;
   return Math.max(0, Math.round((f.montantTtc - payeDe(f)) * 100) / 100);
 }
 
@@ -362,7 +362,7 @@ export async function creerFactureLibre(e: FactureLibreEntree, acteur: CurrentUs
   const cfg = await getSettings();
   const taux = e.type === "caution" || e.type === "avoir" ? 0 : cfg.TVA_TAUX || 0;
   const ht = Math.round((e.montantTtc / (1 + taux / 100)) * 100) / 100;
-  const numero = await prochainNumero("FAC");
+  const numero = await prochainNumero(e.type === "avoir" ? "AVO" : "FAC");
   const f = await prisma.facture.create({
     data: {
       numero,
@@ -397,7 +397,11 @@ export async function creerFactureLibre(e: FactureLibreEntree, acteur: CurrentUs
 export async function envoyerFacture(factureId: number): Promise<boolean> {
   const f = await prisma.facture.findUnique({
     where: { id: factureId },
-    include: { organisation: true, reservation: { select: { id: true } } },
+    include: {
+      organisation: true,
+      reservation: { select: { id: true } },
+      origine: { select: { numero: true } },
+    },
   });
   if (!f) throw new UserFacingError("Facture introuvable.");
   let to: string | null = null;
@@ -440,7 +444,9 @@ export async function envoyerFacture(factureId: number): Promise<boolean> {
       numero_facture: f.numero,
       montant: montant(f.montantTtc),
       echeance: f.dueAt ? dateCourte(f.dueAt) : "—",
-      modalites: modalitesFacture(f.type),
+      modalites: modalitesFacture(f.type, f.remboursement),
+      numero_origine: f.origine?.numero ?? "",
+      motif: f.motif ?? "",
     },
     {
       reservationId: f.reservationId,

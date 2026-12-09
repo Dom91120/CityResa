@@ -10,7 +10,7 @@ import { CAUTIONS_NON_RECUES, lireStatutCaution } from "@/lib/caution";
 /** Les pièces qui facturent la redevance du dossier (ni la caution, ni les frais d'annulation). */
 export const TYPES_REDEVANCE = ["acompte", "totale", "solde", "complement"];
 
-type Piece = { type: string; status: string; montantTtc: number };
+type Piece = { type: string; status: string; montantTtc: number; origineId?: number | null };
 
 export type DossierFacture = {
   status: string;
@@ -36,14 +36,17 @@ export function paieDAvance(r: { montantTtc: number; acompte: number }): boolean
   return r.montantTtc > 0 && r.acompte + 0.005 >= r.montantTtc;
 }
 
-/** Ce qui est déjà facturé de la redevance, avoirs déduits. */
+/**
+ * Ce qui est déjà facturé de la redevance, avoirs déduits. Un avoir d'annulation ne se déduit
+ * pas : la facture qu'il annule est déjà sortie du compte.
+ */
 export function dejaFacture(r: { factures: readonly Piece[] }): number {
   return arrondi(
     vivantes(r).reduce(
       (s, f) =>
         TYPES_REDEVANCE.includes(f.type)
           ? s + f.montantTtc
-          : f.type === "avoir"
+          : f.type === "avoir" && f.origineId == null
             ? s - f.montantTtc
             : s,
       0,

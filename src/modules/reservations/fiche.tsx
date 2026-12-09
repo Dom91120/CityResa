@@ -2229,6 +2229,9 @@ export function SectionFactures({
           <tbody>
             {r.factures.map((f) => {
               const paye = f.paiements.reduce((s, p) => s + p.montant, 0);
+              // L'avoir d'annulation et la facture qu'il annule se renvoient l'un à l'autre.
+              const origine = f.origineId ? r.factures.find((x) => x.id === f.origineId) : null;
+              const avoir = r.factures.find((x) => x.origineId === f.id);
               return (
                 <tr key={f.id}>
                   <td>
@@ -2243,12 +2246,14 @@ export function SectionFactures({
                       <small>
                         {FACTURE_TYPES[f.type] ?? f.type}
                         {f.dueAt ? ` · échéance ${dateCourte(f.dueAt)}` : ""}
+                        {origine ? ` · annule ${origine.numero}` : ""}
+                        {avoir ? ` · annulée par ${avoir.numero}` : ""}
                       </small>
                     </span>
                   </td>
                   <td className="text-end text-nowrap">
                     {montant(f.montantTtc)}
-                    {paye && paye < f.montantTtc ? (
+                    {paye && paye < f.montantTtc && f.status !== "annulee" ? (
                       <small className="d-block text-muted">réglé {montant(paye)}</small>
                     ) : null}
                   </td>

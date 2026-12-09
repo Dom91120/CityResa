@@ -257,7 +257,7 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                           <a
                             href={lienApercu(
                               `/paiements/${f.id}/pdf`,
-                              `${f.type === "caution" ? "Caution" : "Facture"} ${f.numero}`,
+                              `${f.type === "caution" ? "Caution" : f.type === "avoir" ? "Avoir" : "Facture"} ${f.numero}`,
                               urlAvec(page.pathname, page.search, {}),
                             )}
                             className="btn btn-ghost btn-icone btn-sm"
@@ -266,7 +266,11 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                           >
                             <Icone nom="file-text" taille={14} />
                           </a>
-                          {peutEditer && f.status === "a_payer" && !f.paiements.length ? (
+                          {/* Une facture s'annule par un avoir, depuis sa fiche (motif demandé). */}
+                          {peutEditer &&
+                          f.type === "caution" &&
+                          f.status === "a_payer" &&
+                          !f.paiements.length ? (
                             <form method="POST" action={`/paiements/${f.id}/annuler`}>
                               <input type="hidden" name="csrf_token" value={page.csrf} />
                               <input
@@ -277,9 +281,9 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                               <button
                                 type="submit"
                                 className="btn btn-ghost btn-ghost-danger btn-icone btn-sm"
-                                title={`Annuler ${f.type === "caution" ? "la caution" : "la facture"}`}
-                                aria-label={`Annuler ${f.type === "caution" ? "la caution" : "la facture"}`}
-                                data-confirm={`Annuler ${f.type === "caution" ? "la caution" : "la facture"} ${f.numero} ?`}
+                                title="Annuler la caution"
+                                aria-label="Annuler la caution"
+                                data-confirm={`Annuler la caution ${f.numero} ?`}
                               >
                                 <Icone nom="ban" taille={14} />
                               </button>

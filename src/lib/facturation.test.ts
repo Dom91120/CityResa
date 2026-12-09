@@ -70,6 +70,15 @@ describe("reste à facturer", () => {
     });
     expect(dejaFacture(r)).toBe(100);
     expect(resteAFacturer(r)).toBe(300);
+    // Un avoir d'annulation ne se déduit pas : la facture annulée est déjà sortie du compte.
+    const annule = dossier({
+      factures: [
+        f("acompte", 120, "annulee"),
+        { ...f("avoir", 120, "imputee"), origineId: 1 },
+        f("acompte", 120),
+      ],
+    });
+    expect(dejaFacture(annule)).toBe(120);
     expect(resteAFacturer(dossier({ gratuit: true }))).toBe(0);
   });
 });

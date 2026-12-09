@@ -42,12 +42,12 @@ démonstration est dans le `README.md`.
    ✔ **Résultat attendu** : le règlement **partiel** figure dans le bloc **Paiements** ; le
    **Reste dû** est mis à jour ; la facture reste **À payer**.
 
-4. Sur cette facture en partie réglée, ouvrez le menu « … », cliquez sur **Annuler la
-   facture** et confirmez.
+4. Sur cette facture en partie réglée, ouvrez le menu « … » et cliquez sur **Annuler par un
+   avoir**. Lisez la fenêtre, puis fermez-la **sans** valider.
 
-   ✔ **Résultat attendu** : refus. La fenêtre de confirmation prévient déjà : « Cette facture
-   porte déjà un règlement : l'annulation sera refusée. » Puis le message « Impossible
-   d'annuler une facture qui porte déjà un règlement : émettez un avoir. » s'affiche.
+   ✔ **Résultat attendu** : la fenêtre annonce un avoir du montant de la facture et précise que
+   la somme déjà réglée restera **À rembourser**. Le **Motif de l'annulation** est obligatoire.
+   Rien n'est modifié tant que vous ne cliquez pas sur **Émettre l'avoir**.
 
 5. Cliquez de nouveau sur **Enregistrer un paiement** et tentez de saisir une **Date du
    règlement** future.
@@ -68,15 +68,26 @@ démonstration est dans le `README.md`.
    (débiteur Atelier Numérique SAS) ; la recherche accepte le numéro du dossier ou le nom du
    débiteur. Ouvrez-la et ouvrez le menu « … ».
 
-   ✔ **Résultat attendu** : la facture est **Payée** : le menu ne propose plus **Annuler la
-   facture**. Comme à l'étape 4, elle ne s'annule pas : il faut un **avoir**.
+   ✔ **Résultat attendu** : la facture est **Payée** ; le menu propose **Annuler par un
+   avoir**.
+
+   Cliquez sur **Annuler par un avoir**, saisissez le motif `Réservation annulée, acompte
+   rendu`, puis cliquez sur **Émettre l'avoir**.
+
+   ✔ **Résultat attendu** : la fiche de l'avoir s'ouvre (numéro A26…), au statut **À
+   rembourser** pour le montant de l'acompte ; elle cite la facture annulée et le motif. Dans
+   la console, le courriel « Facture F26… annulée · avoir A26… », PDF joint. La facture
+   d'origine est **Annulée** et renvoie à l'avoir. Cliquez sur **Marquer remboursé** et
+   confirmez : l'avoir passe **Remboursée**.
+
+   Un avoir peut aussi rendre une somme hors de toute facture : c'est l'avoir libre.
 
 8. Revenez à **Paiements** et cliquez sur **Facture libre**, en haut à droite. Dans
    **Organisation**, choisissez Atelier Numérique SAS ; dans **Type**, choisissez **Avoir**.
-   Saisissez un **Libellé** (par exemple `Avoir sur acompte, dossier annulé`) et le **Montant
-   TTC (€)** de l'acompte, puis cliquez sur **Émettre la facture**.
+   Saisissez un **Libellé** (par exemple `Trop-perçu sur location de matériel`) et un **Montant
+   TTC (€)**, puis cliquez sur **Émettre la facture**.
 
-   ✔ **Résultat attendu** : la fiche de l'avoir s'ouvre (message « Avoir F26… émis : il reste
+   ✔ **Résultat attendu** : la fiche de l'avoir s'ouvre (message « Avoir A26… émis : il reste
    à rembourser l'usager. »), au statut **À rembourser**, sans échéance ni bouton
    d'encaissement. Il est listé dans **Paiements** (onglet **À rembourser**), avec le type
    **Avoir** et la mention « Facture libre », rattaché à l'organisation ; la carte **À

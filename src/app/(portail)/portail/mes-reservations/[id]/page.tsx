@@ -392,7 +392,14 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                     {r.factures.map((f) => (
                       <tr key={f.id}>
                         <td className="fw-semibold">{f.numero}</td>
-                        <td>{FACTURE_TYPES[f.type] ?? f.type}</td>
+                        <td>
+                          {FACTURE_TYPES[f.type] ?? f.type}
+                          {f.origineId ? (
+                            <small className="d-block text-muted">
+                              annule {r.factures.find((x) => x.id === f.origineId)?.numero}
+                            </small>
+                          ) : null}
+                        </td>
                         <td className="text-end">{montant(f.montantTtc)}</td>
                         <td>
                           <StatutFacture status={f.status} />

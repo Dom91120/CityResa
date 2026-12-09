@@ -338,6 +338,14 @@ const CAPTURES = [
   // Paiements
   { nom: "paiements", compte: "gestionnaire", url: "/paiements", hauteur: 1500 },
   { nom: "facture", compte: "gestionnaire", url: "/paiements/5", hauteur: 1800 },
+  {
+    nom: "facture-annuler-avoir",
+    compte: "gestionnaire",
+    url: "/paiements/5",
+    hauteur: 900,
+    // L'entrée du menu « … » ouvre la fenêtre du motif.
+    script: `document.querySelector('[data-bs-target="#modal-annuler"]')?.click();`,
+  },
   { nom: "facture-nouvelle", compte: "gestionnaire", url: "/paiements/nouvelle", hauteur: 1600 },
 
   // Subventions et valorisation

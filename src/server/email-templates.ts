@@ -298,6 +298,15 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     aide: "Envoyé à l'émission d'un avoir : la collectivité doit la somme à l'usager.",
   },
   {
+    key: "facture_annulee",
+    label: "Facture annulée par un avoir (usager)",
+    subject: "Facture {{numero_origine}} annulée · avoir {{numero_facture}}",
+    body:
+      "<p>Bonjour {{prenom}},</p><p>La facture <strong>{{numero_origine}}</strong> d'un montant de <strong>{{montant}}</strong> ({{titre}}) est annulée. Motif : {{motif}}.</p><p>L'avoir <strong>{{numero_facture}}</strong>, joint à ce courriel, en tient lieu : {{modalites}}</p>" +
+      SIGNATURE,
+    aide: "Envoyé quand une facture est annulée : l'avoir qui l'annule part en pièce jointe.",
+  },
+  {
     key: "paiement_recu",
     label: "Paiement reçu (usager)",
     subject: "Paiement reçu pour {{numero_facture}}",

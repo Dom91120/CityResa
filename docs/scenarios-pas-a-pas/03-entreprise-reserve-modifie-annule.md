@@ -215,9 +215,9 @@ choisissez un jour ouvré, hors jours fériés.
     (onglet **Toutes**).
 
     ✔ **Résultat attendu** : une facture **Frais d'annulation** est émise, au statut **À
-    payer** (20 % du montant du dossier). Une facture encore due aurait été annulée ; ici,
-    l'acompte était réglé : il reste **Payée** et n'est **pas** déduit des frais. C'est à
-    l'agent de faire un avoir (scénario 11).
+    payer** (20 % du montant du dossier). Une facture encore due aurait été annulée par un
+    avoir ; ici, l'acompte était réglé : il reste **Payée** et n'est **pas** déduit des frais.
+    C'est à l'agent d'annuler sa facture par un avoir (scénario 11).
 
 28. Dans le menu de gauche, cliquez sur **Planning** et allez à la semaine du séminaire.
 

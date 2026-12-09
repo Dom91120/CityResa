@@ -20,13 +20,13 @@ Ce chapitre décrit le suivi des factures émises pour les réservations (acompt
   - **En retard** : le montant des factures dont l'échéance est dépassée ;
   - **Encaissé** sur le mois en cours et le nombre de règlements ;
   - **Factures émises**, toutes périodes.
-- Les onglets **À payer**, **En retard**, **À rembourser** (les avoirs en attente), **Payées**, **Annulées** et **Toutes**.
+- Les onglets **À payer**, **En retard**, **À rembourser** (les avoirs en attente), **Payées**, **Annulées** (chaque facture annulée renvoie à l'avoir qui l'annule) et **Toutes**.
 - La recherche (numéro, dossier, débiteur) et les filtres **Tous les types**, **Toutes périodes**, **Toutes les organisations**, puis **Filtrer**. Quand des services sont décrits (chapitre 12), chaque ligne indique sous le dossier le **service** auquel il est confié, et un filtre **Tous les services** retient les factures d'un service, ou celles **Sans service** (dossier sans service, facture libre) ; l'export CSV le suit. Le PDF d'une facture porte alors « Dossier suivi par », avec le service et ses coordonnées.
 - Pour chaque facture : **Numéro** et date d'émission, **Type** (pastille Acompte, Solde, Caution, Frais d'annulation, Avoir), **Dossier** lié, **Débiteur** et son contact, **Montant TTC**, **Payé**, **Reste** (en rouge s'il reste une somme due) et **Échéance** (avec le nombre de jours restants).
 
 **Règles à connaître**
 
-- Chaque facture porte un numéro unique de la forme F260001 (F pour facture, l'année sur deux chiffres, puis le rang sur quatre), attribué à l'émission. Une caution n'est pas une facture : elle porte un numéro de la forme C260001, dans sa propre suite, son PDF s'intitule « Dépôt de garantie » et il est rangé parmi les documents du dossier sous le type « Caution ».
+- Chaque facture porte un numéro unique de la forme F260001 (F pour facture, l'année sur deux chiffres, puis le rang sur quatre), attribué à l'émission. Une caution n'est pas une facture : elle porte un numéro de la forme C260001, dans sa propre suite, son PDF s'intitule « Dépôt de garantie » et il est rangé parmi les documents du dossier sous le type « Caution ». Un avoir a lui aussi sa propre suite, de la forme A260001 : ni l'un ni l'autre ne troue la numérotation des factures.
 - Les services de la Ville et les mises à disposition gratuites ne génèrent aucune facture.
 
 ## 6.2 Les factures d'un dossier : acompte, solde, caution, frais d'annulation
@@ -55,11 +55,11 @@ Chaque facture est produite en PDF, jointe au dossier et envoyée par courriel �
 - Un dossier terminé dont le solde n'est pas encore facturé n'est pas archivé d'office.
 - Si le circuit du dossier prévoit un visa avant l'émission d'une facture (chapitre 12), l'émission est retenue : l'étape est demandée d'office, et vous émettez la facture une fois l'accord donné. Le visa accordé vaut pour les factures suivantes du même dossier. La règle vaut aussi pour la facture qui part d'ordinaire toute seule, à la signature ou à la confirmation : elle attend le visa, l'historique du dossier porte « Facture en attente », et vous l'émettez depuis la section **Factures & caution** une fois l'accord donné. Dans le jeu de démonstration, la régie vise la facturation d'une location d'au moins 1 000 €.
 - **Caution** : le montant de caution de l'espace, facturé à part, sans TVA. Une fois réglée, elle est marquée encaissée sur le dossier ; elle est ensuite restituée (la facture passe alors à « Remboursée ») ou retenue en tout ou partie après l'état des lieux de sortie.
-- **Frais d'annulation** : lorsqu'un dossier accepté, signé ou confirmé est annulé, les factures encore dues sont annulées et, si la Ville a défini un barème, une facture « Frais d'annulation » est émise selon le délai restant avant l'événement. L'agent voit le montant prévu avant de confirmer l'annulation et peut annuler sans frais.
+- **Frais d'annulation** : lorsqu'un dossier accepté, signé ou confirmé est annulé, les factures encore dues sont annulées, chacune par un avoir (voir 6.3), et, si la Ville a défini un barème, une facture « Frais d'annulation » est émise selon le délai restant avant l'événement. L'agent voit le montant prévu avant de confirmer l'annulation et peut annuler sans frais.
 - L'échéance est fixée par défaut à 30 jours après l'émission.
 - Un acompte entièrement réglé fait passer un dossier « signé » à « confirmé ».
 
-> **Attention** — Un acompte déjà réglé n'est pas déduit automatiquement des frais d'annulation : faites un avoir à la main si nécessaire (voir 6.4).
+> **Attention** — Un acompte déjà réglé n'est pas déduit automatiquement des frais d'annulation : s'il doit être rendu, annulez sa facture par un avoir (voir 6.3).
 
 ## 6.3 La fiche d'une facture et l'enregistrement d'un règlement
 
@@ -93,13 +93,37 @@ Pour une organisation qui **règle par virement, hors application** (interrupteu
 
 - **Renvoyer à l'usager** : renvoie la facture par courriel avec le PDF en pièce jointe.
 - **Ouvrir le dossier** et **Fiche de l'organisation** : accès direct au dossier et au débiteur.
-- **Annuler la facture** : la facture reste visible, marquée « Annulée ».
+- **Annuler par un avoir** : voir ci-dessous. Pour une caution, l'entrée s'appelle **Annuler la caution** ; pour un avoir de trop-facturé pas encore remboursé, **Annuler l'avoir**.
+
+**Comment faire — annuler une facture par un avoir**
+
+Une facture émise ne s'efface pas : elle a été numérotée et envoyée. Elle s'annule par un avoir, qui la cite.
+
+1. Sur la fiche de la facture, ouvrez le menu « … » et cliquez sur **Annuler par un avoir**.
+2. La fenêtre rappelle le montant de l'avoir et ce qui a déjà été réglé. Saisissez le **Motif de l'annulation** (obligatoire) : il est repris sur l'avoir et dans le courriel.
+3. Cliquez sur **Émettre l'avoir**. La fiche de l'avoir s'ouvre.
+
+![Annuler une facture par un avoir](captures/facture-annuler-avoir.webp)
+*Figure — la fenêtre « Annuler la facture par un avoir » : le rappel de ce qui va se passer et le motif, obligatoire.*
+
+Ce qui se passe alors :
+
+| La facture était… | L'avoir | Ce qu'il reste à faire |
+| --- | --- | --- |
+| à payer, sans règlement | **Sans remboursement** : il solde la facture | Rien |
+| à payer, réglée en partie | **À rembourser**, pour la somme déjà réglée | Rembourser, puis **Marquer remboursé** |
+| payée | **À rembourser**, pour tout son montant | Rembourser, puis **Marquer remboursé** |
+
+- L'avoir reprend le montant de la facture (hors taxes, TVA, TTC), porte un numéro A26…, la mention de la facture annulée et le motif. Il part à l'usager par courriel, PDF joint (modèle « Facture annulée par un avoir », chapitre 9.17).
+- La facture passe à **Annulée** ; sa fiche et son PDF indiquent l'avoir qui l'annule, et la fiche de l'avoir renvoie à la facture. L'historique du dossier garde la trace des deux.
+- Un avoir d'annulation ne s'annule pas : pour revenir en arrière, émettez une nouvelle facture depuis le dossier.
+- Une caution n'est pas une facture : tant que personne ne l'a réglée, elle s'annule sans avoir ; une fois réglée, elle se restitue (chapitre 2).
 
 **Règles à connaître**
 
 - Une facture peut recevoir plusieurs règlements ; elle passe à **Payée** dès que leur total atteint son montant.
 - Chaque règlement est inscrit dans l'historique du dossier, et l'usager reçoit un courriel et une notification « Paiement reçu ».
-- Une facture qui porte déjà un règlement ne peut pas être annulée : émettez un avoir.
+- Une facture qui porte déjà un règlement s'annule comme les autres, par un avoir : la somme réglée revient à l'usager.
 
 ## 6.4 Les factures libres et les avoirs
 
@@ -126,7 +150,7 @@ Pour une organisation qui **règle par virement, hors application** (interrupteu
 
 - Comme le rappelle le formulaire, les factures d'un particulier passent normalement par son dossier de réservation : réservez la facture libre aux cas qui n'ont pas de dossier.
 - La TVA éventuelle est calculée à partir du montant TTC ; une caution et un avoir n'en portent pas.
-- Un avoir est une somme que la collectivité doit à l'usager : il naît **À rembourser**, sans échéance (le champ **Échéance** disparaît du formulaire dès que vous choisissez « Avoir »). Il ne s'encaisse pas, ne compte ni dans la carte **À encaisser** ni dans les relances, et son PDF comme son courriel disent à l'usager qu'il n'a rien à régler. Une fois le remboursement fait par la régie, cliquez sur **Marquer remboursé** sur sa fiche : il passe à **Remboursée**. Tant qu'il n'est pas remboursé, il peut être annulé depuis le menu « … ».
+- Un avoir est une somme que la collectivité doit à l'usager : il naît **À rembourser**, sans échéance (le champ **Échéance** disparaît du formulaire dès que vous choisissez « Avoir »). Il ne s'encaisse pas, ne compte ni dans la carte **À encaisser** ni dans les relances, et son PDF comme son courriel disent à l'usager qu'il n'a rien à régler. Une fois le remboursement fait par la régie, cliquez sur **Marquer remboursé** sur sa fiche : il passe à **Remboursée**. Tant qu'il n'est pas remboursé, il peut être annulé depuis le menu « … ». Cet avoir libre sert à rendre une somme hors de toute facture ; pour annuler une facture, passez par **Annuler par un avoir** (6.3), qui relie les deux pièces.
 - L'envoi ne part que si l'organisation a une adresse de courriel ; vous pouvez renvoyer la facture plus tard depuis sa fiche. Une facture libre et un avoir ont chacun leur modèle de courriel (« Facture libre émise » et « Avoir émis », chapitre 9.17), distincts de celui des factures d'un dossier.
 
 ## 6.5 Les relances

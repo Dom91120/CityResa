@@ -5,6 +5,7 @@ import {
   Lu,
   Lus,
   MenuLien,
+  MenuOuvrir,
   MenuPost,
   MenuSep,
   ModalAction,
@@ -14,7 +15,12 @@ import { Icone } from "@/components/icones";
 import { Avatar, Chip, StatutFacture, StatutResa } from "@/components/macros";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { FACTURE_TYPES, PAIEMENT_MODES } from "@/lib/constantes";
-import { aRembourser } from "@/lib/factures";
+import {
+  annulableParAvoir,
+  annulableSimplement,
+  aRembourser,
+  montantRemboursement,
+} from "@/lib/factures";
 import {
   dateCourte,
   dateHeure,
@@ -67,7 +73,11 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
   // Une caution n'est pas une facture : la fiche la nomme par son nom.
   const depot = f.type === "caution";
   const nom = f.type === "avoir" ? "Avoir" : depot ? "Caution" : "Facture";
-  const laPiece = depot ? "la caution" : "la facture";
+  const laPiece = depot ? "la caution" : f.type === "avoir" ? "l'avoir" : "la facture";
+  // Une facture s'annule par un avoir (motif demandé) ; une caution ou un avoir, sans.
+  const parAvoir = peutEditer && annulableParAvoir(f);
+  const sansAvoir = peutEditer && annulableSimplement(f);
+  const retour = montantRemboursement(f);
   return (
     <>
       <Entete
@@ -116,7 +126,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                 <button
                   type="submit"
                   className="btn btn-primary"
-                  data-confirm={`Marquer l'avoir ${f.numero} (${montant(f.montantTtc)}) comme remboursé à l'usager ?`}
+                  data-confirm={`Marquer l'avoir ${f.numero} (${montant(retour)}) comme remboursé à l'usager ?`}
                 >
                   <Icone nom="banknote" taille={14} /> Marquer remboursé
                 </button>
@@ -157,8 +167,17 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
               icone="building-2"
             />
           ) : null,
-          peutEditer && (f.status === "a_payer" || aRembourser(f)) ? <MenuSep key="sep" /> : null,
-          peutEditer && (f.status === "a_payer" || aRembourser(f)) ? (
+          parAvoir || sansAvoir ? <MenuSep key="sep" /> : null,
+          parAvoir ? (
+            <MenuOuvrir
+              key="annuler-avoir"
+              cible="modal-annuler"
+              libelle="Annuler par un avoir"
+              icone="ban"
+              danger
+            />
+          ) : null,
+          sansAvoir ? (
             <MenuPost
               key="annuler"
               url={`${ici}/annuler`}
@@ -168,8 +187,8 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
               danger
               confirm={
                 f.paiements.length
-                  ? `${depot ? "Cette caution" : "Cette facture"} porte déjà un règlement : l'annulation sera refusée. Continuer ?`
-                  : `Annuler ${laPiece} ${f.numero} ? Elle restera visible, marquée « Annulée ».`
+                  ? "Cette caution porte déjà un règlement : l'annulation sera refusée. Continuer ?"
+                  : `Annuler ${laPiece} ${f.numero} ? ${depot ? "Elle restera visible, marquée « Annulée »" : "Il restera visible, marqué « Annulée »"}.`
               }
             />
           ) : null,
@@ -178,7 +197,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
 
       <div className="fiche-colonnes fiche-colonnes--50-50">
         <div className="data-card">
-          <Section titre={depot ? "Caution" : "Facture"} icone={depot ? "shield" : "receipt"}>
+          <Section titre={nom} icone={depot ? "shield" : "receipt"}>
             <Lus intitule="65px">
               <Lu label="Numéro" valeur={f.numero} />
               <Lu label="Type" valeur={FACTURE_TYPES[f.type] ?? f.type} />
@@ -221,6 +240,32 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                 pleine
               />
               <Lu label="Libellé" valeur={f.libelle} pleine />
+              {f.origine ? (
+                <Lu
+                  label="Annule"
+                  valeur={
+                    <>
+                      la facture <a href={`/paiements/${f.origine.id}`}>{f.origine.numero}</a> du{" "}
+                      {dateCourte(f.origine.createdAt)}
+                    </>
+                  }
+                  pleine
+                />
+              ) : null}
+              {f.origine ? <Lu label="Motif" valeur={f.motif} pleine /> : null}
+              {f.avoir ? (
+                <Lu
+                  label="Annulée"
+                  valeur={
+                    <>
+                      par l'avoir <a href={`/paiements/${f.avoir.id}`}>{f.avoir.numero}</a> du{" "}
+                      {dateCourte(f.avoir.createdAt)}
+                      {f.avoir.motif ? ` : ${f.avoir.motif}` : ""}
+                    </>
+                  }
+                  pleine
+                />
+              ) : null}
             </Lus>
             <table className="montants w-100 mt-3">
               <tbody>
@@ -242,6 +287,12 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                   <tr>
                     <td className="text-muted">Déjà réglé</td>
                     <td className="text-end tabular text-muted">{montant(paye)}</td>
+                  </tr>
+                ) : null}
+                {f.origine && retour > 0 ? (
+                  <tr className="total">
+                    <td>{f.status === "remboursee" ? "Remboursé à l'usager" : "À rembourser"}</td>
+                    <td className="text-end tabular">{montant(retour)}</td>
                   </tr>
                 ) : null}
                 {f.status === "a_payer" ? (
@@ -398,10 +449,12 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                   {f.status === "a_payer"
                     ? `Reste à encaisser : ${montant(reste)}.`
                     : aRembourser(f)
-                      ? `Un avoir ne s'encaisse pas : ${montant(f.montantTtc)} à rembourser à l'usager.`
-                      : f.status === "annulee"
-                        ? `${depot ? "Cette caution" : "Cette facture"} est annulée.`
-                        : "Rien à encaisser."}
+                      ? `Un avoir ne s'encaisse pas : ${montant(retour)} à rembourser à l'usager.`
+                      : f.status === "imputee"
+                        ? `Cet avoir solde la facture ${f.origine?.numero ?? ""}, restée impayée : aucun remboursement.`
+                        : f.status === "annulee"
+                          ? `${depot ? "Cette caution" : f.type === "avoir" ? "Cet avoir" : "Cette facture"} est ${f.type === "avoir" ? "annulé" : "annulée"}${f.avoir ? ` par l'avoir ${f.avoir.numero}` : ""}.`
+                          : "Rien à encaisser."}
                 </p>
               </div>
             )}
@@ -478,6 +531,37 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
               />
             </div>
           </div>
+        </ModalAction>
+      ) : null}
+
+      {parAvoir ? (
+        <ModalAction
+          id="modal-annuler"
+          titre={`Annuler la facture ${f.numero} par un avoir`}
+          action={`${ici}/annuler`}
+          csrf={page.csrf}
+          bouton="Émettre l'avoir"
+          icone="ban"
+          danger
+          aide={`Une facture émise ne s'efface pas : un avoir de ${montant(f.montantTtc)} l'annule, la cite et part à l'usager avec son PDF. ${
+            paye
+              ? `${montant(paye)} déjà réglés : l'avoir restera « À rembourser » jusqu'au remboursement.`
+              : "Rien n'a été réglé : l'avoir solde la facture, sans remboursement."
+          }`}
+        >
+          <label className="form-label" htmlFor="a-motif">
+            Motif de l'annulation <span className="req">*</span>
+          </label>
+          <textarea
+            name="motif"
+            id="a-motif"
+            className="form-control"
+            rows={3}
+            maxLength={300}
+            placeholder="Erreur de montant, facture émise en double, réservation annulée…"
+            required
+          />
+          <div className="form-text">Repris sur l'avoir et dans le courriel à l'usager.</div>
         </ModalAction>
       ) : null}
     </>

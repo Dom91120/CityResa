@@ -278,7 +278,7 @@ d'horaire, puis annule tard.
 | 9 | Julien | Ouvrez le dossier : signez l'avenant comme la convention. | L'avenant est signé ; il est listé dans Convention & signature côté Sophie. |
 | 10 | Sophie | **Personnel de service** (ch. 11) : cherchez le créneau du séminaire. | L'Espace Maison Blanche est en **affectation automatique** : une personne est déjà affectée au créneau (signet vert), et l'historique du dossier le dit. |
 | 11 | Julien | **Annuler ma réservation**. | La fenêtre annonce les frais prévus : 20 % (on est à moins de 30 jours). Confirmez. |
-| 12 | Sophie | Rouvrez le dossier, puis **Paiements**. | Statut **Annulée** ; une facture **Frais d'annulation** est émise (une facture encore due aurait été annulée). L'acompte déjà réglé n'est **pas** déduit : c'est à l'agent de faire un avoir (scénario 11). |
+| 12 | Sophie | Rouvrez le dossier, puis **Paiements**. | Statut **Annulée** ; une facture **Frais d'annulation** est émise (une facture encore due aurait été annulée par un avoir). L'acompte déjà réglé n'est **pas** déduit : c'est à l'agent d'annuler sa facture par un avoir (scénario 11). |
 | 13 | Sophie | **Planning** : le créneau. | Il est libéré. |
 | 14 | Administrateur | Remettez le barème à vide si vous préférez poursuivre sans frais. | — |
 
@@ -606,10 +606,10 @@ plus, ce qui fait découvrir l'administration des comptes.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Sophie | **Paiements** (ch. 6.1) : onglets à payer, échues, payées. | Factures d'acompte, de solde, de frais d'annulation, numérotées F26…, et cautions numérotées C26…. Les associations de la commune et les services de la Ville n'en ont que pour leurs événements facturés, pas pour leurs créneaux mis à disposition. |
+| 1 | Sophie | **Paiements** (ch. 6.1) : onglets à payer, échues, payées. | Factures d'acompte, de solde, de frais d'annulation, numérotées F26…, cautions numérotées C26… et avoirs numérotés A26…. Les associations de la commune et les services de la Ville n'en ont que pour leurs événements facturés, pas pour leurs créneaux mis à disposition. |
 | 2 | Sophie | Ouvrez une facture « À payer » : enregistrez un règlement **partiel**, puis le reste. | Reste dû mis à jour ; **Payée** quand le total est atteint. Une date de règlement future est refusée. |
-| 3 | Sophie | Sur une facture en partie réglée : essayez **Annuler la facture**. Ouvrez ensuite la facture d'acompte, payée, du dossier annulé au scénario 3. | Refus : elle porte un règlement. Sur la facture payée, le menu ne propose plus l'annulation. Il faut un **avoir** (ch. 6.4). |
-| 4 | Sophie | Émettez l'avoir correspondant. | L'avoir naît **À rembourser** (onglet du même nom), rattaché à l'organisation, sans échéance ; il ne compte pas dans **À encaisser**. **Marquer remboursé** le clôt. |
+| 3 | Sophie | Ouvrez la facture d'acompte, payée, du dossier annulé au scénario 3 : menu « … », **Annuler par un avoir**, saisissez un motif, **Émettre l'avoir** (ch. 6.3). | Sans motif, refus. L'avoir A26… s'ouvre, **À rembourser** pour le montant réglé ; il cite la facture et le motif, et part à l'usager (console, PDF joint). La facture est **Annulée** et renvoie à l'avoir. **Marquer remboursé** le clôt. |
+| 4 | Sophie | Annulez de même une facture « À payer » sans règlement ; puis ouvrez le menu d'une caution « À payer ». | L'avoir naît **Sans remboursement** : rien à rendre. Pour la caution, le menu propose **Annuler la caution**, sans avoir. Un avoir libre (ch. 6.4) reste possible hors de toute facture. |
 | 5 | Sophie | Créez une **facture libre** pour la chaise manquante du scénario 2. | Facture hors dossier, envoyée par courriel (console). |
 | 6 | Sophie | Menu « … » d'une facture : **Renvoyer à l'usager**. | Courriel avec le PDF dans la console. |
 | 7 | Sophie | Lancez les relances : `pnpm tsx scripts/executer-tache.ts relances_paiement` (ou, pour l'administrateur, Administration › Tâches planifiées). | Les factures échues sont relancées (ch. 6.5). |

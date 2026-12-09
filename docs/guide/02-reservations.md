@@ -495,7 +495,7 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 
 - Le barème se règle dans **Paramètres › Réservations**, par tranches « à moins de N jours du début : pourcentage du montant TTC ». Par exemple, 20 % à moins de 30 jours, 50 % à moins de 7 jours, 100 % à moins de 2 jours. Au-delà de la tranche la plus large, l'annulation est gratuite.
 - Les frais ne concernent que les dossiers acceptés, signés ou confirmés, non gratuits et d'un montant positif.
-- À l'annulation, les factures encore dues sont annulées et une facture « Frais d'annulation » est émise ; l'usager est prévenu du montant.
+- À l'annulation, les factures encore dues sont annulées, chacune par un avoir (chapitre 6.3), une caution non réglée est annulée, et une facture « Frais d'annulation » est émise ; l'usager est prévenu du montant.
 - Un acompte déjà réglé n'est pas déduit automatiquement des frais : faites un avoir à la main si nécessaire.
 - Tous les créneaux sont libérés et les inscrits de la liste d'attente sont prévenus.
 

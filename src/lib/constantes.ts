@@ -348,6 +348,8 @@ export const FACTURE_STATUS: Record<string, { label: string; teinte: string }> =
   // Un avoir : la collectivité doit la somme à l'usager.
   a_rembourser: { label: "À rembourser", teinte: "violet" },
   remboursee: { label: "Remboursée", teinte: "sky" },
+  // Un avoir qui annule une facture restée impayée : rien à rembourser.
+  imputee: { label: "Sans remboursement", teinte: "slate" },
 };
 export const PAIEMENT_MODES: Record<string, string> = {
   regie: "Régie (sur place)",
