@@ -27,7 +27,7 @@ pnpm tsx scripts/regenerer-convention.ts <id>   # réédite la convention d'un d
 pnpm tsx scripts/regenerer-dossier-subvention.ts [id…] [--deposes]   # réédite le PDF enregistré des dossiers de subvention (sans argument : ceux qui en ont déjà un)
 pnpm tsx scripts/apercu-editions.ts <espaceId> <lundi> <dossier>   # PDF + PNG du planning semaine, de la semaine type et de la feuille de salle
 pnpm tsx scripts/avoirs-retroactifs.ts [--essai]   # donne leur avoir aux factures annulées avant la mise en place des avoirs
-pnpm tsx scripts/executer-tache.ts <id>   # lance une tâche planifiée hors interface (ex. options, solde, rappels_usagers, rgpd, planning_hebdo, planning_personnel, affectation_personnel)
+pnpm tsx scripts/executer-tache.ts <id>   # lance une tâche planifiée hors interface (ex. options, solde, rappels_usagers, rgpd, planning_hebdo, planning_personnel, affectation_personnel, payfip)
 node scripts/captures-guide.mjs [nom…]   # captures du guide (serveur dev + démo ; GUIDE_ADMIN / GUIDE_ADMIN_MDP pour l'administration)
 node scripts/guide-pdf.mjs   # rassemble docs/guide en CityResa-guide-utilisateur.pdf
 node scripts/scenarios-pdf.mjs   # met docs/SCENARIOS.md en page dans docs/CityResa-scenarios.pdf
@@ -50,6 +50,9 @@ Base locale : conteneur Docker `cityresa-pg` (PostgreSQL 18, port 5435) ; voir `
   un circuit n'y insère que des étapes (relecture, avis, visa) avant l'acceptation.
 - Un module entier se déclare dans `src/server/features.ts` ; un réglage dans
   `src/server/config-store.ts` (clé `MANAGED`, repli `.env`).
+- Paiement en ligne PayFiP (mode web service) : règles pures dans `src/lib/payfip.ts`, appels et
+  imputation dans `src/server/payfip.ts`. Le résultat d'un paiement se relit toujours auprès de
+  PayFiP (`verifierTentative`) ; ni le retour du navigateur ni la notification ne sont crus.
 - Dates : instants `timestamptz` en base, saisie et affichage en heure de Paris (`src/lib/paris-time.ts`).
 - Schéma : toute évolution passe par une migration Prisma.
 - Compte admin : mot de passe aléatoire affiché en console, jamais de mot de passe par défaut.

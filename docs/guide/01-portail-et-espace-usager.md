@@ -224,7 +224,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 
 **Ce que l'on voit**
 - En tête : objet, statut, numéro, espace, la frise des étapes et le bouton **Annuler ma réservation**.
-- Le bandeau **Prochaine étape**. Quand c'est à vous d'agir, il prend la couleur du statut (bleu pour un complément à fournir, rose pour une convention à signer, violet ou vert pour une facture à régler) et porte un bouton : **Répondre**, **Signer**, **Signer l'avenant** ou **Voir la facture**. Sinon il reste vert, sans bouton.
+- Le bandeau **Prochaine étape**. Quand c'est à vous d'agir, il prend la couleur du statut (bleu pour un complément à fournir, rose pour une convention à signer, violet ou vert pour une facture à régler) et porte un bouton : **Répondre**, **Signer**, **Signer l'avenant**, **Voir la facture** ou, si la Ville a ouvert le paiement en ligne, **Payer en ligne**. Sinon il reste vert, sans bouton.
 - La carte **Signer la convention** :
   - **Étape 1 · Recevoir mon code** : la confirmation de l'envoi par SMS et sa date limite, le **Téléphone mobile**, le bouton **Renvoyer un code** ;
   - **Étape 2 · Signer** : **Code reçu (6 chiffres)**, **Votre nom complet**, case **J'ai lu la convention et j'en accepte les termes**, bouton **Signer la convention**, grisé tant que la case n'est pas cochée. Un code refusé est signalé à droite du champ, avec le nombre d'essais restants.
@@ -259,11 +259,16 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - **Montants** : le créneau (« journée »), les options et le matériel ligne par ligne, le **Total**, la part d'acompte à la signature et la **Caution** restituée après l'événement.
 - L'encadré **Consignes pour l'espace** (remise du badge d'accès, par exemple).
 - La rubrique **Caution & états des lieux**, repliée.
-- **Factures** : numéro, type (Acompte, Solde, Caution), montant, statut (**Payée**, **À payer**), échéance, et un bouton **PDF** par facture. En dessous, les modes de règlement acceptés.
+- **Factures** : numéro, type (Acompte, Solde, Caution), montant, statut (**Payée**, **À payer**), échéance, et un bouton **PDF** par facture. En dessous, les modes de règlement acceptés. Si la Ville a ouvert le paiement en ligne, chaque facture « À payer » porte aussi un bouton **Payer en ligne** (pas la caution, qui se règle en régie).
 
 **Comment faire**
 1. Ouvrez **Factures** et cliquez sur **PDF** pour télécharger une facture.
 2. Réglez selon les indications (en régie, par chèque à l'ordre du Trésor public ou par virement). La Ville enregistre le paiement et le statut passe à « Payée ».
+   - **Payer en ligne**, quand le bouton est proposé : vous êtes conduit sur PayFiP, le site de paiement sécurisé de la Direction générale des Finances publiques. Payez par carte, puis laissez-vous ramener sur votre dossier : un message confirme le paiement et la facture passe aussitôt à « Payée ». Si vous abandonnez ou si votre banque refuse, rien n'est débité et vous pouvez réessayer.
+
+![Payer une facture en ligne](captures/usager-payer-en-ligne.webp)
+*Figure — la rubrique Factures quand le paiement en ligne est ouvert : le bouton **Payer en ligne** sur la facture à régler.*
+
 3. Pour annuler, cliquez sur **Annuler ma réservation**, indiquez un motif facultatif, puis **Confirmer l'annulation**.
 
 **Règles à connaître**

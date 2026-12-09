@@ -9,7 +9,7 @@ import { dateCourte, montant } from "@/lib/libelles";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { escapeHtml } from "@/server/email-templates";
-import { enabledIn } from "@/server/features";
+import { enabledIn, payfipDisponibleIn } from "@/server/features";
 import type { Attachment } from "@/server/mailer";
 import {
   chargerReservation,
@@ -59,7 +59,11 @@ export async function emettrePieces(
       "pieces_emises",
       {
         pieces: `<ul>${lignes.join("")}</ul>`,
-        modalites: modalitesFacture(types.includes("caution") ? "caution" : types[0]),
+        modalites: modalitesFacture(
+          types.includes("caution") ? "caution" : types[0],
+          null,
+          payfipDisponibleIn(await getSettings()),
+        ),
       },
       joints,
     );

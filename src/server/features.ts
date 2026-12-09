@@ -4,6 +4,7 @@
  */
 import { notFound } from "next/navigation";
 import type { PermissionCategory } from "@/lib/constantes";
+import { lireModePayfip, numcliValide } from "@/lib/payfip";
 import { type AppSettings, getSettings } from "@/server/config-store";
 
 export type FeatureName =
@@ -16,7 +17,8 @@ export type FeatureName =
   | "documents"
   | "campagnes"
   | "personnel"
-  | "processus";
+  | "processus"
+  | "payfip";
 
 /** nom court → (clé de configuration, libellé, aide) */
 export const FEATURES: Record<FeatureName, [string, string, string]> = {
@@ -70,6 +72,11 @@ export const FEATURES: Record<FeatureName, [string, string, string]> = {
     "Processus et circuits",
     "Services, aiguillage des demandes et étapes de relecture, d'avis ou de visa décrites par la collectivité.",
   ],
+  payfip: [
+    "PAYFIP_ENABLED",
+    "Paiement en ligne (PayFiP)",
+    "Les usagers règlent leurs factures par carte depuis leur espace, sur la page de paiement de la DGFiP ; le règlement s'enregistre tout seul.",
+  ],
 };
 
 /** Un module qui est un ÉCRAN ENTIER se coupe par sa catégorie de droit. */
@@ -100,6 +107,19 @@ export async function enabled(name: FeatureName): Promise<boolean> {
  */
 export function signatureEnLigneIn(settings: AppSettings): boolean {
   return enabledIn(settings, "signature") && enabledIn(settings, "portail");
+}
+
+/**
+ * Le paiement en ligne est-il proposé aux usagers ? Il faut la facturation, un portail ouvert, le
+ * module PayFiP et de quoi l'appeler : un numéro client, ou le simulateur (jamais en production,
+ * sauf PAYFIP_SIMULATEUR=true pour une démonstration).
+ */
+export function payfipDisponibleIn(settings: AppSettings): boolean {
+  if (!enabledIn(settings, "payfip") || !enabledIn(settings, "paiements")) return false;
+  if (!enabledIn(settings, "portail")) return false;
+  if (lireModePayfip(settings.PAYFIP_MODE) === "simulateur")
+    return process.env.NODE_ENV !== "production" || process.env.PAYFIP_SIMULATEUR === "true";
+  return numcliValide(String(settings.PAYFIP_NUMCLI ?? ""));
 }
 
 /** La catégorie de droit relève-t-elle d'un module actif ? */

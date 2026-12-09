@@ -455,6 +455,11 @@ async function relancesEtapes(): Promise<Resultat> {
   };
 }
 
+async function payfip(): Promise<Resultat> {
+  const { rapprocherTentativesOuvertes } = await import("@/server/payfip");
+  return { ok: true, message: await rapprocherTentativesOuvertes() };
+}
+
 async function sauvegarde(): Promise<Resultat> {
   const cfg = await getSettings();
   const chemin = await backupDatabase(cfg);
@@ -472,6 +477,7 @@ export const TACHES: Record<string, () => Promise<Resultat>> = {
   relances_signature: relancesSignature,
   relances_paiement: relancesPaiement,
   options: options,
+  payfip: payfip,
   digest_agents: digest,
   planning_hebdo: planningHebdo,
   planning_personnel: planningPersonnel,

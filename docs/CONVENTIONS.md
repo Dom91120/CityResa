@@ -91,7 +91,8 @@ Lecture des champs : `champ`, `champOuNull`, `parseInt_`, `parseFloat_`, `parseD
 `user.canView(cat)` / `canEdit(cat)` / `canDelete(cat)` / `isAdmin` / `isAgent` / `isUsager` /
 `gereEspace(espaceId)` (périmètre d'un agent) ; catégories : reservations, planning, espaces, materiel,
 usagers, messages, paiements, subventions, equipe. Modules débrayables (`page.features.x`) : portail,
-inscription, paiements, signature, materiel, subventions, documents, campagnes. Un usager (portail) utilise
+inscription, paiements, signature, materiel, subventions, documents, campagnes, payfip (le paiement en
+ligne n'est proposé que si `payfipDisponibleIn(cfg)` : module, portail, facturation, numéro client). Un usager (portail) utilise
 `contexteUsager()` (src/server/page.ts) et ne voit que `whereUsager(user)` (src/server/reservations.ts).
 
 ## Services métier (src/server)
@@ -101,7 +102,9 @@ inscription, paiements, signature, materiel, subventions, documents, campagnes. 
   `occupants(espaceId, de, a)`, `deviser(...)`, `stockDisponible`, `recalculerMontants`, `chargerReservation`,
   `transitionsPossibles`, `annulableParUsager`, `INCLUDE_RESERVATION`, `ReservationComplete`.
 - `convention.ts` (`genererConvention`, `pdfConvention`), `signature.ts` (`demanderCode`, `signer`),
-  `factures.ts` (`creerFacture`, `enregistrerPaiement`, `annulerFacture`, `pdfFacture`, `chargerFacture`).
+  `factures.ts` (`creerFacture`, `enregistrerPaiement`, `annulerFacture`, `pdfFacture`, `chargerFacture`),
+  `payfip.ts` (`demarrerPaiement`, `verifierTentative` : paiement en ligne PayFiP, règles pures dans
+  `src/lib/payfip.ts` ; retour et notification sous `src/app/api/payfip`).
 - `usagers.ts` (`creerCompteUsager`, `validerOrganisation`, `profilParDefaut`), `notifications.ts`
   (`notifier`, `notifierAgents`, `marquerLues`), `mailer.ts` (`envoyerDepuisModele`, `testerSmtp`),
   `documents.ts` (`forParent(kind, id)`, `deposerDocument`, `docCategories`), `dashboard.ts`, `recherche.ts`,

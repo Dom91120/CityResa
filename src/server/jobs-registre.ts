@@ -61,6 +61,12 @@ export const TACHES: Tache[] = [
     actif: (c) => Boolean(c.PAIEMENTS_ENABLED),
   },
   {
+    id: "payfip",
+    label: "Paiement en ligne : vérification des paiements PayFiP restés ouverts",
+    intervalleMinutes: 10,
+    actif: (c) => Boolean(c.PAIEMENTS_ENABLED && c.PAYFIP_ENABLED),
+  },
+  {
     id: "options",
     label: "Options : relance avant échéance et libération d'office",
     heure: 7,

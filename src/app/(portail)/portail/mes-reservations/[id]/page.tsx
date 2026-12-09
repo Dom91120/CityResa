@@ -11,6 +11,8 @@ import { DOCUMENTS_OFFICIELS, FACTURE_TYPES, RESERVATION_SOURCES } from "@/lib/c
 import { decrireRecurrence, lireRecurrence } from "@/lib/creneaux";
 import { dateCourte, dateHeure, espaceEtSite, montant, plage, pluriel } from "@/lib/libelles";
 import { decrireOption, estOption } from "@/lib/options";
+import { payableEnLigne } from "@/lib/payfip";
+import { resteDe } from "@/modules/paiements/server";
 import {
   type Etape,
   historiqueVisible,
@@ -23,6 +25,7 @@ import {
 import { BlocSignature, EncartEtape, FilMessages, Montants } from "@/modules/portail/vues";
 import { getSettings } from "@/server/config-store";
 import { forParent } from "@/server/documents";
+import { payfipDisponibleIn } from "@/server/features";
 import { idDeRoute } from "@/server/guards";
 import { contexteUsager } from "@/server/page";
 import { deviser } from "@/server/reservations";
@@ -52,6 +55,11 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
     ),
   ]);
   const ici = `/portail/mes-reservations/${r.id}`;
+  // Paiement en ligne (PayFiP) : proposé sur chaque facture encore due, pour son reste.
+  const enLigne = features.paiements && payfipDisponibleIn(cfg);
+  const aPayerEnLigne = (f: (typeof r.factures)[number]) =>
+    enLigne && payableEnLigne(f, resteDe(f));
+  const unePayable = r.factures.some(aPayerEnLigne);
   // Un avenant ne se signe que sur un dossier vivant : annulé, refusé ou clos, il n'attend plus rien.
   const avenantASigner =
     features.signature && ["signee", "confirmee"].includes(r.status)
@@ -72,6 +80,8 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
     const libelle = await libelleUsagerEnCours(r.id);
     if (libelle) etape.texte = `${libelle.replace(/[.\s]+$/, "")}.`;
   }
+  // La facture due se règle en ligne : le bandeau y conduit par son nom.
+  if (unePayable && etape.action === "factures") etape.bouton = "Payer en ligne";
   const annulable = peutAnnuler(r, cfg);
   const frais = fraisPrevus(r, lireBareme(cfg.ANNULATION_BAREME));
   const aSigner = r.status === "acceptee" && features.signature;
@@ -405,7 +415,24 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                           <StatutFacture status={f.status} />
                         </td>
                         <td>{f.dueAt ? dateCourte(f.dueAt) : "—"}</td>
-                        <td className="text-end">
+                        <td className="text-end text-nowrap">
+                          {aPayerEnLigne(f) ? (
+                            <form
+                              method="POST"
+                              action={`${ici}/factures/${f.id}/payer`}
+                              className="d-inline-block me-1"
+                              data-double-envoi
+                            >
+                              <input type="hidden" name="csrf_token" value={csrf} />
+                              <button
+                                type="submit"
+                                className="btn btn-sm btn-primary"
+                                title={`Régler ${montant(resteDe(f))} par carte sur PayFiP, le site de paiement de la DGFiP`}
+                              >
+                                <Icone nom="credit-card" taille={13} /> Payer en ligne
+                              </button>
+                            </form>
+                          ) : null}
                           <a
                             href={lienApercu(
                               `${ici}/factures/${f.id}/pdf`,
@@ -422,8 +449,11 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                   </tbody>
                 </table>
                 <p className="text-muted small mt-2 mb-0">
-                  Règlement en régie auprès de la collectivité, par chèque à l'ordre du Trésor
-                  public ou par virement (coordonnées sur le document).
+                  {unePayable
+                    ? "Payez en ligne par carte bancaire : vous êtes conduit sur PayFiP, le site de paiement sécurisé de la Direction générale des Finances publiques, et le règlement s'enregistre aussitôt sur votre dossier. Vous pouvez aussi régler"
+                    : "Règlement"}{" "}
+                  en régie auprès de la collectivité, par chèque à l'ordre du Trésor public ou par
+                  virement (coordonnées sur le document).
                 </p>
               </div>
             ) : (

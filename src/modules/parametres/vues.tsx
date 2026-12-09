@@ -13,10 +13,11 @@ import { estAdresseLocale } from "@/lib/adresse-site";
 import { decrireBareme, lireBareme } from "@/lib/annulation";
 import { JOURS_ISO, ORGANISATION_TYPES } from "@/lib/constantes";
 import { lireMomentSolde, tauxGeneralAcompte } from "@/lib/facturation";
+import { lireModePayfip, MODES_PAYFIP, type ModePayfip, numcliValide } from "@/lib/payfip";
 import { lireReglePieces, REGLES_PIECES } from "@/lib/pieces";
 import { colorMix, contraste, normalizeColor } from "@/lib/theming";
 import type { AppSettings } from "@/server/config-store";
-import { FEATURES, type FeatureName } from "@/server/features";
+import { enabledIn, FEATURES, type FeatureName, payfipDisponibleIn } from "@/server/features";
 import { urlLogo } from "@/server/logo";
 
 export function VoletCollectivite({ cfg }: { cfg: AppSettings }) {
@@ -715,6 +716,77 @@ export function VoletSms({ cfg }: { cfg: AppSettings }) {
   );
 }
 
+export function VoletPayfip({ cfg }: { cfg: AppSettings }) {
+  const mode = lireModePayfip(cfg.PAYFIP_MODE);
+  const base = cfg.APP_BASE_URL;
+  // Pourquoi le bouton « Payer en ligne » n'apparaît pas, le cas échéant.
+  const frein = !cfg.PAYFIP_ENABLED
+    ? null
+    : !enabledIn(cfg, "paiements")
+      ? "le module « Facturation et paiements » est désactivé"
+      : !enabledIn(cfg, "portail")
+        ? "le portail est fermé"
+        : mode !== "simulateur" && !numcliValide(cfg.PAYFIP_NUMCLI)
+          ? "le numéro client PayFiP manque (six chiffres)"
+          : !payfipDisponibleIn(cfg)
+            ? "le simulateur n'est pas autorisé en production"
+            : null;
+  return (
+    <>
+      <p className="form-section-aide">
+        PayFiP est le service de paiement en ligne de la DGFiP, ici en mode « web service » : sur
+        son dossier, l'usager clique « Payer en ligne », règle par carte sur le site de la DGFiP,
+        puis revient ; le règlement s'enregistre sur la facture après vérification auprès de PayFiP.
+        Les cautions restent réglées en régie.
+      </p>
+      <div className="mb-3">
+        <Interrupteur
+          label={FEATURES.payfip[1]}
+          name="PAYFIP_ENABLED"
+          coche={cfg.PAYFIP_ENABLED}
+          aide={FEATURES.payfip[2]}
+        />
+      </div>
+      {frein ? (
+        <div className="alert alert-warning small">
+          Le paiement en ligne est activé mais n'est pas proposé aux usagers : {frein}.
+        </div>
+      ) : null}
+      {cfg.PAYFIP_ENABLED && !frein && mode !== "production" ? (
+        <div className="alert alert-warning small">
+          {mode === "simulateur"
+            ? "Mode simulateur : un écran de CityRésa remplace la page PayFiP. Les factures passent « Payée » sans qu'aucune somme soit encaissée."
+            : "Mode de test ou d'activation : les factures passent « Payée » sur la foi de paiements qui ne sont pas des encaissements ordinaires. Passez en production avant d'ouvrir le service aux usagers."}
+        </div>
+      ) : null}
+      <Grille colonnes={2}>
+        <Select
+          label="Mode"
+          name="PAYFIP_MODE"
+          valeur={mode}
+          options={(Object.keys(MODES_PAYFIP) as ModePayfip[]).map((m) => [m, MODES_PAYFIP[m][0]])}
+          aide={MODES_PAYFIP[mode][1]}
+        />
+        <Champ
+          label="Numéro client PayFiP"
+          name="PAYFIP_NUMCLI"
+          valeur={cfg.PAYFIP_NUMCLI}
+          placeholder="000000"
+          attrs={{ maxLength: 6, inputMode: "numeric", pattern: "\\d{6}" }}
+          aide="Six chiffres, attribués à la régie par la DGFiP à la signature de la convention PayFiP. Sans objet pour le simulateur."
+        />
+      </Grille>
+      <div className="form-text mt-3">
+        Adresses à déclarer à la DGFiP et à laisser joignables depuis Internet (HTTPS) :
+        notification <code>{base}/api/payfip/notification</code>, retour de l'usager{" "}
+        <code>{base}/api/payfip/retour</code>. Web service appelé : <code>{cfg.PAYFIP_URL}</code>{" "}
+        (variable d'environnement PAYFIP_URL). Une tâche planifiée revérifie toutes les dix minutes
+        les paiements restés sans réponse.
+      </div>
+    </>
+  );
+}
+
 export function VoletModules({ cfg, cles }: { cfg: AppSettings; cles: string[] }) {
   const noms = (Object.keys(FEATURES) as FeatureName[]).filter((n) =>
     cles.includes(FEATURES[n][0]),
@@ -723,8 +795,8 @@ export function VoletModules({ cfg, cles }: { cfg: AppSettings; cles: string[] }
     <>
       <p className="form-section-aide">
         Un module désactivé disparaît des écrans et refuse toute écriture ; les données déjà saisies
-        restent en base. Le portail, l'inscription et les pièces jointes se règlent dans leurs
-        propres onglets.
+        restent en base. Le portail, l'inscription, le paiement en ligne et les pièces jointes se
+        règlent dans leurs propres onglets.
       </p>
       <div className="d-flex flex-column gap-3">
         {noms.map((n) => {

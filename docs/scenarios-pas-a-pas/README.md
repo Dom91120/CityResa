@@ -1,6 +1,6 @@
 # CityRésa — scénarios pas à pas
 
-Ce document reprend les dix-sept scénarios de test et de prise en main de `docs/SCENARIOS.md`,
+Ce document reprend les dix-huit scénarios de test et de prise en main de `docs/SCENARIOS.md`,
 dans une version **guidée** : chaque action est décrite (où cliquer, quoi saisir), sous le compte
 de la personne qui la fait, et suivie du **résultat attendu**. Il s'adresse à quelqu'un qui
 découvre l'outil, ou qui veut dérouler un test sans rien avoir à deviner.
@@ -41,7 +41,7 @@ La grille de suivi et la liste des écarts sont à la fin de la version synthét
 
 4. Vérifiez que **le portail est ouvert** : connecté en administrateur, ouvrez
    **Paramètres** dans la rubrique **ADMINISTRATION**, puis l'onglet **Portail**. Le bandeau doit
-   indiquer « Le portail est ouvert. ». Les scénarios 1 à 16 le supposent ; le scénario 17, qui
+   indiquer « Le portail est ouvert. ». Les scénarios 1 à 16 et 18 le supposent ; le scénario 17, qui
    le ferme, se joue en dernier.
 
 ## Se connecter et se déconnecter
@@ -131,3 +131,4 @@ qui met les mêmes salles à disposition des associations. Le **Service des spor
 | 15 | Deux services, les mêmes salles | Tous | 25 min |
 | 16 | Trois comptes, trois services | Tous | 20 min |
 | 17 | Démarrer sans portail, puis l'ouvrir | Administrateur, Vie associative | 35 min |
+| 18 | Payer une facture en ligne | Administrateur, Communication | 15 min |

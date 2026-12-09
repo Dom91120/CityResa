@@ -1,6 +1,10 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { buildCsp, encadrableParLApplication, generateNonce } from "@/lib/csp";
+import { originePayfip } from "@/lib/payfip";
 import { cheminFiche, retourMemorise } from "@/lib/url";
+
+/** La page de paiement PayFiP, seule destination extérieure d'un formulaire (voir lib/csp.ts). */
+const ORIGINE_PAYFIP = originePayfip(process.env.PAYFIP_URL);
 
 const COOKIE_RETOUR = "cityresa_retour";
 
@@ -72,6 +76,7 @@ export default function proxy(request: NextRequest) {
     nonce,
     process.env.NODE_ENV !== "production",
     encadrableParLApplication(pathname),
+    ORIGINE_PAYFIP ? [ORIGINE_PAYFIP] : [],
   );
   headers.set("x-nonce", nonce);
   headers.set("Content-Security-Policy", csp);

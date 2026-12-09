@@ -26,7 +26,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 
 **Ce que l'on voit**
 
-- Les onglets : **Collectivité**, **Portail**, **Réservations**, **Convention**, **Messagerie**, **SMS**, **Modules**, **Pièces jointes**, **Apparence**, **Données personnelles**, **Sauvegardes**. Chaque onglet s'enregistre séparément.
+- Les onglets : **Collectivité**, **Portail**, **Réservations**, **Convention**, **Messagerie**, **SMS**, **Paiement en ligne**, **Modules**, **Pièces jointes**, **Apparence**, **Données personnelles**, **Sauvegardes**. Chaque onglet s'enregistre séparément.
 - Dans l'onglet **Collectivité** :
   - **Nom de la collectivité** (obligatoire) ;
   - **Adresse** : le code postal qu'elle contient sert à reconnaître les usagers « de la commune » (tarifs résidents, pré-remplissage à l'inscription) ;
@@ -230,7 +230,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 **Règles à connaître**
 
 - Un module désactivé disparaît des écrans (menus, alertes) et refuse toute modification ; les données déjà saisies sont conservées et réapparaissent si vous le réactivez.
-- Le portail, l'inscription et les pièces jointes se règlent dans leurs propres onglets (Portail, Pièces jointes).
+- Le portail, l'inscription, le paiement en ligne et les pièces jointes se règlent dans leurs propres onglets (Portail, Paiement en ligne, Pièces jointes).
 - Désactiver Paiements, Matériel ou Subventions retire le domaine correspondant à tous les agents, quel que soit leur rôle.
 
 ## 9.9 Onglet Pièces jointes
@@ -603,6 +603,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 | Rappels J-7 / J-1 aux usagers | 7 h 00 | Rappelle leur réservation aux usagers 7 jours avant et la veille | un des rappels est activé (onglet Réservations) |
 | Relances de signature | 7 h 15 | Relance les usagers qui n'ont pas signé leur convention | module Signature électronique activé |
 | Relances des factures échues | 7 h 30 | Prévient l'usager d'une facture non réglée après l'échéance (au plus une fois par semaine) | module Facturation et paiements activé |
+| Paiement en ligne : vérification des paiements PayFiP restés ouverts | toutes les 10 min | Relit auprès de PayFiP le résultat des paiements dont l'usager n'est pas revenu ; les enregistre ; sans résultat après 24 h ils sont « expirés » mais encore relus sept jours | paiement en ligne activé |
 | Options : relance avant échéance et libération d'office | 7 h 40 | Relance les options proches de leur date limite, libère sans frais celles qui sont échues | toujours |
 | Récapitulatif quotidien des agents | 7 h 45 | Courriel aux administrateurs, gestionnaires et agents : demandes à traiter, messages, signatures, factures, créneaux du jour | toujours (seuls les agents qui acceptent les courriels le reçoivent) |
 | Planning hebdomadaire envoyé aux gestionnaires | 6 h 30, le jour choisi | Envoie aux gestionnaires et agents notifiés de chaque espace son planning de la semaine en PDF | planning hebdomadaire activé (onglet Réservations) |
@@ -675,3 +676,35 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 - Ni le texte du courriel ni ses pièces jointes ne sont conservés : le PDF d'une facture, d'un avoir ou d'une convention reste rangé dans les documents du dossier.
 - Seuls les envois liés à une réservation portent un lien **Dossier** ; ceux d'une facture libre, d'une subvention ou d'un compte se retrouvent par le destinataire ou l'objet.
 - « Envoyé » veut dire remis au serveur de messagerie de la collectivité, pas lu ni même reçu par le destinataire.
+
+## 9.23 Onglet Paiement en ligne (PayFiP)
+
+**À quoi ça sert** — Ouvrir aux usagers le paiement de leurs factures par carte, sur PayFiP, le service de paiement en ligne de la DGFiP (mode « Régie web service »). Le suivi côté agents est décrit au chapitre 6.7.
+
+**Qui** — Administrateurs, avec le numéro client PayFiP remis à la régie par la DGFiP.
+
+**Ce que l'on voit**
+
+- L'interrupteur **Paiement en ligne (PayFiP)**.
+- Le **Mode** :
+  - **Simulateur intégré** : un écran de CityRésa tient lieu de page de paiement ; aucun appel à PayFiP, rien n'est encaissé. Pour les essais et les démonstrations ; refusé sur une installation de production.
+  - **Test PayFiP** (saisie T) : paiements fictifs sur la plateforme de la DGFiP, avec ses cartes de test.
+  - **Activation PayFiP** (saisie X) : le paiement de validation que la DGFiP demande avant d'ouvrir le service.
+  - **Production** (saisie W) : paiements réels.
+- Le **Numéro client PayFiP** : six chiffres. Sans objet pour le simulateur.
+- En bas, les deux adresses que PayFiP appelle (notification et retour de l'usager) : elles doivent être joignables depuis Internet.
+- Un bandeau orange quand le service est activé mais pas proposé aux usagers (portail fermé, facturation coupée, numéro client manquant), et un autre tant que le mode n'est pas « Production ».
+
+**Comment faire**
+
+1. Faites vos essais en mode **Simulateur intégré** : activez l'interrupteur, enregistrez, puis payez une facture depuis le compte d'un usager.
+2. Une fois la convention PayFiP signée avec la DGFiP, saisissez le **Numéro client**, passez en **Test PayFiP** et payez une facture avec une carte de test.
+3. Faites le paiement d'**Activation** demandé par la DGFiP.
+4. Passez en **Production**.
+
+**Règles à connaître**
+
+- Le paiement en ligne suppose le module **Facturation et paiements** actif et le portail ouvert.
+- En simulateur, en test et en activation, les factures passent « Payée » sans encaissement ordinaire : ne laissez pas ces modes ouverts aux usagers.
+- Les cautions ne se paient pas en ligne ; le montant d'un paiement va de 1 € à 100 000 €.
+- L'adresse du web service appelé est celle de la DGFiP ; elle ne se change que par la variable d'environnement `PAYFIP_URL` (installation).

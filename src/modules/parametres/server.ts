@@ -7,6 +7,7 @@ import { ecrireBareme, lireBareme } from "@/lib/annulation";
 import { ORGANISATION_TYPES } from "@/lib/constantes";
 import { lireMomentSolde } from "@/lib/facturation";
 import { coche } from "@/lib/forms-util";
+import { lireModePayfip } from "@/lib/payfip";
 import { lireReglePieces } from "@/lib/pieces";
 import { normalizeColor } from "@/lib/theming";
 import { BOOL_KEYS, FLOAT_KEYS, INT_KEYS, SECRET_KEYS } from "@/server/config-store";
@@ -17,7 +18,11 @@ export type Onglet = { cle: string; label: string; icone: string; cles: string[]
 const MODULES_CLES = (Object.keys(FEATURES) as FeatureName[])
   .map((n) => FEATURES[n][0])
   .filter(
-    (k) => k !== "PORTAIL_ENABLED" && k !== "INSCRIPTION_ENABLED" && k !== "DOCUMENTS_ENABLED",
+    (k) =>
+      k !== "PORTAIL_ENABLED" &&
+      k !== "INSCRIPTION_ENABLED" &&
+      k !== "DOCUMENTS_ENABLED" &&
+      k !== "PAYFIP_ENABLED",
   );
 
 export const ONGLETS: Onglet[] = [
@@ -116,6 +121,12 @@ export const ONGLETS: Onglet[] = [
     icone: "smartphone",
     cles: ["SMS_ENABLED", "SMS_PROVIDER", "SMS_API_URL", "SMS_API_KEY", "SMS_SENDER"],
   },
+  {
+    cle: "payfip",
+    label: "Paiement en ligne",
+    icone: "credit-card",
+    cles: ["PAYFIP_ENABLED", "PAYFIP_MODE", "PAYFIP_NUMCLI"],
+  },
   { cle: "modules", label: "Modules", icone: "puzzle", cles: MODULES_CLES },
   {
     cle: "pieces",
@@ -167,6 +178,14 @@ export function lireOnglet(form: FormData, o: Onglet): Record<string, string> {
     }
     if (key === "SMS_PROVIDER") {
       maj[key] = v === "http" ? "http" : "console";
+      continue;
+    }
+    if (key === "PAYFIP_MODE") {
+      maj[key] = lireModePayfip(v);
+      continue;
+    }
+    if (key === "PAYFIP_NUMCLI") {
+      maj[key] = v.replace(/s/g, "").slice(0, 6);
       continue;
     }
     if (key === "SOLDE_MOMENT") {

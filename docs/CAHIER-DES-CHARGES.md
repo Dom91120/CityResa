@@ -679,7 +679,7 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
 | Dossier complet et historique, pièces jointes, notes, changements d'affectation, relances | **Oui** — fiche dossier, historique, pièces, notes internes, réaffectation à un agent, relances automatiques (signature, paiement, rappels). |
 | Emails modèles préenregistrés | **Oui** — 21 modèles modifiables avec variables, journal des envois. |
 | Signature électronique de la convention via SMS | **Oui** — code SMS (ou courriel), empreinte, nom, IP, horodatage, convention PDF signée. |
-| Paiement en ligne, réception de la facture | **Partiel** — factures PDF (acompte, solde, caution), suivi des règlements (régie, chèque, virement, CB, mandat) ; le paiement par carte **en ligne** (PayFiP, TIPI) n'est pas intégré. |
+| Paiement en ligne, réception de la facture | **Oui** — factures PDF (acompte, solde, caution), suivi des règlements (régie, chèque, virement, CB, mandat) ; paiement par carte **en ligne** par PayFiP (mode Régie web service), à ouvrir dans Paramètres une fois la convention signée avec la DGFiP. |
 | Interopérabilité contrôle d'accès, éclairage, chauffage | **Non (évolution)** — les créneaux confirmés sont exposés par flux ICS et API de disponibilités ; pas de connecteur vers un logiciel de contrôle d'accès. |
 | Accès à la salle (états des lieux, ouverture de porte) | **Partiel** — consignes d'accès par espace, rappels J-7 / J-1, caution ; pas d'état des lieux dématérialisé. |
 | Gestion administrative centralisée, historique des factures | **Oui** — module Paiements, export. |
@@ -704,8 +704,9 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
 - **Contrôle d'accès physique** (badges, ouverture de porte, éclairage, chauffage) : non
   intégré ; les créneaux confirmés sont disponibles par ICS et par l'API de disponibilités pour
   un futur connecteur.
-- **Paiement par carte en ligne** (PayFiP / TIPI) : non intégré ; les factures sont réglées en
-  régie, par chèque, virement ou mandat, et saisies par les agents.
+- **Paiement par carte en ligne** (PayFiP, mode Régie web service) : intégré le 9 décembre 2026,
+  éprouvé sur simulateur seulement ; reste à le valider sur la plateforme de test de la DGFiP
+  avec le numéro client de la régie. Les cautions restent réglées en régie.
 - **Dégressivité avancée** (remise par volume d'heures, tarifs saisonniers) : non automatique ;
   elle s'obtient aujourd'hui par les forfaits, la gratuité et les grilles par profil.
 - **Multisalle dans un même dossier** : une demande porte un espace ; plusieurs salles donnent

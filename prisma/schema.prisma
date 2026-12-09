@@ -93,6 +93,7 @@ model User {
   documents     Document[]
   avis          SubventionAvis[]
   paiements     Paiement[]
+  paiementsEnLigne PaiementEnLigne[]
 
   @@index([organisationId])
   @@index([kind, role])
@@ -1237,7 +1238,8 @@ model Facture {
   createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz
   updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  paiements Paiement[]
+  paiements        Paiement[]
+  paiementsEnLigne PaiementEnLigne[]
 
   @@index([reservationId])
   @@index([status])
@@ -1256,8 +1258,49 @@ model Paiement {
   recordedById String?  @map("recorded_by_id")
   recordedBy   User?    @relation(fields: [recordedById], references: [id])
 
+  enLigne PaiementEnLigne?
+
   @@index([factureId])
   @@map("paiement")
+}
+
+/// Une tentative de paiement en ligne (PayFiP, mode web service) : créée quand l'usager part
+/// payer, close quand PayFiP donne le résultat. Le règlement (`Paiement`) n'est écrit qu'après
+/// relecture du résultat auprès de PayFiP, une seule fois par tentative.
+model PaiementEnLigne {
+  id            Int       @id @default(autoincrement())
+  factureId     Int       @map("facture_id")
+  facture       Facture   @relation(fields: [factureId], references: [id], onDelete: Cascade)
+  /// Identifiant d'opération rendu par PayFiP (creerPaiementSecurise).
+  idOp          String    @unique @map("id_op") @db.VarChar(64)
+  refdet        String    @db.VarChar(30)
+  exer          Int
+  montant       Float
+  mel           String    @db.VarChar(160)
+  /// T (test) | X (activation) | W (réel).
+  saisie        String    @db.VarChar(1)
+  /// Tentative jouée sur le simulateur intégré : aucun appel à PayFiP, aucun encaissement.
+  simulateur    Boolean   @default(false)
+  /// Simulateur : le résultat choisi à l'écran (P, A, R), que la vérification relira.
+  simule        String?   @db.VarChar(1)
+  /// cree | paye | a_rapprocher | rapproche | abandonne | refuse | expire
+  status        String    @default("cree") @db.VarChar(14)
+  /// Résultat PayFiP : P (carte), V (prélèvement), A (abandon), R ou Z (refus).
+  resultrans    String?   @db.VarChar(1)
+  numauto       String?   @db.VarChar(20)
+  transactionAt DateTime? @map("transaction_at") @db.Timestamptz
+  /// Pourquoi un paiement reçu n'a pas pu être imputé, ou la dernière erreur de vérification.
+  erreur        String?   @db.VarChar(300)
+  paiementId    Int?      @unique @map("paiement_id")
+  paiement      Paiement? @relation(fields: [paiementId], references: [id], onDelete: SetNull)
+  userId        String?   @map("user_id")
+  user          User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  verifiedAt    DateTime? @map("verified_at") @db.Timestamptz
+
+  @@index([factureId])
+  @@index([status])
+  @@map("paiement_en_ligne")
 }
 
 // ============================================================

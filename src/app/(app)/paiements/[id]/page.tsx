@@ -14,7 +14,7 @@ import {
 import { Icone } from "@/components/icones";
 import { Avatar, Chip, StatutFacture, StatutResa } from "@/components/macros";
 import { lienApercu } from "@/lib/apercu-pdf";
-import { FACTURE_TYPES, PAIEMENT_MODES } from "@/lib/constantes";
+import { FACTURE_TYPES, PAIEMENT_MODES, PAIEMENT_MODES_SAISIE } from "@/lib/constantes";
 import {
   annulableParAvoir,
   annulableSimplement,
@@ -32,6 +32,7 @@ import {
   pluriel,
 } from "@/lib/libelles";
 import { todayParisISO } from "@/lib/paris-time";
+import { PAIEMENT_EN_LIGNE_STATUS, relisible } from "@/lib/payfip";
 import { aujourdhuiUtc, enRetard, payeDe, resteDe } from "@/modules/paiements/server";
 import { Echeance, TypeFacture } from "@/modules/paiements/vues";
 import { prisma } from "@/server/db";
@@ -70,6 +71,10 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
         select: { id: true, numero: true, type: true, status: true, montantTtc: true },
       })
     : [];
+  const enLigne = await prisma.paiementEnLigne.findMany({
+    where: { factureId: f.id },
+    orderBy: { createdAt: "desc" },
+  });
   const courrielConnu = Boolean(contact?.email ?? client?.email);
   const ici = `/paiements/${f.id}`;
   // Une caution n'est pas une facture : la fiche la nomme par son nom.
@@ -463,6 +468,82 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
               </div>
             )}
           </Section>
+
+          {enLigne.length ? (
+            <Section
+              titre="Paiements en ligne"
+              icone="credit-card"
+              nb={enLigne.length}
+              droite={
+                <a href="/paiements/en-ligne" className="btn btn-outline-secondary btn-sm">
+                  Journal
+                </a>
+              }
+            >
+              <div className="table-responsive">
+                <table className="table table-serree table-courte">
+                  <thead>
+                    <tr>
+                      <th>Ouvert le</th>
+                      <th className="text-end">Montant</th>
+                      <th>Référence</th>
+                      <th>Statut</th>
+                      <th />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {enLigne.map((t) => {
+                      const s = PAIEMENT_EN_LIGNE_STATUS[t.status];
+                      return (
+                        <tr key={t.id}>
+                          <td className="text-nowrap">
+                            <span className="cell2">
+                              <span>{dateCourte(t.createdAt)}</span>
+                              <small>{heure(t.createdAt)}</small>
+                            </span>
+                          </td>
+                          <td className="text-end tabular">{montant(t.montant)}</td>
+                          <td>
+                            <span className="cell2">
+                              <span className="tabular">{t.refdet}</span>
+                              <small>
+                                {t.simulateur
+                                  ? "simulateur"
+                                  : `saisie ${t.saisie}${t.numauto ? ` · autorisation ${t.numauto}` : ""}`}
+                              </small>
+                            </span>
+                          </td>
+                          <td>
+                            <span className="cell2">
+                              <span>
+                                <Chip teinte={s?.teinte ?? "slate"}>{s?.label ?? t.status}</Chip>
+                              </span>
+                              {t.erreur ? <small>{t.erreur}</small> : null}
+                            </span>
+                          </td>
+                          <td className="text-end">
+                            {peutEditer && relisible(t.status, t.createdAt) ? (
+                              <form method="POST" action={`/paiements/en-ligne/${t.id}/verifier`}>
+                                <input type="hidden" name="csrf_token" value={page.csrf} />
+                                <input type="hidden" name="next" value={ici} />
+                                <button
+                                  type="submit"
+                                  className="btn btn-sm btn-outline-secondary"
+                                  title="Relire le résultat auprès de PayFiP"
+                                >
+                                  <Icone nom="refresh-cw" taille={13} /> Vérifier
+                                </button>
+                              </form>
+                            ) : null}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </Section>
+          ) : null}
         </div>
       </div>
 
@@ -514,7 +595,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                 <option value="" disabled>
                   Choisir…
                 </option>
-                {Object.entries(PAIEMENT_MODES).map(([v, l]) => (
+                {PAIEMENT_MODES_SAISIE.map(([v, l]) => (
                   <option key={v} value={v}>
                     {l}
                   </option>

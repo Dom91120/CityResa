@@ -361,7 +361,13 @@ export const PAIEMENT_MODES: Record<string, string> = {
   cb: "Carte bancaire",
   mandat: "Mandat administratif",
   gratuit: "Gratuité",
+  // Écrit par le module PayFiP seulement : un agent ne le saisit pas.
+  payfip: "En ligne (PayFiP)",
 };
+/** Les modes qu'un agent choisit en enregistrant un règlement. */
+export const PAIEMENT_MODES_SAISIE: [string, string][] = Object.entries(PAIEMENT_MODES).filter(
+  ([m]) => m !== "payfip",
+);
 
 // ── Subventions ──
 export const SUBVENTION_TYPES: Record<string, string> = {

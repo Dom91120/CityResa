@@ -40,7 +40,7 @@ suite du projet.
    vous déconnecter à chaque étape.
 
 4. Vérifiez que **le portail est ouvert** (Administration › Paramètres › Portail) : les scénarios
-   1 à 16 le supposent. Recharger le jeu de démonstration ne le rouvre pas, car ce réglage n'est
+   1 à 16 et 18 le supposent. Recharger le jeu de démonstration ne le rouvre pas, car ce réglage n'est
    pas une donnée de démonstration ; le scénario 17, qui le ferme, se joue en dernier.
 
 ### Courriels, SMS et codes de signature
@@ -147,6 +147,7 @@ responsable sur les refus R260037 et R260039, dont un hors délai) : elles alime
 | 15 | Deux services, les mêmes salles | Tous | 25 min | Droits par service, file de travail, suppléance |
 | 16 | Trois comptes, trois services | Tous | 20 min | Comptes par service, service nommé, étapes en retard |
 | 17 | Démarrer sans portail, puis l'ouvrir | Administrateur, Vie associative | 35 min | Portail fermé, saisie par les agents, invitations, conditions d'utilisation |
+| 18 | Payer une facture en ligne | Administrateur, Communication | 15 min | PayFiP en mode simulateur, règlement automatique, journal des paiements en ligne |
 
 ---
 
@@ -899,6 +900,40 @@ un compte créé par la collectivité accepte les conditions avant d'entrer.
 
 ---
 
+## Scénario 18 — Payer une facture en ligne (PayFiP, simulateur)
+
+**Situation** — La Ville veut que les usagers règlent leurs factures par carte, sur PayFiP, le
+service de paiement de la DGFiP. Avant de signer la convention avec la DGFiP, elle essaie le
+parcours sur le **simulateur** : un écran de CityRésa tient lieu de page de paiement, rien
+n'est encaissé.
+
+**Comptes** — L'administrateur, Martine Dupont, Sophie.
+
+**Avant de commencer** — Le portail doit être ouvert : jouez ce scénario avant le 17, ou rouvrez
+le portail. Gardez la console du serveur visible.
+
+| # | Qui | Action | Constat |
+| --- | --- | --- | --- |
+| 1 | Administrateur | **Paramètres** › onglet **Paiement en ligne** (ch. 9.23) : activez **Paiement en ligne (PayFiP)**, mode **Simulateur intégré**, **Enregistrer**. | Un bandeau orange rappelle que rien n'est encaissé en mode simulateur. Les deux adresses appelées par PayFiP sont affichées en bas de l'onglet. |
+| 2 | Martine | Portail › **Mes réservations** › le dossier R260025, rubrique **Factures** (ch. 1.10). Attendez une minute après l'étape 1 si le bouton manque. | Le solde F260009, « À payer », porte **Payer en ligne** ; la caution C26… n'en porte pas. Le texte sous le tableau annonce PayFiP. |
+| 3 | Martine | **Payer en ligne**, puis sur l'écran « Paiement simulé » : **Paiement refusé par la banque**. | Retour au dossier : « Paiement refusé par la banque : rien n'a été débité. » La facture reste « À payer ». |
+| 4 | Martine | **Payer en ligne** à nouveau, puis **Paiement accepté**. | « Paiement de 284,90 € reçu : la facture F260009 est réglée. » La facture est **Payée** et n'a plus de bouton ; dans la console, le courriel « paiement reçu ». |
+| 5 | Sophie | **Paiements** › **Paiements en ligne** (ch. 6.7). | Deux lignes pour F260009 : une **Refusé**, une **Payé**, référence F260009, « simulateur ». |
+| 6 | Sophie | Ouvrez la facture F260009. | Un règlement de 284,90 €, mode **En ligne (PayFiP)**, référence « Carte · autorisation… », sans agent dans « Saisi par ». La rubrique **Paiements en ligne** reprend les deux tentatives. |
+| 7 | Sophie | Sur une autre facture « À payer » : **Enregistrer un paiement**, ouvrez la liste **Mode**. | « En ligne (PayFiP) » n'y figure pas : seul le service l'écrit. |
+| 8 | Administrateur | Lancez `pnpm tsx scripts/executer-tache.ts payfip` (ou Administration › Tâches planifiées). | « aucune tentative à relire » : la tâche revérifie les paiements dont l'usager n'est pas revenu. |
+
+**Règles illustrées** — le résultat d'un paiement est toujours relu auprès de PayFiP, jamais
+pris sur la foi du navigateur ; un paiement ne s'enregistre qu'une fois ; une facture d'acompte
+réglée en ligne confirme un dossier signé, comme en régie ; une caution ne se paie pas en ligne.
+
+> **À savoir** — Le simulateur ne sert qu'aux essais : il est refusé sur une installation de
+> production. Le vrai service demande le numéro client PayFiP de la régie, puis un passage par
+> les modes Test et Activation de la DGFiP (ch. 9.23). Un paiement reçu que la facture
+> n'attendait plus (réglée en régie entre-temps) arrive dans l'onglet **À rapprocher**.
+
+---
+
 ## Grille de suivi
 
 À remplir au fil de l'eau : **OK**, **KO** (l'application ne fait pas ce qui est écrit) ou
@@ -924,6 +959,7 @@ un compte créé par la collectivité accepte les conditions avant d'entrer.
 | 15 | Deux services, les mêmes salles | | | | |
 | 16 | Trois comptes, trois services | | | | |
 | 17 | Démarrer sans portail, puis l'ouvrir | | | | |
+| 18 | Payer une facture en ligne | | | | |
 
 ### Les écarts rencontrés
 

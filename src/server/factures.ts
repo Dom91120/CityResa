@@ -24,7 +24,7 @@ import { prisma } from "@/server/db";
 import { enregistrerPdf } from "@/server/documents";
 import { escapeHtml } from "@/server/email-templates";
 import { UserFacingError } from "@/server/errors";
-import { enabledIn } from "@/server/features";
+import { enabledIn, payfipDisponibleIn } from "@/server/features";
 import { notifier } from "@/server/notifications";
 import { prochainNumero } from "@/server/numerotation";
 import { htmlVersPdf } from "@/server/pdf";
@@ -145,7 +145,7 @@ export async function creerFacture(
       numero_facture: numero,
       montant: montant(ttc),
       echeance: f.dueAt ? dateCourte(f.dueAt) : "—",
-      modalites: modalitesFacture(type),
+      modalites: modalitesFacture(type, null, payfipDisponibleIn(cfg)),
     });
   return f;
 }
@@ -156,7 +156,8 @@ export async function enregistrerPaiement(
   montantPaye: number,
   mode: string,
   reference: string | null,
-  acteur: { id: string; name: string },
+  /** `id` nul : règlement reçu sans agent (paiement en ligne). */
+  acteur: { id: string | null; name: string },
   paidAt: Date = new Date(),
 ) {
   const f = await chargerFacture(factureId);
@@ -170,7 +171,7 @@ export async function enregistrerPaiement(
     );
   if (!(mode in PAIEMENT_MODES)) throw new UserFacingError("Mode de paiement inconnu.");
   if (!(montantPaye > 0)) throw new UserFacingError("Montant invalide.");
-  await prisma.paiement.create({
+  const paiement = await prisma.paiement.create({
     data: { factureId, montant: montantPaye, mode, reference, paidAt, recordedById: acteur.id },
   });
   const total = f.paiements.reduce((s, p) => s + p.montant, 0) + montantPaye;
@@ -228,6 +229,7 @@ export async function enregistrerPaiement(
       }
     }
   }
+  return paiement;
 }
 
 /**
@@ -490,7 +492,7 @@ ${
     : f.avoir
       ? `${bandeauActe(4, "Annulation")}<p class="justifie">Cette facture est annulée par l'avoir ${va(f.avoir.numero)} du ${dateCourte(f.avoir.createdAt)} : elle n'est plus due.</p>`
       : `${bandeauActe(4, "Modalités de règlement")}
-<p class="justifie">En régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${va(f.numero)}.</p>`
+<p class="justifie">${!depot && r && payfipDisponibleIn(cfg) ? "En ligne par carte bancaire depuis votre espace usager (paiement sécurisé PayFiP de la DGFiP), ou en " : "En "}régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${va(f.numero)}.</p>`
 }
 ${depot ? `<p class="petit i">Dépôt de garantie restitué après l'état des lieux de sortie, sous réserve de dégradations.</p>` : ""}`,
     true,

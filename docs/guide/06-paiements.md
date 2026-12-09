@@ -187,4 +187,33 @@ Ce qui se passe alors :
 
 - L'export reprend la sélection affichée (onglet et filtres), sur toutes les pages de la liste, et pas seulement la page visible.
 
-> **Astuce** — Le paiement en ligne par carte n'est pas proposé : les règlements reçus en régie, par chèque, virement, carte sur place ou mandat administratif se saisissent à la main comme décrit en 6.3.
+## 6.7 Le paiement en ligne (PayFiP)
+
+**À quoi ça sert** — Laisser l'usager régler sa facture par carte depuis son espace, sur PayFiP, le site de paiement de la Direction générale des Finances publiques. Le règlement s'enregistre tout seul sur la facture : rien à saisir.
+
+**Qui** — Les usagers paient ; les agents qui ont accès à la page Paiements suivent les paiements en ligne. L'administrateur ouvre le service (chapitre 9.23).
+
+![Le journal des paiements en ligne](captures/paiements-en-ligne.webp)
+*Figure — Le journal des paiements en ligne : chaque paiement ouvert par un usager, sa référence PayFiP et ce qu'il est devenu.*
+
+**Ce que l'on voit**
+
+- Sur le portail, un bouton **Payer en ligne** sur chaque facture « À payer » (acompte, solde, totalité, complément, frais d'annulation). Une caution n'en porte pas : elle se règle en régie.
+- Sur la fiche d'une facture, le règlement reçu apparaît dans **Paiements** avec le mode **En ligne (PayFiP)** et le numéro d'autorisation, sans agent dans « Saisi par ». La rubrique **Paiements en ligne** liste les tentatives de l'usager.
+- Sur la page Paiements, le bouton **Paiements en ligne** ouvre le journal. Ses onglets : **À rapprocher**, **En cours**, **Payés**, **Sans suite** (abandonnés, refusés, expirés), **Tous**.
+
+**Comment ça se passe**
+
+1. L'usager clique sur **Payer en ligne** : il est conduit sur la page de paiement de PayFiP, pour le reste dû de la facture.
+2. Il paie, abandonne, ou sa banque refuse ; PayFiP le ramène sur son dossier, où un message dit ce qu'il en est.
+3. CityRésa interroge PayFiP : si le paiement est accepté, le règlement est enregistré, la facture passe **Payée**, l'usager reçoit le courriel « paiement reçu » et un dossier signé dont l'acompte est réglé passe **Confirmée**, exactement comme après un encaissement en régie.
+
+**Règles à connaître**
+
+- Le résultat n'est jamais pris sur parole : à chaque retour de l'usager et à chaque notification, CityRésa le relit auprès de PayFiP. Un même paiement ne s'enregistre qu'une fois.
+- Si l'usager ferme son navigateur avant de revenir, une tâche planifiée revérifie toutes les dix minutes les paiements **En cours** ; le bouton **Vérifier** du journal fait la même chose à la demande. Sans résultat au bout de vingt-quatre heures, la tentative passe **Expirée**, mais elle est encore relue pendant sept jours (une fois par heure, ou par le bouton **Vérifier**) : un paiement dont le résultat arrive tard est enregistré comme les autres. Seul un résultat rendu par PayFiP clôt une tentative.
+- **À rapprocher** : la régie a reçu la somme, mais la facture ne l'attendait plus (réglée en régie ou annulée pendant que l'usager payait) ou ce que PayFiP renvoie ne correspond pas à la tentative (montant, référence, exercice, ou paiement de test reçu alors que le service est en production). Rien n'est imputé d'office : les agents sont notifiés, remboursent l'usager ou imputent la somme à la main, puis cliquent sur **Rapproché**. Le bouton **Paiements en ligne** de la page Paiements passe au rouge tant qu'il en reste.
+- Le mode **En ligne (PayFiP)** n'est pas proposé à la saisie manuelle d'un règlement : seul le service l'écrit.
+- En mode **simulateur** (chapitre 9.23), un écran de CityRésa remplace PayFiP et rien n'est encaissé : il sert aux essais et aux démonstrations.
+
+> **Astuce** — Les règlements reçus en régie, par chèque, virement, carte sur place ou mandat administratif continuent de se saisir à la main comme décrit en 6.3.

@@ -22,6 +22,7 @@ import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { UserFacingError } from "@/server/errors";
 import { pdfFacture } from "@/server/factures";
+import { payfipDisponibleIn } from "@/server/features";
 import type { CurrentUser } from "@/server/guards";
 import { envoyerDepuisModele } from "@/server/mailer";
 import { invalidateNavCounts } from "@/server/nav";
@@ -319,7 +320,8 @@ export function lirePaiement(form: FormData): PaiementEntree {
   const m = parseFloat_(form.get("montant"), null);
   if (m === null || !(m > 0)) throw new UserFacingError("Indiquez un montant supérieur à zéro.");
   const mode = champ(form, "mode");
-  if (!(mode in PAIEMENT_MODES)) throw new UserFacingError("Choisissez un mode de paiement.");
+  if (!(mode in PAIEMENT_MODES) || mode === "payfip")
+    throw new UserFacingError("Choisissez un mode de paiement.");
   const date = champ(form, "date");
   let paidAt: Date | null = null;
   if (date && date !== todayParisISO()) {
@@ -455,7 +457,11 @@ export async function envoyerFacture(factureId: number): Promise<boolean> {
       numero_facture: f.numero,
       montant: montant(f.montantTtc),
       echeance: f.dueAt ? dateCourte(f.dueAt) : "—",
-      modalites: modalitesFacture(f.type, f.remboursement),
+      modalites: modalitesFacture(
+        f.type,
+        f.remboursement,
+        Boolean(f.reservation) && payfipDisponibleIn(await getSettings()),
+      ),
       numero_origine: f.origine?.numero ?? "",
       motif: f.motif ?? "",
     },

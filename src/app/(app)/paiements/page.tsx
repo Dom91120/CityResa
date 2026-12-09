@@ -28,6 +28,8 @@ import {
   synthese,
 } from "@/modules/paiements/server";
 import { CartesFactures, Debiteur, Echeance, TypeFacture } from "@/modules/paiements/vues";
+import { prisma } from "@/server/db";
+import { enabledIn } from "@/server/features";
 import { contexteModule } from "@/server/module";
 import { type Params, paginate, resolvePerPage } from "@/server/paging";
 import { optionsServices } from "@/server/services";
@@ -65,6 +67,9 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
   const perPage = await resolvePerPage(params, page.user, "paiements.list");
   const [rows, pg] = paginate(triees, params, perPage);
   const peutEditer = page.user.canEdit("paiements");
+  // Le journal PayFiP : tant que le module sert, ou qu'un paiement reçu attend un agent.
+  const aRapprocher = await prisma.paiementEnLigne.count({ where: { status: "a_rapprocher" } });
+  const journalEnLigne = enabledIn(page.user.settings, "payfip") || aRapprocher > 0;
   const exportHref = urlAvec("/paiements/export.csv", page.search, { page: null, per_page: null });
   const th = (col: string, label: React.ReactNode, classes = "") => (
     <Th col={col} label={label} pathname={page.pathname} search={page.search} classes={classes} />
@@ -81,6 +86,15 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
           </p>
         </div>
         <div className="page-actions">
+          {journalEnLigne ? (
+            <a
+              href={aRapprocher ? "/paiements/en-ligne?statut=a_rapprocher" : "/paiements/en-ligne"}
+              className={`btn btn-sm ${aRapprocher ? "btn-outline-danger" : "btn-outline-secondary"}`}
+            >
+              <Icone nom="credit-card" taille={14} /> Paiements en ligne
+              {aRapprocher ? ` · ${aRapprocher} à rapprocher` : ""}
+            </a>
+          ) : null}
           <a href={exportHref} className="btn btn-outline-secondary btn-sm">
             <Icone nom="download" taille={14} /> Export CSV
           </a>

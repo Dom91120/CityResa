@@ -21,7 +21,16 @@ export function encadrableParLApplication(pathname: string): boolean {
   return pathname.endsWith("/pdf") || /^\/documents\/\d+\/view$/.test(pathname);
 }
 
-export function buildCsp(nonce: string, dev = false, encadrable = false): string {
+/**
+ * `formActions` : les origines extérieures vers lesquelles un formulaire peut conduire (la page de
+ * paiement de PayFiP, atteinte par la redirection qui suit le formulaire « Payer en ligne »).
+ */
+export function buildCsp(
+  nonce: string,
+  dev = false,
+  encadrable = false,
+  formActions: string[] = [],
+): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
@@ -33,6 +42,6 @@ export function buildCsp(nonce: string, dev = false, encadrable = false): string
     "frame-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
-    "form-action 'self'",
+    ["form-action 'self'", ...formActions].join(" "),
   ].join("; ");
 }

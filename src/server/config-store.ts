@@ -24,6 +24,7 @@ export const BOOL_KEYS = new Set([
   "CAMPAGNES_ENABLED",
   "PERSONNEL_ENABLED",
   "PROCESSUS_ENABLED",
+  "PAYFIP_ENABLED",
   "PLANNING_PERSONNEL_ENABLED",
   "RAPPEL_J7",
   "ASSOCIATIONS_PAIENT_SALLE",
@@ -92,6 +93,8 @@ export const MANAGED = new Set<string>([
   "SMS_API_URL",
   "SMS_API_KEY",
   "SMS_SENDER",
+  "PAYFIP_MODE",
+  "PAYFIP_NUMCLI",
   "CONVENTION_TEXTE",
   "AGENTS_NOTIFIES",
   "ACCESSIBILITE_ETAT",
@@ -113,6 +116,8 @@ export type EnvOnly = {
   REQUIRE_2FA_ADMIN: boolean;
   TRUST_PROXY: boolean;
   APP_BASE_URL: string;
+  /** Adresse du web service PayFiP (celle de la DGFiP par défaut ; une autre pour un bouchon). */
+  PAYFIP_URL: string;
   BACKUP_DB_DIR: string;
   ADMIN_EMAIL: string;
 };
@@ -155,6 +160,12 @@ export type AppSettings = EnvOnly & {
   PERSONNEL_ENABLED: boolean;
   /** Module Processus et circuits : services, aiguillage et étapes de contrôle. */
   PROCESSUS_ENABLED: boolean;
+  /** Paiement en ligne des factures sur le portail, par PayFiP (DGFiP), mode web service. */
+  PAYFIP_ENABLED: boolean;
+  /** simulateur | test | activation | production (voir src/lib/payfip.ts). */
+  PAYFIP_MODE: string;
+  /** Numéro client PayFiP de la régie (six chiffres). */
+  PAYFIP_NUMCLI: string;
   /** Planning de service hebdomadaire envoyé par courriel à chaque personne de service (même jour que PLANNING_HEBDO_JOUR). */
   PLANNING_PERSONNEL_ENABLED: boolean;
   DOCUMENT_MAX_MB: number;
@@ -270,6 +281,7 @@ export function envDefaults(): AppSettings {
       "APP_BASE_URL",
       process.env.APP_URL ?? process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
     ),
+    PAYFIP_URL: envStr("PAYFIP_URL", "https://www.payfip.gouv.fr/tpa/services/securite"),
     BACKUP_DB_DIR: envStr("BACKUP_DB_DIR"),
     ADMIN_EMAIL: envStr("ADMIN_EMAIL"),
 
@@ -313,6 +325,9 @@ export function envDefaults(): AppSettings {
     DOCUMENTS_ENABLED: envBool("DOCUMENTS_ENABLED", true),
     PERSONNEL_ENABLED: envBool("PERSONNEL_ENABLED", true),
     PROCESSUS_ENABLED: envBool("PROCESSUS_ENABLED", true),
+    PAYFIP_ENABLED: envBool("PAYFIP_ENABLED", false),
+    PAYFIP_MODE: envStr("PAYFIP_MODE", "simulateur"),
+    PAYFIP_NUMCLI: envStr("PAYFIP_NUMCLI", ""),
     PLANNING_PERSONNEL_ENABLED: envBool("PLANNING_PERSONNEL_ENABLED", false),
     DOCUMENT_MAX_MB: envInt("DOCUMENT_MAX_MB", 10),
     TVA_TAUX: envFloat("TVA_TAUX", 0),

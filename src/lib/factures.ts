@@ -97,14 +97,19 @@ export function modeleFacture(f: {
 }
 
 /** Les mots du courriel : un avoir se rembourse, une facture se règle, une caution se restitue. */
-export function modalitesFacture(type: string, remboursement?: number | null): string {
+export function modalitesFacture(
+  type: string,
+  remboursement?: number | null,
+  /** Le paiement en ligne (PayFiP) est ouvert : une facture se règle aussi depuis le portail. */
+  enLigne = false,
+): string {
   if (type === "avoir" && remboursement === 0)
     return "cet avoir solde la facture annulée ; vous n'avez rien à régler.";
   if (type === "caution")
     return "règlement en régie, par chèque à l'ordre du Trésor public ou par virement (coordonnées sur le document joint). La caution vous est restituée après l'état des lieux de sortie, sous réserve de dégradations.";
   return type === "avoir"
     ? "ce montant vous sera remboursé par la régie ; vous n'avez rien à régler."
-    : "règlement en régie, par chèque à l'ordre du Trésor public ou par virement (coordonnées sur la facture).";
+    : `${enLigne ? "paiement en ligne par carte depuis votre espace, ou " : ""}règlement en régie, par chèque à l'ordre du Trésor public ou par virement (coordonnées sur la facture).`;
 }
 
 /**

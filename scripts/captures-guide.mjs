@@ -267,6 +267,14 @@ const CAPTURES = [
   { nom: "planning-presences", compte: "gestionnaire", url: "/planning/presences", hauteur: 1500 },
 
   // Campagnes
+  // Paiement en ligne (PayFiP activé, mode simulateur, une tentative jouée)
+  {
+    nom: "usager-payer-en-ligne",
+    compte: "particulier",
+    url: "/portail/mes-reservations/25",
+    selecteur: "#factures",
+  },
+  { nom: "paiements-en-ligne", compte: "gestionnaire", url: "/paiements/en-ligne", hauteur: 900 },
   { nom: "campagnes", compte: "gestionnaire", url: "/campagnes", hauteur: 1100 },
   { nom: "campagne", compte: "gestionnaire", url: "/campagnes/1", hauteur: 2600 },
   {
