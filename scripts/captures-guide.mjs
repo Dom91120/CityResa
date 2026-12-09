@@ -15,6 +15,8 @@
  * côté les écrans d'administration quand on n'a pas le mot de passe de l'administrateur).
  * Pour ajouter un écran : une ligne dans CAPTURES ci-dessous, puis la référencer dans le guide.
  */
+import { execSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,11 +48,14 @@ const COMPTES = {
   avalider: ["josette.nickels@exemple.fr"],
   service: ["lea.fontaine@exemple.fr"],
   twirling: ["sylvie.savignac@exemple.fr"],
+  // Créé le temps de la capture (scripts/compte-provisoire.ts), avec un mot de passe tiré au sort.
+  provisoire: ["julie.moreau@exemple.fr", `${randomBytes(9).toString("base64url")}a1`],
 };
 
 /**
  * Une capture : `compte` (null = visiteur), `url`, `hauteur` max de la page entière (px CSS),
  * `lien` (texte d'un lien de la page à suivre), `lienVers` (fragment de l'adresse d'un lien à suivre),
+ * `provisoire` (le compte, au mot de passe provisoire, est créé avant et retiré après),
  * `clic` (sélecteur cliqué avant la capture), `script` (code exécuté dans la page avant), `selecteur` (un élément seul), `fenetre`.
  */
 const CAPTURES = [
@@ -90,6 +95,13 @@ const CAPTURES = [
   // Accès
   { nom: "connexion", compte: null, url: "/connexion", hauteur: 900 },
   { nom: "inscription", compte: null, url: "/inscription", hauteur: 1500 },
+  {
+    nom: "premier-mot-de-passe",
+    compte: "provisoire",
+    provisoire: true,
+    url: "/premier-mot-de-passe",
+    hauteur: 900,
+  },
   { nom: "mot-de-passe-oublie", compte: null, url: "/mot-de-passe-oublie", hauteur: 900 },
 
   // Portail public
@@ -431,11 +443,21 @@ async function seConnecter(page, cle) {
   if (page.url().includes("/connexion")) throw new Error(`Connexion refusée pour ${email}.`);
 }
 
+/** Crée (ou retire) le compte au mot de passe provisoire, hors interface. */
+function compteProvisoire(arg) {
+  execSync(`pnpm tsx scripts/compte-provisoire.ts ${COMPTES.provisoire[0]} ${arg}`, {
+    cwd: racine,
+    stdio: "inherit",
+  });
+}
+
 const demandes = process.argv.slice(2);
 const liste = (
   demandes.length ? CAPTURES.filter((c) => demandes.includes(c.nom)) : CAPTURES
 ).filter((c) => !(process.env.GUIDE_SANS_ADMIN && c.compte === "admin"));
 mkdirSync(SORTIE, { recursive: true });
+const avecProvisoire = liste.some((c) => c.provisoire);
+if (avecProvisoire) compteProvisoire(COMPTES.provisoire[1]);
 
 const browser = await puppeteer.launch({ executablePath: cheminChrome(), headless: true });
 try {
@@ -534,4 +556,5 @@ try {
   }
 } finally {
   await browser.close();
+  if (avecProvisoire) compteProvisoire("--supprimer");
 }

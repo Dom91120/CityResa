@@ -310,6 +310,8 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 4. Cliquez sur **Créer le compte**.
 5. Un mot de passe provisoire s'affiche **une seule fois** dans le message de confirmation : transmettez-le à la personne par un moyen sûr. À sa première connexion, l'application lui demande de le remplacer par le sien avant d'ouvrir quoi que ce soit (écran « Choisir votre mot de passe »).
 
+![Première connexion : choisir son mot de passe](captures/premier-mot-de-passe.webp)
+
 *Retrouver un compte du back-office*
 1. Tapez un nom ou une adresse dans le champ de recherche ; passez sur l'onglet **Inactifs** pour un compte désactivé.
 2. Cliquez sur le nom pour ouvrir la fiche.
