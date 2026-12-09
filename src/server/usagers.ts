@@ -3,6 +3,7 @@
  * agent, profil tarifaire par défaut, validation.
  */
 import { emailValide } from "@/lib/forms-util";
+import { controlerSiret } from "@/lib/siret";
 import { poserMotDePasse } from "@/server/amorcage";
 import { auditRecord } from "@/server/audit";
 import { getSettings } from "@/server/config-store";
@@ -82,6 +83,8 @@ export async function creerCompteUsager(
       ? `${e.firstName.trim()} ${e.lastName.trim()}`
       : (e.orgName ?? "").trim();
   if (!nomOrg) throw new UserFacingError("Indiquez le nom de votre organisation.");
+  const siret = controlerSiret(type, type === "particulier" ? null : e.siret);
+  if (siret.erreur) throw new UserFacingError(siret.erreur);
   const profilId = await profilParDefaut(type, e.postalCode);
   const org = await prisma.organisation.create({
     data: {
@@ -92,7 +95,7 @@ export async function creerCompteUsager(
       city: e.city,
       email,
       phone: e.phone,
-      siret: e.siret,
+      siret: siret.siret,
       rna: e.rna,
       legalFirstName: e.legalFirstName?.trim().slice(0, 80) || null,
       legalLastName: e.legalLastName?.trim().slice(0, 80) || null,

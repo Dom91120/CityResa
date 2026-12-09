@@ -17,6 +17,7 @@ import {
   statutInitialFacture,
 } from "@/lib/factures";
 import { dateCourte, espaceEtSite, montant, plage } from "@/lib/libelles";
+import { formaterSiret } from "@/lib/siret";
 import { bandeauActe, documentActe, enteteActe, MARGES_ACTE, va } from "@/server/acte-pdf";
 import { auditRecord } from "@/server/audit";
 import { getSettings } from "@/server/config-store";
@@ -452,8 +453,8 @@ export async function pdfFacture(id: number): Promise<Buffer | null> {
 
 ${bandeauActe(1, "Les parties")}
 <table><thead><tr><th style="width:50%">Émetteur</th><th>${avoir ? "Bénéficiaire" : "Débiteur"}</th></tr></thead><tbody><tr>
-<td><strong>${p(cfg.COLLECTIVITE_NOM)}</strong>${cfg.COLLECTIVITE_ADRESSE ? `<br>${p(cfg.COLLECTIVITE_ADRESSE)}` : ""}</td>
-<td><span class="v"><strong>${p(debiteur)}</strong>${adresse ? `<br>${p(adresse)}` : ""}${contact?.email ? `<br>${p(contact.email)}` : ""}</span></td>
+<td><strong>${p(cfg.COLLECTIVITE_NOM)}</strong>${cfg.COLLECTIVITE_ADRESSE ? `<br>${p(cfg.COLLECTIVITE_ADRESSE)}` : ""}${cfg.COLLECTIVITE_SIRET ? `<br>SIRET : ${p(formaterSiret(cfg.COLLECTIVITE_SIRET))}` : ""}</td>
+<td><span class="v"><strong>${p(debiteur)}</strong>${adresse ? `<br>${p(adresse)}` : ""}${client?.siret ? `<br>SIRET : ${p(formaterSiret(client.siret))}` : ""}${contact?.email ? `<br>${p(contact.email)}` : ""}</span></td>
 </tr></tbody></table>
 
 ${bandeauActe(2, "Objet")}

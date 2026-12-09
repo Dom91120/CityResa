@@ -77,6 +77,7 @@ export const MANAGED = new Set<string>([
   "ANNULATION_BAREME",
   "ACOMPTE_PAR_TYPE",
   "COLLECTIVITE_TELEPHONE",
+  "COLLECTIVITE_SIRET",
   "COLLECTIVITE_SITE_WEB",
   "COLLECTIVITE_SIGNATAIRE",
   "COLLECTIVITE_SIGNATAIRE_QUALITE",
@@ -128,6 +129,8 @@ export type AppSettings = EnvOnly & {
   COLLECTIVITE_ADRESSE: string;
   COLLECTIVITE_EMAIL: string;
   COLLECTIVITE_TELEPHONE: string;
+  /** Le SIRET de la collectivité, porté par ses factures (« 219 200 201 00016 »). */
+  COLLECTIVITE_SIRET: string;
   COLLECTIVITE_SITE_WEB: string;
   /** Logo de la collectivité en URL de données (vide = pictogramme par défaut). */
   COLLECTIVITE_LOGO: string;
@@ -292,6 +295,7 @@ export function envDefaults(): AppSettings {
     ),
     COLLECTIVITE_EMAIL: envStr("COLLECTIVITE_EMAIL", "reservations@chatillon92.fr"),
     COLLECTIVITE_TELEPHONE: envStr("COLLECTIVITE_TELEPHONE", ""),
+    COLLECTIVITE_SIRET: envStr("COLLECTIVITE_SIRET", "219 200 201 00016"),
     COLLECTIVITE_SITE_WEB: envStr("COLLECTIVITE_SITE_WEB", "https://www.ville-chatillon.fr"),
     COLLECTIVITE_LOGO: envStr("COLLECTIVITE_LOGO", ""),
     COLLECTIVITE_SIGNATAIRE: envStr("COLLECTIVITE_SIGNATAIRE", ""),

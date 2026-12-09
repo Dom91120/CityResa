@@ -5,6 +5,7 @@
 import type { Referential } from "@/generated/prisma/client";
 import { ORGANISATION_TYPES } from "@/lib/constantes";
 import { champ, champOuNull, coche, idOuNull, parseDate } from "@/lib/forms-util";
+import { controlerSiret } from "@/lib/siret";
 import { lireEmailLibre, lireIdentite, motDePasseAleatoire } from "@/modules/utilisateurs/server";
 import { poserMotDePasse } from "@/server/amorcage";
 import { auditRecord } from "@/server/audit";
@@ -64,13 +65,15 @@ export function lireOrganisation(form: FormData): OrganisationEntree {
   if (!name && type !== "particulier")
     throw new UserFacingError("Indiquez le nom de l'organisation.");
   const borne = (n: string, max: number) => champOuNull(form, n)?.slice(0, max) ?? null;
+  const siret = controlerSiret(type, type === "particulier" ? null : champOuNull(form, "siret"));
+  if (siret.erreur) throw new UserFacingError(siret.erreur);
   return {
     type,
     name,
     address: borne("address", 200),
     postalCode: borne("postal_code", 10),
     city: borne("city", 80),
-    siret: borne("siret", 20),
+    siret: siret.siret,
     rna: borne("rna", 20),
     email: borne("email_org", 160)?.toLowerCase() ?? null,
     phone: borne("phone_org", 40),

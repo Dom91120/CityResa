@@ -1,5 +1,6 @@
 import { manquesSur, phraseManques } from "@/lib/dossier-usager";
 import { champ, champOuNull, coche, parseDate } from "@/lib/forms-util";
+import { controlerSiret } from "@/lib/siret";
 import { auditRecord } from "@/server/audit";
 import { prisma } from "@/server/db";
 import { requireUsager } from "@/server/guards";
@@ -37,6 +38,8 @@ export async function POST(req: Request) {
           "La date de l'AG de nomination ne peut pas être dans le futur.",
           "danger",
         );
+      const siret = controlerSiret(org.type, particulier ? null : champOuNull(form, "siret"));
+      if (siret.erreur) return redirigerAvecMessage(ICI, siret.erreur, "danger");
       const data = {
         name: nom,
         address: champOuNull(form, "address")?.slice(0, 200) ?? null,
@@ -52,7 +55,7 @@ export async function POST(req: Request) {
               legalLastName: champOuNull(form, "legal_last_name")?.slice(0, 80) ?? null,
               legalAppointedAt: org.type === "association" ? nommeLe : null,
               sportive: org.type === "association" ? coche(form, "sportive") : false,
-              siret: champOuNull(form, "siret")?.slice(0, 20) ?? null,
+              siret: siret.siret,
               rna:
                 org.type === "association"
                   ? (champOuNull(form, "rna")?.slice(0, 20) ?? null)

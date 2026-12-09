@@ -73,7 +73,12 @@ export default async function NouvelUsagerPage() {
             <Champ label="Adresse" name="address" pleine />
             <Champ label="Code postal" name="postal_code" attrs={{ inputMode: "numeric" }} />
             <Champ label="Ville" name="city" />
-            <Champ label="SIRET" name="siret" />
+            <Champ
+              label="SIRET"
+              name="siret"
+              attrs={{ inputMode: "numeric" }}
+              aide="14 chiffres. Obligatoire pour une entreprise : il figure sur ses factures."
+            />
             <Champ label="RNA (associations)" name="rna" placeholder="W…" />
             <Champ label="Site web" name="website" type="url" placeholder="https://" />
             <Champ

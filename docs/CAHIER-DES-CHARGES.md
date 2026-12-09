@@ -179,7 +179,8 @@ conditions. **Données exigées avant toute demande** (`src/lib/dossier-usager.t
 type : une association châtillonnaise doit avoir renseigné son nom, le prénom, nom, téléphone
 et e-mail du contact, l'adresse postale de son siège, le code postal, la ville, le prénom et
 le nom du président et la date de l'AG de nomination ; une entreprise sa raison sociale, son
-SIRET, son dirigeant et les mêmes coordonnées ; un particulier ses seules coordonnées. L'objet
+SIRET (contrôlé : 14 chiffres et clé, repris sur ses factures), son dirigeant et les mêmes
+coordonnées ; un particulier ses seules coordonnées. L'objet
 et le nombre de participants prévus sont exigés sur la demande elle-même. Le portail bloque le
 dépôt tant que le dossier est incomplet et renvoie vers « Mon organisation » ou « Mon compte ». Le
 **profil tarifaire** est déduit automatiquement du type et du code postal (commune / extérieur).

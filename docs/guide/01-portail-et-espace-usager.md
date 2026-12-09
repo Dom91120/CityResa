@@ -394,6 +394,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - Données exigées avant toute demande :
   - **association** : nom, adresse du siège, code postal, ville, président (prénom et nom), date de l'AG de nomination, ainsi que prénom, nom, téléphone et courriel du contact ;
   - **entreprise** : raison sociale, SIRET et dirigeant, en plus des mêmes coordonnées ;
+  - le **SIRET** est contrôlé à l'enregistrement (14 chiffres, clé juste), à l'inscription comme ici ; il est repris sur vos factures ;
   - **particulier** : ses coordonnées seulement.
 - Tant qu'il manque une donnée, un bandeau « Votre dossier est incomplet pour déposer une demande » la nomme.
 - Une pièce dont la date de validité approche ou est dépassée est signalée, et l'usager est relancé. Selon le réglage de la Ville, une pièce manquante ou expirée peut aussi bloquer le dépôt d'une demande.

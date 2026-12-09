@@ -1,4 +1,5 @@
 import { champ, emailValide } from "@/lib/forms-util";
+import { controlerSiret } from "@/lib/siret";
 import { lireOnglet, onglet } from "@/modules/parametres/server";
 import { auditRecord } from "@/server/audit";
 import { CONVENTION_TEXTE_DEFAUT, SECRET_KEYS, saveSettings } from "@/server/config-store";
@@ -24,6 +25,14 @@ export async function POST(req: Request) {
         maj.CONVENTION_TEXTE = CONVENTION_TEXTE_DEFAUT;
       if (o.cle === "apparence" && form.get("reinitialiser")) maj.UI_PRIMARY_COLOR = "";
       if (o.cle === "collectivite") {
+        const siret = controlerSiret("collectivite", champ(form, "COLLECTIVITE_SIRET"));
+        if (siret.erreur)
+          return redirigerAvecMessage(
+            retour,
+            `SIRET de la collectivité : ${siret.erreur}`,
+            "danger",
+          );
+        maj.COLLECTIVITE_SIRET = siret.siret ?? "";
         const fichier = form.get("logo");
         if (form.get("logo_supprimer")) maj.COLLECTIVITE_LOGO = "";
         else if (fichier instanceof File && fichier.size > 0) {

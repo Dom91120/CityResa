@@ -63,7 +63,13 @@ export default async function ModifierUsagerPage({ params }: { params: Promise<{
             <Champ label="Adresse" name="address" valeur={org.address} pleine />
             <Champ label="Code postal" name="postal_code" valeur={org.postalCode} />
             <Champ label="Ville" name="city" valeur={org.city} />
-            <Champ label="SIRET" name="siret" valeur={org.siret} />
+            <Champ
+              label="SIRET"
+              name="siret"
+              valeur={org.siret}
+              attrs={{ inputMode: "numeric" }}
+              aide="14 chiffres. Obligatoire pour une entreprise : il figure sur ses factures."
+            />
             <Champ label="RNA" name="rna" valeur={org.rna} />
             <Champ label="Site web" name="website" type="url" valeur={org.website} />
             <Champ label="Courriel" name="email_org" type="email" valeur={org.email} />

@@ -48,6 +48,13 @@ export function VoletCollectivite({ cfg }: { cfg: AppSettings }) {
         valeur={cfg.COLLECTIVITE_TELEPHONE}
       />
       <Champ
+        label="SIRET"
+        name="COLLECTIVITE_SIRET"
+        valeur={cfg.COLLECTIVITE_SIRET}
+        attrs={{ inputMode: "numeric" }}
+        aide="14 chiffres. Porté par les factures, sous le nom de la collectivité."
+      />
+      <Champ
         label="Site web"
         name="COLLECTIVITE_SITE_WEB"
         type="url"

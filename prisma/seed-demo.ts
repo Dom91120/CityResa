@@ -1421,7 +1421,7 @@ const ORGS: OrgSpec[] = [
     cle: "atelier",
     type: "entreprise",
     name: "Atelier Numérique SAS",
-    siret: "901 234 567 00012",
+    siret: "901 234 567 00013",
     address: "41 avenue de Paris",
     postalCode: "92320",
     city: "Châtillon",

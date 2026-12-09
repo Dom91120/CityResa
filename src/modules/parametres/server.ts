@@ -35,6 +35,7 @@ export const ONGLETS: Onglet[] = [
       "COLLECTIVITE_ADRESSE",
       "COLLECTIVITE_EMAIL",
       "COLLECTIVITE_TELEPHONE",
+      "COLLECTIVITE_SIRET",
       "COLLECTIVITE_SITE_WEB",
       "COLLECTIVITE_SIGNATAIRE",
       "COLLECTIVITE_SIGNATAIRE_QUALITE",
@@ -185,7 +186,7 @@ export function lireOnglet(form: FormData, o: Onglet): Record<string, string> {
       continue;
     }
     if (key === "PAYFIP_NUMCLI") {
-      maj[key] = v.replace(/s/g, "").slice(0, 6);
+      maj[key] = v.replace(/\D/g, "").slice(0, 6);
       continue;
     }
     if (key === "SOLDE_MOMENT") {
