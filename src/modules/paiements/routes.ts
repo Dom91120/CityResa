@@ -147,7 +147,9 @@ export async function renvoyer(user: CurrentUser, id: number, form: FormData): P
     await auditRecord("renvoi facture", f.numero, "paiements", user.email);
     return redirigerAvecMessage(
       retour,
-      `${f.type === "caution" ? "Caution" : "Facture"} ${f.numero} renvoyée à l'usager.`,
+      f.type === "avoir"
+        ? `Avoir ${f.numero} renvoyé à l'usager.`
+        : `${f.type === "caution" ? "Caution" : "Facture"} ${f.numero} renvoyée à l'usager.`,
       "success",
     );
   } catch (e) {

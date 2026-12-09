@@ -409,7 +409,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                           <a
                             href={lienApercu(
                               `${ici}/factures/${f.id}/pdf`,
-                              `${f.type === "caution" ? "Caution" : "Facture"} ${f.numero}`,
+                              `${f.type === "caution" ? "Caution" : f.type === "avoir" ? "Avoir" : "Facture"} ${f.numero}`,
                               ici,
                             )}
                             className="btn btn-sm btn-outline-secondary"
