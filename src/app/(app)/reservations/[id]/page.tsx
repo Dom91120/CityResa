@@ -17,6 +17,7 @@ import {
   SectionConvention,
   SectionDemandeur,
   SectionDocuments,
+  SectionEnvois,
   SectionEvenement,
   SectionFactures,
   SectionHistorique,
@@ -74,6 +75,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
     materiels,
     devis,
     service,
+    envois,
   ] = await Promise.all([
     prisma.message.findMany({
       where: { reservationId: id },
@@ -112,6 +114,8 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
       r.gratuit,
     ),
     features.personnel && user.canView("personnel") ? serviceDossier(r) : null,
+    // Les courriels et SMS partis pour ce dossier (traces gardées un an).
+    prisma.mailLog.findMany({ where: { reservationId: id }, orderBy: { sentAt: "desc" } }),
   ]);
   const circuit = features.processus ? await etatCircuit(r) : null;
 
@@ -284,6 +288,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
               peutFacturer={peutDecider && user.canEdit("paiements")}
             />
           ) : null}
+          <SectionEnvois envois={envois} />
           <SectionHistorique histories={histories} />
         </div>
       </div>

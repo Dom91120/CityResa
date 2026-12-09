@@ -10,7 +10,13 @@ import { FormDocument, ListeDocuments } from "@/components/documents";
 import { BoutonOuvrir, Lu, Lus, ModalAction, Section } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { Avatar, Chip, Frise, OuiNon, StatutFacture, TypeOrganisation } from "@/components/macros";
-import type { Option, Prisma, Referential, ReservationHistory } from "@/generated/prisma/client";
+import type {
+  MailLog,
+  Option,
+  Prisma,
+  Referential,
+  ReservationHistory,
+} from "@/generated/prisma/client";
 import type { FraisPrevus } from "@/lib/annulation";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { CAUTION_STATUS, cautionAttendue, lireStatutCaution } from "@/lib/caution";
@@ -22,6 +28,7 @@ import {
   type ReservationStatus,
   STATUTS_FERMES,
 } from "@/lib/constantes";
+import { canalEnvoi, nomModele, statutEnvoi } from "@/lib/courriels";
 import { decrireRecurrence, lireRecurrence } from "@/lib/creneaux";
 import { nomRepresentant } from "@/lib/dossier-usager";
 import {
@@ -54,6 +61,7 @@ import { contactDe } from "@/modules/reservations/requetes";
 import type { MaterielDispo } from "@/modules/reservations/saisie";
 import { libelleAvenant } from "@/server/avenant";
 import { type DocumentAvecCategorie, estImage } from "@/server/documents";
+import { EMAIL_TEMPLATE_SEEDS } from "@/server/email-templates";
 import type { FeatureFlags } from "@/server/features";
 import type { ServiceCreneau, ServiceDossier } from "@/server/personnel";
 import type { ReservationComplete } from "@/server/reservations";
@@ -2325,6 +2333,41 @@ export function SectionFactures({
           ) : null}
         </div>
       ) : null}
+    </Section>
+  );
+}
+
+/** Les courriels et SMS partis pour ce dossier : à qui, quand, avec quel modèle. */
+export function SectionEnvois({ envois }: { envois: MailLog[] }) {
+  return (
+    <Section titre="Courriels envoyés" icone="mail" nb={envois.length} ouverte={false}>
+      {envois.length ? (
+        <ul className="historique list-unstyled mb-0">
+          {envois.map((e) => {
+            const s = statutEnvoi(e.status);
+            return (
+              <li key={e.id}>
+                <span className="quand">{dateHeure(e.sentAt)}</span>
+                <span>
+                  <span style={{ color: "var(--strong)" }}>{e.subject}</span>{" "}
+                  {e.status === "sent" ? null : (
+                    <Chip teinte={s.teinte} titre={s.aide}>
+                      {s.label}
+                    </Chip>
+                  )}
+                  <span className="qui d-block">
+                    {canalEnvoi(e.channel)} à {e.recipient}
+                    {e.templateKey ? ` · ${nomModele(e.templateKey, EMAIL_TEMPLATE_SEEDS)}` : ""}
+                  </span>
+                  {e.error ? <span className="d-block small text-danger">{e.error}</span> : null}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="text-muted small mb-0">Aucun envoi pour ce dossier.</p>
+      )}
     </Section>
   );
 }

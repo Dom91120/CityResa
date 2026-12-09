@@ -79,6 +79,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
   - **Montants** : le détail ligne par ligne (créneau, options, matériel), le total HT, la TVA éventuelle, le total TTC, l'acompte et la caution, et le bouton **Recalculer** (voir 2.9).
   - **Documents** : les pièces du dossier et celles de l'organisation ; un formulaire pour déposer une pièce justificative, une attestation d'assurance ou un autre document ; le bouton **Régénérer la convention** une fois le dossier accepté.
   - **Convention & signature**, **Caution & états des lieux**, **Factures** : voir 2.6.
+  - **Courriels envoyés** : chaque courriel ou SMS parti pour ce dossier (date, objet, destinataire, modèle) ; une pastille signale un envoi **Simulé** (messagerie non configurée) ou **En erreur**. Les traces sont gardées un an.
   - **Historique** : chaque étape du dossier, horodatée, avec son auteur.
 
 **Règles à connaître**
@@ -495,7 +496,7 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 
 - Le barème se règle dans **Paramètres › Réservations**, par tranches « à moins de N jours du début : pourcentage du montant TTC ». Par exemple, 20 % à moins de 30 jours, 50 % à moins de 7 jours, 100 % à moins de 2 jours. Au-delà de la tranche la plus large, l'annulation est gratuite.
 - Les frais ne concernent que les dossiers acceptés, signés ou confirmés, non gratuits et d'un montant positif.
-- À l'annulation, les factures encore dues sont annulées, chacune par un avoir (chapitre 6.3), une caution non réglée est annulée, et une facture « Frais d'annulation » est émise ; l'usager est prévenu du montant.
+- À l'annulation, les factures encore dues sont annulées, chacune par un avoir envoyé à l'usager (chapitre 6.3), une caution non réglée est annulée, et une facture « Frais d'annulation » est émise ; l'usager est prévenu du montant.
 - Un acompte déjà réglé n'est pas déduit automatiquement des frais : faites un avoir à la main si nécessaire.
 - Tous les créneaux sont libérés et les inscrits de la liste d'attente sont prévenus.
 

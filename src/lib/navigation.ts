@@ -105,6 +105,7 @@ export const ADMINISTRATION: NavDomaine = {
       teinte: "violet",
     },
     { ...e("/modeles-courriel", "Modèles de courriel", "mail"), admin: true, teinte: "rose" },
+    { ...e("/courriels", "Courriels envoyés", "send"), admin: true, teinte: "rose" },
     { ...e("/audit", "Journal d'audit", "notebook-text"), admin: true, teinte: "lime" },
     { ...e("/taches", "Tâches planifiées", "calendar-clock"), admin: true, teinte: "emerald" },
     { ...e("/sauvegardes", "Sauvegardes", "database"), admin: true, teinte: "slate" },

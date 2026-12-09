@@ -8,7 +8,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 
 **Qui** — Uniquement les comptes au rôle **Administrateur**. Les autres agents ne voient pas cette rubrique et ne peuvent pas ouvrir ces pages. Les figures de ce chapitre ont été prises avec le compte « Admin CityRésa », administrateur.
 
-**Ce que l'on voit** — Sous la rubrique GÉNÉRAL, la rubrique **ADMINISTRATION** contient : **Paramètres**, **Comptes**, **Rôles & permissions**, **Processus et circuits** (chapitre 12), **Référentiels**, **Calendrier des saisons**, **Modèles de courriel**, **Journal d'audit**, **Tâches planifiées**, **Sauvegardes**.
+**Ce que l'on voit** — Sous la rubrique GÉNÉRAL, la rubrique **ADMINISTRATION** contient : **Paramètres**, **Comptes**, **Rôles & permissions**, **Processus et circuits** (chapitre 12), **Référentiels**, **Calendrier des saisons**, **Modèles de courriel**, **Courriels envoyés** (9.22), **Journal d'audit**, **Tâches planifiées**, **Sauvegardes**.
 
 **Comment faire**
 
@@ -653,3 +653,25 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 - La restauration d'une sauvegarde remplace toutes les données actuelles : elle est réalisée par le service informatique.
 
 > **Attention** — Une sauvegarde contient toutes les données personnelles des usagers. Ne la stockez pas sur un poste ou une clé non protégés.
+
+## 9.22 Les courriels envoyés
+
+**À quoi ça sert** — Retrouver la trace de chaque courriel ou SMS parti de l'application : à qui, quand, avec quel modèle, et s'il est bien parti. C'est la preuve d'envoi d'une facture, d'un avoir, d'une convention ou d'une relance.
+
+**Qui** — Administrateurs. Les agents voient les envois d'un dossier sur sa fiche (chapitre 2), section **Courriels envoyés**.
+
+![Courriels envoyés](captures/courriels.webp)
+*Figure — Le journal des envois : date, destinataire, objet, modèle, dossier et statut.*
+
+**Ce que l'on voit**
+
+- Le titre et le nombre d'envois, puis la recherche (destinataire, objet) et les filtres **Tous les statuts**, **Tous les modèles** et deux dates, puis **Filtrer**.
+- Le tableau : **Quand**, **Destinataire** (avec la mention « SMS » le cas échéant), **Objet**, **Modèle** (le nom du modèle de courriel, chapitre 9.17), **Dossier** (un lien vers la réservation concernée) et **Statut**.
+- Les statuts : **Envoyé** (remis au serveur de messagerie), **Simulé** (la messagerie n'est pas configurée : rien n'est parti, l'envoi est seulement journalisé) et **En erreur** (l'envoi a échoué ; le message d'erreur figure sous l'objet).
+
+**Règles à connaître**
+
+- Les traces sont gardées un an, puis supprimées par la tâche planifiée de nettoyage (chapitre 9.20).
+- Ni le texte du courriel ni ses pièces jointes ne sont conservés : le PDF d'une facture, d'un avoir ou d'une convention reste rangé dans les documents du dossier.
+- Seuls les envois liés à une réservation portent un lien **Dossier** ; ceux d'une facture libre, d'une subvention ou d'un compte se retrouvent par le destinataire ou l'objet.
+- « Envoyé » veut dire remis au serveur de messagerie de la collectivité, pas lu ni même reçu par le destinataire.

@@ -1036,16 +1036,13 @@ export async function changerStatut(
     await courrielUsager(maj, "reservation_refusee", { motif: opts.motif ?? "non précisé" });
   if (effectif === "annulee") {
     // Les factures encore dues tombent avec la réservation ; les frais font l'objet d'une facture propre.
-    // Une facture s'annule par un avoir (envoyé seulement s'il y a un remboursement à attendre :
-    // le courriel d'annulation dit déjà le reste) ; une caution non réglée, d'un changement de statut.
+    // Une facture s'annule par un avoir, toujours envoyé à l'usager : c'est la pièce qui en tient
+    // lieu ; une caution non réglée, d'un changement de statut.
     const { annulerFacture, annulerParAvoir } = await import("@/server/factures");
     for (const f of maj.factures.filter((x) => x.status === "a_payer")) {
       if (f.type === "caution") {
         if (!f.paiements.length) await annulerFacture(f.id, acteur.name);
-      } else
-        await annulerParAvoir(f.id, "Réservation annulée", acteur.name, {
-          silencieux: !f.paiements.length,
-        });
+      } else await annulerParAvoir(f.id, "Réservation annulée", acteur.name);
     }
     let texteFrais = "";
     if (frais) {
