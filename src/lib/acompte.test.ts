@@ -120,3 +120,17 @@ describe("dispenseDeCaution", () => {
     expect(dispenseDeCaution(versent, "sport", "particulier")).toBe(false);
   });
 });
+
+describe("cautionDemandee", () => {
+  it("un demandeur dispensé n'en verse jamais", async () => {
+    const { cautionDemandee } = await import("@/lib/acompte");
+    expect(cautionDemandee(true, false, true)).toBe(false);
+    expect(cautionDemandee(true, true, true)).toBe(false);
+  });
+  it("un créneau de campagne n'en porte que si la collectivité l'a réglé ainsi", async () => {
+    const { cautionDemandee } = await import("@/lib/acompte");
+    expect(cautionDemandee(false, true, false)).toBe(false);
+    expect(cautionDemandee(false, true, true)).toBe(true);
+    expect(cautionDemandee(false, false, false)).toBe(true);
+  });
+});

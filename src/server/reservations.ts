@@ -7,6 +7,7 @@
 import type { Prisma } from "@/generated/prisma/client";
 import {
   associationExoneree,
+  cautionDemandee,
   dispenseDeCaution,
   lireAcomptes,
   tauxAcompteDe,
@@ -226,6 +227,8 @@ export type DemandeEntree = {
   gratuitMotif?: string | null;
   /** Un agent peut passer outre délai et horizon. */
   ignorerDelai?: boolean;
+  /** Créneau de saison attribué par une campagne : sa caution suit le réglage des campagnes. */
+  deCampagne?: boolean;
   statutInitial?: ReservationStatus;
   /** Création en lot (campagne) : ni courriel ni notification, l'appelant prévient groupé. */
   sansCourriel?: boolean;
@@ -246,6 +249,8 @@ export async function deviser(
   options: { optionId: number; quantite: number }[],
   materiels: { materielId: number; quantite: number }[],
   gratuit = false,
+  /** Le dossier vient d'un vœu de campagne (créneau de saison). */
+  deCampagne = false,
 ): Promise<Devis> {
   const cfg = await getSettings();
   const [espace, tarifs, opts, mats] = await Promise.all([
@@ -266,13 +271,18 @@ export async function deviser(
     usager.type,
   );
   // La caution des associations se règle à part, par secteur, qu'elles paient ou non.
-  const cautionEspace = dispenseDeCaution(
-    { salle: cfg.ASSOCIATIONS_CAUTION_SALLE, sport: cfg.ASSOCIATIONS_CAUTION_SPORT },
-    espace.secteur,
-    usager.type,
+  // Un créneau de saison attribué par une campagne n'en porte une que si la Ville l'a réglé ainsi.
+  const cautionEspace = cautionDemandee(
+    dispenseDeCaution(
+      { salle: cfg.ASSOCIATIONS_CAUTION_SALLE, sport: cfg.ASSOCIATIONS_CAUTION_SPORT },
+      espace.secteur,
+      usager.type,
+    ),
+    deCampagne,
+    cfg.CAMPAGNES_CAUTION,
   )
-    ? 0
-    : espace.cautionAmount;
+    ? espace.cautionAmount
+    : 0;
   const devis = calculerDevis({
     tarifs,
     profilId: usager.profilId,
@@ -448,6 +458,7 @@ export async function creerReservation(
     e.options,
     e.materiels,
     e.gratuit ?? false,
+    e.deCampagne ?? false,
   );
   // Le demandeur est toujours l'usager : une saisie au back-office rattache le dossier au
   // premier compte actif de l'organisation (les courriels et la cloche lui parviennent),
@@ -1148,6 +1159,8 @@ export async function recalculerMontants(
     r.options.map((o) => ({ optionId: o.optionId, quantite: o.quantite })),
     r.materiels.map((m) => ({ materielId: m.materielId, quantite: m.quantite })),
     gratuit ?? r.gratuit,
+    // Un dossier né d'un vœu reste un créneau de campagne à chaque recalcul.
+    (await prisma.voeu.count({ where: { reservationId: id } })) > 0,
   );
   await prisma.reservation.update({
     where: { id },

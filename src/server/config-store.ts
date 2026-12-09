@@ -30,6 +30,7 @@ export const BOOL_KEYS = new Set([
   "ASSOCIATIONS_PAIENT_SPORT",
   "ASSOCIATIONS_CAUTION_SALLE",
   "ASSOCIATIONS_CAUTION_SPORT",
+  "CAMPAGNES_CAUTION",
   "PAIEMENT_AVANCE",
   "RAPPEL_J1",
   "PLANNING_HEBDO_ENABLED",
@@ -168,6 +169,8 @@ export type AppSettings = EnvOnly & {
   /** Les associations versent-elles la caution de l'espace sur le secteur Salles ? Sports ? */
   ASSOCIATIONS_CAUTION_SALLE: boolean;
   ASSOCIATIONS_CAUTION_SPORT: boolean;
+  /** Un créneau de saison attribué par une campagne porte-t-il la caution de l'espace ? */
+  CAMPAGNES_CAUTION: boolean;
   /** Les usagers paient d'avance : le taux général d'acompte vaut 100 % (un taux par type prime). */
   PAIEMENT_AVANCE: boolean;
   /** Quand part la facture de solde : « avant » (SOLDE_JOURS_AVANT jours avant l'événement) ou « terminee ». */
@@ -319,6 +322,7 @@ export function envDefaults(): AppSettings {
     ASSOCIATIONS_PAIENT_SPORT: envBool("ASSOCIATIONS_PAIENT_SPORT", true),
     ASSOCIATIONS_CAUTION_SALLE: envBool("ASSOCIATIONS_CAUTION_SALLE", false),
     ASSOCIATIONS_CAUTION_SPORT: envBool("ASSOCIATIONS_CAUTION_SPORT", true),
+    CAMPAGNES_CAUTION: envBool("CAMPAGNES_CAUTION", false),
     PAIEMENT_AVANCE: envBool("PAIEMENT_AVANCE", false),
     SOLDE_MOMENT: envStr("SOLDE_MOMENT", "avant"),
     SOLDE_JOURS_AVANT: envInt("SOLDE_JOURS_AVANT", 7),

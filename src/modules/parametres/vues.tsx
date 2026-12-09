@@ -483,6 +483,12 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
           </div>
         </fieldset>
         <Interrupteur
+          label="Caution sur les créneaux de campagne"
+          name="CAMPAGNES_CAUTION"
+          coche={cfg.CAMPAGNES_CAUTION}
+          aide="Désactivé : un créneau de saison attribué par une campagne ne porte pas la caution de l'espace. Activé : il la porte, sauf pour les demandeurs que le tableau ci-dessus en dispense."
+        />
+        <Interrupteur
           label="Rappel aux usagers 7 jours avant"
           name="RAPPEL_J7"
           coche={cfg.RAPPEL_J7}

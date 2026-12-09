@@ -4,7 +4,12 @@
  * avec seconde validation au-delà du seuil, courriels à l'usager. Règles pures dans src/lib/caution.ts.
  */
 import type { Prisma } from "@/generated/prisma/client";
-import { obstacleCloture, retenueAValider, verifierRetenue } from "@/lib/caution";
+import {
+  obstacleCloture,
+  retenueAValider,
+  statutPieceCaution,
+  verifierRetenue,
+} from "@/lib/caution";
 import { dateHeure, montant } from "@/lib/libelles";
 import { auditRecord } from "@/server/audit";
 import type { AppSettings } from "@/server/config-store";
@@ -124,9 +129,17 @@ export async function marquerCautionEncaissee(
   );
 }
 
-async function factureCautionRemboursee(r: ReservationComplete): Promise<void> {
+/**
+ * Clôt la pièce de caution selon ce qui revient à l'usager : « Remboursée » si tout lui est
+ * rendu, « Restituée en partie » après une retenue partielle, « Retenue » si rien ne lui revient.
+ */
+async function factureCautionRemboursee(r: ReservationComplete, retenu = 0): Promise<void> {
   const f = r.factures.find((x) => x.type === "caution" && x.status === "payee");
-  if (f) await prisma.facture.update({ where: { id: f.id }, data: { status: "remboursee" } });
+  if (f)
+    await prisma.facture.update({
+      where: { id: f.id },
+      data: { status: statutPieceCaution(r.caution, retenu) },
+    });
 }
 
 /** Restitue la caution en totalité, après l'état des lieux de sortie. */
@@ -240,7 +253,7 @@ export async function retenirCaution(
 async function notifierRetenue(reservationId: number, montantRetenu: number, motif: string) {
   const maj = await chargerReservation(reservationId);
   if (!maj) return;
-  await factureCautionRemboursee(maj);
+  await factureCautionRemboursee(maj, montantRetenu);
   const reste = Math.max(0, Math.round((maj.caution - montantRetenu) * 100) / 100);
   await courrielUsager(maj, "caution_retenue", {
     montant_caution: montant(maj.caution),

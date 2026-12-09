@@ -75,7 +75,12 @@ export function resteDe(f: {
   montantTtc: number;
   paiements: { montant: number }[];
 }) {
-  if (["annulee", "remboursee", "a_rembourser", "imputee"].includes(f.status)) return 0;
+  if (
+    ["annulee", "remboursee", "a_rembourser", "imputee", "restit_part", "retenue"].includes(
+      f.status,
+    )
+  )
+    return 0;
   return Math.max(0, Math.round((f.montantTtc - payeDe(f)) * 100) / 100);
 }
 

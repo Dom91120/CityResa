@@ -8,6 +8,7 @@ import { RE_YMD } from "@/lib/calendrier";
 import { DOCUMENT_PARENTS, DOCUMENTS_COMPTABLES } from "@/lib/constantes";
 import { parseYmdUtc } from "@/lib/date-utc";
 import { champ, coche, idOuNull, parseInt_ } from "@/lib/forms-util";
+import { peutInstruire } from "@/modules/subventions/server";
 import { auditRecord } from "@/server/audit";
 import { prisma } from "@/server/db";
 import {
@@ -46,6 +47,22 @@ async function usagerPossede(user: CurrentUser, kind: string, pid: number): Prom
   return false;
 }
 
+/**
+ * L'agent peut-il écrire sur les pièces de ce parent ? Le droit de la catégorie, et, pour une
+ * demande de subvention, celui d'instruire le dossier : un autre service le consulte seulement.
+ */
+async function agentPeutEcrire(
+  user: CurrentUser,
+  kind: string | null,
+  pid: number | null,
+  categorie: string,
+): Promise<boolean> {
+  if (!user.isAgent || !user.canEdit(categorie)) return false;
+  if (kind !== "subvention" || !pid) return true;
+  const s = await prisma.subvention.findUnique({ where: { id: pid }, select: { serviceId: true } });
+  return Boolean(s && peutInstruire(user, s));
+}
+
 function retourUsager(kind: string, pid: number): string {
   if (kind === "reservation") return `/portail/mes-reservations/${pid}`;
   if (kind === "subvention") return `/portail/mes-subventions/${pid}`;
@@ -59,7 +76,9 @@ export async function deposer(user: CurrentUser, form: FormData): Promise<Respon
   if (!(kind in DOCUMENT_PARENTS) || !pid) return new Response("Bad Request", { status: 400 });
   const [, categorie] = DOCUMENT_PARENTS[kind];
   const ou = suite(form, user.isAgent ? retour(kind, pid) : retourUsager(kind, pid));
-  const autorise = user.isAgent ? user.canEdit(categorie) : await usagerPossede(user, kind, pid);
+  const autorise = user.isAgent
+    ? await agentPeutEcrire(user, kind, pid, categorie)
+    : await usagerPossede(user, kind, pid);
   if (!autorise)
     return redirigerAvecMessage(
       ou,
@@ -113,7 +132,7 @@ export async function dater(user: CurrentUser, id: number, form: FormData): Prom
   const kind = parentKind(doc);
   const pid = parentId(doc);
   const ou = suite(form, kind && pid ? retour(kind, pid) : "/");
-  if (!user.isAgent || !user.canEdit(permissionCategoryOf(doc)))
+  if (!(await agentPeutEcrire(user, kind, pid, permissionCategoryOf(doc))))
     return redirigerAvecMessage(ou, "Vous n'avez pas les droits pour dater cette pièce.", "danger");
   const validUntil = lireValidite(form);
   await prisma.document.update({ where: { id }, data: { validUntil } });
@@ -140,7 +159,7 @@ export async function supprimer(user: CurrentUser, id: number, form: FormData): 
     kind && pid ? (user.isAgent ? retour(kind, pid) : retourUsager(kind, pid)) : "/",
   );
   const autorise = user.isAgent
-    ? user.canEdit(permissionCategoryOf(doc))
+    ? await agentPeutEcrire(user, kind, pid, permissionCategoryOf(doc))
     : Boolean(
         kind && pid && (await usagerPossede(user, kind, pid)) && doc.uploadedById === user.id,
       );

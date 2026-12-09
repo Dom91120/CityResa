@@ -373,6 +373,7 @@ export async function attribuerVoeu(
       userId: v.userId,
       source: "backoffice",
       ignorerDelai: true,
+      deCampagne: true,
       statutInitial: enabledIn(cfg, "signature") ? "acceptee" : "confirmee",
       sansCourriel: true,
     },
@@ -552,7 +553,8 @@ export async function notifierDecisions(
         attribues: texteAttribues,
         refuses: texteRefuses,
         suite,
-        lien: `${cfg.APP_BASE_URL}/portail/mes-voeux`,
+        // Les créneaux attribués sont devenus des réservations : le lien y mène.
+        lien: `${cfg.APP_BASE_URL}/portail/mes-reservations`,
       });
       // Portail coupé : l'organisation ne trouvera pas ses conventions en ligne, elles partent
       // donc par courriel, une par créneau attribué, à retourner signées.

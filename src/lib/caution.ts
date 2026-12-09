@@ -93,6 +93,18 @@ export function suitesASolder(r: {
   return suites;
 }
 
+/**
+ * Le statut de la pièce de caution une fois le dépôt soldé : « remboursee » si tout revient à
+ * l'usager, « restit_part » après une retenue partielle, « retenue » si rien ne lui revient.
+ */
+export function statutPieceCaution(
+  caution: number,
+  retenu: number,
+): "remboursee" | "restit_part" | "retenue" {
+  if (retenu <= 0.005) return "remboursee";
+  return retenu + 0.005 >= caution ? "retenue" : "restit_part";
+}
+
 /** Une retenue au-delà du seuil attend un second regard (seuil 0 = jamais). */
 export function retenueAValider(montantRetenu: number, seuil: number): boolean {
   return seuil > 0 && montantRetenu > seuil;

@@ -121,3 +121,12 @@ describe("cautionAttendue", () => {
     expect(cautionAttendue({ ...base, status: "terminee" })).toBe(false);
   });
 });
+
+describe("pièce de caution après le dépôt", () => {
+  it("dit ce qui est revenu à l'usager", async () => {
+    const { statutPieceCaution } = await import("@/lib/caution");
+    expect(statutPieceCaution(300, 0)).toBe("remboursee");
+    expect(statutPieceCaution(300, 120)).toBe("restit_part");
+    expect(statutPieceCaution(300, 300)).toBe("retenue");
+  });
+});

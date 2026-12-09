@@ -1565,7 +1565,7 @@ export function SectionMontants({
           {devis.acompte ? (
             <tr>
               <td className="text-muted">
-                {mentionAcompte(devis.ttc, devis.acompte, "dont acompte à la confirmation")}
+                {mentionAcompte(devis.ttc, devis.acompte, "dont acompte à la signature")}
               </td>
               <td className="text-end text-muted">{montant(devis.acompte)}</td>
             </tr>

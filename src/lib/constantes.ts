@@ -348,6 +348,9 @@ export const FACTURE_STATUS: Record<string, { label: string; teinte: string }> =
   // Un avoir : la collectivité doit la somme à l'usager.
   a_rembourser: { label: "À rembourser", teinte: "violet" },
   remboursee: { label: "Remboursée", teinte: "sky" },
+  // Une caution après retenue : rendue en partie, ou gardée en totalité.
+  restit_part: { label: "Restituée en partie", teinte: "sky" },
+  retenue: { label: "Retenue", teinte: "red" },
   // Un avoir qui annule une facture restée impayée : rien à rembourser.
   imputee: { label: "Sans remboursement", teinte: "slate" },
 };

@@ -103,6 +103,20 @@ export function dispenseDeCaution(
   return type === "service_interne" || associationSansCaution(versent, secteur, type);
 }
 
+/**
+ * La caution de l'espace est-elle demandée sur ce dossier ? Jamais à un demandeur dispensé ; sur
+ * un créneau de saison attribué par une campagne, seulement si la collectivité l'a réglé ainsi
+ * (ce réglage ne dispense de rien : il s'ajoute à celui du secteur).
+ */
+export function cautionDemandee(
+  dispense: boolean,
+  deCampagne: boolean,
+  cautionSurCampagnes: boolean,
+): boolean {
+  if (dispense) return false;
+  return !deCampagne || cautionSurCampagnes;
+}
+
 /** Les taux en clair, pour l'aide du réglage et la page d'aide. */
 export function decrireAcomptes(general: number, parType: AcomptesParType): string {
   const propres = Object.keys(ORGANISATION_TYPES)

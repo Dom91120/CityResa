@@ -437,9 +437,10 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
               documents={pieces}
               csrf={page.csrf}
               next={ici}
-              peutSupprimer={() => peutEditer}
+              // Les pièces se déposent et se retirent dans le service qui instruit le dossier.
+              peutSupprimer={() => decide}
             />
-            {page.features.documents && peutEditer ? (
+            {page.features.documents && decide ? (
               <div className="mt-3">
                 <FormDocument
                   parentKind="subvention"
