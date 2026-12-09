@@ -65,6 +65,8 @@ export function exemplesVariables(baseUrl: string, collectivite: string): Record
     auteur: "Service des salles",
     type_facture: "Facture de solde",
     numero_facture: "F260017",
+    pieces:
+      "<ul><li>Facture d'acompte <strong>F260017</strong> : 72 €, échéance 30/03/2026</li><li>Demande de caution <strong>C260004</strong> : 400 €, échéance 30/03/2026</li></ul>",
     montant: "240 €",
     echeance: "30/03/2026",
     modalites: "Virement ou paiement en régie à l'accueil de la mairie.",

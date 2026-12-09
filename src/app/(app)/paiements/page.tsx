@@ -77,7 +77,7 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
             Paiements <span className="page-count">{pg.total}</span>
           </h1>
           <p className="page-subtitle">
-            Factures d'acompte, de solde et de caution, suivi des règlements.
+            Factures d'acompte et de solde, cautions, suivi des règlements.
           </p>
         </div>
         <div className="page-actions">
@@ -128,7 +128,7 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                 value={fl.type}
                 options={Object.entries(FACTURE_TYPES)}
                 blank="Tous les types"
-                ariaLabel="Type de facture"
+                ariaLabel="Type de pièce"
               />
               <Filtre
                 name="periode"
@@ -257,7 +257,7 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                           <a
                             href={lienApercu(
                               `/paiements/${f.id}/pdf`,
-                              `Facture ${f.numero}`,
+                              `${f.type === "caution" ? "Caution" : "Facture"} ${f.numero}`,
                               urlAvec(page.pathname, page.search, {}),
                             )}
                             className="btn btn-ghost btn-icone btn-sm"
@@ -277,9 +277,9 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                               <button
                                 type="submit"
                                 className="btn btn-ghost btn-ghost-danger btn-icone btn-sm"
-                                title="Annuler la facture"
-                                aria-label="Annuler la facture"
-                                data-confirm={`Annuler la facture ${f.numero} ?`}
+                                title={`Annuler ${f.type === "caution" ? "la caution" : "la facture"}`}
+                                aria-label={`Annuler ${f.type === "caution" ? "la caution" : "la facture"}`}
+                                data-confirm={`Annuler ${f.type === "caution" ? "la caution" : "la facture"} ${f.numero} ?`}
                               >
                                 <Icone nom="ban" taille={14} />
                               </button>

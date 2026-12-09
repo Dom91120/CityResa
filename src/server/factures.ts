@@ -3,7 +3,14 @@
  */
 
 import { FACTURE_TYPES, PAIEMENT_MODES } from "@/lib/constantes";
-import { aRembourser, encaissable, modalitesFacture, nomFacture } from "@/lib/factures";
+import { resteAFacturer } from "@/lib/facturation";
+import {
+  aRembourser,
+  encaissable,
+  modalitesFacture,
+  nomFacture,
+  statutInitialFacture,
+} from "@/lib/factures";
 import { dateCourte, espaceEtSite, montant, plage } from "@/lib/libelles";
 import { bandeauActe, documentActe, enteteActe, MARGES_ACTE, va } from "@/server/acte-pdf";
 import { auditRecord } from "@/server/audit";
@@ -42,29 +49,42 @@ export async function chargerFacture(id: number) {
   });
 }
 
-/** Crée une facture pour un dossier (acompte, solde ou caution) et l'envoie à l'usager. */
+export type TypePiece =
+  | "acompte"
+  | "totale"
+  | "solde"
+  | "complement"
+  | "avoir"
+  | "caution"
+  | "frais";
+
+/**
+ * Crée une pièce pour un dossier (acompte, totalité, solde, complément, avoir, caution, frais)
+ * et, sauf `silencieux`, l'envoie à l'usager. Le solde, la totalité et le complément valent ce
+ * qu'il reste à facturer du dossier ; l'avoir, ce qui a été facturé en trop.
+ */
 export async function creerFacture(
   r: ReservationComplete,
-  type: "acompte" | "solde" | "caution" | "frais",
+  type: TypePiece,
   acteur: string,
   dueDays = 30,
   /** Montant TTC imposé (frais d'annulation). */
   montantForce?: number,
+  /** Sans courriel : l'appelant en envoie un seul pour plusieurs pièces. */
+  silencieux = false,
 ) {
   const cfg = await getSettings();
   let ttc: number;
   if (montantForce !== undefined) ttc = Math.round(montantForce * 100) / 100;
   else if (type === "acompte") ttc = r.acompte;
   else if (type === "caution") ttc = r.caution;
-  else {
-    const dejaAcompte = r.factures
-      .filter((f) => f.type === "acompte" && f.status !== "annulee")
-      .reduce((s, f) => s + f.montantTtc, 0);
-    ttc = Math.round((r.montantTtc - dejaAcompte) * 100) / 100;
-  }
-  if (ttc <= 0) throw new UserFacingError("Rien à facturer.");
+  else if (type === "avoir") ttc = -resteAFacturer(r);
+  else ttc = resteAFacturer(r);
+  if (ttc <= 0)
+    throw new UserFacingError(type === "avoir" ? "Rien à rembourser." : "Rien à facturer.");
   const taux = cfg.TVA_TAUX || 0;
-  const ht = type === "caution" ? ttc : Math.round((ttc / (1 + taux / 100)) * 100) / 100;
+  const horsTva = type === "caution" || type === "avoir";
+  const ht = horsTva ? ttc : Math.round((ttc / (1 + taux / 100)) * 100) / 100;
   const numero = await prochainNumero(type === "caution" ? "CAU" : "FAC");
   const f = await prisma.facture.create({
     data: {
@@ -74,16 +94,18 @@ export async function creerFacture(
       type,
       libelle: `${FACTURE_TYPES[type]} · ${r.espace.name} · ${plage(r.startAt, r.endAt)}`,
       montantHt: ht,
-      tva: type === "caution" ? 0 : Math.round((ttc - ht) * 100) / 100,
+      tva: horsTva ? 0 : Math.round((ttc - ht) * 100) / 100,
       montantTtc: ttc,
-      dueAt: new Date(Date.now() + dueDays * 86_400_000),
+      // Un avoir se rembourse : ni « À payer », ni échéance.
+      status: statutInitialFacture(type),
+      dueAt: type === "avoir" ? null : new Date(Date.now() + dueDays * 86_400_000),
       createdBy: acteur,
     },
   });
   await prisma.reservationHistory.create({
     data: {
       reservationId: r.id,
-      action: `${FACTURE_TYPES[type]} ${numero} émise`,
+      action: `${FACTURE_TYPES[type]} ${numero} ${type === "avoir" ? "émis" : "émise"}`,
       comment: montant(ttc),
       performedBy: acteur,
     },
@@ -106,13 +128,14 @@ export async function creerFacture(
   } catch (e) {
     console.error("[facture] PDF impossible :", e);
   }
-  await courrielUsager(r, "facture_emise", {
-    type_facture: nomFacture(type),
-    numero_facture: numero,
-    montant: montant(ttc),
-    echeance: f.dueAt ? dateCourte(f.dueAt) : "—",
-    modalites: modalitesFacture(type),
-  });
+  if (!silencieux)
+    await courrielUsager(r, type === "avoir" ? "avoir_emis" : "facture_emise", {
+      type_facture: nomFacture(type),
+      numero_facture: numero,
+      montant: montant(ttc),
+      echeance: f.dueAt ? dateCourte(f.dueAt) : "—",
+      modalites: modalitesFacture(type),
+    });
   return f;
 }
 
@@ -182,8 +205,8 @@ export async function enregistrerPaiement(
           montant(montantPaye),
           `/portail/mes-reservations/${r.id}`,
         );
-      // L'acompte réglé confirme un dossier signé.
-      if (soldee && f.type === "acompte" && r.status === "signee") {
+      // L'acompte réglé — ou la totalité, pour qui paie d'avance — confirme un dossier signé.
+      if (soldee && (f.type === "acompte" || f.type === "totale") && r.status === "signee") {
         const { changerStatut } = await import("@/server/reservations");
         await changerStatut(
           r.id,

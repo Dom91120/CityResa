@@ -61,6 +61,13 @@ export const auth = betterAuth({
       await envoyerReinitialisation(user.email, user.name || user.email, url);
     },
     resetPasswordTokenExpiresIn: 60 * 60,
+    // Un mot de passe choisi par le lien reçu n'est plus provisoire.
+    onPasswordReset: async ({ user }) => {
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { motDePasseProvisoire: false },
+      });
+    },
   },
 
   session: {

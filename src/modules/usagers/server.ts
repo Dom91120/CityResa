@@ -110,7 +110,7 @@ export async function ajouterMembre(
       organisationId,
     },
   });
-  await poserMotDePasse(u.id, motDePasse);
+  await poserMotDePasse(u.id, motDePasse, { provisoire: true });
   await auditRecord("ajout membre usager", `${email} · ${org.name}`, "usagers", acteur);
   const cfg = await getSettings();
   // Portail fermé : le compte ne sert pas encore, on n'annonce rien à l'usager.

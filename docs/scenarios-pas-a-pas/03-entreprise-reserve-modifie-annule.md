@@ -113,10 +113,23 @@ choisissez un jour ouvré, hors jours fériés.
     puis cliquez sur **Signer la convention**.
 
     ✔ **Résultat attendu** : le statut passe à **Signée**. L'option tombe : son échéance n'est
-    plus affichée. Une facture d'acompte figure dans la rubrique **Factures**.
+    plus affichée. La section **Factures & caution** reste vide : le dossier dépassant 1 000 €,
+    son circuit retient l'émission derrière le « Visa de la régie avant de facturer ».
+
+> **Vous êtes** Hélène Petit, agent (rôle Financier). Fenêtre du back-office, compte
+> `helene.petit@exemple.fr`.
+
+15 bis. Dans **Mes étapes**, sur la ligne du séminaire, cliquez sur **Visa accordé**.
+
+    ✔ **Résultat attendu** : l'étape passe « Visa accordé » ; Sophie est prévenue par la cloche.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, membre de la Communication). Fenêtre du
 > back-office, compte `sophie.martin@exemple.fr`.
+
+15 ter. Ouvrez le dossier du séminaire et cliquez sur **Facturer l'acompte**.
+
+    ✔ **Résultat attendu** : deux pièces sont émises ensemble, la facture d'acompte (F26…) et la
+    caution (C26…), envoyées à l'usager dans un seul courriel « Vos documents de paiement ».
 
 16. Dans la fenêtre du back-office, cliquez sur **Paiements** dans le menu de gauche, puis sur
     le numéro de la facture d'acompte du séminaire. Cliquez sur **Enregistrer un paiement**,
@@ -237,7 +250,7 @@ choisissez un jour ouvré, hors jours fériés.
 
     ✔ **Résultat attendu** : le terminal annonce « 1 option(s) libérée(s) ». Le dossier est
     annulé d'office, par « système », avec le motif « Option expirée le … sans confirmation »,
-    et sans frais : la section **Factures** est vide. Un courriel simulé prévient l'usager.
+    et sans frais : la section **Factures & caution** est vide. Un courriel simulé prévient l'usager.
 
 ## Ce qu'il faut retenir
 

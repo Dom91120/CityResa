@@ -176,10 +176,13 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 }
 /* Chaque icône a sa couleur (--ico, posée par l'entrée de menu), même sur le lien actif. */
 .sidebar-link .lucide { width: 18px; height: 18px; color: var(--ico, var(--muted)); }
+/* Poppins pose ses lettres un peu au-dessus du milieu de la ligne : le libellé et le chiffre
+   de la pastille descendent d'un pixel pour s'aligner sur l'icône. */
+.sidebar-link > span:not([class]), .sidebar-link > span[class=""] { padding-top: 1px; }
 .sidebar-link:hover { background: var(--inset); color: var(--strong); }
 .sidebar-link.active { background: var(--primary-soft); color: var(--primary); }
 .sidebar-link.active .lucide { color: var(--ico, var(--primary)); }
-.sidebar-link .nb { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--primary); color: #fff; font-size: 0.7rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.sidebar-link .nb { margin-left: auto; min-width: 20px; height: 20px; padding: 1px 6px 0; border-radius: var(--radius-pill); background: var(--primary); color: #fff; font-size: 0.7rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
 /* L'icône d'alerte de « Tableau de bord » : présente dès qu'une alerte rouge attend, sans chiffre. */
 .sidebar-link .alerte-menu { margin-left: auto; display: inline-flex; align-items: center; }
 .sidebar-link .alerte-menu .lucide,

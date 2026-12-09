@@ -4,6 +4,7 @@
 import { CAUTIONS_DETENUES, FACTURES_EN_ATTENTE } from "@/lib/caution";
 import { DOCUMENT_KINDS, STATUTS_FERMES } from "@/lib/constantes";
 import { lireNiveaux, niveauEffectif } from "@/lib/droits";
+import { soldeNonFacture } from "@/lib/facturation";
 import { dateCourte, dateHeure, montant } from "@/lib/libelles";
 import { STATUTS_OPTION, trierOptions } from "@/lib/options";
 import { addParisDays, parisMidnight, todayParisISO } from "@/lib/paris-time";
@@ -157,6 +158,16 @@ async function terminer(): Promise<Resultat> {
   return { ok: true, message: `${passees.length} réservation(s) terminée(s)` };
 }
 
+/** Le solde des dossiers confirmés dont l'événement approche (réglage « avant l'événement »). */
+async function soldes(): Promise<Resultat> {
+  const { emettreSoldesDus } = await import("@/server/facturation");
+  const { emis, vus } = await emettreSoldesDus();
+  return {
+    ok: true,
+    message: `${emis} facture(s) de solde émise(s)${vus > emis ? ` ; ${vus - emis} retenue(s) (visa du circuit ou rien à facturer)` : ""}`,
+  };
+}
+
 /**
  * Un dossier soldé : ni facture à payer, ni avoir à rembourser, ni caution encore détenue (la règle
  * de `suitesASolder`, dite en requête). L'archivage automatique n'emporte que ceux-là.
@@ -169,13 +180,33 @@ const SOLDE = {
 async function archiver(): Promise<Resultat> {
   const cfg = await getSettings();
   const seuil = new Date(Date.now() - (cfg.ARCHIVAGE_AUTO_JOURS || 30) * 86_400_000);
-  const r = await prisma.reservation.updateMany({
+  // Un dossier terminé dont le solde n'a jamais été facturé n'est pas soldé : cela ne se dit pas
+  // en requête, les candidats sont donc relus un à un.
+  const candidats = await prisma.reservation.findMany({
     where: {
       status: { in: ["terminee", "refusee", "annulee"] },
       updatedAt: { lt: seuil },
       archivedAt: null,
       ...SOLDE,
     },
+    select: {
+      id: true,
+      status: true,
+      montantTtc: true,
+      acompte: true,
+      caution: true,
+      cautionStatus: true,
+      gratuit: true,
+      factures: { select: { type: true, status: true, montantTtc: true } },
+    },
+  });
+  const paiements = cfg.PAIEMENTS_ENABLED;
+  const sansSolde = candidats.filter(
+    (c) => paiements && c.status === "terminee" && soldeNonFacture(c),
+  );
+  const exclus = new Set(sansSolde.map((c) => c.id));
+  const r = await prisma.reservation.updateMany({
+    where: { id: { in: candidats.filter((c) => !exclus.has(c.id)).map((c) => c.id) } },
     data: { status: "archivee", archivedAt: new Date() },
   });
   // Les dossiers que seul un reste à solder retient : dits dans le compte rendu de la tâche.
@@ -189,7 +220,7 @@ async function archiver(): Promise<Resultat> {
   });
   return {
     ok: true,
-    message: `${r.count} dossier(s) archivé(s)${retenus ? ` ; ${retenus} en attente (facture, avoir ou caution à solder)` : ""}`,
+    message: `${r.count} dossier(s) archivé(s)${retenus + sansSolde.length ? ` ; ${retenus + sansSolde.length} en attente (solde à facturer, facture, avoir ou caution à solder)` : ""}`,
   };
 }
 
@@ -436,6 +467,7 @@ export const TACHES: Record<string, () => Promise<Resultat>> = {
   purge_notifications: purgeNotifications,
   rgpd: rgpd,
   terminer_reservations: terminer,
+  solde: soldes,
   rappels_usagers: rappels,
   relances_signature: relancesSignature,
   relances_paiement: relancesPaiement,

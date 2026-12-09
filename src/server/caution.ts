@@ -104,9 +104,16 @@ export async function marquerCautionEncaissee(
   if (r.caution <= 0) throw new UserFacingError("Ce dossier n'a pas de caution.");
   if (!["aucune", "attendue"].includes(r.cautionStatus))
     throw new UserFacingError("La caution est déjà encaissée.");
+  const recue = new Date();
   await prisma.reservation.update({
     where: { id: r.id },
-    data: { cautionStatus: "encaissee", cautionEncaisseeAt: new Date() },
+    data: { cautionStatus: "encaissee", cautionEncaisseeAt: recue },
+  });
+  // La pièce émise d'office n'attend plus de règlement : le constat de l'agent la solde, sans
+  // quoi elle resterait « À payer » (relances, archivage retenu, restitution sans effet sur elle).
+  await prisma.facture.updateMany({
+    where: { reservationId: r.id, type: "caution", status: "a_payer" },
+    data: { status: "payee", paidAt: recue },
   });
   await historiser(r.id, "Caution encaissée", montant(r.caution), acteur.name);
   await auditRecord(

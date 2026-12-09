@@ -7,6 +7,7 @@
 import { usagerDevis } from "@/lib/acompte";
 import { ORGANISATION_TYPES, TARIF_UNITES } from "@/lib/constantes";
 import { nomRepresentant, qualiteRepresentant } from "@/lib/dossier-usager";
+import { mentionAcompte } from "@/lib/facturation";
 import { dateCourte, dateHeure, montant, plage } from "@/lib/libelles";
 import { lignesSignataire, signataireEnLigne } from "@/lib/services";
 import {
@@ -113,7 +114,7 @@ ${devis.lignes.length ? "" : `<tr><td colspan="4" class="i">Aucune redevance.</t
 <tr><td colspan="3" class="num">Total HT</td><td class="num">${va(montant(devis.ht))}</td></tr>
 ${devis.tva ? `<tr><td colspan="3" class="num">TVA (${cfg.TVA_TAUX} %)</td><td class="num">${va(montant(devis.tva))}</td></tr>` : ""}
 <tr class="total"><td colspan="3" class="num">Total TTC</td><td class="num">${va(montant(devis.ttc))}</td></tr>
-${devis.acompte ? `<tr><td colspan="3" class="num">dont acompte à la confirmation</td><td class="num">${va(montant(devis.acompte))}</td></tr>` : ""}
+${devis.acompte ? `<tr><td colspan="3" class="num">${mentionAcompte(devis.ttc, devis.acompte, "dont acompte à la confirmation")}</td><td class="num">${va(montant(devis.acompte))}</td></tr>` : ""}
 ${devis.caution ? `<tr><td colspan="3" class="num">Caution (restituée après état des lieux)</td><td class="num">${va(montant(devis.caution))}</td></tr>` : ""}
 </tbody></table>
 ${grille.length ? `<p class="petit">Grille appliquée${r.organisation?.profil ? ` (${p(r.organisation.profil.label)})` : ""} : ${grille.map((t) => `${TARIF_UNITES[t.unite] ?? t.unite} ${montant(t.montant)}`).join(" · ")}</p>` : ""}

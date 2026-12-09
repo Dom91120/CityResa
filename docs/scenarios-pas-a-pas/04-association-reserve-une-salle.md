@@ -38,8 +38,9 @@ sont données en relatif : choisissez un jour hors jours fériés.
    et activez **Événement ouvert au public**.
 
    ✔ **Résultat attendu** : l'en-tête de la page annonce la salle « Gratuit ». Le **Devis
-   estimatif** affiche « Créneau · journée 0 € » et « Total 0 € » : le tarif du profil est nul.
-   Aucun acompte n'est annoncé ; seule la caution (600 €) est rappelée.
+   estimatif** affiche « Aucune redevance » et « Total Gratuit » : le tarif du profil est nul.
+   Aucun acompte n'est annoncé, ni aucune caution : sur le secteur Salles, les associations
+   n'en versent pas (Paramètres › Réservations).
 
 4. Dans **4. Récapitulatif**, cochez **J'ai lu et j'accepte le règlement et les conditions de
    réservation**, puis cliquez sur **Envoyer ma demande**.
@@ -58,7 +59,7 @@ sont données en relatif : choisissez un jour hors jours fériés.
    la carte de décision.
 
    ✔ **Résultat attendu** : dans **Montants**, les lignes sont à zéro et le total affiche
-   « Gratuit » ; la caution (600 €) reste due. Dans **Demandeur**, le profil est « Association de la commune ». La carte
+   « Gratuit », sans caution. Dans **Demandeur**, le profil est « Association de la commune ». La carte
    **Circuit** indique « Dossier confié à Vie associative ».
 
 7. Cliquez sur **Approuver**. Dans le panneau qui s'ouvre, ne changez rien, puis cliquez sur
@@ -88,8 +89,8 @@ sont données en relatif : choisissez un jour hors jours fériés.
 10. Dans la fenêtre du back-office, rechargez la fiche du dossier du gala et dépliez la section
     **Factures**.
 
-    ✔ **Résultat attendu** : la section est vide (0 facture). Ni acompte ni solde à facturer :
-    le seul bouton proposé est **Émettre la caution (600 €)**.
+    ✔ **Résultat attendu** : la section est vide. Ni acompte ni solde, la mise à disposition
+    est gratuite ; ni caution, les associations n'en versant pas sur le secteur Salles.
 
 11. Dans le menu de gauche, cliquez sur **Valorisation**. Vérifiez que l'**Exercice** affiché
     est celui de l'année du gala (changez-le au besoin). Sur la ligne **Around dance**, cliquez
@@ -225,8 +226,8 @@ sont données en relatif : choisissez un jour hors jours fériés.
 
     ✔ **Résultat attendu** : le devis est **gratuit**, malgré le tarif « Association
     extérieure » de 150 € la journée : le jeu de démonstration ne fait pas payer les
-    associations sur le secteur Salles (Paramètres › Réservations). La caution reste due ; sur
-    un équipement sportif, la grille s'applique. Vous pouvez quitter le formulaire avec **Annuler**,
+    associations sur le secteur Salles (Paramètres › Réservations, tableau « Associations, par secteur »). Aucune caution ne
+    lui est demandée non plus ; sur un équipement sportif, la grille s'applique. Vous pouvez quitter le formulaire avec **Annuler**,
     sans envoyer la demande.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, responsable de la Vie associative).

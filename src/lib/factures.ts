@@ -26,8 +26,11 @@ export function nomFacture(type: string): string {
       return "facture d'acompte";
     case "solde":
       return "facture de solde";
+    case "complement":
+      return "facture complémentaire";
     case "caution":
-      return "facture de caution";
+      // Un dépôt de garantie n'est pas une facture.
+      return "demande de caution";
     case "frais":
       return "facture de frais d'annulation";
     case "avoir":
@@ -39,16 +42,17 @@ export function nomFacture(type: string): string {
 
 /**
  * Le modèle de courriel d'une facture : celui des réservations quand elle tient à un dossier ;
- * hors dossier, un avoir et une facture libre ont chacun le leur (rien à régler pour l'un, pas
- * de réservation à citer pour l'autre).
+ * un avoir a le sien (rien à régler), une facture libre aussi (pas de réservation à citer).
  */
 export function modeleFacture(f: { type: string; reservationId: number | null }): string {
-  if (f.reservationId) return "facture_emise";
-  return f.type === "avoir" ? "avoir_emis" : "facture_libre";
+  if (f.type === "avoir") return "avoir_emis";
+  return f.reservationId ? "facture_emise" : "facture_libre";
 }
 
-/** Les mots du courriel et du PDF : un avoir se rembourse, une facture se règle. */
+/** Les mots du courriel : un avoir se rembourse, une facture se règle, une caution se restitue. */
 export function modalitesFacture(type: string): string {
+  if (type === "caution")
+    return "règlement en régie, par chèque à l'ordre du Trésor public ou par virement (coordonnées sur le document joint). La caution vous est restituée après l'état des lieux de sortie, sous réserve de dégradations.";
   return type === "avoir"
     ? "ce montant vous sera remboursé par la régie ; vous n'avez rien à régler."
     : "règlement en régie, par chèque à l'ordre du Trésor public ou par virement (coordonnées sur la facture).";

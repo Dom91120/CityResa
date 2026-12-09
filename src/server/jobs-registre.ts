@@ -33,6 +33,13 @@ export const TACHES: Tache[] = [
   },
   { id: "terminer_reservations", label: "Clôture des réservations passées", intervalleMinutes: 60 },
   {
+    id: "solde",
+    label: "Factures de solde avant l'événement",
+    heure: 6,
+    minute: 30,
+    actif: (c) => Boolean(c.PAIEMENTS_ENABLED) && c.SOLDE_MOMENT !== "terminee",
+  },
+  {
     id: "rappels_usagers",
     label: "Rappels J-7 / J-1 aux usagers",
     heure: 7,

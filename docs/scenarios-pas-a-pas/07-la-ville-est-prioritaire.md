@@ -34,7 +34,7 @@ courriels et les codes de signature y sont simulés.
    **Nombre de participants prévus**.
 
    ✔ **Résultat attendu** : le demandeur porte le profil « Service de la collectivité » et le
-   devis est **gratuit** (total 0 € ; seule la caution de l'espace reste indiquée).
+   devis est **gratuit** (total 0 €), sans caution : un service de la Ville n'en verse pas.
 
 4. Cochez **J'ai lu et j'accepte le règlement et les conditions de réservation**, puis cliquez
    sur **Envoyer ma demande**.
@@ -61,7 +61,7 @@ courriels et les codes de signature y sont simulés.
    complet**. Cochez **J'ai lu la convention et j'en accepte les termes**, puis cliquez sur
    **Signer la convention**.
 
-   ✔ **Résultat attendu** : le dossier est **Confirmée**, sans facture.
+   ✔ **Résultat attendu** : le dossier est **Confirmée**, sans facture ni caution.
 
 8. En haut à droite, cliquez sur le prénom **Léa**, puis sur **Déconnexion**.
 

@@ -78,6 +78,31 @@ export function associationExoneree(
   return type === "association" && paient[secteur] === false;
 }
 
+/**
+ * Les associations sont-elles dispensées de caution sur ce secteur ? `versent` : le réglage par
+ * secteur (« Les associations versent la caution ») ; un secteur absent la verse. Indépendant de
+ * la redevance : une association peut payer sans caution, ou ne rien payer et verser la caution.
+ */
+export function associationSansCaution(
+  versent: Record<string, boolean>,
+  secteur: string,
+  type: string | null,
+): boolean {
+  return type === "association" && versent[secteur] === false;
+}
+
+/**
+ * Ce demandeur est-il dispensé de la caution de l'espace ? Un service de la collectivité ne se
+ * verse pas de caution à elle-même ; une association suit le réglage de son secteur.
+ */
+export function dispenseDeCaution(
+  versent: Record<string, boolean>,
+  secteur: string,
+  type: string | null,
+): boolean {
+  return type === "service_interne" || associationSansCaution(versent, secteur, type);
+}
+
 /** Les taux en clair, pour l'aide du réglage et la page d'aide. */
 export function decrireAcomptes(general: number, parType: AcomptesParType): string {
   const propres = Object.keys(ORGANISATION_TYPES)

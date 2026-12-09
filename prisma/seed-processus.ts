@@ -129,7 +129,7 @@ async function creerEtapeDemo(): Promise<number> {
  */
 const ETAPES_PASSEES = [
   {
-    numero: "R260027",
+    titre: "Entraînement physique sur terrain",
     cle: "visa-gratuite",
     decision: "Acceptée",
     debut: 0.25,
@@ -138,7 +138,7 @@ const ETAPES_PASSEES = [
     contexte: "Gratuité demandée : créneau d'entraînement d'une association de la commune",
   },
   {
-    numero: "R260037",
+    titre: "Soirée dansante privée",
     cle: "visa-refus",
     decision: "Refusée",
     debut: 0.25,
@@ -147,7 +147,7 @@ const ETAPES_PASSEES = [
     contexte: "Refus envisagé : salle déjà promise ce jour-là",
   },
   {
-    numero: "R260039",
+    titre: "Formation interne",
     cle: "visa-refus",
     decision: "Refusée",
     debut: 0.08,
@@ -162,8 +162,10 @@ async function creerEtapesPasseesDemo(): Promise<number> {
   const ref = await referentiel();
   let n = 0;
   for (const x of ETAPES_PASSEES) {
-    const r = await prisma.reservation.findUnique({
-      where: { numero: x.numero },
+    // Par l'objet du dossier : un numéro se décale dès qu'un dossier s'ajoute au jeu.
+    const r = await prisma.reservation.findFirst({
+      where: { title: x.titre },
+      orderBy: { id: "asc" },
       include: { circuitVersion: true, histories: { orderBy: { performedAt: "asc" } } },
     });
     const repondant = await prisma.user.findUnique({ where: { email: x.repond } });

@@ -631,7 +631,7 @@ export default async function UsagerPage({ params }: { params: Promise<{ id: str
           csrf={csrf}
           bouton="Créer le compte"
           icone="user-plus"
-          aide="Un compte usager rattaché à cette organisation. Un mot de passe provisoire sera généré et affiché une seule fois ; la personne recevra aussi le courriel de bienvenue."
+          aide="Un compte usager rattaché à cette organisation. Un mot de passe provisoire sera généré et affiché une seule fois, à remplacer à la première connexion ; la personne recevra aussi le courriel de bienvenue."
         >
           <Grille colonnes={2}>
             <Champ label="Prénom" name="first_name" id="m-first" requis />

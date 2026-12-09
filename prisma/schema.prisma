@@ -43,25 +43,28 @@ model User {
 
   // ── Rôle et nature ──
   /// 'agent' (collectivité : back-office) ou 'usager' (portail : demandeur).
-  kind                String        @default("usager") @db.VarChar(10)
+  kind                 String        @default("usager") @db.VarChar(10)
   /// Nom du rôle (table role) : admin, gestionnaire, lecteur, elu, usager.
-  role                String        @default("usager") @db.VarChar(30)
+  role                 String        @default("usager") @db.VarChar(30)
   /// Droits propres à ce compte, par dérogation à son rôle : {catégorie: niveau 0-3} pour les
   /// seules catégories qui diffèrent. Null ou vide : le compte a les droits de son rôle.
-  permissions         Json?
+  permissions          Json?
   /// Secteur d'un agent (salle | sport) ; null = transversal. Un agent d'un secteur ne se
   /// rattache qu'aux espaces de ce secteur, et sans rattachement son périmètre est son secteur.
-  secteur             String?       @db.VarChar(8)
-  organisationId      Int?          @map("organisation_id")
-  organisation        Organisation? @relation(fields: [organisationId], references: [id])
+  secteur              String?       @db.VarChar(8)
+  organisationId       Int?          @map("organisation_id")
+  organisation         Organisation? @relation(fields: [organisationId], references: [id])
   /// Un usager peut être désactivé (compte fermé) sans perdre son historique.
-  isActive            Boolean       @default(true) @map("is_active")
-  lastLoginAt         DateTime?     @map("last_login_at") @db.Timestamptz
-  acceptedCguAt       DateTime?     @map("accepted_cgu_at") @db.Timestamptz
+  isActive             Boolean       @default(true) @map("is_active")
+  lastLoginAt          DateTime?     @map("last_login_at") @db.Timestamptz
+  acceptedCguAt        DateTime?     @map("accepted_cgu_at") @db.Timestamptz
+  /// Le mot de passe a été généré par la collectivité (création du compte par un agent) : la
+  /// personne doit en choisir un à sa première connexion, avant d'accéder à quoi que ce soit.
+  motDePasseProvisoire Boolean       @default(false) @map("mot_de_passe_provisoire")
   /// RGPD : courriel de préavis envoyé (compte inactif), remis à zéro à la connexion.
-  inactivitePreavisAt DateTime?     @map("inactivite_preavis_at") @db.Timestamptz
+  inactivitePreavisAt  DateTime?     @map("inactivite_preavis_at") @db.Timestamptz
   /// RGPD : identité effacée (compte inactif ou suppression demandée) ; le compte reste pour l’historique.
-  anonymiseAt         DateTime?     @map("anonymise_at") @db.Timestamptz
+  anonymiseAt          DateTime?     @map("anonymise_at") @db.Timestamptz
 
   // ── Second facteur (plugin twoFactor) ──
   twoFactorEnabled Boolean   @default(false) @map("two_factor_enabled")
@@ -651,38 +654,38 @@ model PeriodeCalendrier {
 // ============================================================
 
 model Organisation {
-  id               Int          @id @default(autoincrement())
+  id                Int          @id @default(autoincrement())
   /// association | entreprise | particulier | service_interne | collectivite | autre
-  type             String       @default("association") @db.VarChar(20)
-  name             String       @db.VarChar(160)
-  siret            String?      @db.VarChar(20)
-  rna              String?      @db.VarChar(20)
-  address          String?      @db.VarChar(200)
-  postalCode       String?      @map("postal_code") @db.VarChar(10)
-  city             String?      @db.VarChar(80)
-  email            String?      @db.VarChar(160)
-  phone            String?      @db.VarChar(40)
-  website          String?      @db.VarChar(200)
+  type              String       @default("association") @db.VarChar(20)
+  name              String       @db.VarChar(160)
+  siret             String?      @db.VarChar(20)
+  rna               String?      @db.VarChar(20)
+  address           String?      @db.VarChar(200)
+  postalCode        String?      @map("postal_code") @db.VarChar(10)
+  city              String?      @db.VarChar(80)
+  email             String?      @db.VarChar(160)
+  phone             String?      @db.VarChar(40)
+  website           String?      @db.VarChar(200)
   /// Représentant légal : président(e) d'une association, dirigeant(e) d'une entreprise.
-  legalFirstName   String?      @map("legal_first_name") @db.VarChar(80)
-  legalLastName    String?      @map("legal_last_name") @db.VarChar(80)
+  legalFirstName    String?      @map("legal_first_name") @db.VarChar(80)
+  legalLastName     String?      @map("legal_last_name") @db.VarChar(80)
   /// Associations : date de l'assemblée générale ayant nommé le représentant.
-  legalAppointedAt DateTime?    @map("legal_appointed_at") @db.Date
-  profilId         Int?         @map("profil_id")
-  profil           Referential? @relation(fields: [profilId], references: [id])
-  notes            String?
+  legalAppointedAt  DateTime?    @map("legal_appointed_at") @db.Date
+  profilId          Int?         @map("profil_id")
+  profil            Referential? @relation(fields: [profilId], references: [id])
+  notes             String?
   /// Compte validé par la collectivité (accès aux tarifs et espaces réservés).
-  validatedAt      DateTime?    @map("validated_at") @db.Timestamptz
-  isActive         Boolean      @default(true) @map("is_active")
+  validatedAt       DateTime?    @map("validated_at") @db.Timestamptz
+  isActive          Boolean      @default(true) @map("is_active")
   /// Association conventionnée avec la Ville : prioritaire dans les campagnes de créneaux.
-  conventionnee    Boolean      @default(false)
+  conventionnee     Boolean      @default(false)
   /// Association sportive : dossier de subvention et plan de budget sportifs.
-  sportive         Boolean      @default(false)
+  sportive          Boolean      @default(false)
   /// Règle ses factures par virement, hors de l'application : pas d'acompte, le dossier est
   /// confirmé dès la signature et la facture se marque payée d'un clic.
-  paiementHorsAppli Boolean     @default(false) @map("paiement_hors_appli")
-  createdAt        DateTime     @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt        DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  paiementHorsAppli Boolean      @default(false) @map("paiement_hors_appli")
+  createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
   users         User[]
   reservations  Reservation[]
@@ -1445,37 +1448,37 @@ model Sequence {
 /// Un service de la collectivité (Service des sports, Vie associative…) : ses membres
 /// reçoivent les étapes qui lui sont confiées, et les dossiers qui lui sont aiguillés.
 model Service {
-  id              Int       @id @default(autoincrement())
-  name            String    @unique @db.VarChar(120)
-  description     String?   @db.VarChar(300)
-  email           String?   @db.VarChar(160)
-  phone           String?   @db.VarChar(40)
+  id                Int       @id @default(autoincrement())
+  name              String    @unique @db.VarChar(120)
+  description       String?   @db.VarChar(300)
+  email             String?   @db.VarChar(160)
+  phone             String?   @db.VarChar(40)
   /// La personne qui signe pour la collectivité les conventions et avenants des dossiers du
   /// service (nom, puis qualité : « Directeur de la communication »). Vides : le signataire de la
   /// collectivité (Paramètres › Collectivité) signe.
-  signataire        String? @db.VarChar(120)
-  signataireQualite String? @map("signataire_qualite") @db.VarChar(160)
+  signataire        String?   @db.VarChar(120)
+  signataireQualite String?   @map("signataire_qualite") @db.VarChar(160)
   /// Les agents du service CONSULTENT tous les espaces, tous secteurs confondus (planning,
   /// fiches, dossiers), au-delà de leur périmètre. Ils ne décident toujours que sur leur
   /// périmètre et sur les dossiers de leurs services.
-  voitTousEspaces   Boolean @default(false) @map("voit_tous_espaces")
+  voitTousEspaces   Boolean   @default(false) @map("voit_tous_espaces")
   /// Responsable du service (compte du back-office).
-  responsableId   String?   @map("responsable_id")
-  responsable     User?     @relation("ServiceResponsable", fields: [responsableId], references: [id], onDelete: SetNull)
+  responsableId     String?   @map("responsable_id")
+  responsable       User?     @relation("ServiceResponsable", fields: [responsableId], references: [id], onDelete: SetNull)
   /// Suppléance datée : pendant la période, les membres du suppléant agissent aussi pour ce service.
-  suppleantId     Int?      @map("suppleant_id")
-  suppleant       Service?  @relation("ServiceSuppleant", fields: [suppleantId], references: [id], onDelete: SetNull)
-  supplees        Service[] @relation("ServiceSuppleant")
-  suppleanceDu    DateTime? @map("suppleance_du") @db.Date
-  suppleanceAu    DateTime? @map("suppleance_au") @db.Date
+  suppleantId       Int?      @map("suppleant_id")
+  suppleant         Service?  @relation("ServiceSuppleant", fields: [suppleantId], references: [id], onDelete: SetNull)
+  supplees          Service[] @relation("ServiceSuppleant")
+  suppleanceDu      DateTime? @map("suppleance_du") @db.Date
+  suppleanceAu      DateTime? @map("suppleance_au") @db.Date
   /// Usagers dont le service est le référent : types d organisation suivis (vide = aucun).
-  usagerTypes     String[]  @default([]) @map("usager_types")
+  usagerTypes       String[]  @default([]) @map("usager_types")
   /// Parmi eux : true = les seules associations sportives, false = les non sportives, null = toutes.
-  usagersSportifs Boolean?  @map("usagers_sportifs")
-  isActive        Boolean   @default(true) @map("is_active")
-  position        Int       @default(0)
-  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  usagersSportifs   Boolean?  @map("usagers_sportifs")
+  isActive          Boolean   @default(true) @map("is_active")
+  position          Int       @default(0)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
   membres      ServiceMembre[]
   reservations Reservation[]

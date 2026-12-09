@@ -227,7 +227,8 @@ change la composition des services : il se termine en remettant tout en place.
 > **Vous êtes** le compte Financier que vous venez de créer, agent (rôle Financier, sans
 > service). Fenêtre du back-office, compte et mot de passe provisoire de l'étape 32.
 
-34. Connectez-vous avec ce compte. Dans le menu de gauche, cliquez sur **Paiements**, ouvrez une
+34. Connectez-vous avec ce compte et choisissez son mot de passe (l'écran s'impose à la
+    première connexion). Dans le menu de gauche, cliquez sur **Paiements**, ouvrez une
     facture à payer, puis cliquez sur **Enregistrer un paiement**. Vérifiez le **Montant (€)**,
     indiquez la **Date du règlement**, choisissez un **Mode**, saisissez une **Référence**, puis
     cliquez sur **Enregistrer**.

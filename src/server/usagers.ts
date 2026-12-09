@@ -115,7 +115,8 @@ export async function creerCompteUsager(
       acceptedCguAt: opts.parAgent ? null : new Date(),
     },
   });
-  await poserMotDePasse(u.id, e.password);
+  // Saisi par un agent, le mot de passe est provisoire : l'usager en choisira un en entrant.
+  await poserMotDePasse(u.id, e.password, { provisoire: Boolean(opts.parAgent) });
   await auditRecord(
     opts.parAgent ? "creation usager" : "inscription usager",
     `${email} · ${nomOrg}`,

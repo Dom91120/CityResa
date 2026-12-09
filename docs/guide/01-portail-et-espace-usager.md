@@ -173,7 +173,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 3. Pour une nouvelle réservation, cliquez sur **Nouvelle demande** : le catalogue s'ouvre et vous choisissez l'espace.
 
 **Règles à connaître**
-- Les phrases possibles : « Votre demande est bien reçue… » (à traiter), « La collectivité vous a demandé des précisions… » (complément demandé), « il vous reste à signer la convention » (acceptée), « votre réservation sera confirmée à réception de l'acompte » (signée), « Une facture reste à régler avant l'événement » ou « Tout est en ordre » (confirmée).
+- Les phrases possibles : « Votre demande est bien reçue… » (à traiter), « La collectivité vous a demandé des précisions… » (complément demandé), « il vous reste à signer la convention » (acceptée), « votre réservation sera confirmée à réception de l'acompte » (signée), « Une facture reste à régler avant l'événement », « La caution reste à régler avant l'événement » quand elle seule est due, ou « Tout est en ordre » (confirmée).
 - Un onglet **Brouillons** apparaît quand vous avez gardé une demande sans l'envoyer : **Reprendre** la rouvre, **Supprimer** l'efface.
 - Un bloc **Liste d'attente** apparaît si vous attendez qu'un créneau se libère : vous serez prévenu par courriel. **Retirer** annule l'inscription.
 
@@ -325,7 +325,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 **Ce que l'on voit**
 - **Récurrence** : « Une semaine sur deux le samedi, jusqu'au 27/01/2027 ».
 - **Créneaux** : la liste des dates et horaires, puis **Total : 10 créneaux**.
-- **Montants** : une ligne par créneau, ici à 0 € (salle gratuite pour une association de la commune), et la caution.
+- **Montants** : une ligne par créneau, ici à 0 € (salle gratuite pour une association de la commune) ; la caution n'y figure que si elle est demandée (les associations n'en versent pas sur les salles, par défaut).
 - En bas de page : « L'annulation en ligne n'est plus possible : elle doit se faire au moins 7 jours avant l'événement… » avec un lien vers le fil de discussion.
 
 **Comment faire**

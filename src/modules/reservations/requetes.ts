@@ -224,11 +224,6 @@ export const INCLUDE_LISTE = {
   user: true,
   agent: true,
   nature: true,
-  // La facture de caution, pour dire si la caution reste à émettre ou à encaisser.
-  factures: {
-    where: { type: "caution", status: { not: "annulee" } },
-    select: { type: true, status: true },
-  },
   _count: { select: { creneaux: { where: { status: "prevu" } } } },
 } satisfies Prisma.ReservationInclude;
 

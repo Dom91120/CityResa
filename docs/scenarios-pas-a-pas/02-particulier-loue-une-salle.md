@@ -67,8 +67,8 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
    (**Chaises pliantes**). Notez le nombre de chaises demandé : il servira à l'étape 40.
 
    ✔ **Résultat attendu** : le devis se met à jour à chaque choix (une ligne par option et par
-   matériel) et annonce une caution de 400 €. L'acompte de 30 % n'y figure pas encore : il
-   apparaît dans les **Montants** du dossier une fois la demande envoyée.
+   matériel) et annonce une caution de 400 €. L'acompte de 30 % y figure aussi
+   (« dont acompte à la signature »).
 
 9. Dans **4. Récapitulatif**, cochez **J'ai lu et j'accepte le règlement et les conditions de
    réservation**, puis cliquez sur **Envoyer ma demande**.
@@ -188,7 +188,9 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 
     ✔ **Résultat attendu** : le statut passe à **Signée**. La phrase du dossier indique que
     « votre réservation sera confirmée à réception de l'acompte ». Dans la rubrique
-    **Factures**, une facture d'acompte (30 %) est « À payer ».
+    **Factures & caution**, la facture d'acompte (30 %) et la caution de 400 € (numérotée
+    C26…) sont « À payer » : elles sont parties ensemble, dans un seul courriel « Vos documents
+    de paiement », PDF joints (console du serveur).
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, membre de la Communication). Fenêtre du
 > back-office, compte `sophie.martin@exemple.fr`.
@@ -217,13 +219,11 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 > back-office, compte `sophie.martin@exemple.fr`.
 
 30. Rouvrez le dossier : dans le menu de gauche, cliquez sur **Réservations**. La carte du
-    dossier de Martine porte la pastille orange **Caution à émettre** ; cliquez sur son titre.
-    La carte de décision s'intitule « Confirmée, caution attendue ». Dans la section
-    **Factures**, cliquez sur **Émettre la caution (400 €)** (le lien **Émettre la caution**
-    de la carte de décision fait la même chose).
+    dossier de Martine porte la pastille orange **Caution à encaisser** ; cliquez sur son titre.
 
-    ✔ **Résultat attendu** : une caution de 400 €, sans TVA, numérotée C26…, s'ajoute à la section
-    **Factures** ; la carte de décision indique maintenant la caution « à encaisser ».
+    ✔ **Résultat attendu** : la carte de décision s'intitule « Confirmée, caution attendue » et
+    rappelle la caution de 400 € à encaisser, avec son numéro C26… : elle a été émise à la
+    signature, en même temps que l'acompte.
 
 31. Dans la section **Caution & états des lieux**, cliquez sur **Marquer encaissée**.
 
@@ -284,11 +284,11 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     service** : 1, pour un **Stock total** inchangé) ; le **Journal des mouvements** porte la
     ligne « Manquant au retour » du dossier.
 
-42. Rouvrez le dossier de Martine. Dans la section **Factures**, cliquez sur **Facturer le
-    solde**.
+42. Rouvrez le dossier de Martine et dépliez la section **Factures & caution**.
 
-    ✔ **Résultat attendu** : une facture de solde est émise. Son montant est le total du
-    dossier moins l'acompte.
+    ✔ **Résultat attendu** : la facture de solde y figure déjà. Elle est partie toute seule
+    quand le dossier est passé **Terminée** (avant cela, elle serait partie sept jours avant
+    l'événement). Son montant est le total du dossier moins l'acompte.
 
 43. Cliquez sur le numéro de la facture de solde, puis enregistrez son paiement comme à l'étape
     29 : **Enregistrer un paiement**, un **Mode**, une **Référence**, **Enregistrer**.
@@ -424,7 +424,8 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 - Le **profil tarifaire** est déduit du type d'usager et du code postal.
 - L'**unité la moins chère** est retenue d'office (la journée plutôt que huit heures et demie).
 - Les statuts s'enchaînent : À traiter, Complément demandé, Signature attendue, Signée, Confirmée, Terminée.
-- L'**acompte réglé** confirme le dossier.
+- L'**acompte** et la **caution** partent ensemble à la signature ; l'acompte réglé confirme
+  le dossier ; le **solde** part tout seul, avant l'événement ou à la clôture.
 - La **caution** a son propre cycle : attendue, encaissée, puis restituée ou retenue.
 - Les **manquants** de matériel ne sont pas facturés d'office : l'agent les retient sur la
   caution ou les facture à la main.

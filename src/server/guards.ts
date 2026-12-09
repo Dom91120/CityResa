@@ -76,6 +76,8 @@ export type CurrentUser = {
   kind: string;
   /** Date d'acceptation des conditions d'utilisation ; null = jamais acceptées. */
   acceptedCguAt: Date | null;
+  /** Mot de passe généré par la collectivité : à remplacer avant d'accéder à quoi que ce soit. */
+  motDePasseProvisoire: boolean;
   isAgent: boolean;
   isUsager: boolean;
   isAdmin: boolean;
@@ -179,6 +181,7 @@ export function buildCurrentUser(
     roleObj,
     kind: row.kind,
     acceptedCguAt: row.acceptedCguAt ?? null,
+    motDePasseProvisoire: row.motDePasseProvisoire,
     isAgent,
     isUsager,
     isAdmin,
@@ -269,6 +272,9 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   return user;
 });
 
+/** La page où un compte créé par la collectivité remplace son mot de passe provisoire. */
+export const PAGE_PREMIER_MOT_DE_PASSE = "/premier-mot-de-passe";
+
 /** Chemin courant, pour le paramètre `next` de la page de connexion. */
 async function cheminCourant(): Promise<string> {
   const h = await headers();
@@ -284,6 +290,9 @@ export async function requireUser(): Promise<CurrentUser> {
     const next = await cheminCourant();
     redirect(next && next !== "/" ? `/connexion?next=${encodeURIComponent(next)}` : "/connexion");
   }
+  // Mot de passe généré par la collectivité : la personne en choisit un avant tout le reste,
+  // pages comme routes d'écriture. La page et la route de ce choix n'appellent pas cette garde.
+  if (user.motDePasseProvisoire) redirect(PAGE_PREMIER_MOT_DE_PASSE);
   return user;
 }
 

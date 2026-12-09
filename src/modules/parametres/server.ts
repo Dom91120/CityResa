@@ -5,6 +5,7 @@
 import { ecrireAcomptes, lireAcomptes } from "@/lib/acompte";
 import { ecrireBareme, lireBareme } from "@/lib/annulation";
 import { ORGANISATION_TYPES } from "@/lib/constantes";
+import { lireMomentSolde } from "@/lib/facturation";
 import { coche } from "@/lib/forms-util";
 import { lireReglePieces } from "@/lib/pieces";
 import { normalizeColor } from "@/lib/theming";
@@ -66,8 +67,13 @@ export const ONGLETS: Onglet[] = [
       "DELAI_ANNULATION_JOURS",
       "ACOMPTE_PCT",
       "ACOMPTE_PAR_TYPE",
+      "PAIEMENT_AVANCE",
+      "SOLDE_MOMENT",
+      "SOLDE_JOURS_AVANT",
       "ASSOCIATIONS_PAIENT_SALLE",
       "ASSOCIATIONS_PAIENT_SPORT",
+      "ASSOCIATIONS_CAUTION_SALLE",
+      "ASSOCIATIONS_CAUTION_SPORT",
       "TVA_TAUX",
       "ARCHIVAGE_AUTO_JOURS",
       "RELANCE_SIGNATURE_JOURS",
@@ -160,6 +166,10 @@ export function lireOnglet(form: FormData, o: Onglet): Record<string, string> {
     }
     if (key === "SMS_PROVIDER") {
       maj[key] = v === "http" ? "http" : "console";
+      continue;
+    }
+    if (key === "SOLDE_MOMENT") {
+      maj[key] = lireMomentSolde(v);
       continue;
     }
     if (key === "PIECES_REGLE") {

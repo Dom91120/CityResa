@@ -197,7 +197,7 @@ des variantes.
 | --- | --- | --- | --- |
 | 1 | Martine | **Espaces** › Salle Gabriel Péri : lisez la fiche, simulez un tarif (ch. 1.5). | Les tarifs affichés sont ceux du profil « Particulier de la commune » (35 € l'heure, 120 € la demi-journée, 200 € la journée). |
 | 2 | Martine | **Demander une réservation** : essayez d'abord une date dans **trois jours**. | Refus : la salle demande au moins 10 jours de délai. |
-| 3 | Martine | Reprenez avec un samedi dans **trois semaines**, de 14 h à 22 h 30 (fermeture de la salle le samedi) ; objet « Anniversaire », 40 participants ; cochez une option (ménage) ; ajoutez du matériel (tables, chaises). | Le **devis** se met à jour à chaque choix. L'unité la moins chère est retenue d'office (ici la journée plutôt que huit heures et demie). La caution de 400 € est annoncée ; l'acompte de 30 % apparaît dans les montants du dossier, une fois la demande envoyée. |
+| 3 | Martine | Reprenez avec un samedi dans **trois semaines**, de 14 h à 22 h 30 (fermeture de la salle le samedi) ; objet « Anniversaire », 40 participants ; cochez une option (ménage) ; ajoutez du matériel (tables, chaises). | Le **devis** se met à jour à chaque choix. L'unité la moins chère est retenue d'office (ici la journée plutôt que huit heures et demie). La caution de 400 € et l'acompte de 30 % (« dont acompte à la signature ») sont annoncés sous le total. |
 | 4 | Martine | Cochez l'acceptation du règlement, **Envoyer ma demande**. | La page du dossier s'ouvre (« Demande envoyée… ») ; il figure dans **Mes réservations**, statut **À l'étude** (« À traiter » côté agent), avec la phrase « Votre demande est bien reçue… ». Dans la console : le courriel d'accusé de réception. |
 
 ### B. L'instruction
@@ -217,7 +217,7 @@ des variantes.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 12 | Martine | **Mes réservations** : une pastille rose porte le nombre de conventions à signer. Ouvrez le dossier, **Lire la convention (PDF)**. | La convention reprend la salle, la date, le devis et l'identité de la Ville. |
-| 13 | Martine | Demandez le code ; lisez-le dans la console du serveur ; saisissez-le avec votre nom, cochez, **Signer la convention**. | Statut **Signée**. Phrase : « votre réservation sera confirmée à réception de l'acompte ». Une **facture d'acompte** (30 %) est dans Factures, « À payer ». |
+| 13 | Martine | Demandez le code ; lisez-le dans la console du serveur ; saisissez-le avec votre nom, cochez, **Signer la convention**. | Statut **Signée**. Phrase : « votre réservation sera confirmée à réception de l'acompte ». La **facture d'acompte** (30 %) et la **caution** (C26…) sont dans Factures & caution, « À payer » : parties ensemble, dans un seul courriel « Vos documents de paiement ». |
 | 14 | Martine | Essayez un mauvais code avant le bon. | Refus : le nombre d'essais restants s'affiche à droite du champ du code. |
 | 15 | Sophie | Sur le dossier : section **Convention & signature**. | « Signée le… », signataire, mode électronique, adresse IP. |
 | 16 | Sophie | **Paiements** (ch. 6) › la facture d'acompte › **Enregistrer un paiement** : mode Chèque, une référence. | Facture **Payée** ; le dossier passe **Confirmée** tout seul. Martine reçoit « Paiement reçu ». |
@@ -226,12 +226,12 @@ des variantes.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 17 | Sophie | Sur le dossier, section Factures : **Émettre la caution** ; puis **Marquer encaissée** (section Caution). | Avant : la carte du dossier s'intitule « Confirmée, caution attendue » et la liste porte la pastille **Caution à émettre**. Après : facture de caution de 400 €, sans TVA ; caution « encaissée », le signalement disparaît. |
+| 17 | Sophie | Sur le dossier : **Marquer encaissée** (section Caution). | La pièce de caution (C26…) passe « Payée » avec ce constat. Avant : la carte du dossier s'intitule « Confirmée, caution attendue » et la liste porte la pastille **Caution à encaisser** (la caution de 400 €, C26…, est partie à la signature). Après : caution « encaissée », le signalement disparaît. |
 | 18 | Sophie | **Planning** (ch. 3) : retrouvez le créneau. Filtrez sur la seule Salle Gabriel Péri, **Feuille de salle**. | Le créneau est sur la grille ; la feuille de salle s'ouvre en aperçu PDF. |
 | 19 | Sophie | Section **Matériel** : **Sortie** sur chaque article. | Pastille « Sorti » avec la date. |
 | 20 | Sophie | **Faire l'état des lieux** d'entrée (observations, nom de l'usager). | L'état des lieux est daté ; Martine le voit dans son dossier. |
 | 21 | Sophie | Pour le test, sans attendre la date : **Terminer**. Puis état des lieux de **sortie**, **Retour** du matériel (rendez une chaise de moins). | Statut **Terminée** ; « Rendu avec manquants » ; le stock utilisable du matériel baisse d'une unité (fiche du matériel). |
-| 22 | Sophie | **Facturer le solde**, enregistrez son paiement. | Solde = total moins l'acompte. |
+| 22 | Sophie | Section Factures & caution : ouvrez la facture de solde, enregistrez son paiement. | Le solde est parti tout seul au passage **Terminée** (sinon sept jours avant l'événement). Solde = total moins l'acompte. |
 | 23 | Sophie | **Retenir tout ou partie** de la caution : 20 €, motif « chaise manquante ». | Retenue **suspendue** : message jaune, le « Visa de l'élu sur la retenue de caution » est demandé d'office avec le montant et le motif. Martine n'est pas encore prévenue. |
 | 23a | Pierre | **Mes étapes** : ouvrez le dossier, puis **Visa accordé**. | Sophie est prévenue par la cloche. |
 | 23b | Sophie | **Retenir tout ou partie** de nouveau : 20 €, même motif. | Sous le seuil de 500 €, la retenue est enregistrée ; Martine voit le motif. |
@@ -240,7 +240,7 @@ des variantes.
 
 **Règles illustrées** — délai minimal de l'espace ; profil tarifaire déduit du type et du code
 postal ; unité la moins chère ; statuts À traiter › Complément demandé › Signature attendue › Signée ›
-Confirmée › Terminée ; l'acompte réglé confirme le dossier ; la caution a son propre cycle ;
+Confirmée › Terminée ; acompte et caution partent ensemble à la signature, le solde tout seul plus tard ; l'acompte réglé confirme le dossier ; la caution a son propre cycle ;
 les manquants ne sont pas facturés d'office.
 
 **Variantes à essayer**
@@ -271,7 +271,8 @@ d'horaire, puis annule tard.
 | 3 | Sophie | Dans **Décision** : statut initial « Acceptée », **Option jusqu'au** dans dix jours. **Créer la réservation**. | Dossier **Signature attendue**, origine « Back-office », pastille « Option jusqu'au… ». Le créneau est bloqué au planning. |
 | 4 | Sophie | Recommencez l'étape 2 avec une date dans **dix jours**. | Refus (délai de 21 jours), sauf en cochant **Passer outre le délai et l'horizon**. Annulez la saisie. |
 | 5 | Sophie | Saisissez une autre réservation sur le **même créneau** que l'étape 2. | Conflit, avec l'encadré **Créneaux équivalents libres**. Annulez la saisie. |
-| 6 | Julien | Portail › dossier : l'échéance de l'option est affichée. Signez la convention (code dans la console). | Statut **Signée** ; l'option tombe ; facture d'acompte émise. |
+| 6 | Julien | Portail › dossier : l'échéance de l'option est affichée. Signez la convention (code dans la console). | Statut **Signée** ; l'option tombe. Le dossier dépassant 1 000 €, l'émission de l'acompte et de la caution est **retenue** : le « Visa de la régie avant de facturer » est demandé d'office (carte Circuit). |
+| 6 bis | Hélène, puis Sophie | Hélène : **Mes étapes** › **Visa accordé**. Sophie : sur le dossier, **Facturer l'acompte**. | La facture d'acompte et la caution (C26…) partent ensemble, dans un seul courriel. |
 | 7 | Sophie | Enregistrez le paiement de l'acompte (Virement). | Dossier **Confirmée**. |
 | 8 | Sophie | Sur le dossier, crayon du créneau (ch. 2.13) : décalez à 10 h – 19 h, **Prévenir l'usager par courriel**, **Déplacer**. | Les montants sont recalculés ; la convention étant signée, un **avenant** numéroté est édité. |
 | 9 | Julien | Ouvrez le dossier : signez l'avenant comme la convention. | L'avenant est signé ; il est listé dans Convention & signature côté Sophie. |
@@ -305,12 +306,12 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 1 | Sandra | **Mon organisation** (menu à son prénom, ch. 1.15). | Profil « Association de la commune » ; pièces attendues (statuts, assurance) avec leur état (ici « Manquante »). |
-| 2 | Sandra | **Espaces** › Salle de la Folie Desmares › demande pour un samedi dans **un mois**, 14 h – 22 h, « Gala de fin d'année », événement **ouvert au public**. | Le devis affiche un total de **0 €** (salle annoncée « Gratuit ») : le tarif du profil est nul. Aucun acompte ; la caution (600 €) est rappelée. |
+| 2 | Sandra | **Espaces** › Salle de la Folie Desmares › demande pour un samedi dans **un mois**, 14 h – 22 h, « Gala de fin d'année », événement **ouvert au public**. | Le devis affiche « Aucune redevance » et un total **Gratuit** (salle annoncée « Gratuit ») : le tarif du profil est nul et le secteur Salles est gratuit pour les associations. Aucun acompte, aucune caution : les associations n'en versent pas sur le secteur Salles (Paramètres › Réservations). |
 | 3 | Sandra | Envoyez la demande. | Statut **À l'étude**. |
 | 4 | Sophie | Ouvrez le dossier : section **Montants**. | Lignes à zéro, total « Gratuit ». Section Demandeur : profil « Association de la commune ». |
 | 5 | Sophie | **Approuver**. | Statut **Signature attendue**, convention à signer. |
-| 6 | Sandra | Signez la convention. | Le dossier passe **directement Confirmée** : pas d'acompte attendu, donc pas d'étape « Signée ». Aucune facture. |
-| 7 | Sophie | Section **Factures** du dossier. | Aucune facture, ni acompte ni solde à facturer ; seul **Émettre la caution (600 €)** est proposé. |
+| 6 | Sandra | Signez la convention. | Le dossier passe **directement Confirmée** : pas d'acompte attendu, donc pas d'étape « Signée ». Aucune facture, aucune caution. |
+| 7 | Sophie | Section **Factures & caution** du dossier. | Section vide : ni acompte ni solde (mise à disposition gratuite), ni caution (secteur Salles). |
 | 8 | Sophie | **Valorisation** (ch. 7.5), exercice en cours, ligne Around dance, dépliez « N dossiers ». | Le dossier compte dans les heures mises à disposition et dans l'**avantage en nature** (valeur de référence moins redevance nulle). |
 
 ### B. La gratuité accordée à la main
@@ -329,7 +330,7 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | 11 | Josette | Portail › **Mon organisation**. | « En attente de validation » ; profil « Association extérieure » déduit du code postal. |
 | 12 | Sophie | **Usagers** › onglet **À valider**, puis cherchez GAMA dans **Tous**. | L'onglet est vide pour elle : GAMA est une association sportive, son service de référence est le Service des sports. Sur la fiche : « Service de référence : Service des sports », pas de bouton **Valider**. |
 | 13 | Karim | **Usagers** › onglet **À valider** › GAMA (ch. 5.3), puis **Valider**. | Pastille « À valider », pièces attendues manquantes ; la fiche est validée ; courriel aux membres dans la console. |
-| 14 | Josette | Demandez la Salle Gabriel Péri, une journée dans trois semaines. | Le devis est **gratuit** malgré le tarif « Association extérieure » (150 € la journée) : le jeu de démonstration ne fait pas payer les associations sur le secteur Salles (Paramètres › Réservations). La caution reste due. Sur un équipement sportif, la grille s'applique. |
+| 14 | Josette | Demandez la Salle Gabriel Péri, une journée dans trois semaines. | Le devis est **gratuit** malgré le tarif « Association extérieure » (150 € la journée) : le jeu de démonstration ne fait pas payer les associations sur le secteur Salles (Paramètres › Réservations, tableau « Associations, par secteur »). Aucune caution ne lui est demandée non plus. Sur un équipement sportif, la grille s'applique. |
 | 15 | Sophie | **Usagers** › onglet **Pièces à vérifier** (ch. 5.5). | Les organisations dont une pièce datée a expiré ou expire bientôt (une pièce manquante n'y figure pas : onglet vide sur le jeu de démonstration). |
 
 **Règles illustrées** — la gratuité d'une association châtillonnaise vient de la **grille**
@@ -440,8 +441,8 @@ association y a son créneau. Puis des travaux ferment un gymnase une semaine.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Léa | Portail : demandez la Salle Gabriel Péri pour une réunion, dans deux semaines. | Profil « Service de la collectivité » : devis **gratuit**. |
-| 2 | Sophie | Approuvez ; laissez Léa signer. | Confirmée, sans facture. |
+| 1 | Léa | Portail : demandez la Salle Gabriel Péri pour une réunion, dans deux semaines. | Profil « Service de la collectivité » : devis **gratuit**, sans caution (un service de la Ville n'en verse pas). |
+| 2 | Sophie | Approuvez ; laissez Léa signer. | Confirmée, sans facture ni caution. |
 | 3 | Sophie | Ouvrez un dossier **récurrent confirmé** d'une association à la Folie Desmares (R260004, l'entraînement de twirling du jeudi soir). Sur une séance à venir, dans plus de quatorze jours (délai de la salle), icône de bâtiment public : **Réquisitionner ce créneau pour la Ville** (ch. 2.14). | Page « Priorité municipale ». |
 | 4 | Sophie | Événement « Conseil municipal » ; **Déplacer** sur l'un des créneaux libres proposés ; laissez **Prévenir l'usager** et **Enchaîner sur la saisie** ; **Réquisitionner**. | La réquisition est **retenue** : le circuit des associations demande le visa de l'élu. Message jaune ; carte **Circuit** : « La réquisition attend : Visa de l'élu sur la réquisition ». Rien n'a bougé. |
 | 4 bis | Pierre | **Mes étapes** : le visa demandé, avec « Réquisition envisagée : Conseil municipal ». **Visa accordé**. | Sophie est prévenue par la cloche. |
@@ -575,7 +576,7 @@ plus, ce qui fait découvrir l'administration des comptes.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Administrateur | **Administration › Comptes** › **Nouveau compte** (ch. 9.12) : un compte « Communication – suivi », rôle **Lecteur**, secteur **Salles**. | Un mot de passe provisoire s'affiche **une seule fois** : notez-le. |
+| 1 | Administrateur | **Administration › Comptes** › **Nouveau compte** (ch. 9.12) : un compte « Communication – suivi », rôle **Lecteur**, secteur **Salles**. | Un mot de passe provisoire s'affiche **une seule fois** : notez-le. À la première connexion du compte (étapes 3 et 5), l'écran **Choisir votre mot de passe** s'impose avant toute autre page. |
 | 2 | Administrateur | Second compte « Communication – suppléance », rôle **Agent**, secteur **Salles**. Rattachez-le au service Communication : **Processus et circuits** › **Services** › crayon du service › **Membres**. | Idem. Sans service, ce compte lirait les dossiers sans pouvoir décider. |
 | 3 | Communication (suivi) | Connectez-vous ; parcourez Réservations, Planning, Messages. | Toutes les salles, aucun gymnase ; tout en lecture. |
 | 4 | Communication (suivi) | Dans **Réservations** et dans le **Planning**, filtrez sur les événements des associations, puis enregistrez une vue du planning (**Mes vues**, ch. 3.5). | La vue se retrouve d'un clic. Il n'existe pas de filtre « événement ouvert au public ». |
@@ -651,7 +652,7 @@ obligatoire, au-delà de 153 000 € les comptes doivent être certifiés.
 | 6 | Administrateur | **Modèles de courriel** (ch. 9.17) : modifiez l'objet de l'accusé de réception, déposez une demande avec Martine. | Le nouveau texte est dans la console. |
 | 7 | Administrateur | **Tâches planifiées** (ch. 9.20) : lancez à la main « Rappels J-7 / J-1 aux usagers » et « Clôture des réservations passées ». | Dernière exécution mise à jour ; rappels J-7 / J-1 dans la console pour les dossiers concernés. |
 | 8 | Administrateur | **Journal d'audit** (ch. 9.19), filtré sur Réservations. | Les actions des scénarios précédents, avec leur auteur. |
-| 9 | Administrateur | **Sauvegardes** (ch. 9.21) : lancez-en une, téléchargez-la. | Un fichier daté. |
+| 9 | Administrateur | **Sauvegardes** (ch. 9.21) : lancez-en une, téléchargez-la. | Un fichier daté. Si « pg_dump introuvable » s'affiche (base dans Docker), réglez `PG_DUMP_BIN` et `PG_DUMP_URL` dans `.env` (voir `.env.example`) et relancez le serveur. |
 | 10 | Administrateur | Ouvrez un dossier refusé ou annulé : menu « … » › **Supprimer le dossier**. Vérifiez avec Sophie que ce menu ne lui est pas proposé. | La suppression d'un dossier est réservée à l'administrateur, pour un brouillon, un refus ou une annulation. |
 
 **Variante — des droits propres à un compte**
@@ -703,7 +704,7 @@ le décrit, on le simule, on le publie, on le vérifie.
 | 13 | Administrateur | Ajoutez une étape « Visa de l'élu » sur le critère « Demande hors du délai de l'espace », publiez ; avec Sophie, saisissez une réservation en **passant outre le délai**, statut initial « Acceptée ». | Le dossier naît « À traiter » et attend le visa. |
 | 13a | Administrateur | Sur l'étape « Visa de l'élu sur la gratuité » du circuit **Salles · associations** : **En copie** : Communication. **Publier** ; Sophie fait passer R260009, qui attend déjà son visa, sur la nouvelle version. | La carte Circuit du dossier nomme, après « en copie : », les membres de la Communication. Quand Pierre répond, Camille reçoit la réponse par la cloche ; quand une étape en copie est demandée ou redemandée, elle reçoit « Pour information ». Ce visa n'apparaît pas dans ses **Mes étapes**. |
 | 13b | Administrateur, puis Sophie | Circuit **Salles · associations** : étape « Visa de l'élu avant d'annuler », moment **Avant une annulation par la collectivité**, **Publier** ; R260004 (twirling du jeudi soir) passe sur la nouvelle version. Sophie bloque la **Salle de la Folie Desmares** (onglet **Indisponibilités**) du 9 au 10 décembre, motif « Dégât des eaux ». | L'aperçu indique pour R260004 « Avant l'annulation : Visa de l'élu avant d'annuler ». Après **Fermer l'espace** : le créneau du Conseil municipal (R260023), s'il tombe sur ces deux jours, est annulé, celui de R260004 reste en place, et Pierre reçoit le visa avec la période et le motif. |
-| 13c | Administrateur, puis Sophie | Circuit **Salles · particuliers et entreprises**, étape « Visa de la régie avant de facturer » : une **Consigne** (« Vérifier le RIB et le devis signé ») et **Joindre le document du dossier**. **Publier** ; R260016 (accepté, plus de 1 000 €) passe sur la nouvelle version. Sophie régénère sa convention (section **Documents** ; facultatif, elle est sinon éditée d'office à la signature), la marque signée (**Marquer signée (papier)**), puis tente **Facturer l'acompte** (section **Factures**). | Le logigramme porte « avec consigne · document joint » sur l'étape. L'acompte ne part pas d'office à la signature : le visa de la régie est demandé, l'historique porte « Facture en attente », et l'émission reste retenue (« La facture n'est pas encore émise : son circuit demande une étape préalable… »). Dans la console, le courriel à Hélène porte la consigne et « [pièce jointe] convention-R260016-signee.pdf ». |
+| 13c | Administrateur, puis Sophie | Circuit **Salles · particuliers et entreprises**, étape « Visa de la régie avant de facturer » : une **Consigne** (« Vérifier le RIB et le devis signé ») et **Joindre le document du dossier**. **Publier** ; R260016 (accepté, plus de 1 000 €) passe sur la nouvelle version. Sophie régénère sa convention (section **Documents** ; facultatif, elle est sinon éditée d'office à la signature), la marque signée (**Marquer signée (papier)**), puis tente **Facturer l'acompte** (section **Factures & caution**). | Le logigramme porte « avec consigne · document joint » sur l'étape. L'acompte ne part pas d'office à la signature : le visa de la régie est demandé, l'historique porte « Facture en attente », et l'émission reste retenue (« La facture n'est pas encore émise : son circuit demande une étape préalable… »). Dans la console, le courriel à Hélène porte la consigne et « [pièce jointe] convention-R260016-signee.pdf ». |
 | 14 | Administrateur | **Paramètres › Modules** : désactivez **Processus et circuits**. | « Mes étapes » et la carte Circuit disparaissent ; une demande s'accepte sans étape. Réactivez. |
 
 **Variante — mesurer les délais** (ch. 12.2)
@@ -800,7 +801,7 @@ en version 1 : après le scénario 14, rechargez le jeu de démonstration avant 
 | 4b | Sophie, puis Karim | Sophie : ouvrez R260003 (Around dance, Vie associative, confirmé) › section **Documents** › **Régénérer la convention**, puis l'**Aperçu PDF**. Karim : faites de même sur R260019 (Gymnase les Sablons). | La convention de la Vie associative est « représentée par Claire Vasseur, Directrice de la communication », qui figure aussi dans le bloc « Pour la collectivité » : c'est le signataire saisi sur ce service et sur la Communication (Administration › Processus et circuits › Services). Celle du Service des sports, qui n'en a pas, porte le signataire de la collectivité (« La Maire »). |
 | 4a | Nadia | **Planning** › **Présences**, puis, depuis la fiche de la **Salle de la Folie Desmares** (onglet **Indisponibilités** › **Bloquer une période**), bloquez-la du mercredi 16 décembre 17 h au jeudi 17 décembre 23 h. | Les créneaux de la Vie associative n'apparaissent pas dans ses présences. L'aperçu de fermeture marque R260004 « Vie associative · décide de l'annulation » ; après **Fermer l'espace**, seul le créneau sans service (le Conseil municipal, R260023) est annulé et Sophie reçoit « Fermeture exceptionnelle · R260004 ». |
 | 5 | Camille | **Réservations**. | Par défaut, les dossiers de la Communication (particuliers, entreprises). Avec **Tous les services**, elle consulte aussi ceux des associations, sans y décider, et peut écrire dans leur fil. |
-| 5b | Sophie, puis Hélène | Sophie : sur R260016 (1 141 €, signé au scénario 14), section Factures › **Facturer l'acompte**. Hélène : **Mes étapes** › **Visa accordé**. Sophie : **Facturer l'acompte** de nouveau. | Émission **retenue**, le « Visa de la régie avant de facturer » est demandé d'office ; après l'accord, la facture part. Sur R260021 (285 €, déjà signé), le solde part sans visa. |
+| 5b | Sophie, puis Hélène | Sophie : sur R260016 (1 141 €, signé au scénario 14), section Factures & caution › **Facturer l'acompte**. Hélène : **Mes étapes** › **Visa accordé**. Sophie : **Facturer l'acompte** de nouveau. | Émission **retenue**, le « Visa de la régie avant de facturer » est demandé d'office ; après l'accord, la facture d'acompte et la caution partent ensemble, dans un seul courriel. Sur R260021 (285 €, déjà signé), le solde part sans visa. |
 | 5a | Hélène | **Paiements** › onglet **Toutes** › filtre **Communication** ; ouvrez une facture, puis son PDF. | Seules les factures des dossiers de ce service ; chaque ligne nomme le service sous le dossier ; le PDF porte « Dossier suivi par : Communication ». |
 | 6 | Hélène | **Paiements** : enregistrez un règlement. Puis ouvrez le dossier correspondant. | Elle encaisse pour tous les services (elle n'en a aucun) ; sur le dossier, aucun bouton de décision. |
 | 6a | Sophie | **Planning** › bouton des filtres › **Service du dossier** : cochez **Vie associative**. | Seuls restent les créneaux des dossiers de ce service ; le résumé « Service : Vie associative » s'affiche sous la barre, et le PDF de la semaine le reprend. |

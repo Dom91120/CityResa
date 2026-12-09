@@ -91,7 +91,8 @@ const FAQ: { q: string; r: React.ReactNode; lien?: [string, string] }[] = [
 export default async function AidePage() {
   const page = await contextePage();
   // La frise d'exemple porte l'étape « Acompte » quand la collectivité en demande un.
-  const acompte = page.features.paiements && (await getSettings()).ACOMPTE_PCT > 0;
+  const cfg = await getSettings();
+  const acompte = page.features.paiements && (cfg.PAIEMENT_AVANCE || cfg.ACOMPTE_PCT > 0);
   const roles = ROLE_SEEDS.filter((r) => !r.isUsager);
   return (
     <>

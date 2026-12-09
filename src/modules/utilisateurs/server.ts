@@ -96,7 +96,7 @@ export async function creerAgent(
       secteur: e.secteur ?? null,
     },
   });
-  await poserMotDePasse(u.id, motDePasse);
+  await poserMotDePasse(u.id, motDePasse, { provisoire: true });
   await auditRecord("creation agent", `${e.email} · ${role.label}`, "utilisateurs", acteur);
   const cfg = await getSettings();
   await envoyerDepuisModele("compte_cree", e.email, {

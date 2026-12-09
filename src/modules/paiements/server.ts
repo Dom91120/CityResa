@@ -49,6 +49,8 @@ export type FactureLigne = Prisma.FactureGetPayload<{ include: typeof INCLUDE_FA
 export const FACTURE_TYPE_TEINTES: Record<string, string> = {
   acompte: "sky",
   solde: "rose",
+  totale: "emerald",
+  complement: "rose",
   caution: "amber",
   avoir: "violet",
 };

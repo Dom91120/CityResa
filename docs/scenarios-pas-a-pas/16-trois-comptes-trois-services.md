@@ -160,7 +160,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     s'émet qu'une fois la convention signée : si le dossier est encore « Signature attendue », marquez-le
     signé comme au scénario 14 (**Marquer signée (papier)**). Sur un dossier ordinaire,
     l'acompte part d'office à la signature ; ici, il attend le visa de la régie. Dans la
-    section **Factures**, cliquez sur **Facturer l'acompte**.
+    section **Factures & caution**, cliquez sur **Facturer l'acompte**.
 
     ✔ **Résultat attendu** : l'émission est **retenue**. La carte **Circuit** indique
     « L'émission de la facture attend : Visa de la régie avant de facturer. » : le visa est
@@ -180,9 +180,10 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > `sophie.martin@exemple.fr`.
 
 17. Déconnectez Hélène et connectez-vous avec le compte de Sophie. Rouvrez le dossier R260016
-    et, dans la section **Factures**, cliquez de nouveau sur **Facturer l'acompte**.
+    et, dans la section **Factures & caution**, cliquez de nouveau sur **Facturer l'acompte**.
 
-    ✔ **Résultat attendu** : après l'accord, la facture d'acompte part.
+    ✔ **Résultat attendu** : après l'accord, la facture d'acompte et la caution partent
+    ensemble, dans un seul courriel.
 
 18. Ouvrez le dossier R260021 (« Baby shower », 285 €, déjà signé) et, dans la section
     **Factures**, cliquez sur **Facturer le solde**.

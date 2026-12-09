@@ -25,6 +25,13 @@ import {
 import { decrireRecurrence, lireRecurrence } from "@/lib/creneaux";
 import { nomRepresentant } from "@/lib/dossier-usager";
 import {
+  ecartFacturation,
+  mentionAcompte,
+  paieDAvance,
+  soldeNonFacture,
+  TYPES_REDEVANCE,
+} from "@/lib/facturation";
+import {
   dateCourte,
   dateHeure,
   dateLongue,
@@ -237,8 +244,13 @@ export function CarteDecision({
   const cloturePar = st === "refusee" ? r.decisionBy : r.cancelledBy;
   const demandeur = contactDe(r);
   const acompteAttendu = features.paiements && r.montantTtc > 0 && r.acompte > 0;
-  const factureAcompte = r.factures.find((f) => f.type === "acompte" && f.status !== "annulee");
-  const cautionDue = cautionAttendue(r, features.paiements);
+  // Qui paie d'avance reçoit la totalité au lieu d'un acompte : même attente, autres mots.
+  const avance = paieDAvance(r);
+  const factureAcompte = r.factures.find(
+    (f) => (f.type === "acompte" || f.type === "totale") && f.status !== "annulee",
+  );
+  const ecart = features.paiements ? ecartFacturation(r) : 0;
+  const cautionDue = cautionAttendue(r);
   const factureCaution = r.factures.find((f) => f.type === "caution" && f.status !== "annulee");
 
   let titre: string;
@@ -342,23 +354,32 @@ export function CarteDecision({
       break;
     }
     case "signee":
-      titre = acompteAttendu ? "En attente de l'acompte" : "Convention signée";
+      titre = acompteAttendu
+        ? avance
+          ? "En attente du paiement"
+          : "En attente de l'acompte"
+        : "Convention signée";
       texte = (
         <>
           Convention signée{r.signerName ? ` par ${r.signerName}` : ""}
           {r.signedAt ? ` le ${dateHeure(r.signedAt)}` : ""}.
           {acompteAttendu ? (
             <span className="d-block mt-1">
-              Acompte attendu : <strong>{montant(r.acompte)}</strong>
+              {avance ? "Paiement attendu" : "Acompte attendu"} :{" "}
+              <strong>{montant(r.acompte)}</strong>
               {factureAcompte ? (
                 <>
                   {" "}
                   · facture {factureAcompte.numero} <StatutFacture status={factureAcompte.status} />
                 </>
               ) : (
-                <span className="text-muted"> · aucune facture d'acompte émise pour l'instant</span>
+                <span className="text-muted">
+                  {" "}
+                  · aucune facture {avance ? "" : "d'acompte "}émise pour l'instant
+                </span>
               )}
-              . Le règlement de l'acompte confirme le dossier automatiquement.
+              . {avance ? "Son règlement" : "Le règlement de l'acompte"} confirme le dossier
+              automatiquement.
             </span>
           ) : (
             " Il reste à confirmer le dossier."
@@ -390,11 +411,11 @@ export function CarteDecision({
             <Icone nom="receipt" taille={14} />
             <BoutonPost
               action={`/reservations/${r.id}/factures/creer`}
-              libelle="Facturer l'acompte"
+              libelle={avance ? "Facturer la totalité" : "Facturer l'acompte"}
               icone="receipt"
               classe="btn-link btn-sm p-0"
               csrf={csrf}
-              champs={{ type: "acompte" }}
+              champs={{ type: avance ? "totale" : "acompte" }}
             />
           </div>
         );
@@ -407,9 +428,7 @@ export function CarteDecision({
           <span className="d-block mt-1">
             <Icone nom="triangle-alert" taille={14} classes="text-warning" /> Caution de{" "}
             <strong>{montant(r.caution)}</strong>{" "}
-            {cautionDue === "a_emettre" ? (
-              "à émettre : aucune pièce n'est émise."
-            ) : factureCaution ? (
+            {factureCaution ? (
               <>
                 à encaisser · {factureCaution.numero}{" "}
                 <StatutFacture status={factureCaution.status} />
@@ -444,21 +463,7 @@ export function CarteDecision({
           />
         </>
       );
-      if (cautionDue === "a_emettre")
-        aide = (
-          <div className="decision-aide">
-            <Icone nom="receipt" taille={14} />
-            <BoutonPost
-              action={`/reservations/${r.id}/factures/creer`}
-              libelle="Émettre la caution"
-              icone="receipt"
-              classe="btn-link btn-sm p-0"
-              csrf={csrf}
-              champs={{ type: "caution" }}
-            />
-          </div>
-        );
-      else if (cautionDue)
+      if (cautionDue)
         aide = (
           <div className="decision-aide">
             <Icone nom="shield" taille={14} />
@@ -539,6 +544,23 @@ export function CarteDecision({
       </div>
       <p className="mb-3" style={{ fontSize: ".88rem" }}>
         {texte}
+        {ecart ? (
+          <span className="d-block mt-1">
+            <Icone nom="triangle-alert" taille={14} classes="text-warning" /> Le montant du dossier
+            a changé depuis sa facturation :{" "}
+            {ecart > 0 ? (
+              <>
+                <strong>{montant(ecart)}</strong> restent à facturer (
+                <a href="#factures">facture complémentaire</a>).
+              </>
+            ) : (
+              <>
+                <strong>{montant(-ecart)}</strong> ont été facturés en trop (
+                <a href="#factures">avoir</a>).
+              </>
+            )}
+          </span>
+        ) : null}
       </p>
       {peutDecider ? (
         <>
@@ -1542,7 +1564,9 @@ export function SectionMontants({
           </tr>
           {devis.acompte ? (
             <tr>
-              <td className="text-muted">dont acompte à la confirmation</td>
+              <td className="text-muted">
+                {mentionAcompte(devis.ttc, devis.acompte, "dont acompte à la confirmation")}
+              </td>
               <td className="text-end text-muted">{montant(devis.acompte)}</td>
             </tr>
           ) : null}
@@ -2186,14 +2210,17 @@ export function SectionFactures({
   peutFacturer: boolean;
 }) {
   const vivantes = r.factures.filter((f) => f.status !== "annulee");
-  const aAcompte = vivantes.some((f) => f.type === "acompte");
-  const aSolde = vivantes.some((f) => f.type === "solde");
+  // Une pièce de redevance déjà émise : l'acompte (ou la totalité) ne se propose plus.
+  const aRedevance = vivantes.some((f) => TYPES_REDEVANCE.includes(f.type));
+  const avance = paieDAvance(r);
+  const ecart = ecartFacturation(r);
   const aCaution = vivantes.some((f) => f.type === "caution");
   const facturable = ["signee", "confirmee", "terminee"].includes(r.status) && !r.gratuit;
   return (
     <Section
-      titre="Factures"
+      titre="Factures & caution"
       icone="receipt"
+      id="factures"
       nb={r.factures.length}
       ouverte={r.factures.length > 0}
     >
@@ -2238,23 +2265,46 @@ export function SectionFactures({
       )}
       {peutFacturer && facturable ? (
         <div className="d-flex gap-2 flex-wrap">
-          {!aAcompte && r.acompte > 0 ? (
+          {!aRedevance && r.acompte > 0 ? (
             <BoutonPost
               action={`/reservations/${r.id}/factures/creer`}
-              libelle={`Facturer l'acompte (${montant(r.acompte)})`}
+              libelle={`${avance ? "Facturer la totalité" : "Facturer l'acompte"} (${montant(r.acompte)})`}
               icone="receipt"
               csrf={csrf}
-              champs={{ type: "acompte" }}
+              champs={{ type: avance ? "totale" : "acompte" }}
               sm
             />
           ) : null}
-          {!aSolde && r.montantTtc > 0 ? (
+          {!avance && soldeNonFacture(r) ? (
             <BoutonPost
               action={`/reservations/${r.id}/factures/creer`}
               libelle="Facturer le solde"
               icone="receipt"
               csrf={csrf}
               champs={{ type: "solde" }}
+              confirm="Émettre la facture de solde maintenant, sans attendre son envoi automatique ?"
+              sm
+            />
+          ) : null}
+          {ecart > 0 ? (
+            <BoutonPost
+              action={`/reservations/${r.id}/factures/creer`}
+              libelle={`Émettre un complément (${montant(ecart)})`}
+              icone="receipt"
+              csrf={csrf}
+              champs={{ type: "complement" }}
+              confirm={`Émettre une facture complémentaire de ${montant(ecart)} ? Elle est envoyée à l'usager.`}
+              sm
+            />
+          ) : null}
+          {ecart < 0 ? (
+            <BoutonPost
+              action={`/reservations/${r.id}/factures/creer`}
+              libelle={`Émettre un avoir (${montant(-ecart)})`}
+              icone="receipt"
+              csrf={csrf}
+              champs={{ type: "avoir" }}
+              confirm={`Émettre un avoir de ${montant(-ecart)} ? L'usager est prévenu : la somme lui sera remboursée.`}
               sm
             />
           ) : null}

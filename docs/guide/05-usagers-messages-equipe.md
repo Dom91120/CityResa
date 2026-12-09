@@ -48,7 +48,7 @@ Ce chapitre présente le fichier des usagers (organisations et leurs comptes), l
 4. Remplissez le représentant légal (président d'une association, dirigeant d'une entreprise).
 5. Saisissez la personne qui utilisera le portail ; son courriel lui servira d'identifiant.
 6. Cliquez sur **Créer l'usager**.
-7. Un mot de passe provisoire s'affiche **une seule fois** : notez-le ou transmettez-le à la personne. Elle reçoit aussi un courriel de bienvenue.
+7. Un mot de passe provisoire s'affiche **une seule fois** : notez-le ou transmettez-le à la personne. Elle reçoit aussi un courriel de bienvenue. À sa première connexion, l'application lui demande de le remplacer par le sien avant d'ouvrir quoi que ce soit.
 
 **Règles à connaître**
 
@@ -108,7 +108,7 @@ Ce chapitre présente le fichier des usagers (organisations et leurs comptes), l
 **Comment faire**
 
 1. **Modifier la fiche** : cliquez sur **Modifier**. C'est là que vous changez le profil tarifaire, cochez « conventionnée » ou complétez les notes internes.
-2. **Ajouter un membre** : cliquez sur **Ajouter un membre**, saisissez prénom, nom, courriel, téléphone et fonction, puis **Créer le compte**. Un mot de passe provisoire s'affiche une seule fois et la personne reçoit le courriel de bienvenue.
+2. **Ajouter un membre** : cliquez sur **Ajouter un membre**, saisissez prénom, nom, courriel, téléphone et fonction, puis **Créer le compte**. Un mot de passe provisoire s'affiche une seule fois et la personne reçoit le courriel de bienvenue ; elle le remplace par le sien à sa première connexion.
 3. **Modifier un membre** : cliquez sur le crayon en bout de ligne, corrigez prénom, nom, courriel, téléphone ou fonction, puis **Enregistrer**. Le courriel est l'identifiant de connexion : s'il change, la personne se connecte avec la nouvelle adresse.
 4. **Gérer un membre** : en bout de ligne, les autres icônes permettent d'**exporter ses données** (réponse à une demande d'accès à ses données personnelles), d'**envoyer un lien de réinitialisation** du mot de passe, de **désactiver** ou **réactiver** le compte et, pour les gestionnaires, d'**anonymiser** le compte.
 

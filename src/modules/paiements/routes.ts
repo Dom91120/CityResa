@@ -88,12 +88,16 @@ export async function annuler(user: CurrentUser, id: number, form: FormData): Pr
       await prisma.reservationHistory.create({
         data: {
           reservationId: f.reservationId,
-          action: `Facture ${f.numero} annulée`,
+          action: `${f.type === "caution" ? "Caution" : "Facture"} ${f.numero} annulée`,
           performedBy: user.name,
         },
       });
     invalidateNavCounts();
-    return redirigerAvecMessage(retour, `Facture ${f.numero} annulée.`, "success");
+    return redirigerAvecMessage(
+      retour,
+      `${f.type === "caution" ? "Caution" : "Facture"} ${f.numero} annulée.`,
+      "success",
+    );
   } catch (e) {
     return erreur(e, retour);
   }
@@ -130,7 +134,11 @@ export async function renvoyer(user: CurrentUser, id: number, form: FormData): P
         "warning",
       );
     await auditRecord("renvoi facture", f.numero, "paiements", user.email);
-    return redirigerAvecMessage(retour, `Facture ${f.numero} renvoyée à l'usager.`, "success");
+    return redirigerAvecMessage(
+      retour,
+      `${f.type === "caution" ? "Caution" : "Facture"} ${f.numero} renvoyée à l'usager.`,
+      "success",
+    );
   } catch (e) {
     return erreur(e, retour);
   }

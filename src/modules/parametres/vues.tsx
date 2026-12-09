@@ -12,6 +12,7 @@ import { lireAcomptes } from "@/lib/acompte";
 import { estAdresseLocale } from "@/lib/adresse-site";
 import { decrireBareme, lireBareme } from "@/lib/annulation";
 import { JOURS_ISO, ORGANISATION_TYPES } from "@/lib/constantes";
+import { lireMomentSolde, tauxGeneralAcompte } from "@/lib/facturation";
 import { lireReglePieces, REGLES_PIECES } from "@/lib/pieces";
 import { colorMix, contraste, normalizeColor } from "@/lib/theming";
 import type { AppSettings } from "@/server/config-store";
@@ -265,7 +266,7 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
           max={100}
           step="0.5"
           valeur={cfg.ACOMPTE_PCT}
-          aide="Taux général. À 0, aucun acompte : la convention signée confirme le dossier."
+          aide="Taux général, sans effet quand les usagers paient d'avance. À 0, aucun acompte : la convention signée confirme le dossier."
         />
         <Champ
           label="Taux de TVA (%)"
@@ -315,6 +316,24 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
           aide="Statuts et assurance pour une association, assurance pour une entreprise ou un particulier. Un dossier déjà accepté n'est jamais remis en cause."
           pleine
         />
+        <Select
+          label="Envoi de la facture de solde"
+          name="SOLDE_MOMENT"
+          valeur={lireMomentSolde(cfg.SOLDE_MOMENT)}
+          options={[
+            ["avant", "Quelques jours avant l'événement"],
+            ["terminee", "Quand le dossier passe « Terminée »"],
+          ]}
+          aide="Le solde est créé à ce moment-là, pour le montant du dossier moins ce qui est déjà facturé. Sans objet pour un usager qui paie d'avance."
+        />
+        <Champ
+          label="Solde : jours avant l'événement"
+          name="SOLDE_JOURS_AVANT"
+          type="number"
+          min={0}
+          valeur={cfg.SOLDE_JOURS_AVANT}
+          aide="Utilisé quand le solde part avant l'événement."
+        />
         <fieldset className="grille-pleine" style={{ gridColumn: "1 / -1" }}>
           <legend className="form-label">Acompte par type d'usager (% du montant)</legend>
           <Grille colonnes={3}>
@@ -328,14 +347,14 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
                 max={100}
                 step="0.5"
                 valeur={acomptes[type] ?? ""}
-                placeholder={`Taux général (${cfg.ACOMPTE_PCT} %)`}
+                placeholder={`Taux général (${tauxGeneralAcompte(cfg.PAIEMENT_AVANCE, cfg.ACOMPTE_PCT)} %)`}
               />
             ))}
           </Grille>
           <div className="form-text">
-            Un champ vide laisse le type au taux général ; 0 dispense ce type d'acompte. Un dossier
-            sans organisation est celui d'un particulier. Le taux s'applique aux devis à venir : les
-            dossiers déjà chiffrés gardent leur acompte.
+            Un champ vide laisse le type au taux général ; 0 dispense ce type d'acompte, 100 le fait
+            payer d'avance. Un dossier sans organisation est celui d'un particulier. Le taux
+            s'applique aux devis à venir : les dossiers déjà chiffrés gardent leur acompte.
           </div>
         </fieldset>
         <Champ
@@ -392,17 +411,77 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
       </Grille>
       <div className="d-flex flex-column gap-2 mt-2 mb-3">
         <Interrupteur
-          label="Les associations paient sur le secteur Salles"
-          name="ASSOCIATIONS_PAIENT_SALLE"
-          coche={cfg.ASSOCIATIONS_PAIENT_SALLE}
-          aide="Désactivé : toute réservation d'une association sur un espace du secteur est gratuite d'office (ni redevance, ni acompte), quelle que soit la grille tarifaire ; la caution de l'espace reste due."
+          label="Les usagers paient d'avance"
+          name="PAIEMENT_AVANCE"
+          coche={cfg.PAIEMENT_AVANCE}
+          aide="Activé : à la signature de la convention, l'usager reçoit la facture de la totalité (et la caution) ; son règlement confirme le dossier, et aucun solde ne suit. Désactivé : il reçoit l'acompte et la caution, puis le solde plus tard. Un taux d'acompte saisi pour un type d'usager prime sur ce réglage."
         />
-        <Interrupteur
-          label="Les associations paient sur le secteur Sports"
-          name="ASSOCIATIONS_PAIENT_SPORT"
-          coche={cfg.ASSOCIATIONS_PAIENT_SPORT}
-          aide="Activé : la grille tarifaire de chaque espace s'applique."
-        />
+        <fieldset className="mb-1">
+          <legend className="form-label">Associations, par secteur</legend>
+          <table className="table table-sm align-middle mb-1" style={{ maxWidth: 460 }}>
+            <thead>
+              <tr>
+                <th scope="col">Secteur</th>
+                <th scope="col">Paient la redevance</th>
+                <th scope="col">Versent la caution</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(
+                [
+                  [
+                    "Salles",
+                    "SALLE",
+                    cfg.ASSOCIATIONS_PAIENT_SALLE,
+                    cfg.ASSOCIATIONS_CAUTION_SALLE,
+                  ],
+                  [
+                    "Sports",
+                    "SPORT",
+                    cfg.ASSOCIATIONS_PAIENT_SPORT,
+                    cfg.ASSOCIATIONS_CAUTION_SPORT,
+                  ],
+                ] as const
+              ).map(([secteur, cle, paient, caution]) => (
+                <tr key={cle}>
+                  <th scope="row" className="fw-normal">
+                    {secteur}
+                  </th>
+                  <td>
+                    <div className="form-check form-switch mb-0">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        name={`ASSOCIATIONS_PAIENT_${cle}`}
+                        defaultChecked={paient}
+                        aria-label={`Les associations paient la redevance sur le secteur ${secteur}`}
+                      />
+                    </div>
+                  </td>
+                  <td>
+                    <div className="form-check form-switch mb-0">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        name={`ASSOCIATIONS_CAUTION_${cle}`}
+                        defaultChecked={caution}
+                        aria-label={`Les associations versent la caution sur le secteur ${secteur}`}
+                      />
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="form-text">
+            Redevance désactivée : toute réservation d'une association sur le secteur est gratuite
+            d'office (ni redevance, ni acompte), quelle que soit la grille tarifaire. Caution
+            désactivée : la caution des espaces du secteur ne lui est pas demandée. Les deux
+            réglages sont indépendants et valent pour les devis à venir.
+          </div>
+        </fieldset>
         <Interrupteur
           label="Rappel aux usagers 7 jours avant"
           name="RAPPEL_J7"

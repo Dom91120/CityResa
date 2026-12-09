@@ -109,9 +109,21 @@ function annoncer(email: string, password: string, created: boolean): void {
   console.log(`${"=".repeat(64)}\n`);
 }
 
-/** Crée ou met à jour l'identifiant Better Auth (table auth_account) d'un utilisateur. */
-export async function poserMotDePasse(userId: string, password: string): Promise<void> {
+/**
+ * Crée ou met à jour l'identifiant Better Auth (table auth_account) d'un utilisateur.
+ * `provisoire` : le mot de passe est généré par la collectivité, la personne devra en choisir
+ * un à sa première connexion. Tout autre appel (elle le choisit elle-même) lève cette obligation.
+ */
+export async function poserMotDePasse(
+  userId: string,
+  password: string,
+  opts: { provisoire?: boolean } = {},
+): Promise<void> {
   const hash = await hashPassword(password);
+  await prisma.user.update({
+    where: { id: userId },
+    data: { motDePasseProvisoire: Boolean(opts.provisoire) },
+  });
   const cred = await prisma.authAccount.findFirst({ where: { userId, providerId: "credential" } });
   if (cred) await prisma.authAccount.update({ where: { id: cred.id }, data: { password: hash } });
   else

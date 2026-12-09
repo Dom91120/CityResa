@@ -443,7 +443,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     adressé à Hélène Petit porte la consigne et la ligne
     « [pièce jointe] convention-R260016-signee.pdf ».
 
-53. Dépliez la section **Factures** (elle est vide) et cliquez sur **Facturer l'acompte
+53. Dépliez la section **Factures & caution** (elle est vide) et cliquez sur **Facturer l'acompte
     (342,30 €)**.
 
     ✔ **Résultat attendu** : aucune facture n'est émise ; le message dit « La facture n'est

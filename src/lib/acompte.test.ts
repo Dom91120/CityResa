@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   associationExoneree,
+  associationSansCaution,
   decrireAcomptes,
+  dispenseDeCaution,
   ecrireAcomptes,
   lireAcomptes,
   tauxAcompte,
@@ -79,6 +81,17 @@ describe("tauxAcompteDe", () => {
   });
 });
 
+describe("associationSansCaution", () => {
+  const versent = { salle: true, sport: false };
+  it("dispense de caution les associations du secteur réglé ainsi, elles seules", () => {
+    expect(associationSansCaution(versent, "sport", "association")).toBe(true);
+    expect(associationSansCaution(versent, "salle", "association")).toBe(false);
+    expect(associationSansCaution(versent, "sport", "entreprise")).toBe(false);
+    expect(associationSansCaution(versent, "sport", null)).toBe(false);
+    expect(associationSansCaution(versent, "autre", "association")).toBe(false);
+  });
+});
+
 describe("associationExoneree", () => {
   const paient = { salle: false, sport: true };
 
@@ -92,5 +105,18 @@ describe("associationExoneree", () => {
     expect(associationExoneree(paient, "salle", "particulier")).toBe(false);
     expect(associationExoneree(paient, "salle", null)).toBe(false);
     expect(associationExoneree({}, "salle", "association")).toBe(false);
+  });
+});
+
+describe("dispenseDeCaution", () => {
+  const versent = { salle: true, sport: false };
+  it("un service de la collectivité ne verse jamais de caution", () => {
+    expect(dispenseDeCaution(versent, "salle", "service_interne")).toBe(true);
+    expect(dispenseDeCaution(versent, "sport", "service_interne")).toBe(true);
+  });
+  it("les autres suivent le réglage des associations", () => {
+    expect(dispenseDeCaution(versent, "sport", "association")).toBe(true);
+    expect(dispenseDeCaution(versent, "salle", "association")).toBe(false);
+    expect(dispenseDeCaution(versent, "sport", "particulier")).toBe(false);
   });
 });

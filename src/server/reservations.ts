@@ -7,6 +7,7 @@
 import type { Prisma } from "@/generated/prisma/client";
 import {
   associationExoneree,
+  dispenseDeCaution,
   lireAcomptes,
   tauxAcompteDe,
   type UsagerDevis,
@@ -32,6 +33,7 @@ import {
   verifierRegles,
 } from "@/lib/creneaux";
 import { manquesDossier, nomRepresentant, phraseManques } from "@/lib/dossier-usager";
+import { tauxGeneralAcompte } from "@/lib/facturation";
 import { dateHeure, dateMoyenne, montant, plage } from "@/lib/libelles";
 import { proposable } from "@/lib/materiel-stock";
 import { STATUTS_OPTION } from "@/lib/options";
@@ -263,6 +265,14 @@ export async function deviser(
     espace.secteur,
     usager.type,
   );
+  // La caution des associations se règle à part, par secteur, qu'elles paient ou non.
+  const cautionEspace = dispenseDeCaution(
+    { salle: cfg.ASSOCIATIONS_CAUTION_SALLE, sport: cfg.ASSOCIATIONS_CAUTION_SPORT },
+    espace.secteur,
+    usager.type,
+  )
+    ? 0
+    : espace.cautionAmount;
   const devis = calculerDevis({
     tarifs,
     profilId: usager.profilId,
@@ -280,13 +290,19 @@ export async function deviser(
       quantite: materiels.find((x) => x.materielId === m.id)?.quantite ?? 1,
     })),
     tvaTaux: cfg.TVA_TAUX,
-    caution: espace.cautionAmount,
+    caution: cautionEspace,
     gratuit: gratuit || exonere,
-    acomptePct: tauxAcompteDe(cfg.ACOMPTE_PCT, lireAcomptes(cfg.ACOMPTE_PAR_TYPE), usager),
+    // « Les usagers paient d'avance » porte le taux général à 100 % : l'acompte est la totalité.
+    acomptePct: tauxAcompteDe(
+      tauxGeneralAcompte(cfg.PAIEMENT_AVANCE, cfg.ACOMPTE_PCT),
+      lireAcomptes(cfg.ACOMPTE_PAR_TYPE),
+      usager,
+    ),
   });
   if (!exonere) return devis;
-  // La caution n'est pas une redevance : elle reste due, comme avec un tarif nul dans la grille.
-  const caution = gratuit ? 0 : Math.round((espace.cautionAmount || 0) * 100) / 100;
+  // La caution n'est pas une redevance : elle reste due, comme avec un tarif nul dans la grille,
+  // sauf si le secteur en dispense les associations.
+  const caution = gratuit ? 0 : Math.round((cautionEspace || 0) * 100) / 100;
   return { ...devis, gratuit, exonere: true, caution };
 }
 
@@ -516,6 +532,10 @@ export async function creerReservation(
       montantTtc: devis.ttc,
       acompte: devis.acompte,
       caution: devis.caution,
+      // Un dossier créé d'emblée acquis attend sa caution, comme après une acceptation.
+      ...(devis.caution > 0 && ["acceptee", "signee", "confirmee"].includes(statut)
+        ? { cautionStatus: "attendue" }
+        : {}),
       gratuit: devis.gratuit,
       gratuitMotif: devis.gratuit ? (e.gratuitMotif?.trim().slice(0, 300) ?? null) : null,
       optionExpiresAt:
@@ -591,6 +611,17 @@ export async function creerReservation(
     );
   }
   if (e.sansCourriel) return r;
+  // Un dossier créé d'emblée signé ou confirmé (saisie d'un agent) entre dans la même séquence
+  // de facturation qu'après une signature : acompte (ou totalité) et caution, puis le solde si
+  // son moment est déjà venu.
+  if (statut === "signee" || statut === "confirmee") {
+    const { demarrerFacturation, emettreSoldeSiDu } = await import("@/server/facturation");
+    await demarrerFacturation(r, acteur).catch((err) => console.error("[facture]", err));
+    if (statut === "confirmee") {
+      const maj = (await chargerReservation(r.id)) as ReservationComplete | null;
+      if (maj) await emettreSoldeSiDu(maj, acteur).catch((err) => console.error("[facture]", err));
+    }
+  }
   const lienBo = `${cfg.APP_BASE_URL}/reservations/${r.id}`;
   const dates =
     plage(r.startAt, r.endAt) + (creneaux.length > 1 ? ` (${creneaux.length} créneaux)` : "");
@@ -643,14 +674,22 @@ export async function creerReservation(
   return r;
 }
 
+/** Une émission d'office qui échoue ne fait pas échouer le changement de statut. */
+function sansEchec(p: Promise<boolean>): Promise<boolean> {
+  return p.catch((e) => {
+    console.error("[facture]", e);
+    return false;
+  });
+}
+
 /**
  * Une facture émise d'office (à la signature, à la confirmation) respecte le circuit du dossier :
  * s'il soumet toute facture à un visa, le visa est demandé et la facture attend ; l'agent
  * l'émettra depuis la fiche une fois la réponse reçue.
  */
-async function factureRetenue(
+export async function factureRetenue(
   r: ReservationComplete,
-  type: "acompte" | "solde",
+  type: "acompte" | "totale" | "solde" | "caution",
   acteur: string,
 ): Promise<boolean> {
   const { retenuAvant } = await import("@/server/circuits");
@@ -675,7 +714,7 @@ async function factureRetenue(
   await historiser(
     r.id,
     "Facture en attente",
-    `La facture ${type === "acompte" ? "d'acompte" : "du solde"} sera émise après : ${libelles.join(", ")}`,
+    `${{ acompte: "La facture d'acompte", totale: "La facture", solde: "La facture du solde", caution: "La caution" }[type]} sera émise après : ${libelles.join(", ")}`,
     acteur,
   );
   return true;
@@ -961,32 +1000,26 @@ export async function changerStatut(
       await genererConvention(maj, acteur.name).catch((e) => console.error("[convention]", e));
     }
     const apres = (await chargerReservation(id)) as ReservationComplete;
-    const premiere = apres.acompte > 0 ? "acompte" : "solde";
-    if (
-      enabledIn(cfg, "paiements") &&
-      apres.montantTtc > 0 &&
-      !apres.factures.length &&
-      !(await factureRetenue(apres, premiere, acteur.name))
-    ) {
-      const { creerFacture } = await import("@/server/factures");
-      await creerFacture(apres, premiere, acteur.name).catch((e) => console.error("[facture]", e));
-    }
+    // Ce qui n'est pas parti à la signature part ici : acompte (ou totalité) et caution dans un
+    // seul courriel ; le solde suit, tout de suite si son moment est déjà venu.
+    const { demarrerFacturation, emettreSoldeSiDu } = await import("@/server/facturation");
+    await demarrerFacturation(apres, acteur.name).catch((e) => console.error("[facture]", e));
+    const facture = (await chargerReservation(id)) as ReservationComplete;
+    await emettreSoldeSiDu(facture, acteur.name).catch((e) => console.error("[facture]", e));
     await courrielUsager(apres, "reservation_confirmee");
     return (await chargerReservation(id)) as ReservationComplete;
   }
   if (effectif === "signee") {
-    // Convention signée, acompte attendu : la facture d'acompte part tout de suite.
-    const dejaAcompte = maj.factures.some((f) => f.type === "acompte" && f.status !== "annulee");
-    if (
-      enabledIn(cfg, "paiements") &&
-      maj.acompte > 0 &&
-      !dejaAcompte &&
-      !(await factureRetenue(maj, "acompte", acteur.name))
-    ) {
-      const { creerFacture } = await import("@/server/factures");
-      await creerFacture(maj, "acompte", acteur.name).catch((e) => console.error("[facture]", e));
+    // Convention signée, acompte (ou totalité) attendu : il part tout de suite, avec la caution.
+    const { demarrerFacturation } = await import("@/server/facturation");
+    if (await sansEchec(demarrerFacturation(maj, acteur.name)))
       return (await chargerReservation(id)) as ReservationComplete;
-    }
+  }
+  if (effectif === "terminee") {
+    // L'événement a eu lieu : le solde part s'il n'est pas déjà émis.
+    const { emettreSoldeSiDu } = await import("@/server/facturation");
+    if (await sansEchec(emettreSoldeSiDu(maj, acteur.name)))
+      return (await chargerReservation(id)) as ReservationComplete;
   }
   if (effectif === "refusee")
     await courrielUsager(maj, "reservation_refusee", { motif: opts.motif ?? "non précisé" });

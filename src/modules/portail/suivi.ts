@@ -5,6 +5,7 @@
  */
 import type { Prisma } from "@/generated/prisma/client";
 import { RESERVATION_STATUS, type ReservationStatus } from "@/lib/constantes";
+import { paieDAvance } from "@/lib/facturation";
 import type { AppSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { enabledIn } from "@/server/features";
@@ -82,6 +83,8 @@ export function prochaineEtape(
 ): Etape {
   const s = r.status as ReservationStatus;
   const facturesDues = r.factures.filter((f) => f.status === "a_payer");
+  // Une caution n'est pas une facture : le portail la nomme quand elle seule reste à régler.
+  const seuleCaution = facturesDues.length > 0 && facturesDues.every((f) => f.type === "caution");
   switch (s) {
     case "a_traiter":
       return {
@@ -117,7 +120,9 @@ export function prochaineEtape(
     case "signee":
       return facturesDues.length
         ? {
-            texte: "Convention signée : votre réservation sera confirmée à réception de l'acompte.",
+            texte: paieDAvance(r)
+              ? "Convention signée : votre réservation sera confirmée à réception de votre paiement."
+              : "Convention signée : votre réservation sera confirmée à réception de l'acompte.",
             icone: "credit-card",
             teinte: "violet",
             action: "factures",
@@ -131,11 +136,13 @@ export function prochaineEtape(
     case "confirmee":
       return facturesDues.length
         ? {
-            texte: "Réservation confirmée. Une facture reste à régler avant l'événement.",
+            texte: seuleCaution
+              ? "Réservation confirmée. La caution reste à régler avant l'événement."
+              : "Réservation confirmée. Une facture reste à régler avant l'événement.",
             icone: "credit-card",
             teinte: "emerald",
             action: "factures",
-            bouton: "Voir la facture",
+            bouton: seuleCaution ? "Voir la caution" : "Voir la facture",
           }
         : {
             texte: "Tout est en ordre : l'espace est réservé pour vous.",

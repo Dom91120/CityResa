@@ -32,7 +32,15 @@ import { chargerFacture } from "@/server/factures";
 import { idDeRoute } from "@/server/guards";
 import { contexteModule } from "@/server/module";
 
-export const metadata = { title: "Facture - CityRésa" };
+/** L'onglet nomme la pièce : « Caution », « Avoir » ou « Facture ». */
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const id = Number((await params).id);
+  const f = Number.isInteger(id)
+    ? await prisma.facture.findUnique({ where: { id }, select: { type: true } })
+    : null;
+  const nom = f?.type === "caution" ? "Caution" : f?.type === "avoir" ? "Avoir" : "Facture";
+  return { title: `${nom} - CityRésa` };
+}
 
 export default async function FacturePage({ params }: { params: Promise<{ id: string }> }) {
   const page = await contexteModule("paiements", "paiements");
@@ -56,15 +64,19 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
     : [];
   const courrielConnu = Boolean(contact?.email ?? client?.email);
   const ici = `/paiements/${f.id}`;
+  // Une caution n'est pas une facture : la fiche la nomme par son nom.
+  const depot = f.type === "caution";
+  const nom = f.type === "avoir" ? "Avoir" : depot ? "Caution" : "Facture";
+  const laPiece = depot ? "la caution" : "la facture";
   return (
     <>
       <Entete
-        titre={`${f.type === "avoir" ? "Avoir" : "Facture"} ${f.numero}`}
+        titre={`${nom} ${f.numero}`}
         sousTitre={f.libelle}
         retour="/paiements"
         badges={
           <>
-            <TypeFacture type={f.type} />
+            {depot ? null : <TypeFacture type={f.type} />}
             <StatutFacture status={f.status} />
             {retard ? (
               <Chip teinte="red" dot>
@@ -111,7 +123,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
               </form>
             ) : null}
             <a
-              href={lienApercu(`${ici}/pdf`, `Facture ${f.numero}`, ici)}
+              href={lienApercu(`${ici}/pdf`, `${nom} ${f.numero}`, ici)}
               className="btn btn-outline-secondary"
             >
               <Icone nom="file-text" taille={14} /> PDF
@@ -126,7 +138,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
               libelle={courrielConnu ? "Renvoyer à l'usager" : "Renvoyer (aucun courriel connu)"}
               icone="send"
               csrf={page.csrf}
-              confirm={`Renvoyer la facture ${f.numero} par courriel, avec le PDF en pièce jointe ?`}
+              confirm={`Renvoyer ${laPiece} ${f.numero} par courriel, avec le PDF en pièce jointe ?`}
             />
           ) : null,
           r ? (
@@ -150,14 +162,14 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
             <MenuPost
               key="annuler"
               url={`${ici}/annuler`}
-              libelle="Annuler la facture"
+              libelle={`Annuler ${laPiece}`}
               icone="ban"
               csrf={page.csrf}
               danger
               confirm={
                 f.paiements.length
-                  ? "Cette facture porte déjà un règlement : l'annulation sera refusée. Continuer ?"
-                  : `Annuler la facture ${f.numero} ? Elle restera visible, marquée « Annulée ».`
+                  ? `${depot ? "Cette caution" : "Cette facture"} porte déjà un règlement : l'annulation sera refusée. Continuer ?`
+                  : `Annuler ${laPiece} ${f.numero} ? Elle restera visible, marquée « Annulée ».`
               }
             />
           ) : null,
@@ -166,7 +178,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
 
       <div className="fiche-colonnes fiche-colonnes--50-50">
         <div className="data-card">
-          <Section titre="Facture" icone="receipt">
+          <Section titre={depot ? "Caution" : "Facture"} icone={depot ? "shield" : "receipt"}>
             <Lus intitule="65px">
               <Lu label="Numéro" valeur={f.numero} />
               <Lu label="Type" valeur={FACTURE_TYPES[f.type] ?? f.type} />
@@ -388,7 +400,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                     : aRembourser(f)
                       ? `Un avoir ne s'encaisse pas : ${montant(f.montantTtc)} à rembourser à l'usager.`
                       : f.status === "annulee"
-                        ? "Cette facture est annulée."
+                        ? `${depot ? "Cette caution" : "Cette facture"} est annulée.`
                         : "Rien à encaisser."}
                 </p>
               </div>
@@ -405,7 +417,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
           csrf={page.csrf}
           bouton="Enregistrer"
           icone="banknote"
-          aide={`Reste dû : ${montant(reste)}. Un règlement qui atteint le total solde la facture et prévient l'usager.`}
+          aide={`Reste dû : ${montant(reste)}. Un règlement qui atteint le total solde ${laPiece} et prévient l'usager.`}
         >
           <input type="hidden" name="next" value={ici} />
           <div className="grille grille-2">

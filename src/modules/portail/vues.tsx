@@ -6,6 +6,7 @@
 import { Icone } from "@/components/icones";
 import { Avatar, Chip, Frise, StatutResa } from "@/components/macros";
 import { JOURS_ISO } from "@/lib/constantes";
+import { mentionAcompte } from "@/lib/facturation";
 import {
   dateCourte,
   dateHeure,
@@ -567,7 +568,9 @@ export function Montants({ devis, gratuit }: { devis: Devis; gratuit: boolean })
         </tr>
         {devis.acompte && !gratuit ? (
           <tr>
-            <td className="text-muted">dont acompte à la signature</td>
+            <td className="text-muted">
+              {mentionAcompte(devis.ttc, devis.acompte, "dont acompte à la signature")}
+            </td>
             <td className="text-end text-muted">{montant(devis.acompte)}</td>
           </tr>
         ) : null}

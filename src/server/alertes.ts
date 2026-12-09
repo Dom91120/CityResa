@@ -304,7 +304,7 @@ export async function alertes(
         niveau: "warning",
         icone: "shield",
         titre: `${attendues} caution${attendues > 1 ? "s" : ""} attendue${attendues > 1 ? "s" : ""} sur ${attendues > 1 ? "des dossiers confirmés" : "un dossier confirmé"}`,
-        detail: "À émettre ou à encaisser avant l'événement.",
+        detail: "À encaisser avant l'événement.",
         nb: attendues,
         href: "/reservations?caution=attendue",
       });

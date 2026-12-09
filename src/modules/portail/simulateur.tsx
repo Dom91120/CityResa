@@ -7,6 +7,7 @@ import { Section } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
 import { reglesAuCreneau, verifierRegles } from "@/lib/creneaux";
+import { paieDAvance } from "@/lib/facturation";
 import { montant, plage } from "@/lib/libelles";
 import { lienDemande, lireSimulation, type Params, verdict } from "@/lib/simulateur";
 import type { EspacePortail } from "@/modules/portail/catalogue";
@@ -193,7 +194,9 @@ export async function Simulateur({
           )}
           <p className="small text-muted mb-2">
             {resultat.devis.acompte
-              ? `Acompte à la signature : ${montant(resultat.devis.acompte)}. `
+              ? paieDAvance({ montantTtc: resultat.devis.ttc, acompte: resultat.devis.acompte })
+                ? "Payable d'avance, à la signature. "
+                : `Acompte à la signature : ${montant(resultat.devis.acompte)}. `
               : ""}
             {resultat.devis.caution
               ? `Caution : ${montant(resultat.devis.caution)}, restituée après l'événement. `

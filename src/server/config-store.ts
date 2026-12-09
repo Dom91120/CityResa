@@ -28,6 +28,9 @@ export const BOOL_KEYS = new Set([
   "RAPPEL_J7",
   "ASSOCIATIONS_PAIENT_SALLE",
   "ASSOCIATIONS_PAIENT_SPORT",
+  "ASSOCIATIONS_CAUTION_SALLE",
+  "ASSOCIATIONS_CAUTION_SPORT",
+  "PAIEMENT_AVANCE",
   "RAPPEL_J1",
   "PLANNING_HEBDO_ENABLED",
   "VALIDATION_COMPTE_USAGER",
@@ -39,6 +42,7 @@ export const INT_KEYS = new Set([
   "BACKUP_DB_KEEP",
   "RELANCE_SIGNATURE_JOURS",
   "ARCHIVAGE_AUTO_JOURS",
+  "SOLDE_JOURS_AVANT",
   "DELAI_ANNULATION_JOURS",
   "SIGNATURE_VALIDITE_HEURES",
   "ALERTE_PIECES_JOURS",
@@ -67,6 +71,7 @@ export const MANAGED = new Set<string>([
   "COLLECTIVITE_ADRESSE",
   "COLLECTIVITE_EMAIL",
   "PIECES_REGLE",
+  "SOLDE_MOMENT",
   "ANNULATION_BAREME",
   "ACOMPTE_PAR_TYPE",
   "COLLECTIVITE_TELEPHONE",
@@ -160,6 +165,14 @@ export type AppSettings = EnvOnly & {
   ASSOCIATIONS_PAIENT_SALLE: boolean;
   /** Même réglage pour le secteur Sports. */
   ASSOCIATIONS_PAIENT_SPORT: boolean;
+  /** Les associations versent-elles la caution de l'espace sur le secteur Salles ? Sports ? */
+  ASSOCIATIONS_CAUTION_SALLE: boolean;
+  ASSOCIATIONS_CAUTION_SPORT: boolean;
+  /** Les usagers paient d'avance : le taux général d'acompte vaut 100 % (un taux par type prime). */
+  PAIEMENT_AVANCE: boolean;
+  /** Quand part la facture de solde : « avant » (SOLDE_JOURS_AVANT jours avant l'événement) ou « terminee ». */
+  SOLDE_MOMENT: string;
+  SOLDE_JOURS_AVANT: number;
   RAPPEL_J7: boolean;
   RAPPEL_J1: boolean;
   /** Planning hebdomadaire (PDF) envoyé aux gestionnaires de chaque espace. */
@@ -304,6 +317,11 @@ export function envDefaults(): AppSettings {
     ACOMPTE_PAR_TYPE: envStr("ACOMPTE_PAR_TYPE", ""),
     ASSOCIATIONS_PAIENT_SALLE: envBool("ASSOCIATIONS_PAIENT_SALLE", true),
     ASSOCIATIONS_PAIENT_SPORT: envBool("ASSOCIATIONS_PAIENT_SPORT", true),
+    ASSOCIATIONS_CAUTION_SALLE: envBool("ASSOCIATIONS_CAUTION_SALLE", false),
+    ASSOCIATIONS_CAUTION_SPORT: envBool("ASSOCIATIONS_CAUTION_SPORT", true),
+    PAIEMENT_AVANCE: envBool("PAIEMENT_AVANCE", false),
+    SOLDE_MOMENT: envStr("SOLDE_MOMENT", "avant"),
+    SOLDE_JOURS_AVANT: envInt("SOLDE_JOURS_AVANT", 7),
     RAPPEL_J7: envBool("RAPPEL_J7", true),
     RAPPEL_J1: envBool("RAPPEL_J1", true),
     PLANNING_HEBDO_ENABLED: envBool("PLANNING_HEBDO_ENABLED", false),

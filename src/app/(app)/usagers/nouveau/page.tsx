@@ -32,7 +32,7 @@ export default async function NouvelUsagerPage() {
         retour="/usagers"
         sousTitre={
           avecCompte
-            ? "L'organisation et son premier compte d'accès au portail. Un mot de passe provisoire sera généré et affiché une seule fois."
+            ? "L'organisation et son premier compte d'accès au portail. Un mot de passe provisoire sera généré et affiché une seule fois, à remplacer à la première connexion."
             : "La fiche de l'organisation. Le portail est fermé : aucun compte d'accès n'est créé, les agents saisissent ses demandes."
         }
         libelle="Créer l'usager"

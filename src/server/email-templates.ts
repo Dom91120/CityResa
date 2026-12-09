@@ -266,9 +266,18 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Facture émise (usager)",
     subject: "Votre {{type_facture}} {{numero_facture}} · réservation {{numero}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Une {{type_facture}} d\'un montant de <strong>{{montant}}</strong> a été émise pour votre réservation <strong>{{numero}}</strong> ({{espace}}, {{dates}}). Échéance : {{echeance}}.</p><p>Modalités de règlement : {{modalites}}</p><p>Dossier : <a href="{{lien}}">Voir la facture</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Une {{type_facture}} d\'un montant de <strong>{{montant}}</strong> a été émise pour votre réservation <strong>{{numero}}</strong> ({{espace}}, {{dates}}). Échéance : {{echeance}}.</p><p>Modalités de règlement : {{modalites}}</p><p>Dossier : <a href="{{lien}}">Ouvrir mon dossier</a></p>' +
       SIGNATURE,
     aide: "Envoyé à l'émission d'une facture.",
+  },
+  {
+    key: "pieces_emises",
+    label: "Pièces de paiement émises ensemble (usager)",
+    subject: "Vos documents de paiement · réservation {{numero}}",
+    body:
+      '<p>Bonjour {{prenom}},</p><p>Pour votre réservation <strong>{{numero}}</strong> ({{espace}}, {{dates}}), vous trouverez en pièces jointes :</p>{{{pieces}}}<p>Modalités de règlement : {{modalites}}</p><p>Dossier : <a href="{{lien}}">Ouvrir mon dossier</a></p>' +
+      SIGNATURE,
+    aide: "Envoyé au début du dossier : l'acompte (ou la totalité, si l'usager paie d'avance) et la caution dans un seul message, PDF joints.",
   },
   {
     key: "facture_libre",
@@ -472,6 +481,12 @@ export function formesAnciennes(body: string): string[] {
 
 export const EMAIL_TEMPLATE_ANCIENS: Record<string, { subject: string; body: string }[]> = {
   facture_emise: [
+    {
+      subject: "Votre {{type_facture}} {{numero_facture}} · réservation {{numero}}",
+      body:
+        '<p>Bonjour {{prenom}},</p><p>Une {{type_facture}} d\'un montant de <strong>{{montant}}</strong> a été émise pour votre réservation <strong>{{numero}}</strong> ({{espace}}, {{dates}}). Échéance : {{echeance}}.</p><p>Modalités de règlement : {{modalites}}</p><p>Dossier : <a href="{{lien}}">Voir la facture</a></p>' +
+        SIGNATURE,
+    },
     {
       subject: "{{type_facture}} {{numero_facture}} · réservation {{numero}}",
       body:

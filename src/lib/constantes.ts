@@ -336,6 +336,8 @@ export const FACTURE_TYPES: Record<string, string> = {
   acompte: "Acompte",
   solde: "Solde",
   caution: "Caution",
+  totale: "Totalité",
+  complement: "Complément",
   avoir: "Avoir",
   frais: "Frais d'annulation",
 };

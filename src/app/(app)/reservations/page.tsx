@@ -252,14 +252,9 @@ export default async function ReservationsPage({
             }
           />
         ) : f.vue === "table" ? (
-          <TableResa
-            rows={lignes}
-            pathname={page.pathname}
-            search={page.search}
-            paiements={page.features.paiements}
-          />
+          <TableResa rows={lignes} pathname={page.pathname} search={page.search} />
         ) : (
-          lignes.map((r) => <CarteResa key={r.id} r={r} paiements={page.features.paiements} />)
+          lignes.map((r) => <CarteResa key={r.id} r={r} />)
         )}
       </div>
       <PaginationBar p={p} pathname={page.pathname} search={page.search} />

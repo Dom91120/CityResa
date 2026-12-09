@@ -190,6 +190,11 @@ scénarios 1 à 12 : le journal d'audit en montre les traces.
 
     ✔ **Résultat attendu** : la nouvelle sauvegarde apparaît dans la liste des fichiers.
 
+    Sur un poste où PostgreSQL tourne dans Docker, l'outil `pg_dump` n'est pas installé : le
+    message « pg_dump introuvable » s'affiche. Réglez alors dans `.env` les deux lignes prévues
+    dans `.env.example` : `PG_DUMP_BIN` (`docker exec cityresa-pg pg_dump`) et `PG_DUMP_URL`
+    (l'adresse de la base vue du conteneur, port 5432), relancez le serveur et recommencez.
+
 23. Sur la ligne de cette sauvegarde, cliquez sur l'icône **Télécharger**.
 
     ✔ **Résultat attendu** : vous obtenez un fichier daté.

@@ -52,7 +52,11 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
     ),
   ]);
   const ici = `/portail/mes-reservations/${r.id}`;
-  const avenantASigner = features.signature ? (r.avenants.find((a) => !a.signedAt) ?? null) : null;
+  // Un avenant ne se signe que sur un dossier vivant : annulé, refusé ou clos, il n'attend plus rien.
+  const avenantASigner =
+    features.signature && ["signee", "confirmee"].includes(r.status)
+      ? (r.avenants.find((a) => !a.signedAt) ?? null)
+      : null;
   const etape: Etape = avenantASigner
     ? {
         texte: "Les créneaux de votre réservation ont changé : il vous reste à signer l'avenant.",
@@ -365,7 +369,12 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         </Section>
 
         {features.paiements ? (
-          <Section titre="Factures" icone="receipt" id="factures" nb={r.factures.length || null}>
+          <Section
+            titre="Factures & caution"
+            icone="receipt"
+            id="factures"
+            nb={r.factures.length || null}
+          >
             {r.factures.length ? (
               <div className="table-responsive">
                 <table className="table mb-0">
@@ -393,7 +402,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                           <a
                             href={lienApercu(
                               `${ici}/factures/${f.id}/pdf`,
-                              `Facture ${f.numero}`,
+                              `${f.type === "caution" ? "Caution" : "Facture"} ${f.numero}`,
                               ici,
                             )}
                             className="btn btn-sm btn-outline-secondary"
@@ -407,7 +416,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                 </table>
                 <p className="text-muted small mt-2 mb-0">
                   Règlement en régie auprès de la collectivité, par chèque à l'ordre du Trésor
-                  public ou par virement (coordonnées sur la facture).
+                  public ou par virement (coordonnées sur le document).
                 </p>
               </div>
             ) : (

@@ -3165,7 +3165,12 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
     }
 
     // Factures et paiements des dossiers signés, confirmés, terminés ou archivés.
-    if (devis.ttc > 0 && ["signee", "confirmee", "terminee", "archivee"].includes(s.statut)) {
+    // Un dossier gratuit en cours n'a qu'une pièce, sa caution, émise comme les autres au début.
+    const enCours = s.statut === "signee" || s.statut === "confirmee";
+    if (
+      (devis.ttc > 0 && ["signee", "confirmee", "terminee", "archivee"].includes(s.statut)) ||
+      (devis.caution > 0 && enCours)
+    ) {
       const passe = s.statut === "terminee" || s.statut === "archivee";
       const emission = signedAt ?? decisionAt ?? createdAt;
       const facture = async (
@@ -3246,6 +3251,9 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
       const modeOrg = s.org === "culture" ? "mandat" : choix(["virement", "cheque", "regie"]);
       if (s.statut === "signee") {
         await facture("acompte", acompte, "a_payer", emission, null, modeOrg);
+        // La caution part avec l'acompte, à la signature.
+        if (devis.caution > 0)
+          await facture("caution", devis.caution, "a_payer", emission, null, "cheque");
       } else if (s.statut === "confirmee") {
         await facture("acompte", acompte, "payee", emission, confirmeeAt, modeOrg);
         await facture("solde", solde, "a_payer", confirmeeAt ?? emission, null, modeOrg);
@@ -4449,11 +4457,16 @@ async function main(): Promise<void> {
   await creerCalendrier();
   if (await poserConditionsDemo())
     console.log("→ Conditions d'utilisation d'exemple (Paramètres › Portail)…");
-  // Châtillon ne fait pas payer les associations sur les salles municipales ; elles paient sur
-  // les équipements sportifs, selon la grille. Posé avant les réservations : leurs devis en dépendent.
-  await saveSettings({ ASSOCIATIONS_PAIENT_SALLE: "false", ASSOCIATIONS_PAIENT_SPORT: "true" });
+  // Châtillon ne fait pas payer les associations sur les salles municipales, ni redevance ni
+  // caution ; elles paient sur les équipements sportifs, selon la grille. Posé avant les réservations : leurs devis en dépendent.
+  await saveSettings({
+    ASSOCIATIONS_PAIENT_SALLE: "false",
+    ASSOCIATIONS_PAIENT_SPORT: "true",
+    ASSOCIATIONS_CAUTION_SALLE: "false",
+    ASSOCIATIONS_CAUTION_SPORT: "true",
+  });
   console.log(
-    "→ Associations : gratuité d'office sur le secteur Salles (Paramètres › Réservations)…",
+    "→ Associations : ni redevance ni caution sur le secteur Salles (Paramètres › Réservations)…",
   );
   const cfg = await getSettings();
   const adminRow = await prisma.user.findFirst({

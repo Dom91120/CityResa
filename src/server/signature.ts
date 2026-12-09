@@ -3,6 +3,7 @@
  * par courriel à défaut), saisi par l'usager depuis son espace. Le code n'est stocké
  * qu'en empreinte ; cinq essais, validité SIGNATURE_VALIDITE_HEURES.
  */
+import { paieDAvance } from "@/lib/facturation";
 import { auditRecord } from "@/server/audit";
 import { messageCodeIncorrect } from "@/server/code-signature";
 import { getSettings } from "@/server/config-store";
@@ -129,7 +130,9 @@ export async function signer(
   const cfg = await getSettings();
   const suite =
     enabledIn(cfg, "paiements") && r.montantTtc > 0 && r.acompte > 0
-      ? "Votre réservation sera confirmée à réception de l'acompte."
+      ? paieDAvance(r)
+        ? "Votre réservation sera confirmée à réception de votre paiement."
+        : "Votre réservation sera confirmée à réception de l'acompte."
       : "Votre réservation est confirmée.";
   await courrielUsager(signee, "reservation_signee", {
     date_signature: new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" }),

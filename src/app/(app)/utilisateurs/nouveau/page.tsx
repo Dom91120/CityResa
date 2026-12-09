@@ -13,7 +13,7 @@ export default async function NouvelAgentPage() {
       <EnteteForm
         titre="Nouveau compte"
         retour="/utilisateurs"
-        sousTitre="Un compte du back-office. Un mot de passe provisoire sera généré et affiché une seule fois ; la personne recevra aussi un courriel de bienvenue."
+        sousTitre="Un compte du back-office. Un mot de passe provisoire sera généré et affiché une seule fois, à remplacer à la première connexion ; la personne recevra aussi un courriel de bienvenue."
         libelle="Créer le compte"
       />
       <form

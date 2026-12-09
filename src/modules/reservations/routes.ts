@@ -7,6 +7,7 @@
 import { STATUTS_DU_MOMENT } from "@/lib/circuits";
 import { FACTURE_TYPES, RESERVATION_STATUS, type ReservationStatus } from "@/lib/constantes";
 import { reglesAuCreneau, verifierRegles } from "@/lib/creneaux";
+import { ecartFacturation, paieDAvance, piecesDeDepart } from "@/lib/facturation";
 import { champ, champOuNull, coche, idOuNull, parseFloat_, parseInt_ } from "@/lib/forms-util";
 import { dateHeure, montant, plage } from "@/lib/libelles";
 import { lienSaisieVille, lireChoixRequisition, phraseBilan } from "@/lib/priorite";
@@ -576,7 +577,7 @@ async function signatureManuelle({ user, r, fiche }: Contexte, form: FormData): 
   });
   return redirigerAvecMessage(
     fiche,
-    `Convention marquée signée par ${nom}. Dossier ${RESERVATION_STATUS[maj.status as ReservationStatus].label.toLowerCase()}${attendAcompte ? " : en attente de l'acompte" : ""}.`,
+    `Convention marquée signée par ${nom}. Statut : ${RESERVATION_STATUS[maj.status as ReservationStatus].label.toLowerCase()}${attendAcompte ? (paieDAvance(r) ? ", en attente du paiement" : ", en attente de l'acompte") : ""}.`,
     "success",
   );
 }
@@ -591,8 +592,21 @@ async function facturer({ user, r, fiche }: Contexte, form: FormData): Promise<R
       "La facturation de ce dossier revient au service auquel il est confié.",
     );
   const type = champ(form, "type");
-  if (type !== "acompte" && type !== "solde" && type !== "caution")
+  if (
+    type !== "acompte" &&
+    type !== "totale" &&
+    type !== "solde" &&
+    type !== "complement" &&
+    type !== "avoir" &&
+    type !== "caution"
+  )
     throw new UserFacingError("Type de facture inconnu.");
+  // Un complément ou un avoir répond à un écart constaté entre le dossier et ses factures.
+  const ecart = ecartFacturation(r);
+  if (type === "complement" && !(ecart > 0))
+    throw new UserFacingError("Le dossier ne présente rien de plus à facturer.");
+  if (type === "avoir" && !(ecart < 0))
+    throw new UserFacingError("Rien n'a été facturé en trop sur ce dossier.");
   // Le circuit du dossier peut soumettre l'émission d'une facture à un visa (régie, élu…).
   const { verifierAvant } = await import("@/server/circuits");
   try {
@@ -607,10 +621,24 @@ async function facturer({ user, r, fiche }: Contexte, form: FormData): Promise<R
       return redirigerAvecMessage(`${fiche}#circuit`, e.message, "warning");
     throw e;
   }
+  // Les pièces de départ partent ensemble, dans un seul courriel : la facture d'acompte (ou la
+  // totalité) demandée à la main emmène la caution que le circuit avait retenue avec elle.
+  const depart = piecesDeDepart(r);
+  if ((type === "acompte" || type === "totale") && depart.length > 1 && depart.includes(type)) {
+    const { emettrePieces } = await import("@/server/facturation");
+    const emises = await emettrePieces(r, depart, user.name);
+    return redirigerAvecMessage(
+      fiche,
+      `${emises} pièces émises (${type === "acompte" ? "acompte" : "totalité"} et caution), envoyées à l'usager dans un seul courriel.`,
+      "success",
+    );
+  }
   const f = await creerFacture(r, type, user.name);
   return redirigerAvecMessage(
     fiche,
-    `Facture ${f.numero} émise (${montant(f.montantTtc)}) et envoyée à l'usager.`,
+    type === "avoir"
+      ? `Avoir ${f.numero} émis (${montant(f.montantTtc)}) ; l'usager est prévenu.`
+      : `${type === "caution" ? "Caution" : "Facture"} ${f.numero} émise (${montant(f.montantTtc)}) et envoyée à l'usager.`,
     "success",
   );
 }

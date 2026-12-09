@@ -31,6 +31,7 @@ describe("factures", () => {
     expect(nomFacture("acompte")).toBe("facture d'acompte");
     expect(nomFacture("frais")).toBe("facture de frais d'annulation");
     expect(nomFacture("avoir")).toBe("avoir");
+    expect(nomFacture("caution")).toBe("demande de caution");
     expect(nomFacture("autre")).toBe("facture");
   });
 

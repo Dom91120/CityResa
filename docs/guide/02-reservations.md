@@ -18,7 +18,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 - Une rangée d'onglets avec leur compteur : **Toutes**, **À traiter**, **Signature**, **Acompte**, **Confirmées**, **Terminées**, **Refusées / annulées**, **Archivées**. L'onglet « Toutes » ne montre pas les dossiers archivés.
 - Une zone de recherche (numéro, titre, organisation, demandeur) et des filtres. **Tous les sites**, **Tous les espaces**, **Tous les types d'usager** et **Tous les agents** sont des boutons qui ouvrent des cases à cocher, comme sur le planning : vous pouvez retenir plusieurs sites, plusieurs espaces (ceux des sites cochés), plusieurs types ou plusieurs agents ; rien de coché = tous, et le bouton rappelle le choix (« 2 sites »). Si la Ville a déclaré ses services (chapitre 12), un bouton **Tous les services** s'y ajoute : pour un agent qui appartient à un service, il affiche **Mes services** et la liste se limite par défaut à ses dossiers. Viennent ensuite, sous la même forme de bouton mais à choix unique, la période (ce mois-ci, ce trimestre, cette année, 30 ou 90 derniers jours, 12 derniers mois), le suivi des cautions (**Toutes les cautions**, attendues sur un dossier confirmé, à restituer ou retenir en retard, retenues à valider) et l'ordre de tri.
 - Deux petits boutons à droite pour passer de l'affichage en **cartes** à l'affichage en **tableau**.
-- Chaque carte présente la photo de l'espace, le titre de l'événement, la pastille de statut, suivie sur un dossier confirmé de la pastille orange **Caution à émettre** ou **Caution à encaisser** tant que la caution n'est pas reçue, le numéro (de la forme R260001 : R pour réservation, l'année sur deux chiffres, puis le rang sur quatre), l'espace et son site, le demandeur avec son type (Particulier, Association, Entreprise…), la nature de l'événement, le nombre de participants, la date et les horaires (et le nombre de créneaux quand il y en a plusieurs).
+- Chaque carte présente la photo de l'espace, le titre de l'événement, la pastille de statut, suivie sur un dossier confirmé de la pastille orange **Caution à encaisser** tant que la caution n'est pas reçue, le numéro (de la forme R260001 : R pour réservation, l'année sur deux chiffres, puis le rang sur quatre), l'espace et son site, le demandeur avec son type (Particulier, Association, Entreprise…), la nature de l'événement, le nombre de participants, la date et les horaires (et le nombre de créneaux quand il y en a plusieurs).
 - À droite de chaque carte, une frise d'avancement en quatre étapes (Demande, Signature, Confirmée, Terminée), cinq avec l'étape **Acompte** quand le dossier en attend un, la date de réception et un bouton : **Répondre** pour une demande à traiter, **Suivre** pour un dossier accepté, signé ou confirmé, **Voir** pour les autres.
 
 **Comment faire**
@@ -112,8 +112,8 @@ La carte de décision propose, selon le statut :
 
 - **À traiter / Complément demandé** : **Approuver**, **Décliner**, et le lien **J'ai besoin d'informations**.
 - **Signature attendue** : **Relancer l'usager**, **Marquer signée (papier)** et le lien **Annuler la réservation**.
-- **Signée** : **Confirmer** (sans attendre le paiement) et **Annuler** ; **Facturer l'acompte** si aucune facture d'acompte n'a encore été émise.
-- **Confirmée** : **Terminer** et **Annuler**. Tant que la caution n'est pas reçue, la carte s'intitule « Confirmée, caution attendue », rappelle son montant et propose **Émettre la caution** (aucune pièce émise) ou **Enregistrer le règlement** (caution émise, en attente) ; sans le module Paiements, **Marquer la caution encaissée**.
+- **Signée** : **Confirmer** (sans attendre le paiement) et **Annuler** ; **Facturer l'acompte** (ou **Facturer la totalité**, si l'usager paie d'avance) si la pièce n'est pas partie d'elle-même à la signature. Si le montant du dossier a changé depuis sa facturation, la carte le signale et renvoie à la section **Factures & caution**.
+- **Confirmée** : **Terminer** et **Annuler**. Tant que la caution n'est pas reçue, la carte s'intitule « Confirmée, caution attendue », rappelle son montant et le numéro de la caution émise au début du dossier, et propose **Enregistrer le règlement** ; sans pièce de caution (module Paiements désactivé, ou émission retenue par un visa), **Marquer la caution encaissée**.
 - **Terminée** : **Archiver**.
 - **Refusée** : **Archiver** et **Rouvrir** ; **Annulée** : **Archiver**.
 
@@ -184,8 +184,8 @@ La carte de décision propose, selon le statut :
 
 - La carte **Convention à signer** : la date d'envoi du code (SMS ou courriel), le nombre d'essais et l'expiration ; les boutons **Relancer l'usager** et **Marquer signée (papier)** ; le lien **Annuler la réservation**.
 - La section **Convention & signature** : lien **Aperçu PDF**, état de la signature (En attente, puis « Signée le… »), signataire, mode (électronique avec adresse IP, ou papier enregistré par un agent), code envoyé, expiration, essais. Les avenants éventuels y sont listés (voir 2.13).
-- La section **Caution & états des lieux** : montant et état de la caution, facture de caution, date d'encaissement, puis les blocs **État des lieux d'entrée** et **État des lieux de sortie** avec le bouton **Faire l'état des lieux**, et le bouton **Marquer encaissée**.
-- La section **Factures** (repliée ici, car vide) : numéro, type (acompte, solde, caution, frais d'annulation), échéance, montant et statut.
+- La section **Caution & états des lieux** : montant et état de la caution, numéro de la caution émise, date d'encaissement, puis les blocs **État des lieux d'entrée** et **État des lieux de sortie** avec le bouton **Faire l'état des lieux**, et le bouton **Marquer encaissée**.
+- La section **Factures & caution** (repliée ici, car vide) : numéro, type (acompte, solde, caution, frais d'annulation), échéance, montant et statut.
 
 **Comment faire — la convention**
 
@@ -195,14 +195,14 @@ La carte de décision propose, selon le statut :
 
 **Comment faire — la caution**
 
-1. Quand la caution est reçue, cliquez sur **Marquer encaissée** (ou enregistrez le paiement de la facture de caution).
+1. Quand la caution est reçue, cliquez sur **Marquer encaissée** : la pièce de caution émise passe « Payée » avec ce constat (ou enregistrez son paiement, ce qui marque la caution encaissée).
 2. À la remise des clés, cliquez sur **Faire l'état des lieux** dans le bloc d'entrée : observations, case des dégâts, nom de l'usager présent, photos. Validez avec **Enregistrer**.
 3. Après l'événement, faites de même pour l'état des lieux de sortie.
 4. Cliquez sur **Restituer** pour rendre la caution en totalité, ou sur **Retenir tout ou partie** en indiquant le montant et le motif.
 
 **Comment faire — les factures**
 
-1. Dans la section **Factures**, utilisez **Facturer l'acompte**, **Facturer le solde** ou **Émettre la caution** selon le besoin.
+1. Dans la section **Factures & caution**, les pièces partent d'elles-mêmes (chapitre 6) ; au besoin, utilisez **Facturer l'acompte**, **Facturer le solde**, **Émettre la caution**, ou **Émettre un complément** et **Émettre un avoir** quand le montant du dossier a changé.
 2. Cliquez sur le numéro d'une facture pour l'ouvrir dans le module Paiements.
 
 **Règles à connaître**
@@ -351,7 +351,7 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 5. Pour une activité régulière, activez **Répéter ce créneau** (voir ci-dessous).
 6. Dans **Événement**, saisissez l'objet, la nature, les participants, la description et précisez si l'événement est ouvert au public.
 7. Cochez les **Options** et le **Matériel** souhaités. Le stock disponible s'affiche une fois la date et les heures saisies.
-8. Dans **Décision**, choisissez le **Statut initial** : « À traiter », « Acceptée » (la convention part à la signature) ou « Confirmée » (l'espace est réservé d'office). Accordez si besoin la gratuité, la dérogation au délai ou une option.
+8. Dans **Décision**, choisissez le **Statut initial** : « À traiter », « Acceptée » (la convention part à la signature) ou « Confirmée » (l'espace est réservé d'office). Un dossier payant créé « Confirmée » reçoit aussitôt ses pièces de paiement, comme après une signature : acompte (ou totalité) et caution dans un seul courriel, puis le solde à son heure. Accordez si besoin la gratuité, la dérogation au délai ou une option.
 9. Vérifiez le **Devis en direct** puis cliquez sur **Créer la réservation**.
 
 **Les récurrences** — Avec **Répéter ce créneau** :

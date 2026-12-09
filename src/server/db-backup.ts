@@ -57,8 +57,10 @@ export async function dumpVers(
   dest: string,
   opts: { sansDocuments?: boolean } = {},
 ): Promise<void> {
-  const url = process.env.PG_DUMP_URL || process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL absent : impossible de sauvegarder la base.");
+  const brute = process.env.PG_DUMP_URL || process.env.DATABASE_URL;
+  if (!brute) throw new Error("DATABASE_URL absent : impossible de sauvegarder la base.");
+  // « ?schema=public » est un paramètre de Prisma : pg_dump refuse une URL qui le porte.
+  const url = brute.replace(/([?&])schema=[^&]*&?/, "$1").replace(/[?&]$/, "");
   const [bin, ...prefixe] = (process.env.PG_DUMP_BIN || "pg_dump").split(/\s+/).filter(Boolean);
   const args = [...prefixe, "--format=custom", "--no-owner", "--no-privileges"];
   if (opts.sansDocuments) args.push("--exclude-table-data=document_content");

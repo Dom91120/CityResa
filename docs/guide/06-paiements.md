@@ -37,19 +37,23 @@ Ce chapitre décrit le suivi des factures émises pour les réservations (acompt
 
 **Comment faire**
 
-La plupart des factures partent toutes seules :
+Les pièces d'un dossier partent toutes seules, en deux temps :
 
-1. Quand un dossier est **confirmé**, CityRésa émet la facture d'**acompte** (si un acompte est prévu) ou directement la facture de **solde**.
-2. Quand l'usager **signe sa convention** et qu'un acompte est attendu, la facture d'acompte part immédiatement.
-3. Les autres factures s'émettent à la main depuis la section **Factures** de la fiche du dossier, avec les boutons **Facturer l'acompte**, **Facturer le solde** et **Émettre la caution**. Ces boutons n'apparaissent que pour un dossier signé, confirmé ou terminé, non gratuit, et seulement si la facture correspondante n'existe pas encore.
+1. **Au début du dossier** — quand l'usager **signe sa convention** (ou à la confirmation, s'il n'y a pas d'acompte ou pas de signature) — partent ensemble la facture d'**acompte** et la **caution**, dans un seul courriel « Vos documents de paiement », PDF joints. Si la Ville a choisi que **les usagers paient d'avance**, la facture d'acompte est remplacée par la facture de la **totalité**.
+2. **Plus tard**, la facture de **solde** part à son tour : quelques jours avant l'événement (7 par défaut) ou quand le dossier passe « Terminée », selon le réglage. Elle est créée à ce moment-là, pour le montant du dossier moins ce qui est déjà facturé. Un usager qui a payé d'avance n'en reçoit pas.
+3. Rien n'empêche d'émettre une pièce à la main depuis la section **Factures & caution** de la fiche du dossier : **Facturer l'acompte** (ou **Facturer la totalité**), **Facturer le solde** sans attendre son envoi, **Émettre la caution**. Ces boutons n'apparaissent que pour un dossier signé, confirmé ou terminé, et seulement si la pièce n'existe pas encore.
+4. **Si le montant du dossier change après sa facturation**, aucune facture n'est corrigée : la carte de décision signale l'écart et la section propose **Émettre un complément** (il reste à facturer) ou **Émettre un avoir** (il a été facturé en trop).
 
 Chaque facture est produite en PDF, jointe au dossier et envoyée par courriel à l'usager avec son échéance.
 
 **Règles à connaître**
 
 - **Acompte** : un pourcentage du montant TTC du dossier, réglé dans les paramètres.
-- **Solde** : le montant TTC du dossier moins les acomptes déjà facturés.
-- Si le circuit du dossier prévoit un visa avant l'émission d'une facture (chapitre 12), l'émission est retenue : l'étape est demandée d'office, et vous émettez la facture une fois l'accord donné. Le visa accordé vaut pour les factures suivantes du même dossier. La règle vaut aussi pour la facture qui part d'ordinaire toute seule, à la signature ou à la confirmation : elle attend le visa, l'historique du dossier porte « Facture en attente », et vous l'émettez depuis la section **Factures** une fois l'accord donné. Dans le jeu de démonstration, la régie vise la facturation d'une location d'au moins 1 000 €.
+- **Totalité** : pour un usager qui paie d'avance, une seule facture du montant TTC ; son règlement confirme le dossier, comme celui d'un acompte.
+- **Solde** : le montant TTC du dossier moins ce qui est déjà facturé (acompte, complément ; avoirs déduits).
+- **Complément** et **avoir** de dossier : l'écart entre le montant du dossier et ses factures, une fois le solde (ou la totalité) émis. Une baisse de montant appelle un avoir même avant le solde, si l'acompte dépasse le nouveau total.
+- Un dossier terminé dont le solde n'est pas encore facturé n'est pas archivé d'office.
+- Si le circuit du dossier prévoit un visa avant l'émission d'une facture (chapitre 12), l'émission est retenue : l'étape est demandée d'office, et vous émettez la facture une fois l'accord donné. Le visa accordé vaut pour les factures suivantes du même dossier. La règle vaut aussi pour la facture qui part d'ordinaire toute seule, à la signature ou à la confirmation : elle attend le visa, l'historique du dossier porte « Facture en attente », et vous l'émettez depuis la section **Factures & caution** une fois l'accord donné. Dans le jeu de démonstration, la régie vise la facturation d'une location d'au moins 1 000 €.
 - **Caution** : le montant de caution de l'espace, facturé à part, sans TVA. Une fois réglée, elle est marquée encaissée sur le dossier ; elle est ensuite restituée (la facture passe alors à « Remboursée ») ou retenue en tout ou partie après l'état des lieux de sortie.
 - **Frais d'annulation** : lorsqu'un dossier accepté, signé ou confirmé est annulé, les factures encore dues sont annulées et, si la Ville a défini un barème, une facture « Frais d'annulation » est émise selon le délai restant avant l'événement. L'agent voit le montant prévu avant de confirmer l'annulation et peut annuler sans frais.
 - L'échéance est fixée par défaut à 30 jours après l'émission.
@@ -113,7 +117,7 @@ Pour une organisation qui **règle par virement, hors application** (interrupteu
 
 1. Dans la page Paiements, cliquez sur **Facture libre**.
 2. Choisissez l'**Organisation** à facturer.
-3. Choisissez le **Type** : Acompte, Solde, Caution, Avoir ou Frais d'annulation. Pour un avoir, choisissez « Avoir ».
+3. Choisissez le **Type** : Acompte, Solde, Caution, Totalité, Complément, Avoir ou Frais d'annulation. Pour un avoir, choisissez « Avoir ».
 4. Saisissez le **Libellé** (objet de la facture), le **Montant TTC (€)** et vérifiez l'**Échéance**.
 5. Laissez l'envoi par courriel activé si l'organisation doit recevoir le PDF tout de suite.
 6. Cliquez sur **Émettre la facture**.

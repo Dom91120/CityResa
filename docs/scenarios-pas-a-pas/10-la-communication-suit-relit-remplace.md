@@ -55,8 +55,10 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
 > **Vous êtes** le compte « Communication Suivi », agent (rôle Lecteur, secteur Salles).
 > Fenêtre du back-office, compte créé à l'étape 2.
 
-6. Connectez-vous avec le compte de suivi et son mot de passe provisoire. Dans le menu de
-   gauche, parcourez **Réservations**, **Planning** et **Messages**.
+6. Connectez-vous avec le compte de suivi et son mot de passe provisoire : l'écran **Choisir
+   votre mot de passe** s'affiche, et toute autre adresse y ramène. Saisissez deux fois un mot
+   de passe à vous, puis **Enregistrer et continuer**. Dans le menu de gauche, parcourez
+   **Réservations**, **Planning** et **Messages**.
 
    ✔ **Résultat attendu** : toutes les salles, aucun gymnase ; tout est en lecture, sans bouton
    de création ni de décision.
@@ -85,7 +87,8 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
 > **Vous êtes** le compte « Communication Suppléance », agent (rôle Agent, secteur Salles,
 > service Communication). Fenêtre du back-office, compte créé à l'étape 3.
 
-11. Connectez-vous avec le compte de suppléance et son mot de passe provisoire. Dans
+11. Connectez-vous avec le compte de suppléance et son mot de passe provisoire, puis
+    choisissez son mot de passe comme à l'étape 6. Dans
     **Réservations**, cliquez sur l'onglet **À traiter**, puis sur **Répondre** sur la demande
     d'un particulier ou d'une entreprise : ce sont les dossiers confiés à la Communication.
 
