@@ -21,7 +21,7 @@ import { dateCourte, dateHeure, dateMoyenne, NOMS_JOURS_COURTS } from "@/lib/lib
 import { parisMidnight } from "@/lib/paris-time";
 import { type FiltresEvts, filtrerEvts } from "@/lib/planning-vues";
 import { fenetre, occupationsPlanning } from "@/modules/planning/server";
-import { documentActe, logoEdition, MARGES_ACTE } from "@/server/acte-pdf";
+import { documentActe, logoEdition } from "@/server/acte-pdf";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { escapeHtml } from "@/server/email-templates";
@@ -251,14 +251,14 @@ export function libellesJoursType(): string[] {
 // ── Feuille de salle ──
 
 /** Ce que la feuille de salle ajoute à la présentation commune : le QR code et les lignes de jour. */
-/** La feuille de salle : la même marge en bas qu'en haut, sans numéro de page. */
-const MARGES_FEUILLE = { ...MARGES_ACTE, bottom: MARGES_ACTE.top };
+/** La feuille de salle : 10,6 mm de marge sur les quatre côtés, sans numéro de page. */
+const MARGES_FEUILLE = { top: "10.6mm", right: "10.6mm", bottom: "10.6mm", left: "10.6mm" };
 
 const CSS_FEUILLE = `
   /* Tout tient en hauteur : le nom de la salle fait le titre, la semaine suit, le QR code est nu. */
   /* Pleine largeur : le tableau et les textes s'alignent sur le logo et le QR code. */
   .feuille { margin: 0 -1.26cm; display: flex; flex-direction: column; min-height: 272mm; }
-  /* Consignes, règlement et mention d'édition calés en bas de la page (A4 moins MARGES_FEUILLE). */
+  /* Consignes et règlement calés en bas de la page (A4 moins MARGES_FEUILLE). */
   .feuille .bas { margin-top: auto; padding-top: 14px; break-inside: avoid; }
   .tete-feuille { display: flex; align-items: center; gap: 14px; margin: 0 0 20px; }
   .tete-feuille img { height: 62px; max-width: 80px; object-fit: contain; flex-shrink: 0; }
@@ -269,16 +269,20 @@ const CSS_FEUILLE = `
   .tete-feuille .semaine { font-weight: 700; font-size: 12pt; margin-top: 4px; }
   .tete-feuille .qr { flex-shrink: 0; }
   .tete-feuille .qr svg { width: 22mm; height: 22mm; display: block; }
-  table.programme { margin: 0 0 6px; }
+  /* Largeurs fixées par l'en-tête : les mêmes sur toutes les feuilles, que la semaine soit
+     chargée ou libre. Événement et Organisateur se partagent le reste à égalité. */
+  table.programme { margin: 0 0 6px; table-layout: fixed; }
+  table.programme col.c-jour { width: 3.3cm; }
+  table.programme col.c-heures { width: 3.1cm; }
   table.programme td, table.programme th { padding: 2px 6px; }
   /* Un jour ne se coupe pas entre deux pages : son nom reste avec ses créneaux. */
   table.programme tbody { break-inside: avoid; }
-  td.jour { background: #d9d9d9; font-weight: 700; white-space: nowrap; width: 2.7cm; }
-  td.h { white-space: nowrap; width: 2.7cm; }
-  td.org { width: 30%; }
+  td.jour { background: #d9d9d9; font-weight: 700; white-space: nowrap; }
+  td.h { white-space: nowrap; }
+  /* Événement et organisateur : une seule ligne, coupée par « … » si la place manque. */
+  td.evt, td.org { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rubrique { font-size: 9.5pt; margin: 0 0 5px; }
   .rubrique b { text-transform: uppercase; }
-  .pied { font-size: 7.5pt; margin: 6px 0 0; }
 `;
 
 export type ParamsFeuille = {
@@ -309,7 +313,7 @@ function corpsFeuilleSalle(q: ParamsFeuille): string {
       return `<tbody>${du
         .map(
           (e, k) =>
-            `<tr>${k ? "" : jour}<td class="h">${p(plageMinutes(e.debutMin, e.finMin))}</td><td>${e.genre === "blocage" ? `<strong>${p(e.titre)}</strong>` : p(e.titre)}</td><td class="org">${p(e.sousTitre)}</td></tr>`,
+            `<tr>${k ? "" : jour}<td class="h">${p(plageMinutes(e.debutMin, e.finMin))}</td><td class="evt">${e.genre === "blocage" ? `<strong>${p(e.titre)}</strong>` : p(e.titre)}</td><td class="org">${p(e.sousTitre)}</td></tr>`,
         )
         .join("")}</tbody>`;
     })
@@ -324,10 +328,9 @@ ${logo ? `<img src="${logo}" alt="${p(q.collectivite)}">` : `<div class="nom">${
 <div class="titre"><h1 style="font-size:${corpsTitreFeuille(q.espace.name)}pt">${p(q.espace.name).toUpperCase()}</h1>${lieu ? `<div class="lieu">${p(lieu)}</div>` : ""}<div class="semaine">Semaine du ${dateCourte(parisMidnight(jours[0]))} au ${dateCourte(parisMidnight(jours[6]))}</div></div>
 <div class="qr">${q.qr}</div>
 </div>
-<table class="programme"><thead><tr><th>Jour</th><th>Horaires</th><th>Événement</th><th>Organisateur</th></tr></thead>${lignes}</table>
+<table class="programme"><colgroup><col class="c-jour"><col class="c-heures"><col><col></colgroup><thead><tr><th>Jour</th><th>Horaires</th><th>Événement</th><th>Organisateur</th></tr></thead>${lignes}</table>
 <div class="bas">${rubrique("Consignes", q.espace.instructions)}
-${rubrique("Règlement", q.espace.rules)}
-<p class="pied">${p(q.collectivite)} · édité le ${dateHeure(new Date())} · ${p(q.url)}</p></div></div>`;
+${rubrique("Règlement", q.espace.rules)}</div></div>`;
 }
 
 /** La feuille de salle : le programme de la semaine à afficher à la porte, avec le QR code de la version en ligne. */
