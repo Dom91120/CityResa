@@ -2,7 +2,13 @@ import { lundiDe } from "@/lib/editions";
 import { lireDate } from "@/modules/planning/server";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
-import { occupationsSemaine, pdfFeuilleSalle, qrSvg, urlPublique } from "@/server/editions";
+import {
+  adresseSite,
+  occupationsSemaine,
+  pdfFeuilleSalle,
+  qrSvg,
+  urlPublique,
+} from "@/server/editions";
 import { requireView } from "@/server/guards";
 import { idDe, interdit, pasTrouve } from "@/server/http";
 import { reponsePdf } from "@/server/pdf";
@@ -23,9 +29,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     espace: {
       name: e.name,
       site: e.site.name,
-      adresse: [e.site.address, [e.site.postalCode, e.site.city].filter(Boolean).join(" ")]
-        .filter(Boolean)
-        .join(", "),
+      adresse: adresseSite(e.site),
       instructions: e.instructions,
       rules: e.rules,
     },

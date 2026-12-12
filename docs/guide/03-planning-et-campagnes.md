@@ -206,14 +206,14 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 - **Semaine en PDF (A3)** ;
 - **Période affichée en Excel** : un classeur avec une ligne par créneau ou blocage. Un blocage de plusieurs jours tient sur une ligne, avec son dernier jour dans la colonne **Jusqu'au** ; les colonnes **Début** et **Fin** restent vides pour un jour pris en entier.
 
-La dernière ligne, **Feuille de salle (PDF, QR code)**, n'est active que lorsqu'un seul espace est affiché ; sinon elle est grisée et rappelle de filtrer sur un seul espace.
+La dernière ligne édite les feuilles de salle de la semaine : **Feuille de salle (PDF, QR code)** quand un seul espace est affiché, **Feuilles de salle (PDF, N espaces)** quand il y en a plusieurs. Dans ce cas, un seul PDF réunit une feuille par espace affiché, dans l'ordre du planning, chacune avec son QR code ; un espace sans réservation a aussi sa feuille. Les filtres **Sites** et **Espaces** limitent le lot.
 
 **Comment faire**
 
 1. Réglez les filtres de sites et d'espaces : le PDF reprend la sélection en cours, ainsi que les filtres des créneaux, rappelés sous le titre.
 2. Ouvrez **Imprimer, exporter** et choisissez le format. Le PDF s'affiche dans une page d'aperçu, d'où vous pouvez l'imprimer, le télécharger ou l'ouvrir dans un onglet.
 3. Pour un tableur, choisissez **Période affichée en Excel** : le classeur reprend la période de la vue en cours (la semaine, le mois, le jour, ou la période choisie dans la vue Liste), les sites, les espaces et les filtres des créneaux.
-4. Pour la feuille de salle, filtrez sur un seul espace puis ouvrez **Imprimer, exporter** › **Feuille de salle (PDF, QR code)**. Elle est aussi disponible depuis la fiche de l'espace (**Feuille de salle (PDF, QR code)**).
+4. Pour la feuille de salle, ouvrez **Imprimer, exporter** › **Feuilles de salle (PDF, N espaces)** pour imprimer d'un coup celles de tous les espaces affichés, ou filtrez d'abord sur un site ou sur un seul espace (la ligne devient alors **Feuille de salle (PDF, QR code)**). Elle est aussi disponible depuis la fiche de l'espace (**Feuille de salle (PDF, QR code)**).
 
 **Règles à connaître**
 

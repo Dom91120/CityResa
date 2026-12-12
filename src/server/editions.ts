@@ -276,8 +276,8 @@ export type ParamsFeuille = {
   logo?: string | null;
 };
 
-/** La feuille de salle : le programme de la semaine à afficher à la porte, avec le QR code de la version en ligne. */
-export function htmlFeuilleSalle(q: ParamsFeuille): string {
+/** Le corps d'une feuille de salle, sans son document. */
+function corpsFeuilleSalle(q: ParamsFeuille): string {
   const jours = joursDeLaSemaine(q.lundi);
   const lignes = jours
     .map((j, i) => {
@@ -298,21 +298,33 @@ export function htmlFeuilleSalle(q: ParamsFeuille): string {
     .join("");
   const memeNom = q.espace.site.trim() === q.espace.name.trim();
   let n = 0;
-  return documentActe(
-    `${enteteActe({
-      collectivite: q.collectivite,
-      logo: q.logo,
-      titre: ["Feuille", "de salle"],
-      references: [],
-      droite: `<div class="qr">${q.qr}Planning en ligne</div>`,
-      cartoucheHaut: `<span style="font-size:15pt">${p(q.espace.name).toUpperCase()}</span>${memeNom && !q.espace.adresse ? "" : `<br>${p([memeNom ? "" : q.espace.site, q.espace.adresse].filter(Boolean).join(" · "))}`}`,
-      cartoucheBas: `Semaine du ${dateCourte(parisMidnight(jours[0]))} au ${dateCourte(parisMidnight(jours[6]))}`,
-    })}
+  return `${enteteActe({
+    collectivite: q.collectivite,
+    logo: q.logo,
+    titre: ["Feuille", "de salle"],
+    references: [],
+    droite: `<div class="qr">${q.qr}Planning en ligne</div>`,
+    cartoucheHaut: `<span style="font-size:15pt">${p(q.espace.name).toUpperCase()}</span>${memeNom && !q.espace.adresse ? "" : `<br>${p([memeNom ? "" : q.espace.site, q.espace.adresse].filter(Boolean).join(" · "))}`}`,
+    cartoucheBas: `Semaine du ${dateCourte(parisMidnight(jours[0]))} au ${dateCourte(parisMidnight(jours[6]))}`,
+  })}
 ${bandeauActe(++n, "Programme de la semaine")}
 <table><thead><tr><th>Horaires</th><th>Événement</th><th>Organisateur</th></tr></thead><tbody>${lignes}</tbody></table>
 ${q.espace.instructions ? `${bandeauActe(++n, "Consignes")}<div class="pre justifie">${p(q.espace.instructions)}</div>` : ""}
 ${q.espace.rules ? `${bandeauActe(++n, "Règlement")}<div class="pre justifie">${p(q.espace.rules)}</div>` : ""}
-<p class="petit" style="margin-top:14px">${p(q.collectivite)} · édité le ${dateHeure(new Date())} · ${p(q.url)}</p>`,
+<p class="petit" style="margin-top:14px">${p(q.collectivite)} · édité le ${dateHeure(new Date())} · ${p(q.url)}</p>`;
+}
+
+/** La feuille de salle : le programme de la semaine à afficher à la porte, avec le QR code de la version en ligne. */
+export function htmlFeuilleSalle(q: ParamsFeuille): string {
+  return documentActe(corpsFeuilleSalle(q), true, CSS_FEUILLE);
+}
+
+/** Les feuilles de plusieurs espaces dans un même document : chacune commence sur une nouvelle page. */
+export function htmlFeuillesSalle(feuilles: readonly ParamsFeuille[]): string {
+  return documentActe(
+    feuilles
+      .map((q, i) => `<div${i ? ' style="break-before:page"' : ""}>${corpsFeuilleSalle(q)}</div>`)
+      .join("\n"),
     true,
     CSS_FEUILLE,
   );
@@ -321,6 +333,26 @@ ${q.espace.rules ? `${bandeauActe(++n, "Règlement")}<div class="pre justifie">$
 export async function pdfFeuilleSalle(q: ParamsFeuille): Promise<Buffer> {
   const logo = q.logo === undefined ? (await getSettings()).COLLECTIVITE_LOGO : q.logo;
   return htmlVersPdf(htmlFeuilleSalle({ ...q, logo }), MARGES_ACTE, { numeroPages: true });
+}
+
+/**
+ * Les feuilles de salle de plusieurs espaces en un seul PDF. Sans numéro de page : il courrait
+ * d'une feuille à l'autre, alors que chacune s'affiche seule à sa porte.
+ */
+export async function pdfFeuillesSalle(feuilles: readonly ParamsFeuille[]): Promise<Buffer> {
+  const logo = (await getSettings()).COLLECTIVITE_LOGO;
+  return htmlVersPdf(htmlFeuillesSalle(feuilles.map((q) => ({ ...q, logo }))), MARGES_ACTE);
+}
+
+/** L'adresse postale d'un site sur une ligne. */
+export function adresseSite(site: {
+  address: string | null;
+  postalCode: string | null;
+  city: string | null;
+}): string {
+  return [site.address, [site.postalCode, site.city].filter(Boolean).join(" ")]
+    .filter(Boolean)
+    .join(", ");
 }
 
 /** L'adresse publique d'un espace sur le portail (cible du QR code). */

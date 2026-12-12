@@ -278,19 +278,23 @@ export default async function PlanningPage({
                     <Icone nom="qr-code" taille={14} /> Feuille de salle (PDF, QR code)
                   </a>
                 </li>
-              ) : (
-                // Plusieurs espaces : la ligne reste visible, grisée, et dit quoi faire.
+              ) : espaces.length ? (
+                // Plusieurs espaces : toutes leurs feuilles dans un seul PDF, une par espace.
                 <li>
-                  <span
-                    className="dropdown-item disabled"
-                    aria-disabled="true"
-                    title="La feuille de salle est celle d'un espace : filtrez le planning sur un seul espace."
+                  <a
+                    className="dropdown-item"
+                    href={lienApercu(
+                      `/planning/feuilles.pdf?date=${fen.date}${filtresQs ? `&${filtresQs}` : ""}${secteur ? `&secteur=${encodeURIComponent(secteur)}` : ""}`,
+                      `Feuilles de salle · ${espaces.length} espaces`,
+                      retour,
+                    )}
+                    title="Le programme de la semaine de chaque espace affiché, à poser à sa porte : une feuille par espace, avec son QR code"
                   >
-                    <Icone nom="qr-code" taille={14} /> Feuille de salle
-                    <small className="d-block">Affichez un seul espace (filtre Espaces)</small>
-                  </span>
+                    <Icone nom="qr-code" taille={14} /> Feuilles de salle (PDF, {espaces.length}{" "}
+                    espaces)
+                  </a>
                 </li>
-              )}
+              ) : null}
             </ul>
           </div>
           {peutEditer ? (
