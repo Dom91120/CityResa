@@ -625,9 +625,9 @@ textarea.form-control { min-height: 90px; }
 .resa-carte .meta--serree { gap: 0; line-height: 1.35; margin-top: 4px; }
 .resa-carte .meta--serree .chip { padding-block: 1px; }
 .resa-carte .droite { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 190px; }
-/* Carte de la liste des agents : le titre, ses pastilles et le numéro tiennent sur une ligne qui
 /* La carte encadrée dans la fiche d'un site. */
 .carte-site { display: block; width: 100%; height: 300px; border: 0; border-radius: var(--radius, 12px); }
+/* Carte de la liste des agents : le titre, ses pastilles et le numéro tiennent sur une ligne qui
    court sur toute la largeur ; en dessous, les informations à gauche, la frise à droite. */
 .resa-carte--agent { grid-template-columns: 170px minmax(0, 1fr) auto; grid-template-areas: "photo tete tete" "photo meta droite"; row-gap: 6px; }
 .resa-carte--agent .lien-photo { grid-area: photo; align-self: center; }
