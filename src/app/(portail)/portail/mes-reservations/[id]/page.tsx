@@ -279,7 +279,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         </Section>
 
         {r.caution > 0 && r.cautionStatus !== "aucune" ? (
-          <Section titre="Caution & états des lieux" icone="piggy-bank" ouverte={false}>
+          <Section titre="Caution & états des lieux" icone="shield-euro" ouverte={false}>
             <Lus intitule="84px">
               <Lu label="Caution" valeur={decrireCaution(r)} pleine />
               {r.cautionMotif && ["retenue", "retenue_a_valider"].includes(r.cautionStatus) ? (

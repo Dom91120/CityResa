@@ -259,7 +259,7 @@ les manquants ne sont pas facturés d'office.
 
 ## Scénario 3 — Communication : une entreprise réserve, modifie, annule
 
-**Situation** — Atelier Numérique SAS veut la grande salle de l'Espace Maison Blanche pour un
+**Situation** — Atelier Numérique SAS veut la grande salle du site Maison Blanche pour un
 séminaire. La date n'est pas ferme : le service pose une option. L'entreprise change ensuite
 d'horaire, puis annule tard.
 
@@ -277,7 +277,7 @@ d'horaire, puis annule tard.
 | 7 | Sophie | Enregistrez le paiement de l'acompte (Virement). | Dossier **Confirmée**. |
 | 8 | Sophie | Sur le dossier, crayon du créneau (ch. 2.13) : décalez à 10 h – 19 h, **Prévenir l'usager par courriel**, **Déplacer**. | Les montants sont recalculés ; la convention étant signée, un **avenant** numéroté est édité. |
 | 9 | Julien | Ouvrez le dossier : signez l'avenant comme la convention. | L'avenant est signé ; il est listé dans Convention & signature côté Sophie. |
-| 10 | Sophie | **Personnel de service** (ch. 11) : cherchez le créneau du séminaire. | L'Espace Maison Blanche est en **affectation automatique** : une personne est déjà affectée au créneau (signet vert), et l'historique du dossier le dit. |
+| 10 | Sophie | **Personnel de service** (ch. 11) : cherchez le créneau du séminaire. | Le site Maison Blanche est en **affectation automatique** : une personne est déjà affectée au créneau (signet vert), et l'historique du dossier le dit. |
 | 11 | Julien | **Annuler ma réservation**. | La fenêtre annonce les frais prévus : 20 % (on est à moins de 30 jours). Confirmez. |
 | 12 | Sophie | Rouvrez le dossier, puis **Paiements**. | Statut **Annulée** ; une facture **Frais d'annulation** est émise (une facture encore due aurait été annulée par un avoir). L'acompte déjà réglé n'est **pas** déduit : c'est à l'agent d'annuler sa facture par un avoir (scénario 11). |
 | 13 | Sophie | **Planning** : le créneau. | Il est libéré. |
@@ -422,7 +422,7 @@ propositions de l'application.
 | 10 | Karim | Ouvrez la réservation du créneau, colonne **Service** : **épinglez** une personne (ch. 11.4). | Le créneau est Couvert, la personne en tête avec un signet. Essayez d'épingler la personne absente : refus motivé. |
 | 11 | Karim | Fiche d'une personne (ch. 11.3) : contrat, horaires, sites, absences ; **Générer le lien ICS** ; menu « ⋯ » › **Envoyer son planning de la semaine**. | Le courriel et son PDF dans la console. |
 | 12 | Karim | **Imprimer** › Semaine en PDF. | Une page par site, créneaux à couvrir hachurés. |
-| 13 | Sophie | **Personnel de service**, puis onglet **Propositions** : choisissez un **autre candidat** sur une ligne qui en propose, puis la coche. | Elle ne voit que les sites des salles. L'Espace Maison Blanche est en affectation automatique : les créneaux acceptés y sont affectés d'office. Le candidat choisi est affecté. |
+| 13 | Sophie | **Personnel de service**, puis onglet **Propositions** : choisissez un **autre candidat** sur une ligne qui en propose, puis la coche. | Elle ne voit que les sites des salles. Le site Maison Blanche est en affectation automatique : les créneaux acceptés y sont affectés d'office. Le candidat choisi est affecté. |
 | 14 | Karim | Tableau de bord, bloc d'alertes. | Compteurs des créneaux sans personne de service dans les 7 jours et des propositions en attente. |
 
 **Règles illustrées** — une vacation couvre un **site entier** ; seuls les créneaux des dossiers

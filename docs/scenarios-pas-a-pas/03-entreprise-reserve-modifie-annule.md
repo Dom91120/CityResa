@@ -1,6 +1,6 @@
 # Scénario 3 — Communication : une entreprise réserve, modifie, annule
 
-**Ce que l'on va faire** — Atelier Numérique SAS veut la grande salle de l'Espace Maison Blanche
+**Ce que l'on va faire** — Atelier Numérique SAS veut la grande salle du site Maison Blanche
 pour un séminaire. La date n'est pas ferme : le service saisit lui-même la réservation et pose
 une option. L'entreprise signe, change ensuite d'horaire, puis annule tard, avec des frais.
 
@@ -182,7 +182,7 @@ choisissez un jour ouvré, hors jours fériés.
 22. Dans le menu de gauche, cliquez sur **Personnel de service**. Avec les flèches de la
     période, allez à la semaine du séminaire et cherchez son créneau.
 
-    ✔ **Résultat attendu** : l'Espace Maison Blanche est en **affectation automatique** : une
+    ✔ **Résultat attendu** : le site Maison Blanche est en **affectation automatique** : une
     personne est déjà affectée au créneau, qui apparaît sur sa ligne avec un signet vert.
 
 23. Rouvrez le dossier du séminaire et dépliez la section **Historique**.

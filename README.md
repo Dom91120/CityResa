@@ -101,7 +101,7 @@ Chargés par `pnpm db:demo` (mot de passe commun **`Demo-2026!!`**, adresses fic
 
 | Rôle                   | Compte                           | Qui                                                                                                                               |
 | ---------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Gestionnaire           | `sophie.martin@exemple.fr`       | Sophie Martin — Vie associative et location de salles (Espace Maison Blanche, salles de quartier)                                 |
+| Gestionnaire           | `sophie.martin@exemple.fr`       | Sophie Martin — Vie associative et location de salles (Maison Blanche, salles de quartier)                                        |
 | Agent instructeur      | `karim.benali@exemple.fr`        | Karim Benali — équipements sportifs (gymnases, stade, salle sportive, terrain multisport), subventions des associations sportives |
 | Agent                  | `nadia.lefevre@exemple.fr`       | Nadia Lefèvre — Communication (location des salles aux particuliers et aux entreprises, l'ancien Service des fêtes)               |
 | Agent                  | `camille.roche@exemple.fr`       | Camille Roche — responsable du service Communication                                                                              |

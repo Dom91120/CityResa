@@ -37,7 +37,7 @@ export function ChipValidite({
 
 function icone(d: DocLigne): string {
   if (d.kind === "convention") return "file-signature";
-  if (d.kind === "caution") return "shield";
+  if (d.kind === "caution") return "shield-euro";
   if (DOCUMENTS_COMPTABLES.includes(d.kind)) return "receipt";
   if (estImage(d)) return "image";
   if (d.filename.toLowerCase().endsWith(".pdf")) return "file-text";

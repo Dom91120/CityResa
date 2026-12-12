@@ -570,6 +570,14 @@ textarea.form-control { min-height: 90px; }
 .table-serree.table-courte { table-layout: auto; min-width: 0; }
 .table-serree.table-courte th, .table-serree.table-courte td { white-space: nowrap; }
 .table-serree.table-courte th:not(:last-child), .table-serree.table-courte td:not(:last-child) { width: 1%; padding-right: 20px; }
+/* Espaces d'un site : cinq colonnes courtes dans une demi-page, sans défilement horizontal. */
+.table-serree.table-espaces-site { min-width: 0; }
+.table-espaces-site th:nth-child(1) { width: 56px; }
+.table-espaces-site th:nth-child(3) { width: 122px; }
+.table-espaces-site td:nth-child(3) { text-overflow: ellipsis; }
+.table-espaces-site th:nth-child(4) { width: 56px; }
+.table-espaces-site th:nth-child(5) { width: 68px; }
+.table-espaces-site > :not(caption) > * > * { padding-left: 6px; padding-right: 6px; }
 /* Espace, demandeur et date : un cran plus serrés que le reste du tableau. */
 .table-serree td:nth-child(2) .text-truncate,
 .table-serree td:nth-child(3) .cell2 > span,
@@ -614,6 +622,8 @@ textarea.form-control { min-height: 90px; }
 .resa-carte .meta--serree .chip { padding-block: 1px; }
 .resa-carte .droite { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 190px; }
 /* Carte de la liste des agents : le titre, ses pastilles et le numéro tiennent sur une ligne qui
+/* La carte encadrée dans la fiche d'un site. */
+.carte-site { display: block; width: 100%; height: 300px; border: 0; border-radius: var(--radius, 12px); }
    court sur toute la largeur ; en dessous, les informations à gauche, la frise à droite. */
 .resa-carte--agent { grid-template-columns: 170px minmax(0, 1fr) auto; grid-template-areas: "photo tete tete" "photo meta droite"; row-gap: 6px; }
 .resa-carte--agent .lien-photo { grid-area: photo; align-self: center; }

@@ -14,7 +14,7 @@ présentations de solutions du marché). Les conventions techniques sont dans
 ## 1. Contexte
 
 La ville met à disposition de ses habitants, de ses associations, des entreprises et de ses
-propres services ses salles (Espace Maison Blanche : salle polyvalente de 600 m² et trois salles
+propres services ses salles (Maison Blanche : salle polyvalente de 600 m² et trois salles
 de réunion ; salles Gabriel Péri, Henri Matisse et de la Folie Desmares ; chalet des quatre
 vents) et ses équipements sportifs (gymnases les Sablons, Gambetta et République, complexes
 Roland Garros et Langevin Wallon, salle sportive Marcel Doret, stade Guy Môquet, terrain

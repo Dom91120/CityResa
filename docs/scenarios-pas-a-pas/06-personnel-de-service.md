@@ -187,7 +187,7 @@ elle ne travaille pas : à l'étape 5, la vacation est acceptée avec un avertis
 24. Connectez-vous avec le compte de Sophie. Dans le menu de gauche, cliquez sur **Personnel de
     service**.
 
-    ✔ **Résultat attendu** : elle ne voit que les sites des salles. L'Espace Maison Blanche est
+    ✔ **Résultat attendu** : elle ne voit que les sites des salles. Le site Maison Blanche est
     en affectation automatique (« 1 site en affectation automatique ») : les créneaux acceptés
     y sont affectés d'office.
 

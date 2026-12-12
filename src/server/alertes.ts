@@ -302,7 +302,7 @@ export async function alertes(
       out.push({
         cle: "cautions_attendues",
         niveau: "warning",
-        icone: "shield",
+        icone: "shield-euro",
         titre: `${attendues} caution${attendues > 1 ? "s" : ""} attendue${attendues > 1 ? "s" : ""} sur ${attendues > 1 ? "des dossiers confirmés" : "un dossier confirmé"}`,
         detail: "À encaisser avant l'événement.",
         nb: attendues,
@@ -320,7 +320,7 @@ export async function alertes(
       out.push({
         cle: "cautions_retard",
         niveau: "warning",
-        icone: "piggy-bank",
+        icone: "shield-euro",
         titre: `${retard} caution${retard > 1 ? "s" : ""} à restituer ou retenir depuis plus de ${delai} jours`,
         detail: "État des lieux de sortie, puis restitution ou retenue motivée.",
         nb: retard,

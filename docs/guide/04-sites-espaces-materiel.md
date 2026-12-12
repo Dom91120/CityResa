@@ -16,13 +16,13 @@ Ce chapitre explique comment décrire les lieux de la Ville (sites), ce qui s'y 
 
 - En haut, le nombre de sites (13) et le bouton **Nouveau site**.
 - Une zone de recherche (nom, adresse, ville) et un filtre **États** (actifs ou inactifs).
-- Pour chaque site : sa photo principale, son nom et son adresse courte (utilisée dans les liens du portail), l'adresse postale, le nombre d'espaces (l'Espace Maison Blanche en compte 4), l'état **Actif**, puis deux icônes : l'œil pour ouvrir la fiche, le crayon pour la modifier.
+- Pour chaque site : sa photo principale, son nom, l'adresse postale, le nombre d'espaces (Maison Blanche en compte 4), l'état **Actif**, puis deux icônes : l'œil pour ouvrir la fiche, le crayon pour la modifier.
 - Les colonnes marquées de flèches se trient d'un clic sur leur titre.
 
 **Comment faire — créer un site**
 
 1. Cliquez sur **Nouveau site**.
-2. Renseignez le **Nom du site**. L'**Adresse courte (slug)** se propose toute seule d'après le nom ; elle sert à construire l'adresse des pages du portail.
+2. Renseignez le **Nom du site**. L'**Adresse courte (slug)** se propose toute seule d'après le nom ; c'est un identifiant unique du site, sans accent ni espace. Elle n'apparaît dans aucune adresse du portail : ce sont les adresses courtes des espaces qui forment celles de leurs pages.
 3. Complétez l'adresse, le code postal et la ville. Si vous connaissez la **Latitude** et la **Longitude**, saisissez-les : la fiche proposera alors un lien vers la carte.
 4. Ajoutez le téléphone, le courriel et les informations **Accès, transports, stationnement** (elles sont reprises sur le portail).
 5. Laissez **Site actif** coché et réglez la **Position** (ordre d'affichage, le plus petit en premier). Si le module Personnel de service est actif, l'interrupteur **Affectation automatique du personnel de service** décide, pour ce site, si la personne disponible est affectée d'office aux créneaux réservés ou seulement proposée au gestionnaire (chapitre 11).
@@ -42,14 +42,15 @@ Ce chapitre explique comment décrire les lieux de la Ville (sites), ce qui s'y 
 
 ![Fiche d'un site](captures/site.webp)
 
-*Figure — la fiche de l'Espace Maison Blanche : synthèse, photo principale et les quatre salles du site.*
+*Figure — la fiche du site Maison Blanche : synthèse, photo principale, les quatre salles du site et la carte.*
 
 **Ce que l'on voit**
 
 - En haut : le nom et l'adresse du site, le bouton **Modifier** et le menu « … » (trois points) qui propose **Ajouter un espace**, **Voir sur la carte** et, pour les gestionnaires, **Désactiver le site** ou **Supprimer le site**.
-- Le bloc **Synthèse** : adresse, lien **Ouvrir dans OpenStreetMap**, téléphone, courriel, description, accès et transports, position et date de création.
-- Le bloc **Photos** : chaque photo avec une corbeille pour la retirer ; la première porte la mention **Principale** (c'est la vignette du site). Sous les photos, **Choisir un fichier** puis **Ajouter une photo**.
-- Le bloc **Espaces du site** à droite : chaque espace avec sa couleur, son nombre de réservations, sa nature, sa capacité et son statut. Le bouton **Ajouter** crée un nouvel espace directement rattaché à ce site.
+- Le bloc **Synthèse** : adresse, téléphone, description, accès et transports, et la façon dont le personnel de service y est affecté.
+- Le bloc **Carte**, sous la synthèse : une carte Google Maps centrée sur le site (ses coordonnées, à défaut son adresse postale), que l'on peut déplacer, agrandir ou ouvrir en plein écran. Il n'apparaît pas pour un site sans coordonnées ni adresse. La carte est chargée depuis Google : votre navigateur s'y connecte à l'ouverture de la fiche.
+- Le bloc **Espaces du site** à droite : chaque espace avec sa couleur, son nombre de réservations, sa nature, son nombre de places et son statut. Le bouton **Ajouter** crée un nouvel espace directement rattaché à ce site.
+- Le bloc **Photos**, sous les espaces : chaque photo avec une corbeille pour la retirer ; la première porte la mention **Principale** (c'est la vignette du site). Sous les photos, **Choisir un fichier** puis **Ajouter une photo**.
 
 **Comment faire — ajouter une photo**
 

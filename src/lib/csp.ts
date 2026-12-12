@@ -24,12 +24,14 @@ export function encadrableParLApplication(pathname: string): boolean {
 /**
  * `formActions` : les origines extérieures vers lesquelles un formulaire peut conduire (la page de
  * paiement de PayFiP, atteinte par la redirection qui suit le formulaire « Payer en ligne »).
+ * `frames` : les origines extérieures que la page peut encadrer (la carte d'une fiche de site).
  */
 export function buildCsp(
   nonce: string,
   dev = false,
   encadrable = false,
   formActions: string[] = [],
+  frames: string[] = [],
 ): string {
   return [
     "default-src 'self'",
@@ -39,9 +41,17 @@ export function buildCsp(
     "font-src 'self'",
     "connect-src 'self'",
     `frame-ancestors ${encadrable ? "'self'" : "'none'"}`,
-    "frame-src 'self'",
+    ["frame-src 'self'", ...frames].join(" "),
     "object-src 'none'",
     "base-uri 'self'",
     ["form-action 'self'", ...formActions].join(" "),
   ].join("; ");
+}
+
+/** L'origine de la carte encadrée dans la fiche d'un site (Google Maps). */
+export const ORIGINE_CARTE = "https://www.google.com";
+
+/** Les seules pages qui encadrent une carte : la fiche d'un site du back-office (`/sites/12`). */
+export function afficheUneCarte(pathname: string): boolean {
+  return /^\/sites\/\d+$/.test(pathname);
 }

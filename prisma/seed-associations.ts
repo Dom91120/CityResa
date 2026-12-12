@@ -30,7 +30,7 @@ export type OrgSpec = {
 };
 
 const STADE = "35 avenue Clément Perrière";
-const MAISON_BLANCHE = "2 avenue de Saint-Exupéry";
+const MAISON_BLANCHE = "2 avenue Saint-Exupéry";
 const LANGEVIN = "9 rue Henri Gatinot";
 const SABLONS = "25 villa des Paroseaux";
 const GAMBETTA = "Square de l'Europe";

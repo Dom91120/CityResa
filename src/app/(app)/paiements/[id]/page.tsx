@@ -204,7 +204,7 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
 
       <div className="fiche-colonnes fiche-colonnes--50-50">
         <div className="data-card">
-          <Section titre={nom} icone={depot ? "shield" : "receipt"}>
+          <Section titre={nom} icone={depot ? "shield-euro" : "receipt"}>
             <Lus intitule="65px">
               <Lu label="Numéro" valeur={f.numero} />
               <Lu label="Type" valeur={FACTURE_TYPES[f.type] ?? f.type} />

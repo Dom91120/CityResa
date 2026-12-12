@@ -172,7 +172,7 @@ export default async function ReservationsPage({
               />
               <FiltreChoix
                 name="caution"
-                icone="shield"
+                icone="shield-euro"
                 titre="Caution"
                 options={FILTRES_CAUTION}
                 choisi={f.caution}

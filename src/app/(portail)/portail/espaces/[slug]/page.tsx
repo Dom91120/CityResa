@@ -376,7 +376,7 @@ export default async function FicheEspacePage({
               </li>
               {cautionAnnoncee ? (
                 <li className="py-1">
-                  <Icone nom="shield" taille={14} /> Caution : {montant(cautionAnnoncee)}
+                  <Icone nom="shield-euro" taille={14} /> Caution : {montant(cautionAnnoncee)}
                 </li>
               ) : null}
             </ul>

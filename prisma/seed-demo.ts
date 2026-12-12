@@ -186,13 +186,13 @@ const PHOTOS_REELLES: Record<string, { fichier: string; titre: string }[]> = {
   "site:maison-blanche": [{ fichier: "site-maison-blanche-1.jpg", titre: "Façade" }],
   // Pas encore de photo des salles de réunion : la façade en attendant.
   "espace:mb-reunion-1": [
-    { fichier: "site-maison-blanche-1.jpg", titre: "Façade de l'Espace Maison Blanche" },
+    { fichier: "site-maison-blanche-1.jpg", titre: "Façade de Maison Blanche" },
   ],
   "espace:mb-reunion-2": [
-    { fichier: "site-maison-blanche-1.jpg", titre: "Façade de l'Espace Maison Blanche" },
+    { fichier: "site-maison-blanche-1.jpg", titre: "Façade de Maison Blanche" },
   ],
   "espace:mb-reunion-3": [
-    { fichier: "site-maison-blanche-1.jpg", titre: "Façade de l'Espace Maison Blanche" },
+    { fichier: "site-maison-blanche-1.jpg", titre: "Façade de Maison Blanche" },
   ],
   "espace:mb-polyvalente": [
     { fichier: "espace-mb-polyvalente-1.jpg", titre: "Vue d'ensemble" },
@@ -503,14 +503,14 @@ const SITES: {
   // ── Salles ──
   {
     cle: "maison-blanche",
-    name: "Espace Maison Blanche",
+    name: "Maison Blanche",
     description:
       "Le centre de la vie associative et culturelle de la ville : une grande salle polyvalente de 600 m² et trois salles de réunion aux étages.",
-    address: "2 avenue de Saint-Exupéry",
+    address: "2 avenue Saint-Exupéry",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.8071,
-    lng: 2.2938,
+    lat: 48.8094,
+    lng: 2.29889,
     phone: "01 46 57 01 10",
     email: "maison-blanche@exemple.fr",
     accessInfo:
@@ -525,8 +525,8 @@ const SITES: {
     address: "25 rue Gabriel Péri",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.8046,
-    lng: 2.2902,
+    lat: 48.80156,
+    lng: 2.28731,
     phone: null,
     email: "vie-associative@exemple.fr",
     accessInfo:
@@ -541,8 +541,8 @@ const SITES: {
     address: "13 rue de Bagneux",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.8012,
-    lng: 2.2965,
+    lat: 48.7991,
+    lng: 2.29159,
     phone: null,
     email: "vie-associative@exemple.fr",
     accessInfo: "Bus 194, arrêt Bagneux. Accès de plain-pied. Stationnement rue de Bagneux.",
@@ -550,14 +550,14 @@ const SITES: {
   },
   {
     cle: "folie-desmares",
-    name: "Salle de la Folie Desmares",
+    name: "Folie Desmares",
     description:
       "La plus grande des salles de quartier : 164 m² dans le parc de la Folie Desmares, pour les assemblées générales, conférences et réceptions.",
     address: "13 rue de la Gare",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.8098,
-    lng: 2.2962,
+    lat: 48.80062,
+    lng: 2.28986,
     phone: null,
     email: "vie-associative@exemple.fr",
     accessInfo:
@@ -572,8 +572,8 @@ const SITES: {
     address: "31 rue Jean Bouin",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.7962,
-    lng: 2.2868,
+    lat: 48.80895,
+    lng: 2.28612,
     phone: null,
     email: "vie-associative@exemple.fr",
     accessInfo: "Bus 294, arrêt Jean Bouin. Stationnement sur rue.",
@@ -588,8 +588,8 @@ const SITES: {
     address: "rue Henri Gatinot",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.7991,
-    lng: 2.2831,
+    lat: 48.8049,
+    lng: 2.29348,
     phone: null,
     email: "sports@exemple.fr",
     accessInfo: "Ouvert de 9 h à 21 h. Accès libre en dehors des créneaux réservés.",
@@ -603,8 +603,8 @@ const SITES: {
     address: "25 villa des Paroseaux",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.8035,
-    lng: 2.2812,
+    lat: 48.80021,
+    lng: 2.28093,
     phone: "01 46 29 38 56",
     email: "sports@exemple.fr",
     accessInfo: "Bus 194, arrêt Sablons. Parking de 40 places. Vestiaires accessibles PMR.",
@@ -618,8 +618,8 @@ const SITES: {
     address: "Square de l'Europe",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.8058,
-    lng: 2.2871,
+    lat: 48.79943,
+    lng: 2.28861,
     phone: "01 46 55 81 03",
     email: "sports@exemple.fr",
     accessInfo: "Square de l'Europe, à proximité du centre-ville. Stationnement en zone bleue.",
@@ -633,8 +633,8 @@ const SITES: {
     address: "18-20 rue Gay Lussac",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.7998,
-    lng: 2.2894,
+    lat: 48.80397,
+    lng: 2.28361,
     phone: "01 42 53 17 60",
     email: "sports@exemple.fr",
     accessInfo: "Bus 294, arrêt Gay Lussac. Accès PMR de plain-pied.",
@@ -648,8 +648,8 @@ const SITES: {
     address: "35 avenue Clément Perrière",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.7955,
-    lng: 2.2925,
+    lat: 48.80829,
+    lng: 2.28849,
     phone: "01 79 71 23 17",
     email: "sports@exemple.fr",
     accessInfo:
@@ -664,8 +664,8 @@ const SITES: {
     address: "Rue Roland Garros",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.7938,
-    lng: 2.2858,
+    lat: 48.81019,
+    lng: 2.28562,
     phone: "06 31 67 61 42",
     email: "sports@exemple.fr",
     accessInfo: "Bus 294, arrêt Roland Garros. Parking sur place.",
@@ -679,8 +679,8 @@ const SITES: {
     address: "9 rue Henri Gatinot",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.7986,
-    lng: 2.2838,
+    lat: 48.80496,
+    lng: 2.29328,
     phone: "01 46 55 43 84",
     email: "sports@exemple.fr",
     accessInfo: "Accès par la rue Henri Gatinot. Créneaux scolaires prioritaires en semaine.",
@@ -693,8 +693,8 @@ const SITES: {
     address: "11 impasse de la Liberté",
     postalCode: "92320",
     city: "Châtillon",
-    lat: 48.8082,
-    lng: 2.2889,
+    lat: 48.80133,
+    lng: 2.29175,
     phone: "01 46 56 92 05",
     email: "sports@exemple.fr",
     accessInfo: "Métro Châtillon-Montrouge à 8 min à pied. Stationnement impasse de la Liberté.",
@@ -745,7 +745,7 @@ const HORAIRES_GYMNASE = horaires("08:00-23:00", "08:00-20:00", "08:00-18:00");
 const HORAIRES_SALLE = horaires("08:00-23:00", "08:00-00:00", "09:00-22:00");
 
 const ESPACES: EspaceSpec[] = [
-  // ── Espace Maison Blanche ──
+  // ── Maison Blanche ──
   {
     cle: "mb-polyvalente",
     site: "maison-blanche",
@@ -771,7 +771,7 @@ const ESPACES: EspaceSpec[] = [
     rules:
       "Capacité maximale 500 personnes debout, 300 assises. Fin de la sonorisation à minuit (2 h le samedi). Interdiction de fumer et de confettis. Les lieux sont restitués propres, mobilier rangé ; un état des lieux est fait à la remise et à la restitution des clés.",
     instructions:
-      "Clés à retirer à l'accueil de l'Espace Maison Blanche la veille avant 17 h. Code d'alarme communiqué à la remise des clés. Sortie des poubelles dans le local à droite de la cuisine.",
+      "Clés à retirer à l'accueil de Maison Blanche la veille avant 17 h. Code d'alarme communiqué à la remise des clés. Sortie des poubelles dans le local à droite de la cuisine.",
     equipements: [
       "Scène",
       "Sonorisation",
@@ -2545,7 +2545,7 @@ async function creerSitesEtEspaces(): Promise<{
         siteId: site.id,
         parentId: parent?.id ?? null,
         name: e.name,
-        // « Salle polyvalente - Espace Maison Blanche » → libellé court « Salle polyvalente ».
+        // « Salle polyvalente - Maison Blanche » → libellé court « Salle polyvalente ».
         shortName:
           e.court !== undefined
             ? e.court
@@ -2642,7 +2642,7 @@ async function creerSitesEtEspaces(): Promise<{
   // Règlement intérieur joint à la salle des fêtes (pièce publique).
   const fetes = espaces.get("mb-polyvalente");
   if (fetes) {
-    const texte = `# Règlement intérieur de la salle polyvalente de l'Espace Maison Blanche\n\n1. La salle est mise à disposition pour l'objet déclaré dans la convention, et pour lui seul.\n2. Capacité maximale : 500 personnes debout, 300 assises. Les issues de secours restent dégagées.\n3. Fin de la sonorisation à minuit (2 h le samedi). Le voisinage est résidentiel.\n4. Confettis, bougies et fumigènes sont interdits. Aucune fixation sur les murs.\n5. Les lieux sont restitués propres et le mobilier rangé ; un état des lieux est fait à la remise et à la restitution des clés.\n6. La caution est encaissée en cas de dégradation ou de nettoyage non effectué.\n7. L'occupant est responsable de la sécurité des participants et déclare être assuré en responsabilité civile.\n\nVille de Châtillon · Service Vie associative et location de salles`;
+    const texte = `# Règlement intérieur de la salle polyvalente de Maison Blanche\n\n1. La salle est mise à disposition pour l'objet déclaré dans la convention, et pour lui seul.\n2. Capacité maximale : 500 personnes debout, 300 assises. Les issues de secours restent dégagées.\n3. Fin de la sonorisation à minuit (2 h le samedi). Le voisinage est résidentiel.\n4. Confettis, bougies et fumigènes sont interdits. Aucune fixation sur les murs.\n5. Les lieux sont restitués propres et le mobilier rangé ; un état des lieux est fait à la remise et à la restitution des clés.\n6. La caution est encaissée en cas de dégradation ou de nettoyage non effectué.\n7. L'occupant est responsable de la sécurité des participants et déclare être assuré en responsabilité civile.\n\nVille de Châtillon · Service Vie associative et location de salles`;
     await deposerDocument({
       kind: "espace",
       parentId: fetes.id,
@@ -4381,11 +4381,11 @@ async function creerNotificationsEtJournal(
   }
 
   const journal: [string, string, string, string, number][] = [
-    [sophie?.email ?? "admin", "creation site", "Espace Maison Blanche", "espaces", 120],
+    [sophie?.email ?? "admin", "creation site", "Maison Blanche", "espaces", 120],
     [
       sophie?.email ?? "admin",
       "creation espace",
-      "Salle polyvalente - Espace Maison Blanche",
+      "Salle polyvalente - Maison Blanche",
       "espaces",
       119,
     ],

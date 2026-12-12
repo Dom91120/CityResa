@@ -5,10 +5,9 @@ import { Icone } from "@/components/icones";
 import { VideBloc } from "@/components/liste";
 import { Chip, PastilleEspace } from "@/components/macros";
 import { ESPACE_STATUS } from "@/lib/constantes";
-import { dateCourte } from "@/lib/libelles";
 import { siteVisible } from "@/lib/secteurs";
 import { premieresPhotos } from "@/modules/espaces/server";
-import { adresseComplete, chargerSite, lienCarte } from "@/modules/sites/server";
+import { adresseComplete, carteIntegree, chargerSite, lienCarte } from "@/modules/sites/server";
 import { forParent } from "@/server/documents";
 import { idDeRoute } from "@/server/guards";
 import { contexteModule } from "@/server/module";
@@ -38,6 +37,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
     page.user.canEdit("espaces") && siteVisible(page.user.espacesGeres, idsEspaces);
   const peutSupprimer = page.user.canDelete("espaces") && toutGere;
   const carte = lienCarte(site);
+  const plan = carteIntegree(site);
   const adresse = adresseComplete(site);
   const retour = `/sites/${id}`;
   return (
@@ -101,28 +101,14 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
         <div className="data-card overflow-visible">
           <Section titre="Synthèse" icone="map-pin">
             <Lus intitule="72px">
-              <Lu label="Adresse" valeur={adresse} />
-              <Lu
-                label="Carte"
-                valeur={
-                  carte ? (
-                    <a href={carte} target="_blank" rel="noopener">
-                      Ouvrir dans OpenStreetMap <Icone nom="external-link" taille={12} />
-                    </a>
-                  ) : null
-                }
-              />
+              <Lu label="Adresse" valeur={adresse} pleine />
               <Lu
                 label="Téléphone"
                 valeur={site.phone ? <a href={`tel:${site.phone}`}>{site.phone}</a> : null}
-              />
-              <Lu
-                label="Courriel"
-                valeur={site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : null}
+                pleine
               />
               <Lu label="Description" valeur={site.description} pleine pre />
               <Lu label="Accès et transports" valeur={site.accessInfo} pleine pre />
-              <Lu label="Position" valeur={String(site.position)} />
               <Lu
                 label="Personnel de service"
                 valeur={
@@ -130,20 +116,22 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                     ? "Affectation automatique sur les créneaux réservés"
                     : "Affectation sur proposition au gestionnaire"
                 }
+                pleine
               />
-              <Lu label="Créé le" valeur={dateCourte(site.createdAt)} />
             </Lus>
           </Section>
-          <Section titre="Photos" icone="image" nb={photos.length} ouverte={photos.length > 0}>
-            <Galerie
-              photos={photos}
-              parentKind="site"
-              parentId={id}
-              csrf={page.csrf}
-              next={`${retour}#photos`}
-              peutEditer={peutEditer && page.features.documents}
-            />
-          </Section>
+          {plan ? (
+            <Section titre="Carte" icone="map" id="carte">
+              <iframe
+                className="carte-site"
+                src={plan}
+                title={`Carte Google Maps : ${site.name}`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                allowFullScreen
+              />
+            </Section>
+          ) : null}
         </div>
         <div className="data-card overflow-visible">
           <Section
@@ -160,13 +148,13 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
           >
             {site.espaces.length ? (
               <div className="table-responsive">
-                <table className="table table-hover table-serree">
+                <table className="table table-hover table-serree table-espaces-site">
                   <thead>
                     <tr>
                       <th />
                       <th>Espace</th>
                       <th>Nature</th>
-                      <th className="text-end pe-3">Capacité</th>
+                      <th className="text-end">Places</th>
                       <th>Statut</th>
                     </tr>
                   </thead>
@@ -214,7 +202,7 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                           <td className="text-nowrap">
                             {e.nature?.label ?? <span className="text-faint">—</span>}
                           </td>
-                          <td className="text-end tabular pe-3">
+                          <td className="text-end tabular">
                             {e.capacityStanding ?? e.capacitySeated ?? (
                               <span className="text-faint">—</span>
                             )}
@@ -244,6 +232,16 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                 }
               />
             )}
+          </Section>
+          <Section titre="Photos" icone="image" nb={photos.length} ouverte={photos.length > 0}>
+            <Galerie
+              photos={photos}
+              parentKind="site"
+              parentId={id}
+              csrf={page.csrf}
+              next={`${retour}#photos`}
+              peutEditer={peutEditer && page.features.documents}
+            />
           </Section>
         </div>
       </div>

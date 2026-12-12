@@ -475,7 +475,7 @@ export function CarteDecision({
       if (cautionDue)
         aide = (
           <div className="decision-aide">
-            <Icone nom="shield" taille={14} />
+            <Icone nom="shield-euro" taille={14} />
             <a href={factureCaution ? `/paiements/${factureCaution.id}` : "#caution"}>
               {factureCaution ? "Enregistrer le règlement" : "Marquer la caution encaissée"}
             </a>
@@ -1850,7 +1850,7 @@ export function SectionCaution({
   return (
     <Section
       titre="Caution & états des lieux"
-      icone="piggy-bank"
+      icone="shield-euro"
       id="caution"
       ouverte={ouverte && acquis}
     >
@@ -2383,7 +2383,7 @@ export function SectionFactures({
             <BoutonPost
               action={`/reservations/${r.id}/factures/creer`}
               libelle={`Émettre la caution (${montant(r.caution)})`}
-              icone="shield"
+              icone="shield-euro"
               csrf={csrf}
               champs={{ type: "caution" }}
               sm

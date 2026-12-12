@@ -1,5 +1,11 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { buildCsp, encadrableParLApplication, generateNonce } from "@/lib/csp";
+import {
+  afficheUneCarte,
+  buildCsp,
+  encadrableParLApplication,
+  generateNonce,
+  ORIGINE_CARTE,
+} from "@/lib/csp";
 import { originePayfip } from "@/lib/payfip";
 import { cheminFiche, retourMemorise } from "@/lib/url";
 
@@ -77,6 +83,7 @@ export default function proxy(request: NextRequest) {
     process.env.NODE_ENV !== "production",
     encadrableParLApplication(pathname),
     ORIGINE_PAYFIP ? [ORIGINE_PAYFIP] : [],
+    afficheUneCarte(pathname) ? [ORIGINE_CARTE] : [],
   );
   headers.set("x-nonce", nonce);
   headers.set("Content-Security-Policy", csp);

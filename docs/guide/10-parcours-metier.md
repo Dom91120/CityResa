@@ -99,7 +99,7 @@ l'un attribué (et son dossier), l'autre refusé (et son motif).*
 
 ## 10.4 Entreprise : séminaire ou formation payante
 
-*Exemple : Médéric Formation (Boulogne), convention annuelle à l'Espace Maison Blanche
+*Exemple : Médéric Formation (Boulogne), convention annuelle à Maison Blanche
 (dossier R260020, statut « Signée »).*
 
 1. **Inscription** avec raison sociale, SIRET et dirigeant ; le profil « entreprise » applique

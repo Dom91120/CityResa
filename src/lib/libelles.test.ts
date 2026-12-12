@@ -221,9 +221,9 @@ describe("montantAuCentime", () => {
 
 describe("espaceEtSite", () => {
   it("accole le site à l'espace", () => {
-    expect(
-      espaceEtSite({ name: "Salle EMB - 2e étage", site: { name: "Espace Maison Blanche" } }),
-    ).toBe("Salle EMB - 2e étage · Espace Maison Blanche");
+    expect(espaceEtSite({ name: "Salle EMB - 2e étage", site: { name: "Maison Blanche" } })).toBe(
+      "Salle EMB - 2e étage · Maison Blanche",
+    );
   });
   it("n'écrit qu'une fois un nom partagé par l'espace et son site", () => {
     expect(espaceEtSite({ name: "Salle Gabriel Péri", site: { name: "Salle Gabriel Péri" } })).toBe(

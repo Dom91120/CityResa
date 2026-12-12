@@ -322,7 +322,7 @@ export function RappelEspace({ espace }: { espace: EspaceSaisie }) {
           ) : null}
           {espace.cautionAmount ? (
             <li>
-              <Icone nom="shield" taille={13} classes="text-muted" /> Caution{" "}
+              <Icone nom="shield-euro" taille={13} classes="text-muted" /> Caution{" "}
               {montant(espace.cautionAmount)}
             </li>
           ) : null}

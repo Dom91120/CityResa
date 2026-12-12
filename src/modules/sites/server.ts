@@ -87,6 +87,23 @@ export function lienCarte(s: { lat: number | null; lng: number | null }): string
   return `https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=17/${s.lat}/${s.lng}`;
 }
 
+/**
+ * L'adresse de la carte Google Maps à encadrer dans la fiche : centrée sur les coordonnées du
+ * site, à défaut sur son adresse postale. Rien si le site n'a ni l'une ni l'autre.
+ */
+export function carteIntegree(s: {
+  lat: number | null;
+  lng: number | null;
+  address: string | null;
+  postalCode: string | null;
+  city: string | null;
+}): string | null {
+  const ou = s.lat !== null && s.lng !== null ? `${s.lat},${s.lng}` : adresseComplete(s);
+  return ou
+    ? `https://www.google.com/maps?q=${encodeURIComponent(ou)}&z=16&hl=fr&output=embed`
+    : null;
+}
+
 /** « 12 rue de la Mairie, 92320 Châtillon ». */
 export function adresseComplete(s: {
   address: string | null;

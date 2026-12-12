@@ -241,6 +241,11 @@ const ICONES = [
  * repris de Lucide à échelle réduite garde un trait lisible grâce à son propre stroke-width.
  */
 const MAISON = {
+  // La caution : le bouclier de Lucide (la garantie) avec un euro à l'intérieur (une somme). L'euro
+  // est tracé aux trois quarts de l'épaisseur du reste, pour rester lisible à 14 px.
+  "shield-euro":
+    '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />' +
+    '<g stroke-width="1.5"><path d="M15 9.4A3.4 3.4 0 1 0 15 14.6" /><path d="M8.6 11.1h3.6M8.6 12.9h3.6" /></g>',
   // Écarter une personne proposée : la personne du « user-x » de Lucide, la croix remplacée par
   // un sens interdit rouge (--red-text du thème, clair ou sombre) : cercle tracé à 90 % de
   // l'épaisseur du reste, barre à 80 %. La personne est

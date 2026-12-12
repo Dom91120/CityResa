@@ -134,7 +134,6 @@ export default async function SitesPage({ searchParams }: { searchParams: Promis
                         >
                           {s.name}
                         </a>
-                        <small>{s.slug}</small>
                       </span>
                     </td>
                     <td>
