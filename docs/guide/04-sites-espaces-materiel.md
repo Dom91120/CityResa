@@ -100,7 +100,7 @@ Ce chapitre explique comment décrire les lieux de la Ville (sites), ce qui s'y 
 **Ce que l'on voit**
 
 - En haut : la pastille de couleur, le nom, le statut (**Actif**), le site et la nature. À droite, **Planning** (planning filtré sur cet espace), **Modifier** et le menu « … ».
-- Les onglets : **Synthèse**, **Photos**, **Équipements**, **Tarifs**, **Prestations**, **Gestionnaires**, **Indisponibilités**, **Réservations**, **Flux ICS** et **Activité**. Le chiffre à côté de chaque onglet indique le nombre d'éléments (3 photos, 11 lignes de tarif…).
+- Les onglets : **Synthèse**, **Photos**, **Équipements**, **Tarifs**, **Prestations**, **Gestionnaires**, **Blocages**, **Réservations**, **Flux ICS** et **Activité**. Le chiffre à côté de chaque onglet indique le nombre d'éléments (3 photos, 11 lignes de tarif…).
 - Dans **Synthèse** :
   - le bloc **Identité** : site, nature, secteur (Salles ou Sports), étage, capacité, surface, visibilité (Public ou Interne), **Ouvert à** (les profils autorisés à demander), tarif, lien **Voir sur le portail** (avec une icône pour copier le lien), description ; s'il existe des sous-espaces, ils sont listés ici ;
   - le bloc **Règlement et consignes**, repris dans la convention envoyée à l'usager ;
@@ -235,7 +235,7 @@ Le formulaire compte trois parties.
 - Sans aucun gestionnaire rattaché, tous les agents habilités traitent les demandes de l'espace.
 - Les notifications d'une nouvelle demande vont aux agents rattachés à l'espace ; s'il n'y en a aucun, à tous les agents.
 
-## 4.10 Les indisponibilités et fermetures exceptionnelles
+## 4.10 Les blocages et fermetures exceptionnelles
 
 **À quoi ça sert** — Bloquer un espace sur une période (travaux, usage municipal, fermeture) pour qu'aucune demande ne puisse y être acceptée.
 
@@ -243,7 +243,7 @@ Le formulaire compte trois parties.
 
 **Comment faire**
 
-1. Ouvrez l'onglet **Indisponibilités** et cliquez sur **Bloquer un créneau**.
+1. Ouvrez l'onglet **Blocages** et cliquez sur **Bloquer un créneau**.
 2. Saisissez **Du** et, si le blocage dure plusieurs jours, **Au** ; puis les heures **Début** et **Fin** (heure de Paris). Activez **Premier jour entier** ou **Dernier jour entier** pour bloquer ce jour-là de minuit à minuit : son heure disparaît. Ajoutez un **Motif** (travaux, usage interne…).
 3. Cliquez sur **Bloquer**.
 4. Si des réservations tombent déjà sur cette période, un aperçu les liste avant de bloquer : pour chaque dossier touché, il indique les créneaux concernés et propose jusqu'à trois créneaux de remplacement libres. Choisissez d'annuler les créneaux touchés et de prévenir les usagers, puis confirmez.

@@ -173,7 +173,7 @@ courriels et les codes de signature y sont simulés.
 24. Un blocage de plusieurs jours se pose du planning (**Bloquer un créneau**, champs **Du** et
     **Au**) ou de la fiche de l'espace. Ici, passez par la fiche : dans le menu de gauche, cliquez
     sur **Espaces**, ouvrez le **Gymnase les Sablons**, cliquez sur l'onglet
-    **Indisponibilités**, puis sur **Bloquer un créneau**. Saisissez **Du** (le
+    **Blocages**, puis sur **Bloquer un créneau**. Saisissez **Du** (le
     lundi), **Au** (le vendredi), les heures **Début** et **Fin**, et dans **Motif** :
     `Travaux`. Cliquez sur **Bloquer**.
 

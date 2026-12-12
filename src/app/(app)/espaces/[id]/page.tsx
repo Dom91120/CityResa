@@ -181,7 +181,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
             icone: "users",
             nb: e.gestionnaires.length,
           },
-          { id: "indisponibilites", label: "Indisponibilités", icone: "ban", nb: blocages.length },
+          { id: "indisponibilites", label: "Blocages", icone: "ban", nb: blocages.length },
           {
             id: "reservations",
             label: "Réservations",
@@ -708,7 +708,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
           </div>
         </Volet>
 
-        {/* ── Indisponibilités ── */}
+        {/* ── Blocages (ancre « indisponibilites » conservée) ── */}
         <Volet id="indisponibilites">
           <div className="data-card">
             <div className="card-header-custom">

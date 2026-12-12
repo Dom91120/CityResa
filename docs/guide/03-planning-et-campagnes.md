@@ -179,8 +179,8 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 3. Cliquez sur **Bloquer**.
 4. Si aucune réservation n'est touchée, le blocage est posé tout de suite.
 5. Sinon, la page **Fermeture exceptionnelle** s'ouvre : relisez la liste, choisissez la suite à donner et cliquez sur **Fermer l'espace**.
-6. Pour voir le détail d'un blocage (qui l'a posé, quand, quelles réservations restent sur la période), cliquez sur son étiquette dans le planning, sur sa ligne dans la vue Liste ou sur sa période dans l'onglet **Indisponibilités** de l'espace.
-7. Pour lever un blocage, ouvrez sa page, cliquez sur **Lever ce blocage** en haut à droite et confirmez. Vous pouvez aussi le lever depuis l'onglet **Indisponibilités** de l'espace (la corbeille de sa ligne).
+6. Pour voir le détail d'un blocage (qui l'a posé, quand, quelles réservations restent sur la période), cliquez sur son étiquette dans le planning, sur sa ligne dans la vue Liste ou sur sa période dans l'onglet **Blocages** de l'espace.
+7. Pour lever un blocage, ouvrez sa page, cliquez sur **Lever ce blocage** en haut à droite et confirmez. Vous pouvez aussi le lever depuis l'onglet **Blocages** de l'espace (la corbeille de sa ligne).
 
 **Règles à connaître**
 

@@ -118,7 +118,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     dans ses présences.
 
 12. Dans le menu de gauche, cliquez sur **Espaces**, ouvrez la **Salle de la Folie Desmares**,
-    puis son onglet **Indisponibilités**, et cliquez sur **Bloquer un créneau**. Saisissez **Du** : mercredi 16 décembre,
+    puis son onglet **Blocages**, et cliquez sur **Bloquer un créneau**. Saisissez **Du** : mercredi 16 décembre,
     **Début** : `17:00`, **Au** : jeudi 17 décembre, **Fin** : `23:00`,
     et un **Motif**. Cliquez sur **Bloquer**.
 
