@@ -73,11 +73,11 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
    ✔ **Résultat attendu** : seuls les créneaux des associations restent affichés. Il n'existe
    pas de filtre « événement ouvert au public ».
 
-9. Ouvrez **Mes vues**, saisissez un nom dans **Nom de la vue actuelle** (par exemple
+9. Ouvrez **Mes vues** (le bouton au marque-page, tout à droite des filtres), saisissez un nom dans **Nom de la vue** (par exemple
    `Associations`), puis cliquez sur **Enregistrer**.
 
    ✔ **Résultat attendu** : le message « Vue « Associations » enregistrée » s'affiche et le
-   bouton devient **Mes vues (1)**. Retirez les filtres, rouvrez **Mes vues** et cliquez sur son
+   bouton au marque-page affiche **1**. Retirez les filtres, rouvrez **Mes vues** et cliquez sur son
    nom : l'affichage se retrouve d'un clic.
 
 10. Déconnectez-vous.

@@ -15,7 +15,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 **Ce que l'on voit**
 
 - Sous le titre : la période affichée, le nombre d'espaces et de créneaux réservés, et le rappel, à la ligne, « Cliquez sur une case pour réserver ».
-- La barre d'outils : **Mes vues**, **Semaine type**, **Présences**, **Imprimer, exporter**, **Bloquer un créneau** et **Nouvelle réservation**.
+- La barre d'outils : **Semaine type**, **Présences**, **Imprimer, exporter**, **Bloquer un créneau** et **Nouvelle réservation**.
 - Les onglets **Semaine**, **Mois**, **Jour** et **Liste**, la période en cours, encadrée de deux flèches pour passer à la période précédente ou suivante, avec dans le même cadre l'icône d'agenda qui ouvre un calendrier pour aller à une date, puis l'icône du calendrier fléché pour revenir à aujourd'hui.
 - Les filtres, à droite : **Sites** et **Espaces** (deux boutons qui ouvrent des cases à cocher : vous pouvez retenir plusieurs sites et plusieurs espaces ; rien de coché = tous ; un filtre actif se teinte en vert pâle et affiche son choix), **Filtrer les créneaux** (le bouton à l'entonnoir) et **Affichage** (le bouton à la palette : couleur des créneaux et regroupement des espaces). Sur un écran assez large, vues, période et filtres tiennent sur une seule ligne.
 - La grille : chaque espace avec sa photo et son site, puis les sept jours. Chaque réservation est une étiquette avec son titre et ses horaires, bordée à gauche de la couleur de l'espace. Le samedi et le dimanche sont grisés.
@@ -115,12 +115,12 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 - Quand des services sont décrits (chapitre 12), le bouton des filtres propose aussi **Service du dossier** : cochez un ou plusieurs services pour ne garder que les créneaux des dossiers qui leur sont confiés. Les fermetures restent affichées ; le filtre se retrouve dans le PDF de la semaine, l'export Excel et les vues enregistrées.
 - Le menu **Affichage**, le bouton à la palette en bout de barre, règle d'abord la **couleur des créneaux**, avec trois modes : **par espace** (par défaut), **par statut du dossier** ou **par type d'usager**. Une légende s'affiche sous les filtres quand le mode n'est pas « par espace ».
 - Le même menu propose, dans les vues Semaine et Jour, de **regrouper les espaces** : **sans regroupement** (par défaut), **par site** ou **par secteur** (salles, puis sports). Un bandeau ouvre alors chaque groupe, avec son nom et le nombre d'espaces. Le bouton passe en vert dès qu'un de ces deux réglages n'est pas celui par défaut.
-- Le menu **Mes vues** liste vos vues enregistrées, chacune avec une croix pour la supprimer, et un champ **Nom de la vue actuelle** avec le bouton **Enregistrer**.
+- Le menu **Mes vues**, le bouton au marque-page tout à droite de la barre des filtres (le nombre de vues enregistrées s'affiche à côté de l'icône), liste vos vues enregistrées, chacune avec une croix pour la supprimer, et un champ **Nom de la vue** avec le bouton **Enregistrer**.
 
 **Comment faire**
 
 1. Réglez le planning comme vous le souhaitez : vue, sites, espaces, filtres des créneaux, couleur, regroupement.
-2. Ouvrez **Mes vues**, saisissez un nom (par exemple « Gymnases, par statut ») et cliquez sur **Enregistrer**.
+2. Ouvrez **Mes vues** (le marque-page, à droite des filtres), saisissez un nom (par exemple « Gymnases, par statut ») et cliquez sur **Enregistrer**.
 3. Pour retrouver cet affichage, ouvrez **Mes vues** et cliquez sur son nom.
 4. Pour supprimer une vue, cliquez sur la croix à côté de son nom.
 

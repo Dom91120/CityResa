@@ -840,6 +840,8 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
    se partagent la place à parts égales ; les filtres occupent la ligne suivante, calés à droite à
    partir du filtre marqué « ms-auto ». */
 .planning-barre > .seg-tabs { flex: 1 1 0; min-width: max-content; }
+/* Les onglets de vue ont la taille et les caractères resserrés des boutons de filtre voisins (.btn-sm). */
+.planning-barre .seg-tab { font-size: 0.78rem; letter-spacing: -0.05em; padding: 5px 12px; }
 .planning-barre > .planning-barre-vide { flex: 1 1 0; order: 1; }
 .planning-barre > form { flex: 1 1 100%; order: 2; }
 /* Barre assez large (planning) : les filtres remontent sur la première ligne, à la place du vide. */
@@ -856,8 +858,8 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .planning-barre .bascule > .btn { min-height: 32.8px; }
 .bascule > .btn.active { background: var(--primary-soft); color: var(--primary-text); border-color: var(--line); font-weight: 600; }
 /* La période entre les deux flèches : même corps que les onglets voisins, largeur du texte. */
-.planning-barre .periode { display: inline-flex; align-items: stretch; font-size: 0.8rem; font-weight: 600; color: var(--strong); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); white-space: nowrap; overflow: hidden; }
-.planning-barre .periode-texte { padding: 6px 4px; }
+.planning-barre .periode { display: inline-flex; align-items: stretch; font-size: 0.78rem; letter-spacing: -0.05em; font-weight: 600; color: var(--strong); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); white-space: nowrap; overflow: hidden; }
+.planning-barre .periode-texte { padding: 5px 4px; }
 /* Les flèches « précédent » et « suivant », dans le cadre de la période. */
 .planning-barre .periode-fleche { display: inline-flex; align-items: center; justify-content: center; width: 28px; color: var(--strong); }
 /* L'icône d'agenda de la période : un champ de date invisible la recouvre, et son indicateur natif

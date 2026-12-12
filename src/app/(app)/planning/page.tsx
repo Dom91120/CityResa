@@ -85,6 +85,10 @@ export default async function PlanningPage({
     urlAvec(page.pathname, page.search, modifs);
   const sites = [...new Map(tous.map((e) => [e.site.id, e.site])).values()];
   const unSeul = espaces.length === 1 ? espaces[0] : null;
+  // Bouton à icône seule, comme ses voisins : le libellé passe en infobulle, le nombre reste.
+  const libelleVues = vuesEnregistrees.length
+    ? `Mes vues : ${vuesEnregistrees.length} enregistrée${vuesEnregistrees.length > 1 ? "s" : ""}`
+    : "Mes vues : enregistrer ce réglage du planning";
   const qsFiltres = new URLSearchParams();
   for (const id of filtres.sites) qsFiltres.append("site", String(id));
   for (const id of filtres.espaces) qsFiltres.append("espace", String(id));
@@ -141,68 +145,6 @@ export default async function PlanningPage({
           </p>
         </div>
         <div className="page-actions">
-          <div className="dropdown d-inline-block">
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              data-bs-toggle="dropdown"
-              data-bs-auto-close="outside"
-              aria-expanded="false"
-            >
-              <Icone nom="bookmark" taille={14} /> Mes vues
-              {vuesEnregistrees.length ? ` (${vuesEnregistrees.length})` : ""}{" "}
-              <Icone nom="chevron-down" taille={12} />
-            </button>
-            <div className="dropdown-menu p-2" style={{ minWidth: 300 }}>
-              {vuesEnregistrees.map((v) => (
-                <div key={v.nom} className="d-flex align-items-center gap-1">
-                  <a
-                    href={`/planning${v.qs ? `?${v.qs}` : ""}`}
-                    className="dropdown-item flex-grow-1"
-                  >
-                    <Icone nom="bookmark" taille={13} /> {v.nom}
-                  </a>
-                  <form method="POST" action="/planning/vues" className="d-inline">
-                    <input type="hidden" name="csrf_token" value={page.csrf} />
-                    <input type="hidden" name="action" value="supprimer" />
-                    <input type="hidden" name="nom" value={v.nom} />
-                    <input type="hidden" name="next" value={retour} />
-                    <button
-                      type="submit"
-                      className="btn btn-ghost btn-icone btn-sm"
-                      title={`Supprimer la vue « ${v.nom} »`}
-                      aria-label={`Supprimer la vue ${v.nom}`}
-                    >
-                      <Icone nom="x" taille={12} />
-                    </button>
-                  </form>
-                </div>
-              ))}
-              {vuesEnregistrees.length ? <div className="dropdown-divider" /> : null}
-              <form method="POST" action="/planning/vues" className="px-2 py-1 d-flex gap-1">
-                <input type="hidden" name="csrf_token" value={page.csrf} />
-                <input type="hidden" name="action" value="enregistrer" />
-                <input type="hidden" name="qs" value={qsActuelle} />
-                <input type="hidden" name="next" value={retour} />
-                <input
-                  type="text"
-                  name="nom"
-                  className="form-control form-control-sm"
-                  placeholder="Nom de la vue actuelle"
-                  aria-label="Nom de la vue à enregistrer"
-                  maxLength={60}
-                  required
-                />
-                <button type="submit" className="btn btn-primary btn-sm text-nowrap">
-                  <Icone nom="save" taille={13} /> Enregistrer
-                </button>
-              </form>
-              <div className="px-2 small text-muted">
-                Mémorise la vue, les sites, les espaces, les filtres, la couleur et le regroupement
-                ; la date reste celle du jour.
-              </div>
-            </div>
-          </div>
           <a
             href={`/planning/semaine-type${filtresQs ? `?${filtresQs}` : ""}`}
             className="btn btn-ghost btn-sm"
@@ -316,6 +258,19 @@ export default async function PlanningPage({
         </div>
       </div>
 
+      {/* Les deux envois de « Mes vues » : le menu vit dans le formulaire des filtres, qui ne
+          peut pas contenir d'autre formulaire ; ses champs s'y rattachent par l'attribut form. */}
+      <form id="vue-enregistrer" method="POST" action="/planning/vues" hidden>
+        <input type="hidden" name="csrf_token" value={page.csrf} />
+        <input type="hidden" name="action" value="enregistrer" />
+        <input type="hidden" name="qs" value={qsActuelle} />
+        <input type="hidden" name="next" value={retour} />
+      </form>
+      <form id="vue-supprimer" method="POST" action="/planning/vues" hidden>
+        <input type="hidden" name="csrf_token" value={page.csrf} />
+        <input type="hidden" name="action" value="supprimer" />
+        <input type="hidden" name="next" value={retour} />
+      </form>
       <div className="planning-barre planning-barre--une-ligne">
         <SegTabs
           tabs={VUES.map(([v, l]) => ({
@@ -387,6 +342,68 @@ export default async function PlanningPage({
           />
           {!seGroupe && groupe ? <input type="hidden" name="groupe" value={groupe} /> : null}
           <FiltreCouleur choisie={couleur} groupe={seGroupe ? groupe : undefined} />
+          <div className="dropdown">
+            <button
+              type="button"
+              className="btn btn-outline-secondary btn-sm"
+              data-bs-toggle="dropdown"
+              data-bs-auto-close="outside"
+              aria-expanded="false"
+              aria-label={libelleVues}
+              title={libelleVues}
+            >
+              <Icone nom="bookmark" taille={14} />
+              {vuesEnregistrees.length ? <span>{vuesEnregistrees.length}</span> : null}
+              <Icone nom="chevron-down" taille={12} />
+            </button>
+            <div className="dropdown-menu dropdown-menu-end p-2" style={{ minWidth: 300 }}>
+              {vuesEnregistrees.map((v) => (
+                <div key={v.nom} className="d-flex align-items-center gap-1">
+                  <a
+                    href={`/planning${v.qs ? `?${v.qs}` : ""}`}
+                    className="dropdown-item flex-grow-1"
+                  >
+                    <Icone nom="bookmark" taille={13} /> {v.nom}
+                  </a>
+                  <button
+                    type="submit"
+                    form="vue-supprimer"
+                    name="nom"
+                    value={v.nom}
+                    className="btn btn-ghost btn-icone btn-sm"
+                    title={`Supprimer la vue « ${v.nom} »`}
+                    aria-label={`Supprimer la vue ${v.nom}`}
+                  >
+                    <Icone nom="x" taille={12} />
+                  </button>
+                </div>
+              ))}
+              {vuesEnregistrees.length ? <div className="dropdown-divider" /> : null}
+              <div className="px-2 py-1 d-flex gap-1">
+                <input
+                  type="text"
+                  name="nom"
+                  form="vue-enregistrer"
+                  className="form-control form-control-sm"
+                  placeholder="Nom de la vue"
+                  aria-label="Nom de la vue à enregistrer"
+                  maxLength={60}
+                  required
+                />
+                <button
+                  type="submit"
+                  form="vue-enregistrer"
+                  className="btn btn-primary btn-sm text-nowrap"
+                >
+                  <Icone nom="save" taille={13} /> Enregistrer
+                </button>
+              </div>
+              <div className="px-2 small text-muted">
+                Mémorise la vue, les sites, les espaces, les filtres, la couleur et le regroupement
+                ; la date reste celle du jour.
+              </div>
+            </div>
+          </div>
           <noscript>
             <button type="submit" className="btn btn-sm btn-outline-secondary">
               Afficher
