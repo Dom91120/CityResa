@@ -200,8 +200,9 @@ export function surSemaine(
   };
 }
 
-/** « 18h00 – 20h00 » */
+/** « 18h00 – 20h00 » ; de minuit à minuit : « Toute la journée ». */
 export function plageMinutes(debutMin: number, finMin: number): string {
+  if (debutMin <= 0 && finMin >= 1440) return "Toute la journée";
   const h = (m: number) => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
   return `${h(debutMin)}${ENTRE_HEURES}${h(Math.min(finMin, 1440) === 1440 ? 1440 : finMin).replace("24h00", "24h00")}`;
 }

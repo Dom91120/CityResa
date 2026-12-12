@@ -236,8 +236,8 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     ✔ **Résultat attendu** : le créneau est sur la grille, sur la ligne de la Salle Gabriel
     Péri.
 
-33. Ouvrez le filtre **Espaces**, cochez la seule **Salle Gabriel Péri**, puis cliquez
-    sur le bouton **Feuille de salle** qui apparaît.
+33. Ouvrez le filtre **Espaces**, cochez la seule **Salle Gabriel Péri**, puis ouvrez
+    **Imprimer, exporter** et cliquez sur **Feuille de salle (PDF, QR code)**.
 
     ✔ **Résultat attendu** : la feuille de salle s'ouvre en aperçu PDF.
 

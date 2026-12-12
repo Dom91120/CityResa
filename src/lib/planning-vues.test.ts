@@ -284,6 +284,31 @@ describe("export", () => {
   });
 });
 
+describe("export d'un blocage en journées entières", () => {
+  it("n'écrit pas d'heure pour un jour pris en entier", () => {
+    const bloc = (startAt: string, endAt: string) => ({
+      id: 1,
+      espaceId: 1,
+      startAt: new Date(startAt),
+      endAt: new Date(endAt),
+      motif: "Fermeture annuelle",
+    });
+    // Du 3 au 19 mars 2027, de minuit à minuit (heure de Paris, UTC+1).
+    const [entier] = lignesExport(
+      lignesListe([], [bloc("2027-03-02T23:00:00Z", "2027-03-19T23:00:00Z")]),
+      new Map(),
+    );
+    expect(entier).toMatchObject({ debut: "", fin: "" });
+    expect(entier.jusquau?.toISOString()).toBe("2027-03-19T00:00:00.000Z");
+    // Premier jour à 14 h, dernier jour entier.
+    const [mixte] = lignesExport(
+      lignesListe([], [bloc("2027-03-03T13:00:00Z", "2027-03-19T23:00:00Z")]),
+      new Map(),
+    );
+    expect(mixte).toMatchObject({ debut: "14:00", fin: "" });
+  });
+});
+
 describe("regroupement des espaces", () => {
   const e = (id: number, siteId: number, site: string, secteur: string) => ({
     id,

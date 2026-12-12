@@ -228,7 +228,7 @@ des variantes.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 17 | Sophie | Sur le dossier : **Marquer encaissée** (section Caution). | La pièce de caution (C26…) passe « Payée » avec ce constat. Avant : la carte du dossier s'intitule « Confirmée, caution attendue » et la liste porte la pastille **Caution à encaisser** (la caution de 400 €, C26…, est partie à la signature). Après : caution « encaissée », le signalement disparaît. |
-| 18 | Sophie | **Planning** (ch. 3) : retrouvez le créneau. Filtrez sur la seule Salle Gabriel Péri, **Feuille de salle**. | Le créneau est sur la grille ; la feuille de salle s'ouvre en aperçu PDF. |
+| 18 | Sophie | **Planning** (ch. 3) : retrouvez le créneau. Filtrez sur la seule Salle Gabriel Péri, **Imprimer, exporter** › **Feuille de salle (PDF, QR code)**. | Le créneau est sur la grille ; la feuille de salle s'ouvre en aperçu PDF. |
 | 19 | Sophie | Section **Matériel** : **Sortie** sur chaque article. | Pastille « Sorti » avec la date. |
 | 20 | Sophie | **Faire l'état des lieux** d'entrée (observations, nom de l'usager). | L'état des lieux est daté ; Martine le voit dans son dossier. |
 | 21 | Sophie | Pour le test, sans attendre la date : **Terminer**. Puis état des lieux de **sortie**, **Retour** du matériel (rendez une chaise de moins). | Statut **Terminée** ; « Rendu avec manquants » ; le stock utilisable du matériel baisse d'une unité (fiche du matériel). |

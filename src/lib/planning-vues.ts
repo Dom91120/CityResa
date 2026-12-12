@@ -560,8 +560,9 @@ export function lignesExport(
     const resa = l.genre === "reservation";
     return {
       date,
-      debut: hm(toParisWall(l.startAt).min),
-      fin: hm(toParisWall(l.endAt).min),
+      // Blocage : un jour pris en entier (extrémité à minuit) n'a pas d'heure.
+      debut: !resa && toParisWall(l.startAt).min === 0 ? "" : hm(toParisWall(l.startAt).min),
+      fin: !resa && toParisWall(l.endAt).min === 0 ? "" : hm(toParisWall(l.endAt).min),
       jusquau: finJour.getTime() === date.getTime() ? null : finJour,
       site: espaces.get(l.espaceId)?.site ?? "",
       espace: espaces.get(l.espaceId)?.name ?? "",

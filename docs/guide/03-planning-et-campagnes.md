@@ -204,20 +204,20 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 - **Cette page** : l'impression du planning tel qu'il est affiché ;
 - **Semaine en PDF (A4, une page par espace)** ;
 - **Semaine en PDF (A3)** ;
-- **Période affichée en Excel** : un classeur avec une ligne par créneau ou blocage.
+- **Période affichée en Excel** : un classeur avec une ligne par créneau ou blocage. Un blocage de plusieurs jours tient sur une ligne, avec son dernier jour dans la colonne **Jusqu'au** ; les colonnes **Début** et **Fin** restent vides pour un jour pris en entier.
 
-Quand un seul espace est affiché, un bouton **Feuille de salle** apparaît à côté.
+La dernière ligne, **Feuille de salle (PDF, QR code)**, n'est active que lorsqu'un seul espace est affiché ; sinon elle est grisée et rappelle de filtrer sur un seul espace.
 
 **Comment faire**
 
 1. Réglez les filtres de sites et d'espaces : le PDF reprend la sélection en cours, ainsi que les filtres des créneaux, rappelés sous le titre.
 2. Ouvrez **Imprimer, exporter** et choisissez le format. Le PDF s'affiche dans une page d'aperçu, d'où vous pouvez l'imprimer, le télécharger ou l'ouvrir dans un onglet.
 3. Pour un tableur, choisissez **Période affichée en Excel** : le classeur reprend la période de la vue en cours (la semaine, le mois, le jour, ou la période choisie dans la vue Liste), les sites, les espaces et les filtres des créneaux.
-4. Pour la feuille de salle, filtrez sur un seul espace puis cliquez sur **Feuille de salle**. Elle est aussi disponible depuis la fiche de l'espace (**Feuille de salle (PDF, QR code)**).
+4. Pour la feuille de salle, filtrez sur un seul espace puis ouvrez **Imprimer, exporter** › **Feuille de salle (PDF, QR code)**. Elle est aussi disponible depuis la fiche de l'espace (**Feuille de salle (PDF, QR code)**).
 
 **Règles à connaître**
 
-- Le planning PDF est en paysage, en noir et blanc, daté de son édition, avec une page par espace, le week-end grisé, les fermetures hachurées et les chevauchements côte à côte.
+- Le planning PDF est en paysage, en noir et blanc, daté de son édition, avec une page par espace, le week-end grisé, les fermetures hachurées et les chevauchements côte à côte. Un blocage qui couvre toute une journée hachure la colonne entière sans étirer les heures affichées ; sur la feuille de salle, il s'écrit « Toute la journée ».
 - La feuille de salle (A4) présente le programme de la semaine, les consignes, le règlement et un QR code vers la page publique de l'espace.
 - Le classeur Excel contient les colonnes Date, Début, Fin, Jusqu'au (pour un créneau qui se termine un autre jour), Site, Espace, Objet, Dossier, Usager, Type d'usager et Statut, avec un filtre automatique ; une seconde feuille rappelle la période et les filtres.
 - Il n'existe pas de planning mensuel imprimable en PDF ni de version en couleur ; pour un mois ou une période libre, utilisez l'export Excel.

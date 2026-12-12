@@ -218,19 +218,6 @@ export default async function PlanningPage({
               <Icone nom="calendar-check" taille={14} /> Présences
             </a>
           ) : null}
-          {unSeul ? (
-            <a
-              href={lienApercu(
-                `/espaces/${unSeul.id}/feuille.pdf?date=${fen.date}`,
-                `Feuille de salle · ${unSeul.name}`,
-                retour,
-              )}
-              className="btn btn-outline-secondary btn-sm"
-              title="Programme de la semaine à afficher à la porte, avec QR code vers la version en ligne"
-            >
-              <Icone nom="qr-code" taille={14} /> Feuille de salle
-            </a>
-          ) : null}
           <div className="dropdown d-inline-block">
             <button
               type="button"
@@ -276,6 +263,34 @@ export default async function PlanningPage({
                   <Icone nom="download" taille={14} /> Période affichée en Excel
                 </a>
               </li>
+              {unSeul ? (
+                // Un seul espace affiché : sa feuille de salle de la semaine.
+                <li>
+                  <a
+                    className="dropdown-item"
+                    href={lienApercu(
+                      `/espaces/${unSeul.id}/feuille.pdf?date=${fen.date}`,
+                      `Feuille de salle · ${unSeul.name}`,
+                      retour,
+                    )}
+                    title="Programme de la semaine à afficher à la porte, avec QR code vers la version en ligne"
+                  >
+                    <Icone nom="qr-code" taille={14} /> Feuille de salle (PDF, QR code)
+                  </a>
+                </li>
+              ) : (
+                // Plusieurs espaces : la ligne reste visible, grisée, et dit quoi faire.
+                <li>
+                  <span
+                    className="dropdown-item disabled"
+                    aria-disabled="true"
+                    title="La feuille de salle est celle d'un espace : filtrez le planning sur un seul espace."
+                  >
+                    <Icone nom="qr-code" taille={14} /> Feuille de salle
+                    <small className="d-block">Affichez un seul espace (filtre Espaces)</small>
+                  </span>
+                </li>
+              )}
             </ul>
           </div>
           {peutEditer ? (

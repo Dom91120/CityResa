@@ -154,7 +154,7 @@ const CSS_PLANNING = `
   .evt .t { font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .evt .s { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #222; }
   .evt.blocage { background: repeating-linear-gradient(45deg, #fff, #fff 3px, #999 3px, #999 5px); font-weight: 700; }
-  .evt.blocage .t { background: #fff; display: inline-block; padding: 0 2px; }
+  .evt.blocage .t { background: #fff; display: inline-block; padding: 0 2px; white-space: normal; }
   .legende { font-size: 7.5pt; margin-top: 4px; }
 `;
 
@@ -185,7 +185,9 @@ export function htmlPlanningSemaine(q: ParamsPlanning): string {
     `<div class="marque">${logo ? `<img src="${logo}" alt="${p(q.collectivite)}">` : `<div class="nom">${p(q.collectivite)}</div>`}<h1>${p(titre)}</h1></div>`;
   const edite = `Édité le ${dateHeure(new Date())}`;
   const pages = q.grilles.map((g) => {
-    const { debutH, finH } = plageAffichee(g.evts);
+    // Seules les réservations élargissent les heures affichées : un blocage de plusieurs jours
+    // court de minuit à minuit et étirerait la grille sur 24 heures.
+    const { debutH, finH } = plageAffichee(g.evts.filter((e) => e.genre !== "blocage"));
     const total = (finH - debutH) * 60;
     const pct = (min: number) =>
       ((Math.min(Math.max(min, debutH * 60), finH * 60) - debutH * 60) / total) * 100;
@@ -206,7 +208,7 @@ export function htmlPlanningSemaine(q: ParamsPlanning): string {
             const top = pct(e.debutMin);
             const h = Math.max(pct(e.finMin) - top, 1.2);
             const largeur = 100 / e.nbCouloirs;
-            return `<div class="evt${e.genre === "blocage" ? " blocage" : ""}" style="top:${top}%;height:${h}%;left:${e.couloir * largeur}%;width:${largeur}%"><span class="t">${p(plageMinutes(e.debutMin, e.finMin))} ${p(e.titre)}</span>${e.sousTitre ? `<span class="s">${p(e.sousTitre)}</span>` : ""}</div>`;
+            return `<div class="evt${e.genre === "blocage" ? " blocage" : ""}" style="top:${top}%;height:${h}%;left:${e.couloir * largeur}%;width:${largeur}%"><span class="t">${p(e.debutMin <= 0 && e.finMin >= 1440 ? e.titre : `${plageMinutes(e.debutMin, e.finMin)} ${e.titre}`)}</span>${e.sousTitre ? `<span class="s">${p(e.sousTitre)}</span>` : ""}</div>`;
           })
           .join("");
         return `<div class="col${we ? " we" : ""}" style="height:${hauteur}mm">${lignes}${boites}</div>`;
