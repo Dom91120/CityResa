@@ -162,7 +162,7 @@ Le formulaire compte trois parties.
 
 **À quoi ça sert** — Illustrer l'espace sur le portail et indiquer ce qu'il contient (sonorisation, vidéoprojecteur, cuisine…).
 
-**Qui** — Agents et gestionnaires en écriture sur « Sites et espaces ».
+**Qui** — Les agents qui ont le droit d'écriture sur les réservations, pour les espaces de leur périmètre : le même droit qu'au planning (chapitre 3.7). Le droit d'écriture sur les espaces n'est pas nécessaire.
 
 **Comment faire**
 
@@ -176,7 +176,7 @@ Le formulaire compte trois parties.
 
 **À quoi ça sert** — Fixer le prix de l'espace selon le profil de l'usager et l'unité de location, et préparer à l'avance les tarifs votés pour l'année suivante.
 
-**Qui** — Agents et gestionnaires en écriture sur « Sites et espaces ».
+**Qui** — Les agents qui ont le droit d'écriture sur les réservations, pour les espaces de leur périmètre : le même droit qu'au planning (chapitre 3.7). Le droit d'écriture sur les espaces n'est pas nécessaire.
 
 **Ce que l'on voit** — L'onglet **Tarifs** affiche la grille avec, pour chaque ligne : le **Profil** (ou **Tous profils**), l'**Unité**, le **Montant**, le **Libellé**, la colonne **En vigueur** (« dès le … » ou « depuis toujours », avec une pastille **En vigueur**, **À venir** ou **Remplacé**) et la **Délibération**. Les lignes remplacées ou à venir sont grisées.
 
@@ -201,7 +201,7 @@ Le formulaire compte trois parties.
 
 **À quoi ça sert** — Proposer, ou imposer, des services payants avec la location : ménage, montage, sonorisation, régisseur…
 
-**Qui** — Agents et gestionnaires en écriture sur « Sites et espaces ».
+**Qui** — Les agents qui ont le droit d'écriture sur les réservations, pour les espaces de leur périmètre : le même droit qu'au planning (chapitre 3.7). Le droit d'écriture sur les espaces n'est pas nécessaire.
 
 **Comment faire**
 
@@ -239,7 +239,7 @@ Le formulaire compte trois parties.
 
 **À quoi ça sert** — Bloquer un espace sur une période (travaux, usage municipal, fermeture) pour qu'aucune demande ne puisse y être acceptée.
 
-**Qui** — Agents et gestionnaires en écriture sur « Sites et espaces ».
+**Qui** — Les agents qui ont le droit d'écriture sur les réservations, pour les espaces de leur périmètre : le même droit qu'au planning (chapitre 3.7). Le droit d'écriture sur les espaces n'est pas nécessaire.
 
 **Comment faire**
 

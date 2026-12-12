@@ -211,9 +211,11 @@ export async function agir(id: number, action: ActionEspace, form: FormData): Pr
       await auditRecord("suppression espace", `#${id}`, "espaces", user.email);
       return redirigerAvecMessage("/espaces", message, "success");
     }
-    const user = await requireEdit("espaces");
+    // Un blocage agit sur les réservations : droit et périmètre du planning, pas ceux de la fiche.
+    const blocage = action === "indisponibilites";
+    const user = await requireEdit(blocage ? "reservations" : "espaces");
     const existant = await prisma.espace.findUnique({ where: { id }, select: { id: true } });
-    if (!existant || !user.voitEspace(id)) return pasTrouve();
+    if (!existant || !(blocage ? user.gereEspace(id) : user.voitEspace(id))) return pasTrouve();
     if (action === "modifier") return await modifier(user, id, form);
     return await sousRessource(user, id, action, form);
   } catch (e) {

@@ -59,6 +59,9 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
   ]);
   // Hors du périmètre de gestion (service qui « voit tous les espaces »), la fiche se lit.
   const peutEditer = page.user.canEdit("espaces") && page.user.voitEspace(id);
+  // Un blocage agit sur les réservations : même droit qu'au planning (écriture sur les
+  // réservations et espace géré), et non celui de modifier la fiche de l'espace.
+  const peutBloquer = page.user.gereEspace(id);
   const peutSupprimer = page.user.canDelete("espaces") && page.user.voitEspace(id);
   const agents = peutEditer
     ? await agentsDisponibles(
@@ -710,7 +713,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
           <div className="data-card">
             <div className="card-header-custom">
               <h6>Blocages à venir</h6>
-              {peutEditer ? (
+              {peutBloquer ? (
                 <BoutonOuvrir
                   cible="modal-blocage"
                   libelle="Bloquer un créneau"
@@ -739,7 +742,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
                         <td>{b.motif ?? <span className="text-faint">—</span>}</td>
                         <td className="text-muted small">{b.createdBy ?? "—"}</td>
                         <td className="actions">
-                          {peutEditer ? (
+                          {peutBloquer ? (
                             <form
                               method="POST"
                               action={`${fiche}/indisponibilites`}
@@ -771,7 +774,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
                 titre="Aucun blocage à venir"
                 texte="Travaux, usage interne, jours fériés : une période bloquée refuse toute demande."
                 action={
-                  peutEditer ? (
+                  peutBloquer ? (
                     <BoutonOuvrir
                       cible="modal-blocage"
                       libelle="Bloquer un créneau"
@@ -1154,31 +1157,32 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
               </p>
             )}
           </ModalAction>
-
-          <ModalAction
-            id="modal-blocage"
-            titre="Bloquer un créneau"
-            action={`${fiche}/indisponibilites`}
-            csrf={csrf}
-            bouton="Bloquer"
-            icone="ban"
-            aide="Heure de Paris. Si des réservations tombent sur la période, un aperçu les liste avant de bloquer : annulation des créneaux et courriel aux usagers au choix."
-          >
-            <Grille colonnes={2}>
-              <Champ label="Début · date" name="date_debut" type="date" requis />
-              <Champ label="Début · heure" name="heure_debut" type="time" requis valeur="08:00" />
-              <Champ label="Fin · date" name="date_fin" type="date" requis />
-              <Champ label="Fin · heure" name="heure_fin" type="time" requis valeur="22:00" />
-              <Zone
-                label="Motif"
-                name="motif"
-                rows={2}
-                maxLength={200}
-                placeholder="Travaux, usage interne…"
-              />
-            </Grille>
-          </ModalAction>
         </>
+      ) : null}
+      {peutBloquer ? (
+        <ModalAction
+          id="modal-blocage"
+          titre="Bloquer un créneau"
+          action={`${fiche}/indisponibilites`}
+          csrf={csrf}
+          bouton="Bloquer"
+          icone="ban"
+          aide="Heure de Paris. Si des réservations tombent sur la période, un aperçu les liste avant de bloquer : annulation des créneaux et courriel aux usagers au choix."
+        >
+          <Grille colonnes={2}>
+            <Champ label="Début · date" name="date_debut" type="date" requis />
+            <Champ label="Début · heure" name="heure_debut" type="time" requis valeur="08:00" />
+            <Champ label="Fin · date" name="date_fin" type="date" requis />
+            <Champ label="Fin · heure" name="heure_fin" type="time" requis valeur="22:00" />
+            <Zone
+              label="Motif"
+              name="motif"
+              rows={2}
+              maxLength={200}
+              placeholder="Travaux, usage interne…"
+            />
+          </Grille>
+        </ModalAction>
       ) : null}
     </>
   );
