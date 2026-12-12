@@ -25,7 +25,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
   - le lien **Portail**, qui ouvre le portail des usagers dans un nouvel onglet (présent si le module Portail est activé) ;
   - le lien **Astuces** (voir 8.9) ;
   - la **cloche** des notifications. Un point de couleur apparaît sur la cloche quand vous avez des notifications non lues.
-- **Le lien de retour**, en haut à gauche d'une fiche ou d'un formulaire, au-dessus du titre : une flèche suivie du nom de l'écran où il ramène (« Réservations », « Planning », « Dossier », « Usager »…). Il ramène à **l'écran d'où vous venez**, tel que vous l'avez laissé : une liste retrouve ses filtres, sa recherche, son tri et sa page ; le planning, sa vue et sa semaine. Le bouton **Annuler** d'un formulaire fait de même.
+- **Le lien de retour**, en haut à gauche d'une fiche ou d'un formulaire, au-dessus du titre : une flèche suivie du nom de l'écran où il ramène (« Réservations », « Planning », « Dossier », « Usager »…). Il ramène à **l'écran d'où vous venez**, tel que vous l'avez laissé : une liste retrouve ses filtres, sa recherche, son tri et sa page ; le planning, sa vue et sa semaine ; une fiche à onglets, l'onglet que vous aviez ouvert. Le bouton **Annuler** d'un formulaire fait de même.
 
 **Comment faire**
 

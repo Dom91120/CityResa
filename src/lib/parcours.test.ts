@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   avancer,
+  avecOnglet,
   cleParcours,
   ecrireParcours,
   estSaisie,
@@ -154,5 +155,28 @@ describe("lireParcours, ecrireParcours", () => {
     const ecrit = ecrireParcours([1, 2, 3, 4, 5, 6, 7].map(longue));
     expect(encodeURIComponent(ecrit).length).toBeLessThanOrEqual(3000);
     expect(ecrit.endsWith(longue(7))).toBe(true);
+  });
+});
+
+describe("avecOnglet", () => {
+  it("ajoute l'onglet noté par la fiche que l'on quitte", () => {
+    expect(avecOnglet("/espaces/7", "/espaces/7#indisponibilites")).toBe(
+      "/espaces/7#indisponibilites",
+    );
+    expect(avecOnglet("/espaces/7?x=1", "/espaces/7#tarifs")).toBe("/espaces/7?x=1#tarifs");
+  });
+
+  it("ignore l'onglet d'un autre écran, une ancre douteuse ou une origine qui en porte déjà une", () => {
+    expect(avecOnglet("/espaces/8", "/espaces/7#tarifs")).toBe("/espaces/8");
+    expect(avecOnglet("/espaces/7", "/espaces/7#a b")).toBe("/espaces/7");
+    expect(avecOnglet("/espaces/7", "/espaces/7")).toBe("/espaces/7");
+    expect(avecOnglet("/espaces/7#photos", "/espaces/7#tarifs")).toBe("/espaces/7#photos");
+    expect(avecOnglet(null, "/espaces/7#tarifs")).toBeNull();
+  });
+
+  it("le retour d'un écran ouvert depuis un onglet y ramène", () => {
+    const origine = avecOnglet("/espaces/7", "/espaces/7#indisponibilites");
+    const e = avancer(["/espaces", "/espaces/7"], "/planning/blocage/3", origine);
+    expect(e.retour).toBe("/espaces/7#indisponibilites");
   });
 });

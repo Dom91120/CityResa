@@ -97,9 +97,22 @@ function principal() {
         volet.classList.add('show', 'active');
     }
 
+    // L'onglet ouvert, note pour le serveur : le navigateur ne lui envoie
+    // jamais l'ancre, et le lien de retour de l'ecran suivant doit pourtant
+    // ramener ici, sur cet onglet (lib/parcours.ts, avecOnglet). Le premier
+    // onglet ne se note pas : c'est celui qui s'ouvre de lui-meme.
+    function noter() {
+        var cible = courant();
+        var premierBouton = barre.querySelector('.nav-link[data-bs-toggle="tab"]');
+        var debut = premierBouton ? (premierBouton.getAttribute('data-bs-target') || '').replace('#vol-', '') : '';
+        var valeur = cible && cible !== debut ? encodeURIComponent(location.pathname + '#' + cible) : '';
+        document.cookie = 'cityresa_onglet=' + valeur + '; path=/; SameSite=Lax' + (valeur ? '' : '; max-age=0');
+    }
+
     // #documents dans l'URL -> l'onglet « documents ». On accepte aussi la
     // forme complete #vol-documents, celle que Bootstrap manipule.
     if (ancre) ouvrirDirectement(ancre);
+    noter();
     // ... et de meme quand l'ancre change sans rechargement (lien interne,
     // adresse retouchee a la main).
     window.addEventListener('hashchange', function () {
@@ -115,6 +128,7 @@ function principal() {
         // navigateur ne ramenait plus a la page precedente mais a l'onglet
         // precedent — dix fois de suite.
         history.replaceState(null, '', '#' + cible);
+        noter();
     });
 
     // Tout formulaire envoye depuis la fiche emporte l'onglet ouvert : ajout

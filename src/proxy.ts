@@ -6,13 +6,15 @@ import {
   generateNonce,
   ORIGINE_CARTE,
 } from "@/lib/csp";
-import { avancer, ecrireParcours, lireParcours, suitLeParcours } from "@/lib/parcours";
+import { avancer, avecOnglet, ecrireParcours, lireParcours, suitLeParcours } from "@/lib/parcours";
 import { originePayfip } from "@/lib/payfip";
 
 /** La page de paiement PayFiP, seule destination extérieure d'un formulaire (voir lib/csp.ts). */
 const ORIGINE_PAYFIP = originePayfip(process.env.PAYFIP_URL);
 
 const COOKIE_PARCOURS = "cityresa_parcours";
+/** L'onglet ouvert sur la fiche affichée, noté par `public/js/onglets.js`. */
+const COOKIE_ONGLET = "cityresa_onglet";
 
 /** L'adresse (chemin et requête) de la page d'où l'on vient : l'en-tête Referer, s'il est du site. */
 function adresseReferent(request: NextRequest): string | null {
@@ -21,6 +23,17 @@ function adresseReferent(request: NextRequest): string | null {
   try {
     const url = new URL(brut);
     return url.host === request.nextUrl.host ? `${url.pathname}${url.search}` : null;
+  } catch {
+    return null;
+  }
+}
+
+/** L'onglet que la dernière fiche affichée a noté dans son cookie (« /espaces/7#tarifs »). */
+function ongletNote(request: NextRequest): string | null {
+  const brut = request.cookies.get(COOKIE_ONGLET)?.value;
+  if (!brut) return null;
+  try {
+    return decodeURIComponent(brut);
   } catch {
     return null;
   }
@@ -82,7 +95,10 @@ export default function proxy(request: NextRequest) {
       const etape = avancer(
         lireParcours(ancien),
         `${pathname}${request.nextUrl.search}`,
-        request.nextUrl.searchParams.get("retour") ?? adresseReferent(request),
+        avecOnglet(
+          request.nextUrl.searchParams.get("retour") ?? adresseReferent(request),
+          ongletNote(request),
+        ),
       );
       if (etape.retour) headers.set("x-retour", encodeURIComponent(etape.retour));
       parcours = ecrireParcours(etape.parcours);

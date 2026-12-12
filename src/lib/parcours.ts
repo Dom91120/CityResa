@@ -8,6 +8,8 @@
  *  - revenir sur un écran déjà dans la pile la raccourcit jusqu'à lui (retour après une action,
  *    bouton Annuler, lien de retour) et y range sa nouvelle adresse (un filtre a changé) ;
  *  - ouvrir un nouvel écran l'empile sur celui d'où l'on vient (l'en-tête Referer, ou `?retour=`) ;
+ *  - l'onglet ouvert sur l'écran quitté fait partie de son adresse (`#onglet`) : le navigateur ne
+ *    l'envoie jamais, la page le dépose donc dans un cookie (`avecOnglet`) ;
  *  - un formulaire n'est jamais un « écran précédent » : le quitter l'enlève de la pile, pour que
  *    la fiche créée ou modifiée ramène à la liste et non au formulaire.
  */
@@ -55,6 +57,23 @@ export function cleParcours(adresse: string): string {
 /** Un écran de saisie (création, modification) : on n'y « revient » pas. */
 export function estSaisie(adresse: string): boolean {
   return SAISIES.has(chemin(adresse).split("/").pop() ?? "");
+}
+
+/**
+ * L'adresse d'origine complétée de l'onglet qui y était ouvert. `onglet` : ce que la fiche a
+ * noté en dernier (« /espaces/7#indisponibilites »), retenu seulement s'il parle bien de cet écran.
+ */
+export function avecOnglet(
+  origine: string | null | undefined,
+  onglet: string | null | undefined,
+): string | null {
+  if (!origine) return null;
+  if (!onglet || origine.includes("#")) return origine;
+  const i = onglet.indexOf("#");
+  if (i <= 0) return origine;
+  const ancre = onglet.slice(i + 1);
+  if (!/^[\w-]{1,60}$/.test(ancre) || chemin(onglet) !== chemin(origine)) return origine;
+  return `${origine}#${ancre}`;
 }
 
 function adresseGardee(adresse: string): string | null {
