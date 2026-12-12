@@ -110,7 +110,6 @@ export default async function PlanningPage({
     espaces,
     creneaux,
     blocages,
-    csrf: page.csrf,
     peutEditer,
     aujourdhui,
     retour,

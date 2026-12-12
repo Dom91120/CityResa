@@ -97,49 +97,18 @@ export function Evt({
   );
 }
 
-export function Bloc({
-  b,
-  jour,
-  csrf,
-  peutEditer,
-  retour,
-}: {
-  b: Blocage;
-  jour: string;
-  csrf: string;
-  peutEditer: boolean;
-  retour: string;
-}) {
+export function Bloc({ b, jour }: { b: Blocage; jour: string }) {
   return (
-    <div className="evt evt--bloque d-flex align-items-start gap-1" title={b.motif ?? "Bloqué"}>
-      <a
-        href={`/planning/blocage/${b.id}`}
-        className="evt-lien flex-grow-1"
-        style={{ minWidth: 0 }}
-        aria-label={`Blocage : ${b.motif || "Indisponible"}, ${heuresDuJour(b, jour)}`}
-      >
-        <span className="evt-titre">
-          <Icone nom="ban" taille={10} /> {b.motif || "Indisponible"}
-        </span>
-        <span className="evt-heure">{heuresDuJour(b, jour)}</span>
-      </a>
-      {peutEditer ? (
-        <form method="POST" action={`/planning/blocage/${b.id}/supprimer`} className="d-inline">
-          <input type="hidden" name="csrf_token" value={csrf} />
-          <input type="hidden" name="next" value={retour} />
-          <button
-            type="submit"
-            className="btn btn-ghost btn-icone btn-sm"
-            style={{ width: 20, height: 20 }}
-            title="Lever ce blocage"
-            aria-label="Lever ce blocage"
-            data-confirm-stop="Lever ce blocage de l'espace ?"
-          >
-            <Icone nom="x" taille={11} />
-          </button>
-        </form>
-      ) : null}
-    </div>
+    <a
+      href={`/planning/blocage/${b.id}`}
+      className="evt evt--bloque"
+      title={`${b.motif || "Indisponible"} : ouvrir le blocage`}
+    >
+      <span className="evt-titre">
+        <Icone nom="ban" taille={10} /> {b.motif || "Indisponible"}
+      </span>
+      <span className="evt-heure">{heuresDuJour(b, jour)}</span>
+    </a>
   );
 }
 
@@ -165,7 +134,6 @@ type VueProps = {
   espaces: EspacePlanning[];
   creneaux: EvtResa[];
   blocages: Blocage[];
-  csrf: string;
   peutEditer: boolean;
   aujourdhui: string;
   retour: string;
@@ -202,7 +170,6 @@ export function VueSemaine({
   espaces,
   creneaux,
   blocages,
-  csrf,
   peutEditer,
   aujourdhui,
   retour,
@@ -259,14 +226,7 @@ export function VueSemaine({
                       title={editable ? "Cliquer pour réserver ce jour" : undefined}
                     >
                       {blocs.map((b) => (
-                        <Bloc
-                          key={`b${b.id}`}
-                          b={b}
-                          jour={j}
-                          csrf={csrf}
-                          peutEditer={editable}
-                          retour={retour}
-                        />
+                        <Bloc key={`b${b.id}`} b={b} jour={j} />
                       ))}
                       {evts.map((ev) => (
                         <Evt
@@ -314,7 +274,6 @@ export function VueMois({
   espaces,
   creneaux,
   blocages,
-  csrf,
   peutEditer,
   aujourdhui,
   retour,
@@ -407,14 +366,7 @@ export function VueMois({
             {unSeul ? (
               <>
                 {blocs.map((b) => (
-                  <Bloc
-                    key={`b${b.id}`}
-                    b={b}
-                    jour={j}
-                    csrf={csrf}
-                    peutEditer={peutEditer && !unSeul.lectureSeule}
-                    retour={retour}
-                  />
+                  <Bloc key={`b${b.id}`} b={b} jour={j} />
                 ))}
                 {evts.slice(0, 4).map((ev) => (
                   <Evt
@@ -505,7 +457,6 @@ export function VueJour({
   espaces,
   creneaux,
   blocages,
-  csrf,
   peutEditer,
   retour,
   couleur = "espace",
@@ -542,19 +493,7 @@ export function VueJour({
       ),
     blocs: blocages
       .filter((x) => x.espaceId === e.id)
-      .flatMap((x) =>
-        poser(
-          x,
-          `b${x.id}`,
-          <Bloc
-            b={x}
-            jour={jour}
-            csrf={csrf}
-            peutEditer={peutEditer && !e.lectureSeule}
-            retour={retour}
-          />,
-        ),
-      ),
+      .flatMap((x) => poser(x, `b${x.id}`, <Bloc b={x} jour={jour} />)),
     ouverture: ouvertureDuJour(
       e.openHours,
       e.horairesSaisons.map((h) => ({
