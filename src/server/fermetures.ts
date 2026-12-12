@@ -12,7 +12,7 @@ import {
   dossiersTouches,
   planFermeture,
 } from "@/lib/fermetures";
-import { plage } from "@/lib/libelles";
+import { periode as libellePeriode, plage } from "@/lib/libelles";
 import { alternativesPour } from "@/server/alternatives";
 import { auditRecord } from "@/server/audit";
 import { prisma } from "@/server/db";
@@ -134,7 +134,7 @@ export async function poserFermeture(opts: {
   if (!apercuInchange(opts.vus, touches)) return "apercu_perime";
   const autres = touches.filter((t) => opts.agitPour && !opts.agitPour(t.serviceId));
   const horsService = new Set(autres.map((t) => t.reservationId));
-  const periode = plage(startAt, endAt);
+  const periode = libellePeriode(startAt, endAt);
   // Le circuit d'un dossier peut retenir l'annulation (visa avant annulation) : la fermeture
   // la respecte, laisse ses créneaux en place et demande l'étape.
   const enAttente = new Set<number>();

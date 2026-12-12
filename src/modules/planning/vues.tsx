@@ -11,9 +11,24 @@ import { type PlageMinutes, soustraire } from "@/lib/affectation";
 import { JOURS_ISO } from "@/lib/constantes";
 import { ymdUtc } from "@/lib/date-utc";
 import { bornesFrise, minutesDuJour, ouvertureDuJour } from "@/lib/frise";
-import { heure, nomCourt, plageHoraire } from "@/lib/libelles";
+import {
+  dateCourte,
+  heure,
+  periode as libellePeriode,
+  nomCourt,
+  plageHoraire,
+} from "@/lib/libelles";
 import { parisMidnight, parisParts, toParisWall } from "@/lib/paris-time";
-import { type Couleur, couleurEvt, type Groupe, grouperEspaces } from "@/lib/planning-vues";
+import {
+  blocageLong,
+  type Couleur,
+  couleurEvt,
+  couloirsBlocages,
+  type Groupe,
+  grouperEspaces,
+  joursTouches,
+  segmentBande,
+} from "@/lib/planning-vues";
 import { avecRetour } from "@/lib/url";
 import {
   type Blocage,
@@ -112,6 +127,67 @@ export function Bloc({ b, jour }: { b: Blocage; jour: string }) {
   );
 }
 
+/** Les blocages longs qui touchent une rangée de jours, et le couloir de chacun. */
+function bandesDe(blocages: Blocage[], rangee: readonly string[]) {
+  const longs = blocages.filter(
+    (b) => blocageLong(b) && rangee.some((j) => segmentBande(b, j, rangee)),
+  );
+  const couloirs = couloirsBlocages(longs);
+  return { longs, couloirs, nb: longs.length ? Math.max(...couloirs.values()) + 1 : 0 };
+}
+
+/**
+ * Les bandes des blocages longs dans une case : une par couloir, un vide gardant l'alignement
+ * avec les cases voisines. Le texte n'est écrit qu'une fois par rangée et court sur la bande.
+ */
+function Bandes({
+  bandes,
+  jour,
+  rangee,
+  max,
+  parEspace,
+}: {
+  bandes: ReturnType<typeof bandesDe>;
+  jour: string;
+  rangee: readonly string[];
+  /** Au-delà, les couloirs ne sont pas dessinés (vue Mois de plusieurs espaces). */
+  max?: number;
+  /** Pour nommer l'espace dans le texte, quand la grille en mêle plusieurs. */
+  parEspace?: Map<number, EspacePlanning>;
+}) {
+  const nb = Math.min(bandes.nb, max ?? bandes.nb);
+  return Array.from({ length: nb }, (_, k) => {
+    const b = bandes.longs.find(
+      (x) => bandes.couloirs.get(x.id) === k && segmentBande(x, jour, rangee),
+    );
+    const seg = b ? segmentBande(b, jour, rangee) : null;
+    if (!b || !seg) return <span key={k} className="bande bande--vide" aria-hidden="true" />;
+    const espace = parEspace?.get(b.espaceId);
+    const { premier, dernier } = joursTouches(b);
+    const periode = `du ${dateCourte(parisMidnight(premier))} au ${dateCourte(parisMidnight(dernier))}`;
+    const texte = [espace ? nomCourt(espace) : null, b.motif || "Indisponible", periode]
+      .filter(Boolean)
+      .join(" · ");
+    return (
+      <a
+        key={k}
+        href={`/planning/blocage/${b.id}`}
+        className={`bande${seg.debut ? " bande--debut" : ""}${seg.fin ? " bande--fin" : ""}`}
+        title={`Blocage : ${b.motif || "Indisponible"} · ${libellePeriode(b.startAt, b.endAt)}`}
+        // Une seule étape au clavier par rangée : la case qui porte le texte.
+        tabIndex={seg.etiquette ? undefined : -1}
+        aria-label={`Blocage : ${texte}`}
+      >
+        {seg.etiquette ? (
+          <span className="bande-texte" style={{ width: `calc(${seg.jours * 100}% - 20px)` }}>
+            <Icone nom="ban" taille={10} /> {texte}
+          </span>
+        ) : null}
+      </a>
+    );
+  });
+}
+
 /** La cellule d'un espace dans une grille : photo, nom et site ; nom complet et capacité en infobulle. */
 export function EspaceCell({ e, retour }: { e: EspacePlanning; retour?: string }) {
   const cap = e.capacitySeated ?? e.capacityStanding;
@@ -200,51 +276,54 @@ export function VueSemaine({
               nb={g.espaces.length}
               colonnes={fen.jours.length + 1}
             />,
-            ...g.espaces.map((e) => (
-              <tr key={e.id}>
-                <td className="col-espace">
-                  <EspaceCell e={e} retour={retour} />
-                </td>
-                {fen.jours.map((j) => {
-                  // Un espace seulement consulté ne se réserve ni ne se modifie d'ici.
-                  const editable = peutEditer && !e.lectureSeule;
-                  const evts = duJour(
-                    creneaux.filter((c) => c.espaceId === e.id),
-                    j,
-                  );
-                  const blocs = duJour(
-                    blocages.filter((b) => b.espaceId === e.id),
-                    j,
-                  );
-                  return (
-                    <td
-                      key={j}
-                      className={`${editable ? "jour-cellule" : ""}${estWeekend(j) ? " weekend" : ""}`}
-                      data-creer={editable ? urlCreer(e.id, j) : undefined}
-                      data-jour={editable ? j : undefined}
-                      data-espace-id={editable ? e.id : undefined}
-                      title={editable ? "Cliquer pour réserver ce jour" : undefined}
-                    >
-                      {blocs.map((b) => (
-                        <Bloc key={`b${b.id}`} b={b} jour={j} />
-                      ))}
-                      {evts.map((ev) => (
-                        <Evt
-                          retour={retour}
-                          key={ev.id}
-                          e={ev}
-                          espace={e}
-                          jour={j}
-                          compact
-                          couleur={couleur}
-                          deplacable={editable && STATUTS_DEPLACABLES.includes(ev.status)}
-                        />
-                      ))}
-                    </td>
-                  );
-                })}
-              </tr>
-            )),
+            ...g.espaces.map((e) => {
+              const duEspace = blocages.filter((b) => b.espaceId === e.id);
+              const bandes = bandesDe(duEspace, fen.jours);
+              const courts = duEspace.filter((b) => !blocageLong(b));
+              return (
+                <tr key={e.id} className={bandes.nb ? "a-bandes" : undefined}>
+                  <td className="col-espace">
+                    <EspaceCell e={e} retour={retour} />
+                  </td>
+                  {fen.jours.map((j) => {
+                    // Un espace seulement consulté ne se réserve ni ne se modifie d'ici.
+                    const editable = peutEditer && !e.lectureSeule;
+                    const evts = duJour(
+                      creneaux.filter((c) => c.espaceId === e.id),
+                      j,
+                    );
+                    const blocs = duJour(courts, j);
+                    return (
+                      <td
+                        key={j}
+                        className={`${editable ? "jour-cellule" : ""}${estWeekend(j) ? " weekend" : ""}`}
+                        data-creer={editable ? urlCreer(e.id, j) : undefined}
+                        data-jour={editable ? j : undefined}
+                        data-espace-id={editable ? e.id : undefined}
+                        title={editable ? "Cliquer pour réserver ce jour" : undefined}
+                      >
+                        <Bandes bandes={bandes} jour={j} rangee={fen.jours} />
+                        {blocs.map((b) => (
+                          <Bloc key={`b${b.id}`} b={b} jour={j} />
+                        ))}
+                        {evts.map((ev) => (
+                          <Evt
+                            retour={retour}
+                            key={ev.id}
+                            e={ev}
+                            espace={e}
+                            jour={j}
+                            compact
+                            couleur={couleur}
+                            deplacable={editable && STATUTS_DEPLACABLES.includes(ev.status)}
+                          />
+                        ))}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            }),
           ])}
         </tbody>
       </table>
@@ -289,10 +368,18 @@ export function VueMois({
           {j.long}
         </div>
       ))}
-      {fen.jours.map((j) => {
+      {fen.jours.map((j, rang) => {
         const hors = j.slice(0, 7) !== fen.mois;
         const evts = duJour(creneaux, j);
-        const blocs = duJour(blocages, j);
+        // Les blocages longs se dessinent en bandes continues sur la semaine ; plusieurs espaces
+        // mêlés : deux couloirs au plus, le reste compte dans la pastille.
+        const semaine = fen.jours.slice(rang - (rang % 7), rang - (rang % 7) + 7);
+        const bandes = bandesDe(blocages, semaine);
+        const maxBandes = unSeul ? bandes.nb : 2;
+        const enBande = new Set(
+          bandes.longs.filter((b) => (bandes.couloirs.get(b.id) ?? 0) < maxBandes).map((b) => b.id),
+        );
+        const blocs = duJour(blocages, j).filter((b) => !enBande.has(b.id));
         const num = Number(j.slice(8, 10));
         return (
           <div
@@ -363,6 +450,13 @@ export function VueMois({
                 </span>
               ) : null}
             </div>
+            <Bandes
+              bandes={bandes}
+              jour={j}
+              rangee={semaine}
+              max={maxBandes}
+              parEspace={unSeul ? undefined : parEspace}
+            />
             {unSeul ? (
               <>
                 {blocs.map((b) => (

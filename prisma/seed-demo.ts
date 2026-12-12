@@ -2686,13 +2686,17 @@ async function creerSitesEtEspaces(): Promise<{
     materiels.set(m.cle, row.id);
     compter("materiels");
   }
-  // Indisponibilités à venir.
+  // Indisponibilités en cours et à venir.
   const indispos: [string, number, string, number, string, string][] = [
     ["sablons", 21, "08:00", 27, "23:00", "Travaux : reprise du sol sportif"],
     ["mb-polyvalente", 47, "08:00", 47, "23:00", "Usage municipal : cérémonie des vœux"],
     ["folie-desmares", 5, "09:00", 5, "18:00", "Maintenance de la régie lumière"],
     // Le premier jour des travaux des Sablons : deux blocages le même jour (menu de la vue Mois).
     ["gambetta", 21, "08:00", 21, "12:00", "Contrôle annuel des agrès"],
+    // Deux blocages longs (bande continue au planning) : un mois de travaux déjà en cours, aux
+    // heures, et une fermeture en journées entières (de minuit au lendemain du dernier jour).
+    ["terrain-multisport", -3, "08:00", 27, "18:00", "Réfection du sol"],
+    ["chalet", 81, "00:00", 98, "00:00", "Fermeture annuelle"],
   ];
   for (const [cle, j1, h1, j2, h2, motif] of indispos) {
     const e = espaces.get(cle);

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { EnteteForm, Interrupteur } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
 import { StatutResa } from "@/components/macros";
-import { plage } from "@/lib/libelles";
+import { periode, plage } from "@/lib/libelles";
 import { type Alternative, alternativesPour } from "@/server/alternatives";
 import { chargerPorteur, retenuesAvant } from "@/server/circuits";
 import { prisma } from "@/server/db";
@@ -99,7 +99,7 @@ export default async function FermeturePage({
           </div>
           <div className="p-3">
             <p className="mb-1">
-              <strong>{plage(startAt, endAt)}</strong>
+              <strong>{periode(startAt, endAt)}</strong>
               {motif ? ` · ${motif}` : null}
             </p>
             <p className="text-muted small mb-0">

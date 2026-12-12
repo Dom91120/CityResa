@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import { parisDateTimeToInstant } from "@/lib/paris-time";
 import {
   ajouterVue,
+  blocageLong,
   couleurEvt,
+  couloirsBlocages,
   deplacementDepuisDepot,
   ecrireVuesEnregistrees,
+  enJourneesEntieres,
   filtrerEvts,
   grouperEspaces,
   legende,
@@ -17,9 +20,11 @@ import {
   lireVuesEnregistrees,
   MAX_VUES,
   nbFiltresEvts,
+  periodeBlocage,
   qsVue,
   resumeFiltres,
   retirerVue,
+  segmentBande,
 } from "@/lib/planning-vues";
 
 const cr = (ymd: string, de: string, a: string) => ({
@@ -326,5 +331,134 @@ describe("regroupement des espaces", () => {
     // Un secteur inconnu du référentiel vient à la fin, sous son code.
     const h = grouperEspaces([e(9, 3, "Ailleurs", "autre"), ...espaces], "secteur");
     expect(h.map((x) => x.titre)).toEqual(["Salles", "Sports", "autre"]);
+  });
+});
+
+describe("blocages longs", () => {
+  const le = (j: string, h: string) => parisDateTimeToInstant(j, h) as Date;
+  const travaux = { id: 1, startAt: le("2026-12-09", "08:00"), endAt: le("2027-01-08", "18:00") };
+  const semaine = [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+  ];
+
+  it("un blocage de 24 h ou plus est long, une soirée qui passe minuit ne l'est pas", () => {
+    expect(blocageLong(travaux)).toBe(true);
+    expect(
+      blocageLong({ startAt: le("2026-12-14", "00:00"), endAt: le("2026-12-15", "00:00") }),
+    ).toBe(true);
+    expect(
+      blocageLong({ startAt: le("2026-12-14", "22:00"), endAt: le("2026-12-15", "02:00") }),
+    ).toBe(false);
+  });
+
+  it("la bande traverse la semaine : texte sur le lundi, ni début ni fin", () => {
+    expect(segmentBande(travaux, "2026-12-14", semaine)).toEqual({
+      debut: false,
+      fin: false,
+      etiquette: true,
+      jours: 7,
+    });
+    expect(segmentBande(travaux, "2026-12-16", semaine)?.etiquette).toBe(false);
+  });
+
+  it("premier et dernier jour : bords, et largeur du texte bornée à la rangée", () => {
+    const debut = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"];
+    expect(segmentBande(travaux, "2026-12-08", debut)).toBeNull();
+    expect(segmentBande(travaux, "2026-12-09", debut)).toEqual({
+      debut: true,
+      fin: false,
+      etiquette: true,
+      jours: 3,
+    });
+    const fin = [
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-09",
+    ];
+    expect(segmentBande(travaux, "2027-01-04", fin)?.jours).toBe(5);
+    expect(segmentBande(travaux, "2027-01-08", fin)?.fin).toBe(true);
+    expect(segmentBande(travaux, "2027-01-09", fin)).toBeNull();
+  });
+
+  it("une fin à minuit pile ne déborde pas sur le lendemain", () => {
+    const b = { startAt: le("2026-12-14", "00:00"), endAt: le("2026-12-16", "00:00") };
+    expect(segmentBande(b, "2026-12-15", semaine)?.fin).toBe(true);
+    expect(segmentBande(b, "2026-12-16", semaine)).toBeNull();
+  });
+
+  const saisie = {
+    du: "2026-12-14",
+    au: "2026-12-16",
+    heureDebut: "08:00",
+    heureFin: "18:00",
+    premierJourEntier: false,
+    dernierJourEntier: false,
+  };
+
+  it("période saisie aux heures : du premier jour à l'heure de début au dernier à l'heure de fin", () => {
+    expect(periodeBlocage(saisie)).toEqual({
+      startAt: le("2026-12-14", "08:00"),
+      endAt: le("2026-12-16", "18:00"),
+    });
+    // Sans date de fin : le même jour ; une fin avant le début désigne le lendemain.
+    expect(periodeBlocage({ ...saisie, au: "", heureDebut: "20:00", heureFin: "02:00" })).toEqual({
+      startAt: le("2026-12-14", "20:00"),
+      endAt: le("2026-12-15", "02:00"),
+    });
+  });
+
+  it("premier et dernier jour entiers : de minuit à minuit, dernier jour inclus", () => {
+    const p = periodeBlocage({ ...saisie, premierJourEntier: true, dernierJourEntier: true });
+    expect(p).toEqual({ startAt: le("2026-12-14", "00:00"), endAt: le("2026-12-17", "00:00") });
+    expect(p ? enJourneesEntieres(p) : false).toBe(true);
+    expect(enJourneesEntieres(travaux)).toBe(false);
+    // Le dernier dimanche de mars n'a que 23 heures.
+    const mars = periodeBlocage({
+      ...saisie,
+      du: "2027-03-28",
+      au: "",
+      premierJourEntier: true,
+      dernierJourEntier: true,
+    });
+    expect(((mars?.endAt.getTime() ?? 0) - (mars?.startAt.getTime() ?? 0)) / 3_600_000).toBe(23);
+  });
+
+  it("une seule extrémité entière : l'autre garde son heure", () => {
+    expect(periodeBlocage({ ...saisie, premierJourEntier: true })).toEqual({
+      startAt: le("2026-12-14", "00:00"),
+      endAt: le("2026-12-16", "18:00"),
+    });
+    expect(
+      periodeBlocage({ ...saisie, au: "", heureDebut: "14:00", dernierJourEntier: true }),
+    ).toEqual({
+      startAt: le("2026-12-14", "14:00"),
+      endAt: le("2026-12-15", "00:00"),
+    });
+  });
+
+  it("saisie refusée : date absente, dernier jour avant le premier, heure manquante", () => {
+    expect(periodeBlocage({ ...saisie, du: "" })).toBeNull();
+    expect(periodeBlocage({ ...saisie, au: "2026-12-13" })).toBeNull();
+    expect(periodeBlocage({ ...saisie, heureFin: "" })).toBeNull();
+    expect(periodeBlocage({ ...saisie, heureFin: "", dernierJourEntier: true })).not.toBeNull();
+  });
+
+  it("deux bandes qui touchent un même jour prennent deux couloirs, la suivante reprend le premier", () => {
+    const c = couloirsBlocages([
+      travaux,
+      { id: 2, startAt: le("2026-12-20", "08:00"), endAt: le("2026-12-23", "18:00") },
+      { id: 3, startAt: le("2027-01-08", "20:00"), endAt: le("2027-01-12", "18:00") },
+      { id: 4, startAt: le("2027-01-09", "08:00"), endAt: le("2027-01-12", "18:00") },
+    ]);
+    expect([c.get(1), c.get(2), c.get(3), c.get(4)]).toEqual([0, 1, 1, 0]);
   });
 });

@@ -950,6 +950,24 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .evt .evt-ligne { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; padding-block: 0.14em; margin-block: -0.14em; }
 .evt .evt-qui { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 .evt--bloque { background: repeating-linear-gradient(45deg, var(--inset), var(--inset) 6px, var(--line) 6px, var(--line) 8px); border-left-color: var(--faint); color: var(--muted); }
+/* Blocage : « Premier jour entier » ou « Dernier jour entier » coché, l'heure correspondante
+   s'efface (elle n'est pas lue) en gardant sa place ; les deux cochés, la ligne disparaît. */
+.grille:has(input[name="journee_debut"]:checked) > .si-heure-debut,
+.grille:has(input[name="journee_fin"]:checked) > .si-heure-fin { visibility: hidden; }
+.grille:has(input[name="journee_debut"]:checked):has(input[name="journee_fin"]:checked) > :is(.si-heure-debut, .si-heure-fin) { display: none; }
+/* Blocage long (24 h et plus) : une bande continue d'une case à l'autre. Chaque case en porte un
+   morceau qui déborde sur ses marges (6px) et son filet ; le texte, écrit une seule fois par
+   rangée, court par-dessus les morceaux suivants. */
+.bande { display: block; position: relative; height: 18px; margin: 0 -7px 4px -6px; background: repeating-linear-gradient(45deg, var(--inset), var(--inset) 6px, var(--line) 6px, var(--line) 8px); color: var(--muted); text-decoration: none; }
+.bande--vide { background: none; }
+.bande--debut { margin-left: 0; border-left: 3px solid var(--faint); border-radius: 8px 0 0 8px; }
+.bande--fin { margin-right: 0; border-radius: 0 8px 8px 0; }
+.bande--debut.bande--fin { border-radius: 8px; }
+a.bande:hover { filter: brightness(0.96); }
+.bande-texte { position: absolute; z-index: 1; left: 7px; top: 0; max-width: none; line-height: 18px; font-size: 0.68rem; font-weight: 600; color: var(--strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+/* Une rangée qui porte une bande aligne ses cases en haut : la bande reste à la même hauteur. */
+.planning tr.a-bandes > td { vertical-align: top; }
+.planning tr.a-bandes > td.col-espace { vertical-align: middle; }
 .evt--attente { border-left-style: dashed; opacity: .85; }
 .evt--deplacable { cursor: grab; }
 .evt--glisse { opacity: .4; }

@@ -20,11 +20,13 @@ import {
   montantAuCentime,
   montantOuGratuit,
   nomFiltre,
+  periode,
   plage,
   plageHoraire,
   pluriel,
   tailleLabel,
 } from "@/lib/libelles";
+import { parisDateTimeToInstant } from "@/lib/paris-time";
 
 // Dimanche 8 novembre 2026, 8 h 30 à Paris (heure d'hiver).
 const hiver = new Date("2026-11-08T07:30:00Z");
@@ -243,5 +245,37 @@ describe("nomFiltre", () => {
   it("laisse un libellé qui ne commence pas par « Tous »", () => {
     expect(nomFiltre("Actifs et inactifs")).toBe("Actifs et inactifs");
     expect(nomFiltre("Tous")).toBe("Tous");
+  });
+});
+
+describe("periode (blocages)", () => {
+  const le = (j: string, h: string) => parisDateTimeToInstant(j, h) as Date;
+
+  it("journées entières : la date seule, le dernier jour étant celui qui s'achève à minuit", () => {
+    expect(periode(le("2027-03-10", "00:00"), le("2027-03-11", "00:00"))).toBe("Mer. 10/03/2027");
+    expect(periode(le("2027-03-03", "00:00"), le("2027-03-06", "00:00"))).toBe(
+      "du Mer. 03/03/2027 au Ven. 05/03/2027",
+    );
+  });
+
+  it("une heure quand il y en a une, rien pour l'extrémité prise en entier", () => {
+    expect(periode(le("2027-03-03", "08:00"), le("2027-03-06", "00:00"))).toBe(
+      "du Mer. 03/03/2027 à 8h00 au Ven. 05/03/2027",
+    );
+    expect(periode(le("2027-03-03", "00:00"), le("2027-03-05", "17:00"))).toBe(
+      "du Mer. 03/03/2027 au Ven. 05/03/2027 à 17h00",
+    );
+    expect(periode(le("2027-03-03", "14:00"), le("2027-03-04", "00:00"))).toBe(
+      "Mer. 03/03/2027 à partir de 14h00",
+    );
+    expect(periode(le("2027-03-03", "00:00"), le("2027-03-03", "12:00"))).toBe(
+      "Mer. 03/03/2027 jusqu'à 12h00",
+    );
+  });
+
+  it("deux heures : comme plage", () => {
+    const d = le("2027-03-03", "08:00");
+    const f = le("2027-03-05", "17:00");
+    expect(periode(d, f)).toBe(plage(d, f));
   });
 });

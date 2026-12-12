@@ -95,6 +95,37 @@ export function plage(debut: Date, fin: Date): string {
   return `du ${dateMoyenne(debut)} à ${heure(debut)} au ${dateMoyenne(fin)} à ${heure(fin)}`;
 }
 
+/**
+ * La période d'un blocage : une heure quand il y en a une, rien pour une journée prise en entier
+ * (c'est sous-entendu). Une extrémité à minuit est une journée entière ; à la fin, le jour écrit
+ * est celui qui s'achève à minuit, pas le lendemain.
+ *  - « Mer. 10/03/2027 », « du Mer. 03/03/2027 au Ven. 05/03/2027 » : journées entières ;
+ *  - « du Mer. 03/03/2027 à 8h00 au Ven. 05/03/2027 », « du Mer. 03/03/2027 au Ven. 05/03/2027 à
+ *    17h00 » : une seule extrémité à l'heure ;
+ *  - « Mer. 03/03/2027 à partir de 14h00 », « Mer. 03/03/2027 jusqu'à 12h00 » : dans la journée ;
+ *  - sinon comme `plage`.
+ */
+export function periode(debut: Date, fin: Date): string {
+  const a = parts(debut);
+  const b = parts(fin);
+  const debutEntier = a.min === 0;
+  const finEntiere = b.min === 0 && fin > debut;
+  if (!debutEntier && !finEntiere) return plage(debut, fin);
+  // Le dernier jour touché : une fin à minuit appartient à la veille.
+  const dernier = finEntiere ? new Date(fin.getTime() - 1) : fin;
+  const c = parts(dernier);
+  const memeJour = a.y === c.y && a.mo === c.mo && a.da === c.da;
+  if (memeJour) {
+    if (debutEntier && finEntiere) return dateMoyenne(debut);
+    return debutEntier
+      ? `${dateMoyenne(debut)} jusqu'à ${heure(fin)}`
+      : `${dateMoyenne(debut)} à partir de ${heure(debut)}`;
+  }
+  const du = `du ${dateMoyenne(debut)}${debutEntier ? "" : ` à ${heure(debut)}`}`;
+  const au = `au ${dateMoyenne(dernier)}${finEntiere ? "" : ` à ${heure(fin)}`}`;
+  return `${du} ${au}`;
+}
+
 /** Nom du mois : « Novembre 2026 ». */
 export function moisAnnee(d: Date): string {
   const p = parts(d);

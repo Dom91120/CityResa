@@ -435,7 +435,7 @@ export default async function PlanningPage({
           csrf={page.csrf}
           bouton="Bloquer"
           icone="ban"
-          aide="Travaux, usage interne, fermeture : l'espace devient indisponible sur la période. Si des réservations sont en place, un aperçu les liste avant de bloquer (annulation et courriel aux usagers au choix)."
+          aide="Travaux, usage interne, fermeture : l'espace devient indisponible sur la période, d'une heure à plusieurs mois. Si des réservations sont en place, un aperçu les liste avant de bloquer (annulation et courriel aux usagers au choix)."
         >
           <input type="hidden" name="next" value={retour} />
           {fen.vue !== "semaine" ? <input type="hidden" name="vue" value={fen.vue} /> : null}
@@ -459,9 +459,9 @@ export default async function PlanningPage({
                 ))}
               </select>
             </div>
-            <div style={{ gridColumn: "1 / -1" }}>
+            <div>
               <label className="form-label" htmlFor="bloc-date">
-                Date <span className="req">*</span>
+                Du <span className="req">*</span>
               </label>
               <input
                 type="date"
@@ -473,6 +473,37 @@ export default async function PlanningPage({
               />
             </div>
             <div>
+              <label className="form-label" htmlFor="bloc-date-fin">
+                Au
+              </label>
+              <input type="date" name="date_fin" id="bloc-date-fin" className="form-control" />
+              <div className="form-text">Vide : le même jour.</div>
+            </div>
+            <div className="form-check form-switch">
+              <input
+                className="form-check-input"
+                type="checkbox"
+                role="switch"
+                name="journee_debut"
+                id="bloc-journee-debut"
+              />
+              <label className="form-check-label" htmlFor="bloc-journee-debut">
+                Premier jour entier
+              </label>
+            </div>
+            <div className="form-check form-switch">
+              <input
+                className="form-check-input"
+                type="checkbox"
+                role="switch"
+                name="journee_fin"
+                id="bloc-journee-fin"
+              />
+              <label className="form-check-label" htmlFor="bloc-journee-fin">
+                Dernier jour entier
+              </label>
+            </div>
+            <div className="si-heure-debut">
               <label className="form-label" htmlFor="bloc-debut">
                 Début <span className="req">*</span>
               </label>
@@ -485,7 +516,7 @@ export default async function PlanningPage({
                 required
               />
             </div>
-            <div>
+            <div className="si-heure-fin">
               <label className="form-label" htmlFor="bloc-fin">
                 Fin <span className="req">*</span>
               </label>
@@ -497,7 +528,7 @@ export default async function PlanningPage({
                 defaultValue="22:00"
                 required
               />
-              <div className="form-text">Une fin avant le début = le lendemain.</div>
+              <div className="form-text">Le même jour, une fin avant le début = le lendemain.</div>
             </div>
             <div style={{ gridColumn: "1 / -1" }}>
               <label className="form-label" htmlFor="bloc-motif">

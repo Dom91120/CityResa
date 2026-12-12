@@ -18,7 +18,7 @@ import { Avatar, Chip, OuiNon, PastilleEspace, StatutResa } from "@/components/m
 import { CarteStat } from "@/components/stats";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { ESPACE_SECTEURS, OPTION_UNITES, TARIF_UNITES } from "@/lib/constantes";
-import { dateCourte, montantOuGratuit, plage } from "@/lib/libelles";
+import { dateCourte, montantOuGratuit, periode, plage } from "@/lib/libelles";
 import { aPartirDe, grilleEnVigueur } from "@/lib/tarification";
 import {
   agentsDisponibles,
@@ -737,7 +737,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
                     {blocages.map((b) => (
                       <tr key={b.id}>
                         <td className="text-nowrap">
-                          <a href={`/planning/blocage/${b.id}`}>{plage(b.startAt, b.endAt)}</a>
+                          <a href={`/planning/blocage/${b.id}`}>{periode(b.startAt, b.endAt)}</a>
                         </td>
                         <td>{b.motif ?? <span className="text-faint">—</span>}</td>
                         <td className="text-muted small">{b.createdBy ?? "—"}</td>
@@ -1170,10 +1170,45 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
           aide="Heure de Paris. Si des réservations tombent sur la période, un aperçu les liste avant de bloquer : annulation des créneaux et courriel aux usagers au choix."
         >
           <Grille colonnes={2}>
-            <Champ label="Début · date" name="date_debut" type="date" requis />
-            <Champ label="Début · heure" name="heure_debut" type="time" requis valeur="08:00" />
-            <Champ label="Fin · date" name="date_fin" type="date" requis />
-            <Champ label="Fin · heure" name="heure_fin" type="time" requis valeur="22:00" />
+            <Champ label="Du" name="date_debut" type="date" requis />
+            <Champ label="Au" name="date_fin" type="date" aide="Vide : le même jour." />
+            <div className="form-check form-switch">
+              <input
+                className="form-check-input"
+                type="checkbox"
+                role="switch"
+                name="journee_debut"
+                id="f-blocage-journee-debut"
+              />
+              <label className="form-check-label" htmlFor="f-blocage-journee-debut">
+                Premier jour entier
+              </label>
+            </div>
+            <div className="form-check form-switch">
+              <input
+                className="form-check-input"
+                type="checkbox"
+                role="switch"
+                name="journee_fin"
+                id="f-blocage-journee-fin"
+              />
+              <label className="form-check-label" htmlFor="f-blocage-journee-fin">
+                Dernier jour entier
+              </label>
+            </div>
+            <div className="si-heure-debut">
+              <Champ label="Début" name="heure_debut" type="time" requis valeur="08:00" />
+            </div>
+            <div className="si-heure-fin">
+              <Champ
+                label="Fin"
+                name="heure_fin"
+                type="time"
+                requis
+                valeur="22:00"
+                aide="Le même jour, une fin avant le début = le lendemain."
+              />
+            </div>
             <Zone
               label="Motif"
               name="motif"

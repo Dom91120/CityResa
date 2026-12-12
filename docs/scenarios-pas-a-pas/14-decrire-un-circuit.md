@@ -388,7 +388,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 47. Dans le menu de gauche, cliquez sur **Espaces**, ouvrez la **Salle de la Folie Desmares**,
     puis son onglet **Indisponibilités**, et cliquez sur **Bloquer un créneau**. Saisissez
-    **Début · date** : le 9 décembre, **Fin · date** : le 10 décembre, **Motif** : `Dégât des
+    **Du** : le 9 décembre, **Au** : le 10 décembre, **Motif** : `Dégât des
     eaux`, puis cliquez sur **Bloquer**.
 
     ✔ **Résultat attendu** : comme des réservations sont touchées, la page **Fermeture

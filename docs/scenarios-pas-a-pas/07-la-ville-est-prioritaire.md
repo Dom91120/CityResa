@@ -170,12 +170,12 @@ courriels et les codes de signature y sont simulés.
     semaine où le **Gymnase les Sablons** porte des réservations entre le lundi et le
     vendredi (par exemple l'entraînement de basket du mardi).
 
-24. La fenêtre **Bloquer un créneau** du planning ne bloque qu'une journée. Pour une semaine,
-    passez par la fiche de l'espace : dans le menu de gauche, cliquez sur **Espaces**, ouvrez le
-    **Gymnase les Sablons**, cliquez sur l'onglet **Indisponibilités**, puis sur **Bloquer une
-    période**. Saisissez **Début ·
-    date** (le lundi), **Début · heure**, **Fin · date** (le vendredi), **Fin · heure**, et dans
-    **Motif** : `Travaux`. Cliquez sur **Bloquer**.
+24. Un blocage de plusieurs jours se pose du planning (**Bloquer un créneau**, champs **Du** et
+    **Au**) ou de la fiche de l'espace. Ici, passez par la fiche : dans le menu de gauche, cliquez
+    sur **Espaces**, ouvrez le **Gymnase les Sablons**, cliquez sur l'onglet
+    **Indisponibilités**, puis sur **Bloquer un créneau**. Saisissez **Du** (le
+    lundi), **Au** (le vendredi), les heures **Début** et **Fin**, et dans **Motif** :
+    `Travaux`. Cliquez sur **Bloquer**.
 
     ✔ **Résultat attendu** : la page **Fermeture exceptionnelle** s'ouvre. Elle liste les
     dossiers et les créneaux touchés, avec des créneaux de remplacement.

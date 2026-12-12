@@ -16,7 +16,14 @@ import {
   statutAgent,
 } from "@/lib/constantes";
 import type { Intervalle } from "@/lib/creneaux";
-import { hm, parisParts, toParisWall } from "@/lib/paris-time";
+import {
+  addParisDays,
+  hm,
+  parisDateTimeToInstant,
+  parisMidnight,
+  parisParts,
+  toParisWall,
+} from "@/lib/paris-time";
 
 // ── Couleur ──
 
@@ -330,6 +337,121 @@ export function deplacementDepuisDepot(
   const jourActuel = parisParts(e.startAt).dateKey;
   if (jourActuel === cible.jour && debutMin === debut.min) return null;
   return { date: cible.jour, heure_debut: hm(debutMin), heure_fin: hm(finMin % 1440) };
+}
+
+// ── Blocages longs ──
+
+const JOUR_MS = 86_400_000;
+
+/** Le premier et le dernier jour (heure de Paris) que touche un intervalle. */
+export function joursTouches(i: Intervalle): { premier: string; dernier: string } {
+  return {
+    premier: parisParts(i.startAt).dateKey,
+    // Une fin à minuit pile appartient à la veille.
+    dernier: parisParts(new Date(Math.max(i.startAt.getTime(), i.endAt.getTime() - 1))).dateKey,
+  };
+}
+
+/**
+ * Un blocage « long » (24 h ou plus : travaux, fermeture annuelle) se dessine en bande continue
+ * d'un jour à l'autre, et non en une vignette répétée dans chaque case.
+ */
+export function blocageLong(b: Intervalle): boolean {
+  return b.endAt.getTime() - b.startAt.getTime() >= JOUR_MS;
+}
+
+/**
+ * Le couloir (rang vertical, 0 en haut) de chaque blocage long, pour que sa bande reste à la même
+ * hauteur d'une case à l'autre : deux bandes qui touchent un même jour n'ont pas le même couloir.
+ */
+export function couloirsBlocages(
+  blocages: readonly (Intervalle & { id: number })[],
+): Map<number, number> {
+  const couloirs = new Map<number, number>();
+  const occupeJusquA: string[] = [];
+  const tries = [...blocages].sort(
+    (a, b) => a.startAt.getTime() - b.startAt.getTime() || a.id - b.id,
+  );
+  for (const b of tries) {
+    const { premier, dernier } = joursTouches(b);
+    let k = occupeJusquA.findIndex((fin) => fin < premier);
+    if (k < 0) k = occupeJusquA.length;
+    occupeJusquA[k] = dernier;
+    couloirs.set(b.id, k);
+  }
+  return couloirs;
+}
+
+export type SaisieBlocage = {
+  /** Premier et dernier jour, « YYYY-MM-DD » (heure de Paris) ; `au` vide : le même jour. */
+  du: string;
+  au: string;
+  /** « HH:MM » ; ignorées quand le jour correspondant est pris en entier. */
+  heureDebut: string;
+  heureFin: string;
+  /** Le premier jour est bloqué dès minuit. */
+  premierJourEntier: boolean;
+  /** Le dernier jour est bloqué jusqu'à minuit (il est inclus en entier). */
+  dernierJourEntier: boolean;
+};
+
+/**
+ * La période d'un blocage d'après sa saisie. Chaque extrémité se donne par une heure ou par
+ * « journée entière » : le premier jour commence alors à minuit, le dernier s'achève à minuit.
+ * Dans une même journée, sans case cochée, une fin avant le début désigne le lendemain (soirée).
+ * null : date manquante ou mal formée, heure manquante, ou fin qui ne suit pas le début.
+ */
+export function periodeBlocage(saisie: SaisieBlocage): Intervalle | null {
+  const forme = /^\d{4}-\d{2}-\d{2}$/;
+  const du = saisie.du;
+  const au = saisie.au || du;
+  if (!forme.test(du) || !forme.test(au) || au < du) return null;
+  const startAt = saisie.premierJourEntier
+    ? parisMidnight(du)
+    : parisDateTimeToInstant(du, saisie.heureDebut);
+  let endAt = saisie.dernierJourEntier
+    ? addParisDays(parisMidnight(au), 1)
+    : parisDateTimeToInstant(au, saisie.heureFin);
+  if (!startAt || !endAt || Number.isNaN(startAt.getTime()) || Number.isNaN(endAt.getTime()))
+    return null;
+  const heuresSeules = !saisie.premierJourEntier && !saisie.dernierJourEntier;
+  if (heuresSeules && au === du && endAt <= startAt) endAt = addParisDays(endAt, 1);
+  return endAt > startAt ? { startAt, endAt } : null;
+}
+
+/** Une période de minuit à minuit (heure de Paris) : elle se lit en jours, sans heures. */
+export function enJourneesEntieres(i: Intervalle): boolean {
+  return i.endAt > i.startAt && parisParts(i.startAt).min === 0 && parisParts(i.endAt).min === 0;
+}
+
+export type SegmentBande = {
+  /** Le blocage commence ce jour-là : bord gauche arrondi. */
+  debut: boolean;
+  /** Il s'achève ce jour-là : bord droit arrondi. */
+  fin: boolean;
+  /** La case porte le texte : premier jour du blocage, ou premier jour de la rangée affichée. */
+  etiquette: boolean;
+  /** Le nombre de cases de la rangée que la bande couvre à partir de celle-ci (largeur du texte). */
+  jours: number;
+};
+
+/**
+ * Le morceau de bande d'un blocage dans la case `jour` ; null s'il ne touche pas ce jour.
+ * `rangee` : les jours affichés côte à côte (la semaine, ou une semaine de la vue Mois).
+ */
+export function segmentBande(
+  b: Intervalle,
+  jour: string,
+  rangee: readonly string[],
+): SegmentBande | null {
+  const { premier, dernier } = joursTouches(b);
+  if (jour < premier || jour > dernier) return null;
+  return {
+    debut: jour === premier,
+    fin: jour === dernier,
+    etiquette: jour === premier || jour === rangee[0],
+    jours: Math.max(1, rangee.filter((j) => j >= jour && j <= dernier).length),
+  };
 }
 
 // ── Vue liste ──

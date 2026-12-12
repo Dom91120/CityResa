@@ -5,14 +5,14 @@
  */
 import { phraseBilan } from "@/lib/fermetures";
 import { champ, champOuNull, coche, idOuNull } from "@/lib/forms-util";
-import { isoParis, plage } from "@/lib/libelles";
+import { isoParis, periode } from "@/lib/libelles";
 import {
   ajouterVue,
   ecrireVuesEnregistrees,
   lireVuesEnregistrees,
+  periodeBlocage,
   retirerVue,
 } from "@/lib/planning-vues";
-import { lireCreneau } from "@/modules/reservations/formulaire";
 import { auditRecord } from "@/server/audit";
 import { prisma } from "@/server/db";
 import { UserFacingError } from "@/server/errors";
@@ -20,6 +20,25 @@ import { apercuFermeture, poserFermeture, urlApercuFermeture } from "@/server/fe
 import { requireEdit, requireView } from "@/server/guards";
 import { pasTrouve, redirection, redirigerAvecMessage, suite } from "@/server/http";
 import { constaterPresence, heuresSaisies } from "@/server/presences";
+
+/**
+ * La période d'un blocage posé depuis le planning (règle : `periodeBlocage`).
+ */
+function lirePeriodeBlocage(form: FormData): { startAt: Date; endAt: Date } {
+  const p = periodeBlocage({
+    du: champ(form, "date"),
+    au: champ(form, "date_fin"),
+    heureDebut: champ(form, "heure_debut"),
+    heureFin: champ(form, "heure_fin"),
+    premierJourEntier: coche(form, "journee_debut"),
+    dernierJourEntier: coche(form, "journee_fin"),
+  });
+  if (!p)
+    throw new UserFacingError(
+      "Indiquez le premier jour, et une heure pour chaque jour qui n'est pas pris en entier ; la fin doit suivre le début.",
+    );
+  return p;
+}
 
 export async function bloquer(form: FormData): Promise<Response> {
   const user = await requireEdit("reservations");
@@ -31,7 +50,7 @@ export async function bloquer(form: FormData): Promise<Response> {
       throw new UserFacingError("Cet espace n'est pas dans votre périmètre.");
     const espace = await prisma.espace.findUnique({ where: { id: espaceId } });
     if (!espace) return pasTrouve();
-    const i = lireCreneau(form);
+    const i = lirePeriodeBlocage(form);
     const motif = champOuNull(form, "motif");
     const ou = `/planning?espace=${espaceId}&date=${isoParis(i.startAt).date}${champ(form, "vue") ? `&vue=${champ(form, "vue")}` : ""}`;
     // Des réservations en place : on passe par l'aperçu de fermeture exceptionnelle.
@@ -48,13 +67,13 @@ export async function bloquer(form: FormData): Promise<Response> {
     });
     await auditRecord(
       "blocage espace",
-      `${espace.name} · ${plage(i.startAt, i.endAt)}${motif ? ` · ${motif}` : ""}`,
+      `${espace.name} · ${periode(i.startAt, i.endAt)}${motif ? ` · ${motif}` : ""}`,
       "planning",
       user.email,
     );
     return redirigerAvecMessage(
       ou,
-      `Blocage posé sur ${espace.name} : ${plage(i.startAt, i.endAt)}.`,
+      `Blocage posé sur ${espace.name} : ${periode(i.startAt, i.endAt)}.`,
       "success",
     );
   } catch (e) {
@@ -98,7 +117,7 @@ export async function fermer(form: FormData): Promise<Response> {
       );
     return redirigerAvecMessage(
       retour,
-      phraseBilan(b, espace.name, plage(startAt, endAt)),
+      phraseBilan(b, espace.name, periode(startAt, endAt)),
       b.entiers ? "warning" : "success",
     );
   } catch (e) {
@@ -117,7 +136,7 @@ export async function supprimerBlocage(id: number, form: FormData): Promise<Resp
   await prisma.indisponibilite.delete({ where: { id } });
   await auditRecord(
     "levee blocage espace",
-    `${b.espace.name} · ${plage(b.startAt, b.endAt)}`,
+    `${b.espace.name} · ${periode(b.startAt, b.endAt)}`,
     "planning",
     user.email,
   );

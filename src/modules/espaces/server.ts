@@ -31,7 +31,8 @@ import {
   slugifier,
 } from "@/lib/forms-util";
 import { duree, montant } from "@/lib/libelles";
-import { ENTRE_HEURES, minutesDe, parisDateTimeToInstant } from "@/lib/paris-time";
+import { ENTRE_HEURES, minutesDe } from "@/lib/paris-time";
+import { periodeBlocage } from "@/lib/planning-vues";
 import { agentsHorsSecteur, libelleSecteur, rattachable } from "@/lib/secteurs";
 import { occupationParEspace } from "@/server/dashboard";
 import { prisma } from "@/server/db";
@@ -593,11 +594,19 @@ export function lireIndisponibilite(form: FormData): {
   endAt: Date;
   motif: string | null;
 } {
-  const debut = parisDateTimeToInstant(champ(form, "date_debut"), champ(form, "heure_debut"));
-  const fin = parisDateTimeToInstant(champ(form, "date_fin"), champ(form, "heure_fin"));
-  if (!debut || !fin) throw new UserFacingError("Indiquez les dates et heures de début et de fin.");
-  if (fin <= debut) throw new UserFacingError("La fin du blocage doit être après son début.");
-  return { startAt: debut, endAt: fin, motif: champOuNull(form, "motif")?.slice(0, 200) ?? null };
+  const p = periodeBlocage({
+    du: champ(form, "date_debut"),
+    au: champ(form, "date_fin"),
+    heureDebut: champ(form, "heure_debut"),
+    heureFin: champ(form, "heure_fin"),
+    premierJourEntier: coche(form, "journee_debut"),
+    dernierJourEntier: coche(form, "journee_fin"),
+  });
+  if (!p)
+    throw new UserFacingError(
+      "Indiquez le premier jour, et une heure pour chaque jour qui n'est pas pris en entier ; la fin doit suivre le début.",
+    );
+  return { ...p, motif: champOuNull(form, "motif")?.slice(0, 200) ?? null };
 }
 
 export async function ajouterIndisponibilite(

@@ -307,11 +307,17 @@ const CAPTURES = [
   },
   { nom: "planning-presences", compte: "gestionnaire", url: "/planning/presences", hauteur: 1500 },
   {
+    // La semaine d'un blocage long : sa bande continue.
+    nom: "planning-blocage-long",
+    // Karim : l'agent des équipements sportifs, dont le Gymnase les Sablons.
+    compte: "agent",
+    url: "/planning?date={blocage:Travaux : reprise du sol sportif}",
+    hauteur: 900,
+  },
+  {
     nom: "blocage",
     compte: "gestionnaire",
-    // Le blocage visé : on suit son lien dans les indisponibilités de l'espace.
-    url: "/espaces/7",
-    lienVers: "/planning/blocage/",
+    url: "/planning/blocage/{ficheBlocage:Maintenance de la régie lumière}",
     montre: "Posé par",
     hauteur: 900,
   },
@@ -538,11 +544,14 @@ function lireReperes() {
 /** L'adresse d'une capture, ses repères remplacés ; null si l'un d'eux est introuvable. */
 function adresse(url) {
   let manque = false;
-  const resolue = url.replace(/\{(dossier|creneau|facture):([^}]+)\}/g, (_, genre, cle) => {
-    const id = lireReperes()[genre]?.[cle];
-    if (id === undefined) manque = true;
-    return String(id);
-  });
+  const resolue = url.replace(
+    /\{(dossier|creneau|facture|blocage|ficheBlocage):([^}]+)\}/g,
+    (_, genre, cle) => {
+      const id = lireReperes()[genre]?.[cle];
+      if (id === undefined) manque = true;
+      return String(id);
+    },
+  );
   return manque ? null : resolue;
 }
 

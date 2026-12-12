@@ -26,7 +26,29 @@ const dossiers = await prisma.reservation.findMany({
 });
 const factures = await prisma.facture.findMany({ select: { id: true, numero: true } });
 
+// Le jour du milieu (heure de Paris) d'un blocage, désigné par son motif : la semaine où le montrer.
+const blocages = await prisma.indisponibilite.findMany({
+  select: { id: true, motif: true, startAt: true, endAt: true },
+  orderBy: { id: "asc" },
+});
+const jourParis = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" });
+
 const sortie = {
+  // La page d'un blocage, désigné par son motif (le premier créé l'emporte).
+  ficheBlocage: Object.fromEntries(
+    blocages
+      .filter((b) => b.motif)
+      .reverse()
+      .map((b) => [b.motif, b.id]),
+  ) as Record<string, number>,
+  blocage: Object.fromEntries(
+    blocages
+      .filter((b) => b.motif)
+      .map((b) => [
+        b.motif,
+        jourParis.format(new Date((b.startAt.getTime() + b.endAt.getTime()) / 2)),
+      ]),
+  ) as Record<string, string>,
   dossier: {} as Record<string, number>,
   // Le prochain créneau à venir du dossier (page « Modifier un créneau »).
   creneau: {} as Record<string, number>,

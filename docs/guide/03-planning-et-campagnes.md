@@ -32,7 +32,12 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 **Règles à connaître**
 
 - Une demande encore à traiter ou en attente d'un complément apparaît avec la mention « à traiter » et une bordure en pointillés : le créneau est déjà bloqué, mais la décision reste à prendre.
-- Les blocages (travaux, fermetures) apparaissent en grisé avec leur motif.
+- Les blocages (travaux, fermetures) apparaissent hachurés avec leur motif. Un blocage d'une journée ou moins est une étiquette dans sa case ; un blocage **de 24 heures ou plus** est une **bande continue** qui traverse les jours concernés, avec son motif et ses dates écrits une fois par semaine. Un clic sur l'étiquette ou la bande ouvre la page du blocage.
+
+![Un blocage long dans la vue Semaine](captures/planning-blocage-long.webp)
+
+*Figure — la semaine de travaux du Gymnase les Sablons : une seule bande hachurée du premier au dernier jour, au lieu d'une étiquette par jour.*
+
 - Un agent rattaché à certains espaces ne voit que ceux-ci.
 
 ## 3.2 La vue jour
@@ -71,7 +76,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 **Ce que l'on voit**
 
 - Un calendrier du lundi au dimanche, qui déborde sur les jours des mois voisins.
-- Dans chaque case : le numéro du jour (un clic ouvre la vue jour) et les étiquettes des créneaux avec leurs horaires, trois au plus ; au-delà, **+ 2 autres** ouvre la liste de toutes les réservations du jour. Un jour où un espace est bloqué porte la pastille rouge **1 blocage** à droite du numéro : survolez-la pour lire le motif, cliquez pour ouvrir les indisponibilités de l'espace ; s'il y a plusieurs blocages, elle ouvre leur liste. La fiche ouverte depuis le planning (dossier ou espace) y ramène par sa flèche de retour, sur la même vue et la même période, y compris après une action sur la fiche (accepter, modifier…) ; il en va de même depuis la semaine type, le planning de service (dossiers et fiches des personnes) et la fiche d'une personne.
+- Dans chaque case : le numéro du jour (un clic ouvre la vue jour) et les étiquettes des créneaux avec leurs horaires, trois au plus ; au-delà, **+ 2 autres** ouvre la liste de toutes les réservations du jour. Un jour où un espace est bloqué pour la journée ou moins porte la pastille rouge **1 blocage** à droite du numéro : survolez-la pour lire le motif, cliquez pour ouvrir la page du blocage ; s'il y a plusieurs blocages, elle ouvre leur liste. Un blocage de 24 heures ou plus se lit en **bande hachurée** d'un jour à l'autre, avec le nom de l'espace, le motif et les dates ; deux bandes au plus par semaine, les suivantes comptent dans la pastille. La fiche ouverte depuis le planning (dossier ou espace) y ramène par sa flèche de retour, sur la même vue et la même période, y compris après une action sur la fiche (accepter, modifier…) ; il en va de même depuis la semaine type, le planning de service (dossiers et fiches des personnes) et la fiche d'une personne.
 - La couleur à gauche de chaque étiquette suit le mode de couleur choisi (ici, par espace).
 
 **Comment faire**
@@ -155,7 +160,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 **Ce que l'on voit**
 
-- La fenêtre **Bloquer un créneau** : **Espace**, **Date**, **Début**, **Fin** (une fin avant le début désigne le lendemain) et **Motif**.
+- La fenêtre **Bloquer un créneau** : **Espace**, **Du**, **Au** (facultatif : vide, le blocage tient dans la journée ; rempli, il dure plusieurs jours, semaines ou mois), les interrupteurs **Premier jour entier** et **Dernier jour entier**, les heures **Début** et **Fin**, et le **Motif**. Un interrupteur activé fait disparaître l'heure correspondante : le premier jour est alors bloqué dès minuit, le dernier jusqu'à minuit. Le même jour, sans interrupteur, une heure de fin avant le début désigne le lendemain. Partout où la période est écrite, une heure n'apparaît que si vous en avez saisi une : « du Mar. 06/04/2027 à 14h00 au Jeu. 08/04/2027 » bloque à partir de 14 h le mardi, puis tout le mercredi et tout le jeudi.
 - Si des réservations sont touchées, la page **Fermeture exceptionnelle** :
   - **Période** : les dates, le motif et le nombre de dossiers et de créneaux concernés ;
   - **Réservations concernées** : pour chaque dossier, son numéro, le demandeur, le statut, les créneaux touchés et, quand il y en a, jusqu'à trois créneaux de remplacement possibles ;
@@ -170,7 +175,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 **Comment faire**
 
 1. Dans le planning, cliquez sur **Bloquer un créneau** (vous pouvez aussi poser un blocage depuis la fiche d'un espace).
-2. Choisissez l'espace, la date, les heures et saisissez le motif.
+2. Choisissez l'espace, la date (et la date de fin si le blocage dure plusieurs jours), puis les heures, ou activez **Premier jour entier** et **Dernier jour entier** pour bloquer des journées complètes ; saisissez le motif.
 3. Cliquez sur **Bloquer**.
 4. Si aucune réservation n'est touchée, le blocage est posé tout de suite.
 5. Sinon, la page **Fermeture exceptionnelle** s'ouvre : relisez la liste, choisissez la suite à donner et cliquez sur **Fermer l'espace**.

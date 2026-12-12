@@ -28,7 +28,7 @@ pnpm tsx scripts/regenerer-dossier-subvention.ts [id…] [--deposes]   # réédi
 pnpm tsx scripts/apercu-editions.ts <espaceId> <lundi> <dossier>   # PDF + PNG du planning semaine, de la semaine type et de la feuille de salle
 pnpm tsx scripts/avoirs-retroactifs.ts [--essai]   # donne leur avoir aux factures annulées avant la mise en place des avoirs
 pnpm tsx scripts/executer-tache.ts <id>   # lance une tâche planifiée hors interface (ex. options, solde, rappels_usagers, rgpd, planning_hebdo, planning_personnel, affectation_personnel, payfip)
-node scripts/captures-guide.mjs [nom…]   # captures du guide (serveur dev + démo ; GUIDE_ADMIN / GUIDE_ADMIN_MDP pour l'administration ; dossiers et factures désignés par titre ou numéro, résolus par scripts/reperes-guide.ts)
+node scripts/captures-guide.mjs [nom…]   # captures du guide (serveur dev + démo ; GUIDE_ADMIN / GUIDE_ADMIN_MDP pour l'administration ; dossiers, factures et blocages désignés par titre, numéro ou motif, résolus par scripts/reperes-guide.ts)
 node scripts/guide-pdf.mjs   # rassemble docs/guide en CityResa-guide-utilisateur.pdf
 node scripts/scenarios-pdf.mjs   # met docs/SCENARIOS.md en page dans docs/CityResa-scenarios.pdf
 node scripts/scenarios-pdf.mjs --pas-a-pas   # la version guidée (docs/scenarios-pas-a-pas/) dans docs/CityResa-scenarios-pas-a-pas.pdf

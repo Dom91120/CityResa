@@ -2,8 +2,14 @@
 import { Icone } from "@/components/icones";
 import { VideBloc } from "@/components/liste";
 import { Chip, PastilleEspace, StatutResa } from "@/components/macros";
-import { dateMoyenne, nomCourt, plageHoraire } from "@/lib/libelles";
-import { type LigneListe, lignesListe } from "@/lib/planning-vues";
+import { dateMoyenne, heure, nomCourt, plageHoraire } from "@/lib/libelles";
+import { parisParts } from "@/lib/paris-time";
+import {
+  enJourneesEntieres,
+  joursTouches,
+  type LigneListe,
+  lignesListe,
+} from "@/lib/planning-vues";
 import { avecRetour } from "@/lib/url";
 import type { Blocage, EspacePlanning, EvtResa } from "@/modules/planning/server";
 
@@ -68,10 +74,32 @@ function Ligne({
   espace: EspacePlanning | undefined;
   retour?: string;
 }) {
+  const { premier, dernier } = joursTouches(l);
+  const plusieursJours = premier !== dernier;
+  // Une extrémité à minuit : un jour pris en entier, sans heure à écrire.
+  const debutEntier = parisParts(l.startAt).min === 0;
+  const finEntiere = parisParts(l.endAt).min === 0;
   return (
     <tr className={l.genre === "blocage" ? "text-muted" : undefined}>
-      <td className="text-nowrap">{dateMoyenne(l.startAt)}</td>
-      <td className="text-nowrap">{plageHoraire(l.startAt, l.endAt)}</td>
+      <td className="text-nowrap">
+        {dateMoyenne(l.startAt)}
+        {/* Sur plusieurs jours : la date de fin se lit sous celle du début. */}
+        {plusieursJours ? <div>→ {dateMoyenne(new Date(l.endAt.getTime() - 1))}</div> : null}
+      </td>
+      <td className="text-nowrap">
+        {enJourneesEntieres(l) ? (
+          <span className="text-faint">—</span>
+        ) : plusieursJours ? (
+          <>
+            {debutEntier ? <span className="text-faint">—</span> : heure(l.startAt)}
+            <div>→ {finEntiere ? <span className="text-faint">—</span> : heure(l.endAt)}</div>
+          </>
+        ) : finEntiere ? (
+          `à partir de ${heure(l.startAt)}`
+        ) : (
+          plageHoraire(l.startAt, l.endAt)
+        )}
+      </td>
       <td>
         {espace ? (
           <span className="d-flex align-items-center gap-2" title={espace.name}>

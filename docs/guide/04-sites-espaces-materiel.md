@@ -244,7 +244,7 @@ Le formulaire compte trois parties.
 **Comment faire**
 
 1. Ouvrez l'onglet **Indisponibilités** et cliquez sur **Bloquer un créneau**.
-2. Saisissez **Début · date**, **Début · heure**, **Fin · date**, **Fin · heure** (heure de Paris) et un **Motif** (travaux, usage interne…).
+2. Saisissez **Du** et, si le blocage dure plusieurs jours, **Au** ; puis les heures **Début** et **Fin** (heure de Paris). Activez **Premier jour entier** ou **Dernier jour entier** pour bloquer ce jour-là de minuit à minuit : son heure disparaît. Ajoutez un **Motif** (travaux, usage interne…).
 3. Cliquez sur **Bloquer**.
 4. Si des réservations tombent déjà sur cette période, un aperçu les liste avant de bloquer : pour chaque dossier touché, il indique les créneaux concernés et propose jusqu'à trois créneaux de remplacement libres. Choisissez d'annuler les créneaux touchés et de prévenir les usagers, puis confirmez.
 5. Pour lever un blocage, cliquez sur la corbeille de sa ligne.

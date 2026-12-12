@@ -3,7 +3,9 @@ import { Entete, Lu, Lus, Section } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { VideBloc } from "@/components/liste";
 import { Chip, PastilleEspace, StatutResa } from "@/components/macros";
-import { dateHeure, duree, plage } from "@/lib/libelles";
+import { dateHeure, dateMoyenne, duree, periode, plage } from "@/lib/libelles";
+import { parisParts } from "@/lib/paris-time";
+import { enJourneesEntieres } from "@/lib/planning-vues";
 import { prisma } from "@/server/db";
 import { apercuFermeture } from "@/server/fermetures";
 import { idDeRoute } from "@/server/guards";
@@ -46,12 +48,17 @@ export default async function BlocagePage({ params }: { params: Promise<{ id: st
         : { libelle: "À venir", teinte: "sky" };
   const peutLever = page.user.canEdit("reservations") && page.user.gereEspace(b.espaceId);
   const minutes = Math.round((b.endAt.getTime() - b.startAt.getTime()) / 60000);
+  // De minuit à minuit : la période se lit en jours (le dernier est inclus), sans heures.
+  const debutEntier = parisParts(b.startAt).min === 0;
+  const finEntiere = parisParts(b.endAt).min === 0;
+  const entier = enJourneesEntieres(b);
+  const jours = Math.round(minutes / 1440);
 
   return (
     <>
       <Entete
         titre={b.motif || "Espace indisponible"}
-        sousTitre={`Blocage · ${b.espace.name} · ${plage(b.startAt, b.endAt)}`}
+        sousTitre={`Blocage · ${b.espace.name} · ${periode(b.startAt, b.endAt)}`}
         retour="/planning"
         badges={
           <Chip teinte={etat.teinte} classes="ms-2">
@@ -90,9 +97,28 @@ export default async function BlocagePage({ params }: { params: Promise<{ id: st
                 pleine
               />
               <Lu label="Site" valeur={b.espace.site.name} pleine />
-              <Lu label="Du" valeur={dateHeure(b.startAt)} pleine />
-              <Lu label="Au" valeur={dateHeure(b.endAt)} pleine />
-              <Lu label="Durée" valeur={duree(minutes)} pleine />
+              {/* Une heure quand il y en a une ; rien pour un jour pris en entier. */}
+              <Lu
+                label="Du"
+                valeur={debutEntier ? dateMoyenne(b.startAt) : dateHeure(b.startAt)}
+                pleine
+              />
+              <Lu
+                label="Au"
+                valeur={
+                  finEntiere ? dateMoyenne(new Date(b.endAt.getTime() - 1)) : dateHeure(b.endAt)
+                }
+                pleine
+              />
+              <Lu
+                label="Durée"
+                valeur={
+                  entier
+                    ? `${jours} journée${jours > 1 ? "s" : ""} entière${jours > 1 ? "s" : ""}`
+                    : duree(minutes)
+                }
+                pleine
+              />
               <Lu label="Motif" valeur={b.motif} pleine pre />
               <Lu
                 label="Posé par"
