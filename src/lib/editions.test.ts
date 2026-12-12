@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  corpsTitreFeuille,
   couloirs,
   joursDeLaSemaine,
   lundiDe,
@@ -153,5 +154,14 @@ describe("semaine type", () => {
   it("écrit une plage en minutes", () => {
     expect(plageMinutes(18 * 60, 20 * 60 + 30)).toBe("18h00 - 20h30");
     expect(plageMinutes(0, 1440)).toBe("Toute la journée");
+  });
+});
+
+describe("titre de la feuille de salle sur une ligne", () => {
+  it("garde 19 pt pour un nom court, réduit un nom long, sans passer sous 9 pt", () => {
+    expect(corpsTitreFeuille("Chalet")).toBe(19);
+    expect(corpsTitreFeuille("Salle de la Folie Desmares")).toBe(19);
+    expect(corpsTitreFeuille("Complexe sportif Roland Garros")).toBe(18);
+    expect(corpsTitreFeuille("x".repeat(200))).toBe(9);
   });
 });

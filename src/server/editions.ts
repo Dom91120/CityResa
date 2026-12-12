@@ -7,6 +7,7 @@ import QRCode from "qrcode";
 import { Prisma } from "@/generated/prisma/client";
 import { STATUTS_FERMES } from "@/lib/constantes";
 import {
+  corpsTitreFeuille,
   couloirs,
   type EvtSemaine,
   joursDeLaSemaine,
@@ -263,7 +264,7 @@ const CSS_FEUILLE = `
   .tete-feuille img { height: 62px; max-width: 80px; object-fit: contain; flex-shrink: 0; }
   .tete-feuille .nom { font-weight: 700; font-size: 11pt; max-width: 80px; flex-shrink: 0; }
   .tete-feuille .titre { flex: 1; min-width: 0; padding-left: 14px; border-left: 1px solid #000; }
-  .tete-feuille h1 { font-family: Montserrat, "Arial Black", Arial, sans-serif; font-weight: 800; font-size: 19pt; line-height: 1.05; margin: 0; }
+  .tete-feuille h1 { font-family: Montserrat, "Arial Black", Arial, sans-serif; font-weight: 800; font-size: 19pt; line-height: 1.05; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tete-feuille .lieu { font-size: 10pt; margin-top: 2px; }
   .tete-feuille .semaine { font-weight: 700; font-size: 12pt; margin-top: 4px; }
   .tete-feuille .qr { flex-shrink: 0; }
@@ -303,8 +304,7 @@ function corpsFeuilleSalle(q: ParamsFeuille): string {
   const lignes = jours
     .map((j, i) => {
       const du = q.evts.filter((e) => e.jour === i + 1).sort((a, b) => a.debutMin - b.debutMin);
-      const date = parisMidnight(j);
-      const jour = `<td class="jour" rowspan="${Math.max(du.length, 1)}">${NOMS_JOURS_COURTS[i]} ${dateCourte(date)}</td>`;
+      const jour = `<td class="jour" rowspan="${Math.max(du.length, 1)}">${NOMS_JOURS_COURTS[i]} ${dateCourte(parisMidnight(j))}</td>`;
       if (!du.length) return `<tbody><tr>${jour}<td colspan="3" class="i">Libre</td></tr></tbody>`;
       return `<tbody>${du
         .map(
@@ -321,7 +321,7 @@ function corpsFeuilleSalle(q: ParamsFeuille): string {
     texte ? `<div class="rubrique pre justifie"><b>${titre}.</b> ${p(texte)}</div>` : "";
   return `<div class="feuille"><div class="tete-feuille">
 ${logo ? `<img src="${logo}" alt="${p(q.collectivite)}">` : `<div class="nom">${p(q.collectivite)}</div>`}
-<div class="titre"><h1>${p(q.espace.name).toUpperCase()}</h1>${lieu ? `<div class="lieu">${p(lieu)}</div>` : ""}<div class="semaine">Semaine du ${dateCourte(parisMidnight(jours[0]))} au ${dateCourte(parisMidnight(jours[6]))}</div></div>
+<div class="titre"><h1 style="font-size:${corpsTitreFeuille(q.espace.name)}pt">${p(q.espace.name).toUpperCase()}</h1>${lieu ? `<div class="lieu">${p(lieu)}</div>` : ""}<div class="semaine">Semaine du ${dateCourte(parisMidnight(jours[0]))} au ${dateCourte(parisMidnight(jours[6]))}</div></div>
 <div class="qr">${q.qr}</div>
 </div>
 <table class="programme"><thead><tr><th>Jour</th><th>Horaires</th><th>Événement</th><th>Organisateur</th></tr></thead>${lignes}</table>

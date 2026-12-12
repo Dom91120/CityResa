@@ -200,6 +200,16 @@ export function surSemaine(
   };
 }
 
+/**
+ * La taille (en points) du titre d'une feuille de salle pour qu'il tienne sur une ligne : 19 pt
+ * tant que le nom est court, puis réduite en proportion de sa longueur, sans passer sous 9 pt.
+ * La ligne offre environ 385 pt ; une capitale grasse occupe à peu près 0,7 fois le corps.
+ */
+export function corpsTitreFeuille(nom: string): number {
+  const juste = 385 / (Math.max(nom.trim().length, 1) * 0.7);
+  return Math.max(9, Math.min(19, Math.floor(juste * 2) / 2));
+}
+
 /** « 18h00 – 20h00 » ; de minuit à minuit : « Toute la journée ». */
 export function plageMinutes(debutMin: number, finMin: number): string {
   if (debutMin <= 0 && finMin >= 1440) return "Toute la journée";
