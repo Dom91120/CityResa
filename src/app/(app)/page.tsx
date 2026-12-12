@@ -13,8 +13,8 @@ import {
   plageHoraire,
 } from "@/lib/libelles";
 import { libelleARepondre } from "@/lib/messages";
-
 import { PERIODES, periode, precedente } from "@/lib/periodes";
+import { DateEtat, NumeroEtDate } from "@/modules/reservations/vues";
 import { alertes } from "@/server/alertes";
 import {
   aTraiterPour,
@@ -198,7 +198,7 @@ export default async function DashboardPage({
                     <col style={{ width: "18%" }} />
                     <col style={{ width: "17%" }} />
                     <col style={{ width: 140 }} />
-                    <col style={{ width: 108 }} />
+                    <col style={{ width: 130 }} />
                     <col style={{ width: 96 }} />
                   </colgroup>
                   <thead>
@@ -224,8 +224,9 @@ export default async function DashboardPage({
                             >
                               {r.title}
                             </a>
-                            <small>{r.numero}</small>
-                            <small>reçue {depuis(r.createdAt)}</small>
+                            <small>
+                              <NumeroEtDate r={r} />
+                            </small>
                           </span>
                         </td>
                         <td>
@@ -262,7 +263,10 @@ export default async function DashboardPage({
                           </span>
                         </td>
                         <td>
-                          <StatutResa status={r.status} />
+                          <span className="d-flex flex-column align-items-start gap-1">
+                            <StatutResa status={r.status} />
+                            <DateEtat r={r} />
+                          </span>
                         </td>
                         <td className="actions">
                           <a href={`/reservations/${r.id}`} className="btn btn-sm btn-primary">

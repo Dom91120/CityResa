@@ -3,6 +3,7 @@
  * pagination, en-tête de colonne triable.
  */
 import { Icone } from "@/components/icones";
+import { nomFiltre } from "@/lib/libelles";
 import { type Pagination, PER_PAGE_CHOICES } from "@/server/paging";
 
 /** Reconstruit une adresse avec les paramètres de la requête, modifiés. */
@@ -83,7 +84,11 @@ export function Barre({
   );
 }
 
-/** Un <select> de filtre (soumis au changement par la barre). */
+/**
+ * Un <select> de filtre (soumis au changement par la barre). Au repos il ne montre que son nom
+ * (« Types ») : une première option, masquée dans la liste, le porte ; la liste garde « Tous les
+ * types » pour revenir à l'ensemble. Un filtre actif se teinte comme les boutons de filtre.
+ */
 export function Filtre({
   name,
   value,
@@ -97,13 +102,23 @@ export function Filtre({
   blank?: string;
   ariaLabel: string;
 }) {
+  const nom = nomFiltre(blank);
+  // Désactivée, l'option de repos n'est pas envoyée : le filtre est alors absent de l'URL, comme vide.
+  const REPOS = "-";
+  const actif = options.some(([v]) => v === value && v !== "");
   return (
     <select
       name={name}
-      className="form-select form-select-sm filtre-select"
-      defaultValue={value}
+      className={`form-select form-select-sm filtre-select${actif ? " filtre-actif" : ""}`}
+      defaultValue={actif ? value : nom === blank ? "" : REPOS}
       aria-label={ariaLabel}
+      title={actif ? undefined : blank}
     >
+      {nom === blank ? null : (
+        <option value={REPOS} disabled hidden>
+          {nom}
+        </option>
+      )}
       <option value="">{blank}</option>
       {options.map(([v, l]) => (
         <option key={v} value={v}>

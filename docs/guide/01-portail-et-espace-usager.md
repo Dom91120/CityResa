@@ -164,7 +164,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - Le menu de l'espace usager : **Espaces**, **Mes réservations**, **Mes vœux**, **Mes messages** et, pour une association, **Mes subventions**. À droite, le bouton à votre prénom ouvre **Mon organisation**, **Mon compte** et **Déconnexion** (sur un petit écran, tout se trouve dans le menu ☰). La pastille rose à côté de **Mes réservations** compte les conventions à signer (survolez-la : « 1 à signer ») et disparaît quand il n'y en a plus ; le chiffre à côté de **Mes messages** compte les messages non lus.
 - Le bouton **Nouvelle demande** et les onglets **En cours**, **À signer** et **Passées et archivées**, avec leur nombre de dossiers. **À signer** ne montre que les demandes acceptées dont la convention attend votre signature : son chiffre est celui de la pastille rose de **Mes réservations** dans le menu, et l'onglet n'apparaît que s'il y a au moins une convention à signer.
 - Une ligne par dossier : photo, objet, statut (Confirmée, À signer, À l'étude…), espace, date et horaires, numéro (N° R260026) et bouton **Voir le dossier**.
-- Trois statuts portent ici le mot de l'usager : **À l'étude** (la Ville lit « À traiter » dans son outil), **Complément à fournir** (« Complément demandé » pour la Ville) et **À signer** (« Signature attendue » pour la Ville). Les autres sont les mêmes des deux côtés.
+- Trois statuts portent ici le mot de l'usager : **À l'étude** (la Ville lit « À traiter » dans son outil), **Complément à fournir**, abrégé « Compl. à fournir » sur la pastille (« Complément demandé » pour la Ville) et **À signer** (« Signature attendue » pour la Ville). Les autres sont les mêmes des deux côtés.
 - Sous chaque dossier, la phrase « prochaine étape », en gras et à la couleur du statut quand c'est à vous d'agir (répondre, signer, régler), et une frise en quatre étapes : Demande, Signature, Confirmée, Terminée. Quand un acompte est attendu, une étape **Acompte** s'intercale avant Confirmée : le dossier signé y reste jusqu'au règlement.
 
 **Comment faire**
@@ -312,7 +312,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 **Ce que l'on voit**
 - Le menu comporte en plus **Mes subventions**.
 - « Éveil à la danse des tout-petits » couvre une période (« du Sam. 19/09/2026 … au Sam. 23/01/2027 · 10 créneaux ») : c'est une réservation récurrente.
-- « Spectacle de fin d'année des enfants » porte la pastille **Complément à fournir** : « La collectivité vous a demandé des précisions : répondez dans le fil de discussion. »
+- « Spectacle de fin d'année des enfants » porte la pastille **Compl. à fournir** (complément à fournir) : « La collectivité vous a demandé des précisions : répondez dans le fil de discussion. »
 
 **Comment faire**
 1. Pour un dossier « Complément à fournir », ouvrez **Voir le dossier** et répondez dans **Messages**.

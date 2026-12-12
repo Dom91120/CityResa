@@ -1,6 +1,6 @@
 import { Icone } from "@/components/icones";
 import { ORGANISATION_TYPES, SECTEURS, STATUTS_OCCUPANTS, statutAgent } from "@/lib/constantes";
-import { nomCourt } from "@/lib/libelles";
+import { nomCourt, nomFiltre } from "@/lib/libelles";
 import {
   COULEURS,
   type Couleur,
@@ -33,7 +33,7 @@ export function FiltreSites({
   const retenus = sites.filter((s) => choisis.includes(s.id));
   const libelle =
     retenus.length === 0
-      ? "Tous les sites"
+      ? "Sites"
       : retenus.length === 1
         ? retenus[0]?.name
         : `${retenus.length} sites`;
@@ -41,11 +41,18 @@ export function FiltreSites({
     <div className={`dropdown ${classes}`.trim()}>
       <button
         type="button"
-        className="btn btn-outline-secondary btn-sm"
+        className={`btn btn-outline-secondary btn-sm${retenus.length ? " filtre-actif" : ""}`}
         data-bs-toggle="dropdown"
         data-bs-auto-close="outside"
         aria-expanded="false"
-        title={retenus.length > 1 ? retenus.map((s) => s.name).join("\n") : undefined}
+        aria-label={retenus.length ? undefined : "Tous les sites"}
+        title={
+          retenus.length > 1
+            ? retenus.map((s) => s.name).join("\n")
+            : retenus.length
+              ? undefined
+              : "Tous les sites"
+        }
       >
         <Icone nom="map-pin" taille={14} />
         <span className="filtre-libelle">{libelle}</span>
@@ -102,15 +109,15 @@ export function FiltreEspaces({
     <div className="dropdown">
       <button
         type="button"
-        className="btn btn-outline-secondary btn-sm"
+        className={`btn btn-outline-secondary btn-sm${choisis.length ? " filtre-actif" : ""}`}
         data-bs-toggle="dropdown"
         data-bs-auto-close="outside"
         aria-expanded="false"
+        aria-label={choisis.length ? undefined : "Tous les espaces"}
+        title={choisis.length ? undefined : "Tous les espaces"}
       >
         <Icone nom="door-open" taille={14} />
-        {choisis.length
-          ? `${choisis.length} espace${choisis.length > 1 ? "s" : ""}`
-          : "Tous les espaces"}
+        {choisis.length ? `${choisis.length} espace${choisis.length > 1 ? "s" : ""}` : "Espaces"}
         <Icone nom="chevron-down" taille={12} />
       </button>
       <div
@@ -444,7 +451,7 @@ export function FiltrePersonnes({
   const retenues = personnes.filter((p) => choisies.includes(p.id));
   const libelle =
     retenues.length === 0
-      ? "Toutes les personnes"
+      ? "Personnes"
       : retenues.length === 1
         ? retenues[0]?.nom
         : `${retenues.length} personnes`;
@@ -452,11 +459,18 @@ export function FiltrePersonnes({
     <div className="dropdown">
       <button
         type="button"
-        className="btn btn-outline-secondary btn-sm"
+        className={`btn btn-outline-secondary btn-sm${retenues.length ? " filtre-actif" : ""}`}
         data-bs-toggle="dropdown"
         data-bs-auto-close="outside"
         aria-expanded="false"
-        title={retenues.length > 1 ? retenues.map((p) => p.nom).join(", ") : undefined}
+        aria-label={retenues.length ? undefined : "Toutes les personnes"}
+        title={
+          retenues.length > 1
+            ? retenues.map((p) => p.nom).join(", ")
+            : retenues.length
+              ? undefined
+              : "Toutes les personnes"
+        }
       >
         <Icone nom="users" taille={14} />
         <span className="filtre-libelle">{libelle}</span>
@@ -548,7 +562,7 @@ export function FiltreCases({
   const retenus = options.filter(([v]) => choisis.includes(v));
   const libelle =
     retenus.length === 0
-      ? tous
+      ? nomFiltre(tous)
       : retenus.length === 1
         ? retenus[0]?.[1]
         : plusieurs(retenus.length);
@@ -556,11 +570,18 @@ export function FiltreCases({
     <div className="dropdown">
       <button
         type="button"
-        className="btn btn-outline-secondary btn-sm"
+        className={`btn btn-outline-secondary btn-sm${retenus.length ? " filtre-actif" : ""}`}
         data-bs-toggle="dropdown"
         data-bs-auto-close="outside"
         aria-expanded="false"
-        title={retenus.length > 1 ? retenus.map(([, l]) => l).join("\n") : undefined}
+        aria-label={retenus.length ? undefined : tous}
+        title={
+          retenus.length > 1
+            ? retenus.map(([, l]) => l).join("\n")
+            : retenus.length
+              ? undefined
+              : tous
+        }
       >
         <Icone nom={icone} taille={14} />
         <span className="filtre-libelle">{libelle}</span>
@@ -618,11 +639,14 @@ export function FiltreChoix({
   courts?: Record<string, string>;
 }) {
   const libelle = options.find(([v]) => v === choisi)?.[1] ?? options[0]?.[1] ?? titre;
+  // Actif dès qu'un choix remplace « Tous les… » ; un tri, qui n'a pas de « tous », ne l'est jamais.
+  const tous = options.find(([v]) => v === "")?.[1];
+  const actif = Boolean(tous && nomFiltre(tous) !== tous && choisi !== "");
   return (
     <div className="dropdown">
       <button
         type="button"
-        className="btn btn-outline-secondary btn-sm"
+        className={`btn btn-outline-secondary btn-sm${actif ? " filtre-actif" : ""}`}
         data-bs-toggle="dropdown"
         data-bs-auto-close="outside"
         aria-expanded="false"
@@ -630,7 +654,7 @@ export function FiltreChoix({
         title={`${titre} : ${libelle}`}
       >
         <Icone nom={icone} taille={14} />
-        <span className="filtre-libelle">{courts?.[choisi] ?? libelle}</span>
+        <span className="filtre-libelle">{courts?.[choisi] ?? nomFiltre(libelle)}</span>
         <Icone nom="chevron-down" taille={12} />
       </button>
       <div

@@ -239,7 +239,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     associative ».
 
 25. Dans le menu de gauche, cliquez sur **Subventions**, puis sur l'onglet **Toutes**. Dans le
-    filtre **Tous les services**, choisissez Service des sports (la liste se met à jour ; sinon
+    filtre **Services**, choisissez Service des sports (la liste se met à jour ; sinon
     cliquez sur **Filtrer**).
 
     ✔ **Résultat attendu** : les dossiers des associations sportives.

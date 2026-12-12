@@ -178,7 +178,7 @@ scénarios 1 à 12 : le journal d'audit en montre les traces.
     tour, et l'exécution s'ajoute à l'**Historique des exécutions**.
 
 21. Dans la rubrique **ADMINISTRATION**, cliquez sur **Journal d'audit**. Dans le filtre
-    **Toutes les catégories**, choisissez la catégorie Réservations : la liste se filtre
+    **Catégories**, choisissez la catégorie Réservations : la liste se filtre
     aussitôt (le bouton **Filtrer** sert aux dates).
 
     ✔ **Résultat attendu** : les actions des scénarios précédents, chacune avec la date

@@ -64,9 +64,10 @@ export async function StatutResa({
   const mot = usager
     ? statutUsager(status as ReservationStatus, usager.signature)
     : statutAgent(status as ReservationStatus, await signatureSuivie());
+  // Un mot long s'écrit en abrégé sur la pastille (« Compl. demandé ») ; l'infobulle le dit en entier.
   return (
-    <Chip teinte={s.teinte} lg={lg} titre={mot.aide}>
-      {mot.label}
+    <Chip teinte={s.teinte} lg={lg} titre={mot.court ? `${mot.label}. ${mot.aide}` : mot.aide}>
+      {mot.court ?? mot.label}
     </Chip>
   );
 }

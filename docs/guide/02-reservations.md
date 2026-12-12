@@ -16,10 +16,11 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 - En haut à droite : **Exporter** (la liste filtrée en fichier tableur), **Planning** et **Nouvelle réservation**.
 - Une rangée d'onglets avec leur compteur : **Toutes**, **À traiter**, **Signature**, **Acompte**, **Confirmées**, **Terminées**, **Refusées / annulées**, **Archivées**. L'onglet « Toutes » ne montre pas les dossiers archivés.
-- Une zone de recherche (numéro, titre, organisation, demandeur) et des filtres. **Tous les sites**, **Tous les espaces**, **Tous les types d'usager** et **Tous les agents** sont des boutons qui ouvrent des cases à cocher, comme sur le planning : vous pouvez retenir plusieurs sites, plusieurs espaces (ceux des sites cochés), plusieurs types ou plusieurs agents ; rien de coché = tous, et le bouton rappelle le choix (« 2 sites »). Si la Ville a déclaré ses services (chapitre 12), un bouton **Tous les services** s'y ajoute : pour un agent qui appartient à un service, il affiche **Mes services** et la liste se limite par défaut à ses dossiers. Viennent ensuite, sous la même forme de bouton mais à choix unique, la période (ce mois-ci, ce trimestre, cette année, 30 ou 90 derniers jours, 12 derniers mois), le suivi des cautions (**Toutes les cautions**, attendues sur un dossier confirmé, à restituer ou retenir en retard, retenues à valider) et l'ordre de tri.
-- Deux petits boutons à droite pour passer de l'affichage en **cartes** à l'affichage en **tableau**.
+- Une zone de recherche (numéro, titre, organisation, demandeur) et des filtres. **Sites**, **Espaces**, **Types** et **Agents** sont des boutons qui ouvrent des cases à cocher, comme sur le planning : vous pouvez retenir plusieurs sites, plusieurs espaces (ceux des sites cochés), plusieurs types ou plusieurs agents ; rien de coché = tous. Au repos, un filtre ne porte que son nom ; dès qu'un choix est fait, il se teinte en vert pâle et affiche ce choix à la place (« Espace Maison Blanche », « 2 sites »). Son menu propose alors de revenir à l'ensemble (« Tous les sites »). Si la Ville a déclaré ses services (chapitre 12), un bouton **Services** s'y ajoute : pour un agent qui appartient à un service, il affiche **Mes services** et la liste se limite par défaut à ses dossiers. Viennent ensuite, sous la même forme de bouton mais à choix unique, la période (**Dates** : ce mois-ci, ce trimestre, cette année, 30 ou 90 derniers jours, 12 derniers mois), le suivi des cautions (**Cautions** : attendues sur un dossier confirmé, à restituer ou retenir en retard, retenues à valider) et l'ordre de tri.
+- Deux petits boutons à droite pour passer de l'affichage en **cartes** à l'affichage en **tableau**. Dans le tableau, le numéro et la date de réception de la demande s'écrivent sous le titre du dossier, et la date du dernier changement d'état s'écrit sous la pastille de la colonne **Statut** (« le 06/11/2026 », « il y a 2 j »).
 - Chaque carte présente la photo de l'espace, le titre de l'événement, la pastille de statut, suivie sur un dossier confirmé de la pastille orange **Caution à encaisser** tant que la caution n'est pas reçue, l'espace et son site, le demandeur avec son type (Particulier, Association, Entreprise…), la nature de l'événement, le nombre de participants, la date et les horaires (et le nombre de créneaux quand il y en a plusieurs).
-- À droite de chaque carte, le numéro du dossier (de la forme R260001 : R pour réservation, l'année sur deux chiffres, puis le rang sur quatre), puis une frise d'avancement en quatre étapes (Demande, Signature, Confirmée, Terminée), cinq avec l'étape **Acompte** quand le dossier en attend un, la date de réception et un bouton : **Répondre** pour une demande à traiter, **Suivre** pour un dossier accepté, signé ou confirmé, **Voir** pour les autres.
+- À droite de chaque carte, le numéro du dossier (de la forme R260001 : R pour réservation, l'année sur deux chiffres, puis le rang sur quatre) suivi de la date de réception de la demande (« R260024 · 12/10/2026 »), puis une frise d'avancement en quatre étapes (Demande, Signature, Confirmée, Terminée), cinq avec l'étape **Acompte** quand le dossier en attend un, et un bouton, qui se repère à sa couleur : **Répondre** en vert plein pour une demande à traiter, **Suivre** en vert pâle pour un dossier accepté, signé ou confirmé, **Voir** en simple lien gris pour les autres. Le tableau reprend les mêmes boutons en bout de ligne.
+- Sous la frise, à gauche du bouton, depuis quand le dossier est dans son état : « demande reçue il y a 2 j », « complément demandé le … », « acceptée le … », « signée le … », « confirmée le … », « refusée le … » ou « annulée le … ». Un dossier signé depuis un mois et toujours sans acompte se repère ainsi d'un coup d'œil. Rien n'est écrit pour un dossier terminé ou archivé.
 
 **Comment faire**
 
@@ -46,9 +47,9 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 **Ce que l'on voit**
 
-- Les dossiers « À traiter » (demande reçue, aucune décision) et « Complément demandé » (des précisions ont été demandées à l'usager).
+- Les dossiers « À traiter » (demande reçue, aucune décision) et « Complément demandé » (des précisions ont été demandées à l'usager) ; sur la pastille, ce statut s'écrit partout en abrégé, « Compl. demandé », et en entier au survol.
 - Le tri par défaut « Dépôt : le plus ancien d'abord ».
-- Pour chaque demande, l'ancienneté de réception (« reçue il y a 5 j ») et le bouton **Répondre**.
+- Pour chaque demande, l'ancienneté de sa réception (« demande reçue il y a 5 j ») ou du complément demandé (« complément demandé le … »), et le bouton **Répondre**.
 
 **Comment faire**
 
@@ -321,7 +322,7 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 
 - Changer d'organisation recalcule les montants selon son profil tarifaire.
 - L'agent désigné reçoit une notification « Dossier assigné ».
-- Le filtre **Tous les agents** de la liste permet de retrouver les dossiers d'un ou de plusieurs agents, et ceux qui ne sont assignés à personne (case **Non assignées**).
+- Le filtre **Agents** de la liste permet de retrouver les dossiers d'un ou de plusieurs agents, et ceux qui ne sont assignés à personne (case **Non assignées**).
 
 ## 2.11 Créer une réservation au nom d'un usager
 

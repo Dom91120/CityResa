@@ -567,7 +567,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 
 **Ce que l'on voit**
 
-- Les filtres : une recherche libre (action, détail, utilisateur), **Tous les utilisateurs**, **Toutes les catégories**, deux dates (du… au…), et le bouton **Filtrer**.
+- Les filtres : une recherche libre (action, détail, utilisateur), **Utilisateurs**, **Catégories**, deux dates (du… au…), et le bouton **Filtrer**.
 - Le tableau : **Quand** (date et heure), **Utilisateur** (adresse de courriel), **Catégorie** (étiquette colorée : Sécurité, Réservations, Matériel, Planning…), **Action** (Connexion, Modification créneaux, Réquisition municipale, Caution encaissée, Dépôt vœu…) et **Détail** (numéro de dossier, créneau, quantité…).
 
 **Comment faire**
@@ -667,7 +667,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 
 **Ce que l'on voit**
 
-- Le titre et le nombre d'envois, puis la recherche (destinataire, objet) et les filtres **Tous les statuts**, **Tous les modèles** et deux dates, puis **Filtrer**.
+- Le titre et le nombre d'envois, puis la recherche (destinataire, objet) et les filtres **Statuts**, **Modèles** et deux dates, puis **Filtrer**.
 - Le tableau : **Quand**, **Destinataire** (avec la mention « SMS » le cas échéant), **Objet**, **Modèle** (le nom du modèle de courriel, chapitre 9.17), **Dossier** (un lien vers la réservation concernée) et **Statut**.
 - Les statuts : **Envoyé** (remis au serveur de messagerie), **Simulé** (la messagerie n'est pas configurée : rien n'est parti, l'envoi est seulement journalisé) et **En erreur** (l'envoi a échoué ; le message d'erreur figure sous l'objet).
 

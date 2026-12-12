@@ -63,7 +63,7 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
    ✔ **Résultat attendu** : toutes les salles, aucun gymnase ; tout est en lecture, sans bouton
    de création ni de décision.
 
-7. Dans **Réservations**, ouvrez le filtre **Tous les types** et cochez **Association**.
+7. Dans **Réservations**, ouvrez le filtre **Types** et cochez **Association**.
 
    ✔ **Résultat attendu** : la liste ne garde que les dossiers des associations.
 
@@ -124,7 +124,7 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
     Communication Suppléance. »). Le compte de suppléance reçoit une notification « Dossier
     R26… assigné » (à vérifier à l'étape 18, sur sa cloche).
 
-16. Revenez à la liste **Réservations**. Ouvrez le filtre **Tous les agents** et cochez le
+16. Revenez à la liste **Réservations**. Ouvrez le filtre **Agents** et cochez le
     compte de suppléance.
 
     ✔ **Résultat attendu** : la liste retrouve ses dossiers, dont celui que vous venez de lui

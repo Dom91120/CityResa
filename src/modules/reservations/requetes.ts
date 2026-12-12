@@ -14,6 +14,7 @@ import {
   statutAgent,
 } from "@/lib/constantes";
 import { nomRepresentant } from "@/lib/dossier-usager";
+import { ACTIONS_ETAT_HISTORISEES } from "@/lib/etat-dossier";
 import { dateHeure } from "@/lib/libelles";
 import { PERIODES, periode } from "@/lib/periodes";
 import { identifiants } from "@/modules/planning/server";
@@ -224,6 +225,11 @@ export const INCLUDE_LISTE = {
   user: true,
   agent: true,
   nature: true,
+  // Les changements d'état que le dossier ne date pas lui-même (carte : « confirmée le … »).
+  histories: {
+    where: { action: { in: ACTIONS_ETAT_HISTORISEES } },
+    select: { action: true, performedAt: true },
+  },
   _count: { select: { creneaux: { where: { status: "prevu" } } } },
 } satisfies Prisma.ReservationInclude;
 

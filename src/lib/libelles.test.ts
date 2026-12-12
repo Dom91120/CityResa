@@ -19,6 +19,7 @@ import {
   montant,
   montantAuCentime,
   montantOuGratuit,
+  nomFiltre,
   plage,
   plageHoraire,
   pluriel,
@@ -228,5 +229,19 @@ describe("espaceEtSite", () => {
     expect(espaceEtSite({ name: "Salle Gabriel Péri", site: { name: "Salle Gabriel Péri" } })).toBe(
       "Salle Gabriel Péri",
     );
+  });
+});
+
+describe("nomFiltre", () => {
+  it("retire « Tous les » et « Toutes les »", () => {
+    expect(nomFiltre("Tous les sites")).toBe("Sites");
+    expect(nomFiltre("Toutes les cautions")).toBe("Cautions");
+  });
+  it("retire aussi « Toutes » sans article", () => {
+    expect(nomFiltre("Toutes périodes")).toBe("Périodes");
+  });
+  it("laisse un libellé qui ne commence pas par « Tous »", () => {
+    expect(nomFiltre("Actifs et inactifs")).toBe("Actifs et inactifs");
+    expect(nomFiltre("Tous")).toBe("Tous");
   });
 });

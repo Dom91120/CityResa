@@ -15,7 +15,7 @@ Ce chapitre explique comment décrire les lieux de la Ville (sites), ce qui s'y 
 **Ce que l'on voit**
 
 - En haut, le nombre de sites (13) et le bouton **Nouveau site**.
-- Une zone de recherche (nom, adresse, ville) et un filtre **Tous les états** (actifs ou inactifs).
+- Une zone de recherche (nom, adresse, ville) et un filtre **États** (actifs ou inactifs).
 - Pour chaque site : sa photo principale, son nom et son adresse courte (utilisée dans les liens du portail), l'adresse postale, le nombre d'espaces (l'Espace Maison Blanche en compte 4), l'état **Actif**, puis deux icônes : l'œil pour ouvrir la fiche, le crayon pour la modifier.
 - Les colonnes marquées de flèches se trient d'un clic sur leur titre.
 
@@ -72,7 +72,7 @@ Ce chapitre explique comment décrire les lieux de la Ville (sites), ce qui s'y 
 **Ce que l'on voit**
 
 - Les onglets **Tous**, **Actifs**, **En travaux** et **Inactifs**, chacun avec son compteur.
-- Une recherche (nom, site, nature) et trois filtres : **Tous les sites**, **Toutes les natures** et **Salles et sports** (le secteur : Salles ou Sports).
+- Une recherche (nom, site, nature) et trois filtres : **Sites**, **Natures** et **Salles et sports** (le secteur : Salles ou Sports).
 - En haut à droite, **Planning** (ouvre le planning de tous les espaces) et **Nouvel espace**.
 - Pour chaque espace :
   - la pastille de couleur (celle du planning), le nom et, dessous, le tarif « à partir de » (par exemple « À partir de 12 €/h ») ou **Sur demande** si aucun tarif n'est saisi ;
@@ -313,7 +313,7 @@ Le formulaire compte trois parties.
 
 **Ce que l'on voit**
 
-- La recherche (nom, catégorie), le filtre **Toutes les catégories** et le filtre d'état (**Actifs et inactifs** par défaut, ou Actifs, Inactifs, Avec unités hors service, Contrôle en retard).
+- La recherche (nom, catégorie), le filtre **Catégories** et le filtre d'état (**Actifs et inactifs** par défaut, ou Actifs, Inactifs, Avec unités hors service, Contrôle en retard).
 - Pour chaque article : nom et description, **Catégorie** (avec, en dessous, le site ou l'espace auquel l'article est rattaché, s'il l'est), **Stock** (avec, le cas échéant, le nombre d'unités hors service en rouge et la mention « contrôle en retard »), **Mobilisé (pic)**, **Disponible** (pastille rouge à 0, jaune si faible) et **Tarification** (« 3 € par unité », « 30 € par unité et par jour », « Gratuit »…).
 - L'œil ouvre la fiche, le crayon la modification ; le bouton **Nouveau matériel** crée un article et le bouton **Planning** ouvre le planning du matériel (voir 4.16).
 

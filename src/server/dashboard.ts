@@ -4,6 +4,7 @@
  */
 import { STATUTS_FERMES, STATUTS_OCCUPANTS } from "@/lib/constantes";
 import { type Horaires, lireHoraires } from "@/lib/creneaux";
+import { ACTIONS_ETAT_HISTORISEES } from "@/lib/etat-dossier";
 import { minutesDe, parisParts } from "@/lib/paris-time";
 import { prisma } from "@/server/db";
 import type { CurrentUser } from "@/server/guards";
@@ -201,6 +202,11 @@ export async function aTraiterPour(user: CurrentUser, limite = 8) {
       espace: { select: { name: true, shortName: true, color: true } },
       organisation: { select: { name: true, type: true } },
       user: { select: { firstName: true, lastName: true } },
+      // Depuis quand le complément est demandé (date sous la pastille du tableau de bord).
+      histories: {
+        where: { action: { in: ACTIONS_ETAT_HISTORISEES } },
+        select: { action: true, performedAt: true },
+      },
       _count: { select: { creneaux: true } },
     },
     orderBy: { createdAt: "asc" },

@@ -207,7 +207,7 @@ des variantes.
 | --- | --- | --- | --- |
 | 5 | Sophie | Regardez la cloche et le compteur vert de **Réservations**. | Une notification « nouvelle demande » ; le compteur a augmenté d'un. |
 | 6 | Sophie | **Réservations** › onglet **À traiter** › **Répondre** sur le dossier de Martine (ch. 2.5). | Carte « Une décision est attendue » ; à droite, Événement, Demandeur (profil tarifaire), Matériel « À sortir », Montants. |
-| 7 | Sophie | **J'ai besoin d'informations** : demandez l'attestation d'assurance. | Statut **Complément demandé**. Le message est dans le fil de discussion. |
+| 7 | Sophie | **J'ai besoin d'informations** : demandez l'attestation d'assurance. | Statut **Complément demandé** (pastille « Compl. demandé »). Le message est dans le fil de discussion. |
 | 8 | Martine | Ouvrez le dossier : lisez le message, répondez dans **Messages**, déposez un fichier dans **Documents** (nature : attestation d'assurance). | Côté usager, la phrase devient « La collectivité vous a demandé des précisions… ». |
 | 9 | Sophie | **Messages** (ch. 5.6), puis rouvrez le dossier. | La conversation est « à répondre » ; la pièce est dans la section Documents. |
 | 10 | Sophie | Dans le fil, écrivez une **note interne**. | Elle porte la pastille « Note interne ». Vérifiez côté Martine : elle ne la voit pas. |
@@ -582,7 +582,7 @@ plus, ce qui fait découvrir l'administration des comptes.
 | 3 | Communication (suivi) | Connectez-vous ; parcourez Réservations, Planning, Messages. | Toutes les salles, aucun gymnase ; tout en lecture. |
 | 4 | Communication (suivi) | Dans **Réservations** et dans le **Planning**, filtrez sur les événements des associations, puis enregistrez une vue du planning (**Mes vues**, ch. 3.5). | La vue se retrouve d'un clic. Il n'existe pas de filtre « événement ouvert au public ». |
 | 5 | Communication (suppléance) | Connectez-vous ; traitez une demande « À traiter » d'un particulier ou d'une entreprise sur une salle (approuver ou demander des informations). | Mêmes boutons que Sophie sur les réservations ; pas de suppression ; **Subventions** en lecture ; pas de **Mon équipe**. |
-| 6 | Sophie | Sur un dossier, section Événement, **Agent assigné** : choisissez le compte de suppléance (ch. 2.10). | Notification « Dossier assigné » pour ce compte ; le filtre **Tous les agents** de la liste retrouve ses dossiers. |
+| 6 | Sophie | Sur un dossier, section Événement, **Agent assigné** : choisissez le compte de suppléance (ch. 2.10). | Notification « Dossier assigné » pour ce compte ; le filtre **Agents** de la liste retrouve ses dossiers. |
 | 7 | Sophie | **Mon équipe** › icône de porte du compte de suppléance : rattachez-le à deux salles seulement, rôle « Gestionnaire ». | Reconnectez-vous avec ce compte : il ne voit plus que ces deux salles. |
 | 8 | Administrateur | **Rôles & permissions** › **Nouveau rôle** « communication » : lecture partout, écriture sur Messages (ch. 9.14). Attribuez-le au compte de suivi. | Le compte peut répondre aux usagers sans décider. |
 

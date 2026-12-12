@@ -8,7 +8,9 @@ import { Th } from "@/components/liste";
 import { Frise, PastilleEspace, StatutResa, TypeOrganisation } from "@/components/macros";
 import { cautionAttendue } from "@/lib/caution";
 import type { ReservationStatus } from "@/lib/constantes";
+import { type DossierDate, etatDate, etatDepuis } from "@/lib/etat-dossier";
 import {
+  dateCourte,
   dateMoyenne,
   depuis,
   espaceEtSite,
@@ -28,18 +30,46 @@ export function libelleBouton(status: string): string {
   return "Voir";
 }
 
+/** Le bouton d'un dossier dit par sa couleur ce que celui-ci attend de l'agent. */
+function classeBouton(status: string): string {
+  const libelle = libelleBouton(status);
+  if (libelle === "Répondre") return "btn-primary";
+  return libelle === "Suivre" ? "btn-soft" : "btn-voir";
+}
+
 /** La pastille d'une caution pas encore reçue sur un dossier confirmé. */
 function PastilleCaution({ r }: { r: ReservationListe }) {
-  return cautionAttendue(r) ? (
-    <span className="chip chip-amber">
-      <Icone nom="shield" taille={12} /> Caution à encaisser
-    </span>
-  ) : null;
+  return cautionAttendue(r) ? <span className="chip chip-amber">Caution à encaisser</span> : null;
+}
+
+/**
+ * Sous la pastille de statut du tableau, depuis quand le dossier est dans cet état : la date
+ * seule, la pastille dit déjà lequel.
+ */
+export function DateEtat({ r }: { r: DossierDate }) {
+  const etat = etatDate(r);
+  return etat ? <small className="text-faint text-nowrap">{depuis(etat.date)}</small> : null;
+}
+
+/** La référence d'un dossier : son numéro (en gras), puis la date de réception de la demande. */
+export function NumeroEtDate({ r }: { r: { numero: string; createdAt: Date } }) {
+  return (
+    <>
+      <span className="fw-semibold" title="Numéro du dossier">
+        {r.numero}
+      </span>
+      <span className="fw-normal" title="Date de réception de la demande">
+        {" · "}
+        {dateCourte(r.createdAt)}
+      </span>
+    </>
+  );
 }
 
 export function CarteResa({ r }: { r: ReservationListe }) {
   const libelle = libelleBouton(r.status);
   const nb = r._count.creneaux;
+  const etat = etatDepuis(r);
   const quoi = [r.nature?.label, r.participants ? pluriel(r.participants, "participant") : null]
     .filter(Boolean)
     .join(" · ");
@@ -63,7 +93,9 @@ export function CarteResa({ r }: { r: ReservationListe }) {
         </a>
         <StatutResa status={r.status} />
         <PastilleCaution r={r} />
-        <span className="numero">{r.numero}</span>
+        <span className="numero">
+          <NumeroEtDate r={r} />
+        </span>
       </div>
       <div className="meta meta--serree">
         <span className="d-flex align-items-center gap-2">
@@ -90,11 +122,13 @@ export function CarteResa({ r }: { r: ReservationListe }) {
       </div>
       <div className="droite">
         <Frise status={r.status} dossier={r} />
-        <div className="d-flex align-items-center gap-2">
-          <span className="text-faint small">reçue {depuis(r.createdAt)}</span>
+        {/* Texte et bouton sur la même ligne de base : centrés, un quart de pixel les sépare et se voit. */}
+        <div className="d-flex align-items-baseline gap-2">
+          {/* Depuis quand le dossier est dans son état (la réception se lit à côté du numéro). */}
+          {etat ? <span className="text-faint small">{etat}</span> : null}
           <a
             href={`/reservations/${r.id}`}
-            className={`btn btn-sm ${libelle === "Répondre" ? "btn-primary" : "btn-outline-secondary"}`}
+            className={`btn btn-sm btn-dossier ${classeBouton(r.status)}`}
           >
             {libelle}
           </a>
@@ -115,7 +149,7 @@ export function TableResa({
 }) {
   return (
     <div className="table-responsive">
-      <table className="table table-hover table-compacte">
+      <table className="table table-hover table-compacte table-resas">
         <thead>
           <tr>
             <Th col="numero" label="Dossier" pathname={pathname} search={search} />
@@ -138,7 +172,7 @@ export function TableResa({
           {rows.map((r) => (
             <tr key={r.id}>
               <td>
-                <span className="cell2" style={{ maxWidth: 220 }}>
+                <span className="cell2">
                   <a
                     href={`/reservations/${r.id}`}
                     className="fw-medium"
@@ -147,21 +181,22 @@ export function TableResa({
                   >
                     {r.title}
                   </a>
-                  <small>{r.numero}</small>
-                  <small>reçue {depuis(r.createdAt)}</small>
+                  <small>
+                    <NumeroEtDate r={r} />
+                  </small>
                 </span>
               </td>
               <td>
                 <span className="d-flex align-items-center gap-2">
                   <PastilleEspace couleur={r.espace.color} />
-                  <span className="cell2" style={{ maxWidth: 170 }}>
+                  <span className="cell2">
                     <span title={r.espace.name}>{nomCourt(r.espace)}</span>
                     <small title={r.espace.site.name}>{r.espace.site.name}</small>
                   </span>
                 </span>
               </td>
               <td>
-                <span className="cell2" style={{ maxWidth: 180 }}>
+                <span className="cell2">
                   <span title={demandeurDe(r) || undefined}>{demandeurDe(r) || "—"}</span>
                   <small>
                     <TypeOrganisation type={r.organisation?.type ?? null} />
@@ -178,6 +213,7 @@ export function TableResa({
               <td>
                 <span className="d-flex flex-column align-items-start gap-1">
                   <StatutResa status={r.status} />
+                  <DateEtat r={r} />
                   <PastilleCaution r={r} />
                 </span>
               </td>
@@ -192,7 +228,10 @@ export function TableResa({
                 {montantOuGratuit(r.gratuit ? 0 : r.montantTtc)}
               </td>
               <td className="actions">
-                <a href={`/reservations/${r.id}`} className="btn btn-sm btn-outline-secondary">
+                <a
+                  href={`/reservations/${r.id}`}
+                  className={`btn btn-sm btn-dossier ${classeBouton(r.status)}`}
+                >
                   {libelleBouton(r.status)}
                 </a>
               </td>

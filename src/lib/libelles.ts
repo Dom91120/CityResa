@@ -281,3 +281,12 @@ export function libelleAction(action: string): string {
     .join(" ");
   return texte.charAt(0).toUpperCase() + texte.slice(1);
 }
+
+/**
+ * Le nom d'un filtre au repos : « Tous les sites » devient « Sites », « Toutes périodes » « Périodes ».
+ * Un libellé qui ne commence pas par « Tous » (« Actifs et inactifs ») reste tel quel.
+ */
+export function nomFiltre(tous: string): string {
+  const reste = /^Tou(?:s|tes)(?: les)? (.+)$/.exec(tous)?.[1];
+  return reste ? reste.charAt(0).toUpperCase() + reste.slice(1) : tous;
+}

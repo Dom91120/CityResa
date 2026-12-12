@@ -477,6 +477,9 @@ textarea.form-control { min-height: 90px; }
 .list-toolbar.list-toolbar--etagee > .list-search { flex: 0 1 360px; width: auto; max-width: 360px; }
 .list-toolbar.list-toolbar--etagee > form.d-flex { flex: 1 1 100%; }
 .list-toolbar.list-toolbar--etagee > form.d-flex > .filtre-select { flex: 1 1 190px; }
+/* Les filtres d'une liste sont nombreux (huit sur les réservations) : resserrés, ils tiennent sur une ligne en plein écran. */
+.liste-entete > .list-toolbar > form.d-flex { gap: 6px !important; }
+.liste-entete > .list-toolbar > form.d-flex .dropdown > .btn { padding-inline: 10px; gap: 5px; }
 .seg-tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--line); color: var(--body); font-size: 0.8rem; font-weight: 500; background: var(--surface); }
 .seg-tab:hover { border-color: var(--sub); color: var(--strong); }
 .seg-tab.active { border-color: var(--strong); color: var(--strong); font-weight: 600; }
@@ -525,6 +528,23 @@ textarea.form-control { min-height: 90px; }
 /* Tableau compact (liste des réservations) : marges réduites et espacement serré. */
 .table-compacte > :not(caption) > * > * { padding: 8px 10px; }
 .table-compacte td { letter-spacing: -0.02em; }
+/* Liste des réservations : le tableau tient dans la page. Dates, statut, agent, montant et bouton
+   ont leur largeur ; dossier, espace et demandeur se partagent le reste et s'abrègent. */
+.table-resas { table-layout: fixed; width: 100%; min-width: 980px; }
+.table-resas > :not(caption) > * > * { padding: 7px 6px; overflow: hidden; text-overflow: ellipsis; }
+.table-resas > :not(caption) > * > :first-child { padding-left: 12px; }
+.table-resas > :not(caption) > * > :last-child { padding-right: 12px; }
+.table-resas th:nth-child(4) { width: 124px; }
+.table-resas th:nth-child(5) { width: 138px; }
+.table-resas th:nth-child(6) { width: 102px; }
+.table-resas th:nth-child(7) { width: 84px; }
+.table-resas th:nth-child(8) { width: 94px; }
+.table-resas .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Le bouton d'un dossier (cartes et tableau) : petit, et coloré selon ce que le dossier attend de l'agent (vert plein
+   pour répondre, vert pâle pour suivre, simple lien gris pour voir). */
+.btn.btn-dossier { display: inline-flex; align-items: center; justify-content: center; width: 76px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 500; box-shadow: none; }
+.btn.btn-dossier.btn-voir { color: var(--muted); border: 0; }
+.btn.btn-dossier.btn-voir:hover { color: var(--strong); background: var(--inset); }
 /* Personnes de service : Sites, Calendrier et État sont des pastilles, centrées sous leur en-tête. */
 .table-personnes > :not(caption) > * > :nth-child(n+5) { text-align: center; }
 /* Propositions d'affectation : « 3 indisponibles ⓘ », le détail (personne et motif) en infobulle. */
@@ -599,7 +619,7 @@ textarea.form-control { min-height: 90px; }
 .resa-carte--agent .lien-photo { grid-area: photo; align-self: center; }
 .resa-carte--agent .tete { grid-area: tete; align-self: end; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .resa-carte--agent .tete .titre { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.resa-carte--agent .tete .numero { margin-left: auto; padding-left: 8px; color: var(--faint); font-size: 0.8rem; font-weight: 600; }
+.resa-carte--agent .tete .numero { margin-left: auto; padding-left: 8px; color: var(--faint); font-size: 0.8rem; }
 .resa-carte--agent .chip, .resa-carte--agent .numero { flex-shrink: 0; white-space: nowrap; }
 .resa-carte--agent .meta { grid-area: meta; align-self: start; margin-top: 0; min-width: 0; }
 .resa-carte--agent .droite { grid-area: droite; align-self: start; }
@@ -815,7 +835,8 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 }
 .planning-barre form .btn { min-height: 30.3px; }
 .planning-barre .filtre-libelle { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.planning-barre .btn.filtre-actif { color: var(--primary-text); background: var(--primary-soft); border-color: transparent; }
+/* Un filtre actif (une valeur à la place de son nom) se teinte en vert doux, bouton comme liste. */
+.btn.filtre-actif, .btn.filtre-actif:hover, .filtre-select.filtre-actif { color: var(--primary-text); background-color: var(--primary-soft); border-color: transparent; }
 /* Bascule à positions accolées (Semaine | Jour) : la position active en vert doux. */
 .bascule > .btn { white-space: nowrap; }
 .planning-barre .bascule > .btn { min-height: 32.8px; }

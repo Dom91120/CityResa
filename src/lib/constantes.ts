@@ -128,10 +128,14 @@ export type ReservationStatus =
   | "annulee"
   | "archivee";
 
-/** Libellé, teinte de la pastille et description de chaque statut d'une demande. */
+/**
+ * Libellé, teinte de la pastille et description de chaque statut d'une demande. `court` : le
+ * libellé abrégé que porte la pastille (le libellé entier reste celui des filtres, de l'historique
+ * et des courriels).
+ */
 export const RESERVATION_STATUS: Record<
   ReservationStatus,
-  { label: string; teinte: string; aide: string; actif: boolean }
+  { label: string; court?: string; teinte: string; aide: string; actif: boolean }
 > = {
   a_traiter: {
     label: "À traiter",
@@ -141,6 +145,7 @@ export const RESERVATION_STATUS: Record<
   },
   en_traitement: {
     label: "Complément demandé",
+    court: "Compl. demandé",
     teinte: "sky",
     aide: "Des informations ont été demandées à l'usager.",
     actif: true,
@@ -184,12 +189,13 @@ export const RESERVATION_STATUS: Record<
 export function statutUsager(
   status: ReservationStatus,
   signature: boolean,
-): { label: string; aide: string } {
+): { label: string; court?: string; aide: string } {
   if (status === "a_traiter")
     return { label: "À l'étude", aide: "Demande reçue : la collectivité l'étudie." };
   if (status === "en_traitement")
     return {
       label: "Complément à fournir",
+      court: "Compl. à fournir",
       aide: "La collectivité vous a demandé des précisions : répondez dans le fil de discussion.",
     };
   if (status === "acceptee" && signature)
@@ -206,7 +212,7 @@ export function statutUsager(
 export function statutAgent(
   status: ReservationStatus,
   signature: boolean,
-): { label: string; teinte: string; aide: string; actif: boolean } {
+): { label: string; court?: string; teinte: string; aide: string; actif: boolean } {
   if (status === "acceptee" && signature)
     return {
       ...RESERVATION_STATUS.acceptee,

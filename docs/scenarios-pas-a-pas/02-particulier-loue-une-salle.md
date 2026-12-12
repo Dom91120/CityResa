@@ -101,7 +101,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 12. Dans la carte de décision, cliquez sur le lien **J'ai besoin d'informations**. Dans
     **Message à l'usager**, demandez l'attestation d'assurance, puis cliquez sur **Envoyer**.
 
-    ✔ **Résultat attendu** : le statut passe à **Complément demandé**. Le message figure dans le
+    ✔ **Résultat attendu** : le statut passe à **Complément demandé** (la pastille l'écrit « Compl. demandé »). Le message figure dans le
     **Fil de discussion**.
 
 > **Vous êtes** Martine Dupont, usager (particulier de la commune). Fenêtre de navigation
@@ -236,7 +236,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     ✔ **Résultat attendu** : le créneau est sur la grille, sur la ligne de la Salle Gabriel
     Péri.
 
-33. Ouvrez le filtre **Tous les espaces**, cochez la seule **Salle Gabriel Péri**, puis cliquez
+33. Ouvrez le filtre **Espaces**, cochez la seule **Salle Gabriel Péri**, puis cliquez
     sur le bouton **Feuille de salle** qui apparaît.
 
     ✔ **Résultat attendu** : la feuille de salle s'ouvre en aperçu PDF.

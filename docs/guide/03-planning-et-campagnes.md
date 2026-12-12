@@ -17,7 +17,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 - Sous le titre : la période affichée, le nombre d'espaces et de créneaux réservés, et le rappel, à la ligne, « Cliquez sur une case pour réserver ».
 - La barre d'outils : **Mes vues**, **Semaine type**, **Présences**, **Imprimer, exporter**, **Bloquer un créneau** et **Nouvelle réservation**.
 - Les onglets **Semaine**, **Mois**, **Jour** et **Liste**, la période en cours, encadrée de deux flèches pour passer à la période précédente ou suivante, avec dans le même cadre l'icône d'agenda qui ouvre un calendrier pour aller à une date, puis l'icône du calendrier fléché pour revenir à aujourd'hui.
-- Les filtres, à droite : **Tous les sites** et **Tous les espaces** (deux boutons qui ouvrent des cases à cocher : vous pouvez retenir plusieurs sites et plusieurs espaces ; rien de coché = tous), **Filtrer les créneaux** (le bouton à l'entonnoir) et **Affichage** (le bouton à la palette : couleur des créneaux et regroupement des espaces). Sur un écran assez large, vues, période et filtres tiennent sur une seule ligne.
+- Les filtres, à droite : **Sites** et **Espaces** (deux boutons qui ouvrent des cases à cocher : vous pouvez retenir plusieurs sites et plusieurs espaces ; rien de coché = tous ; un filtre actif se teinte en vert pâle et affiche son choix), **Filtrer les créneaux** (le bouton à l'entonnoir) et **Affichage** (le bouton à la palette : couleur des créneaux et regroupement des espaces). Sur un écran assez large, vues, période et filtres tiennent sur une seule ligne.
 - La grille : chaque espace avec sa photo et son site, puis les sept jours. Chaque réservation est une étiquette avec son titre et ses horaires, bordée à gauche de la couleur de l'espace. Le samedi et le dimanche sont grisés.
 
 **Comment faire**
@@ -224,7 +224,7 @@ Quand un seul espace est affiché, un bouton **Feuille de salle** apparaît à c
 
 - En tête : le nombre de séries, de dossiers et d'espaces.
 - Le bouton **Planning daté** (retour au planning) et le bouton **PDF**, en deux parties : à gauche, il génère le PDF au format affiché (« PDF A4 ») ; à droite, la flèche ouvre le choix **Format A4** ou **Format A3**, qui change le format sans rien générer. Le dernier format choisi est retenu sur votre poste.
-- Les filtres : la saison (la saison active est indiquée), **Tous les sites** et **Tous les espaces** (plusieurs choix possibles, par cases à cocher, comme sur le planning).
+- Les filtres : la saison (la saison active est indiquée), **Sites** et **Espaces** (plusieurs choix possibles, par cases à cocher, comme sur le planning).
 - La grille : un espace par ligne, un jour par colonne. Chaque étiquette indique les horaires, le titre de l'activité, l'usager et le nombre de séances.
 
 **Comment faire**
