@@ -40,44 +40,53 @@ function PastilleCaution({ r }: { r: ReservationListe }) {
 export function CarteResa({ r }: { r: ReservationListe }) {
   const libelle = libelleBouton(r.status);
   const nb = r._count.creneaux;
+  const quoi = [r.nature?.label, r.participants ? pluriel(r.participants, "participant") : null]
+    .filter(Boolean)
+    .join(" · ");
   return (
-    <div className="resa-carte">
-      <a href={`/reservations/${r.id}`} aria-label={`Réservation ${r.numero}`}>
+    <div className="resa-carte resa-carte--agent">
+      <a
+        href={`/reservations/${r.id}`}
+        className="lien-photo"
+        aria-label={`Réservation ${r.numero}`}
+      >
         <Vignette
           photo={r.espace.documents[0] ?? null}
           alt={r.espace.name}
           icone={r.espace.nature?.icon ?? "door-open"}
         />
       </a>
-      <div style={{ minWidth: 0 }}>
-        <div className="d-flex align-items-center gap-2 flex-wrap">
-          <a href={`/reservations/${r.id}`} className="titre">
-            {r.title}
-          </a>
-          <StatutResa status={r.status} />
-          <PastilleCaution r={r} />
-          <span className="text-faint small">{r.numero}</span>
-        </div>
-        <div className="meta">
+      {/* Titre, pastilles et numéro sur une seule ligne, sur toute la largeur de la carte. */}
+      <div className="tete">
+        <a href={`/reservations/${r.id}`} className="titre" title={r.title}>
+          {r.title}
+        </a>
+        <StatutResa status={r.status} />
+        <PastilleCaution r={r} />
+        <span className="numero">{r.numero}</span>
+      </div>
+      <div className="meta meta--serree">
+        <span className="d-flex align-items-center gap-2">
+          <PastilleEspace couleur={r.espace.color} />
+          {espaceEtSite(r.espace)}
+        </span>
+        <span className="d-flex align-items-center gap-2">
+          <Icone nom="users" taille={13} />
+          <span className="text-truncate">{demandeurDe(r) || "Demandeur inconnu"}</span>
+          <TypeOrganisation type={r.organisation?.type ?? null} />
+        </span>
+        {/* Le « quoi » sur sa ligne : la pastille du type clôt celle du demandeur. */}
+        {quoi ? (
           <span className="d-flex align-items-center gap-2">
-            <PastilleEspace couleur={r.espace.color} />
-            {espaceEtSite(r.espace)}
+            <Icone nom="tag" taille={13} />
+            {quoi}
           </span>
-          <span className="d-flex align-items-center gap-2 flex-wrap">
-            <Icone nom="users" taille={13} />
-            {demandeurDe(r) || "Demandeur inconnu"}
-            <TypeOrganisation type={r.organisation?.type ?? null} />
-            {r.nature ? <span className="text-faint">· {r.nature.label}</span> : null}
-            {r.participants ? (
-              <span className="text-faint">· {pluriel(r.participants, "participant")}</span>
-            ) : null}
-          </span>
-          <span className="d-flex align-items-center gap-2">
-            <Icone nom="calendar-days" taille={13} />
-            {plage(r.startAt, r.endAt)}
-            {nb > 1 ? <span className="chip chip-slate">{nb} créneaux</span> : null}
-          </span>
-        </div>
+        ) : null}
+        <span className="d-flex align-items-center gap-2">
+          <Icone nom="calendar-days" taille={13} />
+          {plage(r.startAt, r.endAt)}
+          {nb > 1 ? <span className="chip chip-slate">{nb} créneaux</span> : null}
+        </span>
       </div>
       <div className="droite">
         <Frise status={r.status} dossier={r} />

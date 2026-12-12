@@ -589,7 +589,21 @@ textarea.form-control { min-height: 90px; }
 .resa-carte .vignette { width: 170px; height: 112px; border-radius: 12px; }
 .resa-carte .titre { font-weight: 600; color: var(--strong); font-size: 0.95rem; }
 .resa-carte .meta { color: var(--muted); font-size: 0.8rem; display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+/* Liste des agents : quatre lignes d'informations, serrées pour tenir dans la hauteur de la photo. */
+.resa-carte .meta--serree { gap: 0; line-height: 1.35; margin-top: 4px; }
+.resa-carte .meta--serree .chip { padding-block: 1px; }
 .resa-carte .droite { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 190px; }
+/* Carte de la liste des agents : le titre, ses pastilles et le numéro tiennent sur une ligne qui
+   court sur toute la largeur ; en dessous, les informations à gauche, la frise à droite. */
+.resa-carte--agent { grid-template-columns: 170px minmax(0, 1fr) auto; grid-template-areas: "photo tete tete" "photo meta droite"; row-gap: 6px; }
+.resa-carte--agent .lien-photo { grid-area: photo; align-self: center; }
+.resa-carte--agent .tete { grid-area: tete; align-self: end; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.resa-carte--agent .tete .titre { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.resa-carte--agent .tete .numero { margin-left: auto; padding-left: 8px; color: var(--faint); font-size: 0.8rem; font-weight: 600; }
+.resa-carte--agent .chip, .resa-carte--agent .numero { flex-shrink: 0; white-space: nowrap; }
+.resa-carte--agent .meta { grid-area: meta; align-self: start; margin-top: 0; min-width: 0; }
+.resa-carte--agent .droite { grid-area: droite; align-self: start; }
+@media (max-width: 767px) { .resa-carte--agent { grid-template-areas: "photo" "tete" "meta" "droite"; } .resa-carte--agent .tete { flex-wrap: wrap; } .resa-carte--agent .tete .titre { white-space: normal; } }
 @media (max-width: 767px) { .resa-carte { grid-template-columns: 1fr; } .resa-carte .vignette { width: 100%; height: 140px; } .resa-carte .droite { align-items: flex-start; } }
 
 /* Frise d'avancement */
