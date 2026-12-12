@@ -2,9 +2,9 @@ import { headers } from "next/headers";
 import { cheminInterne } from "@/lib/url";
 
 /**
- * L'adresse où ramène la flèche de retour d'une fiche : la page d'où l'on vient (planning, semaine
- * type, planning de service…) si le middleware l'a retenue (`x-retour`, voir `retourMemorise`),
- * sinon la liste par défaut.
+ * L'adresse où ramène un lien de retour : l'écran précédent, tel qu'on l'a laissé (filtres, tri,
+ * page), quand le middleware le connaît (`x-retour`, voir `lib/parcours.ts`) ; sinon la destination
+ * par défaut (la liste d'une fiche, la fiche d'un formulaire).
  */
 export async function retourFiche(defaut: string): Promise<string> {
   const brut = (await headers()).get("x-retour");

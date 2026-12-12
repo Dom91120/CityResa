@@ -30,6 +30,7 @@ import { prisma } from "@/server/db";
 import { getCurrentUser } from "@/server/guards";
 import { contexteUsager } from "@/server/page";
 import { piecesBloquantesDe } from "@/server/pieces";
+import { retourFiche as ecranPrecedent } from "@/server/retour";
 
 export const metadata = { title: "Demander une réservation - CityRésa" };
 
@@ -88,6 +89,7 @@ export default async function ReserverPage({
   const photo = photoPrincipale(espace);
   const docs = documentsPublics(espace);
   const retourFiche = `/portail/espaces/${espace.slug}`;
+  const precedent = await ecranPrecedent(retourFiche);
   // Créneau refusé car occupé : les alternatives libres (même espace, autre horaire ou jour ; espace équivalent).
   const debutDemande = parisDateTimeToInstant(v("date"), v("heure_debut"));
   const finDemande = parisDateTimeToInstant(v("date"), v("heure_fin"));
@@ -192,8 +194,9 @@ export default async function ReserverPage({
   return (
     <>
       <p className="mb-3">
-        <a href={retourFiche} className="text-muted small">
-          <Icone nom="arrow-left" taille={14} /> Retour à la fiche de l'espace
+        <a href={precedent} className="text-muted small">
+          <Icone nom="arrow-left" taille={14} />{" "}
+          {precedent.split(/[?#]/)[0] === retourFiche ? "Retour à la fiche de l'espace" : "Retour"}
         </a>
       </p>
       <div className="d-flex align-items-center gap-3 mb-4 flex-wrap">

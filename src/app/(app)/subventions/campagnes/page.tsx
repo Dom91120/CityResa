@@ -14,6 +14,7 @@ import {
   chargerCampagnes,
 } from "@/server/campagnes-subvention";
 import { contexteModule } from "@/server/module";
+import { retourFiche } from "@/server/retour";
 
 export const metadata = { title: "Campagnes de subventions - CityRésa" };
 
@@ -84,7 +85,7 @@ export default async function CampagnesSubventionPage() {
           </p>
         </div>
         <div className="page-actions">
-          <a href="/subventions" className="btn btn-outline-secondary btn-sm">
+          <a href={await retourFiche("/subventions")} className="btn btn-outline-secondary btn-sm">
             <Icone nom="arrow-left" taille={14} /> Dossiers
           </a>
           {decide ? (

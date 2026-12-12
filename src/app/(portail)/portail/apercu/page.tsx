@@ -3,6 +3,7 @@ import { Icone } from "@/components/icones";
 import { sourceApercu } from "@/lib/apercu-pdf";
 import { cheminInterne } from "@/lib/url";
 import { param } from "@/server/paging";
+import { retourFiche } from "@/server/retour";
 
 export const metadata = { title: "Aperçu - CityRésa" };
 
@@ -20,12 +21,13 @@ export default async function ApercuPortailPage({
   const src = sourceApercu(param(params, "src"));
   if (!src) notFound();
   const titre = (param(params, "titre") ?? "").trim().slice(0, 120) || "Aperçu du document";
-  const retour = cheminInterne(param(params, "retour"));
+  // L'écran précédent ; à défaut, l'adresse reçue en paramètre.
+  const retour = await retourFiche(cheminInterne(param(params, "retour")) ?? "");
   return (
     <>
       <div className="page-header">
         <div style={{ minWidth: 0 }}>
-          {retour?.startsWith("/portail") ? (
+          {retour.startsWith("/portail") ? (
             <a href={retour} className="text-muted small text-decoration-none">
               <Icone nom="arrow-left" taille={14} /> Retour
             </a>

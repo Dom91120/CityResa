@@ -6,6 +6,7 @@ import { dispenseDeCaution } from "@/lib/acompte";
 import { JOURS_ISO, TARIF_UNITES } from "@/lib/constantes";
 import { lireHoraires } from "@/lib/creneaux";
 import { duree, montant } from "@/lib/libelles";
+import { nomRetour } from "@/lib/navigation";
 import { ENTRE_HEURES } from "@/lib/paris-time";
 import { aPartirDe } from "@/lib/tarification";
 import {
@@ -24,6 +25,7 @@ import { CalendrierDispo } from "@/modules/portail/vues";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { getCurrentUser } from "@/server/guards";
+import { retourFiche } from "@/server/retour";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const e = await espacePublic((await params).slug);
@@ -96,11 +98,14 @@ export default async function FicheEspacePage({
       ? `https://www.openstreetmap.org/?mlat=${site.lat}&mlon=${site.lng}#map=17/${site.lat}/${site.lng}`
       : null;
 
+  const precedent = await retourFiche("/portail");
+
   return (
     <>
       <p className="mb-3">
-        <a href="/portail" className="text-muted small">
-          <Icone nom="arrow-left" taille={14} /> Tous les espaces
+        <a href={precedent} className="text-muted small">
+          <Icone nom="arrow-left" taille={14} />{" "}
+          {/^\/portail\/?([?#]|$)/.test(precedent) ? "Tous les espaces" : nomRetour(precedent)}
         </a>
       </p>
       <div className="fiche-espace">

@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { nomRetour } from "@/lib/navigation";
-import {
-  avecRetour,
-  cheminFiche,
-  cheminInterne,
-  emplacementAscii,
-  libelleRetour,
-  retourMemorise,
-} from "@/lib/url";
+import { avecRetour, cheminInterne, emplacementAscii, libelleRetour } from "@/lib/url";
 
 describe("emplacementAscii", () => {
   it("encode les accents et les espaces en UTF-8 sans toucher au reste", () => {
@@ -63,70 +56,10 @@ describe("adresse de retour", () => {
     expect(nomRetour("/planning/semaine-type?saison=2")).toBe("Semaine type");
     expect(nomRetour("/personnel/personnes/4")).toBe("Fiche de la personne");
     expect(nomRetour("/portail/mes-reservations")).toBe("Mes réservations");
-    expect(nomRetour("/usagers/12#documents")).toBe("Retour");
-  });
-});
-
-describe("origine d'une fiche gardée en mémoire", () => {
-  const fiche = "/reservations/12";
-  const planning = "/planning?vue=mois&date=2026-12-01";
-
-  it("ne suit que les fiches d'espace, de dossier et de personne", () => {
-    expect(cheminFiche("/espaces/3")).toBe("/espaces/3");
-    expect(cheminFiche("/reservations/12")).toBe("/reservations/12");
-    expect(cheminFiche("/reservations/12/accepter")).toBeNull();
-    expect(cheminFiche("/reservations/nouvelle")).toBeNull();
-    expect(cheminFiche("/personnel/personnes/4")).toBe("/personnel/personnes/4");
-    expect(cheminFiche("/personnel/personnes")).toBeNull();
-    expect(cheminFiche("/usagers/4")).toBeNull();
-  });
-
-  it("retient l'origine indiquée dans l'adresse", () => {
-    expect(retourMemorise({ fiche, param: planning, cookie: null, referent: "/planning" })).toEqual(
-      { retour: planning, cookie: `${fiche}|${planning}` },
-    );
-    // Déjà retenue : rien à réécrire.
-    expect(
-      retourMemorise({ fiche, param: planning, cookie: `${fiche}|${planning}`, referent: null }),
-    ).toEqual({ retour: planning, cookie: undefined });
-  });
-
-  it("la garde après une action ou un passage par une sous-page", () => {
-    const cookie = `${fiche}|${planning}`;
-    expect(retourMemorise({ fiche, param: null, cookie, referent: fiche })).toEqual({
-      retour: planning,
-    });
-    expect(retourMemorise({ fiche, param: null, cookie, referent: `${fiche}/modifier` })).toEqual({
-      retour: planning,
-    });
-  });
-
-  it("l'oublie quand on arrive d'ailleurs ou sur une autre fiche", () => {
-    const cookie = `${fiche}|${planning}`;
-    const oubli = { retour: null, cookie: null };
-    expect(retourMemorise({ fiche, param: null, cookie, referent: "/reservations" })).toEqual(
-      oubli,
-    );
-    expect(retourMemorise({ fiche, param: null, cookie, referent: "/reservations/123" })).toEqual(
-      oubli,
-    );
-    expect(retourMemorise({ fiche, param: null, cookie, referent: null })).toEqual(oubli);
-    expect(
-      retourMemorise({
-        fiche: "/reservations/13",
-        param: null,
-        cookie,
-        referent: "/reservations/13",
-      }),
-    ).toEqual(oubli);
-  });
-
-  it("écarte une origine externe, dans l'adresse comme dans le cookie", () => {
-    expect(retourMemorise({ fiche, param: "//exemple.fr", cookie: null, referent: fiche })).toEqual(
-      { retour: null },
-    );
-    expect(
-      retourMemorise({ fiche, param: null, cookie: `${fiche}|//exemple.fr`, referent: fiche }),
-    ).toEqual({ retour: null, cookie: null });
+    expect(nomRetour("/usagers/12#documents")).toBe("Usager");
+    expect(nomRetour("/reservations/4?onglet=x")).toBe("Dossier");
+    expect(nomRetour("/")).toBe("Tableau de bord");
+    expect(nomRetour("/recherche?q=Dupont")).toBe("Recherche");
+    expect(nomRetour("/reservations/4/modifier")).toBe("Retour");
   });
 });

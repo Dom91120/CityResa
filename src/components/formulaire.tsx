@@ -1,10 +1,11 @@
 /** Le gabarit de formulaire : en-tête, pied, sections, champs. */
 import { FilRetour } from "@/components/fiche";
 import { Icone } from "@/components/icones";
+import { retourFiche } from "@/server/retour";
 
-export function EnteteForm({
+export async function EnteteForm({
   titre,
-  retour,
+  retour: parDefaut,
   sousTitre,
   libelle = "Enregistrer",
   form = "form-principal",
@@ -18,10 +19,12 @@ export function EnteteForm({
   /** Actions secondaires, placées avant Annuler. */
   actions?: React.ReactNode;
 }) {
+  // Annuler ramène, comme le lien de retour, à l'écran précédent.
+  const retour = await retourFiche(parDefaut);
   return (
     <div className="page-header">
       <div>
-        <FilRetour retour={retour} classes="js-retour" />
+        <FilRetour retour={parDefaut} classes="js-retour" />
         <h1 className="page-title">{titre}</h1>
         {sousTitre ? <p className="page-subtitle">{sousTitre}</p> : null}
       </div>
@@ -38,8 +41,8 @@ export function EnteteForm({
   );
 }
 
-export function PiedForm({
-  retour,
+export async function PiedForm({
+  retour: parDefaut,
   libelle = "Enregistrer",
   supprimer,
   confirmation = "Supprimer cette fiche ?",
@@ -49,6 +52,7 @@ export function PiedForm({
   supprimer?: string | null;
   confirmation?: string;
 }) {
+  const retour = await retourFiche(parDefaut);
   return (
     <div className="form-pied">
       {supprimer ? (

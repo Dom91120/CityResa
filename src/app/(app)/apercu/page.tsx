@@ -5,6 +5,7 @@ import { sourceApercu } from "@/lib/apercu-pdf";
 import { cheminInterne } from "@/lib/url";
 import { contextePage } from "@/server/page";
 import { param } from "@/server/paging";
+import { retourFiche } from "@/server/retour";
 
 export const metadata = { title: "Aperçu - CityRésa" };
 
@@ -23,7 +24,8 @@ export default async function ApercuPage({
   const src = sourceApercu(param(params, "src"));
   if (!src) notFound();
   const titre = (param(params, "titre") ?? "").trim().slice(0, 120) || "Aperçu du document";
-  const retour = cheminInterne(param(params, "retour")) ?? undefined;
+  // L'écran précédent ; à défaut, l'adresse reçue en paramètre.
+  const retour = (await retourFiche(cheminInterne(param(params, "retour")) ?? "")) || undefined;
   return (
     <>
       <Entete

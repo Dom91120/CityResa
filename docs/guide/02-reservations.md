@@ -71,7 +71,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 **Ce que l'on voit**
 
-- **En-tête** : lien de retour et numéro du dossier, titre de l'événement, statut, espace et date ; bouton **Modifier** et menu « ... » (**Convention (PDF)**, **Planning de l'espace**, **Fiche de l'usager**, et pour un administrateur **Supprimer le dossier**).
+- **En-tête** : lien de retour (vers l'écran d'où vous venez : liste filtrée, planning, tableau de bord, fiche d'un usager…) et numéro du dossier, titre de l'événement, statut, espace et date ; bouton **Modifier** et menu « ... » (**Convention (PDF)**, **Planning de l'espace**, **Fiche de l'usager**, et pour un administrateur **Supprimer le dossier**).
 - **Colonne de gauche** : la carte de décision (son titre, la frise d'avancement du dossier, puis un texte et des boutons qui changent selon le statut, voir 2.4) puis le fil de discussion (voir 2.7).
 - **Colonne de droite**, en sections que l'on replie ou déplie d'un clic sur leur titre :
   - **Événement** : date de création et origine (Portail ou Back-office), espace, site, nature, participants, événement public ou non, récurrence, option, heures d'arrivée et de départ (temps de montage et de démontage compris), description, liste des créneaux, agent assigné, notes internes.

@@ -25,6 +25,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
   - le lien **Portail**, qui ouvre le portail des usagers dans un nouvel onglet (présent si le module Portail est activé) ;
   - le lien **Astuces** (voir 8.9) ;
   - la **cloche** des notifications. Un point de couleur apparaît sur la cloche quand vous avez des notifications non lues.
+- **Le lien de retour**, en haut à gauche d'une fiche ou d'un formulaire, au-dessus du titre : une flèche suivie du nom de l'écran où il ramène (« Réservations », « Planning », « Dossier », « Usager »…). Il ramène à **l'écran d'où vous venez**, tel que vous l'avez laissé : une liste retrouve ses filtres, sa recherche, son tri et sa page ; le planning, sa vue et sa semaine. Le bouton **Annuler** d'un formulaire fait de même.
 
 **Comment faire**
 
@@ -32,7 +33,10 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
 2. Pour chercher un dossier, une salle ou un usager, appuyez sur **Ctrl K** (ou cliquez dans **Rechercher partout**), tapez au moins deux caractères puis appuyez sur **Entrée** (voir 8.7).
 3. Pour saisir une demande reçue au guichet ou par téléphone, cliquez sur **+ Nouvelle réservation** dans la barre du haut.
 4. Pour consulter vos dernières notifications, cliquez sur la **cloche** : la liste des plus récentes s'ouvre ; **Tout voir** mène à la page complète (voir 8.6).
-5. Pour passer en thème sombre, cliquez sur votre nom en bas de la barre latérale, puis sur **Thème clair / sombre**.
+5. Pour revenir à l'écran précédent, cliquez sur le lien de retour au-dessus du titre. Exemple : depuis la liste des réservations filtrée sur « À traiter », ouvrez un dossier, puis la fiche de son demandeur ; le lien de retour ramène au dossier, puis du dossier à la liste, toujours filtrée. Après un enregistrement, il ne ramène jamais au formulaire que vous venez de quitter.
+6. Pour passer en thème sombre, cliquez sur votre nom en bas de la barre latérale, puis sur **Thème clair / sombre**.
+
+> **À savoir** — Si vous ouvrez une page directement (favori, lien reçu par courriel, nouvel onglet vide), il n'y a pas d'écran précédent : le lien de retour mène alors à la liste de la rubrique, ou à la fiche pour un formulaire.
 
 > **Astuce** — Sur un écran étroit (tablette, petit portable), la barre latérale se replie. Ouvrez-la avec le bouton menu (trois traits) en haut à gauche.
 

@@ -6,23 +6,32 @@ import {
   generateNonce,
   ORIGINE_CARTE,
 } from "@/lib/csp";
+import { avancer, ecrireParcours, lireParcours, suitLeParcours } from "@/lib/parcours";
 import { originePayfip } from "@/lib/payfip";
-import { cheminFiche, retourMemorise } from "@/lib/url";
 
 /** La page de paiement PayFiP, seule destination extérieure d'un formulaire (voir lib/csp.ts). */
 const ORIGINE_PAYFIP = originePayfip(process.env.PAYFIP_URL);
 
-const COOKIE_RETOUR = "cityresa_retour";
+const COOKIE_PARCOURS = "cityresa_parcours";
 
-/** Le chemin de la page d'où l'on vient, lu dans l'en-tête Referer. */
-function cheminReferent(request: NextRequest): string | null {
+/** L'adresse (chemin et requête) de la page d'où l'on vient : l'en-tête Referer, s'il est du site. */
+function adresseReferent(request: NextRequest): string | null {
   const brut = request.headers.get("referer");
   if (!brut) return null;
   try {
-    return new URL(brut).pathname;
+    const url = new URL(brut);
+    return url.host === request.nextUrl.host ? `${url.pathname}${url.search}` : null;
   } catch {
     return null;
   }
+}
+
+/** Une page demandée par le navigateur (ni image, ni cadre, ni préchargement). */
+function estNavigation(request: NextRequest): boolean {
+  if (request.method !== "GET") return false;
+  const dest = request.headers.get("sec-fetch-dest");
+  if (dest) return dest === "document";
+  return (request.headers.get("accept") ?? "").includes("text/html");
 }
 
 /**
@@ -40,9 +49,9 @@ function cheminReferent(request: NextRequest): string | null {
  * 3. Jeton CSRF : un cookie `cityresa_csrf` est posé à la première visite ; les
  *    formulaires le recopient dans un champ caché, que `server/http.ts` compare.
  *
- * 4. Origine d'une fiche : la page d'où l'on a ouvert une fiche (`?retour=`) est retenue dans un
- *    cookie de session et transmise à la page (`x-retour`), pour que la flèche de retour y ramène
- *    encore après une action sur la fiche. La règle vit dans `lib/url.ts` (`retourMemorise`).
+ * 4. Écran précédent : la suite des écrans parcourus est tenue dans un cookie de session, et
+ *    l'écran précédent (avec ses filtres) est transmis à la page (`x-retour`), pour que tout lien
+ *    de retour y ramène, même après une action. La règle vit dans `lib/parcours.ts` (`avancer`).
  *
  * Le chemin courant est aussi transmis (`x-pathname`, `x-search`) pour le menu, et un
  * identifiant de requête (`x-request-id`) relie journaux et écran.
@@ -64,18 +73,24 @@ export default function proxy(request: NextRequest) {
   headers.set("x-pathname", pathname);
   headers.set("x-search", request.nextUrl.search);
 
-  // L'origine de la fiche affichée ; un `x-retour` venu du client n'est jamais repris.
+  // L'écran précédent de la page affichée ; un `x-retour` venu du client n'est jamais repris.
   headers.delete("x-retour");
-  const fiche = request.method === "GET" ? cheminFiche(pathname) : null;
-  const origine = fiche
-    ? retourMemorise({
-        fiche,
-        param: request.nextUrl.searchParams.get("retour"),
-        cookie: request.cookies.get(COOKIE_RETOUR)?.value,
-        referent: cheminReferent(request),
-      })
-    : null;
-  if (origine?.retour) headers.set("x-retour", encodeURIComponent(origine.retour));
+  const ancien = request.cookies.get(COOKIE_PARCOURS)?.value ?? "";
+  let parcours: string | null = null;
+  if (estNavigation(request)) {
+    if (suitLeParcours(pathname)) {
+      const etape = avancer(
+        lireParcours(ancien),
+        `${pathname}${request.nextUrl.search}`,
+        request.nextUrl.searchParams.get("retour") ?? adresseReferent(request),
+      );
+      if (etape.retour) headers.set("x-retour", encodeURIComponent(etape.retour));
+      parcours = ecrireParcours(etape.parcours);
+    } else if (/^\/(connexion|deconnexion)(\/|$)/.test(pathname)) {
+      // Un autre compte ne reprend pas le parcours du précédent.
+      parcours = "";
+    }
+  }
 
   const nonce = generateNonce();
   const csp = buildCsp(
@@ -120,9 +135,10 @@ export default function proxy(request: NextRequest) {
     secure: process.env.NODE_ENV === "production" && process.env.ALLOW_INSECURE_COOKIES !== "true",
   };
   if (csrfNeuf) response.cookies.set("cityresa_csrf", csrf, cookie);
-  if (typeof origine?.cookie === "string")
-    response.cookies.set(COOKIE_RETOUR, origine.cookie, cookie);
-  else if (origine?.cookie === null) response.cookies.delete(COOKIE_RETOUR);
+  if (parcours !== null && parcours !== ancien) {
+    if (parcours) response.cookies.set(COOKIE_PARCOURS, parcours, cookie);
+    else response.cookies.delete(COOKIE_PARCOURS);
+  }
   return response;
 }
 

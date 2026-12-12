@@ -5,21 +5,26 @@
 import { Icone } from "@/components/icones";
 import { nomRetour } from "@/lib/navigation";
 import { libelleRetour } from "@/lib/url";
+import { retourFiche } from "@/server/retour";
 
 /**
  * Le fil d'Ariane d'une fiche ou d'un formulaire : le lien de retour, nommé d'après l'endroit où
  * il ramène, puis la référence de la fiche (son numéro) quand le titre ne la porte pas.
+ * Il ramène à l'écran précédent (`retourFiche`) ; `retour` n'est que la destination par défaut,
+ * quand on arrive sur la page sans venir d'un autre écran.
  */
-export function FilRetour({
-  retour,
+export async function FilRetour({
+  retour: parDefaut,
   reference,
   classes,
 }: {
+  /** La destination par défaut (la liste d'une fiche, la fiche d'un formulaire). */
   retour: string;
   reference?: React.ReactNode;
   /** Classes ajoutées au lien (ex. `js-retour`). */
   classes?: string;
 }) {
+  const retour = await retourFiche(parDefaut);
   return (
     <nav className="fiche-fil" aria-label="Fil d'Ariane">
       <a href={retour} className={classes} title={libelleRetour(retour)}>

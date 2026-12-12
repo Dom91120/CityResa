@@ -155,6 +155,22 @@ export function filAriane(pathname: string): { href: string; label: string }[] {
   return out;
 }
 
+/** Une fiche comme écran précédent : son chemin → ce qu'elle est. */
+const FICHES: [RegExp, string][] = [
+  [/^\/reservations\/\d+$/, "Dossier"],
+  [/^\/portail\/mes-reservations\/\d+$/, "Dossier"],
+  [/^\/sites\/\d+$/, "Site"],
+  [/^\/espaces\/\d+$/, "Espace"],
+  [/^\/portail\/espaces\/[^/]+$/, "Espace"],
+  [/^\/materiel\/\d+$/, "Matériel"],
+  [/^\/usagers\/\d+$/, "Usager"],
+  [/^\/paiements\/\d+$/, "Facture"],
+  [/^\/(portail\/mes-)?subventions\/\d+$/, "Subvention"],
+  [/^\/campagnes\/\d+$/, "Campagne"],
+  [/^\/utilisateurs\/[^/]+$/, "Compte"],
+  [/^\/processus\/circuits\/\d+$/, "Circuit"],
+];
+
 /**
  * Le nom de l'endroit où ramène le lien de retour d'une fiche (« Réservations », « Planning »…),
  * affiché dans son fil d'Ariane. « Retour » quand l'adresse n'est pas une rubrique du menu.
@@ -164,7 +180,9 @@ export function nomRetour(retour: string): string {
   if (p === "/planning/semaine-type") return "Semaine type";
   if (/^\/personnel\/personnes\/\d+$/.test(p)) return "Fiche de la personne";
   const rubriques = [...GENERAL.entries, ...ADMINISTRATION.entries, ...PORTAIL];
-  return rubriques.find((en) => en.href === p)?.label ?? "Retour";
+  const rubrique = rubriques.find((en) => en.href === p)?.label ?? ORPHELINS[p]?.[1];
+  if (rubrique) return rubrique;
+  return FICHES.find(([motif]) => motif.test(p))?.[1] ?? "Retour";
 }
 
 /** Le menu du portail usager (espace « Mon compte »). */

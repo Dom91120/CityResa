@@ -15,6 +15,7 @@ import { redirigerAvecFlashDepuisRendu } from "@/server/flash";
 import { contexteModule } from "@/server/module";
 import { param } from "@/server/paging";
 import { creneauxAConstater } from "@/server/presences";
+import { retourFiche } from "@/server/retour";
 
 export const metadata = { title: "Présences - CityRésa" };
 
@@ -77,7 +78,10 @@ export default async function PresencesPage({
         </div>
         <div className="page-actions">
           {dossier ? (
-            <a href={`/reservations/${dossier}`} className="btn btn-ghost btn-sm">
+            <a
+              href={await retourFiche(`/reservations/${dossier}`)}
+              className="btn btn-ghost btn-sm"
+            >
               <Icone nom="arrow-left" taille={14} /> Retour au dossier
             </a>
           ) : (
