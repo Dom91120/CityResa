@@ -11,6 +11,7 @@ import { saisonActive } from "@/server/calendrier";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import {
+  adresseSite,
   evtsDeSeries,
   htmlFeuilleSalle,
   htmlPlanningSemaine,
@@ -84,7 +85,7 @@ async function main() {
     espace: {
       name: e.name,
       site: e.site.name,
-      adresse: [e.site.address, e.site.city].filter(Boolean).join(", "),
+      adresse: adresseSite(e.site),
       instructions: e.instructions,
       rules: e.rules,
     },
