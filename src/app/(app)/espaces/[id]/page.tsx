@@ -713,7 +713,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
               {peutEditer ? (
                 <BoutonOuvrir
                   cible="modal-blocage"
-                  libelle="Bloquer une période"
+                  libelle="Bloquer un créneau"
                   icone="ban"
                   classe="btn-primary btn-sm"
                 />
@@ -774,7 +774,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
                   peutEditer ? (
                     <BoutonOuvrir
                       cible="modal-blocage"
-                      libelle="Bloquer une période"
+                      libelle="Bloquer un créneau"
                       icone="ban"
                       classe="btn-primary btn-sm"
                     />
@@ -1157,7 +1157,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
 
           <ModalAction
             id="modal-blocage"
-            titre="Bloquer une période"
+            titre="Bloquer un créneau"
             action={`${fiche}/indisponibilites`}
             csrf={csrf}
             bouton="Bloquer"
