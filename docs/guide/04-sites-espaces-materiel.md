@@ -15,7 +15,7 @@ Ce chapitre explique comment décrire les lieux de la Ville (sites), ce qui s'y 
 **Ce que l'on voit**
 
 - En haut, le nombre de sites (13) et le bouton **Nouveau site**.
-- Une zone de recherche (nom, adresse, ville) et un filtre **États** (actifs ou inactifs).
+- Une zone de recherche (nom, adresse, ville) et un filtre **États** (Tous, Actifs, Inactifs).
 - Pour chaque site : sa photo principale, son nom, l'adresse postale, le nombre d'espaces (Maison Blanche en compte 4), l'état **Actif**, puis deux icônes : l'œil pour ouvrir la fiche, le crayon pour la modifier.
 - Les colonnes marquées de flèches se trient d'un clic sur leur titre.
 

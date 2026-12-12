@@ -94,12 +94,18 @@ export function Filtre({
   value,
   options,
   blank = "Tous",
+  tous,
+  etroit,
   ariaLabel,
 }: {
   name: string;
   value: string;
   options: [string, string][];
   blank?: string;
+  /** Le libellé de l'entrée « sans filtre » dans la liste, quand « Tous » suffit (défaut : `blank`). */
+  tous?: string;
+  /** Un filtre aux choix très courts (Actifs, Inactifs) : la largeur suit le contenu. */
+  etroit?: boolean;
   ariaLabel: string;
 }) {
   const nom = nomFiltre(blank);
@@ -109,7 +115,7 @@ export function Filtre({
   return (
     <select
       name={name}
-      className={`form-select form-select-sm filtre-select${actif ? " filtre-actif" : ""}`}
+      className={`form-select form-select-sm filtre-select${etroit ? " filtre-select--etroit" : ""}${actif ? " filtre-actif" : ""}`}
       defaultValue={actif ? value : nom === blank ? "" : REPOS}
       aria-label={ariaLabel}
       title={actif ? undefined : blank}
@@ -119,7 +125,7 @@ export function Filtre({
           {nom}
         </option>
       )}
-      <option value="">{blank}</option>
+      <option value="">{tous ?? blank}</option>
       {options.map(([v, l]) => (
         <option key={v} value={v}>
           {l}

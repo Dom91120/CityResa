@@ -89,6 +89,8 @@ export default async function SitesPage({ searchParams }: { searchParams: Promis
             value={etat}
             ariaLabel="État"
             blank="Tous les états"
+            tous="Tous"
+            etroit
             options={[
               ["actifs", "Actifs"],
               ["inactifs", "Inactifs"],

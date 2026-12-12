@@ -14,6 +14,11 @@
  * une retouche du style des formulaires, par exemple), GUIDE_SANS_ADMIN (laisse de
  * côté les écrans d'administration quand on n'a pas le mot de passe de l'administrateur).
  * Pour ajouter un écran : une ligne dans CAPTURES ci-dessous, puis la référencer dans le guide.
+ *
+ * Un dossier ou une facture ne se désigne jamais par son identifiant, qui change d'un chargement
+ * du jeu de démonstration à l'autre, mais par un repère résolu en base (scripts/reperes-guide.ts) :
+ * `{dossier:Titre du dossier}`, `{creneau:Titre du dossier}` (son prochain créneau à venir) et
+ * `{facture:F260005}`. Un repère introuvable laisse la capture existante en place.
  */
 import { execSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -56,6 +61,8 @@ const COMPTES = {
  * Une capture : `compte` (null = visiteur), `url`, `hauteur` max de la page entière (px CSS),
  * `lien` (texte d'un lien de la page à suivre), `lienVers` (fragment de l'adresse d'un lien à suivre),
  * `provisoire` (le compte, au mot de passe provisoire, est créé avant et retiré après),
+ * `montre` (texte que l'écran doit afficher, faute de quoi la capture existante est conservée :
+ * le garde-fou contre un écran qui ne correspond plus à sa légende),
  * `clic` (sélecteur cliqué avant la capture), `script` (code exécuté dans la page avant), `selecteur` (un élément seul), `fenetre`.
  */
 const CAPTURES = [
@@ -90,7 +97,13 @@ const CAPTURES = [
   { nom: "etapes-elu", compte: "elu", url: "/etapes", hauteur: 900 },
   { nom: "etapes-circuits", compte: "gestionnaire", url: "/etapes?vue=circuits", hauteur: 1500 },
   { nom: "etapes-delais", compte: "gestionnaire", url: "/etapes?vue=delais", hauteur: 1100 },
-  { nom: "reservation-circuit", compte: "gestionnaire", url: "/reservations/9", hauteur: 1300 },
+  {
+    nom: "reservation-circuit",
+    compte: "gestionnaire",
+    url: "/reservations/{dossier:Démonstration et initiation à l'aïkido}",
+    montre: "Circuit",
+    hauteur: 1300,
+  },
 
   // Accès
   { nom: "connexion", compte: null, url: "/connexion", hauteur: 900 },
@@ -130,13 +143,15 @@ const CAPTURES = [
   {
     nom: "usager-dossier-a-signer",
     compte: "particulier",
-    url: "/portail/mes-reservations/18",
+    url: "/portail/mes-reservations/{dossier:Fête de départ en retraite}",
+    montre: "Signer la convention",
     hauteur: 2600,
   },
   {
     nom: "usager-dossier-confirme",
     compte: "particulier",
-    url: "/portail/mes-reservations/26",
+    url: "/portail/mes-reservations/{dossier:Repas de quartier des Pierrelais}",
+    montre: "Confirmée",
     hauteur: 2600,
   },
   { nom: "usager-messages", compte: "particulier", url: "/portail/mes-messages", hauteur: 1400 },
@@ -189,7 +204,8 @@ const CAPTURES = [
   {
     nom: "asso-dossier-recurrent",
     compte: "association",
-    url: "/portail/mes-reservations/3",
+    url: "/portail/mes-reservations/{dossier:Éveil à la danse des tout-petits}",
+    montre: "Éveil à la danse des tout-petits",
     hauteur: 2600,
   },
   { nom: "asso-a-valider", compte: "avalider", url: "/portail/mon-organisation", hauteur: 1800 },
@@ -198,7 +214,8 @@ const CAPTURES = [
   {
     nom: "entreprise-dossier-signe",
     compte: "entreprise",
-    url: "/portail/mes-reservations/20",
+    url: "/portail/mes-reservations/{dossier:Convention annuelle Médéric Formation}",
+    montre: "Signée",
     hauteur: 2600,
   },
 
@@ -217,10 +234,34 @@ const CAPTURES = [
     url: "/reservations?statut=a_traiter",
     hauteur: 1100,
   },
-  { nom: "reservation-a-traiter", compte: "gestionnaire", url: "/reservations/5", hauteur: 3200 },
-  { nom: "reservation-acceptee", compte: "gestionnaire", url: "/reservations/18", hauteur: 3200 },
-  { nom: "reservation-confirmee", compte: "gestionnaire", url: "/reservations/26", hauteur: 3600 },
-  { nom: "reservation-recurrente", compte: "gestionnaire", url: "/reservations/2", hauteur: 3200 },
+  {
+    nom: "reservation-a-traiter",
+    compte: "gestionnaire",
+    url: "/reservations/{dossier:Mariage de Claire et Mehdi}",
+    montre: "Une décision est attendue",
+    hauteur: 3200,
+  },
+  {
+    nom: "reservation-acceptee",
+    compte: "gestionnaire",
+    url: "/reservations/{dossier:Fête de départ en retraite}",
+    montre: "Signature attendue",
+    hauteur: 3200,
+  },
+  {
+    nom: "reservation-confirmee",
+    compte: "gestionnaire",
+    url: "/reservations/{dossier:Repas de quartier des Pierrelais}",
+    montre: "Confirmée",
+    hauteur: 3600,
+  },
+  {
+    nom: "reservation-recurrente",
+    compte: "gestionnaire",
+    url: "/reservations/{dossier:Entraînement jeunes et adultes}",
+    montre: "Entraînement jeunes et adultes",
+    hauteur: 3200,
+  },
   {
     nom: "reservation-nouvelle",
     compte: "gestionnaire",
@@ -230,20 +271,20 @@ const CAPTURES = [
   {
     nom: "reservation-modifier",
     compte: "gestionnaire",
-    url: "/reservations/5/modifier",
+    url: "/reservations/{dossier:Mariage de Claire et Mehdi}/modifier",
     hauteur: 2400,
   },
   {
     nom: "creneau-modifier",
     compte: "gestionnaire",
-    url: "/reservations/2/creneaux/27/modifier",
+    url: "/reservations/{dossier:Entraînement jeunes et adultes}/creneaux/{creneau:Entraînement jeunes et adultes}/modifier",
     hauteur: 1600,
   },
   {
     nom: "creneau-requisition",
     compte: "gestionnaire",
-    // L'identifiant du créneau dépend du jeu chargé : on suit le lien de réquisition de la fiche.
-    url: "/reservations/26",
+    // Le créneau visé : on suit le lien de réquisition de la fiche.
+    url: "/reservations/{dossier:Repas de quartier des Pierrelais}",
     lienVers: "/requisition",
     hauteur: 1800,
   },
@@ -271,7 +312,8 @@ const CAPTURES = [
   {
     nom: "usager-payer-en-ligne",
     compte: "particulier",
-    url: "/portail/mes-reservations/25",
+    url: "/portail/mes-reservations/{dossier:Repas de quartier des Pierrelais}",
+    montre: "Payer en ligne",
     selecteur: "#factures",
   },
   { nom: "paiements-en-ligne", compte: "gestionnaire", url: "/paiements/en-ligne", hauteur: 900 },
@@ -345,11 +387,18 @@ const CAPTURES = [
 
   // Paiements
   { nom: "paiements", compte: "gestionnaire", url: "/paiements", hauteur: 1500 },
-  { nom: "facture", compte: "gestionnaire", url: "/paiements/5", hauteur: 1800 },
+  {
+    nom: "facture",
+    compte: "gestionnaire",
+    url: "/paiements/{facture:F260005}",
+    montre: "F260005",
+    hauteur: 1800,
+  },
   {
     nom: "facture-annuler-avoir",
     compte: "gestionnaire",
-    url: "/paiements/5",
+    url: "/paiements/{facture:F260005}",
+    montre: "F260005",
     hauteur: 900,
     // L'entrée du menu « … » ouvre la fenêtre du motif.
     script: `document.querySelector('[data-bs-target="#modal-annuler"]')?.click();`,
@@ -468,6 +517,26 @@ function compteProvisoire(arg) {
   });
 }
 
+/** La correspondance repère → identifiant, lue en base une fois (scripts/reperes-guide.ts). */
+let reperes;
+function lireReperes() {
+  reperes ??= JSON.parse(
+    execSync("pnpm -s tsx scripts/reperes-guide.ts", { cwd: racine, encoding: "utf8" }),
+  );
+  return reperes;
+}
+
+/** L'adresse d'une capture, ses repères remplacés ; null si l'un d'eux est introuvable. */
+function adresse(url) {
+  let manque = false;
+  const resolue = url.replace(/\{(dossier|creneau|facture):([^}]+)\}/g, (_, genre, cle) => {
+    const id = lireReperes()[genre]?.[cle];
+    if (id === undefined) manque = true;
+    return String(id);
+  });
+  return manque ? null : resolue;
+}
+
 const demandes = process.argv.slice(2);
 const liste = (
   demandes.length ? CAPTURES.filter((c) => demandes.includes(c.nom)) : CAPTURES
@@ -493,7 +562,12 @@ try {
       }
       courant = c.compte;
     }
-    let rep = await page.goto(`${BASE}${c.url}`, { waitUntil: "networkidle0", timeout: 120_000 });
+    const url = adresse(c.url);
+    if (!url) {
+      console.warn(`! ${c.nom} : repère introuvable dans « ${c.url} », capture conservée`);
+      continue;
+    }
+    let rep = await page.goto(`${BASE}${url}`, { waitUntil: "networkidle0", timeout: 120_000 });
     if ((c.lien || c.lienVers) && (rep?.status() ?? 0) < 400) {
       const href = await page.evaluate(
         (texte, vers) =>
@@ -528,6 +602,18 @@ try {
       await new Promise((r) => setTimeout(r, 400));
     }
     await new Promise((r) => setTimeout(r, 600));
+    // L'écran doit montrer ce que sa légende annonce (un statut, un titre, un bouton).
+    if (
+      c.montre &&
+      !(await page.evaluate(
+        // biome-ignore lint/performance/useDomNodeTextContent: seul le texte AFFICHÉ compte
+        (t) => document.body.innerText.includes(t),
+        c.montre,
+      ))
+    ) {
+      console.warn(`! ${c.nom} : « ${c.montre} » absent de ${page.url()}, capture conservée`);
+      continue;
+    }
     // GUIDE_SI_TEXTE : ne refaire que les écrans qui affichent ce texte (un nom de service
     // qui a changé, par exemple) ; les autres captures sont conservées telles quelles.
     if (
@@ -568,7 +654,7 @@ try {
       .webp({ quality: 82 })
       .toFile(path.join(SORTIE, `${c.nom}.webp`));
     console.log(
-      `capturé : ${c.nom} (${c.compte ?? "visiteur"} ${c.url}) ${page.url() !== `${BASE}${c.url}` ? `→ ${page.url()}` : ""}`,
+      `capturé : ${c.nom} (${c.compte ?? "visiteur"} ${url}) ${page.url() !== `${BASE}${url}` ? `→ ${page.url()}` : ""}`,
     );
   }
 } finally {

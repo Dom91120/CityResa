@@ -498,6 +498,8 @@ textarea.form-control { min-height: 90px; }
    filtres passent sur leur propre ligne, où ils se replient entre eux — jamais de débordement. */
 .list-toolbar form.d-flex { flex: 1 1 auto; flex-wrap: wrap; min-width: 0; }
 .list-toolbar form.d-flex > .filtre-select { flex: 1 1 150px; width: 150px; min-width: 150px; }
+/* Choix très courts (Tous, Actifs, Inactifs) : le filtre ne s'étire pas. */
+.list-toolbar form.d-flex > .filtre-select.filtre-select--etroit { flex: 0 0 auto; width: 112px; min-width: 0; }
 /* Filtres à cases à cocher (boutons) : même hauteur que les listes voisines, libellé tronqué. */
 .list-toolbar form.d-flex .dropdown > .btn { min-height: 32.8px; white-space: nowrap; }
 .list-toolbar .filtre-libelle { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -573,9 +575,11 @@ textarea.form-control { min-height: 90px; }
 /* Espaces d'un site : cinq colonnes courtes dans une demi-page, sans défilement horizontal. */
 .table-serree.table-espaces-site { min-width: 0; }
 .table-espaces-site th:nth-child(1) { width: 56px; }
-.table-espaces-site th:nth-child(3) { width: 122px; }
+.table-espaces-site th:nth-child(3) { width: 116px; }
 .table-espaces-site td:nth-child(3) { text-overflow: ellipsis; }
-.table-espaces-site th:nth-child(4) { width: 56px; }
+/* Nature et places : un cran plus petites que le nom de l'espace. */
+.table-espaces-site td:nth-child(3), .table-espaces-site td:nth-child(4) { font-size: 0.78rem; }
+.table-espaces-site th:nth-child(4) { width: 52px; }
 .table-espaces-site th:nth-child(5) { width: 68px; }
 .table-espaces-site > :not(caption) > * > * { padding-left: 6px; padding-right: 6px; }
 /* Espace, demandeur et date : un cran plus serrés que le reste du tableau. */
