@@ -300,7 +300,7 @@ Le formulaire compte trois parties.
 1. Sur la fiche de l'espace, ouvrez le menu « … » en haut à droite.
 2. Cliquez sur **Feuille de salle (PDF, QR code)**. Le document s'affiche dans une page d'aperçu ; imprimez-le depuis sa barre d'outils.
 
-**Ce que contient la feuille** — Un PDF au format A4, en noir et blanc : le programme de la semaine de l'espace, les consignes, le règlement et un QR code qui renvoie vers la page publique de l'espace. La même feuille est accessible depuis le planning de l'espace.
+**Ce que contient la feuille** — Un PDF au format A4, en noir et blanc, resserré pour tenir sur une page. En tête, le nom de l'espace en titre, son site et son adresse, la semaine, et à droite un QR code qui renvoie vers la page publique de l'espace. Dessous, le programme de la semaine (une ligne par créneau, le jour en première colonne), puis les consignes et le règlement. La même feuille est accessible depuis le planning de l'espace.
 
 ## 4.14 La liste du matériel
 

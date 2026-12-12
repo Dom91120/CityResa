@@ -20,7 +20,7 @@ import { dateCourte, dateHeure, dateMoyenne, NOMS_JOURS_COURTS } from "@/lib/lib
 import { parisMidnight } from "@/lib/paris-time";
 import { type FiltresEvts, filtrerEvts } from "@/lib/planning-vues";
 import { fenetre, occupationsPlanning } from "@/modules/planning/server";
-import { bandeauActe, documentActe, enteteActe, logoEdition, MARGES_ACTE } from "@/server/acte-pdf";
+import { documentActe, logoEdition, MARGES_ACTE } from "@/server/acte-pdf";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { escapeHtml } from "@/server/email-templates";
@@ -250,13 +250,34 @@ export function libellesJoursType(): string[] {
 // ── Feuille de salle ──
 
 /** Ce que la feuille de salle ajoute à la présentation commune : le QR code et les lignes de jour. */
+/** La feuille de salle : la même marge en bas qu'en haut, sans numéro de page. */
+const MARGES_FEUILLE = { ...MARGES_ACTE, bottom: MARGES_ACTE.top };
+
 const CSS_FEUILLE = `
-  .qr { border: 0.5pt solid #000; padding: 6px 8px 5px; width: 3.6cm; flex-shrink: 0; text-align: center; font-family: Calibri, Carlito, Arial, sans-serif; font-size: 9pt; margin-right: 1px; }
-  .qr svg { width: 26mm; height: 26mm; display: block; margin: 0 auto 3px; }
-  .marque h1 { font-size: 22pt; }
-  tr.jour td { background: #d9d9d9; font-weight: 700; }
-  td.h { white-space: nowrap; width: 3.2cm; }
-  td.org { width: 34%; }
+  /* Tout tient en hauteur : le nom de la salle fait le titre, la semaine suit, le QR code est nu. */
+  /* Pleine largeur : le tableau et les textes s'alignent sur le logo et le QR code. */
+  .feuille { margin: 0 -1.26cm; display: flex; flex-direction: column; min-height: 272mm; }
+  /* Consignes, règlement et mention d'édition calés en bas de la page (A4 moins MARGES_FEUILLE). */
+  .feuille .bas { margin-top: auto; padding-top: 14px; break-inside: avoid; }
+  .tete-feuille { display: flex; align-items: center; gap: 14px; margin: 0 0 20px; }
+  .tete-feuille img { height: 62px; max-width: 80px; object-fit: contain; flex-shrink: 0; }
+  .tete-feuille .nom { font-weight: 700; font-size: 11pt; max-width: 80px; flex-shrink: 0; }
+  .tete-feuille .titre { flex: 1; min-width: 0; padding-left: 14px; border-left: 1px solid #000; }
+  .tete-feuille h1 { font-family: Montserrat, "Arial Black", Arial, sans-serif; font-weight: 800; font-size: 19pt; line-height: 1.05; margin: 0; }
+  .tete-feuille .lieu { font-size: 10pt; margin-top: 2px; }
+  .tete-feuille .semaine { font-weight: 700; font-size: 12pt; margin-top: 4px; }
+  .tete-feuille .qr { flex-shrink: 0; }
+  .tete-feuille .qr svg { width: 22mm; height: 22mm; display: block; }
+  table.programme { margin: 0 0 6px; }
+  table.programme td, table.programme th { padding: 2px 6px; }
+  /* Un jour ne se coupe pas entre deux pages : son nom reste avec ses créneaux. */
+  table.programme tbody { break-inside: avoid; }
+  td.jour { background: #d9d9d9; font-weight: 700; white-space: nowrap; width: 2.7cm; }
+  td.h { white-space: nowrap; width: 2.7cm; }
+  td.org { width: 30%; }
+  .rubrique { font-size: 9.5pt; margin: 0 0 5px; }
+  .rubrique b { text-transform: uppercase; }
+  .pied { font-size: 7.5pt; margin: 6px 0 0; }
 `;
 
 export type ParamsFeuille = {
@@ -283,35 +304,30 @@ function corpsFeuilleSalle(q: ParamsFeuille): string {
     .map((j, i) => {
       const du = q.evts.filter((e) => e.jour === i + 1).sort((a, b) => a.debutMin - b.debutMin);
       const date = parisMidnight(j);
-      const titre = `<tr class="jour"><td colspan="3">${NOMS_JOURS_COURTS[i]} ${dateCourte(date)}</td></tr>`;
-      if (!du.length) return `${titre}<tr><td colspan="3" class="i">Libre</td></tr>`;
-      return (
-        titre +
-        du
-          .map(
-            (e) =>
-              `<tr><td class="h">${p(plageMinutes(e.debutMin, e.finMin))}</td><td>${e.genre === "blocage" ? `<strong>${p(e.titre)}</strong>` : p(e.titre)}</td><td class="org">${p(e.sousTitre)}</td></tr>`,
-          )
-          .join("")
-      );
+      const jour = `<td class="jour" rowspan="${Math.max(du.length, 1)}">${NOMS_JOURS_COURTS[i]} ${dateCourte(date)}</td>`;
+      if (!du.length) return `<tbody><tr>${jour}<td colspan="3" class="i">Libre</td></tr></tbody>`;
+      return `<tbody>${du
+        .map(
+          (e, k) =>
+            `<tr>${k ? "" : jour}<td class="h">${p(plageMinutes(e.debutMin, e.finMin))}</td><td>${e.genre === "blocage" ? `<strong>${p(e.titre)}</strong>` : p(e.titre)}</td><td class="org">${p(e.sousTitre)}</td></tr>`,
+        )
+        .join("")}</tbody>`;
     })
     .join("");
   const memeNom = q.espace.site.trim() === q.espace.name.trim();
-  let n = 0;
-  return `${enteteActe({
-    collectivite: q.collectivite,
-    logo: q.logo,
-    titre: ["Feuille", "de salle"],
-    references: [],
-    droite: `<div class="qr">${q.qr}Planning en ligne</div>`,
-    cartoucheHaut: `<span style="font-size:15pt">${p(q.espace.name).toUpperCase()}</span>${memeNom && !q.espace.adresse ? "" : `<br>${p([memeNom ? "" : q.espace.site, q.espace.adresse].filter(Boolean).join(" · "))}`}`,
-    cartoucheBas: `Semaine du ${dateCourte(parisMidnight(jours[0]))} au ${dateCourte(parisMidnight(jours[6]))}`,
-  })}
-${bandeauActe(++n, "Programme de la semaine")}
-<table><thead><tr><th>Horaires</th><th>Événement</th><th>Organisateur</th></tr></thead><tbody>${lignes}</tbody></table>
-${q.espace.instructions ? `${bandeauActe(++n, "Consignes")}<div class="pre justifie">${p(q.espace.instructions)}</div>` : ""}
-${q.espace.rules ? `${bandeauActe(++n, "Règlement")}<div class="pre justifie">${p(q.espace.rules)}</div>` : ""}
-<p class="petit" style="margin-top:14px">${p(q.collectivite)} · édité le ${dateHeure(new Date())} · ${p(q.url)}</p>`;
+  const lieu = [memeNom ? "" : q.espace.site, q.espace.adresse].filter(Boolean).join(" · ");
+  const logo = logoEdition(q.logo);
+  const rubrique = (titre: string, texte: string | null) =>
+    texte ? `<div class="rubrique pre justifie"><b>${titre}.</b> ${p(texte)}</div>` : "";
+  return `<div class="feuille"><div class="tete-feuille">
+${logo ? `<img src="${logo}" alt="${p(q.collectivite)}">` : `<div class="nom">${p(q.collectivite)}</div>`}
+<div class="titre"><h1>${p(q.espace.name).toUpperCase()}</h1>${lieu ? `<div class="lieu">${p(lieu)}</div>` : ""}<div class="semaine">Semaine du ${dateCourte(parisMidnight(jours[0]))} au ${dateCourte(parisMidnight(jours[6]))}</div></div>
+<div class="qr">${q.qr}</div>
+</div>
+<table class="programme"><thead><tr><th>Jour</th><th>Horaires</th><th>Événement</th><th>Organisateur</th></tr></thead>${lignes}</table>
+<div class="bas">${rubrique("Consignes", q.espace.instructions)}
+${rubrique("Règlement", q.espace.rules)}
+<p class="pied">${p(q.collectivite)} · édité le ${dateHeure(new Date())} · ${p(q.url)}</p></div></div>`;
 }
 
 /** La feuille de salle : le programme de la semaine à afficher à la porte, avec le QR code de la version en ligne. */
@@ -332,7 +348,7 @@ export function htmlFeuillesSalle(feuilles: readonly ParamsFeuille[]): string {
 
 export async function pdfFeuilleSalle(q: ParamsFeuille): Promise<Buffer> {
   const logo = q.logo === undefined ? (await getSettings()).COLLECTIVITE_LOGO : q.logo;
-  return htmlVersPdf(htmlFeuilleSalle({ ...q, logo }), MARGES_ACTE, { numeroPages: true });
+  return htmlVersPdf(htmlFeuilleSalle({ ...q, logo }), MARGES_FEUILLE);
 }
 
 /**
@@ -341,7 +357,7 @@ export async function pdfFeuilleSalle(q: ParamsFeuille): Promise<Buffer> {
  */
 export async function pdfFeuillesSalle(feuilles: readonly ParamsFeuille[]): Promise<Buffer> {
   const logo = (await getSettings()).COLLECTIVITE_LOGO;
-  return htmlVersPdf(htmlFeuillesSalle(feuilles.map((q) => ({ ...q, logo }))), MARGES_ACTE);
+  return htmlVersPdf(htmlFeuillesSalle(feuilles.map((q) => ({ ...q, logo }))), MARGES_FEUILLE);
 }
 
 /** L'adresse postale d'un site sur une ligne. */
