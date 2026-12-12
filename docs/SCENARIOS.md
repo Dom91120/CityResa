@@ -452,7 +452,7 @@ association y a son créneau. Puis des travaux ferment un gymnase une semaine.
 | 6 | Association | Connectez-vous avec son compte : dossier, puis signature de l'avenant. | Le déplacement et son motif sont visibles. |
 | 7 | Karim | Fiche du Gymnase les Sablons › onglet **Indisponibilités** › **Bloquer un créneau** (ch. 3.7) : du lundi au vendredi d'une semaine où il est réservé, motif « Travaux ». | La page **Fermeture exceptionnelle** liste les dossiers et créneaux touchés, avec des créneaux de remplacement. |
 | 8 | Karim | **Annuler les créneaux touchés** et **Prévenir les usagers**, puis **Fermer l'espace**. | Créneaux annulés et retirés des montants ; un courriel « Fermeture exceptionnelle » par dossier ; le blocage est hachuré au planning ; chaque dossier garde la trace. |
-| 9 | Karim | Levez le blocage (cliquez sur son étiquette, puis menu « … » › **Lever ce blocage**). | Le blocage disparaît ; les créneaux annulés ne reviennent pas d'eux-mêmes. |
+| 9 | Karim | Levez le blocage (cliquez sur son étiquette, puis sur **Lever ce blocage**). | Le blocage disparaît ; les créneaux annulés ne reviennent pas d'eux-mêmes. |
 
 **Règles illustrées** — un service de la Ville réserve gratuitement, sans facture ; la
 réquisition porte sur un créneau à la fois, d'un dossier accepté, signé ou confirmé ; la

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Entete, Lu, Lus, MenuPost, Section } from "@/components/fiche";
+import { Entete, Lu, Lus, Section } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { VideBloc } from "@/components/liste";
 import { Chip, PastilleEspace, StatutResa } from "@/components/macros";
@@ -58,20 +58,22 @@ export default async function BlocagePage({ params }: { params: Promise<{ id: st
             {etat.libelle}
           </Chip>
         }
-        menu={[
+        actions={
           peutLever ? (
-            <MenuPost
-              key="lever"
-              url={`/planning/blocage/${b.id}/supprimer`}
-              libelle="Lever ce blocage"
-              icone="x"
-              csrf={page.csrf}
-              danger
-              confirm="Lever ce blocage de l'espace ?"
-              champs={{ next: await retourFiche("/planning") }}
-            />
-          ) : null,
-        ]}
+            // Un seul geste possible : un bouton, pas un menu.
+            <form method="POST" action={`/planning/blocage/${b.id}/supprimer`}>
+              <input type="hidden" name="csrf_token" value={page.csrf} />
+              <input type="hidden" name="next" value={await retourFiche("/planning")} />
+              <button
+                type="submit"
+                className="btn btn-outline-danger"
+                data-confirm="Lever ce blocage de l'espace ?"
+              >
+                <Icone nom="x" taille={14} /> Lever ce blocage
+              </button>
+            </form>
+          ) : null
+        }
       />
       <div className="fiche-colonnes fiche-colonnes--50-50">
         <div className="data-card overflow-visible">

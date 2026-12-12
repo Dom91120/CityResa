@@ -161,7 +161,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
   - **Réservations concernées** : pour chaque dossier, son numéro, le demandeur, le statut, les créneaux touchés et, quand il y en a, jusqu'à trois créneaux de remplacement possibles ;
   - **Suite à donner** : **Annuler les créneaux touchés** et **Prévenir les usagers par courriel** ;
   - le bouton **Fermer l'espace**.
-- La page d'un **blocage**, ouverte d'un clic sur son étiquette : à gauche l'espace et son site, le début, la fin et la durée, le motif, la personne qui l'a posé et la date ; à droite, **Réservations sur la période**, les créneaux restés en place malgré le blocage. Une pastille indique s'il est **À venir**, **En cours** ou **Terminé**. Le menu « … » propose **Lever ce blocage**.
+- La page d'un **blocage**, ouverte d'un clic sur son étiquette : à gauche l'espace et son site, le début, la fin et la durée, le motif, la personne qui l'a posé et la date ; à droite, **Réservations sur la période**, les créneaux restés en place malgré le blocage. Une pastille indique s'il est **À venir**, **En cours** ou **Terminé**. En haut à droite, le bouton **Lever ce blocage**.
 
 ![Détail d'un blocage](captures/blocage.webp)
 
@@ -175,7 +175,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 4. Si aucune réservation n'est touchée, le blocage est posé tout de suite.
 5. Sinon, la page **Fermeture exceptionnelle** s'ouvre : relisez la liste, choisissez la suite à donner et cliquez sur **Fermer l'espace**.
 6. Pour voir le détail d'un blocage (qui l'a posé, quand, quelles réservations restent sur la période), cliquez sur son étiquette dans le planning, sur sa ligne dans la vue Liste ou sur sa période dans l'onglet **Indisponibilités** de l'espace.
-7. Pour lever un blocage, ouvrez sa page, choisissez **Lever ce blocage** dans le menu « … » et confirmez. Vous pouvez aussi le lever depuis l'onglet **Indisponibilités** de l'espace (la corbeille de sa ligne).
+7. Pour lever un blocage, ouvrez sa page, cliquez sur **Lever ce blocage** en haut à droite et confirmez. Vous pouvez aussi le lever depuis l'onglet **Indisponibilités** de l'espace (la corbeille de sa ligne).
 
 **Règles à connaître**
 
