@@ -1,0 +1,170 @@
+import { notFound } from "next/navigation";
+import { Entete, Lu, Lus, MenuPost, Section } from "@/components/fiche";
+import { Icone } from "@/components/icones";
+import { VideBloc } from "@/components/liste";
+import { Chip, PastilleEspace, StatutResa } from "@/components/macros";
+import { dateHeure, duree, plage } from "@/lib/libelles";
+import { prisma } from "@/server/db";
+import { apercuFermeture } from "@/server/fermetures";
+import { idDeRoute } from "@/server/guards";
+import { contexteModule } from "@/server/module";
+import { familleEspace } from "@/server/reservations";
+import { retourFiche } from "@/server/retour";
+
+export const metadata = { title: "Blocage - CityRésa" };
+
+/** Le détail d'un blocage du planning : l'espace fermé, la période, le motif, qui l'a posé. */
+export default async function BlocagePage({ params }: { params: Promise<{ id: string }> }) {
+  const page = await contexteModule("planning");
+  const id = idDeRoute((await params).id);
+  const b = await prisma.indisponibilite.findUnique({
+    where: { id },
+    include: {
+      espace: { select: { id: true, name: true, color: true, site: { select: { name: true } } } },
+    },
+  });
+  if (!b || !page.user.consulteEspace(b.espaceId)) notFound();
+
+  const [famille, dossiers, auteur] = await Promise.all([
+    familleEspace(b.espaceId),
+    apercuFermeture(b.espaceId, b.startAt, b.endAt),
+    b.createdBy
+      ? prisma.user.findUnique({ where: { email: b.createdBy }, select: { name: true } })
+      : null,
+  ]);
+  const autres = await prisma.espace.findMany({
+    where: { id: { in: famille.filter((e) => e !== b.espaceId) } },
+    select: { id: true, name: true, color: true },
+    orderBy: { name: "asc" },
+  });
+  const maintenant = new Date();
+  const etat =
+    b.endAt <= maintenant
+      ? { libelle: "Terminé", teinte: "slate" }
+      : b.startAt <= maintenant
+        ? { libelle: "En cours", teinte: "amber" }
+        : { libelle: "À venir", teinte: "sky" };
+  const peutLever = page.user.canEdit("reservations") && page.user.gereEspace(b.espaceId);
+  const minutes = Math.round((b.endAt.getTime() - b.startAt.getTime()) / 60000);
+
+  return (
+    <>
+      <Entete
+        titre={b.motif || "Espace indisponible"}
+        sousTitre={`Blocage · ${b.espace.name} · ${plage(b.startAt, b.endAt)}`}
+        retour="/planning"
+        badges={
+          <Chip teinte={etat.teinte} classes="ms-2">
+            {etat.libelle}
+          </Chip>
+        }
+        menu={[
+          peutLever ? (
+            <MenuPost
+              key="lever"
+              url={`/planning/blocage/${b.id}/supprimer`}
+              libelle="Lever ce blocage"
+              icone="x"
+              csrf={page.csrf}
+              danger
+              confirm="Lever ce blocage de l'espace ?"
+              champs={{ next: await retourFiche("/planning") }}
+            />
+          ) : null,
+        ]}
+      />
+      <div className="fiche-colonnes fiche-colonnes--50-50">
+        <div className="data-card overflow-visible">
+          <Section titre="Blocage" icone="ban">
+            <Lus intitule="72px">
+              <Lu
+                label="Espace"
+                valeur={
+                  <span className="d-flex align-items-center gap-2">
+                    <PastilleEspace couleur={b.espace.color} />
+                    <a href={`/espaces/${b.espace.id}`}>{b.espace.name}</a>
+                  </span>
+                }
+                pleine
+              />
+              <Lu label="Site" valeur={b.espace.site.name} pleine />
+              <Lu label="Du" valeur={dateHeure(b.startAt)} pleine />
+              <Lu label="Au" valeur={dateHeure(b.endAt)} pleine />
+              <Lu label="Durée" valeur={duree(minutes)} pleine />
+              <Lu label="Motif" valeur={b.motif} pleine pre />
+              <Lu
+                label="Posé par"
+                valeur={auteur?.name ? `${auteur.name} (${b.createdBy})` : b.createdBy}
+                pleine
+              />
+              <Lu label="Posé le" valeur={dateHeure(b.createdAt)} pleine />
+            </Lus>
+            {autres.length ? (
+              <p className="text-muted small mt-3 mb-0">
+                <Icone nom="info" taille={14} /> Le blocage ferme aussi{" "}
+                {autres.map((e, i) => (
+                  <span key={e.id}>
+                    {i ? ", " : ""}
+                    <a href={`/espaces/${e.id}`}>{e.name}</a>
+                  </span>
+                ))}{" "}
+                : la salle qui contient cet espace, ou ses sous-espaces.
+              </p>
+            ) : null}
+          </Section>
+        </div>
+        <div className="data-card overflow-visible">
+          <Section titre="Réservations sur la période" icone="clipboard-list" nb={dossiers.length}>
+            {dossiers.length ? (
+              <>
+                <p className="text-muted small">
+                  Ces créneaux sont restés en place malgré le blocage : annulez-les ou reportez-les
+                  depuis leur dossier.
+                </p>
+                <div className="table-responsive">
+                  <table className="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Dossier</th>
+                        <th>Demandeur</th>
+                        <th>Statut</th>
+                        <th>Créneaux</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {dossiers.map((d) => (
+                        <tr key={d.reservationId}>
+                          <td>
+                            <a href={`/reservations/${d.reservationId}`}>{d.numero}</a>
+                            <div className="text-muted small">{d.title}</div>
+                          </td>
+                          <td>{d.demandeur || <span className="text-faint">—</span>}</td>
+                          <td>
+                            <StatutResa status={d.status} />
+                          </td>
+                          <td className="small">
+                            {d.occurrences.map((o) => (
+                              <div key={o.creneauId} className="text-nowrap">
+                                {plage(o.startAt, o.endAt)}
+                              </div>
+                            ))}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            ) : (
+              <VideBloc
+                icone="calendar-check"
+                titre="Aucune réservation"
+                texte="Aucun créneau ne tombe pendant ce blocage."
+              />
+            )}
+          </Section>
+        </div>
+      </div>
+    </>
+  );
+}

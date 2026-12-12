@@ -161,6 +161,11 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
   - **Réservations concernées** : pour chaque dossier, son numéro, le demandeur, le statut, les créneaux touchés et, quand il y en a, jusqu'à trois créneaux de remplacement possibles ;
   - **Suite à donner** : **Annuler les créneaux touchés** et **Prévenir les usagers par courriel** ;
   - le bouton **Fermer l'espace**.
+- La page d'un **blocage**, ouverte d'un clic sur son étiquette : à gauche l'espace et son site, le début, la fin et la durée, le motif, la personne qui l'a posé et la date ; à droite, **Réservations sur la période**, les créneaux restés en place malgré le blocage. Une pastille indique s'il est **À venir**, **En cours** ou **Terminé**. Le menu « … » propose **Lever ce blocage**.
+
+![Détail d'un blocage](captures/blocage.webp)
+
+*Figure — le blocage « Maintenance de la régie lumière » de la Salle de la Folie Desmares : période, motif, auteur, et aucune réservation sur la période.*
 
 **Comment faire**
 
@@ -169,7 +174,8 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 3. Cliquez sur **Bloquer**.
 4. Si aucune réservation n'est touchée, le blocage est posé tout de suite.
 5. Sinon, la page **Fermeture exceptionnelle** s'ouvre : relisez la liste, choisissez la suite à donner et cliquez sur **Fermer l'espace**.
-6. Pour lever un blocage, cliquez sur la petite croix de son étiquette dans le planning et confirmez.
+6. Pour voir le détail d'un blocage (qui l'a posé, quand, quelles réservations restent sur la période), cliquez sur son étiquette dans le planning, sur sa ligne dans la vue Liste ou sur sa période dans l'onglet **Indisponibilités** de l'espace.
+7. Pour lever un blocage, cliquez sur la petite croix de son étiquette dans le planning et confirmez, ou choisissez **Lever ce blocage** dans le menu « … » de sa page.
 
 **Règles à connaître**
 
@@ -178,6 +184,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 - Un dossier dont tous les créneaux tombent pendant la fermeture n'est pas vidé : il est signalé « Tous ses créneaux : à annuler ou reporter depuis la fiche ».
 - Chaque usager reçoit un courriel « Fermeture exceptionnelle » par dossier, avec ses créneaux concernés, les remplacements possibles et un lien pour convenir d'un report.
 - Chaque dossier touché garde la trace de la fermeture dans son historique.
+- Un blocage ne se modifie pas : pour changer son horaire ou son motif, levez-le puis posez-en un nouveau.
 - Si le circuit d'un dossier demande une relecture ou un visa **avant une annulation** (chapitre 12), l'aperçu l'indique (« Avant l'annulation : … ») ; la fermeture laisse les créneaux de ce dossier en place et demande l'étape, avec la période et le motif. Vous les annulerez depuis la fiche du dossier une fois l'accord donné.
 - Quand des services sont décrits (chapitre 12.4), la fermeture n'annule que les créneaux des dossiers de votre service : ceux d'un autre service sont marqués « … · décide de l'annulation » dans l'aperçu, laissés en place, et ce service est prévenu.
 

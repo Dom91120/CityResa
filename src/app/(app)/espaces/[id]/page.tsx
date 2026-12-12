@@ -733,7 +733,9 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
                   <tbody>
                     {blocages.map((b) => (
                       <tr key={b.id}>
-                        <td className="text-nowrap">{plage(b.startAt, b.endAt)}</td>
+                        <td className="text-nowrap">
+                          <a href={`/planning/blocage/${b.id}`}>{plage(b.startAt, b.endAt)}</a>
+                        </td>
                         <td>{b.motif ?? <span className="text-faint">—</span>}</td>
                         <td className="text-muted small">{b.createdBy ?? "—"}</td>
                         <td className="actions">

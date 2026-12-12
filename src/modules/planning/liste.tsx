@@ -87,9 +87,9 @@ function Ligne({
             <small>{l.numero}</small>
           </a>
         ) : (
-          <span>
+          <a href={`/planning/blocage/${l.cle.slice(1)}`} className="text-reset">
             <Icone nom="ban" taille={12} /> {l.titre}
-          </span>
+          </a>
         )}
       </td>
       <td className="small">{l.qui || <span className="text-faint">—</span>}</td>

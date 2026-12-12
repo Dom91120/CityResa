@@ -112,12 +112,17 @@ export function Bloc({
 }) {
   return (
     <div className="evt evt--bloque d-flex align-items-start gap-1" title={b.motif ?? "Bloqué"}>
-      <span className="flex-grow-1" style={{ minWidth: 0 }}>
+      <a
+        href={`/planning/blocage/${b.id}`}
+        className="evt-lien flex-grow-1"
+        style={{ minWidth: 0 }}
+        aria-label={`Blocage : ${b.motif || "Indisponible"}, ${heuresDuJour(b, jour)}`}
+      >
         <span className="evt-titre">
           <Icone nom="ban" taille={10} /> {b.motif || "Indisponible"}
         </span>
         <span className="evt-heure">{heuresDuJour(b, jour)}</span>
-      </span>
+      </a>
       {peutEditer ? (
         <form method="POST" action={`/planning/blocage/${b.id}/supprimer`} className="d-inline">
           <input type="hidden" name="csrf_token" value={csrf} />
@@ -353,7 +358,7 @@ export function VueMois({
                 // Un seul blocage : la pastille y mène directement, le détail au survol.
                 <span className="mois-pastilles">
                   <a
-                    href={avecRetour(`/espaces/${blocs[0].espaceId}#indisponibilites`, retour)}
+                    href={`/planning/blocage/${blocs[0].id}`}
                     className="chip chip-red"
                     title={`Blocage : ${libelleBlocage(blocs[0], j, parEspace)}`}
                   >
@@ -380,8 +385,8 @@ export function VueMois({
                         <li key={b.id}>
                           <a
                             className="dropdown-item"
-                            href={avecRetour(`/espaces/${b.espaceId}#indisponibilites`, retour)}
-                            title="Ouvrir les indisponibilités de cet espace"
+                            href={`/planning/blocage/${b.id}`}
+                            title="Ouvrir le détail de ce blocage"
                           >
                             <Icone nom="ban" taille={14} />
                             <span className="cell2">

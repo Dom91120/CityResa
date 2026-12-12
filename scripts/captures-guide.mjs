@@ -306,6 +306,15 @@ const CAPTURES = [
     hauteur: 1600,
   },
   { nom: "planning-presences", compte: "gestionnaire", url: "/planning/presences", hauteur: 1500 },
+  {
+    nom: "blocage",
+    compte: "gestionnaire",
+    // Le blocage visé : on suit son lien dans les indisponibilités de l'espace.
+    url: "/espaces/7",
+    lienVers: "/planning/blocage/",
+    montre: "Posé par",
+    hauteur: 900,
+  },
 
   // Campagnes
   // Paiement en ligne (PayFiP activé, mode simulateur, une tentative jouée)
