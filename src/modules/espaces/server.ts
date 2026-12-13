@@ -372,6 +372,8 @@ export async function prochainsCreneaux(espaceId: number, limite = 10) {
           numero: true,
           title: true,
           status: true,
+          montantTtc: true,
+          acompte: true,
           organisation: { select: { name: true } },
           user: { select: { firstName: true, lastName: true } },
         },

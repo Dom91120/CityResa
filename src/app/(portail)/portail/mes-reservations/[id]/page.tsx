@@ -105,7 +105,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
             <FilRetour retour="/portail/mes-reservations" />
             <h1 className="page-title">
               {r.title}
-              <StatutResa status={r.status} lg usager={{ signature: features.signature }} />
+              <StatutResa status={r.status} dossier={r} lg usager={features} />
             </h1>
             <p className="page-subtitle">
               N° {r.numero} · {espaceEtSite(r.espace)}

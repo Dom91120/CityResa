@@ -146,7 +146,7 @@ d'utilisation du jeu de démonstration doivent être en place (Paramètres, ongl
     **Marquer signée**.
 
     ✔ **Résultat attendu** : le message « Convention marquée signée par Julien Bernard. »
-    s'affiche et le dossier passe « Signée », en attente de l'acompte (220,50 €, facture émise
+    s'affiche et le dossier passe « Paiement attendu », en attente de l'acompte (220,50 €, facture émise
     aussitôt) ; un dossier sans acompte passerait « Confirmée ». L'historique porte la ligne
     « Convention signée sur papier · par Julien Bernard ».
 

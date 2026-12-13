@@ -138,7 +138,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
         retour={retour}
         reference={r.numero}
         titre={r.title || <>Réservation N°{r.numero}</>}
-        badges={<StatutResa status={r.status} lg />}
+        badges={<StatutResa status={r.status} dossier={r} lg />}
         sousTitre={
           <span className="fiche-meta">
             <span>

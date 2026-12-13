@@ -12,7 +12,7 @@ import {
   pdfPlanningSemaine,
   seriesSemaineType,
 } from "@/server/editions";
-import { signatureSuivie } from "@/server/features";
+import { suiviStatuts } from "@/server/features";
 import { requireView } from "@/server/guards";
 import { pasTrouve } from "@/server/http";
 import { reponsePdf } from "@/server/pdf";
@@ -68,7 +68,7 @@ export async function GET(req: Request) {
     evts = await occupationsSemaine(ids, lundi, filtresEvts);
     jours = libellesJours(lundi);
     feries = await feriesSemaine(lundi);
-    const resume = resumeFiltres(filtresEvts, "", await optionsServices(), await signatureSuivie());
+    const resume = resumeFiltres(filtresEvts, "", await optionsServices(), await suiviStatuts());
     sousTitre = `Semaine du ${jours[0]} au ${jours[6]}${resume ? ` · ${resume}` : ""}`;
     fichier = `planning-${lundi}.pdf`;
   }

@@ -48,6 +48,8 @@ export type DossierFermeture = DossierTouche & {
   numero: string;
   title: string;
   status: string;
+  montantTtc: number;
+  acompte: number;
   demandeur: string;
   /** Le service auquel le dossier est confié (module Processus). */
   serviceId: number | null;
@@ -78,6 +80,8 @@ export async function apercuFermeture(
         numero: true,
         title: true,
         status: true,
+        montantTtc: true,
+        acompte: true,
         serviceId: true,
         service: { select: { name: true } },
         user: { select: { firstName: true, lastName: true } },
@@ -104,6 +108,8 @@ export async function apercuFermeture(
         numero: d.numero,
         title: d.title,
         status: d.status,
+        montantTtc: d.montantTtc,
+        acompte: d.acompte,
         demandeur: d.organisation?.name ?? personne,
         serviceId: d.serviceId,
         service: d.service?.name ?? null,

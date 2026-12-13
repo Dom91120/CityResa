@@ -7,7 +7,7 @@ import { RESERVATION_STATUS, type ReservationStatus, statutAgent } from "@/lib/c
 import { nomRepresentant } from "@/lib/dossier-usager";
 import { dateMoyenne } from "@/lib/libelles";
 import { prisma } from "@/server/db";
-import { signatureSuivie } from "@/server/features";
+import { suiviStatuts } from "@/server/features";
 import type { CurrentUser } from "@/server/guards";
 import { normaliser } from "@/server/paging";
 
@@ -32,7 +32,7 @@ export async function rechercher(
   limite = 60,
 ): Promise<Resultat[]> {
   const q = normaliser(texte.trim());
-  const signature = await signatureSuivie();
+  const suivi = await suiviStatuts();
   if (q.length < 2) return [];
   const out: Resultat[] = [];
   const num = Number.parseInt(q.replace(/\D/g, ""), 10);
@@ -64,7 +64,7 @@ export async function rechercher(
       ) {
         const st =
           r.status in RESERVATION_STATUS
-            ? statutAgent(r.status as ReservationStatus, signature)
+            ? statutAgent(r.status as ReservationStatus, suivi, r)
             : undefined;
         out.push({
           type: "reservation",

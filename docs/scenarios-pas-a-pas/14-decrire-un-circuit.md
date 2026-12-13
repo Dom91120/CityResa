@@ -436,7 +436,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 52. En haut de la fiche, cliquez sur **Marquer signée (papier)**, puis validez la fenêtre par
     **Marquer signée**.
 
-    ✔ **Résultat attendu** : le dossier passe à **Signée**, mais la facture d'acompte ne part
+    ✔ **Résultat attendu** : le dossier passe à **Paiement attendu**, mais la facture d'acompte ne part
     pas d'office comme sur un dossier ordinaire : le visa de la régie est demandé (« En
     attente » dans la carte **Circuit**), la section **Documents** porte la « Convention
     signée », et l'**Historique** porte « Facture en attente ». Dans la console, le courriel

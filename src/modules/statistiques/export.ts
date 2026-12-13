@@ -3,7 +3,7 @@
  * en-têtes en gras, colonnes dimensionnées, nombres au format français.
  */
 import ExcelJS from "exceljs";
-import { ORGANISATION_TYPES } from "@/lib/constantes";
+import { ORGANISATION_TYPES, SANS_SUIVI, type Suivi } from "@/lib/constantes";
 import type { Periode } from "@/lib/periodes";
 import {
   COLONNES_EXPORT,
@@ -26,7 +26,7 @@ function entete(ws: ExcelJS.Worksheet) {
 export async function construireClasseur(
   stats: Stats,
   p: Periode,
-  signature = false,
+  suivi: Suivi = SANS_SUIVI,
 ): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
   wb.creator = "CityRésa";
@@ -34,7 +34,7 @@ export async function construireClasseur(
 
   const r = wb.addWorksheet("Réservations");
   r.columns = COLONNES_EXPORT.map((c) => ({ header: c.label, key: c.cle, width: c.largeur }));
-  for (const resa of stats.reservations) r.addRow(ligneExport(resa, p, signature));
+  for (const resa of stats.reservations) r.addRow(ligneExport(resa, p, suivi));
   for (const cle of ["montantHt", "montantTtc"]) r.getColumn(cle).numFmt = FORMAT_EURO;
   entete(r);
 

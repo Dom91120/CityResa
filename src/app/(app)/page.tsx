@@ -264,7 +264,7 @@ export default async function DashboardPage({
                         </td>
                         <td>
                           <span className="d-flex flex-column align-items-start gap-1">
-                            <StatutResa status={r.status} />
+                            <StatutResa status={r.status} dossier={r} />
                             <DateEtat r={r} />
                           </span>
                         </td>

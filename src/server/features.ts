@@ -146,6 +146,12 @@ export async function paiementsSuivis(): Promise<boolean> {
   return enabledIn(await getSettings(), "paiements");
 }
 
+/** Les deux modules dont dépend le mot d'un statut (« À signer », « Paiement attendu »). */
+export async function suiviStatuts(): Promise<{ signature: boolean; paiements: boolean }> {
+  const cfg = await getSettings();
+  return { signature: enabledIn(cfg, "signature"), paiements: enabledIn(cfg, "paiements") };
+}
+
 export async function signatureSuivie(): Promise<boolean> {
   return enabledIn(await getSettings(), "signature");
 }

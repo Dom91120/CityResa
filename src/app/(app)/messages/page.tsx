@@ -124,7 +124,7 @@ export default async function MessagesPage({
                               {r.organisation ? ` · ${r.organisation.name}` : ""}
                             </small>
                           </span>
-                          <StatutResa status={r.status} />
+                          <StatutResa status={r.status} dossier={r} />
                         </span>
                       </td>
                       <td style={{ maxWidth: 460 }}>

@@ -582,6 +582,10 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
   collectivité s'engage en acceptant, seule la signature de l'usager manque) : « Acceptée » reste
   le mot de la décision (bouton, statut initial, historique,
   courriels).
+- De même, un dossier « signée » qui attend son acompte (ou la totalité) s'affiche « Paiement
+  attendu » dans le back-office et « À régler » sur le portail ; « Signée » reste le mot du
+  dossier signé dont rien n'est attendu. Les pastilles reprennent ainsi les étapes de la frise
+  (Demande, Signature, Acompte), que leur infobulle nomme (« Étape Signature »).
 - Une organisation qui règle par virement hors de l'application (drapeau de sa fiche) ne doit
   pas d'acompte : ses factures sont émises, le dossier est confirmé dès la signature et la
   facture se marque payée d'un clic.

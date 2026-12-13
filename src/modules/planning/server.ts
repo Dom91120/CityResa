@@ -290,6 +290,9 @@ export type EvtResa = {
   numero: string;
   titre: string;
   status: string;
+  /** Montant et acompte du dossier : un dossier signé attend-il un règlement ? */
+  montantTtc: number;
+  acompte: number;
   qui: string;
   /** Type de l'organisation demandeuse ; null = particulier sans organisation. */
   typeUsager: string | null;
@@ -375,6 +378,8 @@ export async function occupationsPlanning(
             numero: true,
             title: true,
             status: true,
+            montantTtc: true,
+            acompte: true,
             serviceId: true,
             organisation: { select: { name: true, type: true } },
             user: { select: { firstName: true, lastName: true } },
@@ -395,6 +400,8 @@ export async function occupationsPlanning(
       numero: c.reservation.numero,
       titre: c.reservation.title,
       status: statutPlanning(c.reservation.status) ?? c.reservation.status,
+      montantTtc: c.reservation.montantTtc,
+      acompte: c.reservation.acompte,
       qui:
         c.reservation.organisation?.name ??
         (c.reservation.user

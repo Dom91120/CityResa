@@ -80,7 +80,7 @@ sont données en relatif : choisissez un jour hors jours fériés.
    convention**.
 
    ✔ **Résultat attendu** : le dossier passe **directement** à **Confirmée** : aucun acompte
-   n'est attendu, donc pas d'étape « Signée ». La rubrique **Factures** ne contient aucune
+   n'est attendu, donc pas d'étape « Paiement attendu ». La rubrique **Factures** ne contient aucune
    facture.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, responsable de la Vie associative).

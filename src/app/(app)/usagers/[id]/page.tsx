@@ -459,7 +459,7 @@ export default async function UsagerPage({ params }: { params: Promise<{ id: str
                           {r.gratuit ? "Gratuit" : montantAuCentime(r.montantTtc)}
                         </span>
                         <span className="pastille">
-                          <StatutResa status={r.status} />
+                          <StatutResa status={r.status} dossier={r} />
                         </span>
                       </span>
                       {/* Date et espace d'abord : c'est l'objet, en fin de ligne, qui se tronque. */}

@@ -11,7 +11,9 @@ import {
   RESERVATION_SOURCES,
   RESERVATION_STATUS,
   type ReservationStatus,
+  SANS_SUIVI,
   STATUTS_FERMES,
+  type Suivi,
   statutAgent,
 } from "@/lib/constantes";
 import { dateCourte, dateHeure, NOMS_JOURS_COURTS } from "@/lib/libelles";
@@ -263,12 +265,12 @@ export function parNature(rows: ResaStat[]): { label: string; nb: number }[] {
 /** Réservations par statut, dans l'ordre du cycle de vie. */
 export function parStatut(
   rows: { status: string }[],
-  signature = false,
+  suivi: Suivi = SANS_SUIVI,
 ): { cle: string; label: string; nb: number }[] {
   return (Object.keys(RESERVATION_STATUS) as ReservationStatus[])
     .map((cle) => ({
       cle,
-      label: statutAgent(cle, signature).label,
+      label: statutAgent(cle, suivi).label,
       nb: rows.filter((r) => r.status === cle).length,
     }))
     .filter((x) => x.nb > 0);
@@ -427,7 +429,7 @@ export const COLONNES_EXPORT: { cle: string; label: string; largeur: number }[] 
 export function ligneExport(
   r: ResaStat,
   p: Periode,
-  signature = false,
+  suivi: Suivi = SANS_SUIVI,
 ): Record<string, string | number> {
   const prevus = r.creneaux.filter((c) => c.status === "prevu").length;
   return {
@@ -435,7 +437,7 @@ export function ligneExport(
     titre: r.title,
     statut:
       r.status in RESERVATION_STATUS
-        ? statutAgent(r.status as ReservationStatus, signature).label
+        ? statutAgent(r.status as ReservationStatus, suivi, r).label
         : r.status,
     espace: r.espace.name,
     site: r.espace.site.name,
@@ -460,11 +462,15 @@ export function ligneExport(
   };
 }
 
-export function lignesCsv(rows: ResaStat[], p: Periode, signature = false): (string | number)[][] {
+export function lignesCsv(
+  rows: ResaStat[],
+  p: Periode,
+  suivi: Suivi = SANS_SUIVI,
+): (string | number)[][] {
   return [
     COLONNES_EXPORT.map((c) => c.label),
     ...rows.map((r) => {
-      const l = ligneExport(r, p, signature);
+      const l = ligneExport(r, p, suivi);
       return COLONNES_EXPORT.map((c) => l[c.cle]);
     }),
   ];

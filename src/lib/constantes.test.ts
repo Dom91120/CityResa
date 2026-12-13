@@ -2,49 +2,88 @@ import { describe, expect, it } from "vitest";
 import {
   acompteAttendu,
   ETAPES,
+  etapeDe,
   etapesFrise,
   issueDossier,
+  paiementAttendu,
   RESERVATION_STATUS,
+  SANS_SUIVI,
+  type Suivi,
   statutAgent,
   statutPlanning,
   statutUsager,
 } from "@/lib/constantes";
 
+const SIGN: Suivi = { signature: true, paiements: false };
+const TOUT: Suivi = { signature: true, paiements: true };
+const PAYANT = { montantTtc: 300, acompte: 90 };
+const GRATUIT = { montantTtc: 0, acompte: 0 };
+
 describe("statutUsager", () => {
   it("dit « À l'étude » là où l'agent lit « À traiter »", () => {
-    expect(statutUsager("a_traiter", true).label).toBe("À l'étude");
-    expect(statutUsager("a_traiter", false).label).toBe("À l'étude");
+    expect(statutUsager("a_traiter", SIGN).label).toBe("À l'étude");
+    expect(statutUsager("a_traiter", SANS_SUIVI).label).toBe("À l'étude");
   });
 
   it("dit « À signer » pour un dossier accepté, si la signature est suivie", () => {
-    expect(statutUsager("acceptee", true).label).toBe("À signer");
-    expect(statutUsager("acceptee", false).label).toBe("Acceptée");
+    expect(statutUsager("acceptee", SIGN).label).toBe("À signer");
+    expect(statutUsager("acceptee", SANS_SUIVI).label).toBe("Acceptée");
   });
 
   it("dit « Complément à fournir » là où l'agent lit « Complément demandé »", () => {
     expect(RESERVATION_STATUS.en_traitement.label).toBe("Complément demandé");
-    expect(statutUsager("en_traitement", true).label).toBe("Complément à fournir");
-    expect(statutUsager("en_traitement", false).label).toBe("Complément à fournir");
+    expect(statutUsager("en_traitement", SIGN).label).toBe("Complément à fournir");
+    expect(statutUsager("en_traitement", SANS_SUIVI).label).toBe("Complément à fournir");
+  });
+
+  it("dit « À régler » pour un dossier signé qui attend un règlement", () => {
+    expect(statutUsager("signee", TOUT, PAYANT).label).toBe("À régler");
+    expect(statutUsager("signee", TOUT, GRATUIT)).toBe(RESERVATION_STATUS.signee);
+    expect(statutUsager("signee", SIGN, PAYANT)).toBe(RESERVATION_STATUS.signee);
   });
 
   it("garde le mot du statut pour les autres", () => {
-    for (const s of ["signee", "confirmee", "terminee", "refusee"] as const)
-      expect(statutUsager(s, true)).toBe(RESERVATION_STATUS[s]);
+    for (const s of ["confirmee", "terminee", "refusee"] as const)
+      expect(statutUsager(s, TOUT, PAYANT)).toBe(RESERVATION_STATUS[s]);
   });
 });
 
 describe("statutAgent", () => {
   it("dit « À signer », comme le portail, pour un dossier accepté, si la signature est suivie", () => {
-    const s = statutAgent("acceptee", true);
+    const s = statutAgent("acceptee", SIGN);
     expect(s.label).toBe("À signer");
-    expect(s.label).toBe(statutUsager("acceptee", true).label);
+    expect(s.label).toBe(statutUsager("acceptee", SIGN).label);
     expect(s.teinte).toBe(RESERVATION_STATUS.acceptee.teinte);
   });
 
   it("garde « Acceptée » sans module de signature, et le mot des autres statuts", () => {
-    expect(statutAgent("acceptee", false)).toBe(RESERVATION_STATUS.acceptee);
-    for (const s of ["a_traiter", "en_traitement", "signee", "confirmee"] as const)
-      expect(statutAgent(s, true)).toBe(RESERVATION_STATUS[s]);
+    expect(statutAgent("acceptee", SANS_SUIVI)).toBe(RESERVATION_STATUS.acceptee);
+    for (const s of ["a_traiter", "en_traitement", "confirmee"] as const)
+      expect(statutAgent(s, TOUT, PAYANT)).toBe(RESERVATION_STATUS[s]);
+  });
+
+  it("dit « Paiement attendu » pour un dossier signé qui attend son acompte ou la totalité", () => {
+    const s = statutAgent("signee", TOUT, PAYANT);
+    expect(s.label).toBe("Paiement attendu");
+    expect(s.teinte).toBe(RESERVATION_STATUS.signee.teinte);
+    expect(statutAgent("signee", TOUT, { montantTtc: 300, acompte: 300 }).label).toBe(
+      "Paiement attendu",
+    );
+  });
+
+  it("garde « Signée » quand rien n'est attendu : dossier gratuit, sans acompte, paiements non suivis", () => {
+    expect(statutAgent("signee", TOUT, GRATUIT)).toBe(RESERVATION_STATUS.signee);
+    expect(statutAgent("signee", TOUT, { montantTtc: 300, acompte: 0 })).toBe(
+      RESERVATION_STATUS.signee,
+    );
+    expect(statutAgent("signee", SIGN, PAYANT)).toBe(RESERVATION_STATUS.signee);
+  });
+
+  it("sans dossier sous la main (filtre, légende), s'en remet au module Paiements", () => {
+    expect(statutAgent("signee", TOUT).label).toBe("Paiement attendu");
+    expect(statutAgent("signee", SIGN).label).toBe("Signée");
+    expect(paiementAttendu(TOUT)).toBe(true);
+    expect(paiementAttendu(TOUT, GRATUIT)).toBe(false);
   });
 
   it("ne touche pas au mot de la décision", () => {
@@ -112,5 +151,26 @@ describe("statutPlanning", () => {
     expect(statutPlanning("archivee")).toBe("terminee");
     expect(statutPlanning("refusee")).toBeNull();
     expect(statutPlanning("annulee")).toBeNull();
+  });
+});
+
+describe("etapeDe", () => {
+  it("situe chaque statut sur la frise", () => {
+    expect(etapeDe("a_traiter", false)).toBe("Demande");
+    expect(etapeDe("en_traitement", false)).toBe("Demande");
+    expect(etapeDe("acceptee", false)).toBe("Signature");
+    expect(etapeDe("confirmee", true)).toBe("Confirmée");
+    expect(etapeDe("terminee", false)).toBe("Terminée");
+  });
+
+  it("met un dossier signé à l'étape Acompte s'il en attend un, sinon à Confirmée", () => {
+    expect(etapeDe("signee", true)).toBe("Acompte");
+    expect(etapeDe("signee", false)).toBe("Confirmée");
+  });
+
+  it("ne dit rien hors parcours ni pour un dossier archivé", () => {
+    expect(etapeDe("refusee", false)).toBeNull();
+    expect(etapeDe("annulee", false)).toBeNull();
+    expect(etapeDe("archivee", false)).toBeNull();
   });
 });

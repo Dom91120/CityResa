@@ -315,7 +315,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 **Ce que l'on voit**
 
 - Le bouton **+ Nouvelle réservation** en haut à droite.
-- **Le parcours d'une demande** : une frise (Demande, Signature, Confirmée, Terminée, avec l'étape Acompte si la collectivité en demande un) et un tableau des étapes **À traiter**, **Complément demandé**, **À signer**, **Signée**, **Confirmée**, **Terminée**, avec pour chacune qui agit et ce qui se passe. Une phrase rappelle qu'une demande peut être **Refusée** ou **Annulée** à tout moment avant l'événement.
+- **Le parcours d'une demande** : une frise (Demande, Signature, Confirmée, Terminée, avec l'étape Acompte si la collectivité en demande un) et un tableau des étapes **À traiter**, **Complément demandé**, **À signer**, **Paiement attendu**, **Confirmée**, **Terminée**, avec pour chacune qui agit et ce qui se passe. Une phrase rappelle qu'une demande peut être **Refusée** ou **Annulée** à tout moment avant l'événement.
 - **Qui fait quoi** : une ligne par rôle (Administrateur, Gestionnaire, Agent, Financier, Élu, Lecteur, Usager) et le rappel qu'un agent peut être limité à certains espaces depuis **Mon équipe**.
 - **Questions fréquentes** : approuver une demande, signature électronique, émission des factures, lecture du planning, gestion du matériel, demandes de subvention, validation d'un nouvel usager, raccourci de recherche.
 - **Les écrans** (replié) : des raccourcis vers les principaux écrans.

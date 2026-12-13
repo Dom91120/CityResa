@@ -418,7 +418,14 @@ export function CarteReservation({ r, cfg }: { r: ReservationUsager; cfg: AppSet
       <div style={{ minWidth: 0 }}>
         <div className="d-flex align-items-center gap-2 flex-wrap">
           <span className="titre">{r.title}</span>
-          <StatutResa status={r.status} usager={{ signature: enabledIn(cfg, "signature") }} />
+          <StatutResa
+            status={r.status}
+            dossier={r}
+            usager={{
+              signature: enabledIn(cfg, "signature"),
+              paiements: enabledIn(cfg, "paiements"),
+            }}
+          />
         </div>
         <div className="meta">
           <span>

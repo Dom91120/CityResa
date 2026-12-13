@@ -218,7 +218,7 @@ des variantes.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 12 | Martine | **Mes réservations** : une pastille rose porte le nombre de conventions à signer. Ouvrez le dossier, **Lire la convention (PDF)**. | La convention reprend la salle, la date, le devis et l'identité de la Ville. |
-| 13 | Martine | Demandez le code ; lisez-le dans la console du serveur ; saisissez-le avec votre nom, cochez, **Signer la convention**. | Statut **Signée**. Phrase : « votre réservation sera confirmée à réception de l'acompte ». La **facture d'acompte** (30 %) et la **caution** (C26…) sont dans Factures & caution, « À payer » : parties ensemble, dans un seul courriel « Vos documents de paiement ». |
+| 13 | Martine | Demandez le code ; lisez-le dans la console du serveur ; saisissez-le avec votre nom, cochez, **Signer la convention**. | Statut **À régler** (« Paiement attendu » pour la Ville). Phrase : « votre réservation sera confirmée à réception de l'acompte ». La **facture d'acompte** (30 %) et la **caution** (C26…) sont dans Factures & caution, « À payer » : parties ensemble, dans un seul courriel « Vos documents de paiement ». |
 | 14 | Martine | Essayez un mauvais code avant le bon. | Refus : le nombre d'essais restants s'affiche à droite du champ du code. |
 | 15 | Sophie | Sur le dossier : section **Convention & signature**. | « Signée le… », signataire, mode électronique, adresse IP. |
 | 16 | Sophie | **Paiements** (ch. 6) › la facture d'acompte › **Enregistrer un paiement** : mode Chèque, une référence. | Facture **Payée** ; le dossier passe **Confirmée** tout seul. Martine reçoit « Paiement reçu ». |
@@ -240,7 +240,7 @@ des variantes.
 | 25 | Sophie | Section **Historique** du dossier. | Chaque étape ci-dessus, horodatée, avec son auteur. |
 
 **Règles illustrées** — délai minimal de l'espace ; profil tarifaire déduit du type et du code
-postal ; unité la moins chère ; statuts À traiter › Complément demandé › À signer › Signée ›
+postal ; unité la moins chère ; statuts À traiter › Complément demandé › À signer › Paiement attendu ›
 Confirmée › Terminée ; acompte et caution partent ensemble à la signature, le solde tout seul plus tard ; l'acompte réglé confirme le dossier ; la caution a son propre cycle ;
 les manquants ne sont pas facturés d'office.
 
@@ -272,7 +272,7 @@ d'horaire, puis annule tard.
 | 3 | Sophie | Dans **Décision** : statut initial « Acceptée », **Option jusqu'au** dans dix jours. **Créer la réservation**. | Dossier **À signer**, origine « Back-office », pastille « Option jusqu'au… ». Le créneau est bloqué au planning. |
 | 4 | Sophie | Recommencez l'étape 2 avec une date dans **dix jours**. | Refus (délai de 21 jours), sauf en cochant **Passer outre le délai et l'horizon**. Annulez la saisie. |
 | 5 | Sophie | Saisissez une autre réservation sur le **même créneau** que l'étape 2. | Conflit, avec l'encadré **Créneaux équivalents libres**. Annulez la saisie. |
-| 6 | Julien | Portail › dossier : l'échéance de l'option est affichée. Signez la convention (code dans la console). | Statut **Signée** ; l'option tombe. Le dossier dépassant 1 000 €, l'émission de l'acompte et de la caution est **retenue** : le « Visa de la régie avant de facturer » est demandé d'office (carte Circuit). |
+| 6 | Julien | Portail › dossier : l'échéance de l'option est affichée. Signez la convention (code dans la console). | Statut **À régler** ; l'option tombe. Le dossier dépassant 1 000 €, l'émission de l'acompte et de la caution est **retenue** : le « Visa de la régie avant de facturer » est demandé d'office (carte Circuit). |
 | 6 bis | Hélène, puis Sophie | Hélène : **Mes étapes** › **Visa accordé**. Sophie : sur le dossier, **Facturer l'acompte**. | La facture d'acompte et la caution (C26…) partent ensemble, dans un seul courriel. |
 | 7 | Sophie | Enregistrez le paiement de l'acompte (Virement). | Dossier **Confirmée**. |
 | 8 | Sophie | Sur le dossier, crayon du créneau (ch. 2.13) : décalez à 10 h – 19 h, **Prévenir l'usager par courriel**, **Déplacer**. | Les montants sont recalculés ; la convention étant signée, un **avenant** numéroté est édité. |
@@ -311,7 +311,7 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | 3 | Sandra | Envoyez la demande. | Statut **À l'étude**. |
 | 4 | Sophie | Ouvrez le dossier : section **Montants**. | Lignes à zéro, total « Gratuit ». Section Demandeur : profil « Association de la commune ». |
 | 5 | Sophie | **Approuver**. | Statut **À signer**, convention à signer. |
-| 6 | Sandra | Signez la convention. | Le dossier passe **directement Confirmée** : pas d'acompte attendu, donc pas d'étape « Signée ». Aucune facture, aucune caution. |
+| 6 | Sandra | Signez la convention. | Le dossier passe **directement Confirmée** : pas d'acompte attendu, donc pas d'étape « Paiement attendu ». Aucune facture, aucune caution. |
 | 7 | Sophie | Section **Factures & caution** du dossier. | Section vide : ni acompte ni solde (mise à disposition gratuite), ni caution (secteur Salles). |
 | 8 | Sophie | **Valorisation** (ch. 7.5), exercice en cours, ligne Around dance, dépliez « N dossiers ». | Le dossier compte dans les heures mises à disposition et dans l'**avantage en nature** (valeur de référence moins redevance nulle). |
 
@@ -862,7 +862,7 @@ portail et invite les usagers qu'elle a enregistrés entre-temps (guide 9.3).
 | 4 | Sophie | **Usagers** › **Créer un usager** : une association « Amicale des essais », avec un **Courriel de l'organisation** et un représentant (prénom, nom). | Le formulaire n'a plus la partie « Premier compte d'accès ». La fiche est créée « sans compte d'accès » ; la section Membres explique que le compte viendra à l'ouverture. Dans la liste, l'onglet **Sans compte** la contient. |
 | 5 | Sophie | **Campagnes** › « Créneaux annuels 2026-2027 » › **Saisir un vœu** : l'Amicale, Salle Henri Matisse, samedi, 14 h à 18 h, une activité. | « Vœu enregistré pour Amicale des essais ». Il apparaît « En attente » dans l'onglet de la salle et s'arbitre comme les autres. Un créneau de moins de quatre heures ou hors des horaires de la salle est refusé avec le motif, comme sur le portail. |
 | 6 | Sophie | Ouvrez R260017 (acceptée, à signer) : lisez la carte « Convention à signer », puis **Relancer l'usager**. | La carte dit que la signature se fait sur papier. Dans la console : « Convention à nous retourner signée… », avec `convention-R260017.pdf` en pièce jointe et aucun lien vers le portail. |
-| 7 | Sophie | Sur R260017 : **Marquer signée (papier)**, vérifiez le nom du signataire (prérempli). | Le dossier passe « Signée » (ou « Confirmée » sans acompte) ; l'historique porte la signature sur papier. |
+| 7 | Sophie | Sur R260017 : **Marquer signée (papier)**, vérifiez le nom du signataire (prérempli). | Le dossier passe « Paiement attendu » (ou « Confirmée » sans acompte) ; l'historique porte la signature sur papier. |
 
 ### C. Les conditions d'utilisation
 

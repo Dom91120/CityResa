@@ -5,6 +5,8 @@
 import { Icone } from "@/components/icones";
 import {
   acompteAttendu,
+  type DossierPaye,
+  etapeDe,
   etapesFrise,
   FACTURE_STATUS,
   issueDossier,
@@ -13,11 +15,12 @@ import {
   RESERVATION_STATUS,
   type ReservationStatus,
   SUBVENTION_STATUS,
+  type Suivi,
   statutAgent,
   statutUsager,
 } from "@/lib/constantes";
 import { initiales } from "@/lib/libelles";
-import { paiementsSuivis, signatureSuivie } from "@/server/features";
+import { paiementsSuivis, suiviStatuts } from "@/server/features";
 
 /** Une pastille colorée : `<Chip teinte="rose">À traiter</Chip>`. */
 export function Chip({
@@ -47,26 +50,36 @@ export function Chip({
 
 /**
  * Le statut d'une réservation : UN mot, UNE couleur, partout dans le back-office (statutAgent :
- * « Acceptée » s'y lit « À signer » quand la signature est suivie). Sur le
- * portail (`usager`), trois statuts prennent le mot de l'usager (statutUsager), même couleur.
+ * « Acceptée » s'y lit « À signer » quand la signature est suivie, « Signée » se lit « Paiement
+ * attendu » quand le dossier attend un règlement). Sur le portail (`usager`), les statuts
+ * prennent le mot de l'usager (statutUsager), même couleur. L'infobulle situe le dossier sur la
+ * frise (« Étape Signature ») avant de dire ce qui est attendu.
  */
 export async function StatutResa({
   status,
+  dossier,
   lg = false,
   usager,
 }: {
   status: string;
+  /** Le montant et l'acompte du dossier : un dossier signé attend-il un règlement ? */
+  dossier: DossierPaye;
   lg?: boolean;
-  usager?: { signature: boolean };
+  usager?: Suivi;
 }) {
   const s = RESERVATION_STATUS[status as ReservationStatus];
   if (!s) return <Chip lg={lg}>{status}</Chip>;
-  const mot = usager
-    ? statutUsager(status as ReservationStatus, usager.signature)
-    : statutAgent(status as ReservationStatus, await signatureSuivie());
+  const st = status as ReservationStatus;
+  const suivi = usager ?? (await suiviStatuts());
+  const mot = usager ? statutUsager(st, suivi, dossier) : statutAgent(st, suivi, dossier);
+  const etape = etapeDe(st, acompteAttendu(dossier, suivi.paiements));
   // Un mot long s'écrit en abrégé sur la pastille (« Compl. demandé ») ; l'infobulle le dit en entier.
+  const titre = [etape ? `Étape ${etape}` : null, mot.court ? mot.label : null]
+    .filter(Boolean)
+    .map((x) => `${x}. `)
+    .join("");
   return (
-    <Chip teinte={s.teinte} lg={lg} titre={mot.court ? `${mot.label}. ${mot.aide}` : mot.aide}>
+    <Chip teinte={s.teinte} lg={lg} titre={`${titre}${mot.aide}`}>
       {mot.court ?? mot.label}
     </Chip>
   );

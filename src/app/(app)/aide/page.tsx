@@ -144,7 +144,7 @@ export default async function AidePage() {
                 <tr key={e.statut}>
                   <td>
                     <Chip teinte={RESERVATION_STATUS[e.statut].teinte}>
-                      {statutAgent(e.statut, page.features.signature).label}
+                      {statutAgent(e.statut, page.features).label}
                     </Chip>
                   </td>
                   <td className="small fw-medium">{e.qui}</td>

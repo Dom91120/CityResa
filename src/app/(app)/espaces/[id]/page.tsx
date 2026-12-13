@@ -831,7 +831,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
                               : "—")}
                         </td>
                         <td>
-                          <StatutResa status={c.reservation.status} />
+                          <StatutResa status={c.reservation.status} dossier={c.reservation} />
                         </td>
                       </tr>
                     ))}

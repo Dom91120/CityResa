@@ -31,7 +31,7 @@ Les niveaux de chaque rôle se règlent dans **Administration › Rôles & permi
 | 3 | Demande | Dépose la demande (devis en direct) | Ou saisit la demande à sa place | Accusé de réception, notification des agents de l'espace | À traiter |
 | 4 | Instruction | Répond aux questions dans le fil | Pose des questions, ajuste, pose une option | Relance et libération d'une option échue | Complément demandé |
 | 5 | Décision | — | **Approuver** ou **Décliner** (avec motif) | Revérifie la disponibilité, génère la convention | À signer / Refusée |
-| 6 | Signature | Signe avec le code reçu par SMS ou courriel | — | Relance de signature ; acompte facturé | Signée |
+| 6 | Signature | Signe avec le code reçu par SMS ou courriel | — | Relance de signature ; acompte facturé | Paiement attendu |
 | 7 | Paiement | Règle (régie, chèque, virement, mandat) | Enregistre le règlement | Confirme le dossier à réception de l'acompte | Confirmée |
 | 8 | Avant l'événement | Reçoit les consignes d'accès | Sort le matériel, état des lieux d'entrée | Rappels J-7 et J-1 | Confirmée |
 | 9 | Après l'événement | — | Présences, retour du matériel, état des lieux de sortie, caution | Clôture, facture de solde, archivage | Terminée › Archivée |
@@ -100,7 +100,7 @@ l'un attribué (et son dossier), l'autre refusé (et son motif).*
 ## 10.4 Entreprise : séminaire ou formation payante
 
 *Exemple : Médéric Formation (Boulogne), convention annuelle à Maison Blanche
-(dossier R260020, statut « Signée »).*
+(dossier R260020, statut « Paiement attendu »).*
 
 1. **Inscription** avec raison sociale, SIRET et dirigeant ; le profil « entreprise » applique
    la grille tarifaire entreprise (chapitre 1).
@@ -108,7 +108,7 @@ l'un attribué (et son dossier), l'autre refusé (et son motif).*
    (heure, demi-journée, journée, soirée, week-end ou forfait) ; TVA, acompte et caution sont
    affichés (chapitres 1 et 4).
 3. **Signature** de la convention ; une **facture d'acompte** est émise, le dossier reste
-   « Signée » jusqu'à son règlement (chapitre 6).
+   « Paiement attendu » jusqu'à son règlement (chapitre 6).
 4. **Règlement** par virement ou mandat, enregistré par la Ville : le dossier passe
    « Confirmée ».
 5. Après l'événement, **facture de solde** ; la caution suit son propre cycle (attendue,

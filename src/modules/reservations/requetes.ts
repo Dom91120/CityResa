@@ -11,6 +11,8 @@ import {
   RESERVATION_SOURCES,
   RESERVATION_STATUS,
   type ReservationStatus,
+  SANS_SUIVI,
+  type Suivi,
   statutAgent,
 } from "@/lib/constantes";
 import { nomRepresentant } from "@/lib/dossier-usager";
@@ -394,7 +396,7 @@ export async function optionsFiltres(): Promise<{
 
 export function lignesCsv(
   rows: ReservationListe[],
-  signature = false,
+  suivi: Suivi = SANS_SUIVI,
 ): (string | number | null)[][] {
   const entete = [
     "Numéro",
@@ -426,7 +428,7 @@ export function lignesCsv(
       r.numero,
       r.title,
       r.status in RESERVATION_STATUS
-        ? statutAgent(r.status as ReservationStatus, signature).label
+        ? statutAgent(r.status as ReservationStatus, suivi, r).label
         : r.status,
       r.espace.name,
       r.espace.site.name,

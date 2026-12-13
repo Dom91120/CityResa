@@ -101,8 +101,9 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 | --- | --- | --- |
 | À traiter | Demande reçue, en attente d'une décision | Complément demandé, À signer, Confirmée, Refusée, Annulée |
 | Complément demandé | Des informations ont été demandées à l'usager | À traiter, À signer, Confirmée, Refusée, Annulée |
-| À signer | Demande acceptée : convention à signer | Signée, Confirmée, Annulée, Complément demandé |
-| Signée | Convention signée : paiement ou confirmation en attente | Confirmée, Annulée |
+| À signer | Demande acceptée : convention à signer | Paiement attendu (ou Signée), Confirmée, Annulée, Complément demandé |
+| Paiement attendu | Convention signée : le règlement de l'acompte (ou de la totalité, pour qui paie d'avance) confirmera le dossier | Confirmée, Annulée |
+| Signée | Convention signée, sans règlement attendu (cas rare : statut changé à la main, dossier devenu gratuit) | Confirmée, Annulée |
 | Confirmée | L'espace est réservé ; la carte de décision signale la caution tant qu'elle n'est pas reçue | Terminée, Annulée |
 | Terminée | L'événement a eu lieu | Archivée |
 | Refusée | Demande déclinée (avec motif) | Archivée, À traiter (réouverture) |
@@ -111,11 +112,13 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 « À signer » est le mot affiché pour une demande acceptée, le même que sur le portail : la collectivité s'est engagée en acceptant, il ne manque que la signature de l'usager. La décision, elle, garde son mot : le bouton **Approuver**, le statut initial « Acceptée » d'une saisie directe et la ligne « acceptée » de l'historique.
 
+De même, « Paiement attendu » est le mot d'un dossier signé qui attend son acompte ou la totalité (« À régler » sur le portail) ; « Signée » reste le mot de l'historique et celui du dossier signé dont rien n'est attendu. Chaque pastille dit ainsi ce que le dossier attend, et son infobulle le situe sur la frise : « Étape Demande », « Étape Signature », « Étape Acompte »…
+
 La carte de décision propose, selon le statut :
 
 - **À traiter / Complément demandé** : **Approuver**, **Décliner**, et le lien **J'ai besoin d'informations**.
 - **À signer** : **Relancer l'usager**, **Marquer signée (papier)** et le lien **Annuler la réservation**.
-- **Signée** : **Confirmer** (sans attendre le paiement) et **Annuler** ; **Facturer l'acompte** (ou **Facturer la totalité**, si l'usager paie d'avance) si la pièce n'est pas partie d'elle-même à la signature. Si le montant du dossier a changé depuis sa facturation, la carte le signale et renvoie à la section **Factures & caution**.
+- **Paiement attendu** (ou **Signée**) : **Confirmer** (sans attendre le paiement) et **Annuler** ; **Facturer l'acompte** (ou **Facturer la totalité**, si l'usager paie d'avance) si la pièce n'est pas partie d'elle-même à la signature. Si le montant du dossier a changé depuis sa facturation, la carte le signale et renvoie à la section **Factures & caution**.
 - **Confirmée** : **Terminer** et **Annuler**. Tant que la caution n'est pas reçue, la carte s'intitule « Confirmée, caution attendue », rappelle son montant et le numéro de la caution émise au début du dossier, et propose **Enregistrer le règlement** ; sans pièce de caution (module Paiements désactivé, ou émission retenue par un visa), **Marquer la caution encaissée**.
 - **Terminée** : **Archiver**.
 - **Refusée** : **Archiver** et **Rouvrir** ; **Annulée** : **Archiver**.
@@ -125,7 +128,7 @@ La carte de décision propose, selon le statut :
 - Les dossiers à traiter, en attente d'un complément, acceptés, signés et confirmés occupent l'espace : le créneau n'est plus disponible pour quelqu'un d'autre.
 - Accepter ou confirmer revérifie la disponibilité : si un autre dossier a pris le créneau entre-temps, l'acceptation est refusée avec le nom du dossier en conflit.
 - Si la signature électronique est désactivée, une demande acceptée passe directement « Confirmée ».
-- Une convention signée sans acompte attendu confirme le dossier d'office ; avec un acompte, le dossier reste « Signée » jusqu'au règlement de l'acompte, qui le confirme automatiquement.
+- Une convention signée sans acompte attendu confirme le dossier d'office ; avec un acompte, le dossier reste « Paiement attendu » jusqu'au règlement de l'acompte, qui le confirme automatiquement.
 - Un refus ou une annulation libère tous les créneaux du dossier ; le motif est repris dans le courriel envoyé à l'usager.
 - Selon le réglage choisi par la Ville, une pièce attendue manquante ou expirée (statuts, assurance) peut bloquer l'acceptation.
 

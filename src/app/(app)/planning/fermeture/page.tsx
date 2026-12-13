@@ -146,7 +146,7 @@ export default async function FermeturePage({
                         </td>
                         <td>{d.demandeur || <span className="text-faint">—</span>}</td>
                         <td>
-                          <StatutResa status={d.status} />
+                          <StatutResa status={d.status} dossier={d} />
                         </td>
                         <td className="small">
                           {d.occurrences.map((o) => (

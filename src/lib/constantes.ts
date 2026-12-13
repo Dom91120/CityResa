@@ -179,16 +179,44 @@ export const RESERVATION_STATUS: Record<
   archivee: { label: "Archivée", teinte: "slate", aide: "Dossier clos et archivé.", actif: false },
 };
 
+/** Les modules qui changent le mot d'un statut : signature des conventions, paiements. */
+export type Suivi = { signature: boolean; paiements: boolean };
+/** Aucun module suivi : chaque statut garde son mot. */
+export const SANS_SUIVI: Suivi = { signature: false, paiements: false };
+/** Ce qu'il faut d'un dossier pour savoir si un règlement y est attendu. */
+export type DossierPaye = { montantTtc: number; acompte: number };
+
+/**
+ * Un dossier signé attend-il un règlement (acompte, ou totalité pour qui paie d'avance) ? Sans
+ * dossier sous la main (filtre, légende, regroupement), le module Paiements répond : un dossier
+ * ne reste « signé » que dans ce cas, sauf exception (statut forcé, dossier devenu gratuit).
+ */
+export function paiementAttendu(suivi: Suivi, dossier?: DossierPaye): boolean {
+  return dossier ? acompteAttendu(dossier, suivi.paiements) : suivi.paiements;
+}
+
+/**
+ * L'étape de la frise où se trouve un statut : « Demande », « Signature », « Acompte »… Rien
+ * pour un dossier refusé ou annulé, sorti du parcours, ni pour un dossier archivé, dont l'issue
+ * ne se lit pas dans le statut.
+ */
+export function etapeDe(status: ReservationStatus, acompte: boolean): string | null {
+  if (status === "archivee") return null;
+  return etapesFrise(acompte).find((e) => e.statuts.includes(status))?.label ?? null;
+}
+
 /**
  * Le mot et l'aide d'un statut pour l'USAGER (portail). Trois statuts y changent de nom, pour
  * dire ce qui se passe de son point de vue : « À traiter » est le mot de l'agent (pour l'usager,
  * sa demande est « À l'étude ») ; là où l'agent a demandé un complément, l'usager en a un « à
  * fournir » ; un dossier accepté attend sa signature (« À signer »), si la signature de la
- * convention est suivie (`signature`). La couleur reste celle du statut.
+ * convention est suivie ; un dossier signé qui attend un règlement est « À régler ». La couleur
+ * reste celle du statut.
  */
 export function statutUsager(
   status: ReservationStatus,
-  signature: boolean,
+  suivi: Suivi,
+  dossier?: DossierPaye,
 ): { label: string; court?: string; aide: string } {
   if (status === "a_traiter")
     return { label: "À l'étude", aide: "Demande reçue : la collectivité l'étudie." };
@@ -198,8 +226,13 @@ export function statutUsager(
       court: "Compl. à fournir",
       aide: "La collectivité vous a demandé des précisions : répondez dans le fil de discussion.",
     };
-  if (status === "acceptee" && signature)
+  if (status === "acceptee" && suivi.signature)
     return { label: "À signer", aide: "Demande acceptée : il vous reste à signer la convention." };
+  if (status === "signee" && paiementAttendu(suivi, dossier))
+    return {
+      label: "À régler",
+      aide: "Convention signée : votre réservation sera confirmée à réception de votre règlement.",
+    };
   return RESERVATION_STATUS[status];
 }
 
@@ -208,17 +241,26 @@ export function statutUsager(
  * signature de la convention est suivie (`signature`), la pastille dit plutôt ce que le dossier
  * attend, du même mot que sur le portail : « À signer » (la collectivité s'est engagée en
  * acceptant, seule la signature de l'usager manque). La décision, elle, garde son mot (boutons, statut initial,
- * historique, courriels). Sans module de signature, rien ne change.
+ * historique, courriels). Sans module de signature, rien ne change. De même, un dossier signé
+ * qui attend son acompte (ou la totalité) se lit « Paiement attendu » : « Signée » reste le mot
+ * du dossier signé dont rien n'est attendu.
  */
 export function statutAgent(
   status: ReservationStatus,
-  signature: boolean,
+  suivi: Suivi,
+  dossier?: DossierPaye,
 ): { label: string; court?: string; teinte: string; aide: string; actif: boolean } {
-  if (status === "acceptee" && signature)
+  if (status === "acceptee" && suivi.signature)
     return {
       ...RESERVATION_STATUS.acceptee,
       label: "À signer",
       aide: "Demande acceptée : la signature de la convention est attendue.",
+    };
+  if (status === "signee" && paiementAttendu(suivi, dossier))
+    return {
+      ...RESERVATION_STATUS.signee,
+      label: "Paiement attendu",
+      aide: "Convention signée : le règlement de l'acompte (ou de la totalité) confirmera le dossier.",
     };
   return RESERVATION_STATUS[status];
 }

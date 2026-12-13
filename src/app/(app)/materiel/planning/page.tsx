@@ -236,10 +236,7 @@ export default async function PlanningMaterielPage({
           <FiltreCases
             name="statut"
             icone="circle-check"
-            options={STATUTS_OCCUPANTS.map((s) => [
-              s,
-              statutAgent(s, page.features.signature).label,
-            ])}
+            options={STATUTS_OCCUPANTS.map((s) => [s, statutAgent(s, page.features).label])}
             choisis={statutsChoisis}
             tous="Tous les dossiers"
             plusieurs={(n) => `${n} statuts`}

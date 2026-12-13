@@ -112,7 +112,7 @@ choisissez un jour ouvré, hors jours fériés.
     vérifiez **Votre nom complet**, cochez **J'ai lu la convention et j'en accepte les termes**,
     puis cliquez sur **Signer la convention**.
 
-    ✔ **Résultat attendu** : le statut passe à **Signée**. L'option tombe : son échéance n'est
+    ✔ **Résultat attendu** : le statut passe à **À régler**. L'option tombe : son échéance n'est
     plus affichée. La section **Factures & caution** reste vide : le dossier dépassant 1 000 €,
     son circuit retient l'émission derrière le « Visa de la régie avant de facturer ».
 

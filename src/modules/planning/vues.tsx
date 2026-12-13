@@ -8,7 +8,7 @@ import { Vignette } from "@/components/documents";
 import { type ElementFrise, EnteteFrise, PisteFrise, styleFrise } from "@/components/frise";
 import { Icone } from "@/components/icones";
 import { type PlageMinutes, soustraire } from "@/lib/affectation";
-import { JOURS_ISO } from "@/lib/constantes";
+import { JOURS_ISO, type Suivi } from "@/lib/constantes";
 import { ymdUtc } from "@/lib/date-utc";
 import { bornesFrise, minutesDuJour, ouvertureDuJour, positionFrise } from "@/lib/frise";
 import { dateCourte, periode as libellePeriode, nomCourt } from "@/lib/libelles";
@@ -898,14 +898,14 @@ export function VueJour({
  */
 export function LegendePlanning({
   couleur,
-  signature,
+  suivi,
   vue,
 }: {
   couleur: Couleur;
-  signature: boolean;
+  suivi: Suivi;
   vue: "semaine" | "mois" | "jour";
 }) {
-  const teintes = legende(couleur, signature);
+  const teintes = legende(couleur, suivi);
   return (
     <ul className="list-inline small text-muted mt-2 mb-0 legende-frise" aria-label="Légende">
       {teintes.length ? (

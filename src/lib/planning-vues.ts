@@ -11,8 +11,10 @@ import {
   ORGANISATION_TYPES,
   RESERVATION_STATUS,
   type ReservationStatus,
+  SANS_SUIVI,
   SECTEURS,
   STATUTS_PLANNING,
+  type Suivi,
   statutAgent,
 } from "@/lib/constantes";
 import type { Intervalle } from "@/lib/creneaux";
@@ -69,7 +71,7 @@ export function seuilArchives(annees: number, maintenant: Date): Date | null {
   return d;
 }
 
-export function legende(mode: Couleur, signature = false): [string, string][] {
+export function legende(mode: Couleur, suivi: Suivi = SANS_SUIVI): [string, string][] {
   if (mode === "statut")
     return (
       Object.entries(RESERVATION_STATUS) as [
@@ -78,7 +80,7 @@ export function legende(mode: Couleur, signature = false): [string, string][] {
       ][]
     )
       .filter(([k]) => STATUTS_PLANNING.includes(k))
-      .map(([k, v]) => [statutAgent(k, signature).label, `var(--${v.teinte}-text)`]);
+      .map(([k, v]) => [statutAgent(k, suivi).label, `var(--${v.teinte}-text)`]);
   if (mode === "usager")
     return Object.entries(ORGANISATION_TYPE_TEINTES).map(([k, t]) => [
       LIBELLES_TYPES[k] ?? k,
@@ -230,13 +232,13 @@ export function resumeFiltres(
   secteur = "",
   /** Les noms des services, pour dire le filtre en clair. */
   services: readonly [string, string][] = [],
-  /** La signature des conventions est suivie (le mot du statut « Acceptée » en dépend). */
-  signature = false,
+  /** Signature et paiements suivis : le mot des statuts « Acceptée » et « Signée » en dépend. */
+  suivi: Suivi = SANS_SUIVI,
 ): string {
   const parts: string[] = [];
   if (secteur && SECTEURS[secteur]) parts.push(`Secteur : ${SECTEURS[secteur].label}`);
   if (f.statuts.length)
-    parts.push(`Statut : ${f.statuts.map((s) => statutAgent(s, signature).label).join(", ")}`);
+    parts.push(`Statut : ${f.statuts.map((s) => statutAgent(s, suivi).label).join(", ")}`);
   if (f.types.length)
     parts.push(`Usagers : ${f.types.map((t) => ORGANISATION_TYPES[t] ?? t).join(", ")}`);
   if (f.services?.length) {
@@ -546,6 +548,9 @@ export type LigneListe = {
   titre: string;
   qui: string;
   status: string | null;
+  /** Montant et acompte du dossier (0 pour un blocage) : le mot d'un dossier signé en dépend. */
+  montantTtc: number;
+  acompte: number;
   reservationId: number | null;
   numero: string | null;
   /** Type de l'organisation ; null pour un particulier sans organisation et pour un blocage. */
@@ -560,6 +565,8 @@ export function lignesListe(
     numero: string;
     titre: string;
     status: string;
+    montantTtc?: number;
+    acompte?: number;
     qui: string;
     typeUsager?: string | null;
     espaceId: number;
@@ -584,6 +591,8 @@ export function lignesListe(
       titre: c.titre,
       qui: c.qui,
       status: c.status,
+      montantTtc: c.montantTtc ?? 0,
+      acompte: c.acompte ?? 0,
       reservationId: c.reservationId,
       numero: c.numero,
       typeUsager: c.typeUsager ?? null,
@@ -597,6 +606,8 @@ export function lignesListe(
       titre: b.motif || "Indisponible",
       qui: "",
       status: null,
+      montantTtc: 0,
+      acompte: 0,
       reservationId: null,
       numero: null,
       typeUsager: null,
@@ -632,7 +643,7 @@ const jourUtc = (d: Date) => {
 export function lignesExport(
   lignes: readonly LigneListe[],
   espaces: ReadonlyMap<number, { name: string; site: string }>,
-  signature = false,
+  suivi: Suivi = SANS_SUIVI,
 ): LigneExport[] {
   return lignes.map((l) => {
     // Une fin à minuit pile appartient au jour qui s'achève, pas au suivant.
@@ -653,7 +664,7 @@ export function lignesExport(
       typeUsager: resa ? (ORGANISATION_TYPES[l.typeUsager ?? "particulier"] ?? "") : "",
       statut: l.status
         ? l.status in RESERVATION_STATUS
-          ? statutAgent(l.status as ReservationStatus, signature).label
+          ? statutAgent(l.status as ReservationStatus, suivi, l).label
           : l.status
         : "Bloqué",
     };

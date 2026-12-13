@@ -164,7 +164,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - Le menu de l'espace usager : **Espaces**, **Mes réservations**, **Mes vœux**, **Mes messages** et, pour une association, **Mes subventions**. À droite, le bouton à votre prénom ouvre **Mon organisation**, **Mon compte** et **Déconnexion** (sur un petit écran, tout se trouve dans le menu ☰). La pastille rose à côté de **Mes réservations** compte les conventions à signer (survolez-la : « 1 à signer ») et disparaît quand il n'y en a plus ; le chiffre à côté de **Mes messages** compte les messages non lus.
 - Le bouton **Nouvelle demande** et les onglets **En cours**, **À signer** et **Passées et archivées**, avec leur nombre de dossiers. **À signer** ne montre que les demandes acceptées dont la convention attend votre signature : son chiffre est celui de la pastille rose de **Mes réservations** dans le menu, et l'onglet n'apparaît que s'il y a au moins une convention à signer.
 - Une ligne par dossier : photo, objet, statut (Confirmée, À signer, À l'étude…), espace, date et horaires, numéro (N° R260026) et bouton **Voir le dossier**.
-- Deux statuts portent ici le mot de l'usager : **À l'étude** (la Ville lit « À traiter » dans son outil), **Complément à fournir**, abrégé « Compl. à fournir » sur la pastille (« Complément demandé » pour la Ville). Les autres sont les mêmes des deux côtés, dont **À signer** pour une demande acceptée dont la convention reste à signer.
+- Trois statuts portent ici le mot de l'usager : **À l'étude** (la Ville lit « À traiter » dans son outil), **Complément à fournir**, abrégé « Compl. à fournir » sur la pastille (« Complément demandé » pour la Ville) et **À régler**, pour un dossier signé dont l'acompte ou la totalité est attendu (« Paiement attendu » pour la Ville). Les autres sont les mêmes des deux côtés, dont **À signer** pour une demande acceptée dont la convention reste à signer. Au survol, la pastille situe le dossier sur la frise (« Étape Signature ») avant de dire ce qui est attendu.
 - Sous chaque dossier, la phrase « prochaine étape », en gras et à la couleur du statut quand c'est à vous d'agir (répondre, signer, régler), et une frise en quatre étapes : Demande, Signature, Confirmée, Terminée. Quand un acompte est attendu, une étape **Acompte** s'intercale avant Confirmée : le dossier signé y reste jusqu'au règlement.
 
 **Comment faire**
@@ -242,7 +242,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - Nom, date, heure et adresse de connexion du signataire sont conservés dans le dossier.
 - Des relances automatiques sont envoyées tant que la convention n'est pas signée.
 - Si le dossier est une option avec une date limite, il faut signer avant cette date, sinon le créneau est libéré.
-- Après la signature, le dossier est confirmé tout de suite s'il n'y a pas d'acompte. Sinon, il passe en « Signée » jusqu'au paiement de l'acompte (section 1.11).
+- Après la signature, le dossier est confirmé tout de suite s'il n'y a pas d'acompte. Sinon, il passe en « À régler » jusqu'au paiement de l'acompte (section 1.11).
 - Si les créneaux changent après la signature, un **avenant** à signer apparaît de la même façon.
 
 ## 1.10 Dossier confirmé : montants, factures et annulation
@@ -285,10 +285,10 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 **Qui** — Les usagers dont la réservation est payante (ici, une entreprise).
 
 ![Dossier signé d'une entreprise](captures/entreprise-dossier-signe.webp)
-*Figure — un dossier « Signée » de Médéric Formation : convention signée, acompte à payer.*
+*Figure — un dossier « À régler » de Médéric Formation : convention signée, acompte à payer.*
 
 **Ce que l'on voit**
-- Le statut **Signée** et la phrase « Convention signée : votre réservation sera confirmée à réception de l'acompte. »
+- Le statut **À régler** et la phrase « Convention signée : votre réservation sera confirmée à réception de l'acompte. »
 - **Montants** : location, options, régisseur à l'heure et matériel, total de 1 852,50 €, dont 555,75 € d'acompte à la signature, et caution de 1 000 €.
 - **Factures** : une seule facture d'acompte, « À payer », avec son échéance et son **PDF**.
 

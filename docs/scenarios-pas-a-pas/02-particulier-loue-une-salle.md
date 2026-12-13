@@ -186,7 +186,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 26. Recommencez avec le bon code : saisissez-le dans **Code reçu (6 chiffres)**, vérifiez
     **Votre nom complet**, cochez la case, puis cliquez sur **Signer la convention**.
 
-    ✔ **Résultat attendu** : le statut passe à **Signée**. La phrase du dossier indique que
+    ✔ **Résultat attendu** : le statut passe à **À régler** (« Paiement attendu » pour la Ville). La phrase du dossier indique que
     « votre réservation sera confirmée à réception de l'acompte ». Dans la rubrique
     **Factures & caution**, la facture d'acompte (30 %) et la caution de 400 € (numérotée
     C26…) sont « À payer » : elles sont parties ensemble, dans un seul courriel « Vos documents
@@ -416,7 +416,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 
     ✔ **Résultat attendu** : la convention est enregistrée comme signée sur papier, sans
     signature en ligne (mode « Papier, enregistrée par un agent »), et le dossier avance : il
-    passe à **Signée** et sa facture d'acompte est émise.
+    passe à **Paiement attendu** et sa facture d'acompte est émise.
 
 ## Ce qu'il faut retenir
 
@@ -424,7 +424,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
   moins 10 jours à l'avance.
 - Le **profil tarifaire** est déduit du type d'usager et du code postal.
 - L'**unité la moins chère** est retenue d'office (la journée plutôt que huit heures et demie).
-- Les statuts s'enchaînent : À traiter, Complément demandé, À signer, Signée, Confirmée, Terminée.
+- Les statuts s'enchaînent : À traiter, Complément demandé, À signer, Paiement attendu, Confirmée, Terminée.
 - L'**acompte** et la **caution** partent ensemble à la signature ; l'acompte réglé confirme
   le dossier ; le **solde** part tout seul, avant l'événement ou à la clôture.
 - La **caution** a son propre cycle : attendue, encaissée, puis restituée ou retenue.

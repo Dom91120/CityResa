@@ -1,5 +1,12 @@
 import { Icone } from "@/components/icones";
-import { ORGANISATION_TYPES, SECTEURS, STATUTS_PLANNING, statutAgent } from "@/lib/constantes";
+import {
+  ORGANISATION_TYPES,
+  SANS_SUIVI,
+  SECTEURS,
+  STATUTS_PLANNING,
+  type Suivi,
+  statutAgent,
+} from "@/lib/constantes";
 import { nomCourt, nomFiltre } from "@/lib/libelles";
 import {
   COULEURS,
@@ -241,10 +248,10 @@ export function FiltreCreneaux({
   secteurs,
   services = [],
   hrefAucun,
-  signature = false,
+  suivi = SANS_SUIVI,
 }: {
-  /** La signature des conventions est suivie : « Acceptée » se lit « À signer ». */
-  signature?: boolean;
+  /** Signature et paiements suivis : « Acceptée » se lit « À signer », « Signée », « Paiement attendu ». */
+  suivi?: Suivi;
   filtres: FiltresEvts;
   secteur: string;
   /** Les secteurs présents dans le périmètre ; le choix n'est proposé que s'il y en a plusieurs. */
@@ -341,7 +348,7 @@ export function FiltreCreneaux({
         <div className="dropdown-header px-2">Statut du dossier</div>
         {cases(
           "statut",
-          STATUTS_PLANNING.map((s) => [s, statutAgent(s, signature).label]),
+          STATUTS_PLANNING.map((s) => [s, statutAgent(s, suivi).label]),
           filtres.statuts,
         )}
         <div className="dropdown-header px-2">Type d'usager</div>

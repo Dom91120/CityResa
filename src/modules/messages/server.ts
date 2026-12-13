@@ -17,6 +17,8 @@ const INCLUDE_MESSAGE = {
       numero: true,
       title: true,
       status: true,
+      montantTtc: true,
+      acompte: true,
       startAt: true,
       espace: { select: { name: true, shortName: true, color: true } },
       organisation: { select: { name: true, type: true } },

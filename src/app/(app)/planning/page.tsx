@@ -88,7 +88,7 @@ export default async function PlanningPage({
   const creneaux = filtrerEvts(occupations.creneaux, filtresEvts);
   const masques = occupations.creneaux.length - creneaux.length;
   const secteur = filtres.secteur ?? "";
-  const resume = resumeFiltres(filtresEvts, secteur, services, page.features.signature);
+  const resume = resumeFiltres(filtresEvts, secteur, services, page.features);
   const aujourdhui = todayParisISO();
   const peutEditer = page.user.canEdit("reservations");
   const retour = `${page.pathname}${page.search.toString() ? `?${page.search.toString()}` : ""}`;
@@ -362,7 +362,7 @@ export default async function PlanningPage({
             secteur={secteur}
             secteurs={secteurs}
             services={services}
-            signature={page.features.signature}
+            suivi={page.features}
             hrefAucun={lien({ secteur: null, statut: null, type: null, service: null, q: null })}
           />
           {!seGroupe && groupe ? <input type="hidden" name="groupe" value={groupe} /> : null}
@@ -479,7 +479,7 @@ export default async function PlanningPage({
         <VueSemaine {...props} />
       )}
       {espaces.length && fen.vue !== "liste" ? (
-        <LegendePlanning couleur={couleur} signature={page.features.signature} vue={fen.vue} />
+        <LegendePlanning couleur={couleur} suivi={page.features} vue={fen.vue} />
       ) : null}
 
       {peutEditer ? (

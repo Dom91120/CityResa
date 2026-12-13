@@ -215,7 +215,7 @@ const CAPTURES = [
     nom: "entreprise-dossier-signe",
     compte: "entreprise",
     url: "/portail/mes-reservations/{dossier:Convention annuelle Médéric Formation}",
-    montre: "Signée",
+    montre: "À régler",
     hauteur: 2600,
   },
 
