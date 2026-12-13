@@ -14,7 +14,12 @@ import {
 } from "@/lib/planning-hebdo";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
-import { libellesJours, occupationsSemaine, pdfPlanningSemaine } from "@/server/editions";
+import {
+  feriesSemaine,
+  libellesJours,
+  occupationsSemaine,
+  pdfPlanningSemaine,
+} from "@/server/editions";
 import { envoyerDepuisModele } from "@/server/mailer";
 
 export async function envoyerPlanningsHebdo(now = new Date()): Promise<string> {
@@ -39,6 +44,7 @@ export async function envoyerPlanningsHebdo(now = new Date()): Promise<string> {
   if (!cibles.length) return "aucun gestionnaire abonné";
   const lundi = lundiAEditer(now);
   const jours = libellesJours(lundi);
+  const feries = await feriesSemaine(lundi);
   const semaine = `${jours[0]} au ${jours[6]}`;
   const dejaEnvoye = new Set(
     (
@@ -57,6 +63,7 @@ export async function envoyerPlanningsHebdo(now = new Date()): Promise<string> {
     const ids = miens.map((e) => e.id);
     const evts = await occupationsSemaine(ids, lundi);
     const pdf = await pdfPlanningSemaine({
+      feries,
       titre: "Planning hebdomadaire",
       sousTitre: `Semaine du ${semaine}`,
       format: "A4",

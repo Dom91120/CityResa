@@ -22,6 +22,7 @@ import { parisMidnight } from "@/lib/paris-time";
 import { type FiltresEvts, filtrerEvts } from "@/lib/planning-vues";
 import { fenetre, occupationsPlanning } from "@/modules/planning/server";
 import { documentActe, logoEdition } from "@/server/acte-pdf";
+import { feriesEntre } from "@/server/calendrier";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { escapeHtml } from "@/server/email-templates";
@@ -145,6 +146,8 @@ const CSS_PLANNING = `
   .grille { display: grid; grid-template-columns: 34px repeat(7, 1fr); border: 0.5pt solid #000; }
   .grille .coin, .grille .jour { border-bottom: 0.5pt solid #000; border-right: 0.5pt solid #000; padding: 3px 4px; font-weight: 700; font-size: 8.5pt; text-align: center; background: #f2f2f2; }
   .grille .jour.we { background: #d9d9d9; }
+  /* Le nom d'un jour férié, sous la date. */
+  .grille .jour .f { display: block; font-weight: 400; font-size: 7.5pt; }
   .grille .heures, .grille .col { position: relative; border-right: 0.5pt solid #000; }
   .grille > :nth-child(8n) { border-right: 0; }
   .grille .col.we { background: #f2f2f2; }
@@ -173,9 +176,18 @@ export type ParamsPlanning = {
   format: "A4" | "A3";
   collectivite: string;
   legende?: string;
+  /** Le nom du jour férié de chaque colonne (du lundi au dimanche), s'il y en a : grisé comme le week-end. */
+  feries?: (string | undefined)[];
   /** Le logo de Paramètres ; à défaut, celui de la Ville. */
   logo?: string | null;
 };
+
+/** Le nom des jours fériés d'une semaine datée, par colonne (lundi = 0) : pour une édition. */
+export async function feriesSemaine(lundi: string): Promise<(string | undefined)[]> {
+  const jours = joursDeLaSemaine(lundi);
+  const feries = await feriesEntre(jours[0], jours[6]);
+  return jours.map((j) => feries[j]);
+}
 
 /** Le HTML d'un planning hebdomadaire noir et blanc : une page par espace. */
 export function htmlPlanningSemaine(q: ParamsPlanning): string {
@@ -202,7 +214,7 @@ export function htmlPlanningSemaine(q: ParamsPlanning): string {
     const cols = g.jours
       .map((_label, i) => {
         const jour = i + 1;
-        const we = jour >= 6;
+        const we = jour >= 6 || Boolean(q.feries?.[i]);
         const dedans = couloirs(g.evts.filter((e) => e.jour === jour));
         const boites = dedans
           .map((e) => {
@@ -219,7 +231,7 @@ export function htmlPlanningSemaine(q: ParamsPlanning): string {
 <div class="tete">${marque(q.titre)}<div class="cadre"><div class="t">Références</div>${p(q.sousTitre)}<br>${p(q.collectivite)} · ${edite}</div></div>
 <div class="bandeau"><span>${p(g.espace.name)}</span>${g.espace.site && g.espace.site !== g.espace.name ? `<span class="site">${p(g.espace.site)}</span>` : ""}</div>
 <div class="grille">
-<div class="coin"></div>${g.jours.map((j, i) => `<div class="jour${i >= 5 ? " we" : ""}">${p(j)}</div>`).join("")}
+<div class="coin"></div>${g.jours.map((j, i) => `<div class="jour${i >= 5 || q.feries?.[i] ? " we" : ""}">${p(j)}${q.feries?.[i] ? `<span class="f">${p(q.feries[i] ?? "")}</span>` : ""}</div>`).join("")}
 <div class="heures" style="height:${hauteur}mm">${heures.map((h) => `<div class="h" style="top:${pct(h * 60)}%">${h}h</div>`).join("")}</div>
 ${cols}
 </div>
@@ -278,6 +290,7 @@ const CSS_FEUILLE = `
   /* Un jour ne se coupe pas entre deux pages : son nom reste avec ses créneaux. */
   table.programme tbody { break-inside: avoid; }
   td.jour { background: #d9d9d9; font-weight: 700; white-space: nowrap; }
+  td.jour .f { display: block; font-weight: 400; font-size: 8pt; white-space: normal; }
   td.h { white-space: nowrap; }
   /* Événement et organisateur : une seule ligne, coupée par « … » si la place manque. */
   td.evt, td.org { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -297,6 +310,8 @@ export type ParamsFeuille = {
   evts: EvtSemaine[];
   url: string;
   qr: string;
+  /** Le nom du jour férié de chaque jour de la semaine (lundi = 0), s'il y en a. */
+  feries?: (string | undefined)[];
   collectivite: string;
   /** Le logo de Paramètres ; à défaut, celui de la Ville. */
   logo?: string | null;
@@ -308,7 +323,7 @@ function corpsFeuilleSalle(q: ParamsFeuille): string {
   const lignes = jours
     .map((j, i) => {
       const du = q.evts.filter((e) => e.jour === i + 1).sort((a, b) => a.debutMin - b.debutMin);
-      const jour = `<td class="jour" rowspan="${Math.max(du.length, 1)}">${NOMS_JOURS_COURTS[i]} ${dateCourte(parisMidnight(j))}</td>`;
+      const jour = `<td class="jour" rowspan="${Math.max(du.length, 1)}">${NOMS_JOURS_COURTS[i]} ${dateCourte(parisMidnight(j))}${q.feries?.[i] ? `<span class="f">${p(q.feries[i] ?? "")}</span>` : ""}</td>`;
       if (!du.length) return `<tbody><tr>${jour}<td colspan="3" class="i">Libre</td></tr></tbody>`;
       return `<tbody>${du
         .map(

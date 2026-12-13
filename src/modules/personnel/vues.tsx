@@ -403,12 +403,15 @@ export function GrilleService({
   etats,
   peutEditer,
   aujourdhui,
+  feries = {},
   contexte,
   affectations,
   retour,
   occupations,
   semaine,
 }: {
+  /** Le nom des jours fériés de la période, par jour « YYYY-MM-DD » : grisés comme un week-end. */
+  feries?: Record<string, string>;
   fen: Fenetre;
   personnes: PersonneRow[];
   vacations: VacationRow[];
@@ -434,6 +437,7 @@ export function GrilleService({
   if (fen.vue === "jour")
     return (
       <FriseService
+        ferie={Boolean(feries[fen.jours[0]])}
         jour={fen.jours[0]}
         personnes={personnes}
         vacations={vacations}
@@ -496,6 +500,14 @@ export function GrilleService({
                   {j === aujourdhui ? (
                     <span className="d-block small fw-normal">aujourd'hui</span>
                   ) : null}
+                  {feries[j] ? (
+                    <span
+                      className="d-block small fw-normal entete-ferie"
+                      title={`Jour férié : ${feries[j]}`}
+                    >
+                      {feries[j]}
+                    </span>
+                  ) : null}
                 </th>
               ))}
             </tr>
@@ -515,7 +527,7 @@ export function GrilleService({
                 </div>
               </td>
               {fen.jours.map((j) => (
-                <td key={j} className={estWeekend(j) ? "weekend" : undefined}>
+                <td key={j} className={estWeekend(j) || feries[j] ? "weekend" : undefined}>
                   {duJour(
                     etats.map((e) => ({
                       ...e,
@@ -546,7 +558,9 @@ export function GrilleService({
                   return (
                     <td
                       key={j}
-                      className={`${estWeekend(j) ? "weekend" : ""} ${fond}`.trim() || undefined}
+                      className={
+                        `${estWeekend(j) || feries[j] ? "weekend" : ""} ${fond}`.trim() || undefined
+                      }
                     >
                       {/* Rien à poser un jour de repos ou déjà absent toute la journée. */}
                       {peutEditer && fond !== "jour-repos" && fond !== "jour-absent" ? (
@@ -1372,6 +1386,7 @@ function hrefAbsence(personnelId: number, absenceId: number, suite: string): str
  * sert à lire le temps — qui est de service, à quelle heure, et où sont les trous.
  */
 function FriseService({
+  ferie = false,
   jour,
   personnes,
   vacations,
@@ -1382,6 +1397,8 @@ function FriseService({
   retour,
   heures,
 }: {
+  /** Le jour affiché est férié : grisé comme un week-end. */
+  ferie?: boolean;
   jour: string;
   personnes: PersonneRow[];
   vacations: VacationRow[];
@@ -1471,7 +1488,7 @@ function FriseService({
     };
   });
   const bornes = bornesFrise([...aCouvrir, ...lignes.flatMap((l) => [...l.elements, ...l.plages])]);
-  const weekend = estWeekend(jour) ? "weekend" : undefined;
+  const weekend = estWeekend(jour) || ferie ? "weekend" : undefined;
 
   return (
     <>

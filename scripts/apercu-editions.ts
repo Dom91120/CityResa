@@ -13,6 +13,7 @@ import { prisma } from "@/server/db";
 import {
   adresseSite,
   evtsDeSeries,
+  feriesSemaine,
   htmlFeuilleSalle,
   htmlPlanningSemaine,
   libellesJours,
@@ -53,7 +54,9 @@ async function main() {
     jours: libellesJours(lundi),
     evts: await occupationsSemaine([e.id], lundi),
   };
+  const feries = await feriesSemaine(lundi);
   const planning = {
+    feries,
     titre: "Planning hebdomadaire",
     sousTitre: `Semaine du ${grille.jours[0]} au ${grille.jours[6]}`,
     format: "A4" as const,
@@ -90,6 +93,7 @@ async function main() {
       rules: e.rules,
     },
     lundi,
+    feries,
     evts: grille.evts,
     url,
     qr: await qrSvg(url),

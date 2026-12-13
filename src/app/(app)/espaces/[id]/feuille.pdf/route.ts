@@ -4,6 +4,7 @@ import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import {
   adresseSite,
+  feriesSemaine,
   occupationsSemaine,
   pdfFeuilleSalle,
   qrSvg,
@@ -26,6 +27,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const cfg = await getSettings();
   const lien = await urlPublique(e.slug);
   const pdf = await pdfFeuilleSalle({
+    feries: await feriesSemaine(lundi),
     espace: {
       name: e.name,
       site: e.site.name,

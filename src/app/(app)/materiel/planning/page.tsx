@@ -25,6 +25,7 @@ import {
   lireEtendueJours,
   periodeAffichee,
 } from "@/modules/planning/server";
+import { feriesEntre } from "@/server/calendrier";
 import { prisma } from "@/server/db";
 import { contexteModule } from "@/server/module";
 import { type Params, param } from "@/server/paging";
@@ -93,6 +94,8 @@ export default async function PlanningMaterielPage({
   const statutsChoisis = STATUTS_OCCUPANTS.filter((s) => valeurs(params.statut).includes(s));
   const statuts = statutsChoisis.length ? statutsChoisis : STATUTS_OCCUPANTS;
 
+  // Les jours fériés de la période : grisés comme un week-end, et nommés.
+  const feries = await feriesEntre(fen.jours[0] ?? fen.date, fen.jours.at(-1) ?? fen.date);
   const [materiels, mobilisations] = await Promise.all([
     prisma.materiel.findMany({
       where: {
@@ -334,6 +337,14 @@ export default async function PlanningMaterielPage({
                   >
                     {j.entete[0]}
                     <span className="d-block fw-normal">{j.entete[1]}</span>
+                    {feries[j.cle] ? (
+                      <span
+                        className="d-block small fw-normal entete-ferie"
+                        title={`Jour férié : ${feries[j.cle]}`}
+                      >
+                        {feries[j.cle]}
+                      </span>
+                    ) : null}
                   </th>
                 ))}
               </tr>
@@ -367,7 +378,10 @@ export default async function PlanningMaterielPage({
                       const j = jours[i];
                       const seul = c.dossiers.length === 1 ? c.dossiers[0] : null;
                       return (
-                        <td key={j.cle} className={estWeekend(j.cle) ? "weekend" : undefined}>
+                        <td
+                          key={j.cle}
+                          className={estWeekend(j.cle) || feries[j.cle] ? "weekend" : undefined}
+                        >
                           {c.charge > 0 ? (
                             <a
                               href={

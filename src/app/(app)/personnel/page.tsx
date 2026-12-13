@@ -27,6 +27,7 @@ import {
   contexteAffectation,
   propositionsEnAttente,
 } from "@/server/affectation";
+import { feriesEntre } from "@/server/calendrier";
 import { contexteModule } from "@/server/module";
 import { param } from "@/server/paging";
 import { etatService, personnes, sitesDuPerimetre, vacationsEntre } from "@/server/personnel";
@@ -63,6 +64,8 @@ export default async function PersonnelPage({
   const brut = param(params, "onglet");
   const onglet: Onglet = ONGLETS.includes(brut as Onglet) ? (brut as Onglet) : "planning";
   const [sites, toutes] = await Promise.all([sitesDuPerimetre(page.user), personnes()]);
+  // Les jours fériés de la période : grisés comme un week-end, et nommés.
+  const feries = await feriesEntre(fen.jours[0] ?? fen.date, fen.jours.at(-1) ?? fen.date);
   // Les sites cochés dans le filtre, limités au périmètre ; aucun = tous.
   const sitesChoisis = lireFiltresPlanning(params).sites.filter((id) =>
     sites.some((s) => s.id === id),
@@ -126,7 +129,11 @@ export default async function PersonnelPage({
       <div className="page-header">
         <div>
           <h1 className="page-title">
-            Planning de service <span className="page-count">{fen.label}</span>
+            Planning de service{" "}
+            <span className="page-count">
+              {fen.label}
+              {fen.vue === "jour" && feries[fen.date] ? ` · ${feries[fen.date]}` : ""}
+            </span>
           </h1>
           <p className="page-subtitle">
             {vacations.length} vacation{vacations.length > 1 ? "s" : ""} · {resume.total} créneau
@@ -508,6 +515,7 @@ export default async function PersonnelPage({
         </div>
       ) : (
         <GrilleService
+          feries={feries}
           fen={fen}
           personnes={visibles}
           vacations={vacations}

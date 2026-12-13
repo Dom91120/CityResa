@@ -4,6 +4,7 @@ import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import {
   adresseSite,
+  feriesSemaine,
   occupationsSemaine,
   pdfFeuillesSalle,
   qrSvg,
@@ -37,6 +38,7 @@ export async function GET(req: Request) {
   );
   const evts = await occupationsSemaine(ids, lundi);
   const cfg = await getSettings();
+  const feries = await feriesSemaine(lundi);
   const feuilles = [];
   for (const id of ids) {
     const e = fiches.get(id);
@@ -51,6 +53,7 @@ export async function GET(req: Request) {
         rules: e.rules,
       },
       lundi,
+      feries,
       evts: evts.filter((x) => x.espaceId === e.id),
       url: lien,
       qr: await qrSvg(lien),

@@ -5,6 +5,7 @@ import { saisonActive, saisons } from "@/server/calendrier";
 import { getSettings } from "@/server/config-store";
 import {
   evtsDeSeries,
+  feriesSemaine,
   libellesJours,
   libellesJoursType,
   occupationsSemaine,
@@ -47,6 +48,8 @@ export async function GET(req: Request) {
   const ids = espaces.map((e) => e.id);
   let evts: Awaited<ReturnType<typeof occupationsSemaine>>;
   let jours: string[];
+  // Une semaine type n'a pas de date : pas de jour férié.
+  let feries: (string | undefined)[] | undefined;
   let sousTitre: string;
   let fichier: string;
   if (type) {
@@ -64,11 +67,13 @@ export async function GET(req: Request) {
     const lundi = lundiDe(lireDate(url.searchParams.get("date") ?? undefined));
     evts = await occupationsSemaine(ids, lundi, filtresEvts);
     jours = libellesJours(lundi);
+    feries = await feriesSemaine(lundi);
     const resume = resumeFiltres(filtresEvts, "", await optionsServices(), await signatureSuivie());
     sousTitre = `Semaine du ${jours[0]} au ${jours[6]}${resume ? ` · ${resume}` : ""}`;
     fichier = `planning-${lundi}.pdf`;
   }
   const pdf = await pdfPlanningSemaine({
+    feries,
     titre: type ? sousTitre : "Planning hebdomadaire",
     sousTitre,
     format,
