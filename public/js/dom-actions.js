@@ -113,9 +113,41 @@ document.addEventListener('change', function (e) {
     });
 })();
 
+// Icône d'agenda d'une période (.periode-date) : un second clic referme le calendrier du navigateur.
+// Sans cela, le clic le ferme (clic hors du calendrier) puis le rouvre aussitôt (clic sur l'icône).
+// On retient donc le champ dont le calendrier est ouvert, et on annule le clic qui le rouvrirait.
+(function () {
+    var ouvert = null;   // le champ dont le calendrier est affiché
+    var aFermer = null;  // le champ que le clic en cours vient de refermer
+    var champ = function (e) {
+        return e.target && e.target.closest ? e.target.closest('.periode-date input[type="date"]') : null;
+    };
+    document.addEventListener('mousedown', function (e) {
+        var c = champ(e);
+        aFermer = c && c === ouvert ? c : null;
+        if (!c) ouvert = null;
+    }, true);
+    document.addEventListener('click', function (e) {
+        var c = champ(e);
+        if (!c) return;
+        if (c === aFermer) {
+            e.preventDefault();
+            aFermer = null;
+            ouvert = null;
+            c.blur();
+        } else {
+            ouvert = c;
+        }
+    }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvert = null; }, true);
+    document.addEventListener('focusout', function (e) { if (e.target === ouvert) ouvert = null; }, true);
+})();
+
 // [data-date-aller] : un champ de date placé hors de son formulaire (attribut form) l'envoie dès
 // qu'une date est choisie, comme le ferait un champ du formulaire à envoi automatique.
+// [data-envoi-auto] : de même pour un choix (bouton radio) placé hors de son formulaire.
 document.addEventListener('change', function (e) {
     var t = e.target;
-    if (t && t.matches && t.matches('input[data-date-aller]') && t.form && t.value) t.form.requestSubmit();
+    if (!(t && t.matches && t.form)) return;
+    if ((t.matches('input[data-date-aller]') && t.value) || t.matches('input[data-envoi-auto]')) t.form.requestSubmit();
 });

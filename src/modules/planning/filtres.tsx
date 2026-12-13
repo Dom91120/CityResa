@@ -376,9 +376,22 @@ export function SelecteurPeriode({
   date,
   formulaire,
   avant,
+  dansCadre,
+  fin,
   classes = "",
 }: {
+  /**
+   * Dates libres de la vue Liste : la période se saisit par ses deux jours. Le texte se coupe
+   * alors en deux (« Du 16/12 », « au 22/12/2026 »), chaque moitié suivie de son calendrier ; le
+   * second porte le dernier jour (champ `au`).
+   */
+  fin?: { texteDebut: string; texteFin: string; au: string };
   texte: string;
+  /**
+   * Ce qui se règle avec la période et se loge en tête de son cadre, avant la flèche « précédent »
+   * (vue Liste : l'étendue de la liste et, en dates libres, le dernier jour).
+   */
+  dansCadre?: React.ReactNode;
   /** Un élément placé devant la période, dans le même groupe centré (bascule Semaine / Jour). */
   avant?: React.ReactNode;
   /** La date d'ancrage « YYYY-MM-DD » affichée, et l'id du formulaire GET des filtres. */
@@ -392,7 +405,8 @@ export function SelecteurPeriode({
   return (
     <div className={`d-flex align-items-center gap-1 ${classes}`.trim()}>
       {avant}
-      <span className="periode">
+      <span className={`periode${dansCadre ? " periode--menu" : ""}`}>
+        {dansCadre}
         <a
           href={hrefPrecedent}
           className="periode-fleche"
@@ -401,18 +415,38 @@ export function SelecteurPeriode({
         >
           <Icone nom="chevron-left" taille={14} />
         </a>
-        <span className="periode-texte">{texte}</span>
-        <label className="periode-date" title="Aller à une date">
+        <span className="periode-texte">{fin ? fin.texteDebut : texte}</span>
+        <label
+          className="periode-date"
+          title={fin ? "Premier jour de la période" : "Aller à une date"}
+        >
           <Icone nom="calendar-days" taille={15} />
           <input
             type="date"
             name="date"
             form={formulaire}
             defaultValue={date}
-            aria-label="Aller à la date"
+            aria-label={fin ? "Premier jour de la période" : "Aller à la date"}
             data-date-aller
           />
         </label>
+        {fin ? (
+          <>
+            <span className="periode-texte">{fin.texteFin}</span>
+            <label className="periode-date" title="Dernier jour de la période">
+              <Icone nom="calendar-days" taille={15} />
+              <input
+                type="date"
+                name="au"
+                form={formulaire}
+                defaultValue={fin.au}
+                min={date}
+                aria-label="Dernier jour de la période"
+                data-date-aller
+              />
+            </label>
+          </>
+        ) : null}
         <a
           href={hrefSuivant}
           className="periode-fleche"
@@ -628,9 +662,15 @@ export function FiltreChoix({
   options,
   choisi,
   courts,
+  formulaire,
 }: {
   name: string;
   icone: string;
+  /**
+   * Le filtre vit hors de son formulaire (dans le cadre de la période) : ses choix s'y rattachent
+   * par l'attribut form et l'envoient dès qu'ils changent ([data-envoi-auto]).
+   */
+  formulaire?: string;
   /** Ce que l'on choisit (« Période », « Trier par ») : en-tête du menu et nom accessible. */
   titre: string;
   options: [string, string][];
@@ -674,6 +714,8 @@ export function FiltreChoix({
               name={name}
               value={v}
               defaultChecked={v === choisi}
+              form={formulaire}
+              data-envoi-auto={formulaire ? true : undefined}
             />
             <span>{l}</span>
           </label>

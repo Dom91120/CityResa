@@ -63,6 +63,12 @@ export default async function PlanningPage({
   const seGroupe = fen.vue === "semaine" || fen.vue === "jour";
   const vuesEnregistrees = lireVuesEnregistrees(page.user.listPrefs);
   const qsActuelle = qsVue(page.search);
+  // Dates libres de la vue Liste : la période se saisit par ses deux jours, dans son cadre.
+  const [texteDebut, texteFin] = periodeAffichee(fen).split(" au ");
+  const periodeLibre =
+    fen.vue === "liste" && fen.etendue === "libre" && fen.au && texteDebut && texteFin
+      ? { texteDebut, texteFin: `au ${texteFin}`, au: fen.au }
+      : undefined;
   const [espaces, tous, services] = await Promise.all([
     espacesPlanning(page.user, filtres),
     espacesDuPerimetre(page.user, true),
@@ -286,7 +292,9 @@ export default async function PlanningPage({
         <input type="hidden" name="action" value="supprimer" />
         <input type="hidden" name="next" value={retour} />
       </form>
-      <div className="planning-barre planning-barre--une-ligne">
+      <div
+        className={`planning-barre planning-barre--une-ligne${fen.vue === "liste" ? "-large" : ""}`}
+      >
         <SegTabs
           tabs={VUES.map(([v, l]) => ({
             href: lien({ vue: v === "semaine" ? null : v }),
@@ -301,6 +309,19 @@ export default async function PlanningPage({
           hrefAujourdhui={lien({ date: null, au: null })}
           date={fen.date}
           formulaire="filtres-planning"
+          fin={periodeLibre}
+          dansCadre={
+            fen.vue === "liste" ? (
+              <FiltreChoix
+                name="etendue"
+                icone="calendar-range"
+                titre="Période de la liste"
+                options={ETENDUES}
+                choisi={fen.etendue ?? ""}
+                formulaire="filtres-planning"
+              />
+            ) : undefined
+          }
         />
         <span className="planning-barre-vide" aria-hidden="true" />
         <form
@@ -311,30 +332,6 @@ export default async function PlanningPage({
           data-auto-submit-natif
         >
           {fen.vue !== "semaine" ? <input type="hidden" name="vue" value={fen.vue} /> : null}
-          {fen.vue === "liste" ? (
-            <>
-              <FiltreChoix
-                name="etendue"
-                icone="calendar-range"
-                titre="Période de la liste"
-                options={ETENDUES}
-                choisi={fen.etendue ?? ""}
-              />
-              {fen.etendue === "libre" ? (
-                <label className="d-flex align-items-center gap-1 small text-muted mb-0">
-                  au
-                  <input
-                    type="date"
-                    name="au"
-                    className="form-control form-control-sm"
-                    defaultValue={fen.au}
-                    min={fen.date}
-                    aria-label="Dernier jour de la période"
-                  />
-                </label>
-              ) : null}
-            </>
-          ) : null}
           <FiltreSites
             sites={sites}
             choisis={filtres.sites}

@@ -861,6 +861,13 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
   .planning-barre--une-ligne > .planning-barre-vide { display: none; }
   .planning-barre--une-ligne > form { flex: 1 1 0; min-width: max-content; order: 0; }
 }
+/* Vue Liste : le cadre de la période porte en plus l'étendue de la liste (et le dernier jour des
+   dates libres), il est donc bien plus large. Les filtres ne remontent sur la première ligne que
+   lorsqu'ils tiennent à sa droite sans le décentrer ; en deçà, ils restent dessous. */
+@container (min-width: 1750px) {
+  .planning-barre--une-ligne-large > .planning-barre-vide { display: none; }
+  .planning-barre--une-ligne-large > form { flex: 1 1 0; min-width: max-content; order: 0; }
+}
 .planning-barre form .btn { min-height: 30.3px; }
 .planning-barre .filtre-libelle { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Un filtre actif (une valeur à la place de son nom) se teinte en vert doux, bouton comme liste. */
@@ -872,6 +879,15 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 /* La période entre les deux flèches : même corps que les onglets voisins, largeur du texte. */
 .planning-barre .periode { display: inline-flex; align-items: stretch; font-size: 0.78rem; letter-spacing: -0.05em; font-weight: 600; color: var(--strong); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); white-space: nowrap; overflow: hidden; }
 .planning-barre .periode-texte { padding: 5px 4px; }
+/* Vue Liste : l'étendue de la liste se règle en tête du cadre, avant la flèche « précédent ». Le cadre laisse alors sortir le menu du filtre ; ses deux flèches
+   reprennent elles-mêmes les coins arrondis. */
+.planning-barre .periode--menu { overflow: visible; }
+.planning-barre .periode--menu > .dropdown > .btn.btn { border-radius: 9px 0 0 9px; }
+.planning-barre .periode--menu > .periode-fleche:last-child { border-radius: 0 9px 9px 0; }
+.planning-barre .periode--menu > .dropdown { display: inline-flex; border-right: 1px solid var(--line); }
+.planning-barre .periode--menu > .dropdown > .btn { border: 0; border-radius: 0; min-height: 0; padding: 0 8px; background: none; font-weight: 600; letter-spacing: inherit; font-size: inherit; }
+.planning-barre .periode--menu > .dropdown > .btn:hover, .planning-barre .periode--menu > .dropdown > .btn[aria-expanded="true"] { background: var(--inset); }
+.planning-barre .periode--menu .dropdown-menu { font-weight: 400; letter-spacing: normal; }
 /* Les flèches « précédent » et « suivant », dans le cadre de la période. */
 .planning-barre .periode-fleche { display: inline-flex; align-items: center; justify-content: center; width: 28px; color: var(--strong); }
 /* L'icône d'agenda de la période : un champ de date invisible la recouvre, et son indicateur natif
