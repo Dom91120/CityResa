@@ -3,12 +3,13 @@
  * périmètre, créneaux vivants et blocages sur la fenêtre, répartition par jour.
  */
 import type { Prisma } from "@/generated/prisma/client";
-import { STATUTS_OCCUPANTS } from "@/lib/constantes";
+import { STATUTS_PLANNING, statutPlanning } from "@/lib/constantes";
 import { chevauche } from "@/lib/creneaux";
 import { parseInt_ } from "@/lib/forms-util";
 import { dateJourEntier, dateJourMois, dateLongue, moisAnnee } from "@/lib/libelles";
 import { addParisDays, parisMidnight, parisParts, todayParisISO } from "@/lib/paris-time";
-import { lireSecteur } from "@/lib/planning-vues";
+import { lireSecteur, seuilArchives } from "@/lib/planning-vues";
+import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import type { CurrentUser } from "@/server/guards";
 import { type Params, param } from "@/server/paging";
@@ -345,12 +346,13 @@ export async function espacesDuPerimetre(user: CurrentUser, consultation = false
   });
 }
 
-/** Créneaux vivants et blocages des espaces sur la fenêtre. */
+/** Créneaux vivants (dossiers en cours ou terminés) et blocages des espaces sur la fenêtre. */
 export async function occupationsPlanning(
   espaceIds: number[],
   fen: Fenetre,
 ): Promise<{ creneaux: EvtResa[]; blocages: Blocage[] }> {
   if (!espaceIds.length) return { creneaux: [], blocages: [] };
+  const archives = seuilArchives((await getSettings()).PLANNING_ARCHIVES_ANNEES, new Date());
   const [creneaux, blocages] = await Promise.all([
     prisma.creneau.findMany({
       where: {
@@ -358,7 +360,13 @@ export async function occupationsPlanning(
         status: "prevu",
         startAt: { lt: fen.a },
         endAt: { gt: fen.de },
-        reservation: { status: { in: STATUTS_OCCUPANTS } },
+        // Un dossier terminé puis archivé reste au planning (statutPlanning) le temps réglé.
+        OR: [
+          { reservation: { status: { in: STATUTS_PLANNING } } },
+          ...(archives
+            ? [{ reservation: { status: "archivee" }, startAt: { gte: archives } }]
+            : []),
+        ],
       },
       include: {
         reservation: {
@@ -386,7 +394,7 @@ export async function occupationsPlanning(
       reservationId: c.reservation.id,
       numero: c.reservation.numero,
       titre: c.reservation.title,
-      status: c.reservation.status,
+      status: statutPlanning(c.reservation.status) ?? c.reservation.status,
       qui:
         c.reservation.organisation?.name ??
         (c.reservation.user

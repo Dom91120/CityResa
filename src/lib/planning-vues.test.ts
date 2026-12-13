@@ -29,6 +29,7 @@ import {
   retirerVue,
   saisieDeBlocage,
   segmentBande,
+  seuilArchives,
 } from "@/lib/planning-vues";
 
 const cr = (ymd: string, de: string, a: string) => ({
@@ -50,6 +51,9 @@ describe("couleur", () => {
     );
     expect(legende("espace")).toEqual([]);
     expect(legende("statut").map(([l]) => l)).toContain("Confirmée");
+    // Un dossier terminé reste au planning : sa couleur a sa ligne de légende, une seule.
+    expect(legende("statut").map(([l]) => l)).toContain("Terminée");
+    expect(legende("statut").map(([l]) => l)).not.toContain("Archivée");
     expect(legende("usager").length).toBe(6);
   });
 });
@@ -595,6 +599,18 @@ describe("couvreJour", () => {
   it("faux pour quelques heures", () => {
     const b = { startAt: inst("2026-12-13", "09:00"), endAt: inst("2026-12-13", "18:00") };
     expect(couvreJour(b, "2026-12-13")).toBe(false);
+  });
+});
+
+describe("seuilArchives", () => {
+  it("recule du nombre d'années réglé", () => {
+    expect(seuilArchives(3, new Date("2026-12-13T10:00:00Z"))?.toISOString()).toBe(
+      "2023-12-13T10:00:00.000Z",
+    );
+  });
+
+  it("aucun dossier archivé quand le réglage vaut 0", () => {
+    expect(seuilArchives(0, new Date("2026-12-13T10:00:00Z"))).toBeNull();
   });
 });
 

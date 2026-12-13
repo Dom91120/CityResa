@@ -1,5 +1,5 @@
 import { Icone } from "@/components/icones";
-import { ORGANISATION_TYPES, SECTEURS, STATUTS_OCCUPANTS, statutAgent } from "@/lib/constantes";
+import { ORGANISATION_TYPES, SECTEURS, STATUTS_PLANNING, statutAgent } from "@/lib/constantes";
 import { nomCourt, nomFiltre } from "@/lib/libelles";
 import {
   COULEURS,
@@ -341,7 +341,7 @@ export function FiltreCreneaux({
         <div className="dropdown-header px-2">Statut du dossier</div>
         {cases(
           "statut",
-          STATUTS_OCCUPANTS.map((s) => [s, statutAgent(s, signature).label]),
+          STATUTS_PLANNING.map((s) => [s, statutAgent(s, signature).label]),
           filtres.statuts,
         )}
         <div className="dropdown-header px-2">Type d'usager</div>

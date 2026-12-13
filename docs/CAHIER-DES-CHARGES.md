@@ -268,6 +268,9 @@ disposition gracieuses accordées aux associations, top organisations ; export *
   reprennent.
 - Regroupement des espaces par site ou par secteur dans les vues semaine et jour (bandeau par
   groupe), mémorisé par les vues enregistrées.
+- Les créneaux d'un dossier terminé restent au planning, atténués et non déplaçables ; ceux d'un
+  dossier archivé aussi, pendant une durée réglable (3 ans par défaut). Jours fériés grisés et
+  nommés comme le week-end.
 - Vue liste sur une période au choix : semaine, deux semaines, mois, trimestre, année ou dates
   libres (92 jours au plus pour ces dernières).
 - Éditions : PDF de la semaine (A4 ou A3, une page par espace), feuille de salle, et export

@@ -110,6 +110,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 - **Envoi de la facture de solde** (quelques jours avant l'événement) et **Solde : jours avant l'événement** (7) : le moment où le solde part tout seul ; l'autre choix est le passage du dossier à « Terminée ».
 - **Acompte par type d'usager** : un taux propre pour l'association, l'entreprise, le particulier, le service de la collectivité, une autre collectivité ou « autre ». Un champ vide laisse le type au taux général ; 0 le dispense d'acompte. Un dossier sans organisation est celui d'un particulier. Le taux vaut pour les devis à venir : les dossiers déjà chiffrés gardent leur acompte.
 - **Taux de TVA (%)** (0) : 0 pour une mise à disposition hors champ de la TVA.
+- **Dossiers archivés au planning (années)** (3) : les créneaux d'un dossier terminé puis archivé restent visibles au planning, atténués, pendant ce nombre d'années ; 0 les en retire dès l'archivage.
 - **Archivage automatique (jours)** (30) : après ce délai sans modification, un dossier terminé, refusé ou annulé est archivé, à condition d'être soldé : ni facture à payer, ni avoir à rembourser, ni caution encaissée encore à restituer ou à retenir. L'archivage à la main reste possible à tout moment.
 - **Relance de signature après (jours)** (3) et **Validité d'un code de signature (heures)** (72).
 - **Alerte d'expiration des pièces (jours avant)** (30) : une pièce datée qui expire dans ce délai apparaît dans les alertes et l'usager est prévenu par courriel.

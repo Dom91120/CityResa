@@ -1040,6 +1040,8 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
 .planning tr:has(> td > .evt--texte) > td:not(.col-espace) { vertical-align: top; }
 .planning tr.a-bandes > td.col-espace { vertical-align: middle; }
 .evt--attente { border-left-style: dashed; opacity: .85; }
+/* Le créneau d'un dossier terminé : il a eu lieu, il s'efface un peu et ne se déplace plus. */
+.evt--terminee { opacity: .6; box-shadow: none; }
 .evt--deplacable { cursor: grab; }
 .evt--glisse { opacity: .4; }
 .evt--en-cours { opacity: .5; pointer-events: none; }

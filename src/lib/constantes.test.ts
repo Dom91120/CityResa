@@ -6,6 +6,7 @@ import {
   issueDossier,
   RESERVATION_STATUS,
   statutAgent,
+  statutPlanning,
   statutUsager,
 } from "@/lib/constantes";
 
@@ -96,5 +97,19 @@ describe("issueDossier", () => {
       "refusee",
     );
     expect(issueDossier({ status: "archivee" })).toBe("archivee");
+  });
+});
+
+describe("statutPlanning", () => {
+  it("garde les dossiers en cours et terminés, sous leur statut", () => {
+    expect(statutPlanning("a_traiter")).toBe("a_traiter");
+    expect(statutPlanning("confirmee")).toBe("confirmee");
+    expect(statutPlanning("terminee")).toBe("terminee");
+  });
+
+  it("lit un dossier archivé comme terminé et écarte les refusés et annulés", () => {
+    expect(statutPlanning("archivee")).toBe("terminee");
+    expect(statutPlanning("refusee")).toBeNull();
+    expect(statutPlanning("annulee")).toBeNull();
   });
 });

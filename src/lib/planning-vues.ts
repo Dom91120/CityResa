@@ -12,7 +12,7 @@ import {
   RESERVATION_STATUS,
   type ReservationStatus,
   SECTEURS,
-  STATUTS_OCCUPANTS,
+  STATUTS_PLANNING,
   statutAgent,
 } from "@/lib/constantes";
 import type { Intervalle } from "@/lib/creneaux";
@@ -58,6 +58,17 @@ export function couleurEvt(
 }
 
 /** La légende du mode : libellé → couleur CSS. */
+/**
+ * La date avant laquelle les créneaux d'un dossier archivé ne se voient plus au planning :
+ * `annees` années avant maintenant. Null quand le réglage vaut 0 : aucun dossier archivé.
+ */
+export function seuilArchives(annees: number, maintenant: Date): Date | null {
+  if (!(annees > 0)) return null;
+  const d = new Date(maintenant);
+  d.setUTCFullYear(d.getUTCFullYear() - Math.floor(annees));
+  return d;
+}
+
 export function legende(mode: Couleur, signature = false): [string, string][] {
   if (mode === "statut")
     return (
@@ -66,9 +77,7 @@ export function legende(mode: Couleur, signature = false): [string, string][] {
         { label: string; teinte: string; actif: boolean },
       ][]
     )
-      .filter(([k]) =>
-        ["a_traiter", "en_traitement", "acceptee", "signee", "confirmee"].includes(k),
-      )
+      .filter(([k]) => STATUTS_PLANNING.includes(k))
       .map(([k, v]) => [statutAgent(k, signature).label, `var(--${v.teinte}-text)`]);
   if (mode === "usager")
     return Object.entries(ORGANISATION_TYPE_TEINTES).map(([k, t]) => [
@@ -165,7 +174,7 @@ export function lireFiltresEvts(params: {
     .map(Number);
   return {
     ...(services.length ? { services } : {}),
-    statuts: STATUTS_OCCUPANTS.filter((s) => valeurs(params.statut).includes(s)),
+    statuts: STATUTS_PLANNING.filter((s) => valeurs(params.statut).includes(s)),
     types: valeurs(params.type).filter((t) => t in ORGANISATION_TYPES),
     q: premiere(params.q).slice(0, 80),
   };

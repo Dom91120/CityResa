@@ -245,6 +245,23 @@ export const STATUTS_OCCUPANTS: ReservationStatus[] = [
   "signee",
   "confirmee",
 ];
+/**
+ * Statuts dont les créneaux se voient au planning : ceux qui occupent l'espace, et « terminée »
+ * pour qu'une semaine passée montre ce qui a eu lieu (la tâche « terminer » clôt d'elle-même un
+ * dossier confirmé une fois son dernier créneau passé). Un dossier terminé n'occupe plus rien.
+ */
+export const STATUTS_PLANNING: ReservationStatus[] = [...STATUTS_OCCUPANTS, "terminee"];
+/**
+ * Le statut sous lequel un dossier se lit au planning, ou null s'il n'y figure pas. Un dossier
+ * archivé y reste « terminée » : ses créneaux encore prévus ont eu lieu (un dossier refusé ou
+ * annulé voit les siens annulés avant d'être archivé), et une semaine ancienne ne se vide pas.
+ */
+export function statutPlanning(status: string): ReservationStatus | null {
+  if (status === "archivee") return "terminee";
+  return STATUTS_PLANNING.includes(status as ReservationStatus)
+    ? (status as ReservationStatus)
+    : null;
+}
 /** Statuts fermement acquis (l'usager peut compter dessus). */
 export const STATUTS_FERMES: ReservationStatus[] = ["acceptee", "signee", "confirmee"];
 

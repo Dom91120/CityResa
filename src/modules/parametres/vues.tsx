@@ -295,6 +295,14 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
           aide="Après ce délai, un dossier terminé, refusé ou annulé est archivé."
         />
         <Champ
+          label="Dossiers archivés au planning (années)"
+          name="PLANNING_ARCHIVES_ANNEES"
+          type="number"
+          min={0}
+          valeur={cfg.PLANNING_ARCHIVES_ANNEES}
+          aide="Les créneaux d'un dossier terminé puis archivé restent visibles au planning pendant ce nombre d'années. 0 : ils en disparaissent dès l'archivage."
+        />
+        <Champ
           label="Relance de signature après (jours)"
           name="RELANCE_SIGNATURE_JOURS"
           type="number"

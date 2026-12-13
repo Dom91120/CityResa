@@ -81,7 +81,7 @@ export function Evt({
   return (
     <a
       href={avecRetour(`/reservations/${e.reservationId}`, retour)}
-      className={`evt${ATTENTE.includes(e.status) ? " evt--attente" : ""}${deplacable ? " evt--deplacable" : ""}${classeSuite(e, jour)}`}
+      className={`evt${ATTENTE.includes(e.status) ? " evt--attente" : ""}${e.status === "terminee" ? " evt--terminee" : ""}${deplacable ? " evt--deplacable" : ""}${classeSuite(e, jour)}`}
       style={liseré ? { borderLeftColor: liseré } : undefined}
       title={`${e.numero} · ${e.titre}${e.qui ? ` · ${e.qui}` : ""}${espace ? ` · ${nomCourt(espace)}` : ""}${deplacable ? " · glisser pour déplacer" : ""}`}
       data-creneau-id={deplacable ? e.id : undefined}
@@ -98,6 +98,7 @@ export function Evt({
       <span className="evt-heure">
         {heuresDuJour(e, jour)}
         {ATTENTE.includes(e.status) ? " · à traiter" : ""}
+        {e.status === "terminee" ? " · terminé" : ""}
       </span>
       {!compact ? (
         <span className="evt-qui">
