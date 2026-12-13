@@ -3,6 +3,7 @@ import { ENTRE_HEURES, parisDateTimeToInstant } from "@/lib/paris-time";
 import {
   ajouterVue,
   blocageLong,
+  blocagesAffiches,
   couleurEvt,
   couloirsBlocages,
   couvreJour,
@@ -594,5 +595,29 @@ describe("couvreJour", () => {
   it("faux pour quelques heures", () => {
     const b = { startAt: inst("2026-12-13", "09:00"), endAt: inst("2026-12-13", "18:00") };
     expect(couvreJour(b, "2026-12-13")).toBe(false);
+  });
+});
+
+describe("blocagesAffiches", () => {
+  const b = (id: number, espaceId: number, debut: string, fin: string) => ({
+    id,
+    espaceId,
+    startAt: new Date(debut),
+    endAt: new Date(fin),
+  });
+  const travaux = b(1, 7, "2026-12-13T23:00:00Z", "2026-12-31T22:59:00Z");
+  const maintenance = b(2, 7, "2026-12-17T08:00:00Z", "2026-12-17T17:00:00Z");
+  const peinture = b(3, 5, "2026-12-17T07:00:00Z", "2026-12-17T11:00:00Z");
+
+  it("jour bloqué en entier : les autres blocages du même espace ne s'affichent pas", () => {
+    expect(
+      blocagesAffiches([travaux, maintenance, peinture], "2026-12-17").map((x) => x.id),
+    ).toEqual([1, 3]);
+  });
+  it("jour bloqué en partie seulement : tout s'affiche", () => {
+    // Le 31/12, les travaux s'arrêtent à 23h59 : le jour n'est pas pris en entier.
+    const soir = b(4, 7, "2026-12-31T17:00:00Z", "2026-12-31T19:00:00Z");
+    expect(blocagesAffiches([travaux, soir], "2026-12-31").map((x) => x.id)).toEqual([1, 4]);
+    expect(blocagesAffiches([maintenance, peinture], "2026-12-17")).toHaveLength(2);
   });
 });

@@ -8,6 +8,7 @@ import {
   joursFeries,
   joursFeriesEntre,
   labelSaisonValide,
+  libellesFeries,
   lireCalendrierScolaire,
   nbJours,
   paques,
@@ -96,6 +97,23 @@ describe("jours fériés", () => {
     // 2026 : Toussaint, Armistice, Noël ; 2027 : Jour de l'an, Pâques, 1er et 8 mai,
     // Ascension, Pentecôte, 14 juillet, Assomption.
     expect(f).toHaveLength(11);
+  });
+});
+
+describe("libellesFeries", () => {
+  it("nomme les fériés légaux de la plage, même sans rien d'inscrit", () => {
+    expect(libellesFeries([], "2026-12-21", "2026-12-27")).toEqual({ "2026-12-25": "Noël" });
+  });
+
+  it("ajoute un pont inscrit au calendrier et garde le nom donné, dans la plage seulement", () => {
+    const inscrits = [
+      { debut: "2026-12-24", fin: "2026-12-25", label: "Fermeture de Noël" },
+      { debut: "2027-01-01", fin: "2027-01-01", label: "Jour de l'an" },
+    ];
+    expect(libellesFeries(inscrits, "2026-12-21", "2026-12-27")).toEqual({
+      "2026-12-24": "Fermeture de Noël",
+      "2026-12-25": "Fermeture de Noël",
+    });
   });
 });
 

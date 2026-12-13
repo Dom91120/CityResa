@@ -189,7 +189,7 @@ courriels et les codes de signature y sont simulés.
     exceptionnelle » par dossier. Le blocage est hachuré au planning. Chaque dossier dont un
     créneau est annulé en garde la trace dans son historique.
 
-26. Dans le planning, cliquez sur le motif du blocage, dans la case hachurée : sa page s'ouvre. Cliquez sur
+26. Dans le planning, cliquez sur la zone hachurée de la case : la page du blocage s'ouvre. Cliquez sur
     **Lever ce blocage**, en haut à droite, et confirmez.
 
     ✔ **Résultat attendu** : le blocage disparaît. Les créneaux annulés ne reviennent pas

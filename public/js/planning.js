@@ -56,20 +56,125 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        // La bande d'un blocage long est faite d'un morceau par jour : au survol ou au focus de
-        // l'un d'eux, toute la barre réagit (tous les morceaux du même blocage).
-        function survolBande(e, actif) {
-            var a = e.target && e.target.closest ? e.target.closest('a.bande') : null;
-            if (!a) return;
-            var href = a.getAttribute('href');
-            document.querySelectorAll('a.bande').forEach(function (b) {
-                if (b.getAttribute('href') === href) b.classList.toggle('bande--survol', actif);
+        // Un clic dans la zone hachurée d'une case ouvre le blocage, au lieu de réserver comme
+        // dans le reste de la case. La page décrit les zones de chaque case (data-blocages :
+        // [gauche %, largeur %, id]). En phase de capture, avant le clic « réserver » de la case.
+        function zoneBloquee(e) {
+            if (!e.target.closest || e.target.closest('a, button, input, label, .evt')) return null;
+            var c = e.target.closest('[data-blocages]');
+            if (!c) return null;
+            var r = c.getBoundingClientRect();
+            var x = ((e.clientX - r.left) / r.width) * 100;
+            var zones;
+            try { zones = JSON.parse(c.dataset.blocages); } catch (_) { return null; }
+            for (var i = 0; i < zones.length; i++) {
+                if (x >= zones[i][0] && x <= zones[i][0] + zones[i][1]) return { case: c, id: zones[i][2], texte: zones[i][3] || '' };
+            }
+            return null;
+        }
+        document.addEventListener('click', function (e) {
+            var z = zoneBloquee(e);
+            if (!z) return;
+            e.stopPropagation();
+            e.preventDefault();
+            location.href = '/planning/blocage/' + z.id;
+        }, true);
+        // La case affiche-t-elle en entier le texte de ce blocage ? Une bande : son texte complet
+        // court sur la rangée (bande--sans-bulle) ; un blocage de quelques heures ou une mention :
+        // son texte n'est pas rogné.
+        function texteEntier(c, id) {
+            var el = c.querySelector('a[href="/planning/blocage/' + id + '"]');
+            if (!el) return false;
+            if (el.classList.contains('bande')) return el.classList.contains('bande--sans-bulle');
+            var t = el.querySelector('.evt-titre, .frise-bloque-texte') || el;
+            return t.scrollWidth <= t.clientWidth + 1;
+        }
+        // Le curseur, le fond et l'infobulle de la case disent ce que fera le clic. Sur les
+        // hachures : pas de survol vert ni de « Cliquer pour réserver », et le texte du blocage
+        // en infobulle seulement si la case ne l'affiche pas déjà en entier.
+        document.addEventListener('mousemove', function (e) {
+            var c = e.target.closest ? e.target.closest('[data-blocages]') : null;
+            var z = c ? zoneBloquee(e) : null;
+            document.querySelectorAll('.sur-blocage').forEach(function (el) {
+                if (z && el === z.case) return;
+                el.classList.remove('sur-blocage');
+                if (el.dataset.titreCase) el.setAttribute('title', el.dataset.titreCase); else el.removeAttribute('title');
+            });
+            if (!z) return;
+            if (!z.case.classList.contains('sur-blocage')) {
+                z.case.dataset.titreCase = z.case.getAttribute('title') || '';
+                z.case.classList.add('sur-blocage');
+            }
+            var titre = texteEntier(z.case, z.id) ? '' : z.texte;
+            if (titre) z.case.setAttribute('title', titre); else z.case.removeAttribute('title');
+        });
+        // Hachures des blocages : chaque élément hachuré dessine les siennes à partir de son coin
+        // haut gauche. Pour qu'elles se prolongent d'une case à l'autre, on décale celles de chacun
+        // (--ph) selon sa position dans la page : des rayures à 45°, au pas de 16 px, sont les
+        // mêmes partout où (x + y) / √2 a le même reste. --lc (largeur) sert aux cases bloquées
+        // en partie, dont les couches partent d'un pourcentage de la case.
+        function calerHachures() {
+            var mesures = [];
+            document.querySelectorAll('.bande:not(.bande--vide), .jour-bloque, .fonds-bloques, .frise-bloque').forEach(function (el) {
+                var r = el.getBoundingClientRect();
+                mesures.push([el, r.left + el.clientLeft + window.scrollX, r.top + el.clientTop + window.scrollY, el.clientWidth]);
+            });
+            mesures.forEach(function (m) {
+                var ph = -(((m[1] + m[2]) * Math.SQRT1_2) % 16);
+                m[0].style.setProperty('--ph', ph.toFixed(2) + 'px');
+                m[0].style.setProperty('--lc', m[3] + 'px');
             });
         }
-        document.addEventListener('mouseover', function (e) { survolBande(e, true); });
-        document.addEventListener('mouseout', function (e) { survolBande(e, false); });
-        document.addEventListener('focusin', function (e) { survolBande(e, true); });
-        document.addEventListener('focusout', function (e) { survolBande(e, false); });
+        // Le texte d'une bande : la version complète (jours et heures, celle de la bulle) quand
+        // elle tient dans la largeur de la bande, la version courte sinon.
+        function choisirTextesBandes() {
+            document.querySelectorAll('.bande-texte').forEach(function (t) {
+                t.classList.add('bande-texte--long');
+                if (t.scrollWidth > t.clientWidth + 1) t.classList.remove('bande-texte--long');
+            });
+            // Texte complet affiché : la bulle au survol ne s'ouvre sur aucun morceau de la
+            // bande. Les morceaux se suivent dans la page, celui qui porte le texte en tête de
+            // rangée : chacun reprend l'état du dernier texte rencontré pour son blocage.
+            var complet = {};
+            document.querySelectorAll('a.bande').forEach(function (b) {
+                var href = b.getAttribute('href');
+                var t = b.querySelector('.bande-texte');
+                if (t) complet[href] = t.classList.contains('bande-texte--long');
+                b.classList.toggle('bande--sans-bulle', !!complet[href]);
+            });
+        }
+        // Un blocage écrit sur ses hachures (quelques heures, ou sa zone en vue Jour) :
+        // son infobulle ne sert que si son texte est rogné.
+        function infobullesBlocs() {
+            document.querySelectorAll('a.evt--texte, a.frise-bloque').forEach(function (a) {
+                if (a.dataset.titre === undefined) a.dataset.titre = a.getAttribute('title') || '';
+                var t = a.querySelector('.evt-titre, .frise-bloque-texte') || a;
+                if (t && t.scrollWidth <= t.clientWidth + 1) a.removeAttribute('title'); else a.setAttribute('title', a.dataset.titre);
+            });
+        }
+        // Vue Mois : le numéro du jour et le « + » s'écrivent en noir quand ils tombent sur les
+        // hachures d'un blocage, et gardent leur couleur ailleurs (case bloquée en partie).
+        function contrasteNumeros() {
+            document.querySelectorAll('.mois-jour[data-blocages]').forEach(function (c) {
+                var zones;
+                try { zones = JSON.parse(c.dataset.blocages); } catch (_) { return; }
+                var r = c.getBoundingClientRect();
+                c.querySelectorAll('.num > *').forEach(function (el) {
+                    var e = el.getBoundingClientRect();
+                    var x = ((e.left + e.width / 2 - r.left) / r.width) * 100;
+                    var sur = zones.some(function (z) { return x >= z[0] && x <= z[0] + z[1]; });
+                    el.classList.toggle('sur-hachures', sur);
+                });
+            });
+        }
+        function ajuster() { calerHachures(); choisirTextesBandes(); infobullesBlocs(); contrasteNumeros(); }
+        ajuster();
+        window.addEventListener('resize', ajuster);
+        window.addEventListener('load', ajuster);
+        if (window.ResizeObserver) {
+            var grille = document.querySelector('.planning, .mois-grille');
+            if (grille) new ResizeObserver(ajuster).observe(grille);
+        }
         document.querySelectorAll('.jour-cellule[data-creer]').forEach(function (td) {
             td.addEventListener('click', function (e) {
                 if (e.target.closest('a')) return;

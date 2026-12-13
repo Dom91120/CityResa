@@ -15,6 +15,7 @@ import { dateCourte, periode as libellePeriode, nomCourt } from "@/lib/libelles"
 import { parisMidnight, parisParts, toParisWall } from "@/lib/paris-time";
 import {
   blocageLong,
+  blocagesAffiches,
   type Couleur,
   couleurEvt,
   couloirsBlocages,
@@ -117,6 +118,26 @@ const JOUR_ENTIER: PlageMinutes = { debutMin: 0, finMin: 1440 };
  * sans élément ajouté : le texte des bandes continue de déborder d'une case sur l'autre. Ceux qui
  * prennent le jour entier hachurent toute la case par sa classe « jour-bloque », pas ici.
  */
+/**
+ * Les zones hachurées d'une case, pour planning.js : un clic dans l'une d'elles ouvre son blocage
+ * au lieu de réserver. Chaque zone : [gauche %, largeur %, id du blocage, texte], la case allant
+ * de minuit à minuit ; un blocage qui prend le jour entier couvre toute la case et passe en tête.
+ * Le texte (motif et période) sert d'infobulle quand la case ne l'affiche pas en entier.
+ */
+function zonesBloquees(blocages: Blocage[], jour: string): string | undefined {
+  const zones = blocages
+    .flatMap((b): [number, number, number, string][] => {
+      const texte = `${b.motif || "Indisponible"} · ${blocageLong(b) ? libellePeriode(b.startAt, b.endAt) : heuresDuJour(b, jour)}`;
+      if (couvreJour(b, jour)) return [[0, 100, b.id, texte]];
+      const m = minutesDuJour(b, jour);
+      if (!m) return [];
+      const p = positionFrise(m, JOUR_ENTIER);
+      return [[Math.round(p.gauche * 100) / 100, Math.round(p.largeur * 100) / 100, b.id, texte]];
+    })
+    .sort((a, b) => b[1] - a[1]);
+  return zones.length ? JSON.stringify(zones) : undefined;
+}
+
 function fondsBloques(blocages: Blocage[], jour: string): React.CSSProperties | undefined {
   const parts = blocages.flatMap((b) => {
     const m = couvreJour(b, jour) ? null : minutesDuJour(b, jour);
@@ -124,7 +145,15 @@ function fondsBloques(blocages: Blocage[], jour: string): React.CSSProperties | 
   });
   if (!parts.length) return undefined;
   return {
-    backgroundImage: parts.map(() => "var(--hachures-blocage)").join(", "),
+    // Chaque couche ne couvre que ses heures : ses rayures partent de son bord gauche, à
+    // « gauche » % de la largeur de la case (--lc, posée par planning.js avec le décalage --ph
+    // de la case). On reporte cet écart sur leur décalage pour qu'elles restent raccordées.
+    backgroundImage: parts
+      .map((p) => {
+        const ph = `calc(var(--ph, 0px) - var(--lc, 0px) * ${Math.round((p.gauche / 100) * Math.SQRT1_2 * 100000) / 100000})`;
+        return `repeating-linear-gradient(135deg, var(--jaune-blocage) ${ph}, var(--jaune-blocage) calc(${ph} + 8px), var(--gris-blocage) calc(${ph} + 8px), var(--gris-blocage) calc(${ph} + 16px))`;
+      })
+      .join(", "),
     backgroundRepeat: "no-repeat",
     backgroundSize: parts.map((p) => `${p.largeur}% 100%`).join(", "),
     // Une position en % se compte sur l'espace laissé libre par l'image.
@@ -142,16 +171,38 @@ function fondsBloques(blocages: Blocage[], jour: string): React.CSSProperties | 
  * (FondsBloques), il n'en reste que le motif et les heures, sans vignette.
  */
 export function Bloc({ b, jour, texte = false }: { b: Blocage; jour: string; texte?: boolean }) {
+  // Le texte reste dans la zone hachurée de ses heures (la case va de minuit à minuit) : il en
+  // prend la place exacte et ce qui n'y tient pas ne s'affiche pas. Une zone de quelques heures
+  // n'en montre souvent que l'icône ; le survol donne le motif et les heures.
+  const m = texte ? minutesDuJour(b, jour) : null;
+  const pos = m ? positionFrise(m, JOUR_ENTIER) : null;
+  // La case déborde de 6 px à gauche et 7 px à droite de son contenu : les % se comptent sur elle.
+  const cale = pos
+    ? {
+        marginLeft: `calc(-6px + (100% + 13px) * ${pos.gauche / 100})`,
+        width: `calc((100% + 13px) * ${pos.largeur / 100})`,
+      }
+    : undefined;
   return (
     <a
       href={`/planning/blocage/${b.id}`}
       className={`evt evt--bloque${texte ? " evt--texte" : ""}${classeSuite(b, jour)}`}
-      title={`${b.motif || "Indisponible"} · ${heuresDuJour(b, jour)} : ouvrir le blocage`}
+      style={cale}
+      title={`${b.motif || "Indisponible"} · ${heuresDuJour(b, jour)}`}
     >
-      <span className="evt-titre">
-        <Icone nom="ban" taille={10} /> {b.motif || "Indisponible"}
-      </span>
-      <span className="evt-heure">{heuresDuJour(b, jour)}</span>
+      {texte ? (
+        // Écrit comme une bande : motif et heures sur une ligne.
+        <span className="evt-titre">
+          <Icone nom="ban" taille={10} /> {b.motif || "Indisponible"} · {heuresDuJour(b, jour)}
+        </span>
+      ) : (
+        <>
+          <span className="evt-titre">
+            <Icone nom="ban" taille={10} /> {b.motif || "Indisponible"}
+          </span>
+          <span className="evt-heure">{heuresDuJour(b, jour)}</span>
+        </>
+      )}
     </a>
   );
 }
@@ -190,7 +241,6 @@ function Bandes({
   rangee,
   max,
   parEspace,
-  proportion = false,
 }: {
   bandes: ReturnType<typeof bandesDe>;
   jour: string;
@@ -199,12 +249,6 @@ function Bandes({
   max?: number;
   /** Pour nommer l'espace dans le texte, quand la grille en mêle plusieurs. */
   parEspace?: Map<number, EspacePlanning>;
-  /**
-   * Un jour pris en partie : la bande, texte compris, n'occupe que la part de la case qui
-   * correspond aux heures (la case va de minuit à minuit). Sans objet quand le fond de la case
-   * le fait déjà.
-   */
-  proportion?: boolean;
 }) {
   const nb = Math.min(bandes.nb, max ?? bandes.nb);
   return Array.from({ length: nb }, (_, k) => {
@@ -223,7 +267,17 @@ function Bandes({
     const texte = [espace ? nomCourt(espace) : null, b.motif || "Indisponible", periode]
       .filter(Boolean)
       .join(" · ");
-    const m = proportion && !couvreJour(b, jour) ? minutesDuJour(b, jour) : null;
+    // Un jour pris en partie : la bande, texte compris, n'occupe que la part de la case qui
+    // correspond aux heures (la case va de minuit à minuit). Même quand le fond de la case porte
+    // déjà les hachures, pour que le texte commence avec elles et n'en dépasse pas.
+    const complet = [
+      espace ? nomCourt(espace) : null,
+      b.motif || "Indisponible",
+      libellePeriode(b.startAt, b.endAt),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const m = couvreJour(b, jour) ? null : minutesDuJour(b, jour);
     const pos = m ? positionFrise(m, JOUR_ENTIER) : null;
     // La case déborde de 6 px à gauche et 7 px à droite de son contenu : les % se comptent sur elle.
     const partiel = pos
@@ -251,20 +305,18 @@ function Bandes({
         aria-label={`Blocage : ${texte}`}
       >
         {seg.etiquette ? (
-          <span className="bande-texte" style={{ width: largeurTexte }}>
-            <Icone nom="ban" taille={10} /> {texte}
+          <span
+            className="bande-texte"
+            // La plaque jaune s'arrête à son texte, dans la limite de la bande.
+            style={{ width: "fit-content", maxWidth: largeurTexte }}
+          >
+            {/* Le texte complet (jours et heures) quand la bande est assez large pour lui ;
+                sinon le texte court. planning.js mesure et choisit (bande-texte--long). */}
+            <Icone nom="ban" taille={10} /> <span className="bande-court">{texte}</span>
+            <span className="bande-long">{complet}</span>
           </span>
         ) : null}
-        <BulleBlocage
-          texte={[
-            espace ? nomCourt(espace) : null,
-            b.motif || "Indisponible",
-            libellePeriode(b.startAt, b.endAt),
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-          aDroite={rangee.indexOf(jour) >= 4}
-        />
+        <BulleBlocage texte={complet} aDroite={rangee.indexOf(jour) >= 4} />
       </a>
     );
   });
@@ -294,6 +346,8 @@ type VueProps = {
   blocages: Blocage[];
   peutEditer: boolean;
   aujourdhui: string;
+  /** Le nom des jours fériés de la période, par jour « YYYY-MM-DD ». */
+  feries?: Record<string, string>;
   retour: string;
   /** Mode de couleur des créneaux : espace (défaut), statut ou type d'usager. */
   couleur?: Couleur;
@@ -330,6 +384,7 @@ export function VueSemaine({
   blocages,
   peutEditer,
   aujourdhui,
+  feries = {},
   retour,
   couleur = "espace",
   groupe = "",
@@ -345,6 +400,14 @@ export function VueSemaine({
                 {enteteJour(j)}
                 {j === aujourdhui ? (
                   <span className="d-block small fw-normal">aujourd'hui</span>
+                ) : null}
+                {feries[j] ? (
+                  <span
+                    className="d-block small fw-normal entete-ferie"
+                    title={`Jour férié : ${feries[j]}`}
+                  >
+                    {feries[j]}
+                  </span>
                 ) : null}
               </th>
             ))}
@@ -374,19 +437,26 @@ export function VueSemaine({
                       creneaux.filter((c) => c.espaceId === e.id),
                       j,
                     );
-                    const blocs = duJour(courts, j);
+                    // Rien d'autre qu'un blocage long un jour bloqué en entier.
+                    const blocs = blocagesAffiches(duJour(duEspace, j), j).filter((b) =>
+                      courts.includes(b),
+                    );
                     // Bloqué tout le jour : la case entière est hachurée, la bande n'y garde
                     // que son texte.
                     const bloque = duEspace.some((b) => couvreJour(b, j));
+                    // On ne propose pas de réserver (ni d'y déposer un créneau) un jour bloqué en
+                    // entier : le serveur refuserait. Bloqué en partie, le reste du jour se réserve.
+                    const reservable = editable && !bloque;
                     return (
                       <td
                         key={j}
-                        className={`${editable ? "jour-cellule" : ""}${estWeekend(j) ? " weekend" : ""}${bloque ? " jour-bloque" : ""}${duEspace.length ? " fonds-bloques" : ""}`}
+                        className={`${reservable ? "jour-cellule" : ""}${estWeekend(j) || feries[j] ? " weekend" : ""}${bloque ? " jour-bloque" : ""}${duEspace.length ? " fonds-bloques" : ""}`}
                         style={bloque ? undefined : fondsBloques(duEspace, j)}
-                        data-creer={editable ? urlCreer(e.id, j) : undefined}
-                        data-jour={editable ? j : undefined}
-                        data-espace-id={editable ? e.id : undefined}
-                        title={editable ? "Cliquer pour réserver ce jour" : undefined}
+                        data-blocages={zonesBloquees(duEspace, j)}
+                        data-creer={reservable ? urlCreer(e.id, j) : undefined}
+                        data-jour={reservable ? j : undefined}
+                        data-espace-id={reservable ? e.id : undefined}
+                        title={reservable ? "Cliquer pour réserver ce jour" : undefined}
                       >
                         <Bandes bandes={bandes} jour={j} rangee={fen.jours} />
                         {blocs.map((b) => (
@@ -441,6 +511,7 @@ export function VueMois({
   blocages,
   peutEditer,
   aujourdhui,
+  feries = {},
   retour,
   urlJour,
   couleur = "espace",
@@ -465,7 +536,7 @@ export function VueMois({
         const enBande = new Set(
           bandes.longs.filter((b) => (bandes.couloirs.get(b.id) ?? 0) < maxBandes).map((b) => b.id),
         );
-        const blocs = duJour(blocages, j).filter((b) => !enBande.has(b.id));
+        const blocs = blocagesAffiches(duJour(blocages, j), j).filter((b) => !enBande.has(b.id));
         // La pastille ne compte que ce qui déborde des bandes dessinées ce jour-là.
         const enPlus = bandes.longs.some((b) => enBande.has(b.id) && segmentBande(b, j, semaine))
           ? "+ "
@@ -478,14 +549,21 @@ export function VueMois({
         return (
           <div
             key={j}
-            className={`mois-jour${hors ? " hors" : ""}${j === aujourdhui ? " aujourdhui" : ""}${bloque ? " jour-bloque" : ""}${unSeul ? " fonds-bloques" : ""}`}
+            className={`mois-jour${hors ? " hors" : ""}${feries[j] ? " ferie" : ""}${j === aujourdhui ? " aujourdhui" : ""}${bloque ? " jour-bloque" : ""}${unSeul ? " fonds-bloques" : ""}`}
             style={unSeul && !bloque ? fondsBloques(blocages, j) : undefined}
+            data-blocages={unSeul ? zonesBloquees(blocages, j) : undefined}
           >
             <div className="num">
               <a href={urlJour(j)} title="Voir la journée" style={{ color: "inherit" }}>
                 {num}
               </a>
-              {unSeul && peutEditer && !unSeul.lectureSeule ? (
+              {feries[j] ? (
+                <span className="mois-ferie" title={`Jour férié : ${feries[j]}`}>
+                  {feries[j]}
+                </span>
+              ) : null}
+              {/* Pas de « + » un jour bloqué en entier : rien ne s'y réserve. */}
+              {unSeul && peutEditer && !unSeul.lectureSeule && !bloque ? (
                 <a
                   href={urlCreer(unSeul.id, j)}
                   className="text-muted"
@@ -564,7 +642,6 @@ export function VueMois({
               rangee={semaine}
               max={maxBandes}
               parEspace={unSeul ? undefined : parEspace}
-              proportion={!unSeul}
             />
             {unSeul ? (
               <>
@@ -696,7 +773,8 @@ export function VueJour({
       ),
     // Un blocage de quelques heures est une vignette ; celui qui prend le jour entier hachure la
     // ligne et s'écrit en mention, comme une journée d'absence au planning de service.
-    blocs: blocages
+    // Sur une ligne bloquée tout le jour, les autres blocages ne se dessinent pas.
+    blocs: blocagesAffiches(blocages, jour)
       .filter((x) => x.espaceId === e.id && !couvreJour(x, jour))
       .flatMap((x) => {
         const m = minutesDuJour(x, jour);
@@ -736,7 +814,10 @@ export function VueJour({
                   <td className="col-espace">
                     <EspaceCell e={l.espace} retour={retour} />
                   </td>
-                  <td className={l.bloque.length ? "jour-bloque" : undefined}>
+                  <td
+                    className={l.bloque.length ? "jour-bloque" : undefined}
+                    data-blocages={zonesBloquees(l.bloque, jour)}
+                  >
                     <PisteFrise
                       elements={l.evts}
                       plages={
@@ -755,7 +836,8 @@ export function VueJour({
                       }
                       bornes={bornes}
                       cases={
-                        peutEditer && !l.espace.lectureSeule
+                        // Pas de création sur une ligne bloquée tout le jour.
+                        peutEditer && !l.espace.lectureSeule && !l.bloque.length
                           ? {
                               jour,
                               espaceId: l.espace.id,
@@ -773,7 +855,7 @@ export function VueJour({
                           href={`/planning/blocage/${b.id}`}
                           className="frise-bloque"
                           style={{ left: `${pos.gauche}%`, width: `${pos.largeur}%` }}
-                          title={`${b.motif || "Indisponible"} · ${heuresDuJour(b, jour)} : ouvrir le blocage`}
+                          title={`${b.motif || "Indisponible"} · ${heuresDuJour(b, jour)}`}
                         >
                           <span className="frise-bloque-texte">
                             <Icone nom="ban" taille={10} /> {b.motif || "Indisponible"} ·{" "}
@@ -785,12 +867,11 @@ export function VueJour({
                     {l.bloque.length ? (
                       <span className="frise-mention-zone">
                         <span className="frise-mention frise-mention--lien">
+                          {/* À la souris, un simple texte : c'est la ligne hachurée entière qui
+                              ouvre le blocage (data-blocages, planning.js). Le lien reste pour le
+                              clavier. */}
                           {l.bloque.map((b) => (
-                            <a
-                              key={b.id}
-                              href={`/planning/blocage/${b.id}`}
-                              title={`${b.motif || "Indisponible"} · ${heuresDuJour(b, jour)} : ouvrir le blocage`}
-                            >
+                            <a key={b.id} href={`/planning/blocage/${b.id}`}>
                               <Icone nom="ban" taille={10} /> {b.motif || "Indisponible"} ·{" "}
                               {heuresDuJour(b, jour)}
                             </a>
@@ -810,8 +891,9 @@ export function VueJour({
 
 /**
  * La légende du planning, sous le tableau : ce que dit la couleur du liseré (selon le mode
- * choisi), puis les codes communs aux vues. Les heures de fermeture ne se voient que sur la
- * frise de la vue Jour.
+ * choisi) et la vignette d'une demande, puis les fonds de cases : les hachures d'un blocage,
+ * et celui propre à la vue (week-end en Semaine, jours d'un autre mois en Mois, heures de
+ * fermeture sur la frise de la vue Jour). Les fonds ont des coins carrés, comme les cases.
  */
 export function LegendePlanning({
   couleur,
@@ -839,14 +921,29 @@ export function LegendePlanning({
       )}
       <li className="list-inline-item">
         <span className="legende-evt evt--attente" aria-hidden="true" /> Demande à traiter
-        (pointillés)
       </li>
       <li className="list-inline-item">
-        <span className="legende-evt evt--bloque" aria-hidden="true" /> Blocage (hachures)
+        <span className="legende-fond legende-blocage" aria-hidden="true" /> Blocage
       </li>
+      {vue === "semaine" ? (
+        <li className="list-inline-item">
+          <span className="legende-fond legende-weekend" aria-hidden="true" /> Week-end et jours
+          fériés
+        </li>
+      ) : null}
+      {vue === "mois" ? (
+        <li className="list-inline-item">
+          <span className="legende-fond legende-hors" aria-hidden="true" /> Jour d'un autre mois
+        </li>
+      ) : null}
+      {vue === "mois" ? (
+        <li className="list-inline-item">
+          <span className="legende-fond legende-weekend" aria-hidden="true" /> Jour férié
+        </li>
+      ) : null}
       {vue === "jour" ? (
         <li className="list-inline-item">
-          <span className="legende-evt legende-ferme" aria-hidden="true" /> Fermé (hors horaires
+          <span className="legende-fond legende-ferme" aria-hidden="true" /> Fermé (hors horaires
           d'ouverture)
         </li>
       ) : null}

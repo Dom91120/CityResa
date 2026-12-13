@@ -359,6 +359,19 @@ export function couvreJour(i: Intervalle, jour: string): boolean {
   return i.startAt <= debut && i.endAt >= addParisDays(debut, 1);
 }
 
+/**
+ * Les blocages à montrer un jour donné : quand un espace est bloqué ce jour-là en entier, ses
+ * autres blocages du même jour ne s'affichent pas, ils n'apprendraient rien (c'est déjà bloqué).
+ * Ceux qui prennent le jour entier restent tous, ainsi que ceux des autres espaces.
+ */
+export function blocagesAffiches<T extends Intervalle & { espaceId: number }>(
+  blocages: T[],
+  jour: string,
+): T[] {
+  const bloques = new Set(blocages.filter((b) => couvreJour(b, jour)).map((b) => b.espaceId));
+  return blocages.filter((b) => couvreJour(b, jour) || !bloques.has(b.espaceId));
+}
+
 /** Ce qu'un élément occupe du jour affiché : son libellé, et de quel côté il déborde. */
 export type PartDuJour = { libelle: string; avant: boolean; apres: boolean };
 

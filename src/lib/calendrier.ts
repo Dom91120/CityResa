@@ -112,6 +112,24 @@ export function joursFeriesEntre(debut: string, fin: string): JourFerie[] {
   return out;
 }
 
+/**
+ * Le nom de chaque jour férié d'une plage (bornes incluses), par jour « YYYY-MM-DD » : ceux
+ * inscrits au calendrier (un pont ajouté à la main compris), sous le nom qu'on leur a donné, et
+ * les fériés légaux calculés quand la saison n'est pas encore créée.
+ */
+export function libellesFeries(
+  inscrits: (PeriodeJours & { label: string })[],
+  debut: string,
+  fin: string,
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const f of joursFeriesEntre(debut, fin)) out[f.date] = f.label;
+  for (const p of inscrits)
+    for (const j of joursEntre(p.debut > debut ? p.debut : debut, p.fin < fin ? p.fin : fin))
+      out[j] = p.label;
+  return out;
+}
+
 // ── Saisons ──
 
 export type SaisonProposee = { label: string; debut: string; fin: string };

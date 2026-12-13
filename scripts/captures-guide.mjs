@@ -309,9 +309,9 @@ const CAPTURES = [
   {
     // La semaine d'un blocage long : sa bande continue.
     nom: "planning-blocage-long",
-    // Karim : l'agent des équipements sportifs, dont le Gymnase les Sablons.
+    // Karim : l'agent des équipements sportifs, dont le Terrain multisport.
     compte: "agent",
-    url: "/planning?date={blocage:Travaux : reprise du sol sportif}",
+    url: "/planning?date={blocage:Réfection du sol}",
     hauteur: 900,
   },
   {

@@ -45,8 +45,11 @@
     /* Le gris des plannings (vignettes, repos, fermé, hachures) : un rien plus soutenu que --inset. */
     --gris-planning: color-mix(in srgb, var(--muted) 4%, var(--inset));
     --filet-planning: color-mix(in srgb, var(--muted) 8%, var(--line));
-    /* Les hachures de tous les blocages : le gris des plannings et le rouge pâle de la pastille « blocage ». */
-    --hachures-blocage: repeating-linear-gradient(45deg, var(--red-dim), var(--red-dim) 6px, var(--gris-planning) 6px, var(--gris-planning) 12px);
+    /* Les hachures de tous les blocages : le rappel adouci des couleurs de chantier, un jaune
+       rayé de gris, penché vers la droite, à mi-chemin du jaune et noir d'un panneau et d'un fond
+       pâle. Les deux teintes se tirent du fond du thème. */
+    --jaune-blocage: color-mix(in srgb, #ffcc00 42%, var(--surface));
+    --gris-blocage: color-mix(in srgb, var(--muted) 36%, var(--surface));
     --zebra: #fafafb;
     --line: #ececf1;
     --sub: #d1d5db;
@@ -97,8 +100,11 @@
     --inset: #1f2940;
     --gris-planning: color-mix(in srgb, var(--muted) 4%, var(--inset));
     --filet-planning: color-mix(in srgb, var(--muted) 8%, var(--line));
-    /* Les hachures de tous les blocages : le gris des plannings et le rouge pâle de la pastille « blocage ». */
-    --hachures-blocage: repeating-linear-gradient(45deg, var(--red-dim), var(--red-dim) 6px, var(--gris-planning) 6px, var(--gris-planning) 12px);
+    /* Les hachures de tous les blocages : le rappel adouci des couleurs de chantier, un jaune
+       rayé de gris, penché vers la droite, à mi-chemin du jaune et noir d'un panneau et d'un fond
+       pâle. Les deux teintes se tirent du fond du thème. */
+    --jaune-blocage: color-mix(in srgb, #ffcc00 42%, var(--surface));
+    --gris-blocage: color-mix(in srgb, var(--muted) 36%, var(--surface));
     --zebra: #1c2539;
     --line: #273149;
     --sub: #3a4660;
@@ -982,6 +988,11 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .planning td.weekend { background: var(--gris-planning); }
 .planning td.jour-cellule { cursor: pointer; }
 .planning td.jour-cellule:hover { background: var(--primary-dim); }
+/* Le pointeur est sur la zone hachurée d'une case (planning.js) : le clic ouvrira le blocage, la
+   case ne prend donc pas le vert de « réserver ». */
+.planning td.sur-blocage, .mois-jour.sur-blocage { cursor: pointer; }
+.planning td.jour-cellule.sur-blocage:hover { background-color: var(--surface); }
+.planning td.jour-cellule.weekend.sur-blocage:hover { background-color: var(--gris-planning); }
 .planning .espace-cell { display: flex; align-items: center; gap: 8px; padding: 6px 4px; }
 .planning .espace-cell .vignette { width: 36px; height: 28px; border-radius: 6px; }
 .planning .espace-cell .nom { font-size: 0.8rem; font-weight: 500; color: var(--strong); }
@@ -997,6 +1008,7 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 /* Heures et précision à la suite, sur trois lignes au plus (vacations du planning de service). */
 .evt .evt-ligne { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; padding-block: 0.14em; margin-block: -0.14em; }
 .evt .evt-qui { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.evt--bloque, .bande, .jour-bloque, .fonds-bloques, .frise-bloque { --hachures-blocage: repeating-linear-gradient(135deg, var(--jaune-blocage) var(--ph, 0px), var(--jaune-blocage) calc(var(--ph, 0px) + 8px), var(--gris-blocage) calc(var(--ph, 0px) + 8px), var(--gris-blocage) calc(var(--ph, 0px) + 16px)); }
 .evt--bloque { background: var(--hachures-blocage); border-left-color: var(--faint); color: var(--muted); }
 /* Blocage : « Premier jour entier » ou « Dernier jour entier » coché, l'heure correspondante
    s'efface (elle n'est pas lue) en gardant sa place ; les deux cochés, la ligne disparaît. */
@@ -1009,24 +1021,23 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .bande { display: block; position: relative; height: 18px; margin: 0 -7px 4px -6px; background: var(--hachures-blocage); color: var(--muted); text-decoration: none; }
 .bande--vide { background: none; }
 /* Extrémités aux coins carrés : la bande est un fond hachuré, pas une vignette. */
-.bande--debut { margin-left: 0; border-left: 3px solid var(--faint); }
+.bande--debut { margin-left: 0; }
 .bande--fin { margin-right: 0; }
 /* Un jour pris en partie : la bande, texte compris, n'occupe que la part de la case qui correspond
    aux heures (marges et largeur posées par la page) ; le texte s'y serre davantage. */
 .bande.bande--partielle > .bande-texte { left: 4px; }
-/* Toute la barre réagit : planning.js marque les morceaux du même blocage (.bande--survol). */
-/* Un voile intérieur, pas un filtre : un filtre isolerait chaque morceau et les suivants
-   recouvriraient le texte, qui court par-dessus eux depuis le premier. */
 /* La bulle d'un blocage au survol ou au focus : l'icône et le texte d'une bande, sous l'élément. */
 .a-bulle { position: relative; }
 .bulle-blocage { display: none; position: absolute; z-index: 6; top: calc(100% + 4px); left: 0; padding: 4px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--filet-planning); box-shadow: var(--shadow-sm, var(--shadow-xs)); font-size: 0.68rem; font-weight: 600; line-height: 1.3; color: var(--strong); white-space: nowrap; pointer-events: none; }
 .bulle-blocage--droite { left: auto; right: 0; }
 .bulle-blocage > .lucide { width: 10px; height: 10px; vertical-align: -1px; }
 a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle:hover > .bulle-blocage, .a-bulle:focus-visible > .bulle-blocage { display: block; }
-a.bande:hover, a.bande.bande--survol { box-shadow: inset 0 0 0 99px color-mix(in srgb, var(--strong) 6%, transparent); }
 .bande-texte { position: absolute; z-index: 1; left: 7px; top: 0; max-width: none; line-height: 18px; font-size: 0.68rem; font-weight: 600; color: var(--strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 /* Une rangée qui porte une bande aligne ses cases en haut : la bande reste à la même hauteur. */
 .planning tr.a-bandes > td { vertical-align: top; }
+/* Même chose pour une ligne qui porte un blocage de quelques heures : son texte se lit en haut de
+   sa zone hachurée, et toute la ligne s'aligne en haut pour rester régulière. */
+.planning tr:has(> td > .evt--texte) > td:not(.col-espace) { vertical-align: top; }
 .planning tr.a-bandes > td.col-espace { vertical-align: middle; }
 .evt--attente { border-left-style: dashed; opacity: .85; }
 .evt--deplacable { cursor: grab; }
@@ -1052,6 +1063,10 @@ a.bande:hover, a.bande.bande--survol { box-shadow: inset 0 0 0 99px color-mix(in
 .mois-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--filet-planning); border: 1px solid var(--filet-planning); border-radius: var(--radius-lg); overflow: hidden; }
 .mois-jour { background: var(--surface); min-height: 110px; padding: 6px; }
 .mois-jour.hors { background: var(--zebra); color: var(--faint); }
+/* Un jour férié : grisé comme un week-end de la vue Semaine, son nom à côté du numéro. */
+.mois-jour.ferie { background-color: var(--gris-planning); }
+.mois-ferie { flex: 1; min-width: 0; margin: 0 6px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.planning th > .entete-ferie { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mois-jour .num { font-size: 0.75rem; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; }
 .mois-jour.aujourdhui .num { color: var(--primary); }
 /* Compteurs du jour (« 2 rés. », « 1 bloc. ») sur la ligne du numéro, calés à droite. */
@@ -1503,13 +1518,35 @@ a.bande:hover, a.bande.bande--survol { box-shadow: inset 0 0 0 99px color-mix(in
 /* Vues Semaine et Mois : la case d'un jour bloqué en entier est hachurée ; la bande du blocage n'y
    garde que son texte. */
 .planning td.jour-bloque, .mois-jour.jour-bloque { background: var(--hachures-blocage); }
-/* D'une case à l'autre, les hachures doivent se suivre sans décalage : leur motif est ancré à la
-   fenêtre, pas à chaque case (dont la largeur n'est pas un multiple du pas des rayures). */
-.bande:not(.bande--vide), .planning td.jour-bloque, .mois-jour.jour-bloque { background-attachment: fixed; }
+/* D'une case à l'autre, les hachures doivent se suivre sans décalage, alors que la largeur d'une
+   case n'est pas un multiple du pas des rayures. Le motif reste attaché à sa case (il défile avec
+   elle) ; planning.js donne à chaque élément hachuré le décalage --ph de ses rayures, calculé sur
+   sa position dans la page, pour qu'elles tombent dans le prolongement de celles des voisins. */
+/* Vue Jour : dans une ligne bloquée tout le jour, le texte d'un second blocage passe sous la mention du premier. */
+.planning-frise td.jour-bloque .frise-bloque-texte { margin-top: 24px; }
+/* Le texte d'un blocage s'écrit partout de la même façon, à même les rayures : noir et gras, sans
+   plaque (bandes, blocages de quelques heures, vue Jour). */
+.bande > .bande-texte, .evt--bloque > span, .frise-bloque > .frise-bloque-texte, .planning-frise td.jour-bloque .frise-mention--lien > a { color: var(--strong); font-weight: 600; }
+/* Sur une ligne, dans la largeur de sa zone hachurée : ce qui dépasse est rogné net, sans points de
+   suspension (ils prendraient la place de l'icône dans une zone étroite). */
+.evt--bloque.evt--texte > .evt-titre { font-size: 0.68rem; width: auto; max-width: none; text-overflow: clip; }
+.evt--bloque.evt--texte > .evt-titre > .lucide { vertical-align: -1px; }
+/* Texte court par défaut ; le texte complet (jours et heures) quand il tient dans la bande. */
+.bande-long, .bande-texte--long > .bande-court { display: none; }
+.bande-texte--long > .bande-long { display: inline; }
+/* La bande dit déjà tout : pas de bulle au survol, elle répéterait le même texte (planning.js). */
+a.bande.bande--sans-bulle > .bulle-blocage.bulle-blocage { display: none; }
+/* Le numéro du jour et le « + » s'écrivent en foncé quand ils sont sur des rayures, comme les
+   textes, et gardent leur couleur ailleurs : planning.js marque ceux qui tombent dans une zone
+   hachurée (.sur-hachures), une case bloquée en entier l'est d'office. !important : le « + » tient
+   sa couleur de .text-muted. */
+.mois-jour.jour-bloque > .num { color: var(--strong); }
+.mois-jour > .num > .sur-hachures { color: var(--strong) !important; }
 /* Quelques heures bloquées : la case va de minuit à minuit, la part de sa largeur qui correspond à
    ces heures est hachurée (couches de fond posées par la page). Le blocage n'y garde que son texte. */
 .jour-bloque > .bande, .fonds-bloques > .bande { background: none; }
-.evt.evt--texte { background: none; box-shadow: none; border-left: 0; padding: 2px 1px; }
+/* La bande n'y est donc plus que son texte, qui ne réagit pas à la souris (voir plus bas). */
+.evt.evt--texte { background: none; box-shadow: none; border-left: 0; border-radius: 0; padding: 2px 3px; overflow: hidden; }
 /* Vue Jour : la ligne est hachurée aux heures bloquées ; le motif et les heures s'y lisent en haut,
    et un clic ouvre le blocage. Les réservations restent au-dessus. */
 .planning-frise .frise-bloque { position: absolute; top: 0; bottom: 0; overflow: hidden; background: var(--hachures-blocage); color: var(--muted); text-decoration: none; }
@@ -1519,8 +1556,12 @@ a.bande:hover, a.bande.bande--survol { box-shadow: inset 0 0 0 99px color-mix(in
 .planning-frise .frise-item { z-index: 1; }
 .planning-frise .frise-mention--lien > a { color: inherit; text-decoration: none; }
 .planning-frise .frise-mention--lien > a + a { margin-left: 12px; }
-.planning-frise .frise-mention--lien > a:hover, .planning-frise .frise-mention--lien > a:focus-visible { color: var(--primary); text-decoration: underline; }
 .planning-frise .frise-mention--lien > a > .lucide { vertical-align: -1px; }
+/* Le texte écrit sur les hachures d'une case n'est pas un lien pour la souris, dans aucune vue :
+   c'est la zone hachurée qui ouvre le blocage au clic et porte l'infobulle (data-blocages,
+   planning.js). Les liens restent dans la page pour le clavier et les lecteurs d'écran. */
+.planning-frise td.jour-bloque .frise-mention--lien, .planning-frise td.jour-bloque .frise-mention--lien > a,
+.jour-bloque > a.bande, .fonds-bloques > a.bande, [data-blocages] > a.evt--texte { pointer-events: none; }
 /* La mention d'une journée d'absence est un lien vers l'absence : elle reprend le pointeur. */
 .planning-frise .frise-mention--lien { pointer-events: auto; z-index: 1; text-decoration: none; }
 .planning-frise a.frise-mention--lien:hover, .planning-frise a.frise-mention--lien:focus-visible { color: var(--primary); text-decoration: underline; }
@@ -1528,7 +1569,10 @@ a.bande:hover, a.bande.bande--survol { box-shadow: inset 0 0 0 99px color-mix(in
 /* Légende de la vue Jour du planning. */
 .legende-frise { padding-left: 9.5px; }
 .legende-frise .list-inline-item:not(:last-child) { margin-right: 14px; }
-.legende-evt.evt--bloque { background: repeating-linear-gradient(45deg, var(--red-dim), var(--red-dim) 3px, var(--gris-planning) 3px, var(--gris-planning) 6px); border-left-color: var(--faint); }
+/* Les fonds de cases de la légende du planning (.legende-fond : coins carrés, sans liseré). */
+.legende-fond.legende-blocage { background: repeating-linear-gradient(135deg, var(--jaune-blocage), var(--jaune-blocage) 3px, var(--gris-blocage) 3px, var(--gris-blocage) 6px); }
+.legende-fond.legende-weekend { background: var(--gris-planning); }
+.legende-fond.legende-hors { background: var(--zebra); }
 /* La coche « Valider » d’une proposition : verte, en regard du sens interdit rouge de « Écarter ». */
 .btn.btn-valider, .btn.btn-valider:hover, .btn.btn-valider:focus-visible { color: var(--emerald-text); }
 /* Présences : le constat d'un créneau sur une seule ligne (présence, heures, remarque, bouton) ; la
