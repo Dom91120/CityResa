@@ -7,7 +7,6 @@ import { nomCourt } from "@/lib/libelles";
 import { todayParisISO } from "@/lib/paris-time";
 import {
   filtrerEvts,
-  legende,
   lireCouleur,
   lireFiltresEvts,
   lireGroupe,
@@ -34,7 +33,7 @@ import {
   periodeAffichee,
   type Vue,
 } from "@/modules/planning/server";
-import { VueJour, VueMois, VueSemaine } from "@/modules/planning/vues";
+import { LegendePlanning, VueJour, VueMois, VueSemaine } from "@/modules/planning/vues";
 import { contexteModule } from "@/server/module";
 import { param } from "@/server/paging";
 import { optionsServices } from "@/server/services";
@@ -435,15 +434,6 @@ export default async function PlanningPage({
           </a>
         </p>
       ) : null}
-      {legende(couleur, page.features.signature).length ? (
-        <ul className="list-inline small text-muted mb-2" aria-label="Légende des couleurs">
-          {legende(couleur, page.features.signature).map(([l, c]) => (
-            <li key={l} className="list-inline-item">
-              <span className="legende-liseré" style={{ background: c }} /> {l}
-            </li>
-          ))}
-        </ul>
-      ) : null}
       {peutEditer ? <span data-planning-csrf={page.csrf} hidden /> : null}
 
       {!espaces.length ? (
@@ -478,6 +468,9 @@ export default async function PlanningPage({
       ) : (
         <VueSemaine {...props} />
       )}
+      {espaces.length && fen.vue !== "liste" ? (
+        <LegendePlanning couleur={couleur} signature={page.features.signature} vue={fen.vue} />
+      ) : null}
 
       {peutEditer ? (
         <ModalAction

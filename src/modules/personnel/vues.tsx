@@ -10,6 +10,7 @@ import { type ElementFrise, EnteteFrise, PisteFrise, styleFrise } from "@/compon
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
 import {
+  type AbsenceDuJour,
   type AbsenceRef,
   absencesDuJour,
   heuresAttendues,
@@ -20,7 +21,6 @@ import {
   MODES_HORAIRES,
   type ModeHoraires,
   type PersonneAffectable,
-  type PlageMinutes,
   periodesTravaillees,
   plagesDuJour,
 } from "@/lib/affectation";
@@ -34,7 +34,9 @@ import {
   type CreneauCouvert,
   ETATS_COUVERTURE,
   type EtatCouverture,
+  jaugeHeures,
   nomPersonne,
+  type SaisieAbsence,
 } from "@/lib/personnel";
 import { avecRetour } from "@/lib/url";
 import { bornesJour, duJour, estWeekend, type Fenetre } from "@/modules/planning/server";
@@ -195,30 +197,59 @@ export function classeJour(
   return t.etat === "travail" ? "jour-travail" : "";
 }
 
-/** Les plages travaillées d'une personne un jour donné, et ses absences hachurées. */
+/**
+ * Les plages travaillées d'une personne un jour donné et ses absences : une vignette hachurée
+ * pour quelques heures ; pour la journée entière, le fond de la case et la mention « Absent ».
+ */
 function JourTravail({
   p,
   jour,
   absences,
   hrefHoraires,
+  suiteAbsence,
 }: {
   p: PersonneAffectable;
   jour: string;
   absences: readonly AbsenceRef[];
   /** L'adresse de saisie des horaires de la personne (agent qui peut modifier). */
   hrefHoraires?: string;
+  /** Le retour (« ?next=… ») des pages d'absence, pour l'agent qui peut les corriger. */
+  suiteAbsence?: string;
 }) {
   const t = periodesTravaillees(p, jour, absences);
   const abs = absencesDuJour(absences, p.id, jour);
+  // Absente toute sa journée : le fond hachuré de la case le dit déjà. Pas de vignette en plus,
+  // mais la mention « Absent » avec le motif, qui ouvre la page de l'absence (la première, si
+  // plusieurs se partagent la journée).
+  if (abs.length && t.etat !== "repos" && t.etat !== "hors_contrat" && !t.plages.length) {
+    const motifs = [...new Set(abs.flatMap((a) => (a.motif ? [a.motif] : [])))].join(", ");
+    const mention = `Absent${motifs ? ` · ${motifs}` : ""}`;
+    const detail = abs
+      .map((a) =>
+        a.debutMin === 0 && a.finMin === 1440 ? "toute la journée" : serre(libellePlages([a])),
+      )
+      .join(", ");
+    return suiteAbsence === undefined ? (
+      <span className="plages-jour" title={`${mention}, ${detail}`}>
+        {mention}
+      </span>
+    ) : (
+      <a
+        href={hrefAbsence(p.id, abs[0].id, suiteAbsence)}
+        className="plages-jour"
+        title={`${mention}, ${detail} · cliquer pour modifier ou supprimer`}
+      >
+        {mention}
+      </a>
+    );
+  }
   const texte =
     t.etat === "repos"
       ? "Repos"
       : t.etat === "hors_contrat"
         ? "Hors contrat"
         : t.etat === "travail"
-          ? t.plages.length
-            ? serre(libellePlages(t.plages))
-            : "Absent"
+          ? serre(libellePlages(t.plages))
           : null;
   return (
     <>
@@ -235,8 +266,13 @@ function JourTravail({
           {texte}
         </span>
       )}
-      {abs.map((a, i) => (
-        <Absence key={`a${i}`} a={a} />
+      {/* Une absence de quelques heures : sa vignette hachurée, parmi celles de la journée. */}
+      {abs.map((a) => (
+        <Absence
+          key={`a${a.id}`}
+          a={a}
+          href={suiteAbsence === undefined ? undefined : hrefAbsence(p.id, a.id, suiteAbsence)}
+        />
       ))}
     </>
   );
@@ -321,9 +357,10 @@ export function GrilleService({
     return {
       planifiees,
       attendues,
-      texte: `${fr(planifiees)} h sur ${fr(attendues)} h`,
-      ailleurs: ailleurs > 0 ? `dont ${fr(ailleurs)} h hors des sites affichés` : null,
-      part: attendues > 0 ? Math.min(100, Math.round((planifiees / attendues) * 100)) : 0,
+      fait: `${fr(planifiees)}h`,
+      reste: ` sur ${fr(attendues)}h`,
+      ailleurs: ailleurs > 0 ? `dont ${fr(ailleurs)}h hors des sites affichés` : null,
+      jauge: jaugeHeures(planifiees, attendues),
     };
   };
   return (
@@ -407,9 +444,23 @@ export function GrilleService({
                             }
                             title="Heures planifiées cette semaine, tous sites confondus (vacations et créneaux affectés), sur la durée hebdomadaire du contrat"
                           >
-                            <small>{h.texte}</small>
+                            {/* En dépassement, seules les heures planifiées passent en rouge. */}
+                            <small>
+                              {h.planifiees > h.attendues ? (
+                                <strong className="heures-depassees">{h.fait}</strong>
+                              ) : (
+                                h.fait
+                              )}
+                              {h.reste}
+                            </small>
                             <span className="jauge-heures" aria-hidden="true">
-                              <span style={{ width: `${h.part}%` }} />
+                              <span style={{ width: `${h.jauge.contrat}%` }} />
+                              {h.jauge.depassement ? (
+                                <span
+                                  className="jauge-depassement"
+                                  style={{ width: `${h.jauge.depassement}%` }}
+                                />
+                              ) : null}
                             </span>
                             {h.ailleurs ? <small className="ailleurs">{h.ailleurs}</small> : null}
                           </span>
@@ -426,7 +477,8 @@ export function GrilleService({
                       key={j}
                       className={`${estWeekend(j) ? "weekend" : ""} ${fond}`.trim() || undefined}
                     >
-                      {peutEditer ? (
+                      {/* Rien à poser un jour de repos ou déjà absent toute la journée. */}
+                      {peutEditer && fond !== "jour-repos" && fond !== "jour-absent" ? (
                         <a
                           href={`/personnel/personnes/${p.id}/absence?date=${j}${suite ? `&${suite.slice(1)}` : ""}`}
                           className="cell-action"
@@ -444,6 +496,7 @@ export function GrilleService({
                           hrefHoraires={
                             peutEditer ? `/personnel/personnes/${p.id}/horaires${suite}` : undefined
                           }
+                          suiteAbsence={peutEditer ? suite : undefined}
                         />
                       ) : null}
                       {/* Vacations et créneaux de la journée, mêlés dans l'ordre des heures. */}
@@ -486,37 +539,31 @@ export function GrilleService({
         </table>
       </div>
       <LegendeService />
-      <p className="small text-muted mt-1 mb-0">
-        <span className="jauge-heures legende-jauge" aria-hidden="true">
-          <span style={{ width: "60%" }} />
-        </span>{" "}
-        Sous chaque nom, « X h sur Y h » : les heures planifiées dans la semaine (vacations et
-        créneaux affectés, tous sites confondus) sur la durée hebdomadaire du contrat ; en orange si
-        elle est dépassée.
-      </p>
-      <ul className="list-inline small text-muted mt-1 mb-0" aria-label="Légende des fonds de case">
-        <li className="list-inline-item me-3">
-          <span className="legende-fond jour-travail" aria-hidden="true" /> Jour travaillé
-        </li>
-        <li className="list-inline-item me-3">
-          <span className="legende-fond jour-repos" aria-hidden="true" /> Repos ou hors contrat
-        </li>
-        <li className="list-inline-item">
-          <span className="legende-fond jour-absent" aria-hidden="true" /> Absent
-        </li>
-      </ul>
     </>
   );
 }
 
-/** Un échantillon de vignette pour la légende : liseré, pointillés ou hachures. */
-function Echantillon({ couleur, variante }: { couleur: string; variante?: string }) {
+/**
+ * Un échantillon de vignette pour la légende : liseré, pointillés ou hachures, avec au besoin
+ * l'icône que porte la vignette, dessinée dedans.
+ */
+function Echantillon({
+  couleur,
+  variante,
+  icone,
+}: {
+  couleur: string;
+  variante?: string;
+  icone?: string;
+}) {
   return (
     <span
-      className={`legende-evt${variante ? ` ${variante}` : ""}`}
+      className={`legende-evt${variante ? ` ${variante}` : ""}${icone ? " legende-evt--icone" : ""}`}
       style={{ borderLeftColor: couleur }}
       aria-hidden="true"
-    />
+    >
+      {icone ? <Icone nom={icone} taille={10} /> : null}
+    </span>
   );
 }
 
@@ -524,12 +571,7 @@ function Echantillon({ couleur, variante }: { couleur: string; variante?: string
 function LegendeService({ frise = false }: { frise?: boolean }) {
   return (
     <div className="legende-service small text-muted">
-      <span className="legende-titre fw-semibold">
-        <span className="legende-repere">
-          <Icone nom="calendar-check" taille={13} />
-        </span>
-        À couvrir
-      </span>
+      <span className="legende-titre fw-semibold">À couvrir</span>
       <ul className="list-inline mb-0" aria-label="Légende de la ligne À couvrir">
         <li className="list-inline-item">
           <Echantillon couleur={TEINTE_VAR.couvert} /> Couvert
@@ -539,29 +581,10 @@ function LegendeService({ frise = false }: { frise?: boolean }) {
         </li>
         <li className="list-inline-item">
           <Echantillon couleur={TEINTE_VAR.non_couvert} variante="evt--attente" /> À couvrir
-          (pointillés)
         </li>
       </ul>
-      <span className="legende-titre fw-semibold">
-        <span className="legende-repere">
-          {frise ? (
-            <span className="pastille-espace" style={{ background: "#8b5cf6" }} />
-          ) : (
-            <Icone nom="user" taille={13} />
-          )}
-        </span>
-        Personnes
-      </span>
-      <ul
-        className="list-inline mb-0 legende-colonnes"
-        aria-label="Légende des lignes de personnes"
-      >
-        {frise ? (
-          <li className="list-inline-item">
-            <span className="legende-evt legende-plage" aria-hidden="true" /> Plage de travail du
-            cycle
-          </li>
-        ) : null}
+      <span className="legende-titre fw-semibold">Personnes</span>
+      <ul className="list-inline mb-0" aria-label="Légende des lignes de personnes">
         <li className="list-inline-item">
           {frise ? (
             <>
@@ -574,17 +597,44 @@ function LegendeService({ frise = false }: { frise?: boolean }) {
           )}
         </li>
         <li className="list-inline-item">
-          <Echantillon couleur="var(--emerald-text)" /> <Icone nom="bookmark" taille={10} /> Créneau
-          affecté
+          <Echantillon couleur="var(--emerald-text)" icone="bookmark" /> Créneau affecté
         </li>
         <li className="list-inline-item">
-          <Echantillon couleur="var(--amber-text)" variante="evt--propose" />{" "}
-          <Icone nom="hourglass" taille={10} /> Proposition à valider (pointillés, fond jaune)
+          <Echantillon couleur="var(--amber-text)" variante="evt--propose" icone="hourglass" />{" "}
+          Proposition à valider
         </li>
         <li className="list-inline-item">
-          <Echantillon couleur="var(--amber-text)" variante="evt--absence" />{" "}
-          <Icone nom="calendar-x" taille={10} /> Absence (hachures)
+          <Echantillon couleur="var(--muted)" variante="evt--absence" icone="calendar-x" /> Absence
+          de quelques heures
         </li>
+      </ul>
+      {/* Le fond des cases : la plage de travail sur la frise du jour, la journée de la personne
+          sur la grille de la semaine. */}
+      <span className="legende-titre fw-semibold">Fond des cases</span>
+      <ul className="list-inline mb-0" aria-label="Légende des fonds de case">
+        {frise ? (
+          <li className="list-inline-item">
+            <span className="legende-evt legende-plage" aria-hidden="true" /> Plage de travail du
+            cycle
+          </li>
+        ) : (
+          <>
+            <li className="list-inline-item">
+              <span className="legende-fond jour-travail" aria-hidden="true" /> Jour travaillé
+            </li>
+            <li className="list-inline-item">
+              <span className="legende-fond jour-repos" aria-hidden="true" /> Repos ou hors contrat
+            </li>
+            <li className="list-inline-item">
+              <span className="legende-fond jour-absent" aria-hidden="true" /> Absent toute la
+              journée
+            </li>
+            <li className="list-inline-item">
+              <span className="legende-fond jour-libre" aria-hidden="true" /> Sans horaires
+              (vacataires)
+            </li>
+          </>
+        )}
       </ul>
     </div>
   );
@@ -1156,10 +1206,22 @@ export function ChampsContrat({
 export function ChampsAbsence({
   motifs,
   aujourdhui,
+  valeurs,
 }: {
   motifs: { id: number; label: string }[];
   aujourdhui: string;
+  /** L'absence à corriger ; sans elle, une absence d'une journée entière ce jour-là. */
+  valeurs?: SaisieAbsence & { motifId: number | null; note: string | null };
 }) {
+  const v = valeurs ?? {
+    du: aujourdhui,
+    au: aujourdhui,
+    journee: true,
+    heureDebut: "08:00",
+    heureFin: "12:00",
+    motifId: null,
+    note: null,
+  };
   return (
     <Grille colonnes={2}>
       <Select
@@ -1167,16 +1229,11 @@ export function ChampsAbsence({
         name="motif_id"
         blank="Sans motif"
         options={motifs.map((m) => [String(m.id), m.label])}
+        valeur={v.motifId}
         pleine
       />
-      <Champ label="Du" name="du" type="date" valeur={aujourdhui} requis />
-      <Champ
-        label="Au (inclus)"
-        name="au"
-        type="date"
-        valeur={aujourdhui}
-        aide="Vide = le même jour."
-      />
+      <Champ label="Du" name="du" type="date" valeur={v.du} requis />
+      <Champ label="Au (inclus)" name="au" type="date" valeur={v.au} aide="Vide = le même jour." />
       <div style={{ gridColumn: "1 / -1" }} className="form-check form-switch">
         <input
           className="form-check-input"
@@ -1184,7 +1241,7 @@ export function ChampsAbsence({
           role="switch"
           name="journee"
           id="f-journee"
-          defaultChecked
+          defaultChecked={v.journee}
         />
         <label className="form-check-label" htmlFor="f-journee">
           Journée(s) entière(s)
@@ -1193,27 +1250,45 @@ export function ChampsAbsence({
           Décochez pour indiquer des heures (demi-journée, rendez-vous).
         </div>
       </div>
-      <Champ label="Heure de début" name="heure_debut" type="time" valeur="08:00" />
-      <Champ label="Heure de fin" name="heure_fin" type="time" valeur="12:00" />
-      <Champ label="Note" name="note" valeur="" pleine placeholder="Facultatif" />
+      <Champ label="Heure de début" name="heure_debut" type="time" valeur={v.heureDebut} />
+      <Champ label="Heure de fin" name="heure_fin" type="time" valeur={v.heureFin} />
+      <Champ label="Note" name="note" valeur={v.note ?? ""} pleine placeholder="Facultatif" />
     </Grille>
   );
 }
 
 // ── Vue Jour : frise horaire ──
 
-/** Une vignette d'absence (hachurée). */
-function Absence({ a }: { a: PlageMinutes & { motif: string | null } }) {
-  return (
-    <span className="evt evt--absence" title={`Absence${a.motif ? ` : ${a.motif}` : ""}`}>
+/**
+ * Une vignette d'absence (hachurée). Avec `href`, elle ouvre la page de l'absence, où elle se
+ * corrige ou se supprime.
+ */
+function Absence({ a, href }: { a: AbsenceDuJour; href?: string }) {
+  const titre = `Absence${a.motif ? ` : ${a.motif}` : ""}`;
+  const contenu = (
+    <>
       <span className="evt-titre">
         <Icone nom="calendar-x" taille={10} /> {a.motif ?? "Absence"}
       </span>
       <span className="evt-heure">
         {a.debutMin === 0 && a.finMin === 1440 ? "Toute la journée" : serre(libellePlages([a]))}
       </span>
+    </>
+  );
+  return href ? (
+    <a href={href} className="evt evt--absence" title={`${titre} · modifier ou supprimer`}>
+      {contenu}
+    </a>
+  ) : (
+    <span className="evt evt--absence" title={titre}>
+      {contenu}
     </span>
   );
+}
+
+/** L'adresse de la page d'une absence, avec le retour (« ?next=… ») de la page qui y mène. */
+function hrefAbsence(personnelId: number, absenceId: number, suite: string): string {
+  return `/personnel/personnes/${personnelId}/absence?absence=${absenceId}${suite ? `&${suite.slice(1)}` : ""}`;
 }
 
 /**
@@ -1276,7 +1351,20 @@ function FriseService({
       personne: p,
       elements,
       // Une absence couvre souvent la journée entière : elle se pose sur la frise sans l'élargir.
-      absences: absences.map((a, i) => ({ ...a, cle: `a${i}`, rendu: <Absence a={a} /> })),
+      absences: absences.map((a) => ({
+        ...a,
+        cle: `a${a.id}`,
+        rendu: (
+          <Absence
+            a={a}
+            href={
+              peutEditer
+                ? hrefAbsence(p.id, a.id, retour ? `?next=${encodeURIComponent(retour)}` : "")
+                : undefined
+            }
+          />
+        ),
+      })),
       plages: travail?.etat === "travail" ? travail.plages : [],
       mention:
         travail?.etat === "repos"

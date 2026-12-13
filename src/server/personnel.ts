@@ -954,6 +954,35 @@ export async function creerAbsence(
   return `Absence enregistrée : ${motif?.label ?? "sans motif"}, ${libelleAbsence(e.intervalle)}.`;
 }
 
+/** Corrige une absence (motif, période, note). */
+export async function modifierAbsence(
+  id: number,
+  personnelId: number,
+  e: AbsenceEntree,
+): Promise<string> {
+  const a = await prisma.absence.findUnique({ where: { id } });
+  if (!a || a.personnelId !== personnelId) throw new UserFacingError("Absence introuvable.");
+  const motif = e.motifId
+    ? await prisma.referential.findUnique({ where: { id: e.motifId } })
+    : null;
+  await prisma.absence.update({
+    where: { id },
+    data: {
+      motifId: motif?.id ?? null,
+      startAt: e.intervalle.startAt,
+      endAt: e.intervalle.endAt,
+      note: e.note,
+    },
+  });
+  return `Absence modifiée : ${motif?.label ?? "sans motif"}, ${libelleAbsence(e.intervalle)}.`;
+}
+
+/** Une absence d'une personne, avec son motif ; null si elle n'est pas à elle. */
+export async function absenceDe(id: number, personnelId: number) {
+  const a = await prisma.absence.findUnique({ where: { id }, include: { motif: true } });
+  return a && a.personnelId === personnelId ? a : null;
+}
+
 export async function supprimerAbsence(id: number, personnelId: number): Promise<string> {
   const a = await prisma.absence.findUnique({ where: { id }, include: { motif: true } });
   if (!a || a.personnelId !== personnelId) throw new UserFacingError("Absence introuvable.");

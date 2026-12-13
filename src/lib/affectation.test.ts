@@ -243,7 +243,7 @@ describe("périodes travaillées d'un jour", () => {
       ],
     });
     expect(absencesDuJour(absences, 1, "2026-11-10")).toEqual([
-      { debutMin: 0, finMin: 1440, motif: "Congés" },
+      { debutMin: 0, finMin: 1440, motif: "Congés", id: 2 },
     ]);
     expect(periodesTravaillees(p, "2026-11-10", absences)).toEqual({ etat: "travail", plages: [] });
     expect(periodesTravaillees(p, "2026-11-11", absences).etat).toBe("repos");

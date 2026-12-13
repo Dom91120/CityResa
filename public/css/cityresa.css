@@ -42,6 +42,8 @@
     --page: #f7f7f9;
     --surface: #ffffff;
     --inset: #f3f4f6;
+    /* Le gris des plannings (vignettes, repos, fermé, hachures) : un rien plus soutenu que --inset. */
+    --gris-planning: color-mix(in srgb, var(--muted) 4%, var(--inset));
     --zebra: #fafafb;
     --line: #ececf1;
     --sub: #d1d5db;
@@ -90,6 +92,7 @@
     --page: #0f1420;
     --surface: #182033;
     --inset: #1f2940;
+    --gris-planning: color-mix(in srgb, var(--muted) 4%, var(--inset));
     --zebra: #1c2539;
     --line: #273149;
     --sub: #3a4660;
@@ -910,9 +913,13 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 /* Le fond d'une case dit la journée de la personne : travaillée (vert très pâle), repos ou hors
    contrat (gris), absente (hachures grises et blanches). Il prime sur le gris du week-end. */
 .planning.planning-service td.jour-travail, .legende-fond.jour-travail { background: color-mix(in srgb, var(--emerald-text) 8%, var(--surface)); }
-.planning.planning-service td.jour-repos, .legende-fond.jour-repos { background: var(--inset); }
-.planning.planning-service td.jour-absent, .legende-fond.jour-absent { background: repeating-linear-gradient(45deg, var(--surface), var(--surface) 6px, var(--inset) 6px, var(--inset) 12px); }
-.legende-fond { display: inline-block; width: 16px; height: 12px; border: 1px solid var(--line); border-radius: 3px; vertical-align: -1px; margin-right: 3px; }
+.planning.planning-service td.jour-repos, .legende-fond.jour-repos { background: var(--gris-planning); }
+/* Sans horaires fixes, la case reste neutre : la légende en montre le blanc. */
+.legende-fond.jour-libre { background: var(--surface); }
+.planning.planning-service td.jour-absent, .legende-fond.jour-absent { background: repeating-linear-gradient(45deg, var(--surface), var(--surface) 6px, var(--gris-planning) 6px, var(--gris-planning) 12px); }
+/* Même taille et même contour que les miniatures de vignette (.legende-evt), mais en coins
+   carrés : c'est un fond de case, pas un créneau. */
+.legende-fond { display: inline-block; width: 24px; height: 14px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--faint) 50%, var(--line)); border-radius: 0; vertical-align: -2px; margin-right: 3px; }
 .planning-service a.plages-jour { color: var(--muted); text-decoration: none; }
 .planning-service a.plages-jour:hover, .planning-service a.plages-jour:focus-visible { color: var(--primary); text-decoration: underline; }
 /* L'ajout d'une absence : un bouton discret en haut à droite de la case, visible au survol ou au clavier. */
@@ -924,23 +931,26 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
    des sites affichés. En orange quand la durée du contrat est dépassée. */
 .planning-service .heures-semaine { display: block; margin-top: 2px; font-variant-numeric: tabular-nums; }
 .planning-service .heures-semaine > small { display: block; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
-.planning-service .heures-semaine.depasse > small:first-child { color: var(--amber-text); font-weight: 600; }
+.planning-service .heures-semaine .heures-depassees { color: var(--red-text); font-weight: 600; }
 .planning-service .heures-semaine .ailleurs { font-style: italic; }
-.jauge-heures { display: block; height: 4px; margin: 3px 0 2px; border-radius: var(--radius-pill); background: var(--inset); overflow: hidden; }
+.jauge-heures { display: block; height: 4px; margin: 3px 0 2px; border-radius: var(--radius-pill); background: var(--gris-planning); overflow: hidden; }
 /* La jauge occupe toute la case, quelle que soit la longueur du nom : même largeur sur toutes les lignes. */
 .planning-service .espace-cell > .cell2 { flex: 1 1 auto; }
 /* À droite, la même marge qu'à gauche (repère de ligne + écart), pour une jauge centrée dans la case. */
 .planning.planning-service .espace-cell { padding-right: 21px; }
 .jauge-heures > span { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--primary); }
-.heures-semaine.depasse .jauge-heures > span { background: var(--amber-text); }
-.jauge-heures.legende-jauge { display: inline-block; width: 34px; margin: 0 4px 0 0; vertical-align: middle; }
-.planning td.weekend { background: var(--zebra); }
+/* Au-delà du contrat, la jauge est pleine : le vert tient les heures du contrat, le rouge celles
+   qui le dépassent. */
+.jauge-heures:has(> .jauge-depassement) { display: flex; }
+.jauge-heures:has(> .jauge-depassement) > span { border-radius: 0; }
+.jauge-heures > .jauge-depassement { background: var(--red-text); }
+.planning td.weekend { background: var(--gris-planning); }
 .planning td.jour-cellule { cursor: pointer; }
 .planning td.jour-cellule:hover { background: var(--primary-dim); }
 .planning .espace-cell { display: flex; align-items: center; gap: 8px; padding: 6px 4px; }
 .planning .espace-cell .vignette { width: 36px; height: 28px; border-radius: 6px; }
 .planning .espace-cell .nom { font-size: 0.8rem; font-weight: 500; color: var(--strong); }
-.evt { display: block; border-radius: 8px; padding: 5px 7px; margin-bottom: 4px; font-size: 0.68rem; color: var(--body); background: var(--inset); border-left: 3px solid var(--primary); box-shadow: var(--shadow-xs); overflow: hidden; }
+.evt { display: block; border-radius: 8px; padding: 5px 7px; margin-bottom: 4px; font-size: 0.68rem; color: var(--body); background: var(--gris-planning); border-left: 3px solid var(--primary); box-shadow: var(--shadow-xs); overflow: hidden; }
 .evt:hover { box-shadow: var(--shadow-md); color: var(--body); }
 .evt .evt-titre { font-weight: 600; color: var(--strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 .evt .evt-heure { color: var(--muted); }
@@ -949,7 +959,7 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 /* Heures et précision à la suite, sur trois lignes au plus (vacations du planning de service). */
 .evt .evt-ligne { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; padding-block: 0.14em; margin-block: -0.14em; }
 .evt .evt-qui { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-.evt--bloque { background: repeating-linear-gradient(45deg, var(--inset), var(--inset) 6px, var(--line) 6px, var(--line) 8px); border-left-color: var(--faint); color: var(--muted); }
+.evt--bloque { background: repeating-linear-gradient(45deg, var(--gris-planning), var(--gris-planning) 6px, var(--line) 6px, var(--line) 8px); border-left-color: var(--faint); color: var(--muted); }
 /* Blocage : « Premier jour entier » ou « Dernier jour entier » coché, l'heure correspondante
    s'efface (elle n'est pas lue) en gardant sa place ; les deux cochés, la ligne disparaît. */
 .grille:has(input[name="journee_debut"]:checked) > .si-heure-debut,
@@ -974,18 +984,17 @@ a.bande:hover { filter: brightness(0.96); }
 .evt--en-cours { opacity: .5; pointer-events: none; }
 .planning td.depot-possible { outline: 2px dashed var(--primary); outline-offset: -3px; background: var(--primary-dim); }
 /* Légende du planning de service : un échantillon de vignette (liseré, pointillés, hachures). */
-/* Décalée pour que ses repères tombent sous l’icône et les pastilles de la première colonne. */
 /* Deux colonnes : le titre de chaque ligne, puis ses échantillons, alignés d’une ligne à l’autre. */
-.legende-service { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; margin-top: 10px; padding-left: 9.5px; container-type: inline-size; }
+.legende-service { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; margin-top: 10px; container-type: inline-size; }
 .legende-titre { white-space: nowrap; }
-/* Échantillons rangés deux par ligne, alignés en colonnes ; sur une seule ligne quand la place le permet. */
-.legende-colonnes { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 4px 0; }
-@container (min-width: 1070px) { .legende-colonnes { grid-template-columns: repeat(4, auto); } }
 .legende-service .list-inline-item:not(:last-child) { margin-right: 14px; }
-.legende-evt { display: inline-block; width: 18px; height: 12px; border-radius: 4px; background: var(--inset); box-shadow: 0 0 0 1px var(--line); border-left: 3px solid var(--muted); vertical-align: -1px; margin-right: 3px; }
-/* Le repère de chaque ligne de légende reprend celui de la première colonne (icône, pastille). */
-.legende-repere { display: inline-flex; width: 13px; justify-content: center; align-items: center; margin-right: 6px; vertical-align: -1px; color: var(--strong); }
+.legende-evt { display: inline-block; width: 24px; height: 14px; border-radius: 4px; background: var(--gris-planning); box-shadow: 0 0 0 1px color-mix(in srgb, var(--faint) 50%, var(--line)); border-left: 3px solid var(--muted); vertical-align: -2px; margin-right: 3px; }
 .legende-evt.evt--attente { border-left-style: dashed; }
+/* L'icône de la vignette, dessinée dans la miniature. */
+.legende-evt--icone { display: inline-flex; align-items: center; justify-content: center; color: var(--muted); vertical-align: 0; }
+/* Seul l'intérieur du dessin est blanc : le fond de la miniature reste visible autour. De même
+   pour l'icône des vignettes du planning de service (signet, sablier, calendrier barré). */
+.legende-evt--icone > svg, .planning-service .evt-titre > .lucide { fill: var(--surface); }
 .legende-liseré { display: inline-block; width: 14px; height: 10px; border-radius: 3px; vertical-align: middle; margin-right: 2px; }
 .evt--jour { display: flex; gap: 8px; align-items: center; }
 
@@ -1297,7 +1306,9 @@ a.bande:hover { filter: brightness(0.96); }
 .horaires-travail .entete { font-size: 0.72rem; color: var(--muted); }
 .evt--propose { border-left-style: dashed; background: var(--amber-dim, #fef3c7); }
 /* Hachures franches : un trait orangé sur fond jaune pâle, lisible aussi sur le petit échantillon de la légende. */
-.evt--absence { background: repeating-linear-gradient(45deg, var(--amber-dim, #fef3c7), var(--amber-dim, #fef3c7) 5px, color-mix(in srgb, var(--amber-text) 24%, var(--amber-dim, #fef3c7)) 5px, color-mix(in srgb, var(--amber-text) 24%, var(--amber-dim, #fef3c7)) 6.5px); border-left-color: var(--amber-text); color: var(--muted); }
+/* Une absence se dit partout de la même façon : les hachures grises et blanches de la case d'une
+   journée entière (td.jour-absent), reprises par la vignette d'une absence de quelques heures. */
+.evt--absence { background: repeating-linear-gradient(45deg, var(--surface), var(--surface) 6px, var(--gris-planning) 6px, var(--gris-planning) 12px); border-left-color: var(--muted); color: var(--muted); }
 .plages-jour { display: block; font-size: 0.66rem; color: var(--muted); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ── Dossier de demande de subvention : fiches ── */
@@ -1405,13 +1416,12 @@ a.bande:hover { filter: brightness(0.96); }
 /* Dans une vignette de hauteur fixe : chaque ligne tient sur une ligne, la précision sur deux. */
 .planning-frise .evt .evt-heure:not(.evt-ligne) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-block: 0.14em; margin-block: -0.14em; }
 .planning-frise .evt .evt-ligne { -webkit-line-clamp: 2; line-clamp: 2; }
-.legende-plage { background: var(--primary-dim); border-left-color: transparent; }
+.legende-plage { background: var(--primary-dim); border-left-color: transparent; border-radius: 0; }
 /* Planning : les heures de fermeture de l’espace, grisées ; les heures ouvertes restent blanches. */
-.planning-frise .frise-plage--ferme { background: var(--inset); }
-.legende-ferme { background: var(--inset); border-left-color: transparent; }
-/* Cinq exemples (la plage de travail en plus) : trois par ligne, ou tous sur une ligne si la place le permet. */
-@container (min-width: 1070px) { .legende-colonnes:has(> :nth-child(5)) { grid-template-columns: repeat(3, auto); } }
-@container (min-width: 1260px) { .legende-colonnes:has(> :nth-child(5)) { grid-template-columns: repeat(5, auto); } }
+.planning-frise .frise-plage--ferme { background: var(--gris-planning); }
+/* Un fond de case, comme .legende-fond : coins carrés. */
+.legende-ferme { background: var(--gris-planning); border-left-color: transparent; border-radius: 0; }
+.legende-evt.legende-espace { border-left-color: var(--primary); }
 /* Les cases d’une heure (planning) : sous les vignettes, sur toute la hauteur de la ligne. Cliquer
    réserve à cette heure ; un créneau glissé sur la même ligne s’y dépose. */
 .planning-frise .frise-cases { position: absolute; inset: 0; display: flex; }
@@ -1426,7 +1436,7 @@ a.bande:hover { filter: brightness(0.96); }
 /* Légende de la vue Jour du planning. */
 .legende-frise { padding-left: 9.5px; }
 .legende-frise .list-inline-item:not(:last-child) { margin-right: 14px; }
-.legende-evt.evt--bloque { background: repeating-linear-gradient(45deg, var(--inset), var(--inset) 3px, var(--faint) 3px, var(--faint) 4px); border-left-color: var(--faint); }
+.legende-evt.evt--bloque { background: repeating-linear-gradient(45deg, var(--gris-planning), var(--gris-planning) 3px, var(--faint) 3px, var(--faint) 4px); border-left-color: var(--faint); }
 /* La coche « Valider » d’une proposition : verte, en regard du sens interdit rouge de « Écarter ». */
 .btn.btn-valider, .btn.btn-valider:hover, .btn.btn-valider:focus-visible { color: var(--emerald-text); }
 /* Présences : le constat d'un créneau sur une seule ligne (présence, heures, remarque, bouton) ; la

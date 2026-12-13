@@ -410,13 +410,13 @@ propositions de l'application.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Karim | **Personnel de service** (ch. 11.1), vue Semaine. | La ligne **À couvrir** liste les créneaux réservés de ses sites, chacun **Couvert**, **Partiel** ou **À couvrir** ; puis une ligne par personne, avec « X h sur Y h ». Uniquement des sites sportifs. |
+| 1 | Karim | **Personnel de service** (ch. 11.1), vue Semaine. | La ligne **À couvrir** liste les créneaux réservés de ses sites, chacun **Couvert**, **Partiel** ou **À couvrir** ; puis une ligne par personne, avec « Xh sur Yh ». Uniquement des sites sportifs. |
 | 2 | Karim | Onglet **À couvrir** (ch. 11.2). | La liste des créneaux sans personne, ou couverts en partie. |
 | 3 | Karim | **Ajouter une vacation** : Hermione Granger, Gymnase les Sablons, un jour où un créneau est « À couvrir », sur des heures qui l'englobent. | Le créneau passe **Couvert** (avertissement « hors horaires de travail » : le créneau est un mardi, où elle ne travaille pas). Le compteur d'heures de la personne augmente. |
 | 4 | Karim | Ajoutez une vacation qui **chevauche** la précédente, pour la même personne. | Refus, avec la vacation qui gêne. |
 | 5 | Karim | Ajoutez une vacation pour une personne sur un site qui n'est **pas** le sien. | Enregistrée avec un **avertissement** (bandeau orange). |
 | 6 | Karim | Créez une vacation **répétée chaque semaine**, hors vacances scolaires, sur un mois. | Une vacation par semaine, chacune modifiable ; **Supprimer celle-ci et les suivantes** arrête la série. |
-| 7 | Karim | Survolez une case, bouton au calendrier barré : posez une **absence** (Maladie) le jour de la vacation de l'étape 3 (ch. 11.7). | Case hachurée ; le message dit que des créneaux repassent en affectation ; le créneau redevient **À couvrir**. |
+| 7 | Karim | Survolez une case, bouton au calendrier barré : posez une **absence** (Maladie) le jour de la vacation de l'étape 3 (ch. 11.7). Un clic sur la mention « Absent » de la case rouvre l'absence, pour la corriger ou la supprimer. | Case hachurée ; le message dit que des créneaux repassent en affectation ; le créneau redevient **À couvrir**. |
 | 8 | Karim | Bouton **Affecter** (période et site affichés). | Résumé : affectés, proposés, sans personne disponible. Le Gymnase les Sablons n'étant pas en affectation automatique, une personne est **proposée**. |
 | 9 | Karim | Onglet **Propositions** (ch. 11.8) : validez l'une (coche), écartez l'autre (personne barrée). Le choix d'un **autre candidat** se joue avec Sophie (étape 13) : sur les sites sportifs, la démonstration n'en propose pas. | Validée : signet vert dans la case de la personne. Écartée : la personne n'est plus proposée sur ce créneau. |
 | 10 | Karim | Ouvrez la réservation du créneau, colonne **Service** : **épinglez** une personne (ch. 11.4). | Le créneau est Couvert, la personne en tête avec un signet. Essayez d'épingler la personne absente : refus motivé. |

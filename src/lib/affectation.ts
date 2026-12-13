@@ -381,13 +381,16 @@ export function soustraire(plages: PlageMinutes[], trous: PlageMinutes[]): Plage
   return out;
 }
 
+/** Une absence projetée sur un jour : ses minutes ce jour-là, son motif et son identifiant. */
+export type AbsenceDuJour = PlageMinutes & { motif: string | null; id: number };
+
 /** Les absences d'une personne projetées sur un jour « YYYY-MM-DD », en minutes du jour. */
 export function absencesDuJour(
   absences: readonly AbsenceRef[],
   personnelId: number,
   jour: string,
-): (PlageMinutes & { motif: string | null })[] {
-  const out: (PlageMinutes & { motif: string | null })[] = [];
+): AbsenceDuJour[] {
+  const out: AbsenceDuJour[] = [];
   for (const a of absences) {
     if (a.personnelId !== personnelId) continue;
     const ps = parisParts(a.startAt);
@@ -397,6 +400,7 @@ export function absencesDuJour(
       debutMin: ps.dateKey === jour ? ps.min : 0,
       finMin: pe.dateKey === jour ? pe.min + 1 : 1440,
       motif: a.motif,
+      id: a.id,
     });
   }
   return out;

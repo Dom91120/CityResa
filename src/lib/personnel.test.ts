@@ -8,10 +8,12 @@ import {
   developperVacations,
   etatsCouverture,
   evtsVacations,
+  jaugeHeures,
   nomFichierPlanningPersonnel,
   nomPersonne,
   resumeCouverture,
   resumeSemainePersonne,
+  saisieAbsence,
   type VacationRef,
 } from "@/lib/personnel";
 
@@ -179,5 +181,48 @@ describe("éditions", () => {
     expect(resumeSemainePersonne([], jours)).toBe("Aucune vacation cette semaine.");
     expect(nomPersonne(personne)).toBe("Ali Keita");
     expect(nomFichierPlanningPersonnel("2026-11-09")).toBe("planning-service-2026-11-09.pdf");
+  });
+});
+
+describe("saisie d'une absence enregistrée", () => {
+  it("rend les journées entières avec leur dernier jour inclus", () => {
+    expect(
+      saisieAbsence({ startAt: t("2026-12-10", "00:00"), endAt: t("2026-12-11", "00:00") }),
+    ).toEqual({
+      du: "2026-12-10",
+      au: "2026-12-10",
+      journee: true,
+      heureDebut: "08:00",
+      heureFin: "12:00",
+    });
+    expect(
+      saisieAbsence({ startAt: t("2026-12-10", "00:00"), endAt: t("2026-12-14", "00:00") }),
+    ).toMatchObject({ du: "2026-12-10", au: "2026-12-13", journee: true });
+  });
+
+  it("rend les heures d'une absence partielle", () => {
+    expect(
+      saisieAbsence({ startAt: t("2026-12-10", "08:30"), endAt: t("2026-12-10", "12:00") }),
+    ).toEqual({
+      du: "2026-12-10",
+      au: "2026-12-10",
+      journee: false,
+      heureDebut: "08:30",
+      heureFin: "12:00",
+    });
+  });
+});
+
+describe("jauge des heures de la semaine", () => {
+  it("se remplit à proportion dans la durée du contrat", () => {
+    expect(jaugeHeures(22, 28)).toEqual({ contrat: 79, depassement: 0 });
+    expect(jaugeHeures(21, 21)).toEqual({ contrat: 100, depassement: 0 });
+    expect(jaugeHeures(0, 35)).toEqual({ contrat: 0, depassement: 0 });
+    expect(jaugeHeures(4, 0)).toEqual({ contrat: 0, depassement: 0 });
+  });
+
+  it("se partage entre le contrat et le dépassement au-delà", () => {
+    expect(jaugeHeures(22.5, 21)).toEqual({ contrat: 93, depassement: 7 });
+    expect(jaugeHeures(42, 21)).toEqual({ contrat: 50, depassement: 50 });
   });
 });

@@ -30,7 +30,7 @@ elle ne travaille pas : à l'étape 5, la vacation est acceptée avec un avertis
 
    ✔ **Résultat attendu** : la première ligne, **À couvrir**, liste les créneaux réservés de ses
    sites, chacun marqué **Couvert**, **Partiel** ou **À couvrir**. Viennent ensuite une ligne par
-   personne, avec le décompte « X h sur Y h ». Seuls des sites sportifs apparaissent.
+   personne, avec le décompte « Xh sur Yh ». Seuls des sites sportifs apparaissent.
 
 3. Cliquez sur l'onglet **À couvrir**. Si le créneau du Gymnase les Sablons de la semaine
    affichée est déjà passé, passez d'abord à la semaine suivante avec la flèche.
@@ -93,6 +93,10 @@ elle ne travaille pas : à l'étape 5, la vacation est acceptée avec un avertis
 
     ✔ **Résultat attendu** : vous revenez au planning, où la case est hachurée. Le message dit
     que des créneaux repassent en affectation. Le créneau de l'étape 5 redevient **À couvrir**.
+
+    En cas d'erreur de saisie, cliquez sur la mention « Absent » de la case : la page
+    **Modifier l'absence** permet de la corriger (**Enregistrer**) ou de la retirer
+    (**Supprimer cette absence**). Ne la supprimez pas ici : la suite du scénario s'en sert.
 
 ## D. Affecter et traiter les propositions
 

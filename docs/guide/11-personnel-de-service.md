@@ -22,10 +22,10 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
   - **Partiel** (orange) : une vacation le touche sans le couvrir entièrement ;
   - **À couvrir** (rouge) : personne n'est de service sur ce site à ce moment-là.
   La mention est suivie du nom des personnes concernées ; cliquer ouvre la fiche de la réservation.
-- Sous le tableau, une **légende** rappelle le sens des vignettes : pour la ligne « À couvrir », liseré vert (couvert), orange (partiel) ou rouge en pointillés (à couvrir) ; pour les personnes, liseré gris (vacation), signet vert (créneau affecté), pointillés orange sur fond jaune (proposition à valider) et hachures (absence).
-- Ensuite, une ligne par personne : à gauche, l'horloge qui ouvre ses horaires de travail, puis son nom, sa fonction, le décompte de sa semaine, « **22 h sur 28 h** » avec une petite jauge : le premier nombre est le total des heures planifiées dans la semaine (vacations et créneaux affectés, **tous sites confondus**), le second la durée hebdomadaire de son contrat. Le décompte passe en orange quand le contrat est dépassé. Si une partie de ces heures se déroule sur des sites que la grille n'affiche pas (filtre de sites, ou sites hors de votre périmètre), une ligne le précise : « dont 22 h hors des sites affichés ». Dans chaque jour : en haut, ses **horaires de travail** du jour (« 14h-23h », « Repos », « Absent »), puis ses vacations avec le site, les heures et la note.
-- Le **fond de la case** dit la journée de la personne : vert très pâle un jour travaillé, gris un jour de repos ou hors contrat, hachures grises et blanches quand une absence couvre toutes ses heures de travail. Une personne sans horaires fixes garde un fond neutre. Une seconde légende, sous le tableau, le rappelle.
-- Au survol d'une case, un petit bouton au calendrier barré, en haut à droite, sert à **ajouter une absence** ce jour-là. Une vacation à cheval sur minuit s'affiche sur les deux jours.
+- Sous le tableau, une **légende** rappelle le sens des vignettes : pour la ligne « À couvrir », liseré vert (couvert), orange (partiel) ou rouge en pointillés (à couvrir) ; pour les personnes, liseré gris (vacation), signet vert (créneau affecté), pointillés orange sur fond jaune (proposition à valider) et hachures grises et blanches (absence de quelques heures).
+- Ensuite, une ligne par personne : à gauche, l'horloge qui ouvre ses horaires de travail, puis son nom, sa fonction, le décompte de sa semaine, « **22h sur 28h** » avec une petite jauge : le premier nombre est le total des heures planifiées dans la semaine (vacations et créneaux affectés, **tous sites confondus**), le second la durée hebdomadaire de son contrat. Quand le contrat est dépassé, le premier nombre passe en rouge et la jauge se partage : en vert les heures du contrat, en rouge celles qui le dépassent. Si une partie de ces heures se déroule sur des sites que la grille n'affiche pas (filtre de sites, ou sites hors de votre périmètre), une ligne le précise : « dont 22h hors des sites affichés ». Dans chaque jour : en haut, ses **horaires de travail** du jour (« 14h-23h », « Repos », « Absent · RTT »), puis ses vacations avec le site, les heures et la note.
+- Le **fond de la case** dit la journée de la personne : vert très pâle un jour travaillé, gris un jour de repos ou hors contrat, hachures grises et blanches quand une absence couvre toutes ses heures de travail : la case porte alors la mention « Absent » suivie du motif, sans vignette. Une absence de quelques heures seulement garde le fond du jour travaillé et s'affiche en **vignette aux mêmes hachures**, avec ses heures : une absence se reconnaît partout à ses hachures grises et blanches. Une personne sans horaires fixes (vacataire) garde un fond blanc. La ligne **Fond des cases** de la légende, sous le tableau, le rappelle.
+- Au survol d'une case, un petit bouton au calendrier barré, en haut à droite, sert à **ajouter une absence** ce jour-là (il n'apparaît pas un jour de repos, hors contrat ou déjà couvert par une absence de toute la journée) ; un clic sur la mention « Absent » d'une journée entière, ou sur la vignette hachurée d'une absence de quelques heures, ouvre la page de l'absence, pour la **corriger** ou la **supprimer**. Une vacation à cheval sur minuit s'affiche sur les deux jours.
 - En vue **Jour**, le tableau devient une **frise horaire** : les heures en haut (de 7 h à minuit, davantage si un élément commence plus tôt), une ligne par personne, et chaque vignette placée et dimensionnée selon ses heures. La plage de travail du cycle apparaît en fond vert pâle sur la ligne de la personne ; « Repos » ou « Hors contrat » le remplace quand le cycle ne prévoit rien. Deux éléments simultanés s'empilent. On lit ainsi d'un coup d'œil qui est de service au moment d'un créneau à couvrir.
 
 ![Planning de service, vue Jour](captures/personnel-jour.webp)
@@ -206,7 +206,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 **Qui** — Agents et gestionnaires en écriture sur « Personnel de service ».
 
-**Ce que l'on voit** — Sur la fiche, la section **Absences** liste les absences récentes et à venir : période (« Sam. 28/11/2026 · journée entière », ou la plage horaire), **motif** (pastille) et note, avec la croix pour supprimer. Dans le planning de service, une absence apparaît hachurée en orange dans la case du jour, et les plages travaillées du jour en sont réduites.
+**Ce que l'on voit** — Sur la fiche, la section **Absences** liste les absences récentes et à venir : période (« Sam. 28/11/2026 · journée entière », ou la plage horaire), **motif** (pastille) et note, avec le crayon pour la modifier et la croix pour la supprimer. Dans le planning de service, vue Semaine, une absence de toute la journée hachure le fond de la case, qui porte la mention « Absent » et le motif ; une absence de quelques heures apparaît en vignette aux mêmes hachures, et les plages travaillées du jour en sont réduites. Un clic sur la mention ou sur la vignette ouvre la page de l'absence. En vue Jour, toute absence est une vignette posée sur la frise.
 
 **Comment faire**
 
@@ -215,10 +215,16 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 3. Laissez **Journée(s) entière(s)** coché, ou décochez-le pour une demi-journée ou un rendez-vous et indiquez l'**Heure de début** et l'**Heure de fin**.
 4. Cliquez sur **Ajouter**. Si la personne était affectée ou proposée sur un créneau de la période, l'affectation est retirée et le créneau repasse en affectation : le message indique combien. Si elle avait des vacations sur la période, le message le signale aussi.
 
+**Comment faire — corriger ou supprimer une absence**
+
+1. Dans le planning de service, cliquez sur la mention « Absent » de la case (journée entière) ou sur la vignette hachurée de l'absence (quelques heures, ou vue Jour) ; ou, sur la fiche de la personne, cliquez sur le crayon de sa ligne. La page **Modifier l'absence** s'ouvre, remplie avec ce qui a été saisi.
+2. Corrigez le motif, les jours, les heures ou la note, puis cliquez sur **Enregistrer** : vous revenez d'où vous venez. La nouvelle période est traitée comme à l'ajout : une affectation qui y tombe est retirée et remise en affectation.
+3. Pour retirer l'absence, cliquez sur **Supprimer cette absence**, au bas de la même page, et confirmez.
+
 **Règles à connaître**
 
 - Une personne absente **ne couvre rien** : ses vacations restent affichées au planning (à vous de les supprimer ou de les confier à quelqu'un d'autre), mais elles ne comptent plus dans la couverture pendant l'absence. Les créneaux réservés qu'elles couvraient repassent **À couvrir** ou **Partiel** et sont remis en affectation.
-- La suppression d'une absence ne réaffecte rien d'elle-même ; la tâche quotidienne ou le bouton **Affecter** s'en chargent.
+- La suppression d'une absence, ou sa correction vers une période plus courte, ne réaffecte rien d'elle-même ; la tâche quotidienne ou le bouton **Affecter** s'en chargent.
 - L'historique du dossier de réservation garde la trace d'une personne retirée (« Personne de service retirée … plus disponible »).
 
 ## 11.8 L'affectation automatique et les propositions

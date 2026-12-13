@@ -248,3 +248,52 @@ export function libelleAbsence(a: Intervalle): string {
   }
   return plage(a.startAt, a.endAt);
 }
+
+/** Ce que le formulaire d'absence affiche pour une absence enregistrée. */
+export type SaisieAbsence = {
+  du: string;
+  au: string;
+  journee: boolean;
+  heureDebut: string;
+  heureFin: string;
+};
+
+/**
+ * Une absence enregistrée, remise dans les champs de sa saisie : de minuit à minuit, ce sont
+ * des journées entières et le dernier jour est la veille de la fin ; sinon, ses heures.
+ */
+export function saisieAbsence(a: Intervalle): SaisieAbsence {
+  const debut = parisParts(a.startAt);
+  const fin = parisParts(a.endAt);
+  if (debut.min === 0 && fin.min === 0)
+    return {
+      du: debut.dateKey,
+      au: parisParts(new Date(a.endAt.getTime() - 1)).dateKey,
+      journee: true,
+      heureDebut: "08:00",
+      heureFin: "12:00",
+    };
+  return {
+    du: debut.dateKey,
+    au: fin.dateKey,
+    journee: false,
+    heureDebut: hm(debut.min),
+    heureFin: hm(fin.min),
+  };
+}
+
+/**
+ * La jauge des heures de la semaine, en pourcentages de sa largeur : la part tenue dans la durée
+ * du contrat (verte) et celle qui la dépasse (rouge). Dans le contrat, la jauge se remplit à
+ * proportion ; au-delà, elle est pleine et se partage entre les deux.
+ */
+export function jaugeHeures(
+  planifiees: number,
+  attendues: number,
+): { contrat: number; depassement: number } {
+  if (attendues <= 0 || planifiees <= 0) return { contrat: 0, depassement: 0 };
+  if (planifiees <= attendues)
+    return { contrat: Math.round((planifiees / attendues) * 100), depassement: 0 };
+  const contrat = Math.round((attendues / planifiees) * 100);
+  return { contrat, depassement: 100 - contrat };
+}

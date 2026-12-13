@@ -327,6 +327,16 @@ export default async function PersonnePage({ params }: { params: Promise<{ id: s
                       <td className="text-muted small">{a.note}</td>
                       <td className="actions text-nowrap">
                         {peutEditer ? (
+                          <a
+                            href={`${fiche}/absence?absence=${a.id}`}
+                            className="btn btn-ghost btn-icone btn-sm"
+                            title="Modifier cette absence"
+                            aria-label="Modifier cette absence"
+                          >
+                            <Icone nom="pencil" taille={14} />
+                          </a>
+                        ) : null}
+                        {peutEditer ? (
                           <form
                             method="POST"
                             action={`${fiche}/absences_supprimer`}

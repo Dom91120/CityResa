@@ -27,6 +27,7 @@ import {
   type Groupe,
   grouperEspaces,
   joursTouches,
+  legende,
   segmentBande,
 } from "@/lib/planning-vues";
 import { avecRetour } from "@/lib/url";
@@ -601,69 +602,100 @@ export function VueJour({
   // Seuls les créneaux élargissent la frise : un blocage couvre souvent des journées entières.
   const bornes = bornesFrise(lignes.flatMap((l) => l.evts));
   return (
-    <>
-      <div className="planning planning-frise">
-        <table style={styleFrise(bornes)}>
-          <thead>
-            <tr>
-              <th className="col-espace">Espace</th>
-              <th>
-                <EnteteFrise bornes={bornes} libelle={enteteJour(jour)} />
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {grouperEspaces(espaces, groupe).flatMap((g) => [
-              <LigneGroupe key={`g-${g.cle}`} titre={g.titre} nb={g.espaces.length} colonnes={2} />,
-              ...lignes
-                .filter((l) => g.espaces.includes(l.espace))
-                .map((l) => (
-                  <tr key={l.espace.id}>
-                    <td className="col-espace">
-                      <EspaceCell e={l.espace} retour={retour} />
-                    </td>
-                    <td>
-                      <PisteFrise
-                        elements={[...l.blocs, ...l.evts]}
-                        plages={l.ouverture ? soustraire([JOURNEE], l.ouverture) : []}
-                        titrePlage="Fermé"
-                        classePlage="frise-plage--ferme"
-                        mention={
-                          l.ouverture && !l.ouverture.length && !l.evts.length && !l.blocs.length
-                            ? "Fermé"
-                            : undefined
-                        }
-                        bornes={bornes}
-                        cases={
-                          peutEditer && !l.espace.lectureSeule
-                            ? {
-                                jour,
-                                espaceId: l.espace.id,
-                                creer: (h) => urlCreer(l.espace.id, jour, h),
-                              }
-                            : undefined
-                        }
-                      />
-                    </td>
-                  </tr>
-                )),
-            ])}
-          </tbody>
-        </table>
-      </div>
-      <ul className="list-inline small text-muted mt-2 mb-0 legende-frise" aria-label="Légende">
+    <div className="planning planning-frise">
+      <table style={styleFrise(bornes)}>
+        <thead>
+          <tr>
+            <th className="col-espace">Espace</th>
+            <th>
+              <EnteteFrise bornes={bornes} libelle={enteteJour(jour)} />
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {grouperEspaces(espaces, groupe).flatMap((g) => [
+            <LigneGroupe key={`g-${g.cle}`} titre={g.titre} nb={g.espaces.length} colonnes={2} />,
+            ...lignes
+              .filter((l) => g.espaces.includes(l.espace))
+              .map((l) => (
+                <tr key={l.espace.id}>
+                  <td className="col-espace">
+                    <EspaceCell e={l.espace} retour={retour} />
+                  </td>
+                  <td>
+                    <PisteFrise
+                      elements={[...l.blocs, ...l.evts]}
+                      plages={l.ouverture ? soustraire([JOURNEE], l.ouverture) : []}
+                      titrePlage="Fermé"
+                      classePlage="frise-plage--ferme"
+                      mention={
+                        l.ouverture && !l.ouverture.length && !l.evts.length && !l.blocs.length
+                          ? "Fermé"
+                          : undefined
+                      }
+                      bornes={bornes}
+                      cases={
+                        peutEditer && !l.espace.lectureSeule
+                          ? {
+                              jour,
+                              espaceId: l.espace.id,
+                              creer: (h) => urlCreer(l.espace.id, jour, h),
+                            }
+                          : undefined
+                      }
+                    />
+                  </td>
+                </tr>
+              )),
+          ])}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/**
+ * La légende du planning, sous le tableau : ce que dit la couleur du liseré (selon le mode
+ * choisi), puis les codes communs aux vues. Les heures de fermeture ne se voient que sur la
+ * frise de la vue Jour.
+ */
+export function LegendePlanning({
+  couleur,
+  signature,
+  vue,
+}: {
+  couleur: Couleur;
+  signature: boolean;
+  vue: "semaine" | "mois" | "jour";
+}) {
+  const teintes = legende(couleur, signature);
+  return (
+    <ul className="list-inline small text-muted mt-2 mb-0 legende-frise" aria-label="Légende">
+      {teintes.length ? (
+        teintes.map(([l, c]) => (
+          <li key={l} className="list-inline-item">
+            <span className="legende-liseré" style={{ background: c }} aria-hidden="true" /> {l}
+          </li>
+        ))
+      ) : (
+        <li className="list-inline-item">
+          <span className="legende-evt legende-espace" aria-hidden="true" /> Liseré : couleur de
+          l'espace
+        </li>
+      )}
+      <li className="list-inline-item">
+        <span className="legende-evt evt--attente" aria-hidden="true" /> Demande à traiter
+        (pointillés)
+      </li>
+      <li className="list-inline-item">
+        <span className="legende-evt evt--bloque" aria-hidden="true" /> Blocage (hachures)
+      </li>
+      {vue === "jour" ? (
         <li className="list-inline-item">
           <span className="legende-evt legende-ferme" aria-hidden="true" /> Fermé (hors horaires
           d'ouverture)
         </li>
-        <li className="list-inline-item">
-          <span className="legende-evt evt--attente" aria-hidden="true" /> Demande à traiter
-          (pointillés)
-        </li>
-        <li className="list-inline-item">
-          <span className="legende-evt evt--bloque" aria-hidden="true" /> Blocage (hachures)
-        </li>
-      </ul>
-    </>
+      ) : null}
+    </ul>
   );
 }

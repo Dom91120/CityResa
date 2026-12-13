@@ -46,9 +46,12 @@ export async function PiedForm({
   libelle = "Enregistrer",
   supprimer,
   confirmation = "Supprimer cette fiche ?",
+  form = "form-principal",
 }: {
   retour: string;
   libelle?: string;
+  /** Le formulaire que le bouton envoie : le pied se place souvent après lui, hors de la balise. */
+  form?: string;
   supprimer?: string | null;
   confirmation?: string;
 }) {
@@ -69,7 +72,7 @@ export async function PiedForm({
       <a href={retour} className="btn btn-outline-secondary js-retour">
         Annuler
       </a>
-      <button type="submit" className="btn btn-primary">
+      <button type="submit" form={form} className="btn btn-primary">
         <Icone nom="check" taille={14} /> {libelle}
       </button>
     </div>

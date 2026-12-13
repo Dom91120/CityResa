@@ -17,6 +17,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 - Sous le titre : la période affichée, le nombre d'espaces et de créneaux réservés, et le rappel, à la ligne, « Cliquez sur une case pour réserver ».
 - La barre d'outils : **Semaine type**, **Présences**, le bouton des éditions (**Semaine A4** au départ), **Bloquer un créneau** et **Nouvelle réservation**.
 - Les onglets **Semaine**, **Mois**, **Jour** et **Liste**, la période en cours, encadrée de deux flèches pour passer à la période précédente ou suivante, avec dans le même cadre l'icône d'agenda qui ouvre un calendrier pour aller à une date, puis l'icône du calendrier fléché pour revenir à aujourd'hui.
+- Sous le tableau des vues Semaine, Mois et Jour, une **légende** : ce que dit la couleur du liseré d'un créneau (celle de l'espace par défaut), le liseré en pointillés d'une **demande à traiter**, les hachures d'un **blocage** et, en vue Jour, le gris des heures de fermeture.
 - Les filtres, à droite : **Sites** et **Espaces** (deux boutons qui ouvrent des cases à cocher : vous pouvez retenir plusieurs sites et plusieurs espaces ; rien de coché = tous ; un filtre actif se teinte en vert pâle et affiche son choix), **Filtrer les créneaux** (le bouton à l'entonnoir) et **Affichage** (le bouton à la palette : couleur des créneaux et regroupement des espaces). Sur un écran assez large, vues, période et filtres tiennent sur une seule ligne.
 - La grille : chaque espace avec sa photo et son site, puis les sept jours. Chaque réservation est une étiquette avec son titre et ses horaires, bordée à gauche de la couleur de l'espace. Le samedi et le dimanche sont grisés.
 
@@ -55,7 +56,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 - Une **frise horaire** : une ligne par espace (photo, nom, site) et les heures en haut, de 7 h à minuit (davantage si un créneau commence plus tôt). Avec beaucoup d'espaces, la page défile vers le bas ; avec un seul, toute la largeur sert à lire sa journée.
 - Chaque réservation est placée et dimensionnée selon ses heures, avec son titre, ses heures et l'usager. Ici, à la Salle Gabriel Péri un éveil à la danse de 9 h 30 à 11 h 30. Deux créneaux simultanés dans un même espace s'empilent.
 - Une demande pas encore décidée porte la mention « à traiter » et une bordure en pointillés. C'est le cas de l'exposition à la Salle Henri Matisse, de 10 h à 18 h, et du goûter d'anniversaire au Chalet des quatre vents, de 14 h à 18 h.
-- Les heures où l'espace est **fermé** (hors de ses horaires d'ouverture, ceux de la saison s'il y en a) sont grisées ; un **blocage** apparaît hachuré. Une légende le rappelle sous le tableau.
+- Les heures où l'espace est **fermé** (hors de ses horaires d'ouverture, ceux de la saison s'il y en a) sont grisées ; un **blocage** apparaît hachuré. La légende le rappelle sous le tableau.
 
 **Comment faire**
 
@@ -113,7 +114,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 **Ce que l'on voit**
 
 - Quand des services sont décrits (chapitre 12), le bouton des filtres propose aussi **Service du dossier** : cochez un ou plusieurs services pour ne garder que les créneaux des dossiers qui leur sont confiés. Les fermetures restent affichées ; le filtre se retrouve dans le PDF de la semaine, l'export Excel et les vues enregistrées.
-- Le menu **Affichage**, le bouton à la palette en bout de barre, règle d'abord la **couleur des créneaux**, avec trois modes : **par espace** (par défaut), **par statut du dossier** ou **par type d'usager**. Une légende s'affiche sous les filtres quand le mode n'est pas « par espace ».
+- Le menu **Affichage**, le bouton à la palette en bout de barre, règle d'abord la **couleur des créneaux**, avec trois modes : **par espace** (par défaut), **par statut du dossier** ou **par type d'usager**. La légende, sous le tableau, donne la couleur de chaque statut ou de chaque type d'usager.
 - Le même menu propose, dans les vues Semaine et Jour, de **regrouper les espaces** : **sans regroupement** (par défaut), **par site** ou **par secteur** (salles, puis sports). Un bandeau ouvre alors chaque groupe, avec son nom et le nombre d'espaces. Le bouton passe en vert dès qu'un de ces deux réglages n'est pas celui par défaut.
 - Le menu **Mes vues**, le bouton au marque-page tout à droite de la barre des filtres (le nombre de vues enregistrées s'affiche à côté de l'icône), liste vos vues enregistrées, chacune avec une croix pour la supprimer, et un champ **Nom de la vue** avec le bouton **Enregistrer**.
 

@@ -36,6 +36,7 @@ import {
   lireSitesPersonne,
   lireVacation,
   mettreAJourSites,
+  modifierAbsence,
   modifierVacation,
   personnesSuivantPlanningType,
   sitesDuPerimetre,
@@ -242,6 +243,7 @@ export const ACTIONS_PERSONNE = [
   "ics_revoquer",
   "envoyer_planning",
   "absences_ajouter",
+  "absences_modifier",
   "absences_supprimer",
   "horaires",
 ];
@@ -317,6 +319,34 @@ export async function actionPersonne(
           vacations ? "warning" : "success",
         );
       }
+      case "absences_modifier": {
+        // Une erreur de saisie se corrige : la période change, les affectations se revérifient.
+        const absenceId = idOuNull(form, "absence_id");
+        if (!absenceId) return pasTrouve();
+        const e = lireAbsence(form);
+        const message = await modifierAbsence(absenceId, id, e);
+        await auditRecord(
+          "modification absence personnel",
+          `${nom} · ${message}`,
+          CATEGORIE,
+          user.email,
+        );
+        const retires = await reverifierAffectations(id, user.email);
+        const vacations = await recouvrirApresAbsence(id, e.intervalle, user.email);
+        const suites = [
+          retires
+            ? `${retires} affectation${retires > 1 ? "s" : ""} retirée${retires > 1 ? "s" : ""} sur la période et remise${retires > 1 ? "s" : ""} en affectation.`
+            : null,
+          vacations
+            ? `${vacations} vacation${vacations > 1 ? "s" : ""} sur la période ne compte${vacations > 1 ? "nt" : ""} plus dans la couverture : les créneaux concernés sont remis en affectation.`
+            : null,
+        ].filter(Boolean);
+        return redirigerAvecMessage(
+          suite(form, fiche),
+          [message, ...suites].join(" "),
+          vacations ? "warning" : "success",
+        );
+      }
       case "absences_supprimer": {
         const absenceId = idOuNull(form, "absence_id");
         if (!absenceId) return pasTrouve();
@@ -327,7 +357,7 @@ export async function actionPersonne(
           CATEGORIE,
           user.email,
         );
-        return redirigerAvecMessage(fiche, message, "success");
+        return redirigerAvecMessage(suite(form, fiche), message, "success");
       }
       case "desactiver":
       case "reactiver": {
