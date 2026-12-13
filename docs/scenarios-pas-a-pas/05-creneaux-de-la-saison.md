@@ -226,8 +226,8 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
 
 34. Dans le menu de gauche, cliquez sur **Planning**, puis sur **Semaine type**.
 
-    ✔ **Résultat attendu** : les créneaux attribués y figurent une fois signés ou acceptés. À
-    côté du bouton **PDF**, le petit bouton **A4** propose **Format A4** ou **Format A3**.
+    ✔ **Résultat attendu** : les créneaux attribués y figurent une fois signés ou acceptés. Le
+    bouton **Semaine A4** édite le PDF ; sa flèche propose **Semaine A4** ou **Semaine A3**.
 
 35. Revenez sur le dossier d'ASCB. Dans la liste des créneaux, sur **une** séance à venir,
     cliquez sur la croix (**Annuler ce créneau**), puis sur **Confirmer**.

@@ -69,7 +69,7 @@ document.addEventListener('change', function (e) {
 // lance le dernier choix fait dans le menu. Une entrée du menu ([data-choix-valeur], lien visé
 // dans data-choix-href) ne lance rien : elle change le choix, retenu dans le navigateur. Au
 // chargement comme au choix, le bouton principal reprend le lien et le libellé
-// ([data-choix-libelle]) de l'entrée retenue, qui est cochée dans le menu. Le libellé est la
+// ([data-choix-libelle]) de l'entrée retenue, mise en avant dans le menu (.est-retenu). Le libellé est la
 // valeur, ou data-choix-texte quand l'entrée en donne un (libellé qui varie, valeur stable).
 // Avec data-choix-icone, l'icône du bouton principal devient celle de l'entrée.
 (function () {

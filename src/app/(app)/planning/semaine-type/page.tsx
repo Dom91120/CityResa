@@ -71,8 +71,9 @@ export default async function SemaineTypePage({
           <a href="/planning" className="btn btn-ghost btn-sm">
             <Icone nom="calendar-days" taille={14} /> Planning daté
           </a>
-          {/* Bouton scindé : à gauche le PDF au dernier format choisi ; à droite le choix du format,
-              qui ne génère rien (retenu dans le navigateur par dom-actions.js). */}
+          {/* Bouton scindé : à gauche le PDF au dernier format choisi, avec le libellé de sa
+              ligne ; à droite le choix du format, qui ne génère rien (en gras dans la liste,
+              retenu dans le navigateur par dom-actions.js). */}
           <div className="btn-group btn-scinde" data-choix-memorise="pdf-format">
             <a
               href={lienApercu(
@@ -84,7 +85,7 @@ export default async function SemaineTypePage({
               title="Générer le PDF de la semaine type"
               data-choix-principal
             >
-              <Icone nom="printer" taille={14} /> PDF <span data-choix-libelle>A4</span>
+              <Icone nom="printer" taille={14} /> <span data-choix-libelle>Semaine A4</span>
             </a>
             <button
               type="button"
@@ -99,8 +100,8 @@ export default async function SemaineTypePage({
             <ul className="dropdown-menu dropdown-menu-end">
               {(
                 [
-                  ["A4", "Format A4"],
-                  ["A3", "Format A3"],
+                  ["A4", "Semaine A4"],
+                  ["A3", "Semaine A3"],
                 ] as const
               ).map(([format, libelle]) => (
                 <li key={format}>
@@ -109,13 +110,14 @@ export default async function SemaineTypePage({
                     className={`dropdown-item${format === "A4" ? " est-retenu" : ""}`}
                     aria-current={format === "A4" ? "true" : undefined}
                     data-choix-valeur={format}
+                    data-choix-texte={libelle}
                     data-choix-href={lienApercu(
                       `/planning/semaine.pdf?${q.toString()}&format=${format}`,
                       "Semaine type",
                       retour,
                     )}
                   >
-                    <Icone nom="check" taille={14} classes="coche" /> {libelle}
+                    <Icone nom="printer" taille={14} /> {libelle}
                   </button>
                 </li>
               ))}
