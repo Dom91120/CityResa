@@ -34,9 +34,10 @@ describe("statutUsager", () => {
 });
 
 describe("statutAgent", () => {
-  it("dit « Signature attendue » pour un dossier accepté, si la signature est suivie", () => {
+  it("dit « À signer », comme le portail, pour un dossier accepté, si la signature est suivie", () => {
     const s = statutAgent("acceptee", true);
-    expect(s.label).toBe("Signature attendue");
+    expect(s.label).toBe("À signer");
+    expect(s.label).toBe(statutUsager("acceptee", true).label);
     expect(s.teinte).toBe(RESERVATION_STATUS.acceptee.teinte);
   });
 

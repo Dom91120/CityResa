@@ -391,7 +391,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 - L'ordre de priorité est le suivant : 1. Ville, 2. Collectivité ou scolaire, 3. Association conventionnée, 4. Association, 5. Entreprise, particulier ou autre. Le caractère « conventionnée » se coche sur la fiche de l'usager.
 - L'arbitrage automatique retient les vœux par priorité, puis par ancienneté de dépôt ; un vœu en conflit avec un vœu retenu est refusé avec le motif « Créneau attribué en priorité à… ».
-- Chaque vœu attribué crée un dossier sur toute la saison, chaque semaine le jour demandé, hors jours fériés et, si demandé, hors vacances scolaires. Le dossier est « Signature attendue » (convention à signer) quand la signature électronique est active, sinon « Confirmée ».
+- Chaque vœu attribué crée un dossier sur toute la saison, chaque semaine le jour demandé, hors jours fériés et, si demandé, hors vacances scolaires. Le dossier est « À signer » (convention à signer) quand la signature électronique est active, sinon « Confirmée ».
 - Si le créneau est déjà pris par une réservation (un conseil municipal, par exemple), le vœu reste en attente avec le motif.
 - Un créneau attribué par une campagne ne porte pas la caution de l'espace, sauf si l'administrateur a activé **Caution sur les créneaux de campagne** dans les paramètres (chapitre 9). Le courriel « réponse à vos vœux » mène à « Mes réservations », où l'organisation retrouve ses dossiers.
 - Les vœux ne sont pas classés par ordre de préférence et aucun courriel n'annonce l'ouverture du dépôt : les usagers découvrent la campagne dans « Mes vœux ».

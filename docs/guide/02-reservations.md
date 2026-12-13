@@ -15,7 +15,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 **Ce que l'on voit**
 
 - En haut à droite : **Exporter** (la liste filtrée en fichier tableur), **Planning** et **Nouvelle réservation**.
-- Une rangée d'onglets avec leur compteur : **Toutes**, **À traiter**, **Signature**, **Acompte**, **Confirmées**, **Terminées**, **Refusées / annulées**, **Archivées**. L'onglet « Toutes » ne montre pas les dossiers archivés.
+- Une rangée d'onglets avec leur compteur : **Toutes**, **À traiter**, **À signer**, **Acompte**, **Confirmées**, **Terminées**, **Refusées / annulées**, **Archivées**. L'onglet « Toutes » ne montre pas les dossiers archivés.
 - Une zone de recherche (numéro, titre, organisation, demandeur) et des filtres. **Sites**, **Espaces**, **Types** et **Agents** sont des boutons qui ouvrent des cases à cocher, comme sur le planning : vous pouvez retenir plusieurs sites, plusieurs espaces (ceux des sites cochés), plusieurs types ou plusieurs agents ; rien de coché = tous. Au repos, un filtre ne porte que son nom ; dès qu'un choix est fait, il se teinte en vert pâle et affiche ce choix à la place (« Maison Blanche », « 2 sites »). Son menu propose alors de revenir à l'ensemble (« Tous les sites »). Si la Ville a déclaré ses services (chapitre 12), un bouton **Services** s'y ajoute : pour un agent qui appartient à un service, il affiche **Mes services** et la liste se limite par défaut à ses dossiers. Viennent ensuite, sous la même forme de bouton mais à choix unique, la période (**Dates** : ce mois-ci, ce trimestre, cette année, 30 ou 90 derniers jours, 12 derniers mois), le suivi des cautions (**Cautions** : attendues sur un dossier confirmé, à restituer ou retenir en retard, retenues à valider) et l'ordre de tri.
 - Deux petits boutons à droite pour passer de l'affichage en **cartes** à l'affichage en **tableau**. Dans le tableau, le numéro et la date de réception de la demande s'écrivent sous le titre du dossier, et la date du dernier changement d'état s'écrit sous la pastille de la colonne **Statut** (« le 06/11/2026 », « il y a 2 j »).
 - Chaque carte présente la photo de l'espace, le titre de l'événement, la pastille de statut, suivie sur un dossier confirmé de la pastille orange **Caution à encaisser** tant que la caution n'est pas reçue, l'espace et son site, le demandeur avec son type (Particulier, Association, Entreprise…), la nature de l'événement, le nombre de participants, la date et les horaires (et le nombre de créneaux quand il y en a plusieurs).
@@ -25,13 +25,13 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 **Comment faire**
 
 1. Cliquez sur **Réservations** dans le menu de gauche.
-2. Choisissez un onglet, par exemple **Signature** pour voir les conventions en attente.
+2. Choisissez un onglet, par exemple **À signer** pour voir les conventions en attente.
 3. Affinez avec la recherche ou les filtres ; le lien **Réinitialiser** apparaît dès qu'un filtre est actif.
 4. Cliquez sur le titre du dossier ou sur son bouton pour ouvrir la fiche.
 
 **Règles à connaître**
 
-- L'onglet « Signature » regroupe les dossiers acceptés, dont la convention reste à signer ; l'onglet « Acompte », les dossiers signés qui attendent leur acompte : le règlement les confirme. Tous deux portent un compteur vert, comme « À traiter ». Sans le module Paiements, l'onglet « Acompte » ne s'affiche pas.
+- L'onglet « À signer » regroupe les dossiers acceptés, dont la convention reste à signer ; l'onglet « Acompte », les dossiers signés qui attendent leur acompte : le règlement les confirme. Tous deux portent un compteur vert, comme « À traiter ». Sans le module Paiements, l'onglet « Acompte » ne s'affiche pas.
 - L'onglet « Refusées / annulées » regroupe les deux statuts.
 - Le nombre de lignes par page est mémorisé pour chaque agent.
 
@@ -99,9 +99,9 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 | Statut | Signification | Peut devenir |
 | --- | --- | --- |
-| À traiter | Demande reçue, en attente d'une décision | Complément demandé, Signature attendue, Confirmée, Refusée, Annulée |
-| Complément demandé | Des informations ont été demandées à l'usager | À traiter, Signature attendue, Confirmée, Refusée, Annulée |
-| Signature attendue | Demande acceptée : convention à signer | Signée, Confirmée, Annulée, Complément demandé |
+| À traiter | Demande reçue, en attente d'une décision | Complément demandé, À signer, Confirmée, Refusée, Annulée |
+| Complément demandé | Des informations ont été demandées à l'usager | À traiter, À signer, Confirmée, Refusée, Annulée |
+| À signer | Demande acceptée : convention à signer | Signée, Confirmée, Annulée, Complément demandé |
 | Signée | Convention signée : paiement ou confirmation en attente | Confirmée, Annulée |
 | Confirmée | L'espace est réservé ; la carte de décision signale la caution tant qu'elle n'est pas reçue | Terminée, Annulée |
 | Terminée | L'événement a eu lieu | Archivée |
@@ -109,12 +109,12 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 | Annulée | Par l'usager ou la collectivité (avec motif) | Archivée |
 | Archivée | Dossier clos, non modifiable. Sa frise garde l'issue du dossier : complète après l'événement, « Refusée » ou « Annulée » sinon | — |
 
-« Signature attendue » est le mot affiché pour une demande acceptée ; la décision, elle, garde son mot : le bouton **Approuver**, le statut initial « Acceptée » d'une saisie directe et la ligne « acceptée » de l'historique.
+« À signer » est le mot affiché pour une demande acceptée, le même que sur le portail : la collectivité s'est engagée en acceptant, il ne manque que la signature de l'usager. La décision, elle, garde son mot : le bouton **Approuver**, le statut initial « Acceptée » d'une saisie directe et la ligne « acceptée » de l'historique.
 
 La carte de décision propose, selon le statut :
 
 - **À traiter / Complément demandé** : **Approuver**, **Décliner**, et le lien **J'ai besoin d'informations**.
-- **Signature attendue** : **Relancer l'usager**, **Marquer signée (papier)** et le lien **Annuler la réservation**.
+- **À signer** : **Relancer l'usager**, **Marquer signée (papier)** et le lien **Annuler la réservation**.
 - **Signée** : **Confirmer** (sans attendre le paiement) et **Annuler** ; **Facturer l'acompte** (ou **Facturer la totalité**, si l'usager paie d'avance) si la pièce n'est pas partie d'elle-même à la signature. Si le montant du dossier a changé depuis sa facturation, la carte le signale et renvoie à la section **Factures & caution**.
 - **Confirmée** : **Terminer** et **Annuler**. Tant que la caution n'est pas reçue, la carte s'intitule « Confirmée, caution attendue », rappelle son montant et le numéro de la caution émise au début du dossier, et propose **Enregistrer le règlement** ; sans pièce de caution (module Paiements désactivé, ou émission retenue par un visa), **Marquer la caution encaissée**.
 - **Terminée** : **Archiver**.
@@ -181,7 +181,7 @@ La carte de décision propose, selon le statut :
 
 ![Dossier accepté](captures/reservation-acceptee.webp)
 
-*Figure — un dossier « Signature attendue » : convention à signer, code envoyé par SMS, sections Convention & signature et Caution & états des lieux dépliées.*
+*Figure — un dossier « À signer » : convention à signer, code envoyé par SMS, sections Convention & signature et Caution & états des lieux dépliées.*
 
 **Ce que l'on voit**
 

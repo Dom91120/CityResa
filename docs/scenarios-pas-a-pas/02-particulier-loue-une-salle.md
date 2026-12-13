@@ -148,7 +148,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     profil). Dans **Tarification**, laissez **Mise à disposition gratuite** désactivée. Dans
     **Message à l'usager**, saisissez des consignes, puis cliquez sur **Approuver**.
 
-    ✔ **Résultat attendu** : le statut passe à **Signature attendue**. Dans la section **Caution & états
+    ✔ **Résultat attendu** : le statut passe à **À signer**. Dans la section **Caution & états
     des lieux**, la caution est « attendue ».
 
 21. En haut de la fiche, ouvrez le menu « … », puis cliquez sur **Convention (PDF)**.
@@ -410,7 +410,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 
     ✔ **Résultat attendu** : la demande repasse « À traiter ».
 
-59. Ouvrez un dossier au statut **Signature attendue** (onglet **Signature** de la liste des
+59. Ouvrez un dossier au statut **À signer** (onglet **À signer** de la liste des
     réservations). Dans la carte **Convention à signer**, cliquez sur **Marquer signée
     (papier)**, saisissez le **Nom du signataire**, puis cliquez sur **Marquer signée**.
 
@@ -424,7 +424,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
   moins 10 jours à l'avance.
 - Le **profil tarifaire** est déduit du type d'usager et du code postal.
 - L'**unité la moins chère** est retenue d'office (la journée plutôt que huit heures et demie).
-- Les statuts s'enchaînent : À traiter, Complément demandé, Signature attendue, Signée, Confirmée, Terminée.
+- Les statuts s'enchaînent : À traiter, Complément demandé, À signer, Signée, Confirmée, Terminée.
 - L'**acompte** et la **caution** partent ensemble à la signature ; l'acompte réglé confirme
   le dossier ; le **solde** part tout seul, avant l'événement ou à la clôture.
 - La **caution** a son propre cycle : attendue, encaissée, puis restituée ou retenue.

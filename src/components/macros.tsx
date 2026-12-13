@@ -47,7 +47,7 @@ export function Chip({
 
 /**
  * Le statut d'une réservation : UN mot, UNE couleur, partout dans le back-office (statutAgent :
- * « Acceptée » s'y lit « Signature attendue » quand la signature est suivie). Sur le
+ * « Acceptée » s'y lit « À signer » quand la signature est suivie). Sur le
  * portail (`usager`), trois statuts prennent le mot de l'usager (statutUsager), même couleur.
  */
 export async function StatutResa({

@@ -245,7 +245,7 @@ const CAPTURES = [
     nom: "reservation-acceptee",
     compte: "gestionnaire",
     url: "/reservations/{dossier:Fête de départ en retraite}",
-    montre: "Signature attendue",
+    montre: "À signer",
     hauteur: 3200,
   },
   {

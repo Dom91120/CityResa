@@ -243,7 +243,7 @@ export function FiltreCreneaux({
   hrefAucun,
   signature = false,
 }: {
-  /** La signature des conventions est suivie : « Acceptée » se lit « Signature attendue ». */
+  /** La signature des conventions est suivie : « Acceptée » se lit « À signer ». */
   signature?: boolean;
   filtres: FiltresEvts;
   secteur: string;

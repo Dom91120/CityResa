@@ -578,8 +578,9 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
   (bloquent le créneau) ; **acceptée, signée, confirmée** sont fermes pour l'usager.
 - Une acceptation (ou confirmation) revérifie la disponibilité : un autre dossier a pu être
   confirmé entre-temps.
-- Un dossier « acceptée » s'affiche « Signature attendue » dans le back-office et « À signer » sur le
-  portail : « Acceptée » reste le mot de la décision (bouton, statut initial, historique,
+- Un dossier « acceptée » s'affiche « À signer » dans le back-office comme sur le portail (la
+  collectivité s'engage en acceptant, seule la signature de l'usager manque) : « Acceptée » reste
+  le mot de la décision (bouton, statut initial, historique,
   courriels).
 - Une organisation qui règle par virement hors de l'application (drapeau de sa fiche) ne doit
   pas d'acompte : ses factures sont émises, le dossier est confirmé dès la signature et la

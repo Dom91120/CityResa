@@ -206,7 +206,8 @@ export function statutUsager(
 /**
  * Le statut tel que l'AGENT le lit (back-office). « Acceptée » dit la décision prise ; quand la
  * signature de la convention est suivie (`signature`), la pastille dit plutôt ce que le dossier
- * attend : « Signature attendue ». La décision, elle, garde son mot (boutons, statut initial,
+ * attend, du même mot que sur le portail : « À signer » (la collectivité s'est engagée en
+ * acceptant, seule la signature de l'usager manque). La décision, elle, garde son mot (boutons, statut initial,
  * historique, courriels). Sans module de signature, rien ne change.
  */
 export function statutAgent(
@@ -216,7 +217,7 @@ export function statutAgent(
   if (status === "acceptee" && signature)
     return {
       ...RESERVATION_STATUS.acceptee,
-      label: "Signature attendue",
+      label: "À signer",
       aide: "Demande acceptée : la signature de la convention est attendue.",
     };
   return RESERVATION_STATUS[status];

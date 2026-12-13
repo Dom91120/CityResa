@@ -65,7 +65,7 @@ sont données en relatif : choisissez un jour hors jours fériés.
 7. Cliquez sur **Approuver**. Dans le panneau qui s'ouvre, ne changez rien, puis cliquez sur
    **Approuver**.
 
-   ✔ **Résultat attendu** : le statut passe à **Signature attendue** ; la carte de décision devient
+   ✔ **Résultat attendu** : le statut passe à **À signer** ; la carte de décision devient
    **Convention à signer**.
 
 > **Vous êtes** Sandra Da Silva, usager (association Around dance). Fenêtre de navigation
@@ -168,7 +168,7 @@ sont données en relatif : choisissez un jour hors jours fériés.
     **Approuver**, laissez **Mise à disposition gratuite** activée avec son fondement, puis
     cliquez sur **Approuver**.
 
-    ✔ **Résultat attendu** : le statut passe à **Signature attendue**. L'en-tête de la section
+    ✔ **Résultat attendu** : le statut passe à **À signer**. L'en-tête de la section
     **Montants** porte la pastille **Gratuité**. La redevance et la caution sont à zéro. Aucune
     facture n'est émise.
 
