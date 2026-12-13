@@ -1421,9 +1421,10 @@ a.bande:hover { filter: brightness(0.96); }
    de week-end sous elle, il fausserait ce vert et se confondrait avec le repos ou le fermé. */
 .planning-frise td.weekend { background-color: var(--surface); }
 /* Le vert de l'entrée active du menu (--primary-soft), posé en produit sur la ligne blanche : la
-   teinte est exacte et les traits d'heure restent visibles. En sombre, le produit noircirait. */
+   teinte est exacte et les traits d'heure restent visibles. En sombre, ce vert est plus foncé que
+   la ligne : pas de fusion, mais une légère transparence qui laisse deviner les traits. */
 .planning-frise .frise-plage { position: absolute; top: 0; bottom: 0; background: var(--primary-soft); mix-blend-mode: multiply; }
-[data-theme="dark"] .planning-frise .frise-plage { mix-blend-mode: screen; }
+[data-theme="dark"] .planning-frise .frise-plage:not(.frise-plage--ferme) { mix-blend-mode: normal; background: color-mix(in srgb, var(--primary-soft) 85%, transparent); }
 .planning-frise .frise-plage--ferme { mix-blend-mode: normal; }
 /* La mention suit le bord gauche visible quand la frise défile en largeur : elle colle juste après
    la première colonne, figée (--frise-colonne : sa largeur). */
