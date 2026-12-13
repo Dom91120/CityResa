@@ -39,13 +39,12 @@ export type Fenetre = {
 /** Les étendues de la vue liste : la semaine de la date, N jours à partir d'elle, son mois, ou deux dates. */
 export const ETENDUES: [string, string][] = [
   ["", "Semaine"],
-  ["7j", "7 jours"],
   ["15j", "15 jours"],
   ["30j", "30 jours"],
   ["mois", "Mois"],
   ["libre", "Dates libres"],
 ];
-export type Etendue = "" | "7j" | "15j" | "30j" | "mois" | "libre";
+export type Etendue = "" | "15j" | "30j" | "mois" | "libre";
 
 /** La plus longue période libre affichée par la liste (jours). */
 export const MAX_JOURS_LISTE = 92;
@@ -131,7 +130,7 @@ export function fenetre(vue: Vue, date: string): Fenetre {
 }
 
 /**
- * La fenêtre de la vue liste : la semaine de la date (par défaut), 7, 15 ou 30 jours à partir de
+ * La fenêtre de la vue liste : la semaine de la date (par défaut), 15 ou 30 jours à partir de
  * la date, son mois calendaire, ou des dates libres de `date` à `au` inclus (une semaine si `au`
  * manque ou précède `date` ; au plus MAX_JOURS_LISTE jours). Les flèches décalent d'une période.
  */
@@ -146,7 +145,7 @@ export function fenetreListe(date: string, etendue: Etendue, au?: string): Fenet
     for (let cur = de; cur < a; cur = addParisDays(cur, 1)) jours.push(cle(cur));
     return { ...m, vue: "liste", jours, de, a, etendue };
   }
-  let nb = etendue === "7j" ? 7 : etendue === "15j" ? 15 : 30;
+  let nb = etendue === "15j" ? 15 : 30;
   if (etendue === "libre") {
     const fin = au && /^\d{4}-\d{2}-\d{2}$/.test(au) ? parisMidnight(au).getTime() : Number.NaN;
     const ecart = Math.round((fin - ancre.getTime()) / 86_400_000) + 1;

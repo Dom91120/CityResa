@@ -407,14 +407,17 @@ export function SelecteurPeriode({
       {avant}
       <span className={`periode${dansCadre ? " periode--menu" : ""}`}>
         {dansCadre}
-        <a
-          href={hrefPrecedent}
-          className="periode-fleche"
-          title="Période précédente"
-          aria-label="Période précédente"
-        >
-          <Icone nom="chevron-left" taille={14} />
-        </a>
+        {/* Dates libres : la période se saisit, elle ne se décale pas : pas de flèches. */}
+        {fin ? null : (
+          <a
+            href={hrefPrecedent}
+            className="periode-fleche"
+            title="Période précédente"
+            aria-label="Période précédente"
+          >
+            <Icone nom="chevron-left" taille={14} />
+          </a>
+        )}
         <span className="periode-texte">{fin ? fin.texteDebut : texte}</span>
         <label
           className="periode-date"
@@ -447,14 +450,16 @@ export function SelecteurPeriode({
             </label>
           </>
         ) : null}
-        <a
-          href={hrefSuivant}
-          className="periode-fleche"
-          title="Période suivante"
-          aria-label="Période suivante"
-        >
-          <Icone nom="chevron-right" taille={14} />
-        </a>
+        {fin ? null : (
+          <a
+            href={hrefSuivant}
+            className="periode-fleche"
+            title="Période suivante"
+            aria-label="Période suivante"
+          >
+            <Icone nom="chevron-right" taille={14} />
+          </a>
+        )}
       </span>
       <a
         href={hrefAujourdhui}

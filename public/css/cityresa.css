@@ -883,10 +883,12 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
    reprennent elles-mêmes les coins arrondis. */
 .planning-barre .periode--menu { overflow: visible; }
 .planning-barre .periode--menu > .dropdown > .btn.btn { border-radius: 9px 0 0 9px; }
-.planning-barre .periode--menu > .periode-fleche:last-child { border-radius: 0 9px 9px 0; }
+.planning-barre .periode--menu > :is(.periode-fleche, .periode-date):last-child { border-radius: 0 9px 9px 0; }
+/* Dates libres : sans flèche, le texte suit directement le filtre. */
+.planning-barre .periode--menu > .dropdown + .periode-texte { padding-left: 8px; }
 .planning-barre .periode--menu > .dropdown { display: inline-flex; border-right: 1px solid var(--line); }
 .planning-barre .periode--menu > .dropdown > .btn { border: 0; border-radius: 0; min-height: 0; padding: 0 8px; background: none; font-weight: 600; letter-spacing: inherit; font-size: inherit; }
-.planning-barre .periode--menu > .dropdown > .btn:hover, .planning-barre .periode--menu > .dropdown > .btn[aria-expanded="true"] { background: var(--inset); }
+.planning-barre .periode--menu > .dropdown > .btn:is(:hover, :active, .show, [aria-expanded="true"]) { background: var(--inset); color: var(--strong); }
 .planning-barre .periode--menu .dropdown-menu { font-weight: 400; letter-spacing: normal; }
 /* Les flèches « précédent » et « suivant », dans le cadre de la période. */
 .planning-barre .periode-fleche { display: inline-flex; align-items: center; justify-content: center; width: 28px; color: var(--strong); }

@@ -102,7 +102,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 1. Cliquez sur l'onglet **Liste**.
 2. Changez de période avec les flèches, comme dans les autres vues.
-3. Pour voir plus qu'une semaine, ouvrez le filtre **Période de la liste**, en tête du cadre de la période, avant la flèche de gauche : **Semaine** (par défaut), **7 jours**, **15 jours**, **30 jours** à partir de la date affichée, **Mois** (le mois de cette date) ou **Dates libres**. En dates libres, la période se saisit dans son cadre par ses deux jours : une icône d'agenda après le premier (« Du 16/12 »), une autre après le dernier (« au 22/12/2026 ») ; la liste couvre au plus 92 jours. Les flèches avancent ou reculent d'une période entière.
+3. Pour voir plus qu'une semaine, ouvrez le filtre **Période de la liste**, en tête du cadre de la période, avant la flèche de gauche : **Semaine** (par défaut, du lundi au dimanche), **15 jours** ou **30 jours** à partir de la date affichée, **Mois** (le mois de cette date) ou **Dates libres**. En dates libres, la période se saisit dans son cadre par ses deux jours : une icône d'agenda après le premier (« Du 16/12 »), une autre après le dernier (« au 22/12/2026 ») ; la liste couvre au plus 92 jours. Les flèches avancent ou reculent d'une période entière ; en dates libres il n'y en a pas, la période se saisit.
 3. Cliquez sur l'objet pour ouvrir le dossier.
 
 ## 3.5 Couleurs et vues enregistrées

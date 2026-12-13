@@ -92,7 +92,10 @@ describe("fenetre de la vue liste", () => {
     expect(f.precedent).toBe("2026-11-06");
     expect(f.suivant).toBe("2026-12-06");
     expect(f.label).toBe("Du 21/11 au 5/12/2026");
-    expect(fenetreListe("2026-11-21", "7j").jours).toHaveLength(7);
+    // « 7 jours » n'existe plus : un ancien lien retombe sur la semaine civile de la date.
+    expect(fenetreDemandee({ vue: "liste", date: "2026-11-21", etendue: "7j" }).jours[0]).toBe(
+      "2026-11-16",
+    );
     // Le changement d'heure du 29 mars ne décale ni ne double un jour.
     const mars = fenetreListe("2026-03-15", "30j");
     expect(mars.jours).toHaveLength(30);
@@ -129,6 +132,6 @@ describe("fenetre de la vue liste", () => {
       fenetreDemandee({ vue: "liste", date: "2026-11-21", etendue: "30j" }).jours,
     ).toHaveLength(30);
     expect(fenetreDemandee({ vue: "mois", date: "2026-11-21", etendue: "30j" }).vue).toBe("mois");
-    expect(fenetreDemandee({ date: "2026-11-10", etendue: "7j" }).jours[0]).toBe("2026-11-09");
+    expect(fenetreDemandee({ date: "2026-11-10", etendue: "15j" }).jours[0]).toBe("2026-11-09");
   });
 });
