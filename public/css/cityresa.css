@@ -914,7 +914,7 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .planning-service td:has(> .plages-jour):has(> .evt) { padding-block: 21px; }
 /* Le fond d'une case dit la journée de la personne : travaillée (vert très pâle), repos ou hors
    contrat (gris), absente (hachures grises et blanches). Il prime sur le gris du week-end. */
-.planning.planning-service td.jour-travail, .legende-fond.jour-travail { background: color-mix(in srgb, var(--emerald-text) 8%, var(--surface)); }
+.planning.planning-service td.jour-travail, .legende-fond.jour-travail { background: var(--primary-soft); }
 .planning.planning-service td.jour-repos, .legende-fond.jour-repos { background-color: var(--gris-planning); }
 /* Sans horaires fixes, la case reste neutre : la légende en montre le blanc. */
 .legende-fond.jour-libre { background: var(--surface); }
@@ -1420,7 +1420,11 @@ a.bande:hover { filter: brightness(0.96); }
    transparence pour laisser voir les traits d'heure. La frise ne montre qu'un jour : pas de gris
    de week-end sous elle, il fausserait ce vert et se confondrait avec le repos ou le fermé. */
 .planning-frise td.weekend { background-color: var(--surface); }
-.planning-frise .frise-plage { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--emerald-text) 8%, transparent); }
+/* Le vert de l'entrée active du menu (--primary-soft), posé en produit sur la ligne blanche : la
+   teinte est exacte et les traits d'heure restent visibles. En sombre, le produit noircirait. */
+.planning-frise .frise-plage { position: absolute; top: 0; bottom: 0; background: var(--primary-soft); mix-blend-mode: multiply; }
+[data-theme="dark"] .planning-frise .frise-plage { mix-blend-mode: screen; }
+.planning-frise .frise-plage--ferme { mix-blend-mode: normal; }
 /* La mention suit le bord gauche visible quand la frise défile en largeur : elle colle juste après
    la première colonne, figée (--frise-colonne : sa largeur). */
 .planning-frise .frise-mention-zone { position: absolute; inset: 0; display: flex; align-items: flex-start; pointer-events: none; }
@@ -1430,7 +1434,7 @@ a.bande:hover { filter: brightness(0.96); }
 /* Dans une vignette de hauteur fixe : chaque ligne tient sur une ligne, la précision sur deux. */
 .planning-frise .evt .evt-heure:not(.evt-ligne) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-block: 0.14em; margin-block: -0.14em; }
 .planning-frise .evt .evt-ligne { -webkit-line-clamp: 2; line-clamp: 2; }
-.legende-plage { background: color-mix(in srgb, var(--emerald-text) 8%, var(--surface)); border-left-color: transparent; border-radius: 0; }
+.legende-plage { background: var(--primary-soft); border-left-color: transparent; border-radius: 0; }
 /* Planning : les heures de fermeture de l’espace, grisées ; les heures ouvertes restent blanches. */
 .planning-frise .frise-plage--ferme { background: var(--gris-planning); }
 /* Un fond de case, comme .legende-fond : coins carrés. */
