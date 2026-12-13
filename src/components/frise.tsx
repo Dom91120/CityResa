@@ -88,7 +88,12 @@ export function PisteFrise({
           />
         );
       })}
-      {mention ? <span className="frise-mention">{mention}</span> : null}
+      {/* La zone couvre la ligne ; la mention y suit le bord gauche visible quand la frise défile. */}
+      {mention ? (
+        <span className="frise-mention-zone">
+          <span className="frise-mention">{mention}</span>
+        </span>
+      ) : null}
       {cases ? (
         <div className="frise-cases">
           {graduations(bornes)

@@ -1538,7 +1538,7 @@ function FriseService({
                       </a>
                     </span>
                   ) : null}
-                  {l.absent}
+                  {l.absent ? <span className="frise-mention-zone">{l.absent}</span> : null}
                 </td>
               </tr>
             ))}

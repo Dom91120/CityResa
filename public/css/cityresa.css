@@ -1421,7 +1421,10 @@ a.bande:hover { filter: brightness(0.96); }
    de week-end sous elle, il fausserait ce vert et se confondrait avec le repos ou le fermé. */
 .planning-frise td.weekend { background-color: var(--surface); }
 .planning-frise .frise-plage { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--emerald-text) 8%, transparent); }
-.planning-frise .frise-mention { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); font-size: 0.66rem; color: var(--muted); }
+/* La mention suit le bord gauche visible quand la frise défile en largeur : elle colle juste après
+   la première colonne, figée (--frise-colonne : sa largeur). */
+.planning-frise .frise-mention-zone { position: absolute; inset: 0; display: flex; align-items: flex-start; pointer-events: none; }
+.planning-frise .frise-mention { position: sticky; left: calc(var(--frise-colonne, 180px) + 6px); margin: 6px 0 0 6px; flex: none; white-space: nowrap; font-size: 0.66rem; line-height: 1.25; color: var(--muted); }
 .planning-frise .frise-item { position: absolute; height: 44px; min-width: 30px; padding-right: 3px; box-sizing: border-box; }
 .planning-frise .frise-item > .evt { height: 100%; margin: 0; }
 /* Dans une vignette de hauteur fixe : chaque ligne tient sur une ligne, la précision sur deux. */
@@ -1443,10 +1446,9 @@ a.bande:hover { filter: brightness(0.96); }
 /* La piste laisse passer le pointeur vers les cases ; ses vignettes le reprennent. Le dépôt d’un
    créneau glissé s’écoute sur la ligne entière (planning.js), vignettes comprises. */
 .planning-frise .frise-piste, .planning-frise .frise-mention { pointer-events: none; }
-/* Planning de service : la mention (« Repos », « Absent · RTT ») se place en haut à gauche, comme
-   dans une case de la vue Semaine ; les vignettes de la ligne descendent pour lui laisser la place. */
-.planning-service.planning-frise .frise-mention { top: 6px; left: 6px; transform: none; line-height: 1.25; }
-.planning-service.planning-frise td:has(> .frise-mention):has(.frise-item) > .frise-piste { margin-top: 15px; }
+/* La mention (« Fermé », « Repos », « Absent · RTT ») se place en haut à gauche, comme dans une case
+   de la vue Semaine ; les vignettes de la ligne descendent pour lui laisser la place. */
+.planning-frise td:has(> .frise-mention-zone):has(.frise-item) > .frise-piste { margin-top: 15px; }
 /* La mention d'une journée d'absence est un lien vers l'absence : elle reprend le pointeur. */
 .planning-frise .frise-mention--lien { pointer-events: auto; z-index: 1; text-decoration: none; }
 .planning-frise a.frise-mention--lien:hover, .planning-frise a.frise-mention--lien:focus-visible { color: var(--primary); text-decoration: underline; }
