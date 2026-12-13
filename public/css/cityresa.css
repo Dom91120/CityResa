@@ -861,10 +861,11 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
   .planning-barre--une-ligne > .planning-barre-vide { display: none; }
   .planning-barre--une-ligne > form { flex: 1 1 0; min-width: max-content; order: 0; }
 }
-/* Vue Liste : le cadre de la période porte en plus l'étendue de la liste (et le dernier jour des
-   dates libres), il est donc bien plus large. Les filtres ne remontent sur la première ligne que
-   lorsqu'ils tiennent à sa droite sans le décentrer ; en deçà, ils restent dessous. */
-@container (min-width: 1750px) {
+/* Vue Liste : le cadre de la période porte en plus l'étendue de la liste, il est donc plus large
+   (environ 420 px en dates libres). Onglets, période et filtres ne tiennent sur une ligne qu'à
+   partir de 1100 px ; remontés plus tôt, les filtres repasseraient à la ligne et la période,
+   poussée par les onglets, ne serait plus centrée. */
+@container (min-width: 1100px) {
   .planning-barre--une-ligne-large > .planning-barre-vide { display: none; }
   .planning-barre--une-ligne-large > form { flex: 1 1 0; min-width: max-content; order: 0; }
 }
