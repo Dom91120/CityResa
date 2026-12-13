@@ -12,6 +12,9 @@ function toggleTheme() {
     html.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
     applyThemeIcons(next);
+    // Le choix est fait : le menu du compte, s'il est ouvert, se referme.
+    var menu = document.querySelector('details.sidebar-user[open]');
+    if (menu) menu.removeAttribute('open');
 }
 
 function openSidebar() {
