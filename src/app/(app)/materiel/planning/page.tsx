@@ -22,7 +22,7 @@ import {
   estWeekend,
   fenetreListe,
   lireDate,
-  lireEtendue,
+  lireEtendueJours,
   periodeAffichee,
 } from "@/modules/planning/server";
 import { prisma } from "@/server/db";
@@ -75,8 +75,8 @@ export default async function PlanningMaterielPage({
 }) {
   const page = await contexteModule("materiel", "materiel");
   const params = await searchParams;
-  const etendueLue = lireEtendue(param(params, "etendue"));
-  const etendue = etendueLue === "" || etendueLue === "libre" ? "15j" : etendueLue;
+  const etendueLue = param(params, "etendue");
+  const etendue = etendueLue === "mois" ? "mois" : (lireEtendueJours(etendueLue) ?? "15j");
   const fen = fenetreListe(lireDate(param(params, "date")), etendue);
   const q = (param(params, "q") ?? "").trim().slice(0, 80);
   const seulementRetenu = param(params, "retenu") === "1";

@@ -7,6 +7,7 @@ import {
   fenetreListe,
   lireDate,
   lireEtendue,
+  lireEtendueJours,
   lireVue,
   MAX_JOURS_LISTE,
 } from "@/modules/planning/server";
@@ -79,28 +80,67 @@ describe("fenetre de la vue liste", () => {
     expect(f.vue).toBe("liste");
     expect(f.jours[0]).toBe("2026-11-09");
     expect(f.jours).toHaveLength(7);
-    expect(lireEtendue("15j")).toBe("15j");
+    expect(lireEtendue("2sem")).toBe("2sem");
+    expect(lireEtendue("15j")).toBe("");
     expect(lireEtendue("x")).toBe("");
     expect(lireEtendue(undefined)).toBe("");
   });
 
-  it("N jours à partir de la date, navigation d'une période", () => {
-    const f = fenetreListe("2026-11-21", "15j");
-    expect(f.jours).toHaveLength(15);
-    expect(f.jours[0]).toBe("2026-11-21");
-    expect(f.jours.at(-1)).toBe("2026-12-05");
-    expect(f.precedent).toBe("2026-11-06");
-    expect(f.suivant).toBe("2026-12-06");
-    expect(f.label).toBe("Du 21/11 au 5/12/2026");
+  it("deux semaines à partir du lundi de la date, navigation d'une période", () => {
+    const f = fenetreListe("2026-11-21", "2sem");
+    expect(f.jours).toHaveLength(14);
+    expect(f.jours[0]).toBe("2026-11-16");
+    expect(f.jours.at(-1)).toBe("2026-11-29");
+    expect(f.precedent).toBe("2026-11-02");
+    expect(f.suivant).toBe("2026-11-30");
+    expect(f.label).toBe("Du 16/11 au 29/11/2026");
     // « 7 jours » n'existe plus : un ancien lien retombe sur la semaine civile de la date.
     expect(fenetreDemandee({ vue: "liste", date: "2026-11-21", etendue: "7j" }).jours[0]).toBe(
       "2026-11-16",
     );
     // Le changement d'heure du 29 mars ne décale ni ne double un jour.
-    const mars = fenetreListe("2026-03-15", "30j");
-    expect(mars.jours).toHaveLength(30);
-    expect(new Set(mars.jours).size).toBe(30);
-    expect(mars.jours.at(-1)).toBe("2026-04-13");
+    const mars = fenetreListe("2026-03-18", "2sem");
+    expect(mars.jours).toHaveLength(14);
+    expect(new Set(mars.jours).size).toBe(14);
+    expect(mars.jours[0]).toBe("2026-03-16");
+    expect(mars.jours.at(-1)).toBe("2026-03-29");
+  });
+
+  it("trimestre : le trimestre civil de la date, navigation d'un trimestre", () => {
+    const t = fenetreListe("2026-11-21", "trimestre");
+    expect(t.jours[0]).toBe("2026-10-01");
+    expect(t.jours.at(-1)).toBe("2026-12-31");
+    expect(t.jours).toHaveLength(92);
+    expect(t.label).toBe("4e trimestre 2026");
+    expect(t.precedent).toBe("2026-07-01");
+    expect(t.suivant).toBe("2027-01-01");
+    const premier = fenetreListe("2027-02-10", "trimestre");
+    expect(premier.label).toBe("1er trimestre 2027");
+    expect(premier.precedent).toBe("2026-10-01");
+    expect(premier.jours).toHaveLength(90);
+  });
+
+  it("année : l'année civile de la date, navigation d'une année", () => {
+    const a = fenetreListe("2026-11-21", "annee");
+    expect(a.jours[0]).toBe("2026-01-01");
+    expect(a.jours.at(-1)).toBe("2026-12-31");
+    expect(a.jours).toHaveLength(365);
+    expect(new Set(a.jours).size).toBe(365);
+    expect(a.label).toBe("Année 2026");
+    expect(a.precedent).toBe("2025-01-01");
+    expect(a.suivant).toBe("2027-01-01");
+    expect(fenetreListe("2028-02-29", "annee").jours).toHaveLength(366);
+  });
+
+  it("N jours à partir de la date : le planning du matériel", () => {
+    expect(lireEtendueJours("7j")).toBe("7j");
+    expect(lireEtendueJours("2sem")).toBeNull();
+    const f = fenetreListe("2026-11-21", "15j");
+    expect(f.jours).toHaveLength(15);
+    expect(f.jours[0]).toBe("2026-11-21");
+    expect(f.precedent).toBe("2026-11-06");
+    expect(fenetreListe("2026-11-21", "7j").jours).toHaveLength(7);
+    expect(fenetreListe("2026-03-15", "30j").jours.at(-1)).toBe("2026-04-13");
   });
 
   it("mois : le mois calendaire, sans les jours des mois voisins", () => {
@@ -129,9 +169,9 @@ describe("fenetre de la vue liste", () => {
 
   it("l'URL donne la fenêtre : l'étendue ne vaut que pour la liste", () => {
     expect(
-      fenetreDemandee({ vue: "liste", date: "2026-11-21", etendue: "30j" }).jours,
-    ).toHaveLength(30);
-    expect(fenetreDemandee({ vue: "mois", date: "2026-11-21", etendue: "30j" }).vue).toBe("mois");
-    expect(fenetreDemandee({ date: "2026-11-10", etendue: "15j" }).jours[0]).toBe("2026-11-09");
+      fenetreDemandee({ vue: "liste", date: "2026-11-21", etendue: "2sem" }).jours,
+    ).toHaveLength(14);
+    expect(fenetreDemandee({ vue: "mois", date: "2026-11-21", etendue: "2sem" }).vue).toBe("mois");
+    expect(fenetreDemandee({ date: "2026-11-10", etendue: "2sem" }).jours[0]).toBe("2026-11-09");
   });
 });

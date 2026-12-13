@@ -25,7 +25,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 1. Cliquez sur **Planning** dans le menu de gauche : la semaine en cours s'affiche.
 2. Changez de semaine avec les flèches, ou cliquez sur l'icône d'agenda de la période pour choisir une date.
-3. Limitez l'affichage avec les filtres de sites et d'espaces.
+3. Limitez l'affichage avec les filtres de sites et d'espaces : cochez un ou plusieurs choix, le menu reste ouvert ; le planning se met à jour quand vous le refermez (clic ailleurs ou touche Échap). Il en va de même des cases de **Filtrer les créneaux**.
 4. Pour ne voir que certains créneaux, ouvrez **Filtrer les créneaux** : cochez un ou plusieurs **statuts du dossier** ou **types d'usager**, choisissez un **secteur** (salles ou sports, proposé si vous gérez les deux) ou saisissez le nom d'un usager, un titre ou un numéro de dossier puis validez avec la loupe. Le bouton passe en vert et indique le nombre de filtres ; une ligne sous la barre les rappelle, avec le lien **Retirer ces filtres**. Les blocages restent toujours affichés, et le sous-titre de la page indique combien de créneaux sont masqués.
 5. Cliquez sur une étiquette pour ouvrir le dossier de réservation.
 6. Cliquez sur une case vide pour saisir une réservation : la page « Nouvelle réservation » s'ouvre avec l'espace et la date déjà remplis.
@@ -102,7 +102,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 1. Cliquez sur l'onglet **Liste**.
 2. Changez de période avec les flèches, comme dans les autres vues.
-3. Pour voir plus qu'une semaine, ouvrez le filtre **Période de la liste**, en tête du cadre de la période, avant la flèche de gauche : **Semaine** (par défaut, du lundi au dimanche), **15 jours** ou **30 jours** à partir de la date affichée, **Mois** (le mois de cette date) ou **Dates libres**. En dates libres, la période se saisit dans son cadre par ses deux jours : une icône d'agenda après le premier (« Du 16/12 »), une autre après le dernier (« au 22/12/2026 ») ; la liste couvre au plus 92 jours. Les flèches avancent ou reculent d'une période entière ; en dates libres il n'y en a pas, la période se saisit.
+3. Pour voir plus qu'une semaine, ouvrez le filtre **Période de la liste**, en tête du cadre de la période, avant la flèche de gauche : **Semaine** (par défaut, du lundi au dimanche), **2 semaines** (à partir du même lundi), **Mois** (le mois de cette date), **Trimestre** (son trimestre civil, de janvier à mars, d'avril à juin…), **Année** (du 1er janvier au 31 décembre) ou **Dates libres**. En dates libres, la période se saisit dans son cadre par ses deux jours : une icône d'agenda après le premier (« Du 16/12/2026 »), une autre après le dernier (« au 22/12/2026 ») ; la liste couvre au plus 92 jours. Les flèches avancent ou reculent d'une période entière ; en dates libres il n'y en a pas, la période se saisit.
 3. Cliquez sur l'objet pour ouvrir le dossier.
 
 ## 3.5 Couleurs et vues enregistrées

@@ -135,9 +135,20 @@
         });
 
         // [data-auto-submit] : un formulaire GET de filtres s'envoie dès qu'un champ change.
+        // Exception : les cases à cocher d'un menu déroulant (choix multiples : sites, espaces,
+        // statuts). L'envoi recharge la page et refermerait le menu à chaque case ; il attend donc
+        // que le menu se referme, pour que l'on coche plusieurs choix d'affilée.
         document.querySelectorAll('form[data-auto-submit]').forEach(function (form) {
+            var enAttente = false;
             form.addEventListener('change', function (e) {
-                if (e.target.matches('select, input[type="date"], input[type="checkbox"], input[type="radio"], input[type="month"]')) form.requestSubmit();
+                if (!e.target.matches('select, input[type="date"], input[type="checkbox"], input[type="radio"], input[type="month"]')) return;
+                if (e.target.type === 'checkbox' && e.target.closest('.dropdown-menu.show')) { enAttente = true; return; }
+                form.requestSubmit();
+            });
+            form.addEventListener('hidden.bs.dropdown', function () {
+                if (!enAttente) return;
+                enAttente = false;
+                form.requestSubmit();
             });
         });
 

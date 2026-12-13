@@ -29,28 +29,38 @@ export type Fenetre = {
   /** Pour la vue mois : le mois « YYYY-MM » affiché. */
   mois: string;
   /** Vue liste : l'étendue choisie (« » = la semaine). */
-  etendue?: Etendue;
+  etendue?: Etendue | EtendueJours;
   /** Vue liste en dates libres : le dernier jour affiché, puis celui des périodes voisines. */
   au?: string;
   precedentAu?: string;
   suivantAu?: string;
 };
 
-/** Les étendues de la vue liste : la semaine de la date, N jours à partir d'elle, son mois, ou deux dates. */
+/**
+ * Les étendues de la vue liste, toutes calées sur le calendrier : la semaine de la date, deux
+ * semaines à partir de son lundi, son mois, son trimestre, son année, ou deux dates au choix.
+ */
 export const ETENDUES: [string, string][] = [
   ["", "Semaine"],
-  ["15j", "15 jours"],
-  ["30j", "30 jours"],
+  ["2sem", "2 semaines"],
   ["mois", "Mois"],
+  ["trimestre", "Trimestre"],
+  ["annee", "Année"],
   ["libre", "Dates libres"],
 ];
-export type Etendue = "" | "15j" | "30j" | "mois" | "libre";
+export type Etendue = "" | "2sem" | "mois" | "trimestre" | "annee" | "libre";
+/** N jours à partir de la date : le planning du matériel (la vue liste ne les propose pas). */
+export type EtendueJours = "7j" | "15j" | "30j";
 
 /** La plus longue période libre affichée par la liste (jours). */
 export const MAX_JOURS_LISTE = 92;
 
 export function lireEtendue(v: string | undefined): Etendue {
   return ETENDUES.some(([k]) => k === v) ? (v as Etendue) : "";
+}
+
+export function lireEtendueJours(v: string | undefined): EtendueJours | null {
+  return v === "7j" || v === "15j" || v === "30j" ? v : null;
 }
 
 export const HEURE_DEBUT_JOUR = 7;
@@ -130,13 +140,16 @@ export function fenetre(vue: Vue, date: string): Fenetre {
 }
 
 /**
- * La fenêtre de la vue liste : la semaine de la date (par défaut), 15 ou 30 jours à partir de
- * la date, son mois calendaire, ou des dates libres de `date` à `au` inclus (une semaine si `au`
+ * La fenêtre de la vue liste : la semaine de la date (par défaut), deux semaines à partir de son
+ * lundi, son mois, son trimestre ou son année calendaire, N jours à partir de la date (planning du
+ * matériel), ou des dates libres de `date` à `au` inclus (une semaine si `au`
  * manque ou précède `date` ; au plus MAX_JOURS_LISTE jours). Les flèches décalent d'une période.
  */
-export function fenetreListe(date: string, etendue: Etendue, au?: string): Fenetre {
+export function fenetreListe(date: string, etendue: Etendue | EtendueJours, au?: string): Fenetre {
   if (etendue === "") return { ...fenetre("liste", date), etendue };
-  const ancre = parisMidnight(date);
+  // Deux semaines : comme la semaine, elles partent du lundi ; les dates libres, de la date même.
+  const jour = parisMidnight(date);
+  const ancre = etendue === "2sem" ? addParisDays(jour, -(parisParts(jour).weekday - 1)) : jour;
   if (etendue === "mois") {
     const m = fenetre("mois", date);
     const de = parisMidnight(`${m.mois}-01`);
@@ -145,7 +158,50 @@ export function fenetreListe(date: string, etendue: Etendue, au?: string): Fenet
     for (let cur = de; cur < a; cur = addParisDays(cur, 1)) jours.push(cle(cur));
     return { ...m, vue: "liste", jours, de, a, etendue };
   }
-  let nb = etendue === "15j" ? 15 : 30;
+  if (etendue === "trimestre") {
+    // Janvier-mars, avril-juin, juillet-septembre, octobre-décembre.
+    const [annee, mois] = date.split("-").map(Number) as [number, number];
+    const t = Math.floor((mois - 1) / 3);
+    const premier = (a: number, tr: number) =>
+      `${a + Math.floor(tr / 4)}-${String((((tr % 4) + 4) % 4) * 3 + 1).padStart(2, "0")}-01`;
+    const de = parisMidnight(premier(annee, t));
+    const a = parisMidnight(premier(annee, t + 1));
+    const jours: string[] = [];
+    for (let cur = de; cur < a; cur = addParisDays(cur, 1)) jours.push(cle(cur));
+    return {
+      vue: "liste",
+      date,
+      jours,
+      de,
+      a,
+      label: `${t === 0 ? "1er" : `${t + 1}e`} trimestre ${annee}`,
+      precedent: premier(annee, t - 1),
+      suivant: premier(annee, t + 1),
+      mois: date.slice(0, 7),
+      etendue,
+    };
+  }
+  if (etendue === "annee") {
+    // L'année civile, du 1er janvier au 31 décembre (la limite des dates libres ne s'y applique pas).
+    const annee = Number(date.slice(0, 4));
+    const de = parisMidnight(`${annee}-01-01`);
+    const a = parisMidnight(`${annee + 1}-01-01`);
+    const jours: string[] = [];
+    for (let cur = de; cur < a; cur = addParisDays(cur, 1)) jours.push(cle(cur));
+    return {
+      vue: "liste",
+      date,
+      jours,
+      de,
+      a,
+      label: `Année ${annee}`,
+      precedent: `${annee - 1}-01-01`,
+      suivant: `${annee + 1}-01-01`,
+      mois: date.slice(0, 7),
+      etendue,
+    };
+  }
+  let nb = etendue === "7j" ? 7 : etendue === "15j" ? 15 : etendue === "30j" ? 30 : 14;
   if (etendue === "libre") {
     const fin = au && /^\d{4}-\d{2}-\d{2}$/.test(au) ? parisMidnight(au).getTime() : Number.NaN;
     const ecart = Math.round((fin - ancre.getTime()) / 86_400_000) + 1;

@@ -67,7 +67,12 @@ export default async function PlanningPage({
   const [texteDebut, texteFin] = periodeAffichee(fen).split(" au ");
   const periodeLibre =
     fen.vue === "liste" && fen.etendue === "libre" && fen.au && texteDebut && texteFin
-      ? { texteDebut, texteFin: `au ${texteFin}`, au: fen.au }
+      ? // Le premier jour porte son année : les deux dates se saisissent séparément.
+        {
+          texteDebut: `${texteDebut}/${fen.date.slice(0, 4)}`,
+          texteFin: `au ${texteFin}`,
+          au: fen.au,
+        }
       : undefined;
   const [espaces, tous, services] = await Promise.all([
     espacesPlanning(page.user, filtres),

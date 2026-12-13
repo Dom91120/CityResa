@@ -268,8 +268,8 @@ disposition gracieuses accordées aux associations, top organisations ; export *
   reprennent.
 - Regroupement des espaces par site ou par secteur dans les vues semaine et jour (bandeau par
   groupe), mémorisé par les vues enregistrées.
-- Vue liste sur une période au choix : semaine, 7, 15 ou 30 jours, mois ou dates libres (92
-  jours au plus).
+- Vue liste sur une période au choix : semaine, deux semaines, mois, trimestre, année ou dates
+  libres (92 jours au plus pour ces dernières).
 - Éditions : PDF de la semaine (A4 ou A3, une page par espace), feuille de salle, et export
   Excel de la période affichée (une ligne par créneau ou blocage, filtres compris).
 - API de disponibilités utilisée par le portail (calendrier d'un espace).
