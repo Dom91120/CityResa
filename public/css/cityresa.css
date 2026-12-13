@@ -578,6 +578,11 @@ textarea.form-control { min-height: 90px; }
 .table-serree td { overflow: hidden; letter-spacing: -0.02em; }
 /* Un petit tableau dans une demi-colonne (paiements d'une facture) : pas de largeur minimale, donc
    pas de défilement ; les colonnes prennent la place de leur contenu, la dernière le reste. */
+/* Vue Liste du planning : Date, Heures et Statut au plus juste de leur contenu le plus long
+   (« au Mer. 28/12/2026 », « à partir de 20h00 », la pastille « Signature attendue ») ; les autres
+   colonnes se partagent le reste. */
+.table-liste-planning th:nth-child(1), .table-liste-planning th:last-child { width: 8.75rem; }
+.table-liste-planning th:nth-child(2) { width: 8rem; }
 .table-serree.table-courte { table-layout: auto; min-width: 0; }
 .table-serree.table-courte th, .table-serree.table-courte td { white-space: nowrap; }
 .table-serree.table-courte th:not(:last-child), .table-serree.table-courte td:not(:last-child) { width: 1%; padding-right: 20px; }

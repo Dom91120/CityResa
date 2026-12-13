@@ -40,7 +40,7 @@ export function VueListe({
   return (
     <div className="data-card">
       <div className="table-responsive">
-        <table className="table table-hover align-middle mb-0 table-serree">
+        <table className="table table-hover align-middle mb-0 table-serree table-liste-planning">
           <caption className="visually-hidden">
             Créneaux et blocages de la période, par ordre chronologique
           </caption>
@@ -82,9 +82,10 @@ function Ligne({
   return (
     <tr className={l.genre === "blocage" ? "text-muted" : undefined}>
       <td className="text-nowrap">
+        {/* Sur plusieurs jours : « du … » puis, dessous, « au … ». */}
+        {plusieursJours ? "du " : null}
         {dateMoyenne(l.startAt)}
-        {/* Sur plusieurs jours : la date de fin se lit sous celle du début. */}
-        {plusieursJours ? <div>→ {dateMoyenne(new Date(l.endAt.getTime() - 1))}</div> : null}
+        {plusieursJours ? <div>au {dateMoyenne(new Date(l.endAt.getTime() - 1))}</div> : null}
       </td>
       <td className="text-nowrap">
         {enJourneesEntieres(l) ? (
@@ -92,7 +93,7 @@ function Ligne({
         ) : plusieursJours ? (
           <>
             {debutEntier ? <span className="text-faint">—</span> : heure(l.startAt)}
-            <div>→ {finEntiere ? <span className="text-faint">—</span> : heure(l.endAt)}</div>
+            <div>{finEntiere ? <span className="text-faint">—</span> : heure(l.endAt)}</div>
           </>
         ) : finEntiere ? (
           `à partir de ${heure(l.startAt)}`

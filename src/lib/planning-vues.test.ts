@@ -26,6 +26,7 @@ import {
   qsVue,
   resumeFiltres,
   retirerVue,
+  saisieDeBlocage,
   segmentBande,
 } from "@/lib/planning-vues";
 
@@ -470,6 +471,38 @@ describe("blocages longs", () => {
       startAt: le("2026-12-14", "14:00"),
       endAt: le("2026-12-15", "00:00"),
     });
+  });
+
+  it("un blocage posé redonne sa saisie, pour le modifier", () => {
+    const cas = [
+      saisie,
+      { ...saisie, premierJourEntier: true, dernierJourEntier: true },
+      { ...saisie, premierJourEntier: true },
+      { ...saisie, au: "2026-12-14", heureDebut: "14:00", dernierJourEntier: true },
+    ];
+    for (const s of cas) {
+      const p = periodeBlocage(s);
+      if (!p) throw new Error("saisie refusée");
+      const relue = saisieDeBlocage(p);
+      expect(periodeBlocage(relue)).toEqual(p);
+      expect([relue.du, relue.au, relue.premierJourEntier, relue.dernierJourEntier]).toEqual([
+        s.du,
+        s.au,
+        s.premierJourEntier,
+        s.dernierJourEntier,
+      ]);
+    }
+    // Une soirée qui finit le lendemain : le dernier jour est le lendemain, à son heure.
+    const soir = saisieDeBlocage({
+      startAt: le("2026-12-14", "20:00"),
+      endAt: le("2026-12-15", "02:00"),
+    });
+    expect([soir.du, soir.au, soir.heureDebut, soir.heureFin]).toEqual([
+      "2026-12-14",
+      "2026-12-15",
+      "20:00",
+      "02:00",
+    ]);
   });
 
   it("saisie refusée : date absente, dernier jour avant le premier, heure manquante", () => {

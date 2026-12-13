@@ -1,6 +1,6 @@
 /**
  * Les gestes du planning : bloquer un créneau d'un espace (indisponibilité), le transformer en
- * fermeture exceptionnelle quand des réservations sont en place, et lever un blocage.
+ * fermeture exceptionnelle quand des réservations sont en place, modifier et lever un blocage.
  * Réservés aux agents qui ont la main sur l'espace.
  */
 import { phraseBilan } from "@/lib/fermetures";
@@ -122,6 +122,49 @@ export async function fermer(form: FormData): Promise<Response> {
     );
   } catch (e) {
     if (e instanceof UserFacingError) return redirigerAvecMessage(retour, e.message, "danger");
+    throw e;
+  }
+}
+
+/**
+ * POST /planning/blocage/<id>/modifier : nouvelle période ou nouveau motif, sur le même espace.
+ * Les réservations en place sur la nouvelle période ne sont pas touchées : la page du blocage les
+ * liste, et le message le dit.
+ */
+export async function modifierBlocage(id: number, form: FormData): Promise<Response> {
+  const user = await requireEdit("reservations");
+  const page = `/planning/blocage/${id}`;
+  const b = await prisma.indisponibilite.findUnique({ where: { id }, include: { espace: true } });
+  if (!b) return pasTrouve();
+  try {
+    if (!user.gereEspace(b.espaceId))
+      throw new UserFacingError("Cet espace n'est pas dans votre périmètre.");
+    const i = lirePeriodeBlocage(form);
+    const motif = champOuNull(form, "motif")?.slice(0, 200) ?? null;
+    const avant = `${periode(b.startAt, b.endAt)}${b.motif ? ` · ${b.motif}` : ""}`;
+    const apres = `${periode(i.startAt, i.endAt)}${motif ? ` · ${motif}` : ""}`;
+    if (avant === apres && +i.startAt === +b.startAt && +i.endAt === +b.endAt)
+      return redirigerAvecMessage(page, "Aucun changement à enregistrer.", "info");
+    await prisma.indisponibilite.update({
+      where: { id },
+      data: { startAt: i.startAt, endAt: i.endAt, motif },
+    });
+    await auditRecord(
+      "modification blocage espace",
+      `${b.espace.name} · ${avant} → ${apres}`,
+      "planning",
+      user.email,
+    );
+    const touches = (await apercuFermeture(b.espaceId, i.startAt, i.endAt)).length;
+    return redirigerAvecMessage(
+      page,
+      touches
+        ? `Blocage modifié : ${periode(i.startAt, i.endAt)}. ${touches} dossier${touches > 1 ? "s ont" : " a"} des créneaux sur cette période : ils restent en place, à annuler ou reporter depuis leur fiche.`
+        : `Blocage modifié : ${periode(i.startAt, i.endAt)}.`,
+      touches ? "warning" : "success",
+    );
+  } catch (e) {
+    if (e instanceof UserFacingError) return redirigerAvecMessage(page, e.message, "danger");
     throw e;
   }
 }

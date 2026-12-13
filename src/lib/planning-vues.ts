@@ -456,6 +456,28 @@ export function periodeBlocage(saisie: SaisieBlocage): Intervalle | null {
   return endAt > startAt ? { startAt, endAt } : null;
 }
 
+/**
+ * La saisie qui redonne un blocage posé (l'inverse de `periodeBlocage`), pour le modifier : une
+ * extrémité à minuit se lit « jour entier » (le dernier jour est alors la veille de la fin), et
+ * garde l'heure proposée par défaut au cas où l'on décoche la case.
+ */
+export function saisieDeBlocage(i: Intervalle): SaisieBlocage {
+  const premierJourEntier = parisParts(i.startAt).min === 0;
+  const dernierJourEntier = parisParts(i.endAt).min === 0;
+  const hm = (d: Date) => {
+    const m = parisParts(d).min;
+    return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  };
+  return {
+    du: parisParts(i.startAt).dateKey,
+    au: parisParts(dernierJourEntier ? new Date(i.endAt.getTime() - 1) : i.endAt).dateKey,
+    heureDebut: premierJourEntier ? "08:00" : hm(i.startAt),
+    heureFin: dernierJourEntier ? "22:00" : hm(i.endAt),
+    premierJourEntier,
+    dernierJourEntier,
+  };
+}
+
 /** Une période de minuit à minuit (heure de Paris) : elle se lit en jours, sans heures. */
 export function enJourneesEntieres(i: Intervalle): boolean {
   return i.endAt > i.startAt && parisParts(i.startAt).min === 0 && parisParts(i.endAt).min === 0;

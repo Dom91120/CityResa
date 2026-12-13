@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
-import { Entete, Lu, Lus, Section } from "@/components/fiche";
+import { BoutonOuvrir, Entete, Lu, Lus, ModalAction, Section } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { VideBloc } from "@/components/liste";
 import { Chip, PastilleEspace, StatutResa } from "@/components/macros";
 import { dateHeure, dateMoyenne, duree, periode, plage } from "@/lib/libelles";
 import { parisParts } from "@/lib/paris-time";
-import { enJourneesEntieres } from "@/lib/planning-vues";
+import { enJourneesEntieres, saisieDeBlocage } from "@/lib/planning-vues";
 import { prisma } from "@/server/db";
 import { apercuFermeture } from "@/server/fermetures";
 import { idDeRoute } from "@/server/guards";
@@ -53,6 +53,7 @@ export default async function BlocagePage({ params }: { params: Promise<{ id: st
   const finEntiere = parisParts(b.endAt).min === 0;
   const entier = enJourneesEntieres(b);
   const jours = Math.round(minutes / 1440);
+  const saisie = saisieDeBlocage(b);
 
   return (
     <>
@@ -67,18 +68,26 @@ export default async function BlocagePage({ params }: { params: Promise<{ id: st
         }
         actions={
           peutLever ? (
-            // Un seul geste possible : un bouton, pas un menu.
-            <form method="POST" action={`/planning/blocage/${b.id}/supprimer`}>
-              <input type="hidden" name="csrf_token" value={page.csrf} />
-              <input type="hidden" name="next" value={await retourFiche("/planning")} />
-              <button
-                type="submit"
-                className="btn btn-outline-danger"
-                data-confirm="Lever ce blocage de l'espace ?"
-              >
-                <Icone nom="x" taille={14} /> Lever ce blocage
-              </button>
-            </form>
+            // Deux gestes : deux boutons, pas un menu.
+            <>
+              <BoutonOuvrir
+                cible="modal-modifier-blocage"
+                libelle="Modifier"
+                icone="pencil"
+                classe="btn-outline-secondary"
+              />
+              <form method="POST" action={`/planning/blocage/${b.id}/supprimer`}>
+                <input type="hidden" name="csrf_token" value={page.csrf} />
+                <input type="hidden" name="next" value={await retourFiche("/planning")} />
+                <button
+                  type="submit"
+                  className="btn btn-outline-danger"
+                  data-confirm="Lever ce blocage de l'espace ?"
+                >
+                  <Icone nom="x" taille={14} /> Lever ce blocage
+                </button>
+              </form>
+            </>
           ) : null
         }
       />
@@ -193,6 +202,113 @@ export default async function BlocagePage({ params }: { params: Promise<{ id: st
           </Section>
         </div>
       </div>
+
+      {peutLever ? (
+        <ModalAction
+          id="modal-modifier-blocage"
+          titre="Modifier le blocage"
+          action={`/planning/blocage/${b.id}/modifier`}
+          csrf={page.csrf}
+          icone="check"
+          aide={`Changez la période ou le motif du blocage de ${b.espace.name}. Les réservations en place sur la nouvelle période ne sont pas annulées : elles s'affichent sur cette page. Pour bloquer un autre espace, levez ce blocage et posez-en un nouveau.`}
+        >
+          <div className="grille grille-2">
+            <div>
+              <label className="form-label" htmlFor="bloc-date">
+                Du <span className="req">*</span>
+              </label>
+              <input
+                type="date"
+                name="date"
+                id="bloc-date"
+                className="form-control"
+                defaultValue={saisie.du}
+                required
+              />
+            </div>
+            <div>
+              <label className="form-label" htmlFor="bloc-date-fin">
+                Au
+              </label>
+              <input
+                type="date"
+                name="date_fin"
+                id="bloc-date-fin"
+                className="form-control"
+                defaultValue={saisie.au}
+              />
+              <div className="form-text">Vide : le même jour.</div>
+            </div>
+            <div className="form-check form-switch">
+              <input
+                className="form-check-input"
+                type="checkbox"
+                role="switch"
+                name="journee_debut"
+                id="bloc-journee-debut"
+                defaultChecked={saisie.premierJourEntier}
+              />
+              <label className="form-check-label" htmlFor="bloc-journee-debut">
+                Premier jour entier
+              </label>
+            </div>
+            <div className="form-check form-switch">
+              <input
+                className="form-check-input"
+                type="checkbox"
+                role="switch"
+                name="journee_fin"
+                id="bloc-journee-fin"
+                defaultChecked={saisie.dernierJourEntier}
+              />
+              <label className="form-check-label" htmlFor="bloc-journee-fin">
+                Dernier jour entier
+              </label>
+            </div>
+            <div className="si-heure-debut">
+              <label className="form-label" htmlFor="bloc-debut">
+                Début <span className="req">*</span>
+              </label>
+              <input
+                type="time"
+                name="heure_debut"
+                id="bloc-debut"
+                className="form-control"
+                defaultValue={saisie.heureDebut}
+                required
+              />
+            </div>
+            <div className="si-heure-fin">
+              <label className="form-label" htmlFor="bloc-fin">
+                Fin <span className="req">*</span>
+              </label>
+              <input
+                type="time"
+                name="heure_fin"
+                id="bloc-fin"
+                className="form-control"
+                defaultValue={saisie.heureFin}
+                required
+              />
+              <div className="form-text">Le même jour, une fin avant le début = le lendemain.</div>
+            </div>
+            <div style={{ gridColumn: "1 / -1" }}>
+              <label className="form-label" htmlFor="bloc-motif">
+                Motif
+              </label>
+              <input
+                type="text"
+                name="motif"
+                id="bloc-motif"
+                className="form-control"
+                maxLength={200}
+                defaultValue={b.motif ?? ""}
+                placeholder="Travaux, conseil municipal, fermeture annuelle…"
+              />
+            </div>
+          </div>
+        </ModalAction>
+      ) : null}
     </>
   );
 }

@@ -96,7 +96,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 *Figure — la vue « Liste » de la semaine : trois créneaux avec leur date, leurs heures, leur espace, leur objet, l'usager et le statut du dossier.*
 
-**Ce que l'on voit** — Un tableau avec les colonnes **Date**, **Heures**, **Espace** (précédé de sa couleur), **Objet** (titre et numéro du dossier), **Usager** et **Statut**. Les blocages y figurent aussi.
+**Ce que l'on voit** — Un tableau avec les colonnes **Date**, **Heures**, **Espace** (précédé de sa couleur), **Objet** (titre et numéro du dossier), **Usager** et **Statut**. Les blocages y figurent aussi. Un blocage de plusieurs jours tient sur une ligne : sa date se lit « du … » puis, dessous, « au … », avec en regard l'heure de début et l'heure de fin quand il y en a.
 
 **Comment faire**
 
@@ -167,7 +167,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
   - **Réservations concernées** : pour chaque dossier, son numéro, le demandeur, le statut, les créneaux touchés et, quand il y en a, jusqu'à trois créneaux de remplacement possibles ;
   - **Suite à donner** : **Annuler les créneaux touchés** et **Prévenir les usagers par courriel** ;
   - le bouton **Fermer l'espace**.
-- La page d'un **blocage**, ouverte d'un clic sur son étiquette : à gauche l'espace et son site, le début, la fin et la durée, le motif, la personne qui l'a posé et la date ; à droite, **Réservations sur la période**, les créneaux restés en place malgré le blocage. Une pastille indique s'il est **À venir**, **En cours** ou **Terminé**. En haut à droite, le bouton **Lever ce blocage**.
+- La page d'un **blocage**, ouverte d'un clic sur son étiquette : à gauche l'espace et son site, le début, la fin et la durée, le motif, la personne qui l'a posé et la date ; à droite, **Réservations sur la période**, les créneaux restés en place malgré le blocage. Une pastille indique s'il est **À venir**, **En cours** ou **Terminé**. En haut à droite, pour qui a la main sur l'espace, les boutons **Modifier** et **Lever ce blocage**.
 
 ![Détail d'un blocage](captures/blocage.webp)
 
@@ -181,7 +181,8 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 4. Si aucune réservation n'est touchée, le blocage est posé tout de suite.
 5. Sinon, la page **Fermeture exceptionnelle** s'ouvre : relisez la liste, choisissez la suite à donner et cliquez sur **Fermer l'espace**.
 6. Pour voir le détail d'un blocage (qui l'a posé, quand, quelles réservations restent sur la période), cliquez sur son étiquette dans le planning, sur sa ligne dans la vue Liste ou sur sa période dans l'onglet **Blocages** de l'espace.
-7. Pour lever un blocage, ouvrez sa page, cliquez sur **Lever ce blocage** en haut à droite et confirmez. Vous pouvez aussi le lever depuis l'onglet **Blocages** de l'espace (la corbeille de sa ligne).
+7. Pour changer la période ou le motif d'un blocage, ouvrez sa page et cliquez sur **Modifier** : la fenêtre reprend les dates, les heures et le motif en place ; corrigez-les puis cliquez sur **Enregistrer**.
+8. Pour lever un blocage, ouvrez sa page, cliquez sur **Lever ce blocage** en haut à droite et confirmez. Vous pouvez aussi le lever depuis l'onglet **Blocages** de l'espace (la corbeille de sa ligne).
 
 **Règles à connaître**
 
@@ -190,7 +191,8 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 - Un dossier dont tous les créneaux tombent pendant la fermeture n'est pas vidé : il est signalé « Tous ses créneaux : à annuler ou reporter depuis la fiche ».
 - Chaque usager reçoit un courriel « Fermeture exceptionnelle » par dossier, avec ses créneaux concernés, les remplacements possibles et un lien pour convenir d'un report.
 - Chaque dossier touché garde la trace de la fermeture dans son historique.
-- Un blocage ne se modifie pas : pour changer son horaire ou son motif, levez-le puis posez-en un nouveau.
+- Un blocage se modifie dans sa période et son motif, pas dans son espace : pour bloquer un autre espace, levez-le puis posez-en un nouveau.
+- Modifier un blocage n'annule aucune réservation et ne prévient aucun usager : si des créneaux tombent dans la nouvelle période, un message le signale et ils s'affichent sous **Réservations sur la période**, à annuler ou reporter depuis leur dossier.
 - Si le circuit d'un dossier demande une relecture ou un visa **avant une annulation** (chapitre 12), l'aperçu l'indique (« Avant l'annulation : … ») ; la fermeture laisse les créneaux de ce dossier en place et demande l'étape, avec la période et le motif. Vous les annulerez depuis la fiche du dossier une fois l'accord donné.
 - Quand des services sont décrits (chapitre 12.4), la fermeture n'annule que les créneaux des dossiers de votre service : ceux d'un autre service sont marqués « … · décide de l'annulation » dans l'aperçu, laissés en place, et ce service est prévenu.
 
