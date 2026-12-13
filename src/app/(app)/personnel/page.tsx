@@ -2,7 +2,7 @@ import { BoutonOuvrir } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { SegTabs, urlAvec, VideBloc } from "@/components/liste";
 import { Chip } from "@/components/macros";
-import { candidats, MOTIFS_INDISPONIBLE } from "@/lib/affectation";
+import { candidats, fenetreSemaines, MOTIFS_INDISPONIBLE } from "@/lib/affectation";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { dateMoyenne, heure, isoParis, nomCourt, plageHoraire } from "@/lib/libelles";
 import { todayParisISO } from "@/lib/paris-time";
@@ -81,19 +81,18 @@ export default async function PersonnelPage({
   ]);
   // Le total d'heures de chaque personne se compte sur tous les sites, pas sur les seuls sites
   // affichés ou visibles par l'agent : sinon une personne occupée ailleurs paraîtrait libre.
-  const occupations =
-    vue === "semaine"
-      ? await Promise.all([vacationsEntre(fen.de, fen.a), affectationsEntre(fen.de, fen.a)]).then(
-          ([v, c]) => [
-            ...v.map((x) => ({ personnelId: x.personnelId, startAt: x.startAt, endAt: x.endAt })),
-            ...c.flatMap((x) =>
-              x.personnelId
-                ? [{ personnelId: x.personnelId, startAt: x.startAt, endAt: x.endAt }]
-                : [],
-            ),
-          ],
-        )
-      : undefined;
+  // En vue Jour, le décompte reste celui de la semaine qui contient le jour affiché.
+  const semaine =
+    vue === "jour" ? fenetreSemaines(fen.de, fen.a) : { startAt: fen.de, endAt: fen.a };
+  const occupations = await Promise.all([
+    vacationsEntre(semaine.startAt, semaine.endAt),
+    affectationsEntre(semaine.startAt, semaine.endAt),
+  ]).then(([v, c]) => [
+    ...v.map((x) => ({ personnelId: x.personnelId, startAt: x.startAt, endAt: x.endAt })),
+    ...c.flatMap((x) =>
+      x.personnelId ? [{ personnelId: x.personnelId, startAt: x.startAt, endAt: x.endAt }] : [],
+    ),
+  ]);
   const visibles = personnesChoisies.length
     ? toutes.filter((p) => personnesChoisies.includes(p.id))
     : toutes;
@@ -519,6 +518,7 @@ export default async function PersonnelPage({
           affectations={affectations}
           retour={retour}
           occupations={occupations}
+          semaine={semaine}
         />
       )}
 

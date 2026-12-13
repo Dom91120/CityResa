@@ -69,8 +69,8 @@ export function PisteFrise({
   titrePlage?: string;
   /** Une variante du fond (« frise-plage--ferme » : heures de fermeture grisées). */
   classePlage?: string;
-  /** « Repos », « Fermé » : ce que dit la ligne quand rien n'y est prévu. */
-  mention?: string;
+  /** « Repos », « Fermé » : ce que dit la ligne quand rien n'y est prévu (un lien, au besoin). */
+  mention?: React.ReactNode;
   bornes: PlageMinutes;
   cases?: CasesFrise;
 }) {

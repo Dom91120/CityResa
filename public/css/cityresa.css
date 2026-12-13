@@ -44,6 +44,7 @@
     --inset: #f3f4f6;
     /* Le gris des plannings (vignettes, repos, fermé, hachures) : un rien plus soutenu que --inset. */
     --gris-planning: color-mix(in srgb, var(--muted) 4%, var(--inset));
+    --filet-planning: color-mix(in srgb, var(--muted) 8%, var(--line));
     --zebra: #fafafb;
     --line: #ececf1;
     --sub: #d1d5db;
@@ -93,6 +94,7 @@
     --surface: #182033;
     --inset: #1f2940;
     --gris-planning: color-mix(in srgb, var(--muted) 4%, var(--inset));
+    --filet-planning: color-mix(in srgb, var(--muted) 8%, var(--line));
     --zebra: #1c2539;
     --line: #273149;
     --sub: #3a4660;
@@ -872,9 +874,9 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 /* Chevrons au trait épais, à la graisse du texte de la période. */
 .planning-barre .periode-fleche .lucide { stroke-width: 3; }
 .planning-barre .periode-fleche:hover, .planning-barre .periode-fleche:focus-visible { background: var(--inset); color: var(--strong); }
-.planning { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: auto; }
+.planning { background: var(--surface); border: 1px solid var(--filet-planning); border-radius: var(--radius-lg); overflow: auto; }
 .planning table { border-collapse: separate; border-spacing: 0; min-width: 900px; width: 100%; table-layout: fixed; }
-.planning th { position: sticky; top: 0; z-index: 2; background: var(--surface); font-size: 0.8rem; font-weight: 600; color: var(--body); padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+.planning th { position: sticky; top: 0; z-index: 2; background: var(--surface); font-size: 0.8rem; font-weight: 600; color: var(--body); padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--filet-planning); border-right: 1px solid var(--filet-planning); }
 .planning th { line-height: 1.15; }
 .planning th.aujourdhui { color: var(--primary); }
 /* Planning du matériel : une ligne basse par matériel, une colonne étroite par jour, les
@@ -883,12 +885,12 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .planning--materiel th { padding: 8px 4px; min-width: 52px; }
 .planning--materiel td { height: 44px; min-height: 0; padding: 4px; text-align: center; }
 .planning--materiel th.col-espace, .planning--materiel td.col-espace { min-width: 240px; width: 240px; }
-.planning--materiel tbody th.col-espace { top: auto; z-index: 1; text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.planning--materiel tbody th.col-espace { top: auto; z-index: 1; text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--filet-planning); }
 .planning tr.groupe th { position: sticky; left: 0; top: auto; z-index: 1; text-align: left; background: var(--inset); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 5px 10px; }
 .planning--materiel td a { text-decoration: none; }
-.planning th.col-espace, .planning td.col-espace { position: sticky; left: 0; z-index: 3; background: var(--surface); width: 180px; text-align: left; border-right: 1px solid var(--line); }
+.planning th.col-espace, .planning td.col-espace { position: sticky; left: 0; z-index: 3; background: var(--surface); width: 180px; text-align: left; border-right: 1px solid var(--filet-planning); }
 .planning th.col-espace { z-index: 4; text-align: center; }
-.planning td { vertical-align: middle; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 6px; min-height: 80px; height: 80px; background: var(--surface); }
+.planning td { vertical-align: middle; border-bottom: 1px solid var(--filet-planning); border-right: 1px solid var(--filet-planning); padding: 6px; min-height: 80px; height: 80px; background: var(--surface); }
 /* Cases des grilles semaine, jour, mois, semaine type et planning de service : interligne 1, plus serré que les
    tableaux de liste (1,15), pour loger davantage de lignes dans une case. */
 .planning td, .planning .cell2, .mois-jour, .evt { line-height: 1; }
@@ -913,7 +915,7 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 /* Le fond d'une case dit la journée de la personne : travaillée (vert très pâle), repos ou hors
    contrat (gris), absente (hachures grises et blanches). Il prime sur le gris du week-end. */
 .planning.planning-service td.jour-travail, .legende-fond.jour-travail { background: color-mix(in srgb, var(--emerald-text) 8%, var(--surface)); }
-.planning.planning-service td.jour-repos, .legende-fond.jour-repos { background: var(--gris-planning); }
+.planning.planning-service td.jour-repos, .legende-fond.jour-repos { background-color: var(--gris-planning); }
 /* Sans horaires fixes, la case reste neutre : la légende en montre le blanc. */
 .legende-fond.jour-libre { background: var(--surface); }
 .planning.planning-service td.jour-absent, .legende-fond.jour-absent { background: repeating-linear-gradient(45deg, var(--surface), var(--surface) 6px, var(--gris-planning) 6px, var(--gris-planning) 12px); }
@@ -927,6 +929,11 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .planning-service td:hover > .cell-action, .planning-service .cell-action:focus-visible { opacity: 1; }
 .planning-service .cell-action:hover { color: var(--primary); }
 @media (hover: none) { .planning-service .cell-action { opacity: 0.7; } }
+/* Vue Jour : la frise défile en largeur. Le bouton colle au bord droit de la partie visible de la
+   ligne, pas au bord droit de la frise entière. */
+.planning-frise .cell-action-zone { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-start; pointer-events: none; }
+.planning-frise .cell-action-zone > .cell-action { position: sticky; top: auto; right: 3px; margin: 3px; flex: none; pointer-events: auto; }
+.planning-service td:hover > .cell-action-zone > .cell-action { opacity: 1; }
 /* Sous le nom d'une personne : « 22 h sur 28 h », une jauge, et la part planifiée hors
    des sites affichés. En orange quand la durée du contrat est dépassée. */
 .planning-service .heures-semaine { display: block; margin-top: 2px; font-variant-numeric: tabular-nums; }
@@ -999,7 +1006,7 @@ a.bande:hover { filter: brightness(0.96); }
 .evt--jour { display: flex; gap: 8px; align-items: center; }
 
 /* Vue mois */
-.mois-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.mois-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--filet-planning); border: 1px solid var(--filet-planning); border-radius: var(--radius-lg); overflow: hidden; }
 .mois-jour { background: var(--surface); min-height: 110px; padding: 6px; }
 .mois-jour.hors { background: var(--zebra); color: var(--faint); }
 .mois-jour .num { font-size: 0.75rem; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; }
@@ -1406,17 +1413,21 @@ a.bande:hover { filter: brightness(0.96); }
 .planning-frise .frise-heures { position: relative; height: 0.9rem; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
 .planning-frise .frise-heures span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 /* Un trait par heure sur toute la hauteur de la case : le motif se répète tous les 1/N de sa largeur. */
-.planning-frise td:not(.col-espace) { vertical-align: middle; background-image: repeating-linear-gradient(to right, var(--line) 0, var(--line) 1px, transparent 1px, transparent calc(100% / var(--frise-heures, 17))); }
+.planning-frise td:not(.col-espace) { vertical-align: middle; background-image: repeating-linear-gradient(to right, var(--filet-planning) 0, var(--filet-planning) 1px, transparent 1px, transparent calc(100% / var(--frise-heures, 17))); }
 .planning-frise .frise-piste { position: relative; }
 /* La plage de travail du cycle : un fond sur toute la hauteur de la ligne. */
-.planning-frise .frise-plage { position: absolute; top: 0; bottom: 0; background: var(--primary-dim); }
+/* La plage de travail a le vert du « jour travaillé » de la vue Semaine : la même teinte, en
+   transparence pour laisser voir les traits d'heure. La frise ne montre qu'un jour : pas de gris
+   de week-end sous elle, il fausserait ce vert et se confondrait avec le repos ou le fermé. */
+.planning-frise td.weekend { background-color: var(--surface); }
+.planning-frise .frise-plage { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--emerald-text) 8%, transparent); }
 .planning-frise .frise-mention { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); font-size: 0.66rem; color: var(--muted); }
 .planning-frise .frise-item { position: absolute; height: 44px; min-width: 30px; padding-right: 3px; box-sizing: border-box; }
 .planning-frise .frise-item > .evt { height: 100%; margin: 0; }
 /* Dans une vignette de hauteur fixe : chaque ligne tient sur une ligne, la précision sur deux. */
 .planning-frise .evt .evt-heure:not(.evt-ligne) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-block: 0.14em; margin-block: -0.14em; }
 .planning-frise .evt .evt-ligne { -webkit-line-clamp: 2; line-clamp: 2; }
-.legende-plage { background: var(--primary-dim); border-left-color: transparent; border-radius: 0; }
+.legende-plage { background: color-mix(in srgb, var(--emerald-text) 8%, var(--surface)); border-left-color: transparent; border-radius: 0; }
 /* Planning : les heures de fermeture de l’espace, grisées ; les heures ouvertes restent blanches. */
 .planning-frise .frise-plage--ferme { background: var(--gris-planning); }
 /* Un fond de case, comme .legende-fond : coins carrés. */
@@ -1432,6 +1443,13 @@ a.bande:hover { filter: brightness(0.96); }
 /* La piste laisse passer le pointeur vers les cases ; ses vignettes le reprennent. Le dépôt d’un
    créneau glissé s’écoute sur la ligne entière (planning.js), vignettes comprises. */
 .planning-frise .frise-piste, .planning-frise .frise-mention { pointer-events: none; }
+/* Planning de service : la mention (« Repos », « Absent · RTT ») se place en haut à gauche, comme
+   dans une case de la vue Semaine ; les vignettes de la ligne descendent pour lui laisser la place. */
+.planning-service.planning-frise .frise-mention { top: 6px; left: 6px; transform: none; line-height: 1.25; }
+.planning-service.planning-frise td:has(> .frise-mention):has(.frise-item) > .frise-piste { margin-top: 15px; }
+/* La mention d'une journée d'absence est un lien vers l'absence : elle reprend le pointeur. */
+.planning-frise .frise-mention--lien { pointer-events: auto; z-index: 1; text-decoration: none; }
+.planning-frise a.frise-mention--lien:hover, .planning-frise a.frise-mention--lien:focus-visible { color: var(--primary); text-decoration: underline; }
 .planning-frise .frise-item { pointer-events: auto; }
 /* Légende de la vue Jour du planning. */
 .legende-frise { padding-left: 9.5px; }

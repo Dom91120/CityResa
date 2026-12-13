@@ -198,6 +198,44 @@ export function classeJour(
 }
 
 /**
+ * La mention d'une journée d'absence entière, « Absent · RTT » : elle remplace la vignette, le fond
+ * hachuré disant déjà l'absence. Avec `suite`, elle ouvre la page de l'absence (la première, si
+ * plusieurs se partagent la journée).
+ */
+function MentionAbsent({
+  personnelId,
+  abs,
+  suite,
+  classe,
+}: {
+  personnelId: number;
+  abs: AbsenceDuJour[];
+  suite?: string;
+  classe: string;
+}) {
+  const motifs = [...new Set(abs.flatMap((a) => (a.motif ? [a.motif] : [])))].join(", ");
+  const mention = `Absent${motifs ? ` · ${motifs}` : ""}`;
+  const detail = abs
+    .map((a) =>
+      a.debutMin === 0 && a.finMin === 1440 ? "toute la journée" : serre(libellePlages([a])),
+    )
+    .join(", ");
+  return suite === undefined ? (
+    <span className={classe} title={`${mention}, ${detail}`}>
+      {mention}
+    </span>
+  ) : (
+    <a
+      href={hrefAbsence(personnelId, abs[0].id, suite)}
+      className={classe}
+      title={`${mention}, ${detail} · cliquer pour modifier ou supprimer`}
+    >
+      {mention}
+    </a>
+  );
+}
+
+/**
  * Les plages travaillées d'une personne un jour donné et ses absences : une vignette hachurée
  * pour quelques heures ; pour la journée entière, le fond de la case et la mention « Absent ».
  */
@@ -222,26 +260,7 @@ function JourTravail({
   // mais la mention « Absent » avec le motif, qui ouvre la page de l'absence (la première, si
   // plusieurs se partagent la journée).
   if (abs.length && t.etat !== "repos" && t.etat !== "hors_contrat" && !t.plages.length) {
-    const motifs = [...new Set(abs.flatMap((a) => (a.motif ? [a.motif] : [])))].join(", ");
-    const mention = `Absent${motifs ? ` · ${motifs}` : ""}`;
-    const detail = abs
-      .map((a) =>
-        a.debutMin === 0 && a.finMin === 1440 ? "toute la journée" : serre(libellePlages([a])),
-      )
-      .join(", ");
-    return suiteAbsence === undefined ? (
-      <span className="plages-jour" title={`${mention}, ${detail}`}>
-        {mention}
-      </span>
-    ) : (
-      <a
-        href={hrefAbsence(p.id, abs[0].id, suiteAbsence)}
-        className="plages-jour"
-        title={`${mention}, ${detail} · cliquer pour modifier ou supprimer`}
-      >
-        {mention}
-      </a>
-    );
+    return <MentionAbsent personnelId={p.id} abs={abs} suite={suiteAbsence} classe="plages-jour" />;
   }
   const texte =
     t.etat === "repos"
@@ -278,6 +297,105 @@ function JourTravail({
   );
 }
 
+/** Le décompte d'heures d'une personne sur la semaine, face à la durée de son contrat. */
+type Decompte = {
+  planifiees: number;
+  attendues: number;
+  fait: string;
+  reste: string;
+  ailleurs: string | null;
+  jauge: { contrat: number; depassement: number };
+};
+
+/**
+ * `planifiees` : les heures de la semaine, tous sites confondus ; `affichees` : celles que la
+ * grille montre. L'écart (sites non affichés ou hors du périmètre de l'agent) se dit à part.
+ */
+function decompteSemaine(p: PersonneRow, planifiees: number, affichees: number): Decompte {
+  const attendues = heuresAttendues({
+    quotite: p.quotite,
+    heuresHebdo: p.heuresHebdo === null ? null : Number(p.heuresHebdo),
+  });
+  const fr = (n: number) => String(n).replace(".", ",");
+  const ailleurs = Math.round((planifiees - affichees) * 10) / 10;
+  return {
+    planifiees,
+    attendues,
+    fait: `${fr(planifiees)}h`,
+    reste: ` sur ${fr(attendues)}h`,
+    ailleurs: ailleurs > 0 ? `dont ${fr(ailleurs)}h hors des sites affichés` : null,
+    jauge: jaugeHeures(planifiees, attendues),
+  };
+}
+
+/**
+ * La première case d'une ligne de personne, la même en vue Semaine et en vue Jour : l'horloge des
+ * horaires de travail, le nom, la fonction, puis le décompte de la semaine et sa jauge.
+ */
+function EnteteLigne({
+  p,
+  h,
+  peutEditer,
+  suite,
+  retour,
+}: {
+  p: PersonneRow;
+  h?: Decompte;
+  peutEditer: boolean;
+  /** Le retour (« ?next=… ») de la page des horaires. */
+  suite: string;
+  retour?: string;
+}) {
+  return (
+    <div className="espace-cell">
+      {/* L'horloge des horaires de travail tient la place du repère de ligne. */}
+      {peutEditer ? (
+        <a
+          href={`/personnel/personnes/${p.id}/horaires${suite}`}
+          className="pastille-icone pastille-action"
+          title={`Horaires de travail de ${nomPersonne(p)}`}
+          aria-label={`Modifier les horaires de travail de ${nomPersonne(p)}`}
+        >
+          <Icone nom="clock" taille={13} />
+        </a>
+      ) : (
+        <span className="pastille-icone">
+          <Icone nom="user" taille={13} />
+        </span>
+      )}
+      <span className="cell2">
+        <a href={avecRetour(`/personnel/personnes/${p.id}`, retour)} className="nom">
+          {nomPersonne(p)}
+        </a>
+        <small>{p.fonction ?? ""}</small>
+        {h ? (
+          <span
+            className={h.planifiees > h.attendues ? "heures-semaine depasse" : "heures-semaine"}
+            title="Heures planifiées cette semaine, tous sites confondus (vacations et créneaux affectés), sur la durée hebdomadaire du contrat"
+          >
+            {/* En dépassement, seules les heures planifiées passent en rouge. */}
+            <small>
+              {h.planifiees > h.attendues ? (
+                <strong className="heures-depassees">{h.fait}</strong>
+              ) : (
+                h.fait
+              )}
+              {h.reste}
+            </small>
+            <span className="jauge-heures" aria-hidden="true">
+              <span style={{ width: `${h.jauge.contrat}%` }} />
+              {h.jauge.depassement ? (
+                <span className="jauge-depassement" style={{ width: `${h.jauge.depassement}%` }} />
+              ) : null}
+            </span>
+            {h.ailleurs ? <small className="ailleurs">{h.ailleurs}</small> : null}
+          </span>
+        ) : null}
+      </span>
+    </div>
+  );
+}
+
 export function GrilleService({
   fen,
   personnes,
@@ -289,6 +407,7 @@ export function GrilleService({
   affectations,
   retour,
   occupations,
+  semaine,
 }: {
   fen: Fenetre;
   personnes: PersonneRow[];
@@ -308,6 +427,8 @@ export function GrilleService({
    * périmètre de l'agent. Absent : on compte ce qui est affiché.
    */
   occupations?: { personnelId: number; startAt: Date; endAt: Date }[];
+  /** La semaine que couvrent ces occupations : en vue Jour, celle qui contient le jour affiché. */
+  semaine?: { startAt: Date; endAt: Date };
 }) {
   // Un seul jour affiché : la largeur sert à dérouler ses heures.
   if (fen.vue === "jour")
@@ -321,6 +442,18 @@ export function GrilleService({
         contexte={contexte}
         affectations={affectations}
         retour={retour}
+        heures={
+          occupations && semaine
+            ? (p) => {
+                const h = heuresPlanifiees(
+                  occupations.filter((o) => o.personnelId === p.id),
+                  semaine.startAt,
+                  semaine.endAt,
+                );
+                return decompteSemaine(p, h, h);
+              }
+            : undefined
+        }
       />
     );
   const noms = new Map(personnes.map((p) => [p.id, nomPersonne(p)]));
@@ -348,20 +481,7 @@ export function GrilleService({
           fen.a,
         )
       : affichees;
-    const attendues = heuresAttendues({
-      quotite: p.quotite,
-      heuresHebdo: p.heuresHebdo === null ? null : Number(p.heuresHebdo),
-    });
-    const fr = (n: number) => String(n).replace(".", ",");
-    const ailleurs = Math.round((planifiees - affichees) * 10) / 10;
-    return {
-      planifiees,
-      attendues,
-      fait: `${fr(planifiees)}h`,
-      reste: ` sur ${fr(attendues)}h`,
-      ailleurs: ailleurs > 0 ? `dont ${fr(ailleurs)}h hors des sites affichés` : null,
-      jauge: jaugeHeures(planifiees, attendues),
-    };
+    return decompteSemaine(p, planifiees, affichees);
   };
   return (
     <>
@@ -412,62 +532,13 @@ export function GrilleService({
             {personnes.map((p) => (
               <tr key={p.id}>
                 <td className="col-espace">
-                  <div className="espace-cell">
-                    {/* L'horloge des horaires de travail tient la place du repère de ligne. */}
-                    {peutEditer ? (
-                      <a
-                        href={`/personnel/personnes/${p.id}/horaires${suite}`}
-                        className="pastille-icone pastille-action"
-                        title={`Horaires de travail de ${nomPersonne(p)}`}
-                        aria-label={`Modifier les horaires de travail de ${nomPersonne(p)}`}
-                      >
-                        <Icone nom="clock" taille={13} />
-                      </a>
-                    ) : (
-                      <span className="pastille-icone">
-                        <Icone nom="user" taille={13} />
-                      </span>
-                    )}
-                    <span className="cell2">
-                      <a href={avecRetour(`/personnel/personnes/${p.id}`, retour)} className="nom">
-                        {nomPersonne(p)}
-                      </a>
-                      <small>{p.fonction ?? ""}</small>
-                      {(() => {
-                        const h = heuresSemaine(p);
-                        return (
-                          <span
-                            className={
-                              h.planifiees > h.attendues
-                                ? "heures-semaine depasse"
-                                : "heures-semaine"
-                            }
-                            title="Heures planifiées cette semaine, tous sites confondus (vacations et créneaux affectés), sur la durée hebdomadaire du contrat"
-                          >
-                            {/* En dépassement, seules les heures planifiées passent en rouge. */}
-                            <small>
-                              {h.planifiees > h.attendues ? (
-                                <strong className="heures-depassees">{h.fait}</strong>
-                              ) : (
-                                h.fait
-                              )}
-                              {h.reste}
-                            </small>
-                            <span className="jauge-heures" aria-hidden="true">
-                              <span style={{ width: `${h.jauge.contrat}%` }} />
-                              {h.jauge.depassement ? (
-                                <span
-                                  className="jauge-depassement"
-                                  style={{ width: `${h.jauge.depassement}%` }}
-                                />
-                              ) : null}
-                            </span>
-                            {h.ailleurs ? <small className="ailleurs">{h.ailleurs}</small> : null}
-                          </span>
-                        );
-                      })()}
-                    </span>
-                  </div>
+                  <EnteteLigne
+                    p={p}
+                    h={heuresSemaine(p)}
+                    peutEditer={peutEditer}
+                    suite={suite}
+                    retour={retour}
+                  />
                 </td>
                 {fen.jours.map((j) => {
                   const aff = affectables.get(p.id);
@@ -586,15 +657,7 @@ function LegendeService({ frise = false }: { frise?: boolean }) {
       <span className="legende-titre fw-semibold">Personnes</span>
       <ul className="list-inline mb-0" aria-label="Légende des lignes de personnes">
         <li className="list-inline-item">
-          {frise ? (
-            <>
-              <Echantillon couleur="#8b5cf6" /> Vacation (liseré à la couleur de la personne)
-            </>
-          ) : (
-            <>
-              <Echantillon couleur="var(--faint)" /> Vacation
-            </>
-          )}
+          <Echantillon couleur="var(--faint)" /> Vacation
         </li>
         <li className="list-inline-item">
           <Echantillon couleur="var(--emerald-text)" icone="bookmark" /> Créneau affecté
@@ -613,10 +676,23 @@ function LegendeService({ frise = false }: { frise?: boolean }) {
       <span className="legende-titre fw-semibold">Fond des cases</span>
       <ul className="list-inline mb-0" aria-label="Légende des fonds de case">
         {frise ? (
-          <li className="list-inline-item">
-            <span className="legende-evt legende-plage" aria-hidden="true" /> Plage de travail du
-            cycle
-          </li>
+          <>
+            <li className="list-inline-item">
+              <span className="legende-evt legende-plage" aria-hidden="true" /> Plage de travail du
+              cycle
+            </li>
+            <li className="list-inline-item">
+              <span className="legende-fond jour-repos" aria-hidden="true" /> Repos ou hors contrat
+            </li>
+            <li className="list-inline-item">
+              <span className="legende-fond jour-absent" aria-hidden="true" /> Absent toute la
+              journée
+            </li>
+            <li className="list-inline-item">
+              <span className="legende-fond jour-libre" aria-hidden="true" /> Sans horaires
+              (vacataires)
+            </li>
+          </>
         ) : (
           <>
             <li className="list-inline-item">
@@ -1304,6 +1380,7 @@ function FriseService({
   contexte,
   affectations,
   retour,
+  heures,
 }: {
   jour: string;
   personnes: PersonneRow[];
@@ -1313,6 +1390,8 @@ function FriseService({
   contexte: { personnes: PersonneAffectable[]; absences: AbsenceRef[] };
   affectations: AffectationRow[];
   retour?: string;
+  /** Le décompte d'heures de la semaine de chaque personne (absent : non affiché). */
+  heures?: (p: PersonneRow) => Decompte;
 }) {
   const noms = new Map(personnes.map((p) => [p.id, nomPersonne(p)]));
   for (const v of vacations)
@@ -1338,11 +1417,22 @@ function FriseService({
   const lignes = personnes.map((p) => {
     const aff = affectables.get(p.id);
     const travail = aff ? periodesTravaillees(aff, jour, contexte.absences) : null;
-    const absences = aff ? absencesDuJour(contexte.absences, p.id, jour) : [];
+    const duJour = aff ? absencesDuJour(contexte.absences, p.id, jour) : [];
+    // Les mêmes fonds que la vue Semaine : repos grisé, journée d'absence hachurée.
+    const fond = aff ? classeJour(aff, jour, contexte.absences) : "";
+    const suiteAbsence = peutEditer
+      ? retour
+        ? `?next=${encodeURIComponent(retour)}`
+        : ""
+      : undefined;
+    // Absente toute la journée : la ligne hachurée et sa mention, sans vignette d'absence.
+    const absences = fond === "jour-absent" ? [] : duJour;
     const elements: ElementFrise[] = [
       ...vacations
         .filter((v) => v.personnelId === p.id)
-        .flatMap((v) => poser(v, `v${v.id}`, <Vac v={v} jour={jour} peutEditer={peutEditer} />)),
+        .flatMap((v) =>
+          poser(v, `v${v.id}`, <Vac v={v} jour={jour} peutEditer={peutEditer} neutre />),
+        ),
       ...affectations
         .filter((c) => (c.personnelId ?? (c.proposeAt ? c.personnelProposeId : null)) === p.id)
         .flatMap((c) => poser(c, `c${c.id}`, <Affectation c={c} jour={jour} retour={retour} />)),
@@ -1357,15 +1447,21 @@ function FriseService({
         rendu: (
           <Absence
             a={a}
-            href={
-              peutEditer
-                ? hrefAbsence(p.id, a.id, retour ? `?next=${encodeURIComponent(retour)}` : "")
-                : undefined
-            }
+            href={suiteAbsence === undefined ? undefined : hrefAbsence(p.id, a.id, suiteAbsence)}
           />
         ),
       })),
       plages: travail?.etat === "travail" ? travail.plages : [],
+      fond,
+      absent:
+        fond === "jour-absent" && duJour.length ? (
+          <MentionAbsent
+            personnelId={p.id}
+            abs={duJour}
+            suite={suiteAbsence}
+            classe="frise-mention frise-mention--lien"
+          />
+        ) : null,
       mention:
         travail?.etat === "repos"
           ? "Repos"
@@ -1409,30 +1505,40 @@ function FriseService({
             {lignes.map((l) => (
               <tr key={l.personne.id}>
                 <td className="col-espace">
-                  <div className="espace-cell">
-                    <span
-                      className="pastille-espace"
-                      style={{ background: l.personne.color ?? "var(--faint)" }}
-                    />
-                    <span className="cell2">
-                      <a
-                        href={avecRetour(`/personnel/personnes/${l.personne.id}`, retour)}
-                        className="nom"
-                      >
-                        {nomPersonne(l.personne)}
-                      </a>
-                      <small>{l.personne.fonction ?? ""}</small>
-                    </span>
-                  </div>
+                  <EnteteLigne
+                    p={l.personne}
+                    h={heures?.(l.personne)}
+                    peutEditer={peutEditer}
+                    suite={retour ? `?next=${encodeURIComponent(retour)}` : ""}
+                    retour={retour}
+                  />
                 </td>
-                <td className={weekend}>
+                {/* Repos ou hors contrat : la ligne est grisée, comme la case de la vue Semaine. */}
+                <td
+                  className={l.fond === "jour-repos" || l.fond === "jour-absent" ? l.fond : weekend}
+                >
                   <PisteFrise
                     elements={[...l.absences, ...l.elements]}
                     plages={l.plages}
                     titrePlage="Plage de travail du cycle, absences déduites"
-                    mention={l.elements.length || l.absences.length ? undefined : l.mention}
+                    mention={l.absent ? undefined : l.mention}
                     bornes={bornes}
                   />
+                  {/* Rien à poser un jour de repos ou déjà absent toute la journée. Le bouton reste dans
+                      la partie visible quand la frise défile en largeur. */}
+                  {peutEditer && l.fond !== "jour-repos" && l.fond !== "jour-absent" ? (
+                    <span className="cell-action-zone">
+                      <a
+                        href={`/personnel/personnes/${l.personne.id}/absence?date=${jour}${retour ? `&next=${encodeURIComponent(retour)}` : ""}`}
+                        className="cell-action"
+                        title={`Ajouter une absence à ${nomPersonne(l.personne)} ce jour`}
+                        aria-label={`Ajouter une absence à ${nomPersonne(l.personne)} le ${enteteJour(jour)}`}
+                      >
+                        <Icone nom="calendar-x" taille={12} />
+                      </a>
+                    </span>
+                  ) : null}
+                  {l.absent}
                 </td>
               </tr>
             ))}
