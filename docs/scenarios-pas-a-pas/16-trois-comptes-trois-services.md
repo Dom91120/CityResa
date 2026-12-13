@@ -232,7 +232,8 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     ✔ **Résultat attendu** : seuls restent les créneaux des dossiers de ce service. Le résumé
     « Service : Vie associative » s'affiche sous la barre.
 
-24. Ouvrez **Imprimer, exporter** et choisissez **Semaine en PDF (A4, une page par espace)**.
+24. Cliquez sur le bouton des éditions, **Semaine A4** (si un autre libellé s'affiche,
+    choisissez d'abord **Semaine A4** dans sa liste, à la flèche).
 
     ✔ **Résultat attendu** : le PDF de la semaine reprend le filtre « Service : Vie
     associative ».

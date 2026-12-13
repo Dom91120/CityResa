@@ -15,7 +15,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 **Ce que l'on voit**
 
 - Sous le titre : la période affichée, le nombre d'espaces et de créneaux réservés, et le rappel, à la ligne, « Cliquez sur une case pour réserver ».
-- La barre d'outils : **Semaine type**, **Présences**, **Imprimer, exporter**, **Bloquer un créneau** et **Nouvelle réservation**.
+- La barre d'outils : **Semaine type**, **Présences**, le bouton des éditions (**Semaine A4** au départ), **Bloquer un créneau** et **Nouvelle réservation**.
 - Les onglets **Semaine**, **Mois**, **Jour** et **Liste**, la période en cours, encadrée de deux flèches pour passer à la période précédente ou suivante, avec dans le même cadre l'icône d'agenda qui ouvre un calendrier pour aller à une date, puis l'icône du calendrier fléché pour revenir à aujourd'hui.
 - Les filtres, à droite : **Sites** et **Espaces** (deux boutons qui ouvrent des cases à cocher : vous pouvez retenir plusieurs sites et plusieurs espaces ; rien de coché = tous ; un filtre actif se teinte en vert pâle et affiche son choix), **Filtrer les créneaux** (le bouton à l'entonnoir) et **Affichage** (le bouton à la palette : couleur des créneaux et regroupement des espaces). Sur un écran assez large, vues, période et filtres tiennent sur une seule ligne.
 - La grille : chaque espace avec sa photo et son site, puis les sept jours. Chaque réservation est une étiquette avec son titre et ses horaires, bordée à gauche de la couleur de l'espace. Le samedi et le dimanche sont grisés.
@@ -199,21 +199,19 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 **Qui** — Tout agent qui a accès au planning.
 
-**Ce que l'on voit** — Le menu **Imprimer, exporter** propose :
+**Ce que l'on voit** — Un bouton en deux parties, le même que sur la semaine type. La partie gauche lance l'édition choisie en dernier et en porte l'icône et le libellé (**Semaine A4** au départ). La flèche à droite ouvre la liste des éditions : en choisir une ne génère rien, elle passe en gras dans la liste et le bouton prend son icône et son libellé. Le choix est retenu sur votre navigateur. Les éditions :
 
-- **Cette page** : l'impression du planning tel qu'il est affiché ;
-- **Semaine en PDF (A4, une page par espace)** ;
-- **Semaine en PDF (A3)** ;
-- **Période affichée en Excel** : un classeur avec une ligne par créneau ou blocage. Un blocage de plusieurs jours tient sur une ligne, avec son dernier jour dans la colonne **Jusqu'au** ; les colonnes **Début** et **Fin** restent vides pour un jour pris en entier.
-
-La dernière ligne édite les feuilles de salle de la semaine : **Feuille de salle (PDF, QR code)** quand un seul espace est affiché, **Feuilles de salle (PDF, N espaces)** quand il y en a plusieurs. Dans ce cas, un seul PDF réunit une feuille par espace affiché, dans l'ordre du planning, chacune avec son QR code ; un espace sans réservation a aussi sa feuille. Les filtres **Sites** et **Espaces** limitent le lot.
+- **Semaine A4** : la semaine en PDF, une page par espace ;
+- **Semaine A3** : la même édition sur une feuille deux fois plus grande ;
+- **Feuille de salle** ou **Feuilles de salle** : les feuilles de salle de la semaine, en PDF. La ligne est au singulier quand un seul espace est affiché, au pluriel quand il y en a plusieurs. Dans ce cas, un seul PDF réunit une feuille par espace affiché, dans l'ordre du planning, chacune avec son QR code ; un espace sans réservation a aussi sa feuille. Les filtres **Sites** et **Espaces** limitent le lot ;
+- **Export Excel** : la période affichée dans un classeur, avec une ligne par créneau ou blocage. Un blocage de plusieurs jours tient sur une ligne, avec son dernier jour dans la colonne **Jusqu'au** ; les colonnes **Début** et **Fin** restent vides pour un jour pris en entier.
 
 **Comment faire**
 
 1. Réglez les filtres de sites et d'espaces : le PDF reprend la sélection en cours, ainsi que les filtres des créneaux, rappelés sous le titre.
-2. Ouvrez **Imprimer, exporter** et choisissez le format. Le PDF s'affiche dans une page d'aperçu, d'où vous pouvez l'imprimer, le télécharger ou l'ouvrir dans un onglet.
-3. Pour un tableur, choisissez **Période affichée en Excel** : le classeur reprend la période de la vue en cours (la semaine, le mois, le jour, ou la période choisie dans la vue Liste), les sites, les espaces et les filtres des créneaux.
-4. Pour la feuille de salle, ouvrez **Imprimer, exporter** › **Feuilles de salle (PDF, N espaces)** pour imprimer d'un coup celles de tous les espaces affichés, ou filtrez d'abord sur un site ou sur un seul espace (la ligne devient alors **Feuille de salle (PDF, QR code)**). Elle est aussi disponible depuis la fiche de l'espace (**Feuille de salle (PDF, QR code)**).
+2. Cliquez sur la flèche du bouton des éditions, choisissez le format, puis cliquez sur le bouton lui-même, qui porte le même libellé. Le PDF s'affiche dans une page d'aperçu, d'où vous pouvez l'imprimer, le télécharger ou l'ouvrir dans un onglet.
+3. Pour un tableur, choisissez **Export Excel** dans la liste, puis cliquez sur le bouton : le classeur reprend la période de la vue en cours (la semaine, le mois, le jour, ou la période choisie dans la vue Liste), les sites, les espaces et les filtres des créneaux.
+4. Pour la feuille de salle, choisissez **Feuilles de salle** dans la liste, puis cliquez sur le bouton pour imprimer d'un coup celles de tous les espaces affichés, ou filtrez d'abord sur un site ou sur un seul espace (la ligne devient alors **Feuille de salle**). Elle est aussi disponible depuis la fiche de l'espace (**Feuille de salle (PDF, QR code)**).
 
 **Règles à connaître**
 

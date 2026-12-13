@@ -62,8 +62,6 @@
                 location.href = td.dataset.creer;
             });
         });
-        var imprimer = document.querySelector('[data-imprimer]');
-        if (imprimer) imprimer.addEventListener('click', function () { window.print(); });
 
         var enCours = null;
         var departX = 0;

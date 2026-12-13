@@ -69,7 +69,9 @@ document.addEventListener('change', function (e) {
 // lance le dernier choix fait dans le menu. Une entrée du menu ([data-choix-valeur], lien visé
 // dans data-choix-href) ne lance rien : elle change le choix, retenu dans le navigateur. Au
 // chargement comme au choix, le bouton principal reprend le lien et le libellé
-// ([data-choix-libelle]) de l'entrée retenue, qui est cochée dans le menu.
+// ([data-choix-libelle]) de l'entrée retenue, qui est cochée dans le menu. Le libellé est la
+// valeur, ou data-choix-texte quand l'entrée en donne un (libellé qui varie, valeur stable).
+// Avec data-choix-icone, l'icône du bouton principal devient celle de l'entrée.
 (function () {
     'use strict';
     function appliquer(groupe, valeur) {
@@ -87,7 +89,14 @@ document.addEventListener('change', function (e) {
         });
         principal.setAttribute('href', retenu.getAttribute('data-choix-href'));
         var libelle = principal.querySelector('[data-choix-libelle]');
-        if (libelle) libelle.textContent = valeur;
+        if (libelle) libelle.textContent = retenu.getAttribute('data-choix-texte') || valeur;
+        // L'icône du bouton suit celle de l'entrée retenue, quand elle en déclare une.
+        var icone = retenu.getAttribute('data-choix-icone');
+        var use = principal.querySelector('svg use');
+        if (icone && use) {
+            use.setAttribute('href', use.getAttribute('href').replace(/#.*$/, '#' + icone));
+            use.parentNode.setAttribute('class', 'lucide lucide-' + icone);
+        }
     }
     document.querySelectorAll('[data-choix-memorise]').forEach(function (groupe) {
         var valeur = null;

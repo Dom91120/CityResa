@@ -107,6 +107,59 @@ export default async function PlanningPage({
   if (fen.vue !== "semaine") qsExport.set("vue", fen.vue);
   if (fen.etendue) qsExport.set("etendue", fen.etendue);
   if (fen.au) qsExport.set("au", fen.au);
+  // Les éditions du bouton scindé : `valeur` se retient dans le navigateur, `libelle` s'affiche
+  // dans la liste et sur le bouton ; la première est celle par défaut.
+  const pdfSemaine = (format: "A4" | "A3") =>
+    lienApercu(
+      `/planning/semaine.pdf?date=${fen.date}${filtresPdfQs ? `&${filtresPdfQs}` : ""}&format=${format}`,
+      `Planning de la semaine (${format})`,
+      retour,
+    );
+  const editions: {
+    valeur: string;
+    libelle: string;
+    icone: string;
+    href: string;
+    aide?: string;
+  }[] = [
+    { valeur: "PDF A4", libelle: "Semaine A4", icone: "printer", href: pdfSemaine("A4") },
+    { valeur: "PDF A3", libelle: "Semaine A3", icone: "printer", href: pdfSemaine("A3") },
+    ...(unSeul
+      ? [
+          {
+            valeur: "Feuilles de salle",
+            libelle: "Feuille de salle",
+            icone: "qr-code",
+            href: lienApercu(
+              `/espaces/${unSeul.id}/feuille.pdf?date=${fen.date}`,
+              `Feuille de salle · ${unSeul.name}`,
+              retour,
+            ),
+            aide: "Programme de la semaine à afficher à la porte, avec QR code vers la version en ligne",
+          },
+        ]
+      : espaces.length
+        ? [
+            {
+              valeur: "Feuilles de salle",
+              libelle: "Feuilles de salle",
+              icone: "qr-code",
+              href: lienApercu(
+                `/planning/feuilles.pdf?date=${fen.date}${filtresQs ? `&${filtresQs}` : ""}${secteur ? `&secteur=${encodeURIComponent(secteur)}` : ""}`,
+                `Feuilles de salle · ${espaces.length} espaces`,
+                retour,
+              ),
+              aide: "Le programme de la semaine de chaque espace affiché, à poser à sa porte : une feuille par espace, avec son QR code",
+            },
+          ]
+        : []),
+    {
+      valeur: "Excel",
+      libelle: "Export Excel",
+      icone: "download",
+      href: `/planning/export.xlsx?${qsExport.toString()}`,
+    },
+  ];
   const secteurs = [...new Set(tous.map((e) => e.secteur))];
   const nbEvts = creneaux.length;
   const props = {
@@ -160,83 +213,46 @@ export default async function PlanningPage({
               <Icone nom="calendar-check" taille={14} /> Présences
             </a>
           ) : null}
-          <div className="dropdown d-inline-block">
+          {/* Bouton scindé, le même que sur la semaine type : à gauche l'édition choisie en
+              dernier ; à droite le choix de l'édition, qui ne génère rien (en gras dans la liste, retenu dans le
+              navigateur par dom-actions.js). */}
+          <div className="btn-group btn-scinde" data-choix-memorise="planning-edition">
+            <a
+              href={editions[0].href}
+              className="btn btn-outline-secondary btn-sm"
+              title="Générer l'édition choisie"
+              data-choix-principal
+            >
+              <Icone nom={editions[0].icone} taille={14} />{" "}
+              <span data-choix-libelle>{editions[0].libelle}</span>
+            </a>
             <button
               type="button"
-              className="btn btn-outline-secondary btn-sm"
+              className="btn btn-outline-secondary btn-sm dropdown-toggle-split"
               data-bs-toggle="dropdown"
               aria-expanded="false"
+              aria-label="Choisir l'édition"
+              title="Choisir l'édition"
             >
-              <Icone nom="printer" taille={14} /> Imprimer, exporter{" "}
               <Icone nom="chevron-down" taille={12} />
             </button>
             <ul className="dropdown-menu dropdown-menu-end">
-              <li>
-                <button type="button" className="dropdown-item" data-imprimer>
-                  <Icone nom="printer" taille={14} /> Cette page
-                </button>
-              </li>
-              <li>
-                <a
-                  className="dropdown-item"
-                  href={lienApercu(
-                    `/planning/semaine.pdf?date=${fen.date}${filtresPdfQs ? `&${filtresPdfQs}` : ""}&format=A4`,
-                    "Planning de la semaine (A4)",
-                    retour,
-                  )}
-                >
-                  <Icone nom="file-text" taille={14} /> Semaine en PDF (A4, une page par espace)
-                </a>
-              </li>
-              <li>
-                <a
-                  className="dropdown-item"
-                  href={lienApercu(
-                    `/planning/semaine.pdf?date=${fen.date}${filtresPdfQs ? `&${filtresPdfQs}` : ""}&format=A3`,
-                    "Planning de la semaine (A3)",
-                    retour,
-                  )}
-                >
-                  <Icone nom="file-text" taille={14} /> Semaine en PDF (A3)
-                </a>
-              </li>
-              <li>
-                <a className="dropdown-item" href={`/planning/export.xlsx?${qsExport.toString()}`}>
-                  <Icone nom="download" taille={14} /> Période affichée en Excel
-                </a>
-              </li>
-              {unSeul ? (
-                // Un seul espace affiché : sa feuille de salle de la semaine.
-                <li>
-                  <a
-                    className="dropdown-item"
-                    href={lienApercu(
-                      `/espaces/${unSeul.id}/feuille.pdf?date=${fen.date}`,
-                      `Feuille de salle · ${unSeul.name}`,
-                      retour,
-                    )}
-                    title="Programme de la semaine à afficher à la porte, avec QR code vers la version en ligne"
+              {editions.map((e, i) => (
+                <li key={e.valeur}>
+                  <button
+                    type="button"
+                    className={`dropdown-item${i === 0 ? " est-retenu" : ""}`}
+                    aria-current={i === 0 ? "true" : undefined}
+                    data-choix-valeur={e.valeur}
+                    data-choix-texte={e.libelle}
+                    data-choix-icone={e.icone}
+                    data-choix-href={e.href}
+                    title={e.aide}
                   >
-                    <Icone nom="qr-code" taille={14} /> Feuille de salle (PDF, QR code)
-                  </a>
+                    <Icone nom={e.icone} taille={14} /> {e.libelle}
+                  </button>
                 </li>
-              ) : espaces.length ? (
-                // Plusieurs espaces : toutes leurs feuilles dans un seul PDF, une par espace.
-                <li>
-                  <a
-                    className="dropdown-item"
-                    href={lienApercu(
-                      `/planning/feuilles.pdf?date=${fen.date}${filtresQs ? `&${filtresQs}` : ""}${secteur ? `&secteur=${encodeURIComponent(secteur)}` : ""}`,
-                      `Feuilles de salle · ${espaces.length} espaces`,
-                      retour,
-                    )}
-                    title="Le programme de la semaine de chaque espace affiché, à poser à sa porte : une feuille par espace, avec son QR code"
-                  >
-                    <Icone nom="qr-code" taille={14} /> Feuilles de salle (PDF, {espaces.length}{" "}
-                    espaces)
-                  </a>
-                </li>
-              ) : null}
+              ))}
             </ul>
           </div>
           {peutEditer ? (
