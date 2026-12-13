@@ -16,6 +16,7 @@ import {
   statutAgent,
 } from "@/lib/constantes";
 import type { Intervalle } from "@/lib/creneaux";
+import { dateCourte, heure, plageHoraire } from "@/lib/libelles";
 import {
   addParisDays,
   hm,
@@ -350,6 +351,42 @@ export function joursTouches(i: Intervalle): { premier: string; dernier: string 
     // Une fin à minuit pile appartient à la veille.
     dernier: parisParts(new Date(Math.max(i.startAt.getTime(), i.endAt.getTime() - 1))).dateKey,
   };
+}
+
+/** L'élément prend le jour affiché en entier, de minuit à minuit (heure de Paris). */
+export function couvreJour(i: Intervalle, jour: string): boolean {
+  const debut = parisMidnight(jour);
+  return i.startAt <= debut && i.endAt >= addParisDays(debut, 1);
+}
+
+/** Ce qu'un élément occupe du jour affiché : son libellé, et de quel côté il déborde. */
+export type PartDuJour = { libelle: string; avant: boolean; apres: boolean };
+
+/**
+ * La part d'un élément dans le jour affiché. Dans la journée : ses heures, ou « Toute la journée ».
+ * Sur plusieurs jours, le libellé dit jusqu'où il va : « du 09/12/2026 au 08/01/2027 » s'il prend
+ * le jour entier, sinon l'heure du jour et la date de l'autre bout. `avant` / `apres` : il a
+ * commencé avant ce jour, il se poursuit après.
+ */
+export function partDuJour(i: Intervalle, jour: string): PartDuJour {
+  const { premier, dernier } = joursTouches(i);
+  const entier = couvreJour(i, jour);
+  const avant = premier < jour;
+  const apres = dernier > jour;
+  if (!avant && !apres)
+    return {
+      libelle: entier ? "Toute la journée" : plageHoraire(i.startAt, i.endAt),
+      avant,
+      apres,
+    };
+  const du = dateCourte(parisMidnight(premier));
+  const au = dateCourte(parisMidnight(dernier));
+  const libelle = entier
+    ? `du ${du} au ${au}`
+    : avant
+      ? `depuis le ${du} · jusqu'à ${heure(i.endAt)}`
+      : `à partir de ${heure(i.startAt)} · jusqu'au ${au}`;
+  return { libelle, avant, apres };
 }
 
 /**

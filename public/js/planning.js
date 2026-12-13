@@ -56,6 +56,20 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        // La bande d'un blocage long est faite d'un morceau par jour : au survol ou au focus de
+        // l'un d'eux, toute la barre réagit (tous les morceaux du même blocage).
+        function survolBande(e, actif) {
+            var a = e.target && e.target.closest ? e.target.closest('a.bande') : null;
+            if (!a) return;
+            var href = a.getAttribute('href');
+            document.querySelectorAll('a.bande').forEach(function (b) {
+                if (b.getAttribute('href') === href) b.classList.toggle('bande--survol', actif);
+            });
+        }
+        document.addEventListener('mouseover', function (e) { survolBande(e, true); });
+        document.addEventListener('mouseout', function (e) { survolBande(e, false); });
+        document.addEventListener('focusin', function (e) { survolBande(e, true); });
+        document.addEventListener('focusout', function (e) { survolBande(e, false); });
         document.querySelectorAll('.jour-cellule[data-creer]').forEach(function (td) {
             td.addEventListener('click', function (e) {
                 if (e.target.closest('a')) return;

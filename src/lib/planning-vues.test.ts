@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { parisDateTimeToInstant } from "@/lib/paris-time";
+import { ENTRE_HEURES, parisDateTimeToInstant } from "@/lib/paris-time";
 import {
   ajouterVue,
   blocageLong,
   couleurEvt,
   couloirsBlocages,
+  couvreJour,
   deplacementDepuisDepot,
   ecrireVuesEnregistrees,
   enJourneesEntieres,
@@ -20,6 +21,7 @@ import {
   lireVuesEnregistrees,
   MAX_VUES,
   nbFiltresEvts,
+  partDuJour,
   periodeBlocage,
   qsVue,
   resumeFiltres,
@@ -485,5 +487,79 @@ describe("blocages longs", () => {
       { id: 4, startAt: le("2027-01-09", "08:00"), endAt: le("2027-01-12", "18:00") },
     ]);
     expect([c.get(1), c.get(2), c.get(3), c.get(4)]).toEqual([0, 1, 1, 0]);
+  });
+});
+
+describe("partDuJour", () => {
+  const inst = (ymd: string, h: string) => parisDateTimeToInstant(ymd, h) as Date;
+  const i = (d: string, hd: string, f: string, hf: string) => ({
+    startAt: inst(d, hd),
+    endAt: inst(f, hf),
+  });
+
+  it("dans la journée : les heures, sans débordement", () => {
+    expect(partDuJour(i("2026-12-13", "09:00", "2026-12-13", "18:00"), "2026-12-13")).toEqual({
+      libelle: `9h00${ENTRE_HEURES}18h00`,
+      avant: false,
+      apres: false,
+    });
+  });
+
+  it("une seule journée entière : « Toute la journée »", () => {
+    expect(partDuJour(i("2026-12-13", "00:00", "2026-12-14", "00:00"), "2026-12-13")).toEqual({
+      libelle: "Toute la journée",
+      avant: false,
+      apres: false,
+    });
+  });
+
+  it("plusieurs jours, jour entier pris : la période", () => {
+    const b = i("2026-12-09", "00:00", "2027-01-09", "00:00");
+    expect(partDuJour(b, "2026-12-13")).toEqual({
+      libelle: "du 09/12/2026 au 08/01/2027",
+      avant: true,
+      apres: true,
+    });
+    // Le premier et le dernier jour, pris en entier : même libellé, un seul côté déborde.
+    expect(partDuJour(b, "2026-12-09")).toMatchObject({ avant: false, apres: true });
+    expect(partDuJour(b, "2027-01-08")).toEqual({
+      libelle: "du 09/12/2026 au 08/01/2027",
+      avant: true,
+      apres: false,
+    });
+  });
+
+  it("commence ou finit dans la journée : l'heure du jour et la date de l'autre bout", () => {
+    const b = i("2026-12-13", "14:00", "2026-12-15", "12:00");
+    expect(partDuJour(b, "2026-12-13")).toEqual({
+      libelle: "à partir de 14h00 · jusqu'au 15/12/2026",
+      avant: false,
+      apres: true,
+    });
+    expect(partDuJour(b, "2026-12-15")).toEqual({
+      libelle: "depuis le 13/12/2026 · jusqu'à 12h00",
+      avant: true,
+      apres: false,
+    });
+    expect(partDuJour(b, "2026-12-14").libelle).toBe("du 13/12/2026 au 15/12/2026");
+  });
+});
+
+describe("couvreJour", () => {
+  const inst = (ymd: string, h: string) => parisDateTimeToInstant(ymd, h) as Date;
+
+  it("vrai de minuit à minuit, ou au milieu d'une période plus longue", () => {
+    const jour = { startAt: inst("2026-12-13", "00:00"), endAt: inst("2026-12-14", "00:00") };
+    expect(couvreJour(jour, "2026-12-13")).toBe(true);
+    const long = { startAt: inst("2026-12-09", "14:00"), endAt: inst("2026-12-20", "12:00") };
+    expect(couvreJour(long, "2026-12-13")).toBe(true);
+    // Le premier et le dernier jour ne sont pris qu'en partie.
+    expect(couvreJour(long, "2026-12-09")).toBe(false);
+    expect(couvreJour(long, "2026-12-20")).toBe(false);
+  });
+
+  it("faux pour quelques heures", () => {
+    const b = { startAt: inst("2026-12-13", "09:00"), endAt: inst("2026-12-13", "18:00") };
+    expect(couvreJour(b, "2026-12-13")).toBe(false);
   });
 });

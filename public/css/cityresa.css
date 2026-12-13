@@ -45,6 +45,8 @@
     /* Le gris des plannings (vignettes, repos, fermé, hachures) : un rien plus soutenu que --inset. */
     --gris-planning: color-mix(in srgb, var(--muted) 4%, var(--inset));
     --filet-planning: color-mix(in srgb, var(--muted) 8%, var(--line));
+    /* Les hachures de tous les blocages : le gris des plannings et le rouge pâle de la pastille « blocage ». */
+    --hachures-blocage: repeating-linear-gradient(45deg, var(--red-dim), var(--red-dim) 6px, var(--gris-planning) 6px, var(--gris-planning) 12px);
     --zebra: #fafafb;
     --line: #ececf1;
     --sub: #d1d5db;
@@ -95,6 +97,8 @@
     --inset: #1f2940;
     --gris-planning: color-mix(in srgb, var(--muted) 4%, var(--inset));
     --filet-planning: color-mix(in srgb, var(--muted) 8%, var(--line));
+    /* Les hachures de tous les blocages : le gris des plannings et le rouge pâle de la pastille « blocage ». */
+    --hachures-blocage: repeating-linear-gradient(45deg, var(--red-dim), var(--red-dim) 6px, var(--gris-planning) 6px, var(--gris-planning) 12px);
     --zebra: #1c2539;
     --line: #273149;
     --sub: #3a4660;
@@ -958,6 +962,9 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .planning .espace-cell .vignette { width: 36px; height: 28px; border-radius: 6px; }
 .planning .espace-cell .nom { font-size: 0.8rem; font-weight: 500; color: var(--strong); }
 .evt { display: block; border-radius: 8px; padding: 5px 7px; margin-bottom: 4px; font-size: 0.68rem; color: var(--body); background: var(--gris-planning); border-left: 3px solid var(--primary); box-shadow: var(--shadow-xs); overflow: hidden; }
+/* Un élément de plusieurs jours : bord droit, sans arrondi, du côté où il continue. */
+.evt.evt--suite-avant { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.evt.evt--suite-apres { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .evt:hover { box-shadow: var(--shadow-md); color: var(--body); }
 .evt .evt-titre { font-weight: 600; color: var(--strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 .evt .evt-heure { color: var(--muted); }
@@ -966,7 +973,7 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 /* Heures et précision à la suite, sur trois lignes au plus (vacations du planning de service). */
 .evt .evt-ligne { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; padding-block: 0.14em; margin-block: -0.14em; }
 .evt .evt-qui { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-.evt--bloque { background: repeating-linear-gradient(45deg, var(--gris-planning), var(--gris-planning) 6px, var(--line) 6px, var(--line) 8px); border-left-color: var(--faint); color: var(--muted); }
+.evt--bloque { background: var(--hachures-blocage); border-left-color: var(--faint); color: var(--muted); }
 /* Blocage : « Premier jour entier » ou « Dernier jour entier » coché, l'heure correspondante
    s'efface (elle n'est pas lue) en gardant sa place ; les deux cochés, la ligne disparaît. */
 .grille:has(input[name="journee_debut"]:checked) > .si-heure-debut,
@@ -975,12 +982,24 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 /* Blocage long (24 h et plus) : une bande continue d'une case à l'autre. Chaque case en porte un
    morceau qui déborde sur ses marges (6px) et son filet ; le texte, écrit une seule fois par
    rangée, court par-dessus les morceaux suivants. */
-.bande { display: block; position: relative; height: 18px; margin: 0 -7px 4px -6px; background: repeating-linear-gradient(45deg, var(--inset), var(--inset) 6px, var(--line) 6px, var(--line) 8px); color: var(--muted); text-decoration: none; }
+.bande { display: block; position: relative; height: 18px; margin: 0 -7px 4px -6px; background: var(--hachures-blocage); color: var(--muted); text-decoration: none; }
 .bande--vide { background: none; }
-.bande--debut { margin-left: 0; border-left: 3px solid var(--faint); border-radius: 8px 0 0 8px; }
-.bande--fin { margin-right: 0; border-radius: 0 8px 8px 0; }
-.bande--debut.bande--fin { border-radius: 8px; }
-a.bande:hover { filter: brightness(0.96); }
+/* Extrémités aux coins carrés : la bande est un fond hachuré, pas une vignette. */
+.bande--debut { margin-left: 0; border-left: 3px solid var(--faint); }
+.bande--fin { margin-right: 0; }
+/* Un jour pris en partie : la bande, texte compris, n'occupe que la part de la case qui correspond
+   aux heures (marges et largeur posées par la page) ; le texte s'y serre davantage. */
+.bande.bande--partielle > .bande-texte { left: 4px; }
+/* Toute la barre réagit : planning.js marque les morceaux du même blocage (.bande--survol). */
+/* Un voile intérieur, pas un filtre : un filtre isolerait chaque morceau et les suivants
+   recouvriraient le texte, qui court par-dessus eux depuis le premier. */
+/* La bulle d'un blocage au survol ou au focus : l'icône et le texte d'une bande, sous l'élément. */
+.a-bulle { position: relative; }
+.bulle-blocage { display: none; position: absolute; z-index: 6; top: calc(100% + 4px); left: 0; padding: 4px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--filet-planning); box-shadow: var(--shadow-sm, var(--shadow-xs)); font-size: 0.68rem; font-weight: 600; line-height: 1.3; color: var(--strong); white-space: nowrap; pointer-events: none; }
+.bulle-blocage--droite { left: auto; right: 0; }
+.bulle-blocage > .lucide { width: 10px; height: 10px; vertical-align: -1px; }
+a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle:hover > .bulle-blocage, .a-bulle:focus-visible > .bulle-blocage { display: block; }
+a.bande:hover, a.bande.bande--survol { box-shadow: inset 0 0 0 99px color-mix(in srgb, var(--strong) 6%, transparent); }
 .bande-texte { position: absolute; z-index: 1; left: 7px; top: 0; max-width: none; line-height: 18px; font-size: 0.68rem; font-weight: 600; color: var(--strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 /* Une rangée qui porte une bande aligne ses cases en haut : la bande reste à la même hauteur. */
 .planning tr.a-bandes > td { vertical-align: top; }
@@ -1454,6 +1473,30 @@ a.bande:hover { filter: brightness(0.96); }
 /* La mention (« Fermé », « Repos », « Absent · RTT ») se place en haut à gauche, comme dans une case
    de la vue Semaine ; les vignettes de la ligne descendent pour lui laisser la place. */
 .planning-frise td:has(> .frise-mention-zone):has(.frise-item) > .frise-piste { margin-top: 15px; }
+/* Planning : un blocage qui prend le jour entier hachure la ligne (les hachures de la vignette de
+   blocage) et s'écrit en mention ; les heures de fermeture ne s'y dessinent plus. */
+.planning-frise td.jour-bloque { background-image: var(--hachures-blocage); }
+/* Vues Semaine et Mois : la case d'un jour bloqué en entier est hachurée ; la bande du blocage n'y
+   garde que son texte. */
+.planning td.jour-bloque, .mois-jour.jour-bloque { background: var(--hachures-blocage); }
+/* D'une case à l'autre, les hachures doivent se suivre sans décalage : leur motif est ancré à la
+   fenêtre, pas à chaque case (dont la largeur n'est pas un multiple du pas des rayures). */
+.bande:not(.bande--vide), .planning td.jour-bloque, .mois-jour.jour-bloque { background-attachment: fixed; }
+/* Quelques heures bloquées : la case va de minuit à minuit, la part de sa largeur qui correspond à
+   ces heures est hachurée (couches de fond posées par la page). Le blocage n'y garde que son texte. */
+.jour-bloque > .bande, .fonds-bloques > .bande { background: none; }
+.evt.evt--texte { background: none; box-shadow: none; border-left: 0; padding: 2px 1px; }
+/* Vue Jour : la ligne est hachurée aux heures bloquées ; le motif et les heures s'y lisent en haut,
+   et un clic ouvre le blocage. Les réservations restent au-dessus. */
+.planning-frise .frise-bloque { position: absolute; top: 0; bottom: 0; overflow: hidden; background: var(--hachures-blocage); color: var(--muted); text-decoration: none; }
+.planning-frise .frise-bloque-texte { display: block; margin: 6px 0 0 6px; font-size: 0.66rem; line-height: 1.25; white-space: nowrap; }
+.planning-frise .frise-bloque:hover .frise-bloque-texte, .planning-frise .frise-bloque:focus-visible .frise-bloque-texte { color: var(--primary); text-decoration: underline; }
+.planning-frise .frise-bloque-texte > .lucide { vertical-align: -1px; }
+.planning-frise .frise-item { z-index: 1; }
+.planning-frise .frise-mention--lien > a { color: inherit; text-decoration: none; }
+.planning-frise .frise-mention--lien > a + a { margin-left: 12px; }
+.planning-frise .frise-mention--lien > a:hover, .planning-frise .frise-mention--lien > a:focus-visible { color: var(--primary); text-decoration: underline; }
+.planning-frise .frise-mention--lien > a > .lucide { vertical-align: -1px; }
 /* La mention d'une journée d'absence est un lien vers l'absence : elle reprend le pointeur. */
 .planning-frise .frise-mention--lien { pointer-events: auto; z-index: 1; text-decoration: none; }
 .planning-frise a.frise-mention--lien:hover, .planning-frise a.frise-mention--lien:focus-visible { color: var(--primary); text-decoration: underline; }
@@ -1461,7 +1504,7 @@ a.bande:hover { filter: brightness(0.96); }
 /* Légende de la vue Jour du planning. */
 .legende-frise { padding-left: 9.5px; }
 .legende-frise .list-inline-item:not(:last-child) { margin-right: 14px; }
-.legende-evt.evt--bloque { background: repeating-linear-gradient(45deg, var(--gris-planning), var(--gris-planning) 3px, var(--faint) 3px, var(--faint) 4px); border-left-color: var(--faint); }
+.legende-evt.evt--bloque { background: repeating-linear-gradient(45deg, var(--red-dim), var(--red-dim) 3px, var(--gris-planning) 3px, var(--gris-planning) 6px); border-left-color: var(--faint); }
 /* La coche « Valider » d’une proposition : verte, en regard du sens interdit rouge de « Écarter ». */
 .btn.btn-valider, .btn.btn-valider:hover, .btn.btn-valider:focus-visible { color: var(--emerald-text); }
 /* Présences : le constat d'un créneau sur une seule ligne (présence, heures, remarque, bouton) ; la
