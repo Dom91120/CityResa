@@ -58,7 +58,7 @@ export const ONGLETS: Onglet[] = [
   { cle: "a_traiter", label: "À traiter", statuts: ["a_traiter", "en_traitement"], compteur: true },
   { cle: "signature", label: "À signer", statuts: ["acceptee"], compteur: true },
   // Convention signée, acompte attendu : le règlement confirmera le dossier.
-  { cle: "acompte", label: "Acompte", statuts: ["signee"], compteur: true },
+  { cle: "acompte", label: "Paiement attendu", statuts: ["signee"], compteur: true },
   { cle: "confirmee", label: "Confirmées", statuts: ["confirmee"], compteur: false },
   { cle: "terminee", label: "Terminées", statuts: ["terminee"], compteur: false },
   {
