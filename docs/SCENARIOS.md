@@ -590,8 +590,9 @@ plus, ce qui fait découvrir l'administration des comptes.
 > maintenant dans le module Processus et circuits : le scénario 14 les met en place. Deux
 > limites demeurent :
 >
-> - la relecture porte sur l'**acceptation** d'une demande, pas encore sur une réponse dans le
->   fil, une facture ou un refus ;
+> - la relecture se place avant l'acceptation, le refus, une annulation, une réquisition, une
+>   retenue sur caution ou l'émission d'une facture, mais pas encore sur une réponse dans le
+>   fil ni sur la convention en tant que telle ;
 > - le compte de suivi voit **tout** le secteur Salles, sans distinguer les dossiers de la Vie
 >   associative de ceux de la Communication (écart E1).
 >
@@ -966,7 +967,7 @@ réglée en ligne confirme un dossier signé, comme en régie ; une caution ne s
 | Écart | Où on le rencontre | Constaté ? | Ce que la Ville attend |
 | --- | --- | --- | --- |
 | E1 — Vie associative et location des salles (Communication, ex-Service des fêtes) non séparées | Scénarios 1, 4, 10 | | |
-| E2 — Communication : pas de relecture, pas de suppléance datée | Scénario 10 | | |
+| E2 — Communication : relecture d'un message à l'usager et de la convention (le reste est traité) | Scénario 10 | | |
 | E3 — Élus absents des circuits de réservation | Scénarios 5, 7, 9 | | |
 | E4 — Élu de délégation, notification de l'avis attendu | Scénario 8 | | |
 | E5 — Service instructeur des subventions | Scénario 8 | | |
