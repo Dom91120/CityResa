@@ -218,10 +218,17 @@ export function Shell({
             <div className="sidebar-section-title">{GENERAL.label}</div>
             {GENERAL.entries.filter(visible).map((e) => {
               const n = e.count ? counts[e.count] : 0;
-              // Tableau de bord : une icône, sans chiffre, dès qu'une alerte rouge attend.
-              const urgentes = e.href === "/" ? (counts.alertes_urgentes ?? 0) : 0;
-              const texteUrgentes =
-                urgentes > 1 ? `${urgentes} alertes urgentes` : "1 alerte urgente";
+              // Tableau de bord : une icône, sans chiffre, dès qu'une alerte rouge attend. Paiements :
+              // la même, pour un paiement en ligne à rapprocher ou resté sans réponse.
+              const enLigne = e.href === "/paiements" ? (counts.paiements_en_ligne ?? 0) : 0;
+              const urgentes = e.href === "/" ? (counts.alertes_urgentes ?? 0) : enLigne;
+              const texteUrgentes = enLigne
+                ? enLigne > 1
+                  ? `${enLigne} paiements en ligne à vérifier`
+                  : "1 paiement en ligne à vérifier"
+                : urgentes > 1
+                  ? `${urgentes} alertes urgentes`
+                  : "1 alerte urgente";
               return (
                 <a
                   key={e.href}

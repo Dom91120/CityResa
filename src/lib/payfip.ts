@@ -368,6 +368,16 @@ export function relisible(status: string, createdAt: Date, now = new Date()): bo
 }
 
 /**
+ * Une tentative réclame-t-elle l'attention d'un agent ? Une somme reçue qui n'a pas pu être
+ * imputée, ou une tentative restée un jour entier sans réponse de PayFiP (ni résultat, ni purge),
+ * tant qu'elle se relit encore : la régie a peut-être encaissé ce que l'application ignore.
+ */
+export function aSurveiller(t: { status: string; createdAt: Date }, now = new Date()): boolean {
+  if (t.status === "a_rapprocher") return true;
+  return t.status === "expire" && relisible(t.status, t.createdAt, now);
+}
+
+/**
  * La tâche planifiée doit-elle relire cette tentative ? Pas dans les trois premières minutes
  * (l'usager est en train de payer), puis au plus toutes les trente minutes, toutes les heures
  * une fois expirée : PayFiP demande des relances espacées et pas de lecture par lot.

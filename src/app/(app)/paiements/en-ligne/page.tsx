@@ -4,7 +4,13 @@ import { Icone } from "@/components/icones";
 import { PaginationBar, SegTabs, urlAvec, Vide } from "@/components/liste";
 import { Chip } from "@/components/macros";
 import { dateCourte, heure, montant } from "@/lib/libelles";
-import { lireModePayfip, MODES_PAYFIP, PAIEMENT_EN_LIGNE_STATUS, relisible } from "@/lib/payfip";
+import {
+  aSurveiller,
+  lireModePayfip,
+  MODES_PAYFIP,
+  PAIEMENT_EN_LIGNE_STATUS,
+  relisible,
+} from "@/lib/payfip";
 import { prisma } from "@/server/db";
 import { enabledIn, payfipDisponibleIn } from "@/server/features";
 import { contexteModule } from "@/server/module";
@@ -14,6 +20,7 @@ export const metadata = { title: "Paiements en ligne - CityRésa" };
 
 const ONGLETS: [string, string][] = [
   ["a_rapprocher", "À rapprocher"],
+  ["surveiller", "Sans réponse"],
   ["cree", "En cours"],
   ["paye", "Payés"],
   ["echec", "Sans suite"],
@@ -49,7 +56,13 @@ export default async function PaiementsEnLignePage({
   if (!enabledIn(cfg, "payfip") && !toutes.length) notFound();
   const dans = (cle: string) =>
     toutes.filter((t) =>
-      cle === "" ? true : cle === "echec" ? SANS_SUITE.includes(t.status) : t.status === cle,
+      cle === ""
+        ? true
+        : cle === "echec"
+          ? SANS_SUITE.includes(t.status)
+          : cle === "surveiller"
+            ? t.status === "expire" && aSurveiller(t)
+            : t.status === cle,
     );
   const filtrees = dans(statut);
   const perPage = await resolvePerPage(params, page.user, "paiements.enligne");
@@ -87,7 +100,12 @@ export default async function PaiementsEnLignePage({
             label,
             count: dans(cle).length,
             active: statut === cle,
-            teinte: cle === "a_rapprocher" ? "rose" : cle === "cree" ? undefined : "muted",
+            teinte:
+              cle === "a_rapprocher" || cle === "surveiller"
+                ? "rose"
+                : cle === "cree"
+                  ? undefined
+                  : "muted",
           }))}
         />
       </div>
@@ -99,6 +117,18 @@ export default async function PaiementsEnLignePage({
             <strong>Somme reçue par la régie, non imputée.</strong> La facture n'attendait plus ce
             règlement (soldée ou annulée entre-temps) ou le montant ne correspond pas. Remboursez
             l'usager ou imputez la somme à la main, puis marquez le paiement rapproché.
+          </div>
+        </div>
+      ) : null}
+
+      {statut === "surveiller" && rows.length ? (
+        <div className="astuce mb-3">
+          <Icone nom="info" taille={16} />
+          <div>
+            <strong>Aucune réponse de PayFiP en vingt-quatre heures.</strong> Ni résultat, ni
+            abandon constaté : vérifiez auprès de la régie si la somme a été reçue. La tentative est
+            encore relue pendant sept jours (bouton <strong>Vérifier</strong>) ; passé ce délai elle
+            quitte cet onglet et reste dans <strong>Sans suite</strong>.
           </div>
         </div>
       ) : null}

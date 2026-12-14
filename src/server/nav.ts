@@ -1,8 +1,10 @@
 /**
  * Compteurs de la barre latérale : demandes à traiter, conversations à répondre, usagers à
- * valider, factures à payer, subventions à instruire, notifications non lues. Calculés
+ * valider, factures à payer, paiements en ligne à vérifier, subventions à instruire,
+ * notifications non lues. Calculés
  * au plus une fois par minute (cache process), puis filtrés selon les droits.
  */
+import { PAYFIP_RELECTURE_MS } from "@/lib/payfip";
 import { serviceReference } from "@/lib/services";
 import { prisma } from "@/server/db";
 import { enabledIn } from "@/server/features";
@@ -17,15 +19,38 @@ partage.__cityresaNav ??= { cache: null };
 const memo = partage.__cityresaNav;
 
 async function calculer(): Promise<Record<string, number>> {
-  const [a_traiter, messages, usagers_a_valider, factures_a_payer, subventions_a_traiter] =
-    await Promise.all([
-      prisma.reservation.count({ where: { status: { in: ["a_traiter", "en_traitement"] } } }),
-      compterARepondre(),
-      prisma.organisation.count({ where: { validatedAt: null, isActive: true } }),
-      prisma.facture.count({ where: { status: "a_payer" } }),
-      prisma.subvention.count({ where: { status: { in: ["deposee", "instruction", "avis"] } } }),
-    ]);
-  return { a_traiter, messages, usagers_a_valider, factures_a_payer, subventions_a_traiter };
+  const [
+    a_traiter,
+    messages,
+    usagers_a_valider,
+    factures_a_payer,
+    subventions_a_traiter,
+    paiements_en_ligne,
+  ] = await Promise.all([
+    prisma.reservation.count({ where: { status: { in: ["a_traiter", "en_traitement"] } } }),
+    compterARepondre(),
+    prisma.organisation.count({ where: { validatedAt: null, isActive: true } }),
+    prisma.facture.count({ where: { status: "a_payer" } }),
+    prisma.subvention.count({ where: { status: { in: ["deposee", "instruction", "avis"] } } }),
+    // Paiements en ligne qui réclament un agent (`aSurveiller`) : somme à rapprocher, ou
+    // tentative expirée encore relue.
+    prisma.paiementEnLigne.count({
+      where: {
+        OR: [
+          { status: "a_rapprocher" },
+          { status: "expire", createdAt: { gt: new Date(Date.now() - PAYFIP_RELECTURE_MS) } },
+        ],
+      },
+    }),
+  ]);
+  return {
+    a_traiter,
+    messages,
+    usagers_a_valider,
+    factures_a_payer,
+    subventions_a_traiter,
+    paiements_en_ligne,
+  };
 }
 
 /** La clause qui limite une requête de réservations à la file de travail d'un agent. */
@@ -108,7 +133,10 @@ export async function navCounts(user: CurrentUser): Promise<Record<string, numbe
     counts.usagers_a_valider = user.fileDeTravail
       ? await usagersAValider(user).catch(() => c.usagers_a_valider)
       : c.usagers_a_valider;
-  if (user.canView("paiements")) counts.factures_a_payer = c.factures_a_payer;
+  if (user.canView("paiements")) {
+    counts.factures_a_payer = c.factures_a_payer;
+    counts.paiements_en_ligne = c.paiements_en_ligne;
+  }
   if (user.canView("subventions"))
     counts.subventions_a_traiter = user.fileDeTravail
       ? await prisma.subvention

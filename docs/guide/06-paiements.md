@@ -200,7 +200,9 @@ Ce qui se passe alors :
 
 - Sur le portail, un bouton **Payer en ligne** sur chaque facture « À payer » (acompte, solde, totalité, complément, frais d'annulation). Une caution n'en porte pas : elle se règle en régie.
 - Sur la fiche d'une facture, le règlement reçu apparaît dans **Paiements** avec le mode **En ligne (PayFiP)** et le numéro d'autorisation, sans agent dans « Saisi par ». La rubrique **Paiements en ligne** liste les tentatives de l'usager.
-- Sur la page Paiements, le bouton **Paiements en ligne** ouvre le journal. Ses onglets : **À rapprocher**, **En cours**, **Payés**, **Sans suite** (abandonnés, refusés, expirés), **Tous**.
+- Sur la page Paiements, le bouton **Paiements en ligne** ouvre le journal. Ses onglets : **À rapprocher**, **Sans réponse**, **En cours**, **Payés**, **Sans suite** (abandonnés, refusés, expirés), **Tous**. Le bouton passe au rouge et annonce le nombre de paiements « à rapprocher » ou « sans réponse » dès qu'il y en a.
+- **Sans réponse** : les paiements pour lesquels PayFiP n'a rendu ni résultat ni abandon en vingt-quatre heures. Vérifiez auprès de la régie si la somme a été reçue. Le paiement y reste sept jours, le temps qu'il est encore relu ; passé ce délai il ne figure plus que dans **Sans suite**.
+- **Qui est prévenu** : quand un paiement entre dans **À rapprocher** ou dans **Sans réponse**, les agents qui ont le droit de modifier les paiements et les administrateurs reçoivent une notification (cloche) et un courriel (modèle « Paiement en ligne à vérifier », pour ceux qui acceptent les courriels). Tant qu'il en reste un, l'entrée **Paiements** du menu porte un triangle d'alerte, dont l'infobulle donne le nombre.
 
 **Comment ça se passe**
 

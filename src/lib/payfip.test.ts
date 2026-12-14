@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   adressePayfipValide,
+  aSurveiller,
   baliseXml,
   ecartDetail,
   enCentimes,
@@ -262,6 +263,25 @@ describe("payfip : issue d'une tentative", () => {
     expect(finDuVerrou(new Date("2026-12-09T11:50:00Z")).toISOString()).toBe(
       "2026-12-09T12:05:00.000Z",
     );
+  });
+
+  it("à surveiller : une somme à rapprocher, ou sept jours une tentative expirée", () => {
+    const now = new Date("2026-12-09T12:00:00Z");
+    expect(
+      aSurveiller({ status: "a_rapprocher", createdAt: new Date("2026-01-01T00:00:00Z") }, now),
+    ).toBe(true);
+    expect(
+      aSurveiller({ status: "expire", createdAt: new Date("2026-12-07T12:00:00Z") }, now),
+    ).toBe(true);
+    expect(
+      aSurveiller({ status: "expire", createdAt: new Date("2026-12-01T12:00:00Z") }, now),
+    ).toBe(false);
+    expect(aSurveiller({ status: "cree", createdAt: new Date("2026-12-09T08:00:00Z") }, now)).toBe(
+      false,
+    );
+    expect(
+      aSurveiller({ status: "abandonne", createdAt: new Date("2026-12-09T08:00:00Z") }, now),
+    ).toBe(false);
   });
 
   it("la tâche ne relit pas une tentative plus souvent que PayFiP ne le permet", () => {

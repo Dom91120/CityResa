@@ -12,11 +12,13 @@
  * - Mode « simulateur » : aucun appel réseau, un écran du portail tient lieu de page PayFiP.
  */
 import { randomUUID } from "node:crypto";
+import { lireNiveaux, niveauEffectif } from "@/lib/droits";
 import { encaissable } from "@/lib/factures";
 import { montant } from "@/lib/libelles";
 import { hm, parisParts, todayParisISO } from "@/lib/paris-time";
 import {
   adressePayfipValide,
+  aSurveiller,
   type DetailPaiement,
   ecartDetail,
   enCentimes,
@@ -52,8 +54,9 @@ import { UserFacingError } from "@/server/errors";
 import { enregistrerPaiement } from "@/server/factures";
 import { payfipDisponibleIn } from "@/server/features";
 import { journal } from "@/server/log";
+import { envoyerDepuisModele } from "@/server/mailer";
 import { invalidateNavCounts } from "@/server/nav";
-import { notifierAgents } from "@/server/notifications";
+import { notifier } from "@/server/notifications";
 
 /** Le nom porté par les règlements et l'historique quand PayFiP encaisse. */
 export const ACTEUR_PAYFIP = "PayFiP (paiement en ligne)";
@@ -372,11 +375,23 @@ export async function verifierTentative(idOp: string): Promise<Tentative | null>
     return chargerTentative(idOp);
   };
   // Sans résultat : la tentative reste à relire, « expirée » passé le délai.
-  const attendre = (erreur?: string) =>
-    clore({
-      status: expiree(t.createdAt, now) ? "expire" : t.status,
+  const attendre = async (erreur?: string) => {
+    const expire = expiree(t.createdAt, now);
+    const apres = await clore({
+      status: expire ? "expire" : t.status,
       ...(erreur === undefined ? {} : { erreur: erreur.slice(0, 300) }),
     });
+    // Un jour entier sans résultat ni purge : ce n'est plus un abandon ordinaire. Les agents sont
+    // prévenus une fois, au passage à « expirée » ; la tentative se relit encore sept jours.
+    if (expire && t.status === "cree" && apres?.status === "expire")
+      await alerterAgentsDesPaiements(
+        t,
+        `Paiement en ligne sans réponse · ${t.facture.numero}`,
+        `${montant(t.montant)} : PayFiP n'a rendu aucun résultat en 24 heures. Vérifiez auprès de la régie si la somme a été reçue.`,
+        "/paiements/en-ligne?statut=surveiller",
+      );
+    return apres;
+  };
 
   let lecture: Lecture;
   if (t.simulateur) {
@@ -455,13 +470,11 @@ export async function verifierTentative(idOp: string): Promise<Tentative | null>
       where: { id: t.id },
       data: { status: "a_rapprocher", erreur: motif.slice(0, 300) },
     });
-    await notifierAgents(
-      t.facture.reservation?.espaceId ?? null,
-      "paiement",
+    await alerterAgentsDesPaiements(
+      t,
       `Paiement en ligne à rapprocher · ${t.facture.numero}`,
       `${montant(t.montant)} reçus par PayFiP : ${motif}.`,
       "/paiements/en-ligne?statut=a_rapprocher",
-      t.facture.reservation?.serviceId ?? null,
     );
   }
   await auditRecord(
@@ -501,6 +514,69 @@ export async function marquerRapproche(id: number, acteur: string): Promise<void
     acteur,
   );
   invalidateNavCounts();
+}
+
+/**
+ * Les agents à prévenir d'un paiement en ligne qui réclame quelqu'un : ceux qui gèrent les
+ * paiements (droit de modification, par leur rôle ou par dérogation) et les administrateurs.
+ * C'est l'affaire de la régie, pas du gestionnaire de l'espace réservé.
+ */
+async function agentsDesPaiements(): Promise<{ id: string; email: string; notifEmail: boolean }[]> {
+  const roles = new Map(
+    (await prisma.role.findMany({ where: { isUsager: false } })).map((r) => [r.name, r]),
+  );
+  const agents = await prisma.user.findMany({
+    where: { kind: "agent", isActive: true },
+    select: { id: true, email: true, role: true, permissions: true, notifEmail: true },
+  });
+  return agents.filter((a) => {
+    const role = roles.get(a.role);
+    if (!role) return false;
+    return (
+      role.isAdmin ||
+      niveauEffectif(lireNiveaux(role.permissions), lireNiveaux(a.permissions), "paiements") >= 2
+    );
+  });
+}
+
+/** Cloche pour chacun, courriel à ceux qui les acceptent. Une alerte en erreur ne bloque rien. */
+async function alerterAgentsDesPaiements(
+  t: { montant: number; facture: { numero: string } },
+  titre: string,
+  detail: string,
+  lien: string,
+): Promise<void> {
+  try {
+    const agents = await agentsDesPaiements();
+    await Promise.all(agents.map((a) => notifier(a.id, "paiement", titre, detail, lien)));
+    const adresses = agents.filter((a) => a.notifEmail).map((a) => a.email);
+    if (adresses.length) {
+      const cfg = await getSettings();
+      await envoyerDepuisModele("paiement_en_ligne_alerte", adresses, {
+        titre,
+        detail,
+        facture: t.facture.numero,
+        montant: montant(t.montant),
+        lien: `${cfg.APP_BASE_URL}${lien}`,
+      });
+    }
+    invalidateNavCounts();
+  } catch (e) {
+    journal.erreur("payfip", "alerte aux agents en erreur", { erreur: e });
+  }
+}
+
+/** Combien de tentatives réclament un agent (somme à rapprocher, tentative sans réponse). */
+export async function compterASurveiller(): Promise<{ aRapprocher: number; sansReponse: number }> {
+  const now = new Date();
+  const [aRapprocher, expirees] = await Promise.all([
+    prisma.paiementEnLigne.count({ where: { status: "a_rapprocher" } }),
+    prisma.paiementEnLigne.findMany({
+      where: { status: "expire", createdAt: { gt: new Date(now.getTime() - PAYFIP_RELECTURE_MS) } },
+      select: { status: true, createdAt: true },
+    }),
+  ]);
+  return { aRapprocher, sansReponse: expirees.filter((t) => aSurveiller(t, now)).length };
 }
 
 /**

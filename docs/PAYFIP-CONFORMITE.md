@@ -45,6 +45,7 @@ reste donc à confirmer par un paiement de test avec le numéro client de la ré
 | 9 | La facture PDF renvoyait à « votre espace usager » sans adresse | § 3.3 : l'adresse du service figure sur la facture | Les modalités de règlement donnent l'adresse du portail |
 | 10 | La balise `idOp` n'était lue que sous cette casse | annexe 4 écrit `idop`, voir § 4 | `lireIdOp` lit les deux |
 | 11 | Le guide de déploiement ne disait rien de PayFiP | § 2 | `docs/DEPLOY.md` § 9 : adresses à autoriser, certificat, nom de domaine, essais |
+| 12 | Rien ne prévenait d'une tentative restée bloquée | Checklist de recette, point 14 (pas une exigence du guide) | Ajouté le 16 décembre 2026 (`aSurveiller`, `compterASurveiller`) : au passage à « Expirée » (24 h sans résultat ni purge), les agents qui gèrent les paiements (droit de modification) et les administrateurs reçoivent la cloche et un courriel (modèle `paiement_en_ligne_alerte`), comme désormais pour une somme « à rapprocher », qui n'allait jusque-là qu'à la cloche des gestionnaires de l'espace ; l'entrée **Paiements** du menu porte un triangle d'alerte ; le bouton **Paiements en ligne** de la page Paiements passe au rouge et compte les paiements « à rapprocher » et « sans réponse » ; le journal a un onglet **Sans réponse**, tenu sept jours |
 
 ## 3. Non corrigé, choix à confirmer
 
@@ -61,7 +62,8 @@ reste donc à confirmer par un paiement de test avec le numéro client de la ré
 | Information de l'usager sur ses droits auprès du comptable public | Demandée par le guide (§ 2, note 1). La page « Données personnelles » du portail ne cite pas PayFiP ; à compléter avec le texte de la convention |
 | Conservation un an des tickets et des fichiers de remise | Relève de la régie, pas de l'application |
 | Rejet d'un prélèvement après coup | PayFiP rend « V » (payé) dès le mandat validé, mais la banque peut rejeter le prélèvement plusieurs jours plus tard. La facture est alors « Payée » à tort et rien ne le signale : l'agent doit annuler le règlement à la main, sur information de la régie. À traiter si le prélèvement est ouvert dans la convention PayFiP (point relevé le 15 décembre 2026) |
-| Pas d'alerte sur les tentatives restées bloquées | Une tentative « En cours » depuis des heures, « Expirée » ou « À rapprocher » ne se voit que si un agent ouvre le journal des paiements en ligne (onglets **En cours**, **À rapprocher**). Rien ne prévient la régie : ni courriel, ni compteur sur le tableau de bord. À ajouter avant la production (point 14 de la recette, § 6) |
+| Une tentative « En cours » depuis quelques heures n'alerte pas | Volontaire : c'est le cas ordinaire d'un abandon, que PayFiP purge la nuit suivante. L'alerte ne part qu'au bout de 24 heures sans résultat ni purge |
+| Le courriel d'alerte n'a pas de relance | Un seul envoi, à l'événement. Ensuite seuls le triangle du menu et le bouton rouge rappellent le paiement, sept jours pour un « sans réponse », jusqu'au rapprochement pour un « à rapprocher » |
 | Journal des échanges incomplet | Chaque tentative garde l'identifiant d'opération, la référence, le montant, les dates de création et de dernière relecture, le résultat, l'autorisation et la dernière erreur. Ne sont pas gardées : la réponse complète de PayFiP et l'heure de réception de la notification. PayFiP garde les résultats consultables un an par identifiant d'opération ; à compléter si un litige montre que cela ne suffit pas |
 
 ## 4. Non vérifié
@@ -73,7 +75,7 @@ reste donc à confirmer par un paiement de test avec le numéro client de la ré
 | Forme réelle des fautes SOAP (codes T, M, P…) | Lue d'après les exemples du guide, jamais reçue de PayFiP |
 | Retour de l'usager envoyé en POST depuis PayFiP | La route l'accepte, et ne demande pas de session ; non éprouvé avec le vrai service |
 | Paiement d'activation (X) et paiement par prélèvement | Jamais joués |
-| Les écrans modifiés le 14 décembre 2026 | Non vus à l'écran : la mention « Paiement en ligne en cours de validation » et le bouton grisé du portail (verrou), le bandeau d'adresse refusée dans Paramètres, l'adresse sur le PDF de la facture. Les règles qui les commandent sont couvertes par les tests de `src/lib/payfip.test.ts` |
+| Les écrans modifiés le 14 décembre 2026 | Non vus à l'écran : la mention « Paiement en ligne en cours de validation » et le bouton grisé du portail (verrou), l'onglet **Sans réponse** le bouton rouge de la page Paiements, le triangle du menu et le courriel d'alerte (aucun n'a été déclenché ni reçu), le bandeau d'adresse refusée dans Paramètres, l'adresse sur le PDF de la facture. Les règles qui les commandent sont couvertes par les tests de `src/lib/payfip.test.ts` |
 | Comportement de la tâche sur de vraies tentatives | `relectureDue` est testée ; la tâche elle-même n'a tourné que sur une base sans tentative ouverte |
 | Délai de réponse à la notification | La route relit le résultat auprès de PayFiP avant de répondre 200 : jusqu'à 20 secondes si PayFiP tarde (délai maximal de l'appel SOAP). Le guide ne dit pas combien de temps PayFiP attend la réponse ni s'il renvoie la notification. À observer au premier essai réel ; si c'est trop long, répondre d'abord et relire ensuite |
 | Pratique de la régie sur les titres de recette | Inconnue : émet-elle des titres sur les factures impayées, et au bout de quel délai ? La réponse dit si le point ouvert du § 3 est à traiter |
@@ -117,7 +119,7 @@ ligne n'a encore été jouée avec le vrai service : cocher et dater ici au fur 
 | 11 | Abandon sur la page PayFiP : le verrou se lève aussitôt. Navigateur fermé sans payer : il se lève au bout de 15 minutes, puis la tentative passe « Abandonnée » après la purge de nuit (P1) | Testé pour les règles ; P1 jamais reçu | Non |
 | 12 | Deux onglets : le second paiement est refusé pendant le verrou. Retour et notification simultanés : un seul règlement | Verrou côté serveur, imputation unique | Non |
 | 13 | Notification bloquée exprès : le retour du navigateur, sinon la tâche planifiée (3 min, puis toutes les 30 min), récupère le résultat | `relectureDue` testée | Non |
-| 14 | Journal : chaque tentative avec ses dates, son résultat et sa dernière erreur ; alerte sur les tentatives bloquées | Journal partiel et pas d'alerte (§ 3) | Non |
+| 14 | Journal : chaque tentative avec ses dates, son résultat et sa dernière erreur ; alerte sur les tentatives bloquées | Journal partiel (§ 3) ; alerte par cloche, courriel, triangle du menu, bouton rouge et onglet **Sans réponse**, jamais déclenchée | Non |
 
 Avant la bascule :
 

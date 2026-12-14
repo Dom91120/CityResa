@@ -388,6 +388,13 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     aide: "Module Processus : envoyé une fois, en plus de la cloche, aux personnes qui n'ont pas encore répondu quand l'échéance indicative d'une étape est dépassée.",
   },
   {
+    key: "paiement_en_ligne_alerte",
+    label: "Paiement en ligne à vérifier (agents)",
+    subject: "Paiement en ligne à vérifier · facture {{facture}}",
+    body: '<p>Bonjour,</p><p><strong>{{titre}}</strong></p><p>Facture <strong>{{facture}}</strong> · {{montant}}<br>{{detail}}</p><p><a href="{{lien}}">Ouvrir le journal des paiements en ligne</a></p>',
+    aide: "Paiement en ligne PayFiP : envoyé, en plus de la cloche, aux agents qui gèrent les paiements quand une somme reçue n'a pas pu être imputée (à rapprocher) ou quand un paiement reste vingt-quatre heures sans réponse de PayFiP.",
+  },
+  {
     key: "digest_agents",
     label: "Récapitulatif quotidien (agents)",
     subject: "CityRésa · {{date}} : {{nb_a_traiter}} demande(s) à traiter",
