@@ -10,6 +10,9 @@ reste donc à confirmer par un paiement de test avec le numéro client de la ré
 
 À tenir à jour à chaque évolution du paiement en ligne et après chaque essai sur PayFiP.
 
+Les questions que seuls la régie ou la DGFiP peuvent trancher sont rédigées, prêtes à envoyer, dans
+`docs/PAYFIP-COURRIELS.md` ; leurs réponses se reportent ici.
+
 ## 1. Conforme dès l'origine
 
 | Point du guide | Référence | Intégration |
