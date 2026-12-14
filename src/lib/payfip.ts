@@ -342,10 +342,16 @@ export const PAYFIP_RELECTURE_MS = 7 * 24 * 3_600_000;
 
 /**
  * Un paiement est-il peut-être en cours sur PayFiP ? Une tentative sans résultat, tant que sa
- * page de paiement peut encore être ouverte : l'écran le signale à l'usager avant qu'il repaie.
+ * page de paiement peut encore être ouverte. Pendant ce quart d'heure la facture est verrouillée :
+ * aucun autre paiement en ligne ne s'ouvre, pour ne pas la faire payer deux fois.
  */
 export function paiementEnCours(t: { status: string; createdAt: Date }, now = new Date()): boolean {
   return t.status === "cree" && now.getTime() - t.createdAt.getTime() < PAYFIP_VALIDITE_IDOP_MS;
+}
+
+/** L'instant où le verrou d'une tentative sans résultat se lève. */
+export function finDuVerrou(createdAt: Date): Date {
+  return new Date(createdAt.getTime() + PAYFIP_VALIDITE_IDOP_MS);
 }
 
 export function expiree(createdAt: Date, now = new Date()): boolean {

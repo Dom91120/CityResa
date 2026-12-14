@@ -11,6 +11,7 @@ import { DOCUMENTS_OFFICIELS, FACTURE_TYPES, RESERVATION_SOURCES } from "@/lib/c
 import { decrireRecurrence, lireRecurrence } from "@/lib/creneaux";
 import { dateCourte, dateHeure, espaceEtSite, montant, plage, pluriel } from "@/lib/libelles";
 import { decrireOption, estOption } from "@/lib/options";
+import { hm, parisParts } from "@/lib/paris-time";
 import { payableEnLigne } from "@/lib/payfip";
 import { resteDe } from "@/modules/paiements/server";
 import {
@@ -28,7 +29,7 @@ import { forParent } from "@/server/documents";
 import { payfipDisponibleIn } from "@/server/features";
 import { idDeRoute } from "@/server/guards";
 import { contexteUsager } from "@/server/page";
-import { facturesEnCoursDePaiement } from "@/server/payfip";
+import { verrousDePaiement } from "@/server/payfip";
 import { deviser } from "@/server/reservations";
 
 export const metadata = { title: "Ma réservation - CityRésa" };
@@ -61,10 +62,10 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
   const aPayerEnLigne = (f: (typeof r.factures)[number]) =>
     enLigne && payableEnLigne(f, resteDe(f));
   const unePayable = r.factures.some(aPayerEnLigne);
-  // Un paiement ouvert il y a peu attend peut-être sa validation : l'usager en est prévenu.
-  const enCoursEnLigne = unePayable
-    ? await facturesEnCoursDePaiement(r.factures.filter(aPayerEnLigne).map((f) => f.id))
-    : new Set<number>();
+  // Un paiement ouvert il y a moins d'un quart d'heure, sans résultat : la facture est verrouillée.
+  const verrous = unePayable
+    ? await verrousDePaiement(r.factures.filter(aPayerEnLigne).map((f) => f.id))
+    : new Map<number, Date>();
   // Un avenant ne se signe que sur un dossier vivant : annulé, refusé ou clos, il n'attend plus rien.
   const avenantASigner =
     features.signature && ["signee", "confirmee"].includes(r.status)
@@ -418,15 +419,26 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                         <td className="text-end">{montant(f.montantTtc)}</td>
                         <td>
                           <StatutFacture status={f.status} />
-                          {enCoursEnLigne.has(f.id) ? (
+                          {verrous.has(f.id) ? (
                             <small className="d-block text-muted">
-                              Paiement en ligne en cours de validation
+                              Paiement en ligne en cours de validation : nouveau paiement possible à{" "}
+                              {hm(parisParts(verrous.get(f.id) ?? new Date()).min)} s'il n'aboutit
+                              pas
                             </small>
                           ) : null}
                         </td>
                         <td>{f.dueAt ? dateCourte(f.dueAt) : "—"}</td>
                         <td className="text-end text-nowrap">
-                          {aPayerEnLigne(f) ? (
+                          {verrous.has(f.id) ? (
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-primary me-1"
+                              disabled
+                              title={`Un paiement en ligne est en cours pour cette facture. S'il n'aboutit pas, vous pourrez en ouvrir un autre à partir de ${hm(parisParts(verrous.get(f.id) ?? new Date()).min)}`}
+                            >
+                              <Icone nom="credit-card" taille={13} /> Payer en ligne
+                            </button>
+                          ) : aPayerEnLigne(f) ? (
                             <form
                               method="POST"
                               action={`${ici}/factures/${f.id}/payer`}
@@ -437,11 +449,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                               <button
                                 type="submit"
                                 className="btn btn-sm btn-primary"
-                                title={
-                                  enCoursEnLigne.has(f.id)
-                                    ? "Un paiement en ligne ouvert il y a moins d'un quart d'heure attend peut-être sa validation : ne payez à nouveau que si vous l'avez abandonné"
-                                    : `Régler ${montant(resteDe(f))} par carte sur PayFiP, le site de paiement de la DGFiP`
-                                }
+                                title={`Régler ${montant(resteDe(f))} par carte sur PayFiP, le site de paiement de la DGFiP`}
                               >
                                 <Icone nom="credit-card" taille={13} /> Payer en ligne
                               </button>

@@ -36,12 +36,12 @@ reste donc à confirmer par un paiement de test avec le numéro client de la ré
 | --- | --- | --- | --- |
 | 1 | La tâche planifiée relisait chaque tentative ouverte toutes les 10 minutes pendant 24 h, puis toutes les heures pendant 7 jours | § 3.5.2.6 : relances espacées de 30 min au moins, appels unitaires, pas de lecture par lot | `relectureDue` : première relecture après 3 min, puis 30 min au moins entre deux lectures d'une même tentative, 1 h une fois expirée. La tâche tourne toujours toutes les 10 min mais ne relit que ce qui est dû |
 | 2 | Le code P1 (opération inconnue) était pris pour une erreur passagère : la tentative était relue 7 jours | annexe 4, § 2.2.2 : après la purge de nuit, P1 est définitif | `operationPurgee` : P1 sur une opération de plus de 2 h clôt la tentative, « Abandonnée ». P1 sur une opération plus jeune reste une anomalie : on attend |
-| 3 | Un identifiant d'opération resservait si l'usager recliquait dans les 10 minutes | annexe 4, § 1.4 : une seule redirection par `idop` | Chaque clic ouvre une nouvelle opération, après relecture des précédentes de la facture |
+| 3 | Un identifiant d'opération resservait si l'usager recliquait dans les 10 minutes | annexe 4, § 1.4 : une seule redirection par `idop` | Chaque paiement ouvre une nouvelle opération, après relecture des précédentes de la facture ; aucune ne s'ouvre pendant le verrou (correction 8) |
 | 4 | En test et en activation, le reste dû partait tel quel, centimes compris | § 3.5.2.1 et 3.5.3.1 : centimes nuls | `montantDEssaiAccepte` : la facture est refusée avant l'appel, avec un message qui le dit |
 | 5 | L'exercice transmis était l'année de la facture, quelle qu'elle soit | annexe 8 : année N ou N-1 | `exerDe` : une facture plus ancienne part sur l'exercice précédent |
 | 6 | L'objet pouvait faire 100 caractères | § 3.5.2.1 : moins de 100 | `objetDe` coupe à 99 |
 | 7 | Rien ne signalait une adresse de site que PayFiP refuse | annexe 8 : http(s), sans port, moins de 250 caractères | `adressePayfipValide` : le paiement en ligne n'est pas proposé, Paramètres dit pourquoi, et `demarrerPaiement` refuse en dernier recours |
-| 8 | Le bouton « Payer en ligne » ne disait rien d'un paiement peut-être en cours | annexe 2 : « paiement en cours de validation » | Mention sous le statut de la facture tant que la page de paiement peut encore s'ouvrir (15 min). Le bouton reste, voir § 3 |
+| 8 | Le bouton « Payer en ligne » ne disait rien d'un paiement peut-être en cours | annexe 2 : « paiement en cours de validation » | Verrou de 15 minutes (ajouté le 15 décembre 2026, `paiementEnCours`, `finDuVerrou`, `verrousDePaiement`) : tant qu'une tentative de moins d'un quart d'heure est sans résultat, le bouton est grisé, la mention donne l'heure de réouverture, et `demarrerPaiement` refuse. Un abandon ou un refus rendu par PayFiP lève le verrou aussitôt |
 | 9 | La facture PDF renvoyait à « votre espace usager » sans adresse | § 3.3 : l'adresse du service figure sur la facture | Les modalités de règlement donnent l'adresse du portail |
 | 10 | La balise `idOp` n'était lue que sous cette casse | annexe 4 écrit `idop`, voir § 4 | `lireIdOp` lit les deux |
 | 11 | Le guide de déploiement ne disait rien de PayFiP | § 2 | `docs/DEPLOY.md` § 9 : adresses à autoriser, certificat, nom de domaine, essais |
@@ -50,9 +50,8 @@ reste donc à confirmer par un paiement de test avec le numéro client de la ré
 
 | Point | Pourquoi il reste ouvert |
 | --- | --- |
-| Le bouton « Payer en ligne » reste affiché pendant qu'un paiement est peut-être en cours | Le guide conseille d'empêcher de repayer. Mais un usager qui ferme la page de PayFiP sans payer n'a pas de résultat avant 10 minutes à 2 heures : le bloquer l'empêcherait de réessayer. Le second paiement éventuel n'est pas perdu, il attend dans « À rapprocher ». À revoir si des doubles paiements sont constatés |
-| Une opération précédente encore sans résultat n'empêche pas d'en ouvrir une nouvelle | Même raison. Conséquence de la correction 3 |
-| Chaque clic relit toutes les opérations ouvertes de la facture, sans attendre 30 minutes | Relecture déclenchée par l'usager, pas une relance : elle évite de rouvrir un paiement déjà fait |
+| Le verrou ne dure que 15 minutes | C'est le délai d'ouverture de la page de PayFiP, pas celui du paiement : un usager resté plus longtemps sur la page peut encore y payer après la levée du verrou, et un second paiement s'ouvrir entre-temps. Verrouiller jusqu'au résultat (jusqu'à 2 heures) bloquerait celui qui a fermé son navigateur sans payer. Le double paiement éventuel attend dans « À rapprocher ». À allonger si des doublons sont constatés |
+| Chaque demande de paiement relit toutes les opérations ouvertes de la facture, sans attendre 30 minutes | Relecture déclenchée par l'usager, pas une relance : elle évite de rouvrir un paiement déjà fait |
 | Exercice d'une facture de plus d'un an ramené à N-1 | PayFiP refuserait sinon. À valider avec le régisseur : la régie retrouve la facture par sa référence, pas par l'exercice |
 | « Un montant différent à chaque essai » en test et en activation | Rien ne le contrôle : c'est à l'agent qui teste de choisir des factures de montants différents (dit dans le guide utilisateur, 9.23) |
 | Plafond de 100 000 € par paiement | Choix maison, plus strict que PayFiP (999 999 999,99 €) |
@@ -61,6 +60,9 @@ reste donc à confirmer par un paiement de test avec le numéro client de la ré
 | Factures prises en charge par un titre de recette | Le guide interdit de les payer en ligne après émission du titre (§ 3.3, annexe 2). L'application ne connaît pas l'émission d'un titre (aucune notion de ce nom dans le code) : une facture reste payable en ligne tant qu'elle est « À payer ». À traiter si la régie émet des titres sur les factures impayées : il faudra alors pouvoir fermer une facture au paiement en ligne |
 | Information de l'usager sur ses droits auprès du comptable public | Demandée par le guide (§ 2, note 1). La page « Données personnelles » du portail ne cite pas PayFiP ; à compléter avec le texte de la convention |
 | Conservation un an des tickets et des fichiers de remise | Relève de la régie, pas de l'application |
+| Rejet d'un prélèvement après coup | PayFiP rend « V » (payé) dès le mandat validé, mais la banque peut rejeter le prélèvement plusieurs jours plus tard. La facture est alors « Payée » à tort et rien ne le signale : l'agent doit annuler le règlement à la main, sur information de la régie. À traiter si le prélèvement est ouvert dans la convention PayFiP (point relevé le 15 décembre 2026) |
+| Pas d'alerte sur les tentatives restées bloquées | Une tentative « En cours » depuis des heures, « Expirée » ou « À rapprocher » ne se voit que si un agent ouvre le journal des paiements en ligne (onglets **En cours**, **À rapprocher**). Rien ne prévient la régie : ni courriel, ni compteur sur le tableau de bord. À ajouter avant la production (point 14 de la recette, § 6) |
+| Journal des échanges incomplet | Chaque tentative garde l'identifiant d'opération, la référence, le montant, les dates de création et de dernière relecture, le résultat, l'autorisation et la dernière erreur. Ne sont pas gardées : la réponse complète de PayFiP et l'heure de réception de la notification. PayFiP garde les résultats consultables un an par identifiant d'opération ; à compléter si un litige montre que cela ne suffit pas |
 
 ## 4. Non vérifié
 
@@ -71,18 +73,56 @@ reste donc à confirmer par un paiement de test avec le numéro client de la ré
 | Forme réelle des fautes SOAP (codes T, M, P…) | Lue d'après les exemples du guide, jamais reçue de PayFiP |
 | Retour de l'usager envoyé en POST depuis PayFiP | La route l'accepte, et ne demande pas de session ; non éprouvé avec le vrai service |
 | Paiement d'activation (X) et paiement par prélèvement | Jamais joués |
-| Les écrans modifiés le 14 décembre 2026 | Non vus à l'écran : la mention « Paiement en ligne en cours de validation » du portail, le bandeau d'adresse refusée dans Paramètres, l'adresse sur le PDF de la facture. Les règles qui les commandent sont couvertes par les tests de `src/lib/payfip.test.ts` |
+| Les écrans modifiés le 14 décembre 2026 | Non vus à l'écran : la mention « Paiement en ligne en cours de validation » et le bouton grisé du portail (verrou), le bandeau d'adresse refusée dans Paramètres, l'adresse sur le PDF de la facture. Les règles qui les commandent sont couvertes par les tests de `src/lib/payfip.test.ts` |
 | Comportement de la tâche sur de vraies tentatives | `relectureDue` est testée ; la tâche elle-même n'a tourné que sur une base sans tentative ouverte |
+| Délai de réponse à la notification | La route relit le résultat auprès de PayFiP avant de répondre 200 : jusqu'à 20 secondes si PayFiP tarde (délai maximal de l'appel SOAP). Le guide ne dit pas combien de temps PayFiP attend la réponse ni s'il renvoie la notification. À observer au premier essai réel ; si c'est trop long, répondre d'abord et relire ensuite |
 | Pratique de la régie sur les titres de recette | Inconnue : émet-elle des titres sur les factures impayées, et au bout de quel délai ? La réponse dit si le point ouvert du § 3 est à traiter |
 
 ## 5. À faire à l'installation
 
 Détail dans `docs/DEPLOY.md` § 9.
 
-- Adresse du site en https, sans port, joignable depuis Internet.
+- Adresse du site en https, sans port, joignable depuis Internet ; aucune redirection (301, 302)
+  ni authentification sur `/api/payfip/notification`.
 - Sortie vers `145.242.11.87:443` ; entrée des notifications depuis `145.242.11.3`,
   `145.242.11.240` et `145.242.11.241`.
 - Certificat et nom de domaine communiqués à la DDFiP ; 24 heures de prise en compte ; un paiement
   de test avant, un autre après.
 - Paiements de test (T), puis paiement d'activation (X) pour la carte et pour le prélèvement ;
   paiement réel possible le lendemain de l'activation.
+
+## 6. Recette avant production
+
+Cahier de recette à dérouler quand la régie a son numéro client, en mode **Test PayFiP** puis
+**Activation**. Il reprend une checklist générique de recette PayFiP (14 points), adaptée à
+CityRésa. Pour une régie, les essais se font sur le service de production de PayFiP avec les
+modes T puis X ; la plateforme de qualification séparée n'existe que sur demande. Le virement
+n'est pas proposé en mode régie : seuls la carte et le prélèvement sont à éprouver.
+
+Colonne « Avant l'essai » : ce qui est acquis par le code, les tests ou le simulateur. Aucune
+ligne n'a encore été jouée avec le vrai service : cocher et dater ici au fur et à mesure.
+
+| # | À contrôler | Avant l'essai | Joué en vrai |
+| --- | --- | --- | --- |
+| 1 | Certificat TLS public valide (chaîne complète, TLS 1.2 ou 1.3) sur le domaine du site, communiqué à la DDFiP | À l'installation (`docs/DEPLOY.md` § 9) | Non |
+| 2 | Pare-feu : sortie vers `145.242.11.87:443`, entrée des notifications depuis `145.242.11.3`, `.240` et `.241`, sans blocage par un WAF | À l'installation | Non |
+| 3 | `/api/payfip/notification` répond 200 directement : ni redirection, ni authentification, ni page de maintenance | La route répond toujours 200 ; le reverse proxy reste à vérifier | Non |
+| 4 | Test et production isolés, aucune adresse en dur | Mode dans Paramètres, service dans `PAYFIP_URL` | Sans objet |
+| 5 | Montant en centimes, référence et objet aux formats de PayFiP | Testé (`src/lib/payfip.test.ts`) ; jamais accepté par le vrai service | Non |
+| 6 | Adresses de retour et de notification distinctes, en https, sans port | Contrôlé par `adressePayfipValide` ; déclaration à la DGFiP à faire | Non |
+| 7 | Carte acceptée : opération créée, page PayFiP, paiement, notification, relecture, facture « Payée », courriel de reçu | Simulateur | Non |
+| 8 | Prélèvement (s'il est ouvert dans la convention) : résultat V, référence « Prélèvement » ; que faire d'un rejet ultérieur (§ 3) | Codé, jamais joué | Non |
+| 9 | Carte refusée : la facture reste payable, le refus est au journal, la tentative suivante ouvre une nouvelle opération | Simulateur | Non |
+| 10 | Navigateur fermé juste après le paiement : la notification seule solde la facture | Codé ; délai de réponse à observer (§ 4) | Non |
+| 11 | Abandon sur la page PayFiP : le verrou se lève aussitôt. Navigateur fermé sans payer : il se lève au bout de 15 minutes, puis la tentative passe « Abandonnée » après la purge de nuit (P1) | Testé pour les règles ; P1 jamais reçu | Non |
+| 12 | Deux onglets : le second paiement est refusé pendant le verrou. Retour et notification simultanés : un seul règlement | Verrou côté serveur, imputation unique | Non |
+| 13 | Notification bloquée exprès : le retour du navigateur, sinon la tâche planifiée (3 min, puis toutes les 30 min), récupère le résultat | `relectureDue` testée | Non |
+| 14 | Journal : chaque tentative avec ses dates, son résultat et sa dernière erreur ; alerte sur les tentatives bloquées | Journal partiel et pas d'alerte (§ 3) | Non |
+
+Avant la bascule :
+
+- Faire confirmer par la DDFiP que l'adresse de notification de production est déclarée et active.
+- Jouer le paiement d'activation (X), carte puis prélèvement. Demander à la DDFiP s'il débite
+  réellement le compte : si oui, convenir avec le régisseur du remboursement.
+- Premier paiement réel de faible montant (1 € est le minimum de PayFiP), suivi jusqu'au ticket et
+  au fichier de remise reçus par la régie, pour valider la chaîne de bout en bout.

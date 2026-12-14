@@ -14,7 +14,7 @@
 import { randomUUID } from "node:crypto";
 import { encaissable } from "@/lib/factures";
 import { montant } from "@/lib/libelles";
-import { todayParisISO } from "@/lib/paris-time";
+import { hm, parisParts, todayParisISO } from "@/lib/paris-time";
 import {
   adressePayfipValide,
   type DetailPaiement,
@@ -24,6 +24,7 @@ import {
   enveloppeDetailPaiement,
   exerDe,
   expiree,
+  finDuVerrou,
   instantTransaction,
   issueDe,
   lireDetailPaiement,
@@ -213,6 +214,15 @@ export async function demarrerPaiement(
   });
   for (const o of ouvertes) await verifierTentative(o.idOp);
 
+  // Verrou : une tentative toujours sans résultat, dont la page de paiement peut encore s'ouvrir,
+  // ferme la facture au paiement en ligne. Un abandon ou un refus rendu par PayFiP la rouvre
+  // aussitôt (la relecture ci-dessus l'a clos) ; sinon elle se rouvre au bout du quart d'heure.
+  const verrou = (await verrousDePaiement([factureId])).get(factureId);
+  if (verrou)
+    throw new UserFacingError(
+      `Un paiement en ligne est déjà en cours pour cette facture. S'il n'aboutit pas, vous pourrez en ouvrir un autre à partir de ${hm(parisParts(verrou).min)}.`,
+    );
+
   const f = await prisma.facture.findUnique({
     where: { id: factureId },
     include: { paiements: { select: { montant: true } } },
@@ -223,8 +233,7 @@ export async function demarrerPaiement(
   if (!payableEnLigne(f, reste))
     throw new UserFacingError("Cette facture ne se règle pas en ligne.");
 
-  // Une opération PayFiP ne sert qu'à une redirection : chaque départ en ouvre une nouvelle,
-  // même si la précédente est toute récente (l'usager est revenu sans payer, ou a recliqué).
+  // Une opération PayFiP ne sert qu'à une redirection : chaque départ en ouvre une nouvelle.
   const refdet = refdetDe(f.numero, f.paiements.length);
   const saisie = saisieDe(mode);
   const exer = exerDe(
@@ -323,17 +332,21 @@ function adressePaiement(cfg: AppSettings, t: { idOp: string; simulateur: boolea
 }
 
 /**
- * Les factures dont un paiement en ligne est peut-être en cours : l'écran le dit à l'usager avant
- * qu'il n'en ouvre un second.
+ * Les factures verrouillées par un paiement en ligne peut-être en cours, avec l'instant où le
+ * verrou se lève (celui de la tentative la plus récente).
  */
-export async function facturesEnCoursDePaiement(factureIds: number[]): Promise<Set<number>> {
-  if (!factureIds.length) return new Set();
+export async function verrousDePaiement(factureIds: number[]): Promise<Map<number, Date>> {
+  const verrous = new Map<number, Date>();
+  if (!factureIds.length) return verrous;
   const now = new Date();
   const ouvertes = await prisma.paiementEnLigne.findMany({
     where: { factureId: { in: factureIds }, status: "cree" },
     select: { factureId: true, status: true, createdAt: true },
+    orderBy: { createdAt: "asc" },
   });
-  return new Set(ouvertes.filter((t) => paiementEnCours(t, now)).map((t) => t.factureId));
+  for (const t of ouvertes)
+    if (paiementEnCours(t, now)) verrous.set(t.factureId, finDuVerrou(t.createdAt));
+  return verrous;
 }
 
 // ── Vérification et imputation ──

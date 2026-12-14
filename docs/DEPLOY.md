@@ -200,7 +200,10 @@ Deux fournisseurs dans **Paramètres → SMS** :
   `PAYFIP_URL`, par défaut `https://www.payfip.gouv.fr/tpa/services/securite`).
 - **Entrée** : laisser passer vers `/api/payfip/notification` les notifications de
   `145.242.11.3`, `145.242.11.240` et `145.242.11.241` (port 443). La route n'exige pas de
-  filtrage : elle ne fait que déclencher une relecture auprès de PayFiP. `/api/payfip/retour`
+  filtrage : elle ne fait que déclencher une relecture auprès de PayFiP. Le reverse
+  proxy doit la servir **sans redirection** (ni 301 de http vers https, ni barre finale ajoutée)
+  et sans authentification : rien ne garantit que PayFiP suive une redirection (le guide n'en dit
+  rien), et une notification perdue ne laisse aucune erreur visible. `/api/payfip/retour`
   reçoit le navigateur de l'usager, donc tout Internet.
 - **Certificat et nom de domaine** : les communiquer au correspondant moyens de paiement de la
   DDFiP, avec l'adresse de notification. La prise en compte demande 24 heures (les certificats

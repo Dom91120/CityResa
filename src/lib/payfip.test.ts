@@ -8,6 +8,7 @@ import {
   enveloppeDetailPaiement,
   exerDe,
   expiree,
+  finDuVerrou,
   instantTransaction,
   issueDe,
   lireDetailPaiement,
@@ -255,6 +256,12 @@ describe("payfip : issue d'une tentative", () => {
     expect(
       paiementEnCours({ status: "abandonne", createdAt: new Date("2026-12-09T11:59:00Z") }, now),
     ).toBe(false);
+  });
+
+  it("le verrou d'une tentative sans résultat se lève un quart d'heure après l'ouverture", () => {
+    expect(finDuVerrou(new Date("2026-12-09T11:50:00Z")).toISOString()).toBe(
+      "2026-12-09T12:05:00.000Z",
+    );
   });
 
   it("la tâche ne relit pas une tentative plus souvent que PayFiP ne le permet", () => {
