@@ -7,21 +7,25 @@ auxquelles seuls la régie ou la DGFiP peuvent répondre. Reporter les réponses
 Aucun n'a été envoyé à la date de rédaction.
 
 La Ville a deux régies concernées, celle du service des sports et celle du service communication
-(la Vie associative ne fait pas payer) : le premier courriel est à adresser à chacune, et le second
-gagne à demander à la DDFiP si chaque régie reçoit bien son propre numéro client PayFiP.
+(la Vie associative ne fait pas payer). CityRésa porte donc un numéro client PayFiP par service et
+adresse chaque paiement à la régie du service du dossier. Le premier courriel est à envoyer à
+chacune des deux régies ; le second demande à la DDFiP si chaque régie reçoit bien son propre
+numéro client, hypothèse sur laquelle ce fonctionnement repose (`docs/PAYFIP-CONFORMITE.md`, § 3).
 
-## 1. À la régie : trois questions avant la recette
+## 1. À chaque régie : quatre questions avant la recette
 
-Retirer le paragraphe sur le numéro client si la convention PayFiP n'est pas encore signée.
+À envoyer séparément au régisseur des sports et à celui de la communication.
 
 ```text
-Objet : CityRésa – paiement en ligne PayFiP : trois questions avant la recette
+Objet : CityRésa – paiement en ligne PayFiP : quatre questions avant la recette
 
 Bonjour,
 
 Nous préparons l'ouverture du paiement en ligne par carte (PayFiP) dans CityRésa, l'application de réservation des salles et équipements municipaux. L'usager pourra régler ses factures d'acompte et de solde depuis son espace en ligne ; les cautions resteront réglées en régie.
 
-Avant de lancer les essais, j'ai besoin de votre avis sur trois points.
+Chaque paiement en ligne sera adressé à la régie du service qui a traité la réservation : la vôtre pour les dossiers de votre service, et elle seule. Les agents de votre service qui gèrent les paiements seront prévenus si un paiement demande une vérification.
+
+Avant de lancer les essais, j'ai besoin de votre avis sur quatre points.
 
 1. Titres de recette sur les factures impayées
 
@@ -41,7 +45,11 @@ PayFiP n'accepte que l'exercice en cours ou le précédent. Pour une facture ém
 
 Cela vous convient-il, ou préférez-vous que ces factures anciennes ne soient pas payables en ligne ?
 
-Par ailleurs, dès que vous aurez le numéro client PayFiP de la régie (six chiffres, attribué à la signature de la convention), pouvez-vous me le communiquer ? Il nous permettra de commencer les paiements de test.
+4. Convention et numéro client PayFiP de votre régie
+
+Votre régie a-t-elle, ou aura-t-elle, sa propre convention PayFiP et son propre numéro client (six chiffres, attribué par la DGFiP à la signature), distinct de celui des autres régies de la Ville ? C'est ce numéro qui dirige les paiements vers votre régie.
+
+Si oui, pouvez-vous me le communiquer dès que vous l'aurez ? Il nous permettra de commencer les paiements de test, qui se feront régie par régie.
 
 Je reste à votre disposition pour en parler de vive voix si c'est plus simple.
 
@@ -51,8 +59,9 @@ Bien cordialement,
 ## 2. À la DDFiP : schémas du web service
 
 Destinataire : le correspondant moyens de paiement de la DDFiP. La partie 3 peut être retirée
-pour un courriel centré sur les schémas ; la dernière phrase suppose que la convention n'est pas
-encore signée.
+pour un courriel centré sur les schémas, mais ses deux premières questions (les régies) sont
+celles dont dépend l'organisation retenue ; la dernière phrase suppose que les conventions ne
+sont pas encore signées.
 
 ```text
 Objet : PayFiP régie, mode web service – demande des schémas XSD du service PaiementSecuriseService
@@ -75,13 +84,15 @@ Ces trois fichiers ne sont pas accessibles (erreur 403), et l'annexe 7 du guide 
 
 Notre seule incertitude porte sur l'identifiant d'opération dans la requête recupererDetailPaiementSecurise : la balise attendue s'écrit-elle « idOp » ou « idop » ? Le guide emploie les deux écritures selon les pages.
 
-3. Trois questions complémentaires
+3. Questions complémentaires
 
+- Régies : la Ville a deux régies qui encaisseront en ligne par la même application, celle du service des sports et celle du service communication. Chacune reçoit-elle son propre numéro client PayFiP, avec sa propre convention ? Notre application adresse chaque paiement à la régie concernée par son numéro client.
+- Si oui, le nom de domaine, le certificat et l'adresse de notification se déclarent-ils une fois pour l'application ou pour chaque numéro client ? Les essais et le paiement d'activation sont-ils à faire pour chacun ?
 - Adresse du service : le WSDL répond aussi bien sur www.payfip.gouv.fr que sur www.tipi.budget.gouv.fr, cette dernière étant celle du guide. Laquelle devons-nous utiliser en production ?
 - Paiement d'activation : débite-t-il réellement la carte utilisée ? Si oui, nous conviendrons du remboursement avec le régisseur.
 - Notification : combien de temps PayFiP attend-il la réponse de notre serveur à l'appel de notification, et celui-ci est-il renouvelé en cas d'échec ?
 
-Nous vous communiquerons le nom de domaine, le certificat et l'adresse de notification dès que la convention sera signée et le numéro client attribué.
+Nous vous communiquerons le nom de domaine, le certificat et l'adresse de notification dès que les conventions seront signées et les numéros clients attribués.
 
 Je vous remercie par avance et reste à votre disposition.
 
