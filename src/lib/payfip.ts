@@ -48,6 +48,18 @@ export function saisieDe(mode: ModePayfip): "T" | "X" | "W" {
 }
 
 /** Un numéro client PayFiP : six chiffres. */
+/**
+ * La régie d'un service est-elle raccordée à PayFiP ? Il lui faut son numéro client, attribué à
+ * la signature de sa convention ; le simulateur s'en passe. Une facture dont le dossier n'a pas
+ * de service, ou dont le service n'a pas de régie, ne se règle pas en ligne.
+ */
+export function regieRaccordee(
+  mode: ModePayfip,
+  numcliService: string | null | undefined,
+): boolean {
+  return mode === "simulateur" || numcliValide(numcliService ?? "");
+}
+
 export function numcliValide(v: string): boolean {
   return /^\d{6}$/.test(v);
 }

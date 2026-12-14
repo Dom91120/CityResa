@@ -6,6 +6,10 @@ auxquelles seuls la régie ou la DGFiP peuvent répondre. Reporter les réponses
 
 Aucun n'a été envoyé à la date de rédaction.
 
+La Ville a deux régies concernées, celle du service des sports et celle du service communication
+(la Vie associative ne fait pas payer) : le premier courriel est à adresser à chacune, et le second
+gagne à demander à la DDFiP si chaque régie reçoit bien son propre numéro client PayFiP.
+
 ## 1. À la régie : trois questions avant la recette
 
 Retirer le paragraphe sur le numéro client si la convention PayFiP n'est pas encore signée.

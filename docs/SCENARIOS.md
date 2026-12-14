@@ -928,7 +928,7 @@ pris sur la foi du navigateur ; un paiement ne s'enregistre qu'une fois ; une fa
 réglée en ligne confirme un dossier signé, comme en régie ; une caution ne se paie pas en ligne.
 
 > **À savoir** — Le simulateur ne sert qu'aux essais : il est refusé sur une installation de
-> production. Le vrai service demande le numéro client PayFiP de la régie, puis un passage par
+> production. Le vrai service demande le numéro client PayFiP de chaque régie, saisi sur la fiche de son service, puis un passage par
 > les modes Test et Activation de la DGFiP (ch. 9.23). Un paiement reçu que la facture
 > n'attendait plus (réglée en régie entre-temps) arrive dans l'onglet **À rapprocher**.
 

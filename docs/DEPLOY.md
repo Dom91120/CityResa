@@ -209,6 +209,8 @@ Deux fournisseurs dans **Paramètres → SMS** :
   DDFiP, avec l'adresse de notification. La prise en compte demande 24 heures (les certificats
   sont intégrés par la DGFiP le premier jeudi du mois) ; un paiement de test avant, un autre
   après. À refaire à tout changement de nom de domaine.
+- **Régies** : un numéro client PayFiP par régie, saisi sur la fiche de son service (Processus →
+  Services). Une convention, des essais et une activation pour chacune.
 - **Essais** : en test et en activation, un montant sans centimes et différent à chaque essai ;
   cartes de test dans le guide (§ 3.5.3). Une plateforme de qualification existe sur demande
   (`PAYFIP_URL=https://www.tipi-client.budget.gouv.fr/tpa/services/securite`, puis redémarrer :

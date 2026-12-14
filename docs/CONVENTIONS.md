@@ -92,7 +92,8 @@ Lecture des champs : `champ`, `champOuNull`, `parseInt_`, `parseFloat_`, `parseD
 `gereEspace(espaceId)` (périmètre d'un agent) ; catégories : reservations, planning, espaces, materiel,
 usagers, messages, paiements, subventions, equipe. Modules débrayables (`page.features.x`) : portail,
 inscription, paiements, signature, materiel, subventions, documents, campagnes, payfip (le paiement en
-ligne n'est proposé que si `payfipDisponibleIn(cfg)` : module, portail, facturation, numéro client). Un usager (portail) utilise
+ligne n'est proposé que si `payfipDisponibleIn(cfg)` : module, portail, facturation, adresse du site ;
+et, facture par facture, si `payfipPourService(cfg, numcli)` : la régie du service du dossier a son numéro client). Un usager (portail) utilise
 `contexteUsager()` (src/server/page.ts) et ne voit que `whereUsager(user)` (src/server/reservations.ts).
 
 ## Services métier (src/server)

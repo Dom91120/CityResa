@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { FilRetour } from "@/components/fiche";
 import { Icone } from "@/components/icones";
-import { PaginationBar, SegTabs, urlAvec, Vide } from "@/components/liste";
+import { Filtre, PaginationBar, SegTabs, urlAvec, Vide } from "@/components/liste";
 import { Chip } from "@/components/macros";
 import { dateCourte, heure, montant } from "@/lib/libelles";
 import {
@@ -15,6 +15,7 @@ import { prisma } from "@/server/db";
 import { enabledIn, payfipDisponibleIn } from "@/server/features";
 import { contexteModule } from "@/server/module";
 import { type Params, paginate, param, resolvePerPage } from "@/server/paging";
+import { optionsServices } from "@/server/services";
 
 export const metadata = { title: "Paiements en ligne - CityRésa" };
 
@@ -46,7 +47,14 @@ export default async function PaiementsEnLignePage({
         select: {
           id: true,
           numero: true,
-          reservation: { select: { id: true, numero: true, serviceId: true } },
+          reservation: {
+            select: {
+              id: true,
+              numero: true,
+              serviceId: true,
+              service: { select: { name: true } },
+            },
+          },
         },
       },
       user: { select: { firstName: true, lastName: true, email: true } },
@@ -54,8 +62,15 @@ export default async function PaiementsEnLignePage({
   });
   // Jamais activé et jamais servi : l'écran n'existe pas.
   if (!enabledIn(cfg, "payfip") && !toutes.length) notFound();
+  // Le service du dossier désigne la régie à qui le paiement est allé.
+  const services = await optionsServices();
+  const service = (param(params, "service") ?? "").trim();
+  const duService = toutes.filter((t) => {
+    const id = t.facture.reservation?.serviceId ?? null;
+    return !service ? true : service === "aucun" ? id === null : String(id) === service;
+  });
   const dans = (cle: string) =>
-    toutes.filter((t) =>
+    duService.filter((t) =>
       cle === ""
         ? true
         : cle === "echec"
@@ -108,6 +123,21 @@ export default async function PaiementsEnLignePage({
                   : "muted",
           }))}
         />
+        {services.length ? (
+          <form method="GET" action={page.pathname} className="d-flex gap-2 align-items-center">
+            {statut ? <input type="hidden" name="statut" value={statut} /> : null}
+            <Filtre
+              name="service"
+              value={service}
+              options={[...services, ["aucun", "Sans service"]]}
+              blank="Tous les services"
+              ariaLabel="Service du dossier"
+            />
+            <button type="submit" className="btn btn-outline-secondary btn-sm">
+              <Icone nom="filter" taille={14} /> Filtrer
+            </button>
+          </form>
+        ) : null}
       </div>
 
       {statut === "a_rapprocher" && rows.length ? (
@@ -168,9 +198,12 @@ export default async function PaiementsEnLignePage({
                       </td>
                       <td>
                         {t.facture.reservation ? (
-                          <a href={`/reservations/${t.facture.reservation.id}`}>
-                            {t.facture.reservation.numero}
-                          </a>
+                          <span className="cell2">
+                            <a href={`/reservations/${t.facture.reservation.id}`}>
+                              {t.facture.reservation.numero}
+                            </a>
+                            <small>{t.facture.reservation.service?.name ?? "Sans service"}</small>
+                          </span>
                         ) : (
                           <span className="text-faint">—</span>
                         )}
@@ -190,7 +223,7 @@ export default async function PaiementsEnLignePage({
                           <small>
                             {t.simulateur
                               ? "simulateur"
-                              : `saisie ${t.saisie}${t.numauto ? ` · autorisation ${t.numauto}` : ""}`}
+                              : `saisie ${t.saisie}${t.numcli ? ` · régie ${t.numcli}` : ""}${t.numauto ? ` · autorisation ${t.numauto}` : ""}`}
                           </small>
                         </span>
                       </td>

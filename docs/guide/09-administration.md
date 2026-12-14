@@ -683,7 +683,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 
 **À quoi ça sert** — Ouvrir aux usagers le paiement de leurs factures par carte, sur PayFiP, le service de paiement en ligne de la DGFiP (mode « Régie web service »). Le suivi côté agents est décrit au chapitre 6.7.
 
-**Qui** — Administrateurs, avec le numéro client PayFiP remis à la régie par la DGFiP.
+**Qui** — Administrateurs, avec le numéro client PayFiP remis à chaque régie par la DGFiP.
 
 **Ce que l'on voit**
 
@@ -693,14 +693,14 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
   - **Test PayFiP** (saisie T) : paiements fictifs sur la plateforme de la DGFiP, avec ses cartes de test.
   - **Activation PayFiP** (saisie X) : le paiement de validation que la DGFiP demande avant d'ouvrir le service.
   - **Production** (saisie W) : paiements réels.
-- Le **Numéro client PayFiP** : six chiffres. Sans objet pour le simulateur.
+- **Régies** : la liste des services et, pour chacun, le numéro client PayFiP de sa régie ou « pas de régie raccordée ». Le numéro ne se saisit pas ici mais sur la fiche du service (**Processus**, onglet **Services**, voir ch. 12) : la Ville a une régie par service qui encaisse, et chaque paiement en ligne est adressé à la régie du service du dossier. Sans objet pour le simulateur.
 - En bas, les deux adresses que PayFiP appelle (notification et retour de l'usager) : elles doivent être joignables depuis Internet.
-- Un bandeau orange quand le service est activé mais pas proposé aux usagers (portail fermé, facturation coupée, numéro client manquant), et un autre tant que le mode n'est pas « Production ».
+- Un bandeau orange quand le service est activé mais pas proposé aux usagers (portail fermé, facturation coupée, aucun service avec un numéro client), et un autre tant que le mode n'est pas « Production ».
 
 **Comment faire**
 
 1. Faites vos essais en mode **Simulateur intégré** : activez l'interrupteur, enregistrez, puis payez une facture depuis le compte d'un usager.
-2. Une fois la convention PayFiP signée avec la DGFiP, saisissez le **Numéro client**, passez en **Test PayFiP** et payez une facture avec une carte de test. PayFiP n'y accepte qu'un montant **sans centimes**, et **différent à chaque essai** : choisissez des factures de 85 €, 120 €… (une facture de 85,50 € est refusée, avec un message qui le dit).
+2. Une fois la convention PayFiP signée avec la DGFiP, saisissez le **Numéro client PayFiP de la régie** sur la fiche de chaque service qui encaisse, passez en **Test PayFiP** et payez une facture avec une carte de test. PayFiP n'y accepte qu'un montant **sans centimes**, et **différent à chaque essai** : choisissez des factures de 85 €, 120 €… (une facture de 85,50 € est refusée, avec un message qui le dit).
 3. Faites le paiement d'**Activation** demandé par la DGFiP.
 4. Passez en **Production**.
 
@@ -709,6 +709,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 - Le paiement en ligne suppose le module **Facturation et paiements** actif et le portail ouvert.
 - En simulateur, en test et en activation, les factures passent « Payée » sans encaissement ordinaire : ne laissez pas ces modes ouverts aux usagers.
 - Les cautions ne se paient pas en ligne ; le montant d'un paiement va de 1 € à 100 000 €.
+- Une facture ne se règle en ligne que si le service de son dossier a un numéro client. Celles d'un service sans régie (qui ne fait pas payer), d'un dossier sans service ou d'une facture libre se règlent en régie : le bouton « Payer en ligne » n'y figure pas. Les essais de Test puis d'Activation se font pour chaque régie.
 - L'adresse du site (`APP_BASE_URL`) sert aux retours de PayFiP : elle doit être en http(s), **sans indication de port** et joignable depuis Internet. Sinon le bandeau orange le signale et le bouton « Payer en ligne » n'est pas proposé.
 - L'exercice transmis à PayFiP est l'année de la facture ; PayFiP n'acceptant que l'année en cours et la précédente, une facture plus ancienne part sur l'exercice précédent.
 - Les prérequis réseau (adresses de la DGFiP à autoriser, certificat et nom de domaine à lui communiquer) sont dans le guide de déploiement ; l'état de la conformité au guide de la DGFiP est tenu dans `docs/PAYFIP-CONFORMITE.md`.

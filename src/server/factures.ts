@@ -25,7 +25,7 @@ import { prisma } from "@/server/db";
 import { enregistrerPdf } from "@/server/documents";
 import { escapeHtml } from "@/server/email-templates";
 import { UserFacingError } from "@/server/errors";
-import { enabledIn, payfipDisponibleIn } from "@/server/features";
+import { enabledIn, payfipPourService } from "@/server/features";
 import { notifier } from "@/server/notifications";
 import { prochainNumero } from "@/server/numerotation";
 import { htmlVersPdf } from "@/server/pdf";
@@ -34,6 +34,7 @@ import {
   courrielUsager,
   type ReservationComplete,
 } from "@/server/reservations";
+import { numcliPayfipDe } from "@/server/services";
 
 export type FactureComplete = NonNullable<Awaited<ReturnType<typeof chargerFacture>>>;
 
@@ -146,7 +147,11 @@ export async function creerFacture(
       numero_facture: numero,
       montant: montant(ttc),
       echeance: f.dueAt ? dateCourte(f.dueAt) : "—",
-      modalites: modalitesFacture(type, null, payfipDisponibleIn(cfg)),
+      modalites: modalitesFacture(
+        type,
+        null,
+        payfipPourService(cfg, await numcliPayfipDe(r.serviceId)),
+      ),
     });
   return f;
 }
@@ -493,7 +498,7 @@ ${
     : f.avoir
       ? `${bandeauActe(4, "Annulation")}<p class="justifie">Cette facture est annulée par l'avoir ${va(f.avoir.numero)} du ${dateCourte(f.avoir.createdAt)} : elle n'est plus due.</p>`
       : `${bandeauActe(4, "Modalités de règlement")}
-<p class="justifie">${!depot && r && payfipDisponibleIn(cfg) ? `En ligne par carte bancaire depuis votre espace usager, ${va(`${cfg.APP_BASE_URL}/portail`)} (paiement sécurisé PayFiP de la DGFiP), ou en ` : "En "}régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${va(f.numero)}.</p>`
+<p class="justifie">${!depot && r && payfipPourService(cfg, await numcliPayfipDe(r.serviceId)) ? `En ligne par carte bancaire depuis votre espace usager, ${va(`${cfg.APP_BASE_URL}/portail`)} (paiement sécurisé PayFiP de la DGFiP), ou en ` : "En "}régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${va(f.numero)}.</p>`
 }
 ${depot ? `<p class="petit i">Dépôt de garantie restitué après l'état des lieux de sortie, sous réserve de dégradations.</p>` : ""}`,
     true,

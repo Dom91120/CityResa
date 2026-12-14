@@ -135,7 +135,13 @@ export async function navCounts(user: CurrentUser): Promise<Record<string, numbe
       : c.usagers_a_valider;
   if (user.canView("paiements")) {
     counts.factures_a_payer = c.factures_a_payer;
-    counts.paiements_en_ligne = c.paiements_en_ligne;
+    // Un agent rattaché à des services ne compte que les paiements de leurs dossiers.
+    counts.paiements_en_ligne = user.fileDeTravail
+      ? await import("@/server/payfip")
+          .then((m) => m.compterASurveiller(user.fileDeTravail))
+          .then((n) => n.aRapprocher + n.sansReponse)
+          .catch(() => c.paiements_en_ligne)
+      : c.paiements_en_ligne;
   }
   if (user.canView("subventions"))
     counts.subventions_a_traiter = user.fileDeTravail

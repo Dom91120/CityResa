@@ -42,6 +42,7 @@ import {
   payableEnLigne,
   refdetDe,
   referencePaiement,
+  regieRaccordee,
   relectureDue,
   relisible,
   saisieDe,
@@ -57,6 +58,7 @@ import { journal } from "@/server/log";
 import { envoyerDepuisModele } from "@/server/mailer";
 import { invalidateNavCounts } from "@/server/nav";
 import { notifier } from "@/server/notifications";
+import { dansLaFile, numcliPayfipDe } from "@/server/services";
 
 /** Le nom porté par les règlements et l'historique quand PayFiP encaisse. */
 export const ACTEUR_PAYFIP = "PayFiP (paiement en ligne)";
@@ -228,13 +230,23 @@ export async function demarrerPaiement(
 
   const f = await prisma.facture.findUnique({
     where: { id: factureId },
-    include: { paiements: { select: { montant: true } } },
+    include: {
+      paiements: { select: { montant: true } },
+      reservation: { select: { serviceId: true } },
+    },
   });
   if (!f) throw new UserFacingError("Facture introuvable.");
   if (f.status === "payee") return { dejaReglee: true };
   const reste = resteDe(f);
   if (!payableEnLigne(f, reste))
     throw new UserFacingError("Cette facture ne se règle pas en ligne.");
+  // La régie à qui va le paiement : celle du service du dossier, par son numéro client.
+  const numcliService = await numcliPayfipDe(f.reservation?.serviceId);
+  if (!regieRaccordee(mode, numcliService))
+    throw new UserFacingError(
+      "Cette facture ne se règle pas en ligne : la régie de son service n'est pas raccordée à PayFiP. Réglez-la en régie.",
+    );
+  const numcli = simulateur ? null : numcliService;
 
   // Une opération PayFiP ne sert qu'à une redirection : chaque départ en ouvre une nouvelle.
   const refdet = refdetDe(f.numero, f.paiements.length);
@@ -271,7 +283,7 @@ export async function demarrerPaiement(
       rep = await appelSoap(
         cfg.PAYFIP_URL,
         enveloppeCreerPaiement({
-          numcli: cfg.PAYFIP_NUMCLI,
+          numcli: numcli ?? "",
           exer,
           refdet,
           objet: objetDe(`${f.numero} ${f.libelle}`),
@@ -314,6 +326,7 @@ export async function demarrerPaiement(
       exer,
       montant: reste,
       mel,
+      numcli,
       saisie,
       simulateur,
       userId: user.id,
@@ -431,7 +444,8 @@ export async function verifierTentative(idOp: string): Promise<Tentative | null>
   });
   if (prise.count === 0) return chargerTentative(idOp);
 
-  let motif = ecartDetail(t, d, t.simulateur ? "" : cfg.PAYFIP_NUMCLI);
+  // Le résultat doit venir de la régie à qui le paiement a été adressé.
+  let motif = ecartDetail(t, d, t.simulateur ? "" : (t.numcli ?? ""));
   if (!motif && !encaissable(t.facture))
     motif = `la facture ${t.facture.numero} n'attend plus de règlement`;
   if (!motif && enCentimes(t.montant) > enCentimes(resteDe(t.facture)))
@@ -517,11 +531,14 @@ export async function marquerRapproche(id: number, acteur: string): Promise<void
 }
 
 /**
- * Les agents à prévenir d'un paiement en ligne qui réclame quelqu'un : ceux qui gèrent les
- * paiements (droit de modification, par leur rôle ou par dérogation) et les administrateurs.
- * C'est l'affaire de la régie, pas du gestionnaire de l'espace réservé.
+ * Les agents à prévenir d'un paiement en ligne qui réclame quelqu'un : la régie du dossier,
+ * c'est-à-dire les membres de son service qui gèrent les paiements (droit de modification, par
+ * leur rôle ou par dérogation), et les administrateurs. C'est l'affaire de la régie, pas du
+ * gestionnaire de l'espace réservé.
  */
-async function agentsDesPaiements(): Promise<{ id: string; email: string; notifEmail: boolean }[]> {
+async function agentsDesPaiements(
+  serviceId: number | null,
+): Promise<{ id: string; email: string; notifEmail: boolean }[]> {
   const roles = new Map(
     (await prisma.role.findMany({ where: { isUsager: false } })).map((r) => [r.name, r]),
   );
@@ -529,25 +546,40 @@ async function agentsDesPaiements(): Promise<{ id: string; email: string; notifE
     where: { kind: "agent", isActive: true },
     select: { id: true, email: true, role: true, permissions: true, notifEmail: true },
   });
-  return agents.filter((a) => {
+  const gere = (a: (typeof agents)[number]) => {
     const role = roles.get(a.role);
-    if (!role) return false;
-    return (
-      role.isAdmin ||
-      niveauEffectif(lireNiveaux(role.permissions), lireNiveaux(a.permissions), "paiements") >= 2
-    );
-  });
+    return role
+      ? niveauEffectif(lireNiveaux(role.permissions), lireNiveaux(a.permissions), "paiements") >= 2
+      : false;
+  };
+  const admin = (a: (typeof agents)[number]) => Boolean(roles.get(a.role)?.isAdmin);
+  // La régie du dossier : les membres de son service qui gèrent les paiements.
+  const membres = serviceId
+    ? new Set(
+        (
+          await prisma.serviceMembre.findMany({ where: { serviceId }, select: { userId: true } })
+        ).map((m) => m.userId),
+      )
+    : null;
+  const duService = membres ? agents.filter((a) => membres.has(a.id) && gere(a)) : [];
+  // Sans service, ou si personne n'y gère les paiements : tous ceux qui les gèrent, pour que
+  // l'alerte ne se perde pas.
+  const regie = duService.length ? duService : agents.filter(gere);
+  return [...new Set([...regie, ...agents.filter(admin)])];
 }
 
 /** Cloche pour chacun, courriel à ceux qui les acceptent. Une alerte en erreur ne bloque rien. */
 async function alerterAgentsDesPaiements(
-  t: { montant: number; facture: { numero: string } },
+  t: {
+    montant: number;
+    facture: { numero: string; reservation: { serviceId: number | null } | null };
+  },
   titre: string,
   detail: string,
   lien: string,
 ): Promise<void> {
   try {
-    const agents = await agentsDesPaiements();
+    const agents = await agentsDesPaiements(t.facture.reservation?.serviceId ?? null);
     await Promise.all(agents.map((a) => notifier(a.id, "paiement", titre, detail, lien)));
     const adresses = agents.filter((a) => a.notifEmail).map((a) => a.email);
     if (adresses.length) {
@@ -566,13 +598,26 @@ async function alerterAgentsDesPaiements(
   }
 }
 
-/** Combien de tentatives réclament un agent (somme à rapprocher, tentative sans réponse). */
-export async function compterASurveiller(): Promise<{ aRapprocher: number; sansReponse: number }> {
+/**
+ * Combien de tentatives réclament un agent (somme à rapprocher, tentative sans réponse). `file` :
+ * la file de travail de l'agent, qui ne compte que les dossiers de ses services (et ceux sans
+ * service) ; null pour tout compter.
+ */
+export async function compterASurveiller(
+  file: number[] | null = null,
+): Promise<{ aRapprocher: number; sansReponse: number }> {
   const now = new Date();
+  const perimetre = file
+    ? { facture: { OR: [{ reservation: null }, { reservation: dansLaFile(file) }] } }
+    : {};
   const [aRapprocher, expirees] = await Promise.all([
-    prisma.paiementEnLigne.count({ where: { status: "a_rapprocher" } }),
+    prisma.paiementEnLigne.count({ where: { status: "a_rapprocher", ...perimetre } }),
     prisma.paiementEnLigne.findMany({
-      where: { status: "expire", createdAt: { gt: new Date(now.getTime() - PAYFIP_RELECTURE_MS) } },
+      where: {
+        status: "expire",
+        createdAt: { gt: new Date(now.getTime() - PAYFIP_RELECTURE_MS) },
+        ...perimetre,
+      },
       select: { status: true, createdAt: true },
     }),
   ]);

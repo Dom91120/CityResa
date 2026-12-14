@@ -96,7 +96,6 @@ export const MANAGED = new Set<string>([
   "SMS_API_KEY",
   "SMS_SENDER",
   "PAYFIP_MODE",
-  "PAYFIP_NUMCLI",
   "CONVENTION_TEXTE",
   "AGENTS_NOTIFIES",
   "ACCESSIBILITE_ETAT",
@@ -168,8 +167,6 @@ export type AppSettings = EnvOnly & {
   PAYFIP_ENABLED: boolean;
   /** simulateur | test | activation | production (voir src/lib/payfip.ts). */
   PAYFIP_MODE: string;
-  /** Numéro client PayFiP de la régie (six chiffres). */
-  PAYFIP_NUMCLI: string;
   /** Planning de service hebdomadaire envoyé par courriel à chaque personne de service (même jour que PLANNING_HEBDO_JOUR). */
   PLANNING_PERSONNEL_ENABLED: boolean;
   DOCUMENT_MAX_MB: number;
@@ -334,7 +331,6 @@ export function envDefaults(): AppSettings {
     PROCESSUS_ENABLED: envBool("PROCESSUS_ENABLED", true),
     PAYFIP_ENABLED: envBool("PAYFIP_ENABLED", false),
     PAYFIP_MODE: envStr("PAYFIP_MODE", "simulateur"),
-    PAYFIP_NUMCLI: envStr("PAYFIP_NUMCLI", ""),
     PLANNING_PERSONNEL_ENABLED: envBool("PLANNING_PERSONNEL_ENABLED", false),
     DOCUMENT_MAX_MB: envInt("DOCUMENT_MAX_MB", 10),
     TVA_TAUX: envFloat("TVA_TAUX", 0),

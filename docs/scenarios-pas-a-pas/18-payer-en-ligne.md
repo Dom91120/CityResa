@@ -110,6 +110,6 @@ rouvrez le portail. Gardez la **console** du serveur visible, les courriels s'y 
 - Un paiement reçu que la facture n'attendait plus (réglée en régie entre-temps, annulée) n'est
   pas imputé d'office : il arrive dans l'onglet **À rapprocher** du journal, et les agents sont
   notifiés.
-- Le **simulateur** ne sert qu'aux essais. Le vrai service demande le numéro client PayFiP de la
-  régie, puis un passage par les modes **Test** et **Activation** de la DGFiP avant la
+- Le **simulateur** ne sert qu'aux essais. Le vrai service demande le numéro client PayFiP de
+  chaque régie, saisi sur la fiche de son service, puis un passage par les modes **Test** et **Activation** de la DGFiP avant la
   **Production**.

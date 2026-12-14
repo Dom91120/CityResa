@@ -20,6 +20,7 @@ import {
 import { ChampsInvitation } from "@/modules/usagers/invitations";
 import { getSettings, invalidateSettings } from "@/server/config-store";
 import { apercuInvitations } from "@/server/invitations";
+import { regiesPayfip } from "@/server/services";
 
 export const metadata = { title: "Paramètres - CityRésa" };
 
@@ -36,7 +37,7 @@ export default async function ParametresPage() {
     convention: <VoletConvention cfg={cfg} />,
     messagerie: <VoletMessagerie cfg={cfg} emailTest={page.user.email} />,
     sms: <VoletSms cfg={cfg} />,
-    payfip: <VoletPayfip cfg={cfg} />,
+    payfip: <VoletPayfip cfg={cfg} regies={await regiesPayfip()} />,
     modules: <VoletModules cfg={cfg} cles={ONGLETS.find((o) => o.cle === "modules")?.cles ?? []} />,
     pieces: <VoletPieces cfg={cfg} />,
     apparence: <VoletApparence cfg={cfg} />,

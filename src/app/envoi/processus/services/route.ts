@@ -1,5 +1,6 @@
 import { ORGANISATION_TYPES } from "@/lib/constantes";
 import { champ, champOuNull, coche, emailValide, idOuNull, parseDate } from "@/lib/forms-util";
+import { numcliValide } from "@/lib/payfip";
 import { auditRecord } from "@/server/audit";
 import { prisma } from "@/server/db";
 import * as features from "@/server/features";
@@ -41,6 +42,14 @@ export async function POST(req: Request) {
           "La suppléance se termine avant de commencer.",
           "danger",
         );
+      // Numéro client PayFiP de la régie du service : six chiffres, ou rien.
+      const numcli = champ(form, "payfip_numcli").replace(/\s/g, "");
+      if (numcli && !numcliValide(numcli))
+        return redirigerAvecMessage(
+          RETOUR,
+          "Le numéro client PayFiP compte six chiffres.",
+          "danger",
+        );
       const sportifs = champ(form, "usagers_sportifs");
       const data = {
         name,
@@ -49,6 +58,7 @@ export async function POST(req: Request) {
         phone: champOuNull(form, "phone")?.slice(0, 40) ?? null,
         signataire: champOuNull(form, "signataire")?.slice(0, 120) ?? null,
         signataireQualite: champOuNull(form, "signataire_qualite")?.slice(0, 160) ?? null,
+        payfipNumcli: numcli || null,
         responsableId: responsableId && connus.has(responsableId) ? responsableId : null,
         suppleantId: suppleantId && suppleantId !== id ? suppleantId : null,
         suppleanceDu: suppleantId ? du : null,

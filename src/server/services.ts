@@ -143,6 +143,29 @@ export async function referenceDe(org: {
 }
 
 /**
+ * Le numéro client PayFiP de la régie d'un service ; null sans service ou sans régie raccordée.
+ * C'est le service du dossier qui désigne la régie à qui va un paiement en ligne.
+ */
+export async function numcliPayfipDe(serviceId: number | null | undefined): Promise<string | null> {
+  if (!serviceId) return null;
+  const s = await prisma.service.findUnique({
+    where: { id: serviceId },
+    select: { payfipNumcli: true },
+  });
+  return s?.payfipNumcli || null;
+}
+
+/** Les services actifs et leur numéro client PayFiP, pour l'état des régies dans Paramètres. */
+export async function regiesPayfip(): Promise<{ name: string; numcli: string | null }[]> {
+  const services = await prisma.service.findMany({
+    where: { isActive: true },
+    select: { name: true, payfipNumcli: true },
+    orderBy: [{ position: "asc" }, { name: "asc" }],
+  });
+  return services.map((s) => ({ name: s.name, numcli: s.payfipNumcli || null }));
+}
+
+/**
  * Les services actifs, pour le filtre « service » d'une liste ou du planning ; aucun quand le
  * module Processus est éteint (le filtre ne s'affiche alors pas).
  */

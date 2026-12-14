@@ -51,7 +51,8 @@ Base locale : conteneur Docker `cityresa-pg` (PostgreSQL 18, port 5435) ; voir `
 - Un module entier se déclare dans `src/server/features.ts` ; un réglage dans
   `src/server/config-store.ts` (clé `MANAGED`, repli `.env`).
 - Paiement en ligne PayFiP (mode web service) : règles pures dans `src/lib/payfip.ts`, appels et
-  imputation dans `src/server/payfip.ts`. Le résultat d'un paiement se relit toujours auprès de
+  imputation dans `src/server/payfip.ts`. Une régie par service : le numéro client se porte sur le
+  service (`Service.payfipNumcli`), un paiement va à la régie du service du dossier. Le résultat d'un paiement se relit toujours auprès de
   PayFiP (`verifierTentative`) ; ni le retour du navigateur ni la notification ne sont crus.
   L'état de la conformité au guide de la DGFiP (corrigé, ouvert, non vérifié) se tient dans
   `docs/PAYFIP-CONFORMITE.md`, à mettre à jour avec toute évolution du paiement en ligne.

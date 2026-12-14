@@ -26,6 +26,7 @@ import {
   payableEnLigne,
   refdetDe,
   referencePaiement,
+  regieRaccordee,
   relectureDue,
   relisible,
   saisieDe,
@@ -282,6 +283,15 @@ describe("payfip : issue d'une tentative", () => {
     expect(
       aSurveiller({ status: "abandonne", createdAt: new Date("2026-12-09T08:00:00Z") }, now),
     ).toBe(false);
+  });
+
+  it("une régie est raccordée par son numéro client ; le simulateur s'en passe", () => {
+    expect(regieRaccordee("test", "006382")).toBe(true);
+    expect(regieRaccordee("production", "006382")).toBe(true);
+    expect(regieRaccordee("production", null)).toBe(false);
+    expect(regieRaccordee("test", "")).toBe(false);
+    expect(regieRaccordee("activation", "6382")).toBe(false);
+    expect(regieRaccordee("simulateur", null)).toBe(true);
   });
 
   it("la tâche ne relit pas une tentative plus souvent que PayFiP ne le permet", () => {

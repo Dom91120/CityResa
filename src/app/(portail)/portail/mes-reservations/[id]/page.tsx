@@ -26,11 +26,12 @@ import {
 import { BlocSignature, EncartEtape, FilMessages, Montants } from "@/modules/portail/vues";
 import { getSettings } from "@/server/config-store";
 import { forParent } from "@/server/documents";
-import { payfipDisponibleIn } from "@/server/features";
+import { payfipPourService } from "@/server/features";
 import { idDeRoute } from "@/server/guards";
 import { contexteUsager } from "@/server/page";
 import { verrousDePaiement } from "@/server/payfip";
 import { deviser } from "@/server/reservations";
+import { numcliPayfipDe } from "@/server/services";
 
 export const metadata = { title: "Ma réservation - CityRésa" };
 
@@ -58,7 +59,8 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
   ]);
   const ici = `/portail/mes-reservations/${r.id}`;
   // Paiement en ligne (PayFiP) : proposé sur chaque facture encore due, pour son reste.
-  const enLigne = features.paiements && payfipDisponibleIn(cfg);
+  // … si la régie du service du dossier est raccordée à PayFiP.
+  const enLigne = features.paiements && payfipPourService(cfg, await numcliPayfipDe(r.serviceId));
   const aPayerEnLigne = (f: (typeof r.factures)[number]) =>
     enLigne && payableEnLigne(f, resteDe(f));
   const unePayable = r.factures.some(aPayerEnLigne);

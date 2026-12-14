@@ -13,13 +13,7 @@ import { estAdresseLocale } from "@/lib/adresse-site";
 import { decrireBareme, lireBareme } from "@/lib/annulation";
 import { JOURS_ISO, ORGANISATION_TYPES } from "@/lib/constantes";
 import { lireMomentSolde, tauxGeneralAcompte } from "@/lib/facturation";
-import {
-  adressePayfipValide,
-  lireModePayfip,
-  MODES_PAYFIP,
-  type ModePayfip,
-  numcliValide,
-} from "@/lib/payfip";
+import { adressePayfipValide, lireModePayfip, MODES_PAYFIP, type ModePayfip } from "@/lib/payfip";
 import { lireReglePieces, REGLES_PIECES } from "@/lib/pieces";
 import { colorMix, contraste, normalizeColor } from "@/lib/theming";
 import type { AppSettings } from "@/server/config-store";
@@ -737,7 +731,15 @@ export function VoletSms({ cfg }: { cfg: AppSettings }) {
   );
 }
 
-export function VoletPayfip({ cfg }: { cfg: AppSettings }) {
+export function VoletPayfip({
+  cfg,
+  regies,
+}: {
+  cfg: AppSettings;
+  /** Les services actifs et le numéro client PayFiP de leur régie. */
+  regies: { name: string; numcli: string | null }[];
+}) {
+  const raccordees = regies.filter((s) => s.numcli);
   const mode = lireModePayfip(cfg.PAYFIP_MODE);
   const base = cfg.APP_BASE_URL;
   // Pourquoi le bouton « Payer en ligne » n'apparaît pas, le cas échéant.
@@ -747,8 +749,8 @@ export function VoletPayfip({ cfg }: { cfg: AppSettings }) {
       ? "le module « Facturation et paiements » est désactivé"
       : !enabledIn(cfg, "portail")
         ? "le portail est fermé"
-        : mode !== "simulateur" && !numcliValide(cfg.PAYFIP_NUMCLI)
-          ? "le numéro client PayFiP manque (six chiffres)"
+        : mode !== "simulateur" && !raccordees.length
+          ? "aucun service n'a de numéro client PayFiP (ADMINISTRATION › Processus, onglet Services)"
           : mode !== "simulateur" && !adressePayfipValide(`${base}/api/payfip/notification`)
             ? `l'adresse du site (${base}) n'est pas de celles que PayFiP accepte : en http(s), sans indication de port`
             : !payfipDisponibleIn(cfg)
@@ -790,15 +792,25 @@ export function VoletPayfip({ cfg }: { cfg: AppSettings }) {
           options={(Object.keys(MODES_PAYFIP) as ModePayfip[]).map((m) => [m, MODES_PAYFIP[m][0]])}
           aide={MODES_PAYFIP[mode][1]}
         />
-        <Champ
-          label="Numéro client PayFiP"
-          name="PAYFIP_NUMCLI"
-          valeur={cfg.PAYFIP_NUMCLI}
-          placeholder="000000"
-          attrs={{ maxLength: 6, inputMode: "numeric", pattern: "\\d{6}" }}
-          aide="Six chiffres, attribués à la régie par la DGFiP à la signature de la convention PayFiP. Sans objet pour le simulateur."
-        />
       </Grille>
+      <div className="form-text mt-3">
+        <strong>Régies.</strong> Chaque paiement en ligne est adressé à la régie du service du
+        dossier, par son numéro client PayFiP : il se saisit sur la fiche du service (
+        <a href="/processus?onglet=services">Processus, onglet Services</a>). Une facture dont le
+        dossier n'a pas de service, ou dont le service n'a pas de numéro client, ne se règle pas en
+        ligne. Sans objet pour le simulateur.
+        {regies.length ? (
+          <ul className="mb-0 mt-1">
+            {regies.map((s) => (
+              <li key={s.name}>
+                {s.name} : {s.numcli ? `n° client ${s.numcli}` : "pas de régie raccordée"}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          " Aucun service n'est déclaré."
+        )}
+      </div>
       <div className="form-text mt-3">
         Adresses à déclarer à la DGFiP et à laisser joignables depuis Internet (HTTPS) :
         notification <code>{base}/api/payfip/notification</code>, retour de l'usager{" "}

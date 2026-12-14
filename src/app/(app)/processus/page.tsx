@@ -146,6 +146,9 @@ export default async function ProcessusPage({
                             {s.voitTousEspaces ? (
                               <small>Consulte tous les espaces, tous secteurs confondus</small>
                             ) : null}
+                            {s.payfipNumcli ? (
+                              <small>Régie raccordée à PayFiP · n° client {s.payfipNumcli}</small>
+                            ) : null}
                             {s.signataire || s.signataireQualite ? (
                               <small>
                                 Signataire :{" "}
@@ -272,6 +275,15 @@ export default async function ProcessusPage({
                   valeur={s?.signataireQualite}
                   placeholder="Directeur de la communication"
                   aide="Telle qu'elle doit figurer sur la convention, délégation comprise."
+                />
+                <Champ
+                  label="Numéro client PayFiP de la régie"
+                  name="payfip_numcli"
+                  id={`s-numcli-${s?.id ?? 0}`}
+                  valeur={s?.payfipNumcli}
+                  placeholder="000000"
+                  attrs={{ maxLength: 6, inputMode: "numeric", pattern: "\\d{6}" }}
+                  aide="Six chiffres, attribués à la régie du service par la DGFiP à la signature de sa convention PayFiP. Les paiements en ligne des dossiers du service lui sont adressés. Vide : pas de régie raccordée, les factures du service ne se règlent pas en ligne."
                 />
                 <Coches
                   label="Membres (comptes du back-office)"

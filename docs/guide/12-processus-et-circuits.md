@@ -158,7 +158,8 @@ Une étape précède l'un de six gestes sur une réservation :
 1. Onglet **Services**, bouton **Nouveau service** (ou le crayon d'une ligne).
 2. Saisissez le **Nom**, le **Courriel**, le **Téléphone**, choisissez le **Responsable** et cochez les **Membres** parmi les comptes du back-office. Un agent peut appartenir à plusieurs services.
 3. Si une personne signe les conventions du service à la place du signataire de la collectivité, saisissez-la dans **Signataire des conventions** (prénom et nom) et sa **Qualité du signataire** (par exemple « Directeur de la communication »). Laissés vides, le signataire de Paramètres › Collectivité signe ; son nom est rappelé sous le champ.
-4. Pour une **suppléance**, choisissez le service dans **Suppléé par** et indiquez les dates **Du** et **Au** : pendant la période, les membres du service suppléant reçoivent aussi ses étapes.
+4. Si le service a une régie raccordée au paiement en ligne, saisissez son **Numéro client PayFiP de la régie** (six chiffres, remis par la DGFiP à la signature de la convention PayFiP de cette régie) : les paiements en ligne des dossiers du service lui sont adressés. Laissez vide pour un service qui ne fait pas payer ; ses factures ne se règlent alors pas en ligne (ch. 9.23).
+5. Pour une **suppléance**, choisissez le service dans **Suppléé par** et indiquez les dates **Du** et **Au** : pendant la période, les membres du service suppléant reçoivent aussi ses étapes.
 5. Cliquez sur **Enregistrer**.
 
 ![Délégations](captures/processus-delegations.webp)

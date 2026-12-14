@@ -1277,6 +1277,9 @@ model PaiementEnLigne {
   exer          Int
   montant       Float
   mel           String    @db.VarChar(160)
+  /// Numéro client PayFiP de la régie à qui le paiement est adressé : celui du service du
+  /// dossier au moment de l'ouverture. Vide pour le simulateur.
+  numcli        String?   @db.VarChar(6)
   /// T (test) | X (activation) | W (réel).
   saisie        String    @db.VarChar(1)
   /// Tentative jouée sur le simulateur intégré : aucun appel à PayFiP, aucun encaissement.
@@ -1510,6 +1513,10 @@ model Service {
   /// collectivité (Paramètres › Collectivité) signe.
   signataire        String?   @db.VarChar(120)
   signataireQualite String?   @map("signataire_qualite") @db.VarChar(160)
+  /// Numéro client PayFiP de la régie du service (six chiffres), attribué par la DGFiP à la
+  /// signature de sa convention. Vide : le service n'a pas de régie raccordée, ses factures ne
+  /// se règlent pas en ligne.
+  payfipNumcli      String?   @map("payfip_numcli") @db.VarChar(6)
   /// Les agents du service CONSULTENT tous les espaces, tous secteurs confondus (planning,
   /// fiches, dossiers), au-delà de leur périmètre. Ils ne décident toujours que sur leur
   /// périmètre et sur les dossiers de leurs services.

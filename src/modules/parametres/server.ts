@@ -127,7 +127,7 @@ export const ONGLETS: Onglet[] = [
     cle: "payfip",
     label: "Paiement en ligne",
     icone: "credit-card",
-    cles: ["PAYFIP_ENABLED", "PAYFIP_MODE", "PAYFIP_NUMCLI"],
+    cles: ["PAYFIP_ENABLED", "PAYFIP_MODE"],
   },
   { cle: "modules", label: "Modules", icone: "puzzle", cles: MODULES_CLES },
   {
@@ -184,10 +184,6 @@ export function lireOnglet(form: FormData, o: Onglet): Record<string, string> {
     }
     if (key === "PAYFIP_MODE") {
       maj[key] = lireModePayfip(v);
-      continue;
-    }
-    if (key === "PAYFIP_NUMCLI") {
-      maj[key] = v.replace(/\D/g, "").slice(0, 6);
       continue;
     }
     if (key === "SOLDE_MOMENT") {

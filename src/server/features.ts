@@ -4,7 +4,7 @@
  */
 import { notFound } from "next/navigation";
 import type { PermissionCategory } from "@/lib/constantes";
-import { adressePayfipValide, lireModePayfip, numcliValide } from "@/lib/payfip";
+import { adressePayfipValide, lireModePayfip, regieRaccordee } from "@/lib/payfip";
 import { type AppSettings, getSettings } from "@/server/config-store";
 
 export type FeatureName =
@@ -111,18 +111,29 @@ export function signatureEnLigneIn(settings: AppSettings): boolean {
 
 /**
  * Le paiement en ligne est-il proposé aux usagers ? Il faut la facturation, un portail ouvert, le
- * module PayFiP et de quoi l'appeler : un numéro client et une adresse de site que PayFiP accepte
- * pour ses retours (sans port), ou le simulateur (jamais en production, sauf
- * PAYFIP_SIMULATEUR=true pour une démonstration).
+ * module PayFiP et de quoi l'appeler : une adresse de site que PayFiP accepte pour ses retours
+ * (sans port), ou le simulateur (jamais en production, sauf PAYFIP_SIMULATEUR=true pour une
+ * démonstration). Le numéro client, lui, est celui de la régie du service : `payfipPourService`.
  */
 export function payfipDisponibleIn(settings: AppSettings): boolean {
   if (!enabledIn(settings, "payfip") || !enabledIn(settings, "paiements")) return false;
   if (!enabledIn(settings, "portail")) return false;
   if (lireModePayfip(settings.PAYFIP_MODE) === "simulateur")
     return process.env.NODE_ENV !== "production" || process.env.PAYFIP_SIMULATEUR === "true";
+  return adressePayfipValide(`${settings.APP_BASE_URL}/api/payfip/notification`);
+}
+
+/**
+ * Une facture de ce service se règle-t-elle en ligne ? Le paiement en ligne est proposé, et la
+ * régie du service est raccordée à PayFiP (`numcli` : le numéro client du service du dossier,
+ * lu par `numcliPayfipDe`).
+ */
+export function payfipPourService(
+  settings: AppSettings,
+  numcli: string | null | undefined,
+): boolean {
   return (
-    numcliValide(String(settings.PAYFIP_NUMCLI ?? "")) &&
-    adressePayfipValide(`${settings.APP_BASE_URL}/api/payfip/notification`)
+    payfipDisponibleIn(settings) && regieRaccordee(lireModePayfip(settings.PAYFIP_MODE), numcli)
   );
 }
 

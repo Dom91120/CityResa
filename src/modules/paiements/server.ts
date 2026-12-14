@@ -22,13 +22,14 @@ import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { UserFacingError } from "@/server/errors";
 import { pdfFacture } from "@/server/factures";
-import { payfipDisponibleIn } from "@/server/features";
+import { payfipPourService } from "@/server/features";
 import type { CurrentUser } from "@/server/guards";
 import { envoyerDepuisModele } from "@/server/mailer";
 import { invalidateNavCounts } from "@/server/nav";
 import { prochainNumero } from "@/server/numerotation";
 import { normaliser, type Params, param } from "@/server/paging";
 import { variablesDossier } from "@/server/reservations";
+import { numcliPayfipDe } from "@/server/services";
 
 export const INCLUDE_FACTURE_LISTE = {
   paiements: { select: { id: true, montant: true, paidAt: true, mode: true } },
@@ -412,7 +413,7 @@ export async function envoyerFacture(factureId: number): Promise<boolean> {
     where: { id: factureId },
     include: {
       organisation: true,
-      reservation: { select: { id: true } },
+      reservation: { select: { id: true, serviceId: true } },
       origine: { select: { numero: true } },
     },
   });
@@ -460,7 +461,8 @@ export async function envoyerFacture(factureId: number): Promise<boolean> {
       modalites: modalitesFacture(
         f.type,
         f.remboursement,
-        Boolean(f.reservation) && payfipDisponibleIn(await getSettings()),
+        Boolean(f.reservation) &&
+          payfipPourService(await getSettings(), await numcliPayfipDe(f.reservation?.serviceId)),
       ),
       numero_origine: f.origine?.numero ?? "",
       motif: f.motif ?? "",

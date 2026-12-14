@@ -9,7 +9,7 @@ import { dateCourte, montant } from "@/lib/libelles";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { escapeHtml } from "@/server/email-templates";
-import { enabledIn, payfipDisponibleIn } from "@/server/features";
+import { enabledIn, payfipPourService } from "@/server/features";
 import type { Attachment } from "@/server/mailer";
 import {
   chargerReservation,
@@ -17,6 +17,7 @@ import {
   factureRetenue,
   type ReservationComplete,
 } from "@/server/reservations";
+import { numcliPayfipDe } from "@/server/services";
 
 const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -62,7 +63,7 @@ export async function emettrePieces(
         modalites: modalitesFacture(
           types.includes("caution") ? "caution" : types[0],
           null,
-          payfipDisponibleIn(await getSettings()),
+          payfipPourService(await getSettings(), await numcliPayfipDe(dossier.serviceId)),
         ),
       },
       joints,

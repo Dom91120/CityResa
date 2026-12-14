@@ -68,7 +68,7 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
   const [rows, pg] = paginate(triees, params, perPage);
   const peutEditer = page.user.canEdit("paiements");
   // Le journal PayFiP : tant que le module sert, ou qu'un paiement reçu attend un agent.
-  const { aRapprocher, sansReponse } = await compterASurveiller();
+  const { aRapprocher, sansReponse } = await compterASurveiller(page.user.fileDeTravail);
   const aSurveiller = aRapprocher + sansReponse;
   const journalEnLigne = enabledIn(page.user.settings, "payfip") || aSurveiller > 0;
   const exportHref = urlAvec("/paiements/export.csv", page.search, { page: null, per_page: null });
