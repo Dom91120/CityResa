@@ -13,7 +13,13 @@ import { estAdresseLocale } from "@/lib/adresse-site";
 import { decrireBareme, lireBareme } from "@/lib/annulation";
 import { JOURS_ISO, ORGANISATION_TYPES } from "@/lib/constantes";
 import { lireMomentSolde, tauxGeneralAcompte } from "@/lib/facturation";
-import { lireModePayfip, MODES_PAYFIP, type ModePayfip, numcliValide } from "@/lib/payfip";
+import {
+  adressePayfipValide,
+  lireModePayfip,
+  MODES_PAYFIP,
+  type ModePayfip,
+  numcliValide,
+} from "@/lib/payfip";
 import { lireReglePieces, REGLES_PIECES } from "@/lib/pieces";
 import { colorMix, contraste, normalizeColor } from "@/lib/theming";
 import type { AppSettings } from "@/server/config-store";
@@ -743,9 +749,11 @@ export function VoletPayfip({ cfg }: { cfg: AppSettings }) {
         ? "le portail est fermé"
         : mode !== "simulateur" && !numcliValide(cfg.PAYFIP_NUMCLI)
           ? "le numéro client PayFiP manque (six chiffres)"
-          : !payfipDisponibleIn(cfg)
-            ? "le simulateur n'est pas autorisé en production"
-            : null;
+          : mode !== "simulateur" && !adressePayfipValide(`${base}/api/payfip/notification`)
+            ? `l'adresse du site (${base}) n'est pas de celles que PayFiP accepte : en http(s), sans indication de port`
+            : !payfipDisponibleIn(cfg)
+              ? "le simulateur n'est pas autorisé en production"
+              : null;
   return (
     <>
       <p className="form-section-aide">
@@ -771,7 +779,7 @@ export function VoletPayfip({ cfg }: { cfg: AppSettings }) {
         <div className="alert alert-warning small">
           {mode === "simulateur"
             ? "Mode simulateur : un écran de CityRésa remplace la page PayFiP. Les factures passent « Payée » sans qu'aucune somme soit encaissée."
-            : "Mode de test ou d'activation : les factures passent « Payée » sur la foi de paiements qui ne sont pas des encaissements ordinaires. Passez en production avant d'ouvrir le service aux usagers."}
+            : "Mode de test ou d'activation : les factures passent « Payée » sur la foi de paiements qui ne sont pas des encaissements ordinaires. PayFiP n'y accepte que des montants sans centimes, différents d'un essai à l'autre. Passez en production avant d'ouvrir le service aux usagers."}
         </div>
       ) : null}
       <Grille colonnes={2}>
@@ -795,8 +803,8 @@ export function VoletPayfip({ cfg }: { cfg: AppSettings }) {
         Adresses à déclarer à la DGFiP et à laisser joignables depuis Internet (HTTPS) :
         notification <code>{base}/api/payfip/notification</code>, retour de l'usager{" "}
         <code>{base}/api/payfip/retour</code>. Web service appelé : <code>{cfg.PAYFIP_URL}</code>{" "}
-        (variable d'environnement PAYFIP_URL). Une tâche planifiée revérifie toutes les dix minutes
-        les paiements restés sans réponse.
+        (variable d'environnement PAYFIP_URL). Une tâche planifiée relit les paiements restés sans
+        réponse, chacun au plus toutes les trente minutes.
       </div>
     </>
   );

@@ -53,6 +53,8 @@ Base locale : conteneur Docker `cityresa-pg` (PostgreSQL 18, port 5435) ; voir `
 - Paiement en ligne PayFiP (mode web service) : règles pures dans `src/lib/payfip.ts`, appels et
   imputation dans `src/server/payfip.ts`. Le résultat d'un paiement se relit toujours auprès de
   PayFiP (`verifierTentative`) ; ni le retour du navigateur ni la notification ne sont crus.
+  L'état de la conformité au guide de la DGFiP (corrigé, ouvert, non vérifié) se tient dans
+  `docs/PAYFIP-CONFORMITE.md`, à mettre à jour avec toute évolution du paiement en ligne.
 - Dates : instants `timestamptz` en base, saisie et affichage en heure de Paris (`src/lib/paris-time.ts`).
 - Schéma : toute évolution passe par une migration Prisma.
 - Compte admin : mot de passe aléatoire affiché en console, jamais de mot de passe par défaut.

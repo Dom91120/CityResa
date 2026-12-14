@@ -188,7 +188,34 @@ Deux fournisseurs dans **Paramètres → SMS** :
   API « simple ». `SMS_SENDER` est l'émetteur alphanumérique (11 caractères max). Les numéros
   sont normalisés en `+33 6/7…` ; sans numéro mobile valide, le code part par courriel.
 
-## 9. Mise à jour
+## 9. Paiement en ligne (PayFiP)
+
+À prévoir avant de passer le module en **Test PayFiP** (Paramètres → Paiement en ligne). Source :
+`docs/Guide de mise en oeuvre PayFiP Régie Web_service_juin2025-1.pdf`, § 2 et annexe 11.
+
+- **Adresse du site** : `APP_BASE_URL` en https, **sans indication de port**, sur un nom de
+  domaine joignable depuis Internet. PayFiP refuse une adresse avec port et ne notifie jamais une
+  adresse privée ou `localhost`.
+- **Sortie** : autoriser le serveur à joindre `145.242.11.87` sur le port 443 (web service
+  `PAYFIP_URL`, par défaut `https://www.payfip.gouv.fr/tpa/services/securite`).
+- **Entrée** : laisser passer vers `/api/payfip/notification` les notifications de
+  `145.242.11.3`, `145.242.11.240` et `145.242.11.241` (port 443). La route n'exige pas de
+  filtrage : elle ne fait que déclencher une relecture auprès de PayFiP. `/api/payfip/retour`
+  reçoit le navigateur de l'usager, donc tout Internet.
+- **Certificat et nom de domaine** : les communiquer au correspondant moyens de paiement de la
+  DDFiP, avec l'adresse de notification. La prise en compte demande 24 heures (les certificats
+  sont intégrés par la DGFiP le premier jeudi du mois) ; un paiement de test avant, un autre
+  après. À refaire à tout changement de nom de domaine.
+- **Essais** : en test et en activation, un montant sans centimes et différent à chaque essai ;
+  cartes de test dans le guide (§ 3.5.3). Une plateforme de qualification existe sur demande
+  (`PAYFIP_URL=https://www.tipi-client.budget.gouv.fr/tpa/services/securite`, puis redémarrer :
+  l'origine est aussi autorisée par la CSP).
+- **Régie** : conserver un an les tickets de paiement et les fichiers de remise que PayFiP envoie
+  par courriel ; ils servent au rapprochement bancaire.
+
+L'état de la conformité au guide est tenu dans `docs/PAYFIP-CONFORMITE.md`.
+
+## 10. Mise à jour
 
 ```bash
 git pull
@@ -201,7 +228,7 @@ docker image prune -f
 Faites une sauvegarde avant toute mise à jour qui apporte une migration (`prisma/migrations`).
 La version de l'application est visible dans **Aide**.
 
-## 10. Dépannage
+## 11. Dépannage
 
 | Symptôme | Piste |
 | --- | --- |

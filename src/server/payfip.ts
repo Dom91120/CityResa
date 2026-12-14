@@ -16,11 +16,13 @@ import { encaissable } from "@/lib/factures";
 import { montant } from "@/lib/libelles";
 import { todayParisISO } from "@/lib/paris-time";
 import {
+  adressePayfipValide,
   type DetailPaiement,
   ecartDetail,
   enCentimes,
   enveloppeCreerPaiement,
   enveloppeDetailPaiement,
+  exerDe,
   expiree,
   instantTransaction,
   issueDe,
@@ -28,14 +30,17 @@ import {
   lireErreurPayfip,
   lireIdOp,
   lireModePayfip,
+  montantDEssaiAccepte,
   objetDe,
+  operationPurgee,
   PAYFIP_RELECTURE_MS,
   PAYFIP_RESULTAT_INCONNU,
+  paiementEnCours,
   payableEnLigne,
   refdetDe,
   referencePaiement,
+  relectureDue,
   relisible,
-  reprenable,
   saisieDe,
   urlPagePaiement,
 } from "@/lib/payfip";
@@ -103,10 +108,12 @@ async function appelSoap(url: string, corps: string): Promise<ReponseSoap> {
 type Lecture =
   | { etat: "detail"; detail: DetailPaiement }
   | { etat: "inconnu" }
+  /** PayFiP a effacé l'opération : abandonnée avant la page de carte. */
+  | { etat: "purgee" }
   | { etat: "erreur"; message: string };
 
 /** Le résultat d'une opération, relu auprès de PayFiP. */
-async function lireResultat(cfg: AppSettings, idOp: string): Promise<Lecture> {
+async function lireResultat(cfg: AppSettings, idOp: string, createdAt: Date): Promise<Lecture> {
   let rep: ReponseSoap;
   try {
     rep = await appelSoap(cfg.PAYFIP_URL, enveloppeDetailPaiement(idOp));
@@ -117,8 +124,11 @@ async function lireResultat(cfg: AppSettings, idOp: string): Promise<Lecture> {
   const erreur = lireErreurPayfip(rep.xml);
   if (erreur) {
     if (erreur.code === PAYFIP_RESULTAT_INCONNU) return { etat: "inconnu" };
-    // Toute autre faute (opération inconnue, purgée…) est aussi « pas de résultat » : seul un
-    // résultat rendu par PayFiP clôt une tentative, on continue donc de relire.
+    // P1 sur une opération de plus de deux heures : PayFiP l'a purgée, elle n'aura jamais de
+    // résultat. Il n'y a plus rien à relire.
+    if (operationPurgee(erreur.code, createdAt)) return { etat: "purgee" };
+    // Toute autre faute est « pas de résultat » : seul PayFiP clôt une tentative, on continue
+    // donc de relire, à intervalles espacés.
     journal.avert("payfip", "recupererDetailPaiementSecurise en erreur", { idOp, ...erreur });
     return { etat: "erreur", message: `${erreur.code} ${erreur.libelle}`.trim() };
   }
@@ -183,8 +193,8 @@ export type Depart = { url: string } | { dejaReglee: true };
 
 /**
  * L'usager part payer une facture : rend l'adresse de la page de paiement. Les tentatives encore
- * ouvertes sont d'abord revérifiées (un paiement déjà fait s'impute et rien n'est rouvert) ; une
- * opération toute récente resservira plutôt que d'en créer une seconde.
+ * ouvertes sont d'abord revérifiées (un paiement déjà fait s'impute et rien n'est rouvert), puis
+ * une nouvelle opération est créée : PayFiP n'accepte qu'une redirection par opération.
  */
 export async function demarrerPaiement(
   factureId: number,
@@ -213,16 +223,31 @@ export async function demarrerPaiement(
   if (!payableEnLigne(f, reste))
     throw new UserFacingError("Cette facture ne se règle pas en ligne.");
 
-  const reprise = await prisma.paiementEnLigne.findFirst({
-    where: { factureId, status: "cree", simulateur },
-    orderBy: { createdAt: "desc" },
-  });
-  if (reprise && reprenable(reprise.createdAt) && enCentimes(reprise.montant) === enCentimes(reste))
-    return { url: adressePaiement(cfg, reprise) };
-
+  // Une opération PayFiP ne sert qu'à une redirection : chaque départ en ouvre une nouvelle,
+  // même si la précédente est toute récente (l'usager est revenu sans payer, ou a recliqué).
   const refdet = refdetDe(f.numero, f.paiements.length);
   const saisie = saisieDe(mode);
-  const exer = Number(todayParisISO(f.createdAt).slice(0, 4));
+  const exer = exerDe(
+    Number(todayParisISO(f.createdAt).slice(0, 4)),
+    Number(todayParisISO().slice(0, 4)),
+  );
+  const urlnotif = `${cfg.APP_BASE_URL}/api/payfip/notification`;
+  const urlredirect = `${cfg.APP_BASE_URL}/api/payfip/retour`;
+  if (!simulateur) {
+    // Deux refus de PayFiP connus d'avance : autant le dire clairement que d'essuyer un code.
+    if (!adressePayfipValide(urlnotif) || !adressePayfipValide(urlredirect)) {
+      journal.erreur("payfip", "adresse du site refusée par PayFiP (port, protocole, longueur)", {
+        base: cfg.APP_BASE_URL,
+      });
+      throw new UserFacingError(
+        "Le paiement en ligne n'est pas disponible : l'adresse du site n'est pas de celles que PayFiP accepte. Réglez en régie ou prévenez la collectivité.",
+      );
+    }
+    if (saisie !== "W" && !montantDEssaiAccepte(enCentimes(reste)))
+      throw new UserFacingError(
+        `Le paiement en ligne est en phase d'essai (${saisie === "X" ? "activation" : "test"} PayFiP) : seules les factures d'un montant sans centimes s'y règlent. Celle-ci est de ${montant(reste)}.`,
+      );
+  }
   const mel =
     user.email.length >= 6 && user.email.length <= 80 ? user.email : cfg.COLLECTIVITE_EMAIL;
   let idOp: string;
@@ -240,8 +265,8 @@ export async function demarrerPaiement(
           objet: objetDe(`${f.numero} ${f.libelle}`),
           montant: enCentimes(reste),
           mel,
-          urlnotif: `${cfg.APP_BASE_URL}/api/payfip/notification`,
-          urlredirect: `${cfg.APP_BASE_URL}/api/payfip/retour`,
+          urlnotif,
+          urlredirect,
           saisie,
         }),
       );
@@ -297,6 +322,20 @@ function adressePaiement(cfg: AppSettings, t: { idOp: string; simulateur: boolea
     : urlPagePaiement(cfg.PAYFIP_URL, t.idOp);
 }
 
+/**
+ * Les factures dont un paiement en ligne est peut-être en cours : l'écran le dit à l'usager avant
+ * qu'il n'en ouvre un second.
+ */
+export async function facturesEnCoursDePaiement(factureIds: number[]): Promise<Set<number>> {
+  if (!factureIds.length) return new Set();
+  const now = new Date();
+  const ouvertes = await prisma.paiementEnLigne.findMany({
+    where: { factureId: { in: factureIds }, status: "cree" },
+    select: { factureId: true, status: true, createdAt: true },
+  });
+  return new Set(ouvertes.filter((t) => paiementEnCours(t, now)).map((t) => t.factureId));
+}
+
 // ── Vérification et imputation ──
 
 /** Les statuts d'une tentative que PayFiP n'a pas close. */
@@ -331,9 +370,14 @@ export async function verifierTentative(idOp: string): Promise<Tentative | null>
     // Une tentative simulée ne s'impute jamais là où le simulateur n'a pas cours.
     if (!simulateurPermis()) return clore({ status: "expire", erreur: "Simulateur non autorisé." });
     lecture = lireSimulation(t);
-  } else lecture = await lireResultat(cfg, idOp);
+  } else lecture = await lireResultat(cfg, idOp, t.createdAt);
 
   if (lecture.etat === "inconnu") return attendre();
+  if (lecture.etat === "purgee")
+    return clore({
+      status: "abandonne",
+      erreur: "Opération effacée par PayFiP : abandonnée avant la page de paiement.",
+    });
   if (lecture.etat === "erreur") return attendre(lecture.message);
 
   const d = lecture.detail;
@@ -448,26 +492,23 @@ export async function marquerRapproche(id: number, acteur: string): Promise<void
 
 /**
  * Tâche planifiée : revérifie les tentatives restées ouvertes (usager parti sans revenir,
- * notification perdue). Les tentatives expirées sont encore relues sept jours, une fois par heure.
+ * notification perdue), une à une et à intervalles espacés (`relectureDue`) : trente minutes
+ * entre deux lectures, une heure une fois la tentative expirée, pendant sept jours.
  */
 export async function rapprocherTentativesOuvertes(): Promise<string> {
-  const now = Date.now();
-  const ilYAUneHeure = new Date(now - 3_600_000);
-  const ouvertes = await prisma.paiementEnLigne.findMany({
+  const now = new Date();
+  const candidates = await prisma.paiementEnLigne.findMany({
     where: {
       OR: [
-        { status: "cree", createdAt: { lt: new Date(now - 3 * 60_000) } },
-        {
-          status: "expire",
-          createdAt: { gt: new Date(now - PAYFIP_RELECTURE_MS) },
-          OR: [{ verifiedAt: null }, { verifiedAt: { lt: ilYAUneHeure } }],
-        },
+        { status: "cree" },
+        { status: "expire", createdAt: { gt: new Date(now.getTime() - PAYFIP_RELECTURE_MS) } },
       ],
     },
-    select: { idOp: true },
+    select: { idOp: true, status: true, createdAt: true, verifiedAt: true },
     orderBy: { createdAt: "asc" },
-    take: 200,
   });
+  // Chaque opération est relue une à une, et pas plus souvent que PayFiP ne le permet.
+  const ouvertes = candidates.filter((t) => relectureDue(t, now)).slice(0, 200);
   const bilan: Record<string, number> = {};
   for (const o of ouvertes) {
     const t = await verifierTentative(o.idOp);

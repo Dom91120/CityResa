@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  adressePayfipValide,
   baliseXml,
   ecartDetail,
   enCentimes,
   enveloppeCreerPaiement,
   enveloppeDetailPaiement,
+  exerDe,
   expiree,
   instantTransaction,
   issueDe,
@@ -12,15 +14,18 @@ import {
   lireErreurPayfip,
   lireIdOp,
   lireModePayfip,
+  montantDEssaiAccepte,
   numcliValide,
   objetDe,
+  operationPurgee,
   originePayfip,
   PAYFIP_URL_DEFAUT,
+  paiementEnCours,
   payableEnLigne,
   refdetDe,
   referencePaiement,
+  relectureDue,
   relisible,
-  reprenable,
   saisieDe,
   urlPagePaiement,
 } from "@/lib/payfip";
@@ -90,7 +95,8 @@ describe("payfip : référence et objet", () => {
     expect(objetDe("F260012 Acompte · Salle des fêtes – 12/06 (soirée)")).toBe(
       "F260012 Acompte Salle des fetes 12 06 soiree",
     );
-    expect(objetDe("é".repeat(150))).toBe("e".repeat(100));
+    // « Moins de 100 caractères » : 99 au plus.
+    expect(objetDe("é".repeat(150))).toBe("e".repeat(99));
     expect(objetDe(`${"a".repeat(99)} b`)).toBe("a".repeat(99));
   });
 });
@@ -223,10 +229,8 @@ describe("payfip : issue d'une tentative", () => {
     expect(ecartDetail(t, { ...net, exer: "2025" }, "006382")).toContain("exercice");
   });
 
-  it("une opération récente resservira, une vieille expire", () => {
+  it("une tentative sans résultat expire au bout d'un jour", () => {
     const now = new Date("2026-12-09T12:00:00Z");
-    expect(reprenable(new Date("2026-12-09T11:55:00Z"), now)).toBe(true);
-    expect(reprenable(new Date("2026-12-09T11:45:00Z"), now)).toBe(false);
     expect(expiree(new Date("2026-12-08T12:30:00Z"), now)).toBe(false);
     expect(expiree(new Date("2026-12-08T11:59:00Z"), now)).toBe(true);
   });
@@ -238,6 +242,117 @@ describe("payfip : issue d'une tentative", () => {
     expect(relisible("expire", new Date("2026-12-02T11:00:00Z"), now)).toBe(false);
     expect(relisible("abandonne", new Date("2026-12-09T11:00:00Z"), now)).toBe(false);
     expect(relisible("paye", new Date("2026-12-09T11:00:00Z"), now)).toBe(false);
+  });
+
+  it("un paiement est peut-être en cours tant que sa page peut s'ouvrir (15 min)", () => {
+    const now = new Date("2026-12-09T12:00:00Z");
+    expect(
+      paiementEnCours({ status: "cree", createdAt: new Date("2026-12-09T11:50:00Z") }, now),
+    ).toBe(true);
+    expect(
+      paiementEnCours({ status: "cree", createdAt: new Date("2026-12-09T11:44:00Z") }, now),
+    ).toBe(false);
+    expect(
+      paiementEnCours({ status: "abandonne", createdAt: new Date("2026-12-09T11:59:00Z") }, now),
+    ).toBe(false);
+  });
+
+  it("la tâche ne relit pas une tentative plus souvent que PayFiP ne le permet", () => {
+    const now = new Date("2026-12-09T12:00:00Z");
+    const a = (iso: string) => new Date(iso);
+    // L'usager est en train de payer : rien avant trois minutes.
+    expect(
+      relectureDue({ status: "cree", createdAt: a("2026-12-09T11:58:00Z"), verifiedAt: null }, now),
+    ).toBe(false);
+    expect(
+      relectureDue({ status: "cree", createdAt: a("2026-12-09T11:56:00Z"), verifiedAt: null }, now),
+    ).toBe(true);
+    // Déjà relue : trente minutes au moins entre deux lectures.
+    expect(
+      relectureDue(
+        {
+          status: "cree",
+          createdAt: a("2026-12-09T10:00:00Z"),
+          verifiedAt: a("2026-12-09T11:40:00Z"),
+        },
+        now,
+      ),
+    ).toBe(false);
+    expect(
+      relectureDue(
+        {
+          status: "cree",
+          createdAt: a("2026-12-09T10:00:00Z"),
+          verifiedAt: a("2026-12-09T11:30:00Z"),
+        },
+        now,
+      ),
+    ).toBe(true);
+    // Expirée : une heure, et plus du tout passé sept jours.
+    expect(
+      relectureDue(
+        {
+          status: "expire",
+          createdAt: a("2026-12-07T10:00:00Z"),
+          verifiedAt: a("2026-12-09T11:20:00Z"),
+        },
+        now,
+      ),
+    ).toBe(false);
+    expect(
+      relectureDue(
+        {
+          status: "expire",
+          createdAt: a("2026-12-07T10:00:00Z"),
+          verifiedAt: a("2026-12-09T10:59:00Z"),
+        },
+        now,
+      ),
+    ).toBe(true);
+    expect(
+      relectureDue(
+        { status: "expire", createdAt: a("2026-12-01T10:00:00Z"), verifiedAt: null },
+        now,
+      ),
+    ).toBe(false);
+    expect(
+      relectureDue({ status: "paye", createdAt: a("2026-12-09T10:00:00Z"), verifiedAt: null }, now),
+    ).toBe(false);
+  });
+
+  it("P1 clôt une opération de plus de deux heures : PayFiP l'a purgée", () => {
+    const now = new Date("2026-12-09T12:00:00Z");
+    expect(operationPurgee("P1", new Date("2026-12-09T09:59:00Z"), now)).toBe(true);
+    expect(operationPurgee("P1", new Date("2026-12-09T11:00:00Z"), now)).toBe(false);
+    expect(operationPurgee("P5", new Date("2026-12-08T09:00:00Z"), now)).toBe(false);
+  });
+
+  it("l'exercice est l'année de la facture, bornée à l'année en cours et à la précédente", () => {
+    expect(exerDe(2026, 2026)).toBe(2026);
+    expect(exerDe(2025, 2026)).toBe(2025);
+    expect(exerDe(2023, 2026)).toBe(2025);
+    expect(exerDe(2027, 2026)).toBe(2026);
+  });
+
+  it("une adresse de notification ou de retour : http(s), sans port, moins de 250 caractères", () => {
+    expect(adressePayfipValide("https://reservations.exemple.fr/api/payfip/retour")).toBe(true);
+    expect(adressePayfipValide("http://reservations.exemple.fr/api/payfip/retour")).toBe(true);
+    expect(adressePayfipValide("http://localhost:3000/api/payfip/retour")).toBe(false);
+    expect(adressePayfipValide("https://reservations.exemple.fr:8443/api/payfip/retour")).toBe(
+      false,
+    );
+    expect(adressePayfipValide("ftp://reservations.exemple.fr/retour")).toBe(false);
+    expect(adressePayfipValide("/api/payfip/retour")).toBe(false);
+    expect(adressePayfipValide(`https://exemple.fr/${"a".repeat(240)}`)).toBe(false);
+  });
+
+  it("en test et en activation, seul un montant sans centimes passe", () => {
+    expect(montantDEssaiAccepte(8500)).toBe(true);
+    expect(montantDEssaiAccepte(8550)).toBe(false);
+  });
+
+  it("l'idOp se lit aussi écrit en minuscules, comme dans les exemples du guide", () => {
+    expect(lireIdOp(`<return><idop>${IDOP}</idop></return>`)).toBe(IDOP);
   });
 
   it("la référence du règlement nomme le moyen et l'autorisation", () => {

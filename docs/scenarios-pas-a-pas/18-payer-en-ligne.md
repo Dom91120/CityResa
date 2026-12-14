@@ -95,7 +95,8 @@ rouvrez le portail. Gardez la **console** du serveur visible, les courriels s'y 
     des paiements PayFiP restés ouverts**, bouton **Exécuter**.
 
     ✔ **Résultat attendu** : la tâche répond « aucune tentative à relire ». Elle tourne toutes
-    les dix minutes et relit auprès de PayFiP le résultat des paiements dont l'usager n'est pas
+    les dix minutes et relit auprès de PayFiP, un par un et au plus toutes les trente minutes pour
+    chacun, le résultat des paiements dont l'usager n'est pas
     revenu (navigateur fermé, coupure) : payés, ils sont enregistrés ; sans résultat au bout de
     vingt-quatre heures, ils sont marqués expirés, et encore relus pendant sept jours.
 

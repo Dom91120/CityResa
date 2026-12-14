@@ -28,6 +28,7 @@ import { forParent } from "@/server/documents";
 import { payfipDisponibleIn } from "@/server/features";
 import { idDeRoute } from "@/server/guards";
 import { contexteUsager } from "@/server/page";
+import { facturesEnCoursDePaiement } from "@/server/payfip";
 import { deviser } from "@/server/reservations";
 
 export const metadata = { title: "Ma réservation - CityRésa" };
@@ -60,6 +61,10 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
   const aPayerEnLigne = (f: (typeof r.factures)[number]) =>
     enLigne && payableEnLigne(f, resteDe(f));
   const unePayable = r.factures.some(aPayerEnLigne);
+  // Un paiement ouvert il y a peu attend peut-être sa validation : l'usager en est prévenu.
+  const enCoursEnLigne = unePayable
+    ? await facturesEnCoursDePaiement(r.factures.filter(aPayerEnLigne).map((f) => f.id))
+    : new Set<number>();
   // Un avenant ne se signe que sur un dossier vivant : annulé, refusé ou clos, il n'attend plus rien.
   const avenantASigner =
     features.signature && ["signee", "confirmee"].includes(r.status)
@@ -413,6 +418,11 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                         <td className="text-end">{montant(f.montantTtc)}</td>
                         <td>
                           <StatutFacture status={f.status} />
+                          {enCoursEnLigne.has(f.id) ? (
+                            <small className="d-block text-muted">
+                              Paiement en ligne en cours de validation
+                            </small>
+                          ) : null}
                         </td>
                         <td>{f.dueAt ? dateCourte(f.dueAt) : "—"}</td>
                         <td className="text-end text-nowrap">
@@ -427,7 +437,11 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                               <button
                                 type="submit"
                                 className="btn btn-sm btn-primary"
-                                title={`Régler ${montant(resteDe(f))} par carte sur PayFiP, le site de paiement de la DGFiP`}
+                                title={
+                                  enCoursEnLigne.has(f.id)
+                                    ? "Un paiement en ligne ouvert il y a moins d'un quart d'heure attend peut-être sa validation : ne payez à nouveau que si vous l'avez abandonné"
+                                    : `Régler ${montant(resteDe(f))} par carte sur PayFiP, le site de paiement de la DGFiP`
+                                }
                               >
                                 <Icone nom="credit-card" taille={13} /> Payer en ligne
                               </button>

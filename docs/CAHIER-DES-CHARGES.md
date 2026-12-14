@@ -716,7 +716,9 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
   un futur connecteur.
 - **Paiement par carte en ligne** (PayFiP, mode Régie web service) : intégré le 9 décembre 2026,
   éprouvé sur simulateur seulement ; reste à le valider sur la plateforme de test de la DGFiP
-  avec le numéro client de la régie. Les cautions restent réglées en régie.
+  avec le numéro client de la régie. Les cautions restent réglées en régie. Relu le 14 décembre
+  2026 contre le guide de mise en œuvre de la DGFiP (juin 2025) : écarts corrigés, points ouverts
+  et points non vérifiés sont tenus dans `docs/PAYFIP-CONFORMITE.md`.
 - **Dégressivité avancée** (remise par volume d'heures, tarifs saisonniers) : non automatique ;
   elle s'obtient aujourd'hui par les forfaits, la gratuité et les grilles par profil.
 - **Multisalle dans un même dossier** : une demande porte un espace ; plusieurs salles donnent

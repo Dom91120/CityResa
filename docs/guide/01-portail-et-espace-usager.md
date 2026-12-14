@@ -267,6 +267,8 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
    - **Payer en ligne**, quand le bouton est proposé : vous êtes conduit sur PayFiP, le site de paiement sécurisé de la Direction générale des Finances publiques. Payez par carte, puis laissez-vous ramener sur votre dossier : un message confirme le paiement et la facture passe aussitôt à « Payée ». Si vous abandonnez ou si votre banque refuse, rien n'est débité et vous pouvez réessayer.
 
 ![Payer une facture en ligne](captures/usager-payer-en-ligne.webp)
+- Si vous avez ouvert un paiement en ligne il y a moins d'un quart d'heure sans que son résultat soit connu, la facture porte la mention « Paiement en ligne en cours de validation » : ne payez à nouveau que si vous aviez abandonné le premier. Sur le PDF de la facture, les modalités de règlement donnent l'adresse de votre espace.
+
 *Figure — la rubrique Factures quand le paiement en ligne est ouvert : le bouton **Payer en ligne** sur la facture à régler.*
 
 3. Pour annuler, cliquez sur **Annuler ma réservation**, indiquez un motif facultatif, puis **Confirmer l'annulation**.

@@ -605,7 +605,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 | Rappels J-7 / J-1 aux usagers | 7 h 00 | Rappelle leur réservation aux usagers 7 jours avant et la veille | un des rappels est activé (onglet Réservations) |
 | Relances de signature | 7 h 15 | Relance les usagers qui n'ont pas signé leur convention | module Signature électronique activé |
 | Relances des factures échues | 7 h 30 | Prévient l'usager d'une facture non réglée après l'échéance (au plus une fois par semaine) | module Facturation et paiements activé |
-| Paiement en ligne : vérification des paiements PayFiP restés ouverts | toutes les 10 min | Relit auprès de PayFiP le résultat des paiements dont l'usager n'est pas revenu ; les enregistre ; sans résultat après 24 h ils sont « expirés » mais encore relus sept jours | paiement en ligne activé |
+| Paiement en ligne : vérification des paiements PayFiP restés ouverts | toutes les 10 min | Relit auprès de PayFiP le résultat des paiements dont l'usager n'est pas revenu, un par un et au plus toutes les 30 min pour chacun ; les enregistre ; sans résultat après 24 h ils sont « expirés » mais encore relus sept jours, une fois par heure | paiement en ligne activé |
 | Options : relance avant échéance et libération d'office | 7 h 40 | Relance les options proches de leur date limite, libère sans frais celles qui sont échues | toujours |
 | Récapitulatif quotidien des agents | 7 h 45 | Courriel aux administrateurs, gestionnaires et agents : demandes à traiter, messages, signatures, factures, créneaux du jour | toujours (seuls les agents qui acceptent les courriels le reçoivent) |
 | Planning hebdomadaire envoyé aux gestionnaires | 6 h 30, le jour choisi | Envoie aux gestionnaires et agents notifiés de chaque espace son planning de la semaine en PDF | planning hebdomadaire activé (onglet Réservations) |
@@ -700,7 +700,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 **Comment faire**
 
 1. Faites vos essais en mode **Simulateur intégré** : activez l'interrupteur, enregistrez, puis payez une facture depuis le compte d'un usager.
-2. Une fois la convention PayFiP signée avec la DGFiP, saisissez le **Numéro client**, passez en **Test PayFiP** et payez une facture avec une carte de test.
+2. Une fois la convention PayFiP signée avec la DGFiP, saisissez le **Numéro client**, passez en **Test PayFiP** et payez une facture avec une carte de test. PayFiP n'y accepte qu'un montant **sans centimes**, et **différent à chaque essai** : choisissez des factures de 85 €, 120 €… (une facture de 85,50 € est refusée, avec un message qui le dit).
 3. Faites le paiement d'**Activation** demandé par la DGFiP.
 4. Passez en **Production**.
 
@@ -709,4 +709,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 - Le paiement en ligne suppose le module **Facturation et paiements** actif et le portail ouvert.
 - En simulateur, en test et en activation, les factures passent « Payée » sans encaissement ordinaire : ne laissez pas ces modes ouverts aux usagers.
 - Les cautions ne se paient pas en ligne ; le montant d'un paiement va de 1 € à 100 000 €.
+- L'adresse du site (`APP_BASE_URL`) sert aux retours de PayFiP : elle doit être en http(s), **sans indication de port** et joignable depuis Internet. Sinon le bandeau orange le signale et le bouton « Payer en ligne » n'est pas proposé.
+- L'exercice transmis à PayFiP est l'année de la facture ; PayFiP n'acceptant que l'année en cours et la précédente, une facture plus ancienne part sur l'exercice précédent.
+- Les prérequis réseau (adresses de la DGFiP à autoriser, certificat et nom de domaine à lui communiquer) sont dans le guide de déploiement ; l'état de la conformité au guide de la DGFiP est tenu dans `docs/PAYFIP-CONFORMITE.md`.
 - L'adresse du web service appelé est celle de la DGFiP ; elle ne se change que par la variable d'environnement `PAYFIP_URL` (installation).

@@ -86,7 +86,7 @@ export function refdetDe(numero: string, rang = 0): string {
   return (base.slice(0, 30 - suffixe.length) + suffixe).padStart(6, "0");
 }
 
-/** L'objet du paiement : 100 caractères au plus, lettres sans accent, chiffres et espaces. */
+/** L'objet du paiement : moins de 100 caractères, lettres sans accent, chiffres et espaces. */
 export function objetDe(texte: string): string {
   return texte
     .normalize("NFD")
@@ -94,8 +94,37 @@ export function objetDe(texte: string): string {
     .replace(/[^A-Za-z0-9 ]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 100)
+    .slice(0, 99)
     .trim();
+}
+
+/**
+ * L'exercice transmis (`exer`) : l'année de la facture, que PayFiP n'accepte que si elle est
+ * l'année en cours ou la précédente. Une facture plus ancienne part sur l'exercice précédent :
+ * la régie la retrouve par sa référence.
+ */
+export function exerDe(anneeFacture: number, anneeCourante: number): number {
+  return Math.min(anneeCourante, Math.max(anneeFacture, anneeCourante - 1));
+}
+
+/**
+ * PayFiP accepte-t-il cette adresse de notification ou de retour ? En http(s), sans indication
+ * de port, de moins de 250 caractères (contrôles de l'annexe 8 du guide). Qu'elle soit joignable
+ * depuis Internet ne se vérifie pas ici.
+ */
+export function adressePayfipValide(url: string): boolean {
+  if (url.length >= 250) return false;
+  try {
+    const u = new URL(url);
+    return (u.protocol === "https:" || u.protocol === "http:") && u.port === "";
+  } catch {
+    return false;
+  }
+}
+
+/** En test et en activation, PayFiP n'accepte qu'un montant sans centimes. */
+export function montantDEssaiAccepte(centimes: number): boolean {
+  return centimes % 100 === 0;
 }
 
 /** La page de paiement de PayFiP pour une opération, d'après l'adresse du service. */
@@ -182,10 +211,29 @@ export function lireErreurPayfip(xml: string): ErreurPayfip | null {
 
 /** P5 : PayFiP ne connaît pas encore le résultat (l'usager n'a pas fini, ou n'est jamais venu). */
 export const PAYFIP_RESULTAT_INCONNU = "P5";
+/** P1 : PayFiP ne connaît pas (ou plus) l'opération. */
+export const PAYFIP_OPERATION_INCONNUE = "P1";
 
-/** L'`idOp` d'une réponse à `creerPaiementSecurise`. */
+/** PayFiP tient pour abandonnée une opération restée deux heures sans résultat. */
+export const PAYFIP_ABANDON_MS = 2 * 3_600_000;
+
+/**
+ * L'opération a-t-elle été purgée par PayFiP ? Un abandon avant la page de carte est effacé la
+ * nuit suivante : l'opération répond alors P1, pour de bon. Sur une opération de moins de deux
+ * heures, P1 serait une anomalie : on attend.
+ */
+export function operationPurgee(code: string, createdAt: Date, now = new Date()): boolean {
+  return (
+    code === PAYFIP_OPERATION_INCONNUE && now.getTime() - createdAt.getTime() >= PAYFIP_ABANDON_MS
+  );
+}
+
+/**
+ * L'`idOp` d'une réponse à `creerPaiementSecurise`. Le WSDL l'écrit `idOp`, les exemples du
+ * guide `idop` : les deux se lisent.
+ */
 export function lireIdOp(xml: string): string | null {
-  const v = baliseXml(xml, "idOp");
+  const v = baliseXml(xml, "idOp") ?? baliseXml(xml, "idop");
   return v && /^[A-Za-z0-9-]{8,64}$/.test(v) ? v : null;
 }
 
@@ -279,15 +327,25 @@ export const PAIEMENT_EN_LIGNE_STATUS: Record<string, { label: string; teinte: s
   expire: { label: "Expiré", teinte: "slate" },
 };
 
-/** Une opération PayFiP s'ouvre dans le quart d'heure : en deçà, la même sert à nouveau. */
-export const PAYFIP_REPRISE_MS = 10 * 60_000;
+/** La page de paiement d'une opération s'ouvre dans le quart d'heure, et une seule fois. */
+export const PAYFIP_VALIDITE_IDOP_MS = 15 * 60_000;
+/** Première relecture d'office d'une tentative dont l'usager n'est pas revenu. */
+export const PAYFIP_PREMIERE_RELECTURE_MS = 3 * 60_000;
+/** Les relectures suivantes sont espacées d'au moins trente minutes (guide § 3.5.2.6)… */
+export const PAYFIP_RELANCE_MS = 30 * 60_000;
+/** … et d'une heure une fois la tentative expirée. */
+export const PAYFIP_RELANCE_EXPIREE_MS = 3_600_000;
 /** Sans résultat passé ce délai, la tentative est dite expirée… */
 export const PAYFIP_EXPIRATION_MS = 24 * 3_600_000;
 /** … mais elle reste relue pendant ce délai : seul PayFiP clôt une tentative pour de bon. */
 export const PAYFIP_RELECTURE_MS = 7 * 24 * 3_600_000;
 
-export function reprenable(createdAt: Date, now = new Date()): boolean {
-  return now.getTime() - createdAt.getTime() < PAYFIP_REPRISE_MS;
+/**
+ * Un paiement est-il peut-être en cours sur PayFiP ? Une tentative sans résultat, tant que sa
+ * page de paiement peut encore être ouverte : l'écran le signale à l'usager avant qu'il repaie.
+ */
+export function paiementEnCours(t: { status: string; createdAt: Date }, now = new Date()): boolean {
+  return t.status === "cree" && now.getTime() - t.createdAt.getTime() < PAYFIP_VALIDITE_IDOP_MS;
 }
 
 export function expiree(createdAt: Date, now = new Date()): boolean {
@@ -301,6 +359,25 @@ export function expiree(createdAt: Date, now = new Date()): boolean {
 export function relisible(status: string, createdAt: Date, now = new Date()): boolean {
   if (status === "cree") return true;
   return status === "expire" && now.getTime() - createdAt.getTime() < PAYFIP_RELECTURE_MS;
+}
+
+/**
+ * La tâche planifiée doit-elle relire cette tentative ? Pas dans les trois premières minutes
+ * (l'usager est en train de payer), puis au plus toutes les trente minutes, toutes les heures
+ * une fois expirée : PayFiP demande des relances espacées et pas de lecture par lot.
+ */
+export function relectureDue(
+  t: { status: string; createdAt: Date; verifiedAt: Date | null },
+  now = new Date(),
+): boolean {
+  if (!relisible(t.status, t.createdAt, now)) return false;
+  const enCours = t.status === "cree";
+  if (enCours && now.getTime() - t.createdAt.getTime() < PAYFIP_PREMIERE_RELECTURE_MS) return false;
+  if (!t.verifiedAt) return true;
+  return (
+    now.getTime() - t.verifiedAt.getTime() >=
+    (enCours ? PAYFIP_RELANCE_MS : PAYFIP_RELANCE_EXPIREE_MS)
+  );
 }
 
 /** La mention portée par le règlement (« autorisation 123456 »). */

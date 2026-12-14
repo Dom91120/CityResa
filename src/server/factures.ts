@@ -493,7 +493,7 @@ ${
     : f.avoir
       ? `${bandeauActe(4, "Annulation")}<p class="justifie">Cette facture est annulée par l'avoir ${va(f.avoir.numero)} du ${dateCourte(f.avoir.createdAt)} : elle n'est plus due.</p>`
       : `${bandeauActe(4, "Modalités de règlement")}
-<p class="justifie">${!depot && r && payfipDisponibleIn(cfg) ? "En ligne par carte bancaire depuis votre espace usager (paiement sécurisé PayFiP de la DGFiP), ou en " : "En "}régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${va(f.numero)}.</p>`
+<p class="justifie">${!depot && r && payfipDisponibleIn(cfg) ? `En ligne par carte bancaire depuis votre espace usager, ${va(`${cfg.APP_BASE_URL}/portail`)} (paiement sécurisé PayFiP de la DGFiP), ou en ` : "En "}régie auprès des services de la collectivité, par chèque à l'ordre du Trésor public, ou par virement en rappelant le numéro ${va(f.numero)}.</p>`
 }
 ${depot ? `<p class="petit i">Dépôt de garantie restitué après l'état des lieux de sortie, sous réserve de dégradations.</p>` : ""}`,
     true,
