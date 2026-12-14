@@ -23,12 +23,14 @@ import {
   ecartDetail,
   enCentimes,
   enveloppeCreerPaiement,
+  enveloppeDetailClient,
   enveloppeDetailPaiement,
   exerDe,
   expiree,
   finDuVerrou,
   instantTransaction,
   issueDe,
+  lireDetailClient,
   lireDetailPaiement,
   lireErreurPayfip,
   lireIdOp,
@@ -109,6 +111,47 @@ async function appelSoap(url: string, corps: string): Promise<ReponseSoap> {
   });
   // Une faute SOAP arrive en HTTP 500 avec son enveloppe : elle se lit comme une réponse.
   return { xml: await r.text(), http: r.status };
+}
+
+export type EssaiRegie = { service: string; numcli: string; ok: boolean; message: string };
+
+/**
+ * Interroge PayFiP sur le numéro client de chaque régie (`recupererDetailClient`, annexe 9 bis du
+ * guide) : il existe, c'est une régie, elle est ouverte au web service. Aucun paiement n'est créé.
+ * Sans objet pour le simulateur, qui n'appelle pas PayFiP.
+ */
+export async function testerRegies(): Promise<EssaiRegie[]> {
+  const cfg = await getSettings();
+  const services = await prisma.service.findMany({
+    where: { isActive: true, payfipNumcli: { not: null } },
+    select: { name: true, payfipNumcli: true },
+    orderBy: [{ position: "asc" }, { name: "asc" }],
+  });
+  const essais: EssaiRegie[] = [];
+  for (const s of services) {
+    const numcli = s.payfipNumcli ?? "";
+    const essai = (ok: boolean, message: string) =>
+      essais.push({ service: s.name, numcli, ok, message });
+    let rep: ReponseSoap;
+    try {
+      rep = await appelSoap(cfg.PAYFIP_URL, enveloppeDetailClient(numcli));
+    } catch (e) {
+      journal.erreur("payfip", "recupererDetailClient injoignable", { numcli, erreur: e });
+      essai(false, "PayFiP ne répond pas");
+      continue;
+    }
+    const erreur = lireErreurPayfip(rep.xml);
+    if (erreur) {
+      essai(false, [erreur.libelle, erreur.descriptif].filter(Boolean).join(" : "));
+      continue;
+    }
+    const d = lireDetailClient(rep.xml);
+    if (!d) essai(false, `réponse illisible (HTTP ${rep.http})`);
+    else if (d.numcli && d.numcli !== numcli)
+      essai(false, `PayFiP répond pour un autre numéro client (${d.numcli})`);
+    else essai(true, d.libelles.join(" · "));
+  }
+  return essais;
 }
 
 type Lecture =

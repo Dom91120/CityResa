@@ -193,6 +193,26 @@ export function enveloppeDetailPaiement(idOp: string): string {
   return enveloppe("recupererDetailPaiementSecurise", `<idOp>${x(idOp)}</idOp>`);
 }
 
+/** `recupererDetailClient` : le paramétrage d'un numéro client, tel que PayFiP le connaît. */
+export function enveloppeDetailClient(numcli: string): string {
+  return enveloppe("recupererDetailClient", `<numcli>${x(numcli)}</numcli>`);
+}
+
+export type DetailClient = {
+  numcli: string;
+  /** Pour une régie : son libellé, celui du client, celui du budget. */
+  libelles: string[];
+};
+
+/** Le détail d'une réponse à `recupererDetailClient` ; null si aucun libellé n'y figure. */
+export function lireDetailClient(xml: string): DetailClient | null {
+  const libelles = ["libelleN1", "libelleN2", "libelleN3"]
+    .map((n) => baliseXml(xml, n) ?? "")
+    .filter(Boolean);
+  if (!libelles.length) return null;
+  return { numcli: baliseXml(xml, "numcli") ?? "", libelles };
+}
+
 /** Le texte du premier élément de ce nom, quel que soit son préfixe ; null s'il est absent. */
 export function baliseXml(xml: string, nom: string): string | null {
   const m = new RegExp(

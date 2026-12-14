@@ -211,6 +211,8 @@ Deux fournisseurs dans **Paramètres → SMS** :
   après. À refaire à tout changement de nom de domaine.
 - **Régies** : un numéro client PayFiP par régie, saisi sur la fiche de son service (Processus →
   Services). Une convention, des essais et une activation pour chacune.
+- **Premier contrôle** : Paramètres → Paiement en ligne → **Enregistrer et tester la connexion**
+  dit si PayFiP reconnaît le numéro client de chaque régie, sans créer de paiement.
 - **Essais** : en test et en activation, un montant sans centimes et différent à chaque essai ;
   cartes de test dans le guide (§ 3.5.3). Une plateforme de qualification existe sur demande
   (`PAYFIP_URL=https://www.tipi-client.budget.gouv.fr/tpa/services/securite`, puis redémarrer :

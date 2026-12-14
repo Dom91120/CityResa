@@ -66,7 +66,7 @@ const COMPTES = {
  * mise en scène ne paraisse sur aucune autre),
  * `montre` (texte que l'écran doit afficher, faute de quoi la capture existante est conservée :
  * le garde-fou contre un écran qui ne correspond plus à sa légende),
- * `clic` (sélecteur cliqué avant la capture), `script` (code exécuté dans la page avant), `selecteur` (un élément seul), `fenetre`.
+ * `clic` (sélecteur cliqué avant la capture), `script` (code exécuté dans la page avant), `selecteur` (un élément seul), `marge` (pixels gardés autour de cet élément), `fenetre`.
  */
 const CAPTURES = [
   // Processus et circuits
@@ -350,6 +350,7 @@ const CAPTURES = [
     url: "/paiements",
     montre: "sans réponse",
     selecteur: ".page-header",
+    marge: 24,
     scene: "payfip",
   },
   {
@@ -531,6 +532,21 @@ const CAPTURES = [
 const FENETRE = [1440, 900];
 const ECHELLE = 1.5;
 
+/** Le rectangle d'un élément, élargi de `marge` pixels sans sortir de la fenêtre. */
+async function cadre(page, selecteur, marge) {
+  const el = await page.$(selecteur);
+  const b = await el.boundingBox();
+  const v = page.viewport();
+  const x = Math.max(0, b.x - marge);
+  const y = Math.max(0, b.y - marge);
+  return {
+    x,
+    y,
+    width: Math.min(v.width, b.x + b.width + marge) - x,
+    height: Math.min(v.height, b.y + b.height + marge) - y,
+  };
+}
+
 function cheminChrome() {
   if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
   const windows = "C:/Program Files/Google/Chrome/Application/chrome.exe";
@@ -698,7 +714,9 @@ try {
     )
       continue;
     const png = c.selecteur
-      ? await (await page.$(c.selecteur)).screenshot()
+      ? c.marge
+        ? await page.screenshot({ clip: await cadre(page, c.selecteur, c.marge) })
+        : await (await page.$(c.selecteur)).screenshot()
       : await (async () => {
           const totale = await page.evaluate(() => document.documentElement.scrollHeight);
           const h = Math.min(totale, c.hauteur ?? FENETRE[1]);

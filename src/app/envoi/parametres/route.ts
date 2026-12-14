@@ -1,4 +1,5 @@
 import { champ, emailValide } from "@/lib/forms-util";
+import { lireModePayfip } from "@/lib/payfip";
 import { controlerSiret } from "@/lib/siret";
 import { lireOnglet, onglet } from "@/modules/parametres/server";
 import { auditRecord } from "@/server/audit";
@@ -9,6 +10,7 @@ import { redirigerAvecMessage, traiterFormulaire } from "@/server/http";
 import { preparerLogo } from "@/server/logo";
 import { testerSmtp } from "@/server/mailer";
 import { invalidateNavCounts } from "@/server/nav";
+import { testerRegies } from "@/server/payfip";
 
 /** POST /parametres : enregistre les clés de l'onglet `action` seulement. */
 export async function POST(req: Request) {
@@ -72,6 +74,33 @@ export async function POST(req: Request) {
             ? `Réglages enregistrés. ${res.message}`
             : `Réglages enregistrés, mais le test a échoué : ${res.message}`,
           res.ok ? "success" : "danger",
+        );
+      }
+
+      if (o.cle === "payfip" && form.get("tester")) {
+        if (lireModePayfip(maj.PAYFIP_MODE ?? "") === "simulateur")
+          return redirigerAvecMessage(
+            retour,
+            "Réglages enregistrés. Le simulateur n'appelle pas PayFiP : il n'y a rien à tester.",
+            "warning",
+          );
+        const essais = await testerRegies();
+        if (!essais.length)
+          return redirigerAvecMessage(
+            retour,
+            "Réglages enregistrés, mais aucun service n'a de numéro client PayFiP à tester.",
+            "warning",
+          );
+        const ok = essais.every((e) => e.ok);
+        return redirigerAvecMessage(
+          retour,
+          `Réglages enregistrés. ${essais
+            .map(
+              (e) =>
+                `${e.service} (n° ${e.numcli}) : ${e.ok ? `reconnu par PayFiP, ${e.message}` : `échec, ${e.message}`}`,
+            )
+            .join(" — ")}.`,
+          ok ? "success" : "danger",
         );
       }
 

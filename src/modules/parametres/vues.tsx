@@ -811,6 +811,17 @@ export function VoletPayfip({
           " Aucun service n'est déclaré."
         )}
       </div>
+      {mode !== "simulateur" && raccordees.length ? (
+        <div className="mt-3">
+          <button type="submit" name="tester" value="1" className="btn btn-outline-primary">
+            <Icone nom="send" taille={14} /> Enregistrer et tester la connexion
+          </button>
+          <div className="form-text">
+            Demande à PayFiP s'il reconnaît le numéro client de chaque régie. Aucun paiement n'est
+            créé.
+          </div>
+        </div>
+      ) : null}
       <div className="form-text mt-3">
         Adresses à déclarer à la DGFiP et à laisser joignables depuis Internet (HTTPS) :
         notification <code>{base}/api/payfip/notification</code>, retour de l'usager{" "}

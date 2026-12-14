@@ -1,6 +1,7 @@
 import { decrireConservation, reglesDe } from "@/lib/rgpd";
 import { Bloc, PageReglementaire, TexteLibre } from "@/modules/portail/reglementaire";
 import { getSettings } from "@/server/config-store";
+import { payfipDisponibleIn } from "@/server/features";
 
 export const metadata = { title: "Données personnelles - CityRésa" };
 
@@ -36,6 +37,22 @@ export default async function DonneesPersonnellesPage() {
           autres que les services de la collectivité et ses prestataires techniques.
         </p>
       </Bloc>
+      {payfipDisponibleIn(cfg) ? (
+        <Bloc titre="Paiement en ligne">
+          <p>
+            Le paiement en ligne d'une facture se fait sur PayFiP, le service de paiement de la
+            direction générale des Finances publiques (DGFiP). Pour l'ouvrir, nous lui transmettons
+            la référence et le montant de la facture ainsi que votre adresse de courriel, à laquelle
+            PayFiP envoie le ticket de paiement. Vos coordonnées bancaires sont saisies sur la page
+            de PayFiP : nous ne les recevons ni ne les conservons. Nous gardons le résultat du
+            paiement (date, montant, numéro d'autorisation) avec la facture.
+          </p>
+          <p>
+            Pour les données traitées par PayFiP, vos droits d'accès et de rectification s'exercent
+            auprès du comptable public de la collectivité.
+          </p>
+        </Bloc>
+      ) : null}
       <Bloc titre="Durées de conservation">
         <p>{decrireConservation(regles)}</p>
         <p>

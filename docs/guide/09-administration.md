@@ -91,7 +91,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 - L'invitation ne contient pas de mot de passe : l'usager choisit le sien par un lien valable 14 jours. Passé ce délai, il en obtient un nouveau par « Mot de passe oublié ».
 - L'envoi ne se rattrape pas, mais il se complète : **Usagers › Inviter les usagers sans compte** rejoue l'opération pour les fiches créées ou corrigées depuis. Une organisation qui a déjà un compte n'est jamais réinvitée.
 - Les pages réglementaires (accessibilité, mentions légales, données personnelles) restent lisibles portail fermé.
-- Les durées de conservation affichées sur la page « Données personnelles » du portail viennent de l'onglet **Données personnelles** (9.11).
+- Les durées de conservation affichées sur la page « Données personnelles » du portail viennent de l'onglet **Données personnelles** (9.11). Quand le paiement en ligne est proposé, la page porte aussi un paragraphe **Paiement en ligne** : ce qui est transmis à PayFiP, et les droits de l'usager auprès du comptable public.
 
 ## 9.4 Onglet Réservations
 
@@ -695,6 +695,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
   - **Production** (saisie W) : paiements réels.
 - **Régies** : la liste des services et, pour chacun, le numéro client PayFiP de sa régie ou « pas de régie raccordée ». Le numéro ne se saisit pas ici mais sur la fiche du service (**Processus**, onglet **Services**, voir ch. 12) : la Ville a une régie par service qui encaisse, et chaque paiement en ligne est adressé à la régie du service du dossier. Sans objet pour le simulateur.
 - En bas, les deux adresses que PayFiP appelle (notification et retour de l'usager) : elles doivent être joignables depuis Internet.
+- Hors simulateur, et dès qu'un service a son numéro client, un bouton **Enregistrer et tester la connexion** : il demande à PayFiP s'il reconnaît le numéro client de chaque régie et affiche, pour chacune, ses libellés (régie, client, budget) ou l'erreur rendue. Aucun paiement n'est créé.
 - Un bandeau orange quand le service est activé mais pas proposé aux usagers (portail fermé, facturation coupée, aucun service avec un numéro client), et un autre tant que le mode n'est pas « Production ».
 
 **Comment faire**

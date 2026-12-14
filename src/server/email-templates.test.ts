@@ -127,6 +127,7 @@ describe("EMAIL_TEMPLATE_SEEDS", () => {
       "avoir_emis",
       "facture_annulee",
       "paiement_recu",
+      "paiement_en_ligne_alerte",
       "compte_cree",
       "compte_valide",
       "compte_inactif",

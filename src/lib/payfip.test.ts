@@ -6,12 +6,14 @@ import {
   ecartDetail,
   enCentimes,
   enveloppeCreerPaiement,
+  enveloppeDetailClient,
   enveloppeDetailPaiement,
   exerDe,
   expiree,
   finDuVerrou,
   instantTransaction,
   issueDe,
+  lireDetailClient,
   lireDetailPaiement,
   lireErreurPayfip,
   lireIdOp,
@@ -283,6 +285,18 @@ describe("payfip : issue d'une tentative", () => {
     expect(
       aSurveiller({ status: "abandonne", createdAt: new Date("2026-12-09T08:00:00Z") }, now),
     ).toBe(false);
+  });
+
+  it("la vérification d'un client envoie son numéro et lit les libellés de la régie", () => {
+    const env = enveloppeDetailClient("006382");
+    expect(env).toContain("<pai:recupererDetailClient><arg0><numcli>006382</numcli></arg0>");
+    const rep =
+      "<S:Envelope><S:Body><ns2:recupererDetailClientResponse><return><libelleN1>REGIE SPORTS</libelleN1><libelleN2>CHATILLON</libelleN2><libelleN3>BUDGET PRINCIPAL</libelleN3><numcli>006382</numcli></return></ns2:recupererDetailClientResponse></S:Body></S:Envelope>";
+    expect(lireDetailClient(rep)).toEqual({
+      numcli: "006382",
+      libelles: ["REGIE SPORTS", "CHATILLON", "BUDGET PRINCIPAL"],
+    });
+    expect(lireDetailClient("<S:Envelope><S:Body/></S:Envelope>")).toBeNull();
   });
 
   it("une régie est raccordée par son numéro client ; le simulateur s'en passe", () => {
