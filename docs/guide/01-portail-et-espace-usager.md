@@ -267,9 +267,12 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
    - **Payer en ligne**, quand le bouton est proposé : vous êtes conduit sur PayFiP, le site de paiement sécurisé de la Direction générale des Finances publiques. Payez par carte, puis laissez-vous ramener sur votre dossier : un message confirme le paiement et la facture passe aussitôt à « Payée ». Si vous abandonnez ou si votre banque refuse, rien n'est débité et vous pouvez réessayer.
 
 ![Payer une facture en ligne](captures/usager-payer-en-ligne.webp)
-- Si vous avez ouvert un paiement en ligne il y a moins d'un quart d'heure sans que son résultat soit connu, la facture porte la mention « Paiement en ligne en cours de validation » et le bouton **Payer en ligne** est grisé, pour que vous ne payiez pas deux fois. La mention donne l'heure à partir de laquelle un nouveau paiement est possible si le premier n'aboutit pas (un quart d'heure après son ouverture). Sur le PDF de la facture, les modalités de règlement donnent l'adresse de votre espace.
-
 *Figure — la rubrique Factures quand le paiement en ligne est ouvert : le bouton **Payer en ligne** sur la facture à régler.*
+
+   - Si vous avez ouvert un paiement en ligne il y a moins d'un quart d'heure sans que son résultat soit connu, la facture porte la mention « Paiement en ligne en cours de validation » et le bouton **Payer en ligne** est grisé, pour que vous ne payiez pas deux fois. La mention donne l'heure à partir de laquelle un nouveau paiement est possible si le premier n'aboutit pas (un quart d'heure après son ouverture). Sur le PDF de la facture, les modalités de règlement donnent l'adresse de votre espace.
+
+![Un paiement en ligne en cours de validation](captures/usager-paiement-en-cours.webp)
+*Figure — un paiement en ligne ouvert il y a moins d'un quart d'heure, sans résultat connu : le bouton **Payer en ligne** est grisé et la facture indique l'heure à partir de laquelle un nouveau paiement est possible.*
 
 3. Pour annuler, cliquez sur **Annuler ma réservation**, indiquez un motif facultatif, puis **Confirmer l'annulation**.
 

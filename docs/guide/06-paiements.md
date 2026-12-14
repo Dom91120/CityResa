@@ -204,6 +204,12 @@ Ce qui se passe alors :
 - **Sans réponse** : les paiements pour lesquels PayFiP n'a rendu ni résultat ni abandon en vingt-quatre heures. Vérifiez auprès de la régie si la somme a été reçue. Le paiement y reste sept jours, le temps qu'il est encore relu ; passé ce délai il ne figure plus que dans **Sans suite**.
 - **Qui est prévenu** : quand un paiement entre dans **À rapprocher** ou dans **Sans réponse**, les agents qui ont le droit de modifier les paiements et les administrateurs reçoivent une notification (cloche) et un courriel (modèle « Paiement en ligne à vérifier », pour ceux qui acceptent les courriels). Tant qu'il en reste un, l'entrée **Paiements** du menu porte un triangle d'alerte, dont l'infobulle donne le nombre.
 
+![Le bouton Paiements en ligne en alerte](captures/paiements-alerte.webp)
+*Figure — la page Paiements quand un paiement en ligne réclame quelqu'un : le bouton **Paiements en ligne** passe au rouge et dit combien sont « à rapprocher » ou « sans réponse ».*
+
+![L'onglet Sans réponse du journal](captures/paiements-en-ligne-alerte.webp)
+*Figure — l'onglet **Sans réponse** du journal : un paiement resté vingt-quatre heures sans réponse de PayFiP, à vérifier auprès de la régie. Dans le menu, le triangle d'alerte sur **Paiements** le signale depuis n'importe quel écran.*
+
 **Comment ça se passe**
 
 1. L'usager clique sur **Payer en ligne** : il est conduit sur la page de paiement de PayFiP, pour le reste dû de la facture.

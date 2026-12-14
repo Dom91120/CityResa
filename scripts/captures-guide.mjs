@@ -61,6 +61,9 @@ const COMPTES = {
  * Une capture : `compte` (null = visiteur), `url`, `hauteur` max de la page entière (px CSS),
  * `lien` (texte d'un lien de la page à suivre), `lienVers` (fragment de l'adresse d'un lien à suivre),
  * `provisoire` (le compte, au mot de passe provisoire, est créé avant et retiré après),
+ * `scene` (un état posé en base le temps de la capture, puis retiré : `"payfip"` pose deux
+ * paiements en ligne par scripts/scene-payfip.ts ; ces captures passent en dernier, pour que la
+ * mise en scène ne paraisse sur aucune autre),
  * `montre` (texte que l'écran doit afficher, faute de quoi la capture existante est conservée :
  * le garde-fou contre un écran qui ne correspond plus à sa légende),
  * `clic` (sélecteur cliqué avant la capture), `script` (code exécuté dans la page avant), `selecteur` (un élément seul), `fenetre`.
@@ -332,6 +335,31 @@ const CAPTURES = [
     selecteur: "#factures",
   },
   { nom: "paiements-en-ligne", compte: "gestionnaire", url: "/paiements/en-ligne", hauteur: 900 },
+  // L'alerte et le verrou : sur deux paiements de mise en scène (scripts/scene-payfip.ts).
+  {
+    nom: "paiements-en-ligne-alerte",
+    compte: "gestionnaire",
+    url: "/paiements/en-ligne?statut=surveiller",
+    montre: "Aucune réponse de PayFiP",
+    hauteur: 900,
+    scene: "payfip",
+  },
+  {
+    nom: "paiements-alerte",
+    compte: "gestionnaire",
+    url: "/paiements",
+    montre: "sans réponse",
+    selecteur: ".page-header",
+    scene: "payfip",
+  },
+  {
+    nom: "usager-paiement-en-cours",
+    compte: "particulier",
+    url: "/portail/mes-reservations/{dossier:Repas de quartier des Pierrelais}",
+    montre: "en cours de validation",
+    selecteur: "#factures",
+    scene: "payfip",
+  },
   { nom: "campagnes", compte: "gestionnaire", url: "/campagnes", hauteur: 1100 },
   { nom: "campagne", compte: "gestionnaire", url: "/campagnes/1", hauteur: 2600 },
   {
@@ -524,6 +552,11 @@ async function seConnecter(page, cle) {
   if (page.url().includes("/connexion")) throw new Error(`Connexion refusée pour ${email}.`);
 }
 
+/** Pose (ou retire) les paiements en ligne de mise en scène, hors interface. */
+function scenePayfip(arg) {
+  execSync(`pnpm tsx scripts/scene-payfip.ts ${arg}`, { cwd: racine, stdio: "inherit" });
+}
+
 /** Crée (ou retire) le compte au mot de passe provisoire, hors interface. */
 function compteProvisoire(arg) {
   execSync(`pnpm tsx scripts/compte-provisoire.ts ${COMPTES.provisoire[0]} ${arg}`, {
@@ -563,15 +596,27 @@ mkdirSync(SORTIE, { recursive: true });
 const avecProvisoire = liste.some((c) => c.provisoire);
 if (avecProvisoire) compteProvisoire(COMPTES.provisoire[1]);
 
+let scenePosee = false;
 const browser = await puppeteer.launch({ executablePath: cheminChrome(), headless: true });
 try {
   const page = await browser.newPage();
   await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "light" }]);
   await page.setViewport({ width: FENETRE[0], height: FENETRE[1], deviceScaleFactor: ECHELLE });
   // Regroupés par compte pour ne se connecter qu'une fois chacun.
-  const ordre = [...liste].sort((a, b) => String(a.compte).localeCompare(String(b.compte)));
+  // … et les captures de mise en scène à la fin, toutes ensemble.
+  const ordre = [...liste].sort(
+    (a, b) =>
+      Number(Boolean(a.scene)) - Number(Boolean(b.scene)) ||
+      String(a.compte).localeCompare(String(b.compte)),
+  );
   let courant;
   for (const c of ordre) {
+    if (c.scene && !scenePosee) {
+      scenePayfip("--poser");
+      scenePosee = true;
+      // Les compteurs du menu sont gardés trente secondes en mémoire par le serveur.
+      await new Promise((r) => setTimeout(r, 32_000));
+    }
     if (c.compte !== courant) {
       if (c.compte) await seConnecter(page, c.compte);
       else {
@@ -678,4 +723,5 @@ try {
 } finally {
   await browser.close();
   if (avecProvisoire) compteProvisoire("--supprimer");
+  if (scenePosee) scenePayfip("--retirer");
 }
