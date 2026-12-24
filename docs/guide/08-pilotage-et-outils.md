@@ -195,7 +195,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 **Qui** — Tous les agents. Un agent limité à certains espaces reçoit les notifications de ces espaces seulement.
 
 ![Page des notifications](captures/notifications.webp)
-*Figure — La page Notifications : 16 notifications dont 9 non lues, surlignées en vert et marquées « Nouveau ».*
+*Figure — La page Notifications : 21 notifications dont 12 non lues, surlignées en vert et marquées « Nouveau ».*
 
 **Ce que l'on voit**
 
@@ -226,7 +226,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 **Qui** — Tous les agents. Les résultats se limitent aux domaines que votre rôle vous permet de consulter ; les administrateurs trouvent aussi les comptes du back-office.
 
 ![Résultats de recherche](captures/recherche.webp)
-*Figure — La recherche « Dupont » : cinq réservations, une fiche usager et un compte usager, chacun avec son statut et une flèche pour l'ouvrir.*
+*Figure — La recherche « Dupont » : six réservations, une fiche usager et un compte usager, chacun avec son statut et une flèche pour l'ouvrir.*
 
 **Ce que l'on voit**
 

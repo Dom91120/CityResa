@@ -43,7 +43,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 ![Demandes à traiter](captures/reservations-a-traiter.webp)
 
-*Figure — l'onglet « À traiter » : sept demandes, triées du dépôt le plus ancien au plus récent.*
+*Figure — l'onglet « À traiter » : dix demandes, triées du dépôt le plus ancien au plus récent.*
 
 **Ce que l'on voit**
 

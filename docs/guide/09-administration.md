@@ -564,7 +564,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 **Qui** — Administrateurs.
 
 ![Journal d'audit](captures/audit.webp)
-*Figure — Le journal d'audit filtré sur la catégorie Réservations : modifications de créneaux, réquisitions, cautions, états des lieux, campagne et vœux.*
+*Figure — Le journal d'audit filtré sur la catégorie Réservations : une demande acceptée et une demande refusée, avec leur date, leur auteur et le détail.*
 
 **Ce que l'on voit**
 
@@ -586,7 +586,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 **Qui** — Administrateurs.
 
 ![Tâches planifiées](captures/taches.webp)
-*Figure — Les douze tâches planifiées avec leur horaire, leur état et leur prochaine exécution, puis l'historique des exécutions.*
+*Figure — Les dix-sept tâches planifiées avec leur horaire, leur état et leur prochaine exécution, puis l'historique des exécutions.*
 
 **Ce que l'on voit**
 
@@ -629,7 +629,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 **Qui** — Administrateurs, en lien avec le service informatique pour la restauration.
 
 ![Sauvegardes](captures/sauvegardes.webp)
-*Figure — La page Sauvegardes avant toute sauvegarde : taille de la base, aucune sauvegarde, 14 sauvegardes conservées, sauvegarde automatique désactivée.*
+*Figure — La page Sauvegardes : taille de la base, date de la dernière sauvegarde, 14 sauvegardes conservées, sauvegarde automatique désactivée, puis les deux fichiers de sauvegarde présents.*
 
 **Ce que l'on voit**
 

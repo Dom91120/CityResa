@@ -10,7 +10,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 ![Planning semaine](captures/planning-semaine.webp)
 
-*Figure — le planning de la semaine du 2 au 8 novembre 2026 : une ligne par espace, une colonne par jour, la journée en cours mise en évidence.*
+*Figure — le planning de la semaine du 21 au 27 décembre 2026 : une ligne par espace, une colonne par jour, la journée en cours mise en évidence, les vacances de Noël signalées en tête de colonne et le vendredi 25, férié, grisé comme le week-end.*
 
 **Ce que l'on voit**
 
@@ -43,7 +43,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 ![Un blocage long dans la vue Semaine](captures/planning-blocage-long.webp)
 
-*Figure — la réfection du sol du Terrain multisport, la semaine de Noël : toute la ligne est hachurée, le motif et la période s'écrivent une fois, et le vendredi 25, férié, est grisé comme le week-end.*
+*Figure — la réfection du sol du Terrain multisport, une semaine de janvier 2027 : toute la ligne est hachurée, le motif et la période s'écrivent une fois.*
 
 - Un agent rattaché à certains espaces ne voit que ceux-ci.
 
@@ -78,7 +78,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 ![Planning mois](captures/planning-mois.webp)
 
-*Figure — la vue « Mois » de décembre 2026 : les étiquettes des créneaux, la bande hachurée des travaux de la Salle de la Folie Desmares à partir du 14, et les jours fériés grisés et nommés (Noël, Jour de l'an).*
+*Figure — la vue « Mois » de décembre 2026 : les étiquettes des créneaux (en gris, ceux des dossiers terminés), les vacances de Noël signalées par leur filet et leur nom à partir du 19, un blocage le 29, et les jours fériés grisés et nommés (Noël, Jour de l'an).*
 
 **Ce que l'on voit**
 

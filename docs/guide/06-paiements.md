@@ -10,7 +10,7 @@ Ce chapitre décrit le suivi des factures émises pour les réservations (acompt
 
 ![Liste des factures](captures/paiements.webp)
 
-*Figure — la page Paiements : quatre compteurs, les onglets par statut et la liste des 37 factures.*
+*Figure — la page Paiements : quatre compteurs, les onglets par statut et la liste des 38 factures.*
 
 **Ce que l'on voit**
 

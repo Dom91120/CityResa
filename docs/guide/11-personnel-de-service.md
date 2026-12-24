@@ -31,7 +31,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 ![Planning de service, vue Jour](captures/personnel-jour.webp)
 
-*Figure — la journée du mercredi 2 décembre 2026 en frise horaire : deux créneaux réservés, dont le conseil municipal encore à couvrir, et les plages de travail de chacun.*
+*Figure — la journée du mercredi 2 décembre 2026 en frise horaire : un créneau réservé encore à couvrir, et les plages de travail de chacun.*
 
 **Comment faire — modifier les horaires ou poser une absence depuis le planning**
 
@@ -81,7 +81,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 ![Liste des personnes](captures/personnel-personnes.webp)
 
-*Figure — les quatre personnes du jeu de démonstration : fonction, contact, vacations à venir, lien d'agenda et état.*
+*Figure — les cinq personnes du jeu de démonstration : fonction, contact, vacations à venir, lien d'agenda et état.*
 
 **Ce que l'on voit** — Une recherche (nom, fonction, courriel, téléphone), le filtre **En service / Plus en service / Tous**, et pour chaque personne : sa couleur, son nom et sa fonction en dessous, son **Contact**, ses **Vacations** à venir (« 8 à venir », lien vers son planning), une pastille **ICS** si un lien d'agenda existe, et son **État**.
 

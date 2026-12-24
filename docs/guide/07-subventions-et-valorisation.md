@@ -170,7 +170,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 ![Valorisation des avantages en nature](captures/valorisation.webp)
 
-*Figure — la valorisation de l'exercice 2026 : 11 organisations aidées, 318,25 heures mises à disposition, 7 411,50 € d'avantages en nature et 13 911,50 € d'aides au total.*
+*Figure — la valorisation de l'exercice 2026 : 8 organisations aidées, 184,5 heures mises à disposition, 2 379 € d'avantages en nature et 10 879 € d'aides au total.*
 
 **Ce que l'on voit**
 
