@@ -13,6 +13,7 @@ import {
   joursDesPeriodes,
   joursFeriesEntre,
   libellesFeries,
+  libellesVacances,
   lireCalendrierScolaire,
   type PeriodeJours,
   type PeriodeKind,
@@ -66,6 +67,11 @@ export async function saisonActive(now = new Date()): Promise<(Saison & PeriodeJ
 /** Le nom des jours fériés d'une plage (inscrits au calendrier ou légaux), par jour. */
 export async function feriesEntre(debut: string, fin: string): Promise<Record<string, string>> {
   return libellesFeries(await periodesEntre(debut, fin, ["ferie"]), debut, fin);
+}
+
+/** Le nom des vacances scolaires inscrites au calendrier, pour chaque jour d'une plage. */
+export async function vacancesEntre(debut: string, fin: string): Promise<Record<string, string>> {
+  return libellesVacances(await periodesEntre(debut, fin, ["vacances"]), debut, fin);
 }
 
 /** Les périodes qui touchent un intervalle de jours (bornes incluses), par date. */

@@ -380,6 +380,8 @@ type VueProps = {
   aujourdhui: string;
   /** Le nom des jours fériés de la période, par jour « YYYY-MM-DD ». */
   feries?: Record<string, string>;
+  /** Le nom des vacances scolaires de chaque jour de vacances de la période affichée. */
+  vacances?: Record<string, string>;
   retour: string;
   /** Mode de couleur des créneaux : statut du dossier (défaut), espace ou type d'usager. */
   couleur?: Couleur;
@@ -419,6 +421,7 @@ export function VueSemaine({
   peutEditer,
   aujourdhui,
   feries = {},
+  vacances = {},
   retour,
   couleur = COULEUR_PAR_DEFAUT,
   suivi = SANS_SUIVI,
@@ -431,7 +434,14 @@ export function VueSemaine({
           <tr>
             <th className="col-espace">Espace</th>
             {fen.jours.map((j) => (
-              <th key={j} className={j === aujourdhui ? "aujourdhui" : undefined}>
+              <th
+                key={j}
+                className={
+                  [j === aujourdhui ? "aujourdhui" : "", vacances[j] ? "vacances" : ""]
+                    .filter(Boolean)
+                    .join(" ") || undefined
+                }
+              >
                 {enteteJour(j)}
                 {j === aujourdhui ? (
                   <span className="d-block small fw-normal">aujourd'hui</span>
@@ -442,6 +452,11 @@ export function VueSemaine({
                     title={`Jour férié : ${feries[j]}`}
                   >
                     {feries[j]}
+                  </span>
+                ) : null}
+                {vacances[j] && !feries[j] ? (
+                  <span className="d-block small fw-normal entete-vacances" title={vacances[j]}>
+                    vacances
                   </span>
                 ) : null}
               </th>
@@ -548,6 +563,7 @@ export function VueMois({
   peutEditer,
   aujourdhui,
   feries = {},
+  vacances = {},
   retour,
   urlJour,
   couleur = COULEUR_PAR_DEFAUT,
@@ -586,7 +602,7 @@ export function VueMois({
         return (
           <div
             key={j}
-            className={`mois-jour${hors ? " hors" : ""}${feries[j] ? " ferie" : ""}${j === aujourdhui ? " aujourdhui" : ""}${bloque ? " jour-bloque" : ""}${unSeul ? " fonds-bloques" : ""}`}
+            className={`mois-jour${hors ? " hors" : ""}${feries[j] ? " ferie" : ""}${vacances[j] ? " vacances" : ""}${j === aujourdhui ? " aujourdhui" : ""}${bloque ? " jour-bloque" : ""}${unSeul ? " fonds-bloques" : ""}`}
             style={unSeul && !bloque ? fondsBloques(blocages, j) : undefined}
             data-blocages={unSeul ? zonesBloquees(blocages, j) : undefined}
           >
@@ -597,6 +613,14 @@ export function VueMois({
               {feries[j] ? (
                 <span className="mois-ferie" title={`Jour férié : ${feries[j]}`}>
                   {feries[j]}
+                </span>
+              ) : null}
+              {/* Le nom des vacances au premier jour affiché de la période et à chaque lundi. */}
+              {vacances[j] &&
+              !feries[j] &&
+              (rang % 7 === 0 || vacances[fen.jours[rang - 1] ?? ""] !== vacances[j]) ? (
+                <span className="mois-ferie mois-vacances" title={vacances[j]}>
+                  {vacances[j]}
                 </span>
               ) : null}
               {/* Pas de « + » un jour bloqué en entier : rien ne s'y réserve. */}
@@ -975,6 +999,11 @@ export function LegendePlanning({
         <li className="list-inline-item">
           <span className="legende-fond legende-weekend" aria-hidden="true" /> Week-end et jours
           fériés
+        </li>
+      ) : null}
+      {vue !== "jour" ? (
+        <li className="list-inline-item">
+          <span className="legende-fond legende-vacances" aria-hidden="true" /> Vacances scolaires
         </li>
       ) : null}
       {vue === "mois" ? (

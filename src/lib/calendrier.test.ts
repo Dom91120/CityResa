@@ -9,6 +9,7 @@ import {
   joursFeriesEntre,
   labelSaisonValide,
   libellesFeries,
+  libellesVacances,
   lireCalendrierScolaire,
   nbJours,
   paques,
@@ -113,6 +114,30 @@ describe("libellesFeries", () => {
     expect(libellesFeries(inscrits, "2026-12-21", "2026-12-27")).toEqual({
       "2026-12-24": "Fermeture de Noël",
       "2026-12-25": "Fermeture de Noël",
+    });
+  });
+});
+
+describe("libellesVacances", () => {
+  it("nomme chaque jour de vacances de la plage, bornes incluses, et rien en dehors", () => {
+    const periodes = [
+      { debut: "2026-12-19", fin: "2027-01-03", label: "Vacances de Noël" },
+      { debut: "2027-02-06", fin: "2027-02-21", label: "Vacances d'Hiver" },
+    ];
+    expect(libellesVacances(periodes, "2027-01-02", "2027-01-05")).toEqual({
+      "2027-01-02": "Vacances de Noël",
+      "2027-01-03": "Vacances de Noël",
+    });
+    expect(libellesVacances(periodes, "2027-01-04", "2027-01-10")).toEqual({});
+  });
+
+  it("garde la première période commencée quand deux se recouvrent", () => {
+    const periodes = [
+      { debut: "2027-05-07", fin: "2027-05-07", label: "Pont de l'Ascension" },
+      { debut: "2027-05-01", fin: "2027-05-09", label: "Fermeture" },
+    ];
+    expect(libellesVacances(periodes, "2027-05-07", "2027-05-07")).toEqual({
+      "2027-05-07": "Fermeture",
     });
   });
 });

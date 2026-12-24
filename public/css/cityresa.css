@@ -37,6 +37,8 @@
     --slate-dim: #e5e7eb;  --slate-text: #4b5563;
     --red-dim: #fee2e2;    --red-text: #b91c1c;
     --lime-dim: #ecfccb;   --lime-text: #4d7c0f;
+    /* Le filet des vacances scolaires au planning : une teinte qu'aucun statut ne porte. */
+    --vacances: #0e7490;
 
     /* Neutres */
     --page: #f7f7f9;
@@ -90,6 +92,7 @@
     --slate-dim: #334155;  --slate-text: #cbd5e1;
     --red-dim: #5b1a1a;    --red-text: #fca5a5;
     --lime-dim: #2b4010;   --lime-text: #bef264;
+    --vacances: #22d3ee;
     --success-dim: #064e3b; --success-text: #6ee7b7;
     --warning-dim: #452a06; --warning-text: #fcd34d;
     --danger-dim: #5b1a1a;  --danger-text: #fca5a5;
@@ -1079,6 +1082,11 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
 .mois-jour.ferie { background-color: var(--gris-planning); }
 .mois-ferie { flex: 1; min-width: 0; margin: 0 6px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .planning th > .entete-ferie { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Vacances scolaires : un filet de couleur en haut du jour (en-tête de la vue Semaine, case de
+   la vue Mois), sans toucher au fond, qui dit déjà week-end, férié ou blocage. */
+.planning th.vacances, .mois-jour.vacances { box-shadow: inset 0 3px 0 var(--vacances); }
+.planning th > .entete-vacances, .mois-vacances { color: var(--vacances); }
+.legende-fond.legende-vacances { background: var(--surface); box-shadow: inset 0 3px 0 var(--vacances), 0 0 0 1px color-mix(in srgb, var(--faint) 50%, var(--line)); }
 .mois-jour .num { font-size: 0.75rem; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; }
 .mois-jour.aujourdhui .num { color: var(--primary); }
 /* Compteurs du jour (« 2 rés. », « 1 bloc. ») sur la ligne du numéro, calés à droite. */

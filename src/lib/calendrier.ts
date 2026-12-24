@@ -132,6 +132,22 @@ export function libellesFeries(
 
 // ── Saisons ──
 
+/**
+ * Le nom des vacances scolaires de chaque jour d'une plage (bornes incluses), par jour
+ * « YYYY-MM-DD ». Deux périodes sur un même jour : la première commencée l'emporte.
+ */
+export function libellesVacances(
+  periodes: (PeriodeJours & { label: string })[],
+  debut: string,
+  fin: string,
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const p of [...periodes].sort((a, b) => a.debut.localeCompare(b.debut)))
+    for (const j of joursEntre(p.debut > debut ? p.debut : debut, p.fin < fin ? p.fin : fin))
+      out[j] ??= p.label;
+  return out;
+}
+
 export type SaisonProposee = { label: string; debut: string; fin: string };
 
 /** L'année scolaire d'un jour : « 2026-2027 » pour tout jour du 1er septembre 2026 au 31 août 2027. */

@@ -34,7 +34,7 @@ import {
   type Vue,
 } from "@/modules/planning/server";
 import { LegendePlanning, VueJour, VueMois, VueSemaine } from "@/modules/planning/vues";
-import { feriesEntre } from "@/server/calendrier";
+import { feriesEntre, vacancesEntre } from "@/server/calendrier";
 import { contexteModule } from "@/server/module";
 import { param } from "@/server/paging";
 import { optionsServices } from "@/server/services";
@@ -175,9 +175,12 @@ export default async function PlanningPage({
   const nbEvts = creneaux.length;
   // Les jours fériés de la période affichée : grisés comme un week-end, et nommés.
   const feries = await feriesEntre(fen.jours[0] ?? fen.date, fen.jours.at(-1) ?? fen.date);
+  // Les vacances scolaires du calendrier des saisons : un filet de couleur sur le jour, et leur nom.
+  const vacances = await vacancesEntre(fen.jours[0] ?? fen.date, fen.jours.at(-1) ?? fen.date);
   const props = {
     fen,
     feries,
+    vacances,
     espaces,
     creneaux,
     blocages,
@@ -198,6 +201,7 @@ export default async function PlanningPage({
             <span className="page-count">
               {fen.label}
               {fen.vue === "jour" && feries[fen.date] ? ` · ${feries[fen.date]}` : ""}
+              {fen.vue === "jour" && vacances[fen.date] ? ` · ${vacances[fen.date]}` : ""}
             </span>
           </h1>
           <p className="page-subtitle">
