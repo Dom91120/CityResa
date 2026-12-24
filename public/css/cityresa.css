@@ -548,6 +548,16 @@ textarea.form-control { min-height: 90px; }
 /* Tableau compact (liste des réservations) : marges réduites et espacement serré. */
 .table-compacte > :not(caption) > * > * { padding: 8px 10px; }
 .table-compacte td { letter-spacing: -0.02em; }
+/* Liste du matériel : largeurs fixes, le tableau tient dans sa carte sans défiler ; le nom et sa
+   description prennent le reste et sont coupés par « … », le tarif tient sur une ligne. */
+.table-materiel { table-layout: fixed; width: 100%; min-width: 880px; }
+.table-materiel td { overflow: hidden; text-overflow: ellipsis; }
+.table-materiel th:nth-child(3) { width: 160px; }
+.table-materiel th:nth-child(4) { width: 74px; }
+.table-materiel th:nth-child(5) { width: 118px; }
+.table-materiel th:nth-child(6) { width: 100px; }
+.table-materiel th:nth-child(7) { width: 190px; }
+.table-materiel th:nth-child(8) { width: 84px; }
 /* Liste des réservations : le tableau tient dans la page. Dates, statut, agent, montant et bouton
    ont leur largeur ; dossier, espace et demandeur se partagent le reste et s'abrègent. */
 .table-resas { table-layout: fixed; width: 100%; min-width: 980px; }

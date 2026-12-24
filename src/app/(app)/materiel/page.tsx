@@ -118,7 +118,7 @@ export default async function MaterielPage({ searchParams }: { searchParams: Pro
       />
       <div className="data-card">
         <div className="table-responsive">
-          <table className="table table-hover">
+          <table className="table table-hover align-middle mb-0 table-compacte table-materiel">
             <thead>
               <tr>
                 <th style={{ width: 56 }} />
@@ -215,7 +215,7 @@ export default async function MaterielPage({ searchParams }: { searchParams: Pro
                           {m.disponible}
                         </Chip>
                       </td>
-                      <td>{m.tarif}</td>
+                      <td className="text-nowrap">{m.tarif}</td>
                       <td className="actions">
                         <div className="row-actions">
                           <a

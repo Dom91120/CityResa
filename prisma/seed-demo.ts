@@ -178,11 +178,20 @@ function lignesTitre(titre: string): string {
 }
 
 // ── Photos réelles livrées avec le dépôt (prisma/assets/photos) ──
-// Clé « site:<cle> » ou « espace:<cle> » → fichiers (JPEG, 1 600 px de large) et titres. Les
-// sites et espaces absents d'ici gardent une image générée. Les originaux sont copiés dans
+// Clé « site:<cle> », « espace:<cle> » ou « materiel:<cle> » → fichiers (JPEG, 1 600 px de large)
+// et titres. Les sites et espaces absents d'ici gardent une image générée ; un matériel absent
+// n'a pas de photo. Les photos du matériel viennent de Wikimedia Commons (auteurs et licences
+// dans prisma/assets/photos/CREDITS.md), sauf les grilles d'exposition, dessinées. Les originaux sont copiés dans
 // Documents/ (hors dépôt) et réduits avec sharp avant d'être déposés ici.
 const DOSSIER_PHOTOS = "prisma/assets/photos";
 const PHOTOS_REELLES: Record<string, { fichier: string; titre: string }[]> = {
+  "materiel:chaises": [{ fichier: "materiel-chaises-pliantes.jpg", titre: "" }],
+  "materiel:tables": [{ fichier: "materiel-tables.jpg", titre: "" }],
+  "materiel:videoprojecteur": [{ fichier: "materiel-videoprojecteur.jpg", titre: "" }],
+  "materiel:sono": [{ fichier: "materiel-sonorisation.jpg", titre: "" }],
+  "materiel:barnum": [{ fichier: "materiel-barnum.jpg", titre: "" }],
+  "materiel:grilles": [{ fichier: "materiel-grilles.jpg", titre: "" }],
+  "materiel:tapis": [{ fichier: "materiel-tapis.jpg", titre: "" }],
   "site:maison-blanche": [{ fichier: "site-maison-blanche-1.jpg", titre: "Façade" }],
   // Pas encore de photo des salles de réunion : la façade en attendant.
   "espace:mb-reunion-1": [
@@ -2685,6 +2694,17 @@ async function creerSitesEtEspaces(): Promise<{
     });
     materiels.set(m.cle, row.id);
     compter("materiels");
+    for (const p of photosReelles(`materiel:${m.cle}`)) {
+      await deposerDocument({
+        kind: "materiel",
+        parentId: row.id,
+        fichier: { nom: p.nom, mime: "image/jpeg", octets: p.octets },
+        docKind: "photo",
+        title: p.titre || null,
+        isPublic: true,
+      });
+      compter("photos");
+    }
   }
   // Indisponibilités en cours et à venir.
   const indispos: [string, number, string, number, string, string][] = [
