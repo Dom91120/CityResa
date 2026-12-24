@@ -355,12 +355,14 @@ export default async function PlanningPage({
             choisis={filtres.sites}
             hrefTous={lien({ site: null })}
             classes="ms-auto"
+            reduit
           />
           <FiltreEspaces
             espaces={tous}
             sites={filtres.sites}
             choisis={filtres.espaces}
             hrefTous={lien({ espace: null })}
+            reduit
           />
           <FiltreCreneaux
             filtres={filtresEvts}

@@ -30,6 +30,7 @@ export function FiltreSites({
   choisis,
   hrefTous,
   classes = "",
+  reduit = false,
 }: {
   sites: { id: number; name: string }[];
   choisis: number[];
@@ -37,8 +38,11 @@ export function FiltreSites({
   hrefTous: string;
   /** Classes du conteneur (« ms-auto » cale ce filtre et les suivants à droite de la barre). */
   classes?: string;
+  /** Bouton réduit à son icône, suivie du nombre de sites retenus (barre du planning). */
+  reduit?: boolean;
 }) {
   const retenus = sites.filter((s) => choisis.includes(s.id));
+  const noms = retenus.map((s) => s.name).join("\n");
   const libelle =
     retenus.length === 0
       ? "Sites"
@@ -53,17 +57,29 @@ export function FiltreSites({
         data-bs-toggle="dropdown"
         data-bs-auto-close="outside"
         aria-expanded="false"
-        aria-label={retenus.length ? undefined : "Tous les sites"}
+        aria-label={
+          retenus.length
+            ? reduit
+              ? `Sites : ${retenus.map((s) => s.name).join(", ")}`
+              : undefined
+            : "Tous les sites"
+        }
         title={
-          retenus.length > 1
-            ? retenus.map((s) => s.name).join("\n")
+          retenus.length > 1 || (reduit && retenus.length)
+            ? noms
             : retenus.length
               ? undefined
               : "Tous les sites"
         }
       >
         <Icone nom="map-pin" taille={14} />
-        <span className="filtre-libelle">{libelle}</span>
+        {reduit ? (
+          retenus.length ? (
+            <span>{retenus.length}</span>
+          ) : null
+        ) : (
+          <span className="filtre-libelle">{libelle}</span>
+        )}
         <Icone nom="chevron-down" taille={12} />
       </button>
       <div
@@ -105,6 +121,7 @@ export function FiltreEspaces({
   sites,
   choisis,
   hrefTous,
+  reduit = false,
 }: {
   espaces: EspaceDuPerimetre[];
   /** Les sites cochés dans le filtre voisin (aucun = tous). */
@@ -112,7 +129,10 @@ export function FiltreEspaces({
   choisis: number[];
   /** Le lien qui efface le filtre (la page sans `espace`). */
   hrefTous: string;
+  /** Bouton réduit à son icône, suivie du nombre d'espaces retenus (barre du planning). */
+  reduit?: boolean;
 }) {
+  const noms = espaces.filter((e) => choisis.includes(e.id)).map((e) => nomCourt(e));
   return (
     <div className="dropdown">
       <button
@@ -121,11 +141,25 @@ export function FiltreEspaces({
         data-bs-toggle="dropdown"
         data-bs-auto-close="outside"
         aria-expanded="false"
-        aria-label={choisis.length ? undefined : "Tous les espaces"}
-        title={choisis.length ? undefined : "Tous les espaces"}
+        aria-label={
+          choisis.length
+            ? reduit
+              ? `Espaces : ${noms.join(", ")}`
+              : undefined
+            : "Tous les espaces"
+        }
+        title={choisis.length ? (reduit ? noms.join("\n") : undefined) : "Tous les espaces"}
       >
         <Icone nom="door-open" taille={14} />
-        {choisis.length ? `${choisis.length} espace${choisis.length > 1 ? "s" : ""}` : "Espaces"}
+        {reduit ? (
+          choisis.length ? (
+            <span>{choisis.length}</span>
+          ) : null
+        ) : choisis.length ? (
+          `${choisis.length} espace${choisis.length > 1 ? "s" : ""}`
+        ) : (
+          "Espaces"
+        )}
         <Icone nom="chevron-down" taille={12} />
       </button>
       <div

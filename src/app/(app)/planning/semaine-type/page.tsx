@@ -149,6 +149,7 @@ export default async function SemaineTypePage({
           sites={sites}
           choisis={filtres.sites}
           hrefTous={urlAvec(page.pathname, page.search, { site: null })}
+          classes="ms-auto"
         />
         <FiltreEspaces
           espaces={tous}

@@ -236,7 +236,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     ✔ **Résultat attendu** : le créneau est sur la grille, sur la ligne de la Salle Gabriel
     Péri.
 
-33. Ouvrez le filtre **Espaces**, cochez la seule **Salle Gabriel Péri**, puis cliquez sur la flèche
+33. Ouvrez le filtre **Espaces** (le bouton à la porte, à droite de la barre), cochez la seule **Salle Gabriel Péri**, puis cliquez sur la flèche
     du bouton des éditions (**Semaine A4**), choisissez **Feuille de salle** et cliquez
     sur le bouton, devenu **Feuille de salle**.
 
