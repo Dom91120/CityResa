@@ -22,7 +22,7 @@ import { parisMidnight } from "@/lib/paris-time";
 import { type FiltresEvts, filtrerEvts } from "@/lib/planning-vues";
 import { fenetre, occupationsPlanning } from "@/modules/planning/server";
 import { documentActe, logoEdition } from "@/server/acte-pdf";
-import { feriesEntre } from "@/server/calendrier";
+import { feriesEntre, vacancesEntre } from "@/server/calendrier";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { escapeHtml } from "@/server/email-templates";
@@ -178,9 +178,27 @@ export type ParamsPlanning = {
   legende?: string;
   /** Le nom du jour férié de chaque colonne (du lundi au dimanche), s'il y en a : grisé comme le week-end. */
   feries?: (string | undefined)[];
+  /** Le nom des vacances scolaires de chaque colonne, s'il y en a : écrit sous la date, sans griser. */
+  vacances?: (string | undefined)[];
   /** Le logo de Paramètres ; à défaut, celui de la Ville. */
   logo?: string | null;
 };
+
+/** Le nom des vacances scolaires d'une semaine datée, par colonne (lundi = 0) : pour une édition. */
+export async function vacancesSemaine(lundi: string): Promise<(string | undefined)[]> {
+  const jours = joursDeLaSemaine(lundi);
+  const vacances = await vacancesEntre(jours[0], jours[6]);
+  return jours.map((j) => vacances[j]);
+}
+
+/** La mention sous la date d'un jour d'édition : le nom du férié, à défaut celui des vacances. */
+function mentionJour(
+  q: { feries?: (string | undefined)[]; vacances?: (string | undefined)[] },
+  i: number,
+): string {
+  const nom = q.feries?.[i] ?? q.vacances?.[i];
+  return nom ? `<span class="f">${p(nom)}</span>` : "";
+}
 
 /** Le nom des jours fériés d'une semaine datée, par colonne (lundi = 0) : pour une édition. */
 export async function feriesSemaine(lundi: string): Promise<(string | undefined)[]> {
@@ -231,7 +249,7 @@ export function htmlPlanningSemaine(q: ParamsPlanning): string {
 <div class="tete">${marque(q.titre)}<div class="cadre"><div class="t">Références</div>${p(q.sousTitre)}<br>${p(q.collectivite)} · ${edite}</div></div>
 <div class="bandeau"><span>${p(g.espace.name)}</span>${g.espace.site && g.espace.site !== g.espace.name ? `<span class="site">${p(g.espace.site)}</span>` : ""}</div>
 <div class="grille">
-<div class="coin"></div>${g.jours.map((j, i) => `<div class="jour${i >= 5 || q.feries?.[i] ? " we" : ""}">${p(j)}${q.feries?.[i] ? `<span class="f">${p(q.feries[i] ?? "")}</span>` : ""}</div>`).join("")}
+<div class="coin"></div>${g.jours.map((j, i) => `<div class="jour${i >= 5 || q.feries?.[i] ? " we" : ""}">${p(j)}${mentionJour(q, i)}</div>`).join("")}
 <div class="heures" style="height:${hauteur}mm">${heures.map((h) => `<div class="h" style="top:${pct(h * 60)}%">${h}h</div>`).join("")}</div>
 ${cols}
 </div>
@@ -312,6 +330,8 @@ export type ParamsFeuille = {
   qr: string;
   /** Le nom du jour férié de chaque jour de la semaine (lundi = 0), s'il y en a. */
   feries?: (string | undefined)[];
+  /** Le nom des vacances scolaires de chaque jour de la semaine, s'il y en a. */
+  vacances?: (string | undefined)[];
   collectivite: string;
   /** Le logo de Paramètres ; à défaut, celui de la Ville. */
   logo?: string | null;
@@ -323,7 +343,7 @@ function corpsFeuilleSalle(q: ParamsFeuille): string {
   const lignes = jours
     .map((j, i) => {
       const du = q.evts.filter((e) => e.jour === i + 1).sort((a, b) => a.debutMin - b.debutMin);
-      const jour = `<td class="jour" rowspan="${Math.max(du.length, 1)}">${NOMS_JOURS_COURTS[i]} ${dateCourte(parisMidnight(j))}${q.feries?.[i] ? `<span class="f">${p(q.feries[i] ?? "")}</span>` : ""}</td>`;
+      const jour = `<td class="jour" rowspan="${Math.max(du.length, 1)}">${NOMS_JOURS_COURTS[i]} ${dateCourte(parisMidnight(j))}${mentionJour(q, i)}</td>`;
       if (!du.length) return `<tbody><tr>${jour}<td colspan="3" class="i">Libre</td></tr></tbody>`;
       return `<tbody>${du
         .map(

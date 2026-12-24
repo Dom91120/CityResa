@@ -9,6 +9,7 @@ import {
   pdfFeuilleSalle,
   qrSvg,
   urlPublique,
+  vacancesSemaine,
 } from "@/server/editions";
 import { requireView } from "@/server/guards";
 import { idDe, interdit, pasTrouve } from "@/server/http";
@@ -28,6 +29,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const lien = await urlPublique(e.slug);
   const pdf = await pdfFeuilleSalle({
     feries: await feriesSemaine(lundi),
+    vacances: await vacancesSemaine(lundi),
     espace: {
       name: e.name,
       site: e.site.name,

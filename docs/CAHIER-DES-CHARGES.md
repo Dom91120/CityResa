@@ -270,7 +270,8 @@ disposition gracieuses accordées aux associations, top organisations ; export *
   groupe), mémorisé par les vues enregistrées.
 - Les créneaux d'un dossier terminé restent au planning, atténués et non déplaçables ; ceux d'un
   dossier archivé aussi, pendant une durée réglable (3 ans par défaut). Vacances scolaires du calendrier des saisons marquées
-  d'un filet de couleur et nommées. Jours fériés grisés et
+  d'un filet de couleur et nommées, au planning des espaces, du matériel et de service, et
+  nommées sous la date dans les éditions PDF datées (pas la semaine type). Jours fériés grisés et
   nommés comme le week-end, au planning des espaces, du matériel et de service, et dans les
   éditions PDF.
 - Vue liste sur une période au choix : semaine, deux semaines, mois, trimestre, année ou dates

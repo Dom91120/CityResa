@@ -9,6 +9,7 @@ import {
   pdfFeuillesSalle,
   qrSvg,
   urlPublique,
+  vacancesSemaine,
 } from "@/server/editions";
 import { requireView } from "@/server/guards";
 import { pasTrouve } from "@/server/http";
@@ -39,6 +40,7 @@ export async function GET(req: Request) {
   const evts = await occupationsSemaine(ids, lundi);
   const cfg = await getSettings();
   const feries = await feriesSemaine(lundi);
+  const vacances = await vacancesSemaine(lundi);
   const feuilles = [];
   for (const id of ids) {
     const e = fiches.get(id);
@@ -54,6 +56,7 @@ export async function GET(req: Request) {
       },
       lundi,
       feries,
+      vacances,
       evts: evts.filter((x) => x.espaceId === e.id),
       url: lien,
       qr: await qrSvg(lien),

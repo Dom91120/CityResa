@@ -385,7 +385,7 @@ Le formulaire compte trois parties.
 
 - La période affichée, encadrée de deux flèches, avec l'icône d'agenda pour aller à une date et l'icône du calendrier fléché pour revenir à aujourd'hui.
 - Les filtres : la **période affichée** (7 jours, 15 jours par défaut, 30 jours ou le mois), les **catégories**, le **rattachement** (stock commun de la ville, ou le matériel d'un ou plusieurs sites), le **statut des dossiers** pris en compte, la case **Retenu seulement** (masque les articles qu'aucun dossier ne retient sur la période) et la recherche par **nom du matériel**.
-- La grille : les articles actifs regroupés par catégorie, avec sous chaque nom le stock utilisable, les unités hors service et le rattachement éventuel, puis une colonne par jour. Le week-end et les jours fériés sont grisés, le nom du férié sous la date.
+- La grille : les articles actifs regroupés par catégorie, avec sous chaque nom le stock utilisable, les unités hors service et le rattachement éventuel, puis une colonne par jour. Le week-end et les jours fériés sont grisés, le nom du férié sous la date. Un jour de **vacances scolaires** porte un filet bleu canard en haut de sa colonne (le nom des vacances au survol de la date) ; la légende le rappelle.
 - Dans une case, le nombre d'unités retenues ce jour-là : en vert s'il en reste, en jaune si **tout le stock est retenu**, en rouge si le **stock est dépassé**. Une case vide signifie que rien n'est retenu.
 - En cas de dépassement, le sous-titre de la page indique le nombre de jours concernés.
 

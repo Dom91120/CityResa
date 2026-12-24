@@ -24,6 +24,7 @@ import {
   qrSvg,
   seriesSemaineType,
   urlPublique,
+  vacancesSemaine,
 } from "@/server/editions";
 
 async function png(html: string, chemin: string, largeur: number, hauteur: number) {
@@ -55,8 +56,10 @@ async function main() {
     evts: await occupationsSemaine([e.id], lundi),
   };
   const feries = await feriesSemaine(lundi);
+  const vacances = await vacancesSemaine(lundi);
   const planning = {
     feries,
+    vacances,
     titre: "Planning hebdomadaire",
     sousTitre: `Semaine du ${grille.jours[0]} au ${grille.jours[6]}`,
     format: "A4" as const,
@@ -69,6 +72,9 @@ async function main() {
   if (saison) {
     const type = {
       ...planning,
+      // Une semaine type n'a pas de date : ni férié ni vacances.
+      feries: undefined,
+      vacances: undefined,
       titre: `Semaine type · ${saison.label}`,
       sousTitre: `Semaine type · saison ${saison.label}`,
       format: "A3" as const,
@@ -94,6 +100,7 @@ async function main() {
     },
     lundi,
     feries,
+    vacances,
     evts: grille.evts,
     url,
     qr: await qrSvg(url),

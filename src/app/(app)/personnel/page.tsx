@@ -27,7 +27,7 @@ import {
   contexteAffectation,
   propositionsEnAttente,
 } from "@/server/affectation";
-import { feriesEntre } from "@/server/calendrier";
+import { feriesEntre, vacancesEntre } from "@/server/calendrier";
 import { contexteModule } from "@/server/module";
 import { param } from "@/server/paging";
 import { etatService, personnes, sitesDuPerimetre, vacationsEntre } from "@/server/personnel";
@@ -66,6 +66,7 @@ export default async function PersonnelPage({
   const [sites, toutes] = await Promise.all([sitesDuPerimetre(page.user), personnes()]);
   // Les jours fériés de la période : grisés comme un week-end, et nommés.
   const feries = await feriesEntre(fen.jours[0] ?? fen.date, fen.jours.at(-1) ?? fen.date);
+  const vacances = await vacancesEntre(fen.jours[0] ?? fen.date, fen.jours.at(-1) ?? fen.date);
   // Les sites cochés dans le filtre, limités au périmètre ; aucun = tous.
   const sitesChoisis = lireFiltresPlanning(params).sites.filter((id) =>
     sites.some((s) => s.id === id),
@@ -133,6 +134,7 @@ export default async function PersonnelPage({
             <span className="page-count">
               {fen.label}
               {fen.vue === "jour" && feries[fen.date] ? ` · ${feries[fen.date]}` : ""}
+              {fen.vue === "jour" && vacances[fen.date] ? ` · ${vacances[fen.date]}` : ""}
             </span>
           </h1>
           <p className="page-subtitle">
@@ -516,6 +518,7 @@ export default async function PersonnelPage({
       ) : (
         <GrilleService
           feries={feries}
+          vacances={vacances}
           fen={fen}
           personnes={visibles}
           vacations={vacations}

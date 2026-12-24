@@ -11,6 +11,7 @@ import {
   occupationsSemaine,
   pdfPlanningSemaine,
   seriesSemaineType,
+  vacancesSemaine,
 } from "@/server/editions";
 import { suiviStatuts } from "@/server/features";
 import { requireView } from "@/server/guards";
@@ -50,6 +51,7 @@ export async function GET(req: Request) {
   let jours: string[];
   // Une semaine type n'a pas de date : pas de jour férié.
   let feries: (string | undefined)[] | undefined;
+  let vacances: (string | undefined)[] | undefined;
   let sousTitre: string;
   let fichier: string;
   if (type) {
@@ -68,12 +70,14 @@ export async function GET(req: Request) {
     evts = await occupationsSemaine(ids, lundi, filtresEvts);
     jours = libellesJours(lundi);
     feries = await feriesSemaine(lundi);
+    vacances = await vacancesSemaine(lundi);
     const resume = resumeFiltres(filtresEvts, "", await optionsServices(), await suiviStatuts());
     sousTitre = `Semaine du ${jours[0]} au ${jours[6]}${resume ? ` · ${resume}` : ""}`;
     fichier = `planning-${lundi}.pdf`;
   }
   const pdf = await pdfPlanningSemaine({
     feries,
+    vacances,
     titre: type ? sousTitre : "Planning hebdomadaire",
     sousTitre,
     format,

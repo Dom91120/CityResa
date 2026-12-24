@@ -62,7 +62,12 @@ import { lireCreneau } from "@/modules/reservations/formulaire";
 import { joursExclus } from "@/server/calendrier";
 import { type AppSettings, getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
-import { feriesSemaine, libellesJours, pdfPlanningSemaine } from "@/server/editions";
+import {
+  feriesSemaine,
+  libellesJours,
+  pdfPlanningSemaine,
+  vacancesSemaine,
+} from "@/server/editions";
 import { UserFacingError } from "@/server/errors";
 import type { CurrentUser } from "@/server/guards";
 import { envoyerDepuisModele } from "@/server/mailer";
@@ -587,6 +592,7 @@ export async function pdfPlanningService(
   const libelles = libellesJours(lundi);
   return pdfPlanningSemaine({
     feries: await feriesSemaine(lundi),
+    vacances: await vacancesSemaine(lundi),
     titre: "Planning de service",
     sousTitre: `Semaine du ${libelles[0]} au ${libelles[6]}${personnelIds.length ? ` · ${personnelIds.length} personne${personnelIds.length > 1 ? "s" : ""} sélectionnée${personnelIds.length > 1 ? "s" : ""}` : ""}`,
     format,
@@ -618,6 +624,7 @@ export async function envoyerPlanningPersonne(
   const sites = [...new Set(vacations.map((v) => v.site.name))];
   const pdf = await pdfPlanningSemaine({
     feries: await feriesSemaine(lundi),
+    vacances: await vacancesSemaine(lundi),
     titre: "Mon planning de service",
     sousTitre: `Semaine du ${semaine}`,
     format: "A4",

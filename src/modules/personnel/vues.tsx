@@ -404,12 +404,15 @@ export function GrilleService({
   peutEditer,
   aujourdhui,
   feries = {},
+  vacances = {},
   contexte,
   affectations,
   retour,
   occupations,
   semaine,
 }: {
+  /** Le nom des vacances scolaires de chaque jour de vacances de la période. */
+  vacances?: Record<string, string>;
   /** Le nom des jours fériés de la période, par jour « YYYY-MM-DD » : grisés comme un week-end. */
   feries?: Record<string, string>;
   fen: Fenetre;
@@ -495,7 +498,14 @@ export function GrilleService({
             <tr>
               <th className="col-espace">Personne</th>
               {fen.jours.map((j) => (
-                <th key={j} className={j === aujourdhui ? "aujourdhui" : undefined}>
+                <th
+                  key={j}
+                  className={
+                    [j === aujourdhui ? "aujourdhui" : "", vacances[j] ? "vacances" : ""]
+                      .filter(Boolean)
+                      .join(" ") || undefined
+                  }
+                >
                   {enteteJour(j)}
                   {j === aujourdhui ? (
                     <span className="d-block small fw-normal">aujourd'hui</span>
@@ -506,6 +516,11 @@ export function GrilleService({
                       title={`Jour férié : ${feries[j]}`}
                     >
                       {feries[j]}
+                    </span>
+                  ) : null}
+                  {vacances[j] && !feries[j] ? (
+                    <span className="d-block small fw-normal entete-vacances" title={vacances[j]}>
+                      vacances
                     </span>
                   ) : null}
                 </th>
@@ -722,6 +737,10 @@ function LegendeService({ frise = false }: { frise?: boolean }) {
             <li className="list-inline-item">
               <span className="legende-fond jour-libre" aria-hidden="true" /> Sans horaires
               (vacataires)
+            </li>
+            <li className="list-inline-item">
+              <span className="legende-fond legende-vacances" aria-hidden="true" /> Vacances
+              scolaires (en tête de colonne)
             </li>
           </>
         )}

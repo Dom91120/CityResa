@@ -19,6 +19,7 @@ import {
   libellesJours,
   occupationsSemaine,
   pdfPlanningSemaine,
+  vacancesSemaine,
 } from "@/server/editions";
 import { envoyerDepuisModele } from "@/server/mailer";
 
@@ -45,6 +46,7 @@ export async function envoyerPlanningsHebdo(now = new Date()): Promise<string> {
   const lundi = lundiAEditer(now);
   const jours = libellesJours(lundi);
   const feries = await feriesSemaine(lundi);
+  const vacances = await vacancesSemaine(lundi);
   const semaine = `${jours[0]} au ${jours[6]}`;
   const dejaEnvoye = new Set(
     (
@@ -64,6 +66,7 @@ export async function envoyerPlanningsHebdo(now = new Date()): Promise<string> {
     const evts = await occupationsSemaine(ids, lundi);
     const pdf = await pdfPlanningSemaine({
       feries,
+      vacances,
       titre: "Planning hebdomadaire",
       sousTitre: `Semaine du ${semaine}`,
       format: "A4",

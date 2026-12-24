@@ -25,7 +25,7 @@ import {
   lireEtendueJours,
   periodeAffichee,
 } from "@/modules/planning/server";
-import { feriesEntre } from "@/server/calendrier";
+import { feriesEntre, vacancesEntre } from "@/server/calendrier";
 import { prisma } from "@/server/db";
 import { contexteModule } from "@/server/module";
 import { type Params, param } from "@/server/paging";
@@ -96,6 +96,8 @@ export default async function PlanningMaterielPage({
 
   // Les jours fériés de la période : grisés comme un week-end, et nommés.
   const feries = await feriesEntre(fen.jours[0] ?? fen.date, fen.jours.at(-1) ?? fen.date);
+  // Les vacances scolaires : un filet de couleur en tête de colonne, leur nom au survol.
+  const vacances = await vacancesEntre(fen.jours[0] ?? fen.date, fen.jours.at(-1) ?? fen.date);
   const [materiels, mobilisations] = await Promise.all([
     prisma.materiel.findMany({
       where: {
@@ -283,6 +285,9 @@ export default async function PlanningMaterielPage({
             <Chip teinte={NIVEAUX_CHARGE[n].teinte}>n</Chip> {NIVEAUX_CHARGE[n].label}
           </li>
         ))}
+        <li className="list-inline-item me-3">
+          <span className="legende-fond legende-vacances" aria-hidden="true" /> Vacances scolaires
+        </li>
         {filtresActifs ? (
           <li className="list-inline-item">
             ·{" "}
@@ -330,7 +335,12 @@ export default async function PlanningMaterielPage({
                   <th
                     key={j.cle}
                     scope="col"
-                    className={j.cle === aujourdhui ? "aujourdhui" : undefined}
+                    className={
+                      [j.cle === aujourdhui ? "aujourdhui" : "", vacances[j.cle] ? "vacances" : ""]
+                        .filter(Boolean)
+                        .join(" ") || undefined
+                    }
+                    title={vacances[j.cle] && !feries[j.cle] ? vacances[j.cle] : undefined}
                   >
                     {j.entete[0]}
                     <span className="d-block fw-normal">{j.entete[1]}</span>
