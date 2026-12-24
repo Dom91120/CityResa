@@ -4,7 +4,6 @@
  * réservation préremplie (planning.js lit data-creer).
  */
 import type { ReactNode } from "react";
-import { Vignette } from "@/components/documents";
 import { type ElementFrise, EnteteFrise, PisteFrise, styleFrise } from "@/components/frise";
 import { Icone } from "@/components/icones";
 import { StatutResa } from "@/components/macros";
@@ -353,13 +352,15 @@ function Bandes({
   });
 }
 
-/** La cellule d'un espace dans une grille : photo, nom et site ; nom complet et capacité en infobulle. */
+/**
+ * La cellule d'un espace dans une grille : nom et site ; nom complet et capacité en infobulle.
+ * Pas de photo : à cette taille elle ne distingue rien, et sa place sert à lire le nom.
+ */
 export function EspaceCell({ e, retour }: { e: EspacePlanning; retour?: string }) {
   const cap = e.capacitySeated ?? e.capacityStanding;
   const infobulle = `${e.name} · ${e.site.name}${cap ? ` · ${cap} pers.` : ""}`;
   return (
     <div className="espace-cell" title={infobulle}>
-      <Vignette photo={e.documents[0] ?? null} alt={e.name} icone={e.nature?.icon ?? "door-open"} />
       <span className="cell2">
         <a href={avecRetour(`/espaces/${e.id}`, retour)} className="nom" title={infobulle}>
           {nomCourt(e)}

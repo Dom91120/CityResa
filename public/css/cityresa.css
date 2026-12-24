@@ -995,8 +995,7 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .planning td.sur-blocage, .mois-jour.sur-blocage { cursor: pointer; }
 .planning td.jour-cellule.sur-blocage:hover { background-color: var(--surface); }
 .planning td.jour-cellule.weekend.sur-blocage:hover { background-color: var(--gris-planning); }
-.planning .espace-cell { display: flex; align-items: center; gap: 8px; padding: 6px 4px; }
-.planning .espace-cell .vignette { width: 36px; height: 28px; border-radius: 6px; }
+.planning .espace-cell { display: flex; align-items: center; gap: 8px; padding: 6px 8px; }
 .planning .espace-cell .nom { font-size: 0.8rem; font-weight: 500; color: var(--strong); }
 .evt { display: block; border-radius: 0; padding: 5px 7px; margin-bottom: 4px; font-size: 0.68rem; color: var(--body); background: var(--gris-planning); border-left: 3px solid var(--primary); box-shadow: var(--shadow-xs); overflow: hidden; }
 /* Un élément de plusieurs jours : bord droit, sans arrondi, du côté où il continue. */
