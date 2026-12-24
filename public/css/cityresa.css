@@ -652,6 +652,8 @@ textarea.form-control { min-height: 90px; }
 .resa-carte--agent .tete { grid-area: tete; align-self: end; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .resa-carte--agent .tete .titre { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .resa-carte--agent .tete .numero { margin-left: auto; padding-left: 8px; color: var(--faint); font-size: 0.8rem; }
+/* La date de réception, une taille sous le numéro du dossier qu'elle accompagne. */
+.numero .date-reception { font-size: 0.72rem; }
 .resa-carte--agent .chip, .resa-carte--agent .numero { flex-shrink: 0; white-space: nowrap; }
 .resa-carte--agent .meta { grid-area: meta; align-self: start; margin-top: 0; min-width: 0; }
 .resa-carte--agent .droite { grid-area: droite; align-self: start; }
@@ -996,7 +998,7 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .planning .espace-cell { display: flex; align-items: center; gap: 8px; padding: 6px 4px; }
 .planning .espace-cell .vignette { width: 36px; height: 28px; border-radius: 6px; }
 .planning .espace-cell .nom { font-size: 0.8rem; font-weight: 500; color: var(--strong); }
-.evt { display: block; border-radius: 8px; padding: 5px 7px; margin-bottom: 4px; font-size: 0.68rem; color: var(--body); background: var(--gris-planning); border-left: 3px solid var(--primary); box-shadow: var(--shadow-xs); overflow: hidden; }
+.evt { display: block; border-radius: 0; padding: 5px 7px; margin-bottom: 4px; font-size: 0.68rem; color: var(--body); background: var(--gris-planning); border-left: 3px solid var(--primary); box-shadow: var(--shadow-xs); overflow: hidden; }
 /* Un élément de plusieurs jours : bord droit, sans arrondi, du côté où il continue. */
 .evt.evt--suite-avant { border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .evt.evt--suite-apres { border-top-right-radius: 0; border-bottom-right-radius: 0; }
@@ -1040,6 +1042,15 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
 .planning tr:has(> td > .evt--texte) > td:not(.col-espace) { vertical-align: top; }
 .planning tr.a-bandes > td.col-espace { vertical-align: middle; }
 .evt--attente { border-left-style: dashed; opacity: .85; }
+/* Fond teinté (couleur par statut ou par type d'usager) : la demande à traiter garde ses
+   pointillés mais pas son atténuation, qui affadirait la teinte. */
+.evt--teinte.evt--attente { opacity: 1; }
+/* La bulle d'un créneau au survol : posée par planning.js hors du tableau, qui la rognerait. */
+.bulle-evt { position: fixed; z-index: 1080; display: none; max-width: 320px; padding: 6px 9px; border-radius: 8px; background: var(--surface); border: 1px solid var(--filet-planning); box-shadow: var(--shadow-md); font-size: 0.72rem; line-height: 1.3; color: var(--strong); pointer-events: none; }
+.bulle-evt.visible { display: block; }
+.bulle-evt .evt-bulle-ligne { display: block; font-weight: 600; }
+.bulle-evt .evt-bulle-ligne + .evt-bulle-ligne { margin-top: 5px; font-weight: 400; }
+.bulle-evt .chip { font-size: 0.64rem; padding: 2px 8px; }
 /* Le créneau d'un dossier terminé : il a eu lieu, il s'efface un peu et ne se déplace plus. */
 .evt--terminee { opacity: .6; box-shadow: none; }
 .evt--deplacable { cursor: grab; }
@@ -1051,7 +1062,7 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
 .legende-service { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; margin-top: 10px; container-type: inline-size; }
 .legende-titre { white-space: nowrap; }
 .legende-service .list-inline-item:not(:last-child) { margin-right: 14px; }
-.legende-evt { display: inline-block; width: 24px; height: 14px; border-radius: 4px; background: var(--gris-planning); box-shadow: 0 0 0 1px color-mix(in srgb, var(--faint) 50%, var(--line)); border-left: 3px solid var(--muted); vertical-align: -2px; margin-right: 3px; }
+.legende-evt { display: inline-block; width: 24px; height: 14px; border-radius: 0; background: var(--gris-planning); box-shadow: 0 0 0 1px color-mix(in srgb, var(--faint) 50%, var(--line)); border-left: 3px solid var(--muted); vertical-align: -2px; margin-right: 3px; }
 .legende-evt.evt--attente { border-left-style: dashed; }
 /* L'icône de la vignette, dessinée dans la miniature. */
 .legende-evt--icone { display: inline-flex; align-items: center; justify-content: center; color: var(--muted); vertical-align: 0; }

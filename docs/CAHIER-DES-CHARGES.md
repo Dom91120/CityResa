@@ -205,7 +205,7 @@ organisation, créneaux, devis, pièces, **fil de discussion** avec l'usager et 
 **historique** horodaté. L'agent peut demander des précisions (statut « complément demandé »),
 accepter, refuser avec motif, annuler, réaffecter le dossier à un collègue, modifier les
 options ou accorder la gratuité (montants recalculés), forcer une demande hors délai. Le
-**planning** (jour / semaine / mois, par site et par espace, couleur par espace) montre
+**planning** (jour / semaine / mois, par site et par espace, couleur par statut du dossier) montre
 créneaux et blocages ; l'acceptation revérifie la disponibilité.
 
 ### Étape 6 — Convention, signature électronique, confirmation
@@ -260,7 +260,7 @@ disposition gracieuses accordées aux associations, top organisations ; export *
 
 ### Planning
 
-- Vues jour / semaine / mois, filtrage par site et espace, couleur par espace, créneaux et
+- Vues jour / semaine / mois, filtrage par site et espace, couleur par statut du dossier (ou par espace, par type d'usager), créneaux et
   blocages (indisponibilités), événements publics.
 - Filtres des créneaux, sous un seul bouton : secteur des espaces (salles / sports), statut du
   dossier, type d'usager, recherche sur l'usager, le titre ou le numéro. Ils masquent des

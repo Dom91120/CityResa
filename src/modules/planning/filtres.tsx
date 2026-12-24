@@ -9,6 +9,7 @@ import {
 } from "@/lib/constantes";
 import { nomCourt, nomFiltre } from "@/lib/libelles";
 import {
+  COULEUR_PAR_DEFAUT,
   COULEURS,
   type Couleur,
   type FiltresEvts,
@@ -164,7 +165,7 @@ export function FiltreEspaces({
 }
 
 /**
- * Les réglages d'affichage d'un planning : la couleur des créneaux (`couleur`, vide = par espace)
+ * Les réglages d'affichage d'un planning : la couleur des créneaux (`couleur`, vide = par statut)
  * et, pour les vues en grille, le regroupement des espaces (`groupe`, vide = aucun). Un bouton
  * réduit à son icône, pour tenir sur la ligne des filtres ; les choix en cours sont cochés dans le
  * menu et rappelés dans l'infobulle.
@@ -182,7 +183,7 @@ export function FiltreCouleur({
     <div className="dropdown">
       <button
         type="button"
-        className={`btn btn-outline-secondary btn-sm${choisie === "espace" && !groupe ? "" : " filtre-actif"}`}
+        className={`btn btn-outline-secondary btn-sm${choisie === COULEUR_PAR_DEFAUT && !groupe ? "" : " filtre-actif"}`}
         data-bs-toggle="dropdown"
         data-bs-auto-close="outside"
         aria-expanded="false"
@@ -204,7 +205,7 @@ export function FiltreCouleur({
               type="radio"
               className="form-check-input m-0"
               name="couleur"
-              value={k === "espace" ? "" : k}
+              value={k === COULEUR_PAR_DEFAUT ? "" : k}
               defaultChecked={k === choisie}
             />
             <span>{l}</span>

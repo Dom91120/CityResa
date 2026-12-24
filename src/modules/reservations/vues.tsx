@@ -58,7 +58,7 @@ export function NumeroEtDate({ r }: { r: { numero: string; createdAt: Date } }) 
       <span className="fw-semibold" title="Numéro du dossier">
         {r.numero}
       </span>
-      <span className="fw-normal" title="Date de réception de la demande">
+      <span className="fw-normal date-reception" title="Date de réception de la demande">
         {" · "}
         {dateCourte(r.createdAt)}
       </span>

@@ -11,6 +11,7 @@ import {
   ecrireVuesEnregistrees,
   enJourneesEntieres,
   filtrerEvts,
+  fondEvt,
   grouperEspaces,
   legende,
   lignesExport,
@@ -39,9 +40,11 @@ const cr = (ymd: string, de: string, a: string) => ({
 
 describe("couleur", () => {
   it("lit le mode et choisit la couleur du liseré", () => {
-    expect(lireCouleur(undefined)).toBe("espace");
-    expect(lireCouleur("statut")).toBe("statut");
-    expect(lireCouleur("x")).toBe("espace");
+    // Sans réglage, un créneau prend la couleur du statut de son dossier.
+    expect(lireCouleur(undefined)).toBe("statut");
+    expect(lireCouleur("espace")).toBe("espace");
+    expect(lireCouleur("usager")).toBe("usager");
+    expect(lireCouleur("x")).toBe("statut");
     const e = { status: "confirmee", typeUsager: "entreprise" };
     expect(couleurEvt("espace", e, { color: "#123456" })).toBe("#123456");
     expect(couleurEvt("statut", e, { color: "#123456" })).toBe("var(--emerald-text)");
@@ -49,6 +52,11 @@ describe("couleur", () => {
     expect(couleurEvt("usager", { status: "confirmee", typeUsager: null }, undefined)).toBe(
       "var(--amber-text)",
     );
+    // Le fond reprend la teinte claire du liseré ; un espace n'en a pas.
+    expect(fondEvt(couleurEvt("statut", e, { color: "#123456" }))).toBe("var(--emerald-dim)");
+    expect(fondEvt(couleurEvt("usager", e, undefined))).toBe("var(--sky-dim)");
+    expect(fondEvt(couleurEvt("espace", e, { color: "#123456" }))).toBeUndefined();
+    expect(fondEvt(undefined)).toBeUndefined();
     expect(legende("espace")).toEqual([]);
     expect(legende("statut").map(([l]) => l)).toContain("Confirmée");
     // Un dossier terminé reste au planning : sa couleur a sa ligne de légende, une seule.

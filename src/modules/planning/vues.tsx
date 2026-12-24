@@ -7,8 +7,16 @@ import type { ReactNode } from "react";
 import { Vignette } from "@/components/documents";
 import { type ElementFrise, EnteteFrise, PisteFrise, styleFrise } from "@/components/frise";
 import { Icone } from "@/components/icones";
+import { StatutResa } from "@/components/macros";
 import { type PlageMinutes, soustraire } from "@/lib/affectation";
-import { JOURS_ISO, type Suivi } from "@/lib/constantes";
+import { cautionAttendue } from "@/lib/caution";
+import {
+  JOURS_ISO,
+  type ReservationStatus,
+  SANS_SUIVI,
+  type Suivi,
+  statutAgent,
+} from "@/lib/constantes";
 import { ymdUtc } from "@/lib/date-utc";
 import { bornesFrise, minutesDuJour, ouvertureDuJour, positionFrise } from "@/lib/frise";
 import { dateCourte, periode as libellePeriode, nomCourt } from "@/lib/libelles";
@@ -16,10 +24,12 @@ import { parisMidnight, parisParts, toParisWall } from "@/lib/paris-time";
 import {
   blocageLong,
   blocagesAffiches,
+  COULEUR_PAR_DEFAUT,
   type Couleur,
   couleurEvt,
   couloirsBlocages,
   couvreJour,
+  fondEvt,
   type Groupe,
   grouperEspaces,
   joursTouches,
@@ -59,11 +69,14 @@ export function Evt({
   espace,
   jour,
   compact = false,
-  couleur = "espace",
+  couleur = COULEUR_PAR_DEFAUT,
   deplacable = false,
   sansEspace = false,
   retour,
+  suivi = SANS_SUIVI,
 }: {
+  /** Signature et paiements suivis : le mot du statut annoncé aux lecteurs d'écran. */
+  suivi?: Suivi;
   e: EvtResa;
   espace?: EspacePlanning;
   jour: string;
@@ -77,13 +90,18 @@ export function Evt({
   sansEspace?: boolean;
 }) {
   const liseré = couleurEvt(couleur, e, espace);
+  const fond = fondEvt(liseré);
   const debut = toParisWall(e.startAt);
+  const caution = cautionAttendue(e);
+  const resume = `${e.numero} · ${e.titre}${e.qui ? ` · ${e.qui}` : ""}${espace ? ` · ${nomCourt(espace)}` : ""}`;
   return (
     <a
       href={avecRetour(`/reservations/${e.reservationId}`, retour)}
-      className={`evt${ATTENTE.includes(e.status) ? " evt--attente" : ""}${e.status === "terminee" ? " evt--terminee" : ""}${deplacable ? " evt--deplacable" : ""}${classeSuite(e, jour)}`}
-      style={liseré ? { borderLeftColor: liseré } : undefined}
-      title={`${e.numero} · ${e.titre}${e.qui ? ` · ${e.qui}` : ""}${espace ? ` · ${nomCourt(espace)}` : ""}${deplacable ? " · glisser pour déplacer" : ""}`}
+      className={`evt${fond ? " evt--teinte" : ""}${ATTENTE.includes(e.status) ? " evt--attente" : ""}${e.status === "terminee" ? " evt--terminee" : ""}${deplacable ? " evt--deplacable" : ""}${classeSuite(e, jour)}`}
+      style={liseré ? { borderLeftColor: liseré, background: fond } : undefined}
+      // L'infobulle est la bulle ci-dessous (planning.js) ; le titre vide écarte celle de la case.
+      title=""
+      aria-label={`${resume} · ${statutAgent(e.status as ReservationStatus, suivi, e).label}${caution ? " · Caution à encaisser" : ""}`}
       data-creneau-id={deplacable ? e.id : undefined}
       data-reservation-id={deplacable ? e.reservationId : undefined}
       data-espace-id={deplacable ? e.espaceId : undefined}
@@ -94,11 +112,23 @@ export function Evt({
       }
       data-titre={deplacable ? e.titre : undefined}
     >
+      {/* Au survol : le dossier, puis son statut tel que les listes l'écrivent. */}
+      <span className="evt-bulle" hidden>
+        <span className="evt-bulle-ligne">
+          {resume}
+          {deplacable ? " · glisser pour déplacer" : ""}
+        </span>
+        <span className="evt-bulle-ligne">
+          <StatutResa status={e.status} dossier={e} />
+          {caution ? <span className="chip chip-amber ms-1">Caution à encaisser</span> : null}
+        </span>
+      </span>
       <span className="evt-titre">{e.titre}</span>
       <span className="evt-heure">
         {heuresDuJour(e, jour)}
-        {ATTENTE.includes(e.status) ? " · à traiter" : ""}
-        {e.status === "terminee" ? " · terminé" : ""}
+        {/* Par statut, la couleur le dit déjà ; dans les autres modes, le mot reste. */}
+        {couleur !== "statut" && ATTENTE.includes(e.status) ? " · à traiter" : ""}
+        {couleur !== "statut" && e.status === "terminee" ? " · terminé" : ""}
       </span>
       {!compact ? (
         <span className="evt-qui">
@@ -350,8 +380,10 @@ type VueProps = {
   /** Le nom des jours fériés de la période, par jour « YYYY-MM-DD ». */
   feries?: Record<string, string>;
   retour: string;
-  /** Mode de couleur des créneaux : espace (défaut), statut ou type d'usager. */
+  /** Mode de couleur des créneaux : statut du dossier (défaut), espace ou type d'usager. */
   couleur?: Couleur;
+  /** Signature et paiements suivis : le mot du statut d'un créneau. */
+  suivi?: Suivi;
   /** Regroupement des espaces : aucun (défaut), par site ou par secteur. */
   groupe?: Groupe;
 };
@@ -387,7 +419,8 @@ export function VueSemaine({
   aujourdhui,
   feries = {},
   retour,
-  couleur = "espace",
+  couleur = COULEUR_PAR_DEFAUT,
+  suivi = SANS_SUIVI,
   groupe = "",
 }: VueProps) {
   return (
@@ -472,6 +505,7 @@ export function VueSemaine({
                             jour={j}
                             compact
                             couleur={couleur}
+                            suivi={suivi}
                             deplacable={editable && STATUTS_DEPLACABLES.includes(ev.status)}
                           />
                         ))}
@@ -515,7 +549,8 @@ export function VueMois({
   feries = {},
   retour,
   urlJour,
-  couleur = "espace",
+  couleur = COULEUR_PAR_DEFAUT,
+  suivi = SANS_SUIVI,
 }: VueProps & { urlJour: (jour: string) => string }) {
   const unSeul = espaces.length === 1 ? espaces[0] : null;
   const parEspace = new Map(espaces.map((e) => [e.id, e]));
@@ -658,6 +693,7 @@ export function VueMois({
                     jour={j}
                     compact
                     couleur={couleur}
+                    suivi={suivi}
                   />
                 ))}
                 {evts.length > 4 ? (
@@ -677,6 +713,7 @@ export function VueMois({
                     jour={j}
                     compact
                     couleur={couleur}
+                    suivi={suivi}
                   />
                 ))}
                 {evts.length > 3 ? (
@@ -740,7 +777,8 @@ export function VueJour({
   blocages,
   peutEditer,
   retour,
-  couleur = "espace",
+  couleur = COULEUR_PAR_DEFAUT,
+  suivi = SANS_SUIVI,
   groupe = "",
 }: VueProps) {
   const jour = fen.jours[0];
@@ -767,6 +805,7 @@ export function VueJour({
             espace={e}
             jour={jour}
             couleur={couleur}
+            suivi={suivi}
             sansEspace
             deplacable={peutEditer && !e.lectureSeule && STATUTS_DEPLACABLES.includes(ev.status)}
           />,
@@ -911,7 +950,12 @@ export function LegendePlanning({
       {teintes.length ? (
         teintes.map(([l, c]) => (
           <li key={l} className="list-inline-item">
-            <span className="legende-liseré" style={{ background: c }} aria-hidden="true" /> {l}
+            <span
+              className="legende-evt"
+              style={{ borderLeftColor: c, background: fondEvt(c) }}
+              aria-hidden="true"
+            />{" "}
+            {l}
           </li>
         ))
       ) : (

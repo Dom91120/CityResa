@@ -293,6 +293,9 @@ export type EvtResa = {
   /** Montant et acompte du dossier : un dossier signé attend-il un règlement ? */
   montantTtc: number;
   acompte: number;
+  /** Caution du dossier et son état : reste-t-elle à encaisser ? */
+  caution: number;
+  cautionStatus: string;
   qui: string;
   /** Type de l'organisation demandeuse ; null = particulier sans organisation. */
   typeUsager: string | null;
@@ -380,6 +383,8 @@ export async function occupationsPlanning(
             status: true,
             montantTtc: true,
             acompte: true,
+            caution: true,
+            cautionStatus: true,
             serviceId: true,
             organisation: { select: { name: true, type: true } },
             user: { select: { firstName: true, lastName: true } },
@@ -402,6 +407,8 @@ export async function occupationsPlanning(
       status: statutPlanning(c.reservation.status) ?? c.reservation.status,
       montantTtc: c.reservation.montantTtc,
       acompte: c.reservation.acompte,
+      caution: c.reservation.caution,
+      cautionStatus: c.reservation.cautionStatus,
       qui:
         c.reservation.organisation?.name ??
         (c.reservation.user

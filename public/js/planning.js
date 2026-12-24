@@ -55,7 +55,39 @@
         if (window.confirm(texte)) envoyer();
     }
 
+    // La bulle d'un créneau (dossier, puis pastille de statut) : une seule, posée sous le créneau
+    // survolé ou au-dessus s'il est en bas de l'écran, hors du tableau qui la rognerait.
+    function bulleCreneaux() {
+        var bulle = document.createElement('div');
+        bulle.className = 'bulle-evt';
+        bulle.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bulle);
+        var montre = null;
+        function cacher() { montre = null; bulle.classList.remove('visible'); }
+        function montrer(a) {
+            var source = a.querySelector('.evt-bulle');
+            if (!source || a === montre) return;
+            montre = a;
+            bulle.replaceChildren.apply(bulle, Array.prototype.map.call(source.children, function (n) { return n.cloneNode(true); }));
+            bulle.classList.add('visible');
+            var r = a.getBoundingClientRect();
+            var b = bulle.getBoundingClientRect();
+            var gauche = Math.max(8, Math.min(r.left, window.innerWidth - b.width - 8));
+            var haut = r.bottom + 6 + b.height > window.innerHeight ? r.top - b.height - 6 : r.bottom + 6;
+            bulle.style.left = gauche + 'px';
+            bulle.style.top = Math.max(8, haut) + 'px';
+        }
+        var creneau = function (e) { return e.target instanceof Element ? e.target.closest('a.evt') : null; };
+        document.addEventListener('mouseover', function (e) { var a = creneau(e); if (a) montrer(a); else cacher(); });
+        document.addEventListener('focusin', function (e) { var a = creneau(e); if (a) montrer(a); else cacher(); });
+        document.addEventListener('focusout', cacher);
+        document.addEventListener('dragstart', cacher);
+        document.addEventListener('scroll', cacher, true);
+        document.addEventListener('mouseleave', cacher);
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
+        bulleCreneaux();
         // Un clic dans la zone hachurée d'une case ouvre le blocage, au lieu de réserver comme
         // dans le reste de la case. La page décrit les zones de chaque case (data-blocages :
         // [gauche %, largeur %, id]). En phase de capture, avant le clic « réserver » de la case.

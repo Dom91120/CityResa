@@ -19,7 +19,7 @@ const dossiers = await prisma.reservation.findMany({
       where: { startAt: { gt: maintenant }, status: "prevu" },
       orderBy: { startAt: "asc" },
       take: 1,
-      select: { id: true },
+      select: { id: true, startAt: true },
     },
   },
   orderBy: { id: "asc" },
@@ -52,13 +52,18 @@ const sortie = {
   dossier: {} as Record<string, number>,
   // Le prochain créneau à venir du dossier (page « Modifier un créneau »).
   creneau: {} as Record<string, number>,
+  // Le jour (heure de Paris) de ce prochain créneau : la journée où montrer le dossier au planning.
+  jour: {} as Record<string, string>,
   facture: Object.fromEntries(factures.map((f) => [f.numero, f.id])),
 };
 for (const d of dossiers) {
   // Deux dossiers de même titre : le premier créé l'emporte.
   sortie.dossier[d.title] ??= d.id;
   const prochain = d.creneaux[0];
-  if (prochain) sortie.creneau[d.title] ??= prochain.id;
+  if (prochain) {
+    sortie.creneau[d.title] ??= prochain.id;
+    sortie.jour[d.title] ??= jourParis.format(prochain.startAt);
+  }
 }
 console.log(JSON.stringify(sortie));
 await prisma.$disconnect();

@@ -30,16 +30,18 @@ import {
 
 // ── Couleur ──
 
+/** Les modes de couleur d'un créneau ; le premier est celui d'un planning que l'on n'a pas réglé. */
 export const COULEURS: Record<string, string> = {
-  espace: "Par espace",
   statut: "Par statut du dossier",
+  espace: "Par espace",
   usager: "Par type d'usager",
 };
+export const COULEUR_PAR_DEFAUT = "statut";
 
 export type Couleur = keyof typeof COULEURS;
 
 export function lireCouleur(v: string | undefined): Couleur {
-  return v && v in COULEURS ? (v as Couleur) : "espace";
+  return v && v in COULEURS ? (v as Couleur) : COULEUR_PAR_DEFAUT;
 }
 
 /** La couleur CSS du liseré d'un créneau selon le mode : couleur de l'espace, ou variable de teinte. */
@@ -57,6 +59,16 @@ export function couleurEvt(
     return `var(--${teinte}-text)`;
   }
   return espace?.color;
+}
+
+/**
+ * Le fond d'une vignette, assorti à son liseré : la teinte claire de la pastille du statut ou du
+ * type d'usager, pour que la couleur se lise de loin. Rien en mode « par espace » : la couleur
+ * d'un espace est libre et n'a pas de version claire, la vignette y garde son fond gris.
+ */
+export function fondEvt(liseré: string | undefined): string | undefined {
+  const m = liseré ? /^var\(--([a-z]+)-text\)$/.exec(liseré) : null;
+  return m ? `var(--${m[1]}-dim)` : undefined;
 }
 
 /** La légende du mode : libellé → couleur CSS. */

@@ -185,6 +185,7 @@ export default async function PlanningPage({
     aujourdhui,
     retour,
     couleur,
+    suivi: page.features,
     groupe,
   };
 

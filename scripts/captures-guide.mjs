@@ -297,7 +297,8 @@ const CAPTURES = [
   {
     nom: "planning-jour",
     compte: "gestionnaire",
-    url: "/planning?vue=jour&date=2026-12-05",
+    // Le jour de deux demandes à traiter : les dates du jeu de démonstration suivent son chargement.
+    url: "/planning?vue=jour&date={jour:Exposition des ateliers}",
     hauteur: 1500,
   },
   { nom: "planning-mois", compte: "gestionnaire", url: "/planning?vue=mois", hauteur: 1500 },
@@ -594,7 +595,7 @@ function lireReperes() {
 function adresse(url) {
   let manque = false;
   const resolue = url.replace(
-    /\{(dossier|creneau|facture|blocage|ficheBlocage):([^}]+)\}/g,
+    /\{(dossier|creneau|jour|facture|blocage|ficheBlocage):([^}]+)\}/g,
     (_, genre, cle) => {
       const id = lireReperes()[genre]?.[cle];
       if (id === undefined) manque = true;
