@@ -5,7 +5,11 @@
    l'élément pointé jusqu'au premier qui coupe son texte ET déborde
    réellement. Un title déjà écrit dans le gabarit est respecté ; celui posé
    ici (data-title-auto) s'efface quand le texte retient de nouveau, après un
-   agrandissement de la fenêtre par exemple. */
+   agrandissement de la fenêtre par exemple.
+
+   Un title vide (title="") dit qu'un élément a sa propre bulle, comme un
+   créneau du planning : rien n'est posé à l'intérieur, pour ne pas en
+   afficher deux. */
 (function () {
     'use strict';
 
@@ -15,6 +19,7 @@
     }
 
     document.addEventListener('mouseover', function (e) {
+        if (e.target.closest && e.target.closest('[title=""]')) return;
         for (var el = e.target; el && el !== document.body; el = el.parentElement) {
             if (el.nodeType !== 1) continue;
             var auto = el.hasAttribute('data-title-auto');
