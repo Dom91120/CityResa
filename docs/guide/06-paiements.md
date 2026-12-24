@@ -10,13 +10,13 @@ Ce chapitre décrit le suivi des factures émises pour les réservations (acompt
 
 ![Liste des factures](captures/paiements.webp)
 
-*Figure — la page Paiements : quatre compteurs, les onglets par statut et la liste des 38 factures.*
+*Figure — la page Paiements : quatre compteurs, les onglets par statut et la liste des 34 factures.*
 
 **Ce que l'on voit**
 
 - En haut à droite, **Export CSV** et **Facture libre**.
 - Quatre cartes d'indicateurs (elles ne se cliquent pas : ce sont les onglets, juste en dessous, qui filtrent la liste) :
-  - **À encaisser** : le montant restant dû et le nombre de factures concernées (3 474,15 €, 9 factures) ;
+  - **À encaisser** : le montant restant dû et le nombre de factures concernées (3 269,15 €, 8 factures) ;
   - **En retard** : le montant des factures dont l'échéance est dépassée ;
   - **Encaissé** sur le mois en cours et le nombre de règlements ;
   - **Factures émises**, toutes périodes.
@@ -27,7 +27,7 @@ Ce chapitre décrit le suivi des factures émises pour les réservations (acompt
 **Règles à connaître**
 
 - Chaque facture porte un numéro unique de la forme F260001 (F pour facture, l'année sur deux chiffres, puis le rang sur quatre), attribué à l'émission. Une caution n'est pas une facture : elle porte un numéro de la forme C260001, dans sa propre suite, son PDF s'intitule « Dépôt de garantie » et il est rangé parmi les documents du dossier sous le type « Caution ». Un avoir a lui aussi sa propre suite, de la forme A260001 : ni l'un ni l'autre ne troue la numérotation des factures.
-- Les services de la Ville et les mises à disposition gratuites ne génèrent aucune facture.
+- Un service de la Ville ne paie rien : ni redevance, ni option, ni matériel, donc ni acompte, ni caution, ni facture. Les mises à disposition gratuites ne génèrent pas de facture non plus.
 
 ## 6.2 Les factures d'un dossier : acompte, solde, caution, frais d'annulation
 
@@ -69,7 +69,7 @@ Chaque facture est produite en PDF, jointe au dossier et envoyée par courriel �
 
 ![Fiche d'une facture](captures/facture.webp)
 
-*Figure — la facture de solde F260005 du Service Culturel, à payer, sans règlement enregistré.*
+*Figure — la facture de solde F260005 de Martine Dupont, à payer, sans règlement enregistré.*
 
 **Ce que l'on voit**
 

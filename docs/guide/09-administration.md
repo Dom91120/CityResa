@@ -6,7 +6,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 
 **À quoi ça sert** — Toutes les fonctions d'administration sont regroupées dans la rubrique **ADMINISTRATION** de la barre latérale.
 
-**Qui** — Uniquement les comptes au rôle **Administrateur**. Les autres agents ne voient pas cette rubrique et ne peuvent pas ouvrir ces pages. Les figures de ce chapitre ont été prises avec le compte « Admin CityRésa », administrateur.
+**Qui** — Uniquement les comptes au rôle **Administrateur**. Les autres agents ne peuvent pas ouvrir ces pages ; seul **Processus et circuits** se consulte aussi avec un rôle qui en a la lecture, comme Gestionnaire (chapitre 12). Les figures de ce chapitre ont été prises avec le compte « Admin CityRésa », administrateur.
 
 **Ce que l'on voit** — Sous la rubrique GÉNÉRAL, la rubrique **ADMINISTRATION** contient : **Paramètres**, **Comptes**, **Rôles & permissions**, **Processus et circuits** (chapitre 12), **Référentiels**, **Calendrier des saisons**, **Modèles de courriel**, **Courriels envoyés** (9.22), **Journal d'audit**, **Tâches planifiées**, **Sauvegardes**.
 
@@ -212,7 +212,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 **Qui** — Administrateurs.
 
 ![Paramètres, onglet Modules](captures/parametres-modules.webp)
-*Figure — L'onglet Modules : les interrupteurs des modules, tous activés (le module Personnel de service, ajouté depuis, s'y trouve aussi).*
+*Figure — L'onglet Modules : les interrupteurs des modules, tous activés.*
 
 **Ce que l'on voit**
 
@@ -299,7 +299,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 **Ce que l'on voit**
 
 - Les boutons **Rôles** (vers 9.14) et **Nouveau compte**.
-- Un champ de recherche (nom, courriel, fonction, rôle, secteur) et, dès qu'un compte est désactivé, les onglets **Actifs** et **Inactifs**.
+- Un champ de recherche (nom, courriel, rôle, secteur, service) et, dès qu'un compte est désactivé, les onglets **Actifs** et **Inactifs**.
 - Le tableau : **Nom** (et fonction), **Rôle**, **Secteur** (Salles, Sports ou Transversal), **Service** (une pastille par service de l'agent, quand le module Processus et circuits est en service ; survolez-la pour lire à quel titre il agit ; un tiret s'il n'en a aucun), **Espaces gérés**, **Contact**, **Sécurité** (pastille **2FA** si la double authentification est activée), **Connexion** (date de la dernière connexion). Les colonnes portant deux flèches se trient d'un clic.
 - En bout de ligne, l'icône de porte (**Espaces gérés**) pour répartir les espaces, comme dans Mon équipe (chapitre 5).
 - En bas : la pagination et le nombre de lignes par page.
@@ -435,7 +435,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 
 ## 9.15 Les référentiels
 
-**À quoi ça sert** — Gérer les listes de valeurs proposées dans les formulaires : natures d'espace, natures d'événement, équipements, profils tarifaires, catégories de matériel et de pièces, types de contrat et motifs d'absence du personnel de service.
+**À quoi ça sert** — Gérer les listes de valeurs proposées dans les formulaires : natures d'espace, natures d'événement, équipements, profils tarifaires, catégories de matériel et de pièces, types de contrat et motifs d'absence du personnel de service, secteurs des demandes de subvention.
 
 **Qui** — Administrateurs.
 
@@ -444,7 +444,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 
 **Ce que l'on voit**
 
-- Huit onglets avec leur nombre de valeurs : **Natures d'espace**, **Natures d'événement**, **Équipements d'un espace**, **Profils tarifaires**, **Catégories de matériel**, **Catégories de pièces**, **Types de contrat du personnel** (fonctionnaire titulaire ou stagiaire, contractuel CDD ou CDI, vacataire, apprenti, mis à disposition) et **Motifs d'absence du personnel** (congés annuels, RTT, maladie, formation, récupération, autre), ces deux derniers pour le module Personnel de service (chapitre 11).
+- Neuf onglets avec leur nombre de valeurs : **Natures d'espace**, **Natures d'événement**, **Équipements d'un espace**, **Profils tarifaires**, **Catégories de matériel**, **Catégories de pièces**, **Types de contrat du personnel** (fonctionnaire titulaire ou stagiaire, contractuel CDD ou CDI, vacataire, apprenti, mis à disposition) et **Motifs d'absence du personnel** (congés annuels, RTT, maladie, formation, récupération, autre), ces deux-là pour le module Personnel de service (chapitre 11), et **Secteurs des demandes de subvention** (chapitre 7).
 - Pour l'onglet ouvert : une phrase d'explication (par exemple, la nature d'un espace sert aux filtres et au catalogue du portail) et le bouton **Ajouter une valeur**.
 - Le tableau : **Ordre** (flèches monter / descendre), **Libellé**, **Code**, **Icône**, **Couleur**, **Utilisation** (par exemple « 3 espaces » ou « Non utilisé »), **État** (Actif / Inactif).
 - À droite de chaque ligne : le crayon (modifier), l'œil barré (désactiver) et soit une corbeille rouge (supprimer), soit un cadenas quand la valeur est utilisée.
@@ -476,7 +476,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 **Ce que l'on voit**
 
 - Le bouton **Nouvelle saison**.
-- Le bloc **Saisons** : nom, **Période** (« du 01/09/2026 au 31/08/2027 », sur deux lignes), nombre de périodes de vacances et de jours fériés, **État** (Active, Passée…). Sur chaque ligne : **Importer les vacances**, une étoile (**Rendre active**, absente sur la saison déjà active), le crayon et la corbeille.
+- Le bloc **Saisons** : nom, **Période** (« du 01/09/2026 au 31/08/2027 », sur deux lignes), nombre de périodes de vacances et de jours fériés, **État** (Active, Passée…). Sur chaque ligne : **Importer les vacances**, une étoile (**Rendre active**), le crayon et la corbeille ; la saison active n'a ni étoile ni corbeille.
 - Le bloc **Vacances scolaires et jours fériés** : un onglet par saison et le bouton **Ajouter une période**. Pour chaque période : **Type** (Vacances ou Férié), **Libellé**, **Dates**, nombre de **Jours**, **Origine** (« Importé · Zone C », « Calculé » ou saisi à la main), le crayon et la corbeille.
 
 **Comment faire**
@@ -564,7 +564,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 **Qui** — Administrateurs.
 
 ![Journal d'audit](captures/audit.webp)
-*Figure — Le journal d'audit filtré sur la catégorie Réservations : une demande acceptée et une demande refusée, avec leur date, leur auteur et le détail.*
+*Figure — Le journal d'audit filtré sur la catégorie Réservations : décisions, modification de créneau, priorité municipale, caution, état des lieux, campagne et vœu, avec leur date, leur auteur et le détail.*
 
 **Ce que l'on voit**
 
@@ -602,6 +602,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 | Purge des vieilles notifications | 3 h 00 | Efface les notifications lues depuis plus de 90 jours et les traces de courriels de plus d'un an | toujours |
 | RGPD : préavis et anonymisation… | 3 h 30 | Prévient les usagers inactifs, anonymise les comptes en fin de préavis, purge les dossiers échus | une durée est réglée dans l'onglet Données personnelles |
 | Clôture des réservations passées | toutes les heures | Passe en « Terminée » les réservations confirmées dont l'événement est fini | toujours |
+| Factures de solde avant l'événement | 6 h 30 | Émet la facture de solde des dossiers confirmés dont l'événement approche | module Facturation et paiements activé et solde réglé « avant l'événement » (onglet Réservations) |
 | Rappels J-7 / J-1 aux usagers | 7 h 00 | Rappelle leur réservation aux usagers 7 jours avant et la veille | un des rappels est activé (onglet Réservations) |
 | Relances de signature | 7 h 15 | Relance les usagers qui n'ont pas signé leur convention | module Signature électronique activé |
 | Relances des factures échues | 7 h 30 | Prévient l'usager d'une facture non réglée après l'échéance (au plus une fois par semaine) | module Facturation et paiements activé |
@@ -635,7 +636,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 
 - Le bouton **Sauvegarder maintenant** et l'emplacement du dossier des sauvegardes.
 - Quatre cartes : **Taille de la base**, **Dernière sauvegarde**, **Rotation** (nombre de sauvegardes conservées, avec le lien **régler**), **Sauvegarde auto** (« Chaque nuit à 1h », avec un lien vers la tâche planifiée, ou « Désactivée » quand aucun dossier de sauvegarde n'est défini sur le serveur).
-- La liste des fichiers : **Fichier**, **Date**, **Taille**, avec pour chacun une icône **Télécharger** et une icône **Supprimer**. Sur la figure, la liste est vide.
+- La liste des fichiers : **Fichier**, **Date**, **Taille**, avec pour chacun une icône **Télécharger** et une icône **Supprimer**. Sur la figure, elle compte deux fichiers.
 - En bas, une note technique destinée au service informatique pour la restauration.
 
 **Comment faire**
@@ -664,7 +665,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 **Qui** — Administrateurs. Les agents voient les envois d'un dossier sur sa fiche (chapitre 2), section **Courriels envoyés**.
 
 ![Courriels envoyés](captures/courriels.webp)
-*Figure — Le journal des envois : date, destinataire, objet, modèle, dossier et statut.*
+*Figure — Le journal des envois : date, destinataire, objet, modèle, dossier et statut ; ici huit courriels « Simulé », l'envoi étant coupé en démonstration.*
 
 **Ce que l'on voit**
 

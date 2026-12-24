@@ -5,6 +5,7 @@ import {
   decrireAcomptes,
   dispenseDeCaution,
   ecrireAcomptes,
+  exonerationDe,
   lireAcomptes,
   tauxAcompte,
   tauxAcompteDe,
@@ -89,6 +90,24 @@ describe("associationSansCaution", () => {
     expect(associationSansCaution(versent, "sport", "entreprise")).toBe(false);
     expect(associationSansCaution(versent, "sport", null)).toBe(false);
     expect(associationSansCaution(versent, "autre", "association")).toBe(false);
+  });
+});
+
+describe("exonerationDe", () => {
+  const paient = { salle: false, sport: true };
+
+  it("exonère un service de la collectivité sur tous les secteurs, quel que soit le réglage", () => {
+    expect(exonerationDe(paient, "salle", "service_interne")).toBe("service");
+    expect(exonerationDe(paient, "sport", "service_interne")).toBe("service");
+    expect(exonerationDe({}, "sport", "service_interne")).toBe("service");
+  });
+
+  it("laisse les associations au réglage de leur secteur, et fait payer les autres", () => {
+    expect(exonerationDe(paient, "salle", "association")).toBe("association");
+    expect(exonerationDe(paient, "sport", "association")).toBeNull();
+    expect(exonerationDe(paient, "salle", "collectivite")).toBeNull();
+    expect(exonerationDe(paient, "salle", "particulier")).toBeNull();
+    expect(exonerationDe(paient, "salle", null)).toBeNull();
   });
 });
 

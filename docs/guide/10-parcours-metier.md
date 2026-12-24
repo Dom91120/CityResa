@@ -45,7 +45,7 @@ reçoit aucune facture (étape 7 sans objet).
 ## 10.2 Particulier : réserver une salle pour une fête familiale
 
 *Exemple : Martine Dupont, habitante de Châtillon, organise une fête de départ en retraite salle
-Gabriel Péri (dossier R260018).*
+Gabriel Péri (dossier R260017).*
 
 | # | Ce que fait l'usager | Écran | Voir |
 | --- | --- | --- | --- |
@@ -100,7 +100,7 @@ l'un attribué (et son dossier), l'autre refusé (et son motif).*
 ## 10.4 Entreprise : séminaire ou formation payante
 
 *Exemple : Médéric Formation (Boulogne), convention annuelle à Maison Blanche
-(dossier R260020, statut « Paiement attendu »).*
+(dossier R260019, statut « Paiement attendu »).*
 
 1. **Inscription** avec raison sociale, SIRET et dirigeant ; le profil « entreprise » applique
    la grille tarifaire entreprise (chapitre 1).
@@ -127,8 +127,9 @@ pour le conseil municipal et le gymnase les Sablons pour le forum des associatio
 
 - Le service réserve depuis le portail comme un usager, ou un agent saisit la réservation à sa
   place (**Nouvelle réservation**, chapitre 2).
-- Profil « service de la collectivité » : **gratuité**, aucune facture ; les montants restent
-  calculés pour mémoire (valorisation).
+- Un usager de type « Service de la collectivité » ne paie rien, d'office et sur tous les
+  espaces : **gratuité** (options et matériel compris), pas d'acompte, pas de caution, aucune
+  facture. Le dossier porte la mention « Gratuit pour les services de la Ville ».
 - Pour un événement municipal prioritaire sur un créneau déjà attribué, un gestionnaire utilise
   **Réquisitionner pour la Ville** sur le créneau concerné : l'usager touché est prévenu avec
   le motif et, quand c'est possible, un créneau de remplacement (chapitre 2).

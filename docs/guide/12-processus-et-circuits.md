@@ -47,7 +47,7 @@ Une étape précède l'un de six gestes sur une réservation :
 **Ce que l'on voit**
 
 - L'entrée **Mes étapes** du menu, avec le nombre d'étapes qui vous attendent.
-- Trois onglets : **Pour moi**, **Toutes les étapes en attente** (pour suivre, sans pouvoir répondre à la place d'un autre) et **Circuits en service** (le logigramme de chaque circuit).
+- Quatre onglets : **Pour moi**, **Toutes les étapes en attente** (pour suivre, sans pouvoir répondre à la place d'un autre), **Circuits en service** (le logigramme de chaque circuit) et **Délais**.
 - Pour chaque étape : son libellé et sa nature, le dossier (numéro, objet, demandeur, espace, dates), **ce qui est soumis** (ce que l'agent a écrit en la demandant), qui l'a demandée et quand, et l'échéance s'il y en a une (en rouge quand elle est dépassée).
 
 **Comment faire**
@@ -69,7 +69,7 @@ Une étape précède l'un de six gestes sur une réservation :
 
 ![Circuits en service](captures/etapes-circuits.webp)
 
-*Figure — l'onglet « Circuits en service » : chaque circuit en logigramme, consultable par tous les agents.*
+*Figure — l'onglet « Circuits en service » : chaque circuit, à déplier pour voir son logigramme, consultable par tous les agents.*
 
 **L'onglet Délais** — Il mesure le temps que mettent les relectures, avis et visas à recevoir leur réponse, sur les étapes demandées depuis 3, 6 ou 12 mois.
 

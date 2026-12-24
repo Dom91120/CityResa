@@ -79,6 +79,20 @@ export function associationExoneree(
 }
 
 /**
+ * La gratuité d'office d'un demandeur, sans décision d'un agent : un service de la collectivité ne
+ * se facture rien à elle-même (ni redevance, ni option, ni matériel, donc ni acompte ni facture),
+ * quel que soit le secteur ; une association suit le réglage de son secteur. `null` : il paie.
+ */
+export function exonerationDe(
+  paient: Record<string, boolean>,
+  secteur: string,
+  type: string | null,
+): "service" | "association" | null {
+  if (type === "service_interne") return "service";
+  return associationExoneree(paient, secteur, type) ? "association" : null;
+}
+
+/**
  * Les associations sont-elles dispensées de caution sur ce secteur ? `versent` : le réglage par
  * secteur (« Les associations versent la caution ») ; un secteur absent la verse. Indépendant de
  * la redevance : une association peut payer sans caution, ou ne rien payer et verser la caution.

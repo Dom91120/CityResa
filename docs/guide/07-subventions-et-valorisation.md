@@ -10,7 +10,7 @@ Ce chapitre couvre le module destiné aux associations : le circuit des demandes
 
 ![Liste des subventions](captures/subventions.webp)
 
-*Figure — la page Subventions : la campagne 2027 ouverte, quatre compteurs de l'exercice, les onglets par statut et les dossiers.*
+*Figure — la page Subventions : la campagne 2027, dont le dépôt est clos, quatre compteurs de l'exercice, les onglets par statut et les dossiers.*
 
 **Ce que l'on voit**
 
@@ -63,7 +63,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 **Ce que l'on voit**
 
-- En haut : le numéro, le type, le statut, les pastilles « Sportive » et de campagne, l'association, l'exercice, la nature et le montant demandé ; les boutons **Renvoyer comme incomplet** et **PDF** ; le menu « … » (fiche de l'association, parcourir les fiches, campagnes, modifier l'objet et le montant, export, suppression).
+- En haut : le numéro, le type, le statut, les pastilles « Sportive » (pour une association sportive) et de campagne, l'association, l'exercice, la nature et le montant demandé ; les boutons **Renvoyer comme incomplet** (tant que le dossier est déposé ou en instruction ; absent de la figure) et **PDF** ; le menu « … » (fiche de l'association, parcourir les fiches, campagnes, modifier l'objet et le montant, export, suppression).
 - Le **Cadre réservé à l'administration** : numéro, date de réception, campagne et date limite, auteur du dépôt, instructeur, signature électronique (ou « Dossier papier signé »), montant accordé, dates de décision et de versement, note, et le **Secteur d'instruction** (Sport, Culture, Solidarité, Jeunesse et éducation, Cadre de vie, Autre) à enregistrer.
 - La **Synthèse de la demande** : objet, type, montant demandé, total des produits prévus et part de la subvention, subvention de l'an dernier, adhérents, bénévoles et salariés.
 - Les neuf fiches du dossier, repliées, en lecture : **Présentation**, **Bureau**, **Effectifs**, **Rayonnement**, **Budget prévisionnel** (charges et produits par poste avec totaux), **Demande et actions**, **Trésorerie**, **Bilan N-1** (budget, réalisé et écart par poste), **Attestation**. Une pastille « incomplète » signale une fiche à compléter.

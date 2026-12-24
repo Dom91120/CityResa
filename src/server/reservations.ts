@@ -6,9 +6,9 @@
 
 import type { Prisma } from "@/generated/prisma/client";
 import {
-  associationExoneree,
   cautionDemandee,
   dispenseDeCaution,
+  exonerationDe,
   lireAcomptes,
   tauxAcompteDe,
   type UsagerDevis,
@@ -263,13 +263,15 @@ export async function deviser(
       ? prisma.materiel.findMany({ where: { id: { in: materiels.map((m) => m.materielId) } } })
       : [],
   ]);
-  // Une association ne paie pas sur un secteur qui ne fait pas payer les associations : tout est
-  // à zéro, sans que ce soit une gratuité accordée par un agent (`gratuit` reste tel que demandé).
-  const exonere = associationExoneree(
+  // Un service de la collectivité ne paie jamais, une association ne paie pas sur un secteur qui
+  // ne fait pas payer les associations : tout est à zéro, sans que ce soit une gratuité accordée
+  // par un agent (`gratuit` reste tel que demandé).
+  const exonereMotif = exonerationDe(
     { salle: cfg.ASSOCIATIONS_PAIENT_SALLE, sport: cfg.ASSOCIATIONS_PAIENT_SPORT },
     espace.secteur,
     usager.type,
   );
+  const exonere = exonereMotif !== null;
   // La caution des associations se règle à part, par secteur, qu'elles paient ou non.
   // Un créneau de saison attribué par une campagne n'en porte une que si la Ville l'a réglé ainsi.
   const cautionEspace = cautionDemandee(
@@ -313,7 +315,7 @@ export async function deviser(
   // La caution n'est pas une redevance : elle reste due, comme avec un tarif nul dans la grille,
   // sauf si le secteur en dispense les associations.
   const caution = gratuit ? 0 : Math.round((cautionEspace || 0) * 100) / 100;
-  return { ...devis, gratuit, exonere: true, caution };
+  return { ...devis, gratuit, exonere: true, exonereMotif: exonereMotif ?? undefined, caution };
 }
 
 /**

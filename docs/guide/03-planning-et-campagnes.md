@@ -100,7 +100,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 ![Planning liste](captures/planning-liste.webp)
 
-*Figure — la vue « Liste » de la semaine : trois créneaux avec leur date, leurs heures, leur espace, leur objet, l'usager et le statut du dossier.*
+*Figure — la vue « Liste » de la semaine : deux créneaux avec leur date, leurs heures, leur espace, leur objet, l'usager et le statut du dossier.*
 
 **Ce que l'on voit** — Un tableau avec les colonnes **Date**, **Heures**, **Espace** (précédé de sa couleur), **Objet** (titre et numéro du dossier), **Usager** et **Statut**. Les blocages y figurent aussi. Un blocage de plusieurs jours tient sur une ligne : sa date se lit « du … » puis, dessous, « au … », avec en regard l'heure de début et l'heure de fin quand il y en a.
 

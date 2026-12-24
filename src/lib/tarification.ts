@@ -56,8 +56,13 @@ export type Devis = {
   caution: number;
   acompte: number;
   gratuit: boolean;
-  /** Gratuit d'office : association sur un secteur qui ne fait pas payer les associations. */
+  /**
+   * Gratuit d'office : service de la collectivité, ou association sur un secteur qui ne fait pas
+   * payer les associations.
+   */
   exonere?: boolean;
+  /** À qui tient cette gratuité d'office (le libellé affiché en dépend). */
+  exonereMotif?: "service" | "association";
 };
 
 function arrondi(n: number): number {

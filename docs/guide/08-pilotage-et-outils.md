@@ -16,7 +16,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
   - en haut, le logo et le nom de la collectivité (« Ville de Châtillon ») ; un clic ramène au tableau de bord ;
   - la rubrique **GÉNÉRAL** : Tableau de bord, Réservations, Mes étapes (les relectures, avis et visas qui vous attendent, chapitre 12), Planning, Campagnes, Sites, Espaces, Matériel, Messages, Usagers, Mon équipe, Personnel de service, Paiements, Subventions, Valorisation, Statistiques. Une entrée n'apparaît que si votre rôle vous donne accès au domaine et si le module correspondant est activé ;
   - des **pastilles chiffrées** à droite de certaines entrées : demandes à traiter (Réservations), conversations à répondre (Messages), fiches d'usager à valider (Usagers), factures à payer (Paiements), demandes de subvention à traiter (Subventions). Les pastilles vertes (Réservations, Messages) signalent ce qui demande une action rapide ;
-  - la rubrique **ADMINISTRATION**, visible uniquement par les administrateurs, repliable d'un clic sur son titre (voir le chapitre 9) ;
+  - la rubrique **ADMINISTRATION**, complète pour les administrateurs (un gestionnaire n'y trouve que **Processus et circuits**, en lecture), repliable d'un clic sur son titre (voir le chapitre 9) ;
   - en bas, **votre nom et votre rôle**. Un clic ouvre un menu : **Mon profil** (identité, notifications, agenda, mot de passe et double authentification), **Guide utilisateur** (ce guide, affiché dans l'application chapitre par chapitre, avec un bouton **Guide en PDF** pour le télécharger en entier), **Thème clair / sombre**, **Déconnexion**.
 - **La barre du haut** :
   - à gauche, le titre de la page en cours ;
@@ -58,7 +58,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
   - **Réservations confirmées** : dossiers confirmés, signés ou terminés dont l'événement tombe dans la période ;
   - **Annulées ou refusées** pendant la période.
   
-  Le pied de chaque carte, sous un filet, rappelle à gauche la période comptée (« Décembre 2026 », « 4e trimestre 2026 », « 30 derniers jours »…) ; **Espaces en ligne**, qui ne dépend pas de la période, porte « Aujourd'hui ». À droite du pied, un petit badge compare avec la période précédente de même durée (par exemple « −72,7 % ») ; « = » signifie aucune variation, et le badge est absent quand la période précédente ne compte rien. Chaque carte est cliquable et ouvre la liste correspondante.
+  Le pied de chaque carte, sous un filet, rappelle à gauche la période comptée (« Décembre 2026 », « 4e trimestre 2026 », « 30 derniers jours »…) ; **Espaces en ligne**, qui ne dépend pas de la période, porte « Aujourd'hui ». À droite du pied, un petit badge compare avec la période précédente de même durée (par exemple « +76,9 % ») ; « = » signifie aucune variation, et le badge est absent quand la période précédente ne compte rien. Chaque carte est cliquable et ouvre la liste correspondante.
 - **À traiter** : les demandes en attente de décision, les plus anciennes en tête, avec l'intitulé, le numéro suivi de la date de réception, l'espace, le demandeur et, sous la pastille de statut, depuis quand la demande attend (« il y a 3 j ») ou depuis quand un complément est demandé. **Tout voir** ouvre la liste filtrée des demandes à traiter.
 - **Occupation des espaces** : les huit espaces les plus occupés, avec le nombre de créneaux, les heures réservées et un taux (heures réservées rapportées aux heures d'ouverture). La période comptée est rappelée à côté du titre. Le bouton **Détail** ouvre les statistiques.
 - **Répartition des usagers** : un anneau qui montre la part des réservations par type d'usager (association, particulier, entreprise, service de la collectivité), sur la période rappelée à côté du titre.
@@ -66,7 +66,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
 - **Notifications** : vos cinq dernières notifications, avec le nombre de non lues.
 - **Les 7 prochains jours** : les prochains créneaux réservés, avec l'espace, la date et l'heure. **Planning** ouvre le planning.
 - **En un coup d'œil** : le nombre de conventions à signer, de factures à encaisser, de conversations à répondre, et le rappel du compte connecté.
-- **Demandes et revenus sur 12 mois** : un graphique avec, en barres vertes, le nombre de demandes par mois et, en courbe bleue, les sommes encaissées (hors cautions). Le total encaissé sur la période est rappelé en haut à droite, suivi du nom de cette période (« Encaissé : 160,30 € · Décembre 2026 »).
+- **Demandes et revenus sur 12 mois** : un graphique avec, en barres vertes, le nombre de demandes par mois et, en courbe bleue, les sommes encaissées (hors cautions). Le total encaissé sur la période est rappelé en haut à droite, suivi du nom de cette période (« Encaissé : 1 185,80 € · Décembre 2026 »).
 
 **Comment faire**
 
@@ -86,7 +86,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
 **Qui** — Tous les agents. Une alerte n'est montrée que si vous avez accès au domaine concerné ; certaines tiennent compte des espaces dont vous avez la charge.
 
 ![Tableau de bord d'un agent](captures/tableau-de-bord-agent.webp)
-*Figure — Le tableau de bord de Karim Benali, agent chargé des équipements sportifs : quatre alertes à droite, et une liste « À traiter » réduite aux demandes de ses espaces.*
+*Figure — Le tableau de bord de Karim Benali, agent chargé des équipements sportifs : cinq alertes à droite, et une liste « À traiter » réduite aux demandes de ses espaces.*
 
 **Ce que l'on voit**
 
@@ -94,7 +94,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
 - Sur un grand écran, le bloc est en haut de la colonne de droite. Quand la largeur manque (fenêtre réduite, tablette), il se place juste **sous les quatre cartes indicateurs**, avant les graphiques.
 - Dans le menu, la ligne **Tableau de bord** porte un **triangle rouge**, sans chiffre, dès qu'une alerte rouge attend ; il est visible depuis toutes les pages et disparaît quand il n'en reste plus. Survolez-le pour lire le nombre d'alertes urgentes.
 - Une ligne par alerte : une icône colorée, un titre chiffré (par exemple « 4 conventions en attente de signature depuis plus de 3 jours »), une phrase d'explication en gris (« L'usager n'a pas signé malgré la relance. ») et une flèche à droite.
-- Sur cette figure, la liste **À traiter** ne contient que deux demandes (Gymnase les Sablons, Salle sportive Marcel Doret), car Karim Benali n'a que des équipements sportifs en charge. Elle affiche aussi les colonnes **Dates** et **Statut**.
+- Sur cette figure, la liste **À traiter** ne contient que trois demandes (Gymnase les Sablons, Salle sportive Marcel Doret, Stade Guy Môquet), car Karim Benali n'a que des équipements sportifs en charge. Elle affiche aussi les colonnes **Dates** et **Statut**.
 
 **Comment faire**
 
@@ -139,7 +139,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 
 **Ce que l'on voit**
 
-- Les mêmes indicateurs, graphiques, alertes et le bloc **À traiter** (ici huit demandes, toutes les salles confondues, puisque l'élu n'est pas limité à certains espaces).
+- Les mêmes indicateurs, graphiques, alertes et le bloc **À traiter** (ici les huit premières de treize demandes, toutes les salles confondues, puisque l'élu n'est pas limité à certains espaces).
 - Dans la barre du haut, seuls **Rechercher partout**, **Portail**, **Astuces** et la cloche apparaissent : le lien **+ Nouvelle réservation** est absent, faute de droit d'écriture sur les réservations.
 - Le bloc **Notifications** indique « Aucune notification. » quand l'élu n'a rien reçu.
 
@@ -155,7 +155,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 **Qui** — Tous les agents (l'entrée **Statistiques** est visible par tous les rôles du back-office).
 
 ![Page Statistiques](captures/statistiques.webp)
-*Figure — Les statistiques de décembre 2026 : neuf indicateurs, occupation des espaces, nature des événements, demandes et revenus, répartition des usagers, statuts, carte des créneaux par jour et tranche horaire, classements et mises à disposition gracieuses.*
+*Figure — Les statistiques de décembre 2026 : neuf indicateurs, occupation des espaces, nature des événements, demandes et revenus, répartition des usagers, statuts, carte des créneaux par jour et tranche horaire, et classements.*
 
 **Ce que l'on voit**
 
@@ -174,7 +174,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 - **Graphiques** : **Occupation des espaces** (barres horizontales en pourcentage), **Nature des événements** (anneau), **Demandes et revenus sur 12 mois**, **Répartition des usagers** (nombre et pourcentage), **Réservations par statut** (barres colorées).
 - **Créneaux par jour et tranche horaire** : un tableau croisé des jours de la semaine (lundi à dimanche) et des tranches de deux heures ; plus la case est foncée, plus il y a d'heures réservées. Utile pour repérer les heures creuses.
 - **Top 10 des espaces** (heures et nombre de réservations) et **Top 10 des usagers** (type, réservations, heures, montant, gratuités). Les liens **Espaces** et **Usagers** ouvrent les listes complètes.
-- **Mises à disposition gracieuses par bénéficiaire** : la valeur théorique, au tarif de l'usager, de ce qui a été accordé gratuitement.
+- **Mises à disposition gracieuses par bénéficiaire** : la valeur théorique, au tarif de l'usager, de ce qui a été accordé gratuitement (le bloc n'apparaît que si une gratuité a été accordée sur la période ; il est absent de la figure).
 
 **Comment faire**
 
@@ -203,13 +203,13 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 - Le bouton **Tout marquer lu** en haut à droite.
 - Deux filtres : **Toutes** et **Non lues** (avec leur nombre).
 - Une ligne par notification : une icône selon le type (demande, message, signature, usager…), un titre en vert (par exemple « Nouvelle demande R260009 »), le détail (espace, date, horaires, demandeur ou extrait du message) et l'ancienneté (« il y a 2 j »).
-- Pour une notification non lue : un fond vert pâle, l'étiquette **Nouveau** et une coche pour la marquer lue. La flèche à droite ouvre l'élément concerné.
+- Pour une notification non lue : un fond vert pâle, l'étiquette **Nouveau** et une coche pour la marquer lue. L'œil à droite ouvre l'élément concerné.
 
 **Comment faire**
 
 1. Cliquez sur la **cloche** de la barre du haut pour voir les dernières notifications. À l'ouverture de ce menu, elles sont marquées comme lues.
 2. Pour la liste complète, cliquez sur **Tout voir** en bas du menu.
-3. Cliquez sur le titre ou sur la flèche d'une notification pour ouvrir le dossier, le message ou la fiche concernée.
+3. Cliquez sur le titre ou sur l'œil d'une notification pour ouvrir le dossier, le message ou la fiche concernée.
 4. Cliquez sur la coche d'une ligne pour la marquer lue sans l'ouvrir, ou sur **Tout marquer lu** pour toutes les marquer d'un coup.
 5. Cliquez sur **Non lues** pour n'afficher que celles qui restent à voir.
 
@@ -226,7 +226,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 **Qui** — Tous les agents. Les résultats se limitent aux domaines que votre rôle vous permet de consulter ; les administrateurs trouvent aussi les comptes du back-office.
 
 ![Résultats de recherche](captures/recherche.webp)
-*Figure — La recherche « Dupont » : six réservations, une fiche usager et un compte usager, chacun avec son statut et une flèche pour l'ouvrir.*
+*Figure — La recherche « Dupont » : six réservations, une fiche usager et un compte usager, les réservations avec leur statut, et sur chaque ligne un œil pour l'ouvrir.*
 
 **Ce que l'on voit**
 

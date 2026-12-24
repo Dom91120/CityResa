@@ -916,11 +916,11 @@ le portail. Gardez la console du serveur visible.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 1 | Administrateur | **Paramètres** › onglet **Paiement en ligne** (ch. 9.23) : activez **Paiement en ligne (PayFiP)**, mode **Simulateur intégré**, **Enregistrer**. | Un bandeau orange rappelle que rien n'est encaissé en mode simulateur. Les deux adresses appelées par PayFiP sont affichées en bas de l'onglet. |
-| 2 | Martine | Portail › **Mes réservations** › le dossier R260025, rubrique **Factures** (ch. 1.10). Attendez une minute après l'étape 1 si le bouton manque. | Le solde F260009, « À payer », porte **Payer en ligne** ; la caution C26… n'en porte pas. Le texte sous le tableau annonce PayFiP. |
+| 2 | Martine | Portail › **Mes réservations** › le dossier R260025, rubrique **Factures** (ch. 1.10). Attendez une minute après l'étape 1 si le bouton manque. | Le solde F260005, « À payer », porte **Payer en ligne** ; la caution C26… n'en porte pas. Le texte sous le tableau annonce PayFiP. |
 | 3 | Martine | **Payer en ligne**, puis sur l'écran « Paiement simulé » : **Paiement refusé par la banque**. | Retour au dossier : « Paiement refusé par la banque : rien n'a été débité. » La facture reste « À payer ». |
-| 4 | Martine | **Payer en ligne** à nouveau, puis **Paiement accepté**. | « Paiement de 284,90 € reçu : la facture F260009 est réglée. » La facture est **Payée** et n'a plus de bouton ; dans la console, le courriel « paiement reçu ». |
-| 5 | Sophie | **Paiements** › **Paiements en ligne** (ch. 6.7). | Deux lignes pour F260009 : une **Refusé**, une **Payé**, référence F260009, « simulateur ». |
-| 6 | Sophie | Ouvrez la facture F260009. | Un règlement de 284,90 €, mode **En ligne (PayFiP)**, référence « Carte · autorisation… », sans agent dans « Saisi par ». La rubrique **Paiements en ligne** reprend les deux tentatives. |
+| 4 | Martine | **Payer en ligne** à nouveau, puis **Paiement accepté**. | « Paiement de 284,90 € reçu : la facture F260005 est réglée. » La facture est **Payée** et n'a plus de bouton ; dans la console, le courriel « paiement reçu ». |
+| 5 | Sophie | **Paiements** › **Paiements en ligne** (ch. 6.7). | Deux lignes pour F260005 : une **Refusé**, une **Payé**, référence F260005, « simulateur ». |
+| 6 | Sophie | Ouvrez la facture F260005. | Un règlement de 284,90 €, mode **En ligne (PayFiP)**, référence « Carte · autorisation… », sans agent dans « Saisi par ». La rubrique **Paiements en ligne** reprend les deux tentatives. |
 | 7 | Sophie | Sur une autre facture « À payer » : **Enregistrer un paiement**, ouvrez la liste **Mode**. | « En ligne (PayFiP) » n'y figure pas : seul le service l'écrit. |
 | 8 | Administrateur | Lancez `pnpm tsx scripts/executer-tache.ts payfip` (ou Administration › Tâches planifiées). | « aucune tentative à relire » : la tâche revérifie les paiements dont l'usager n'est pas revenu. |
 

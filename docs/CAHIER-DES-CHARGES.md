@@ -46,7 +46,7 @@ des courriels et de la convention) sont **paramétrables** sans intervention tec
 | **Usager particulier** (de la commune ou extérieur) | Portail | Consulte le catalogue, réserve pour une fête familiale, une activité ; signe sa convention ; règle ses factures ; suit ses dossiers. |
 | **Association** (de la commune ou extérieure) | Portail | Idem, avec des créneaux récurrents (saison) ; souvent à titre gracieux ; dépose ses demandes de subvention (module ASSO) ; gère la fiche et les pièces de l'organisation (statuts, assurance). |
 | **Entreprise** | Portail | Réserve pour séminaires, formations, événements ; tarifs entreprise ; facturation. |
-| **Service interne** (service de la ville, autre collectivité) | Portail ou back-office | Réserve pour l'usage municipal (conseil, cérémonies, forum) ; gratuité ; priorité. |
+| **Service interne** (service de la ville, autre collectivité) | Portail ou back-office | Réserve pour l'usage municipal (conseil, cérémonies, forum) ; priorité. Un service de la ville ne paie rien, d'office : gratuité (options et matériel compris), ni acompte, ni caution, ni facture ; une autre collectivité suit la grille. |
 | **Agent** | Back-office | Traite les demandes des espaces dont il a la charge, répond aux messages, bloque des créneaux ; pas de suppression. |
 | **Gestionnaire** | Back-office | Tout le métier : espaces, tarifs, matériel, usagers, réservations, factures, subventions ; peut supprimer. |
 | **Financier** | Back-office | Suit factures et paiements, consulte le reste. |
@@ -594,7 +594,8 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
 - Une association ne paie pas sur un secteur dont le réglage « Paient la redevance » est
   désactivé : devis à zéro, sans que le dossier porte une gratuité accordée. Un second réglage
   par secteur, « Versent la caution », la dispense ou non de la caution des espaces ; les deux
-  sont indépendants. Un service de la collectivité ne verse jamais de caution.
+  sont indépendants. Un service de la collectivité est exonéré d'office sur tous les secteurs,
+  sans réglage : devis à zéro (redevance, options, matériel), ni acompte, ni caution, ni facture.
 - La frise d'un dossier compte quatre étapes (Demande, Signature, Confirmée, Terminée) ; une
   étape « Acompte » s'y intercale quand le dossier en attend un : « signée » y est en cours.
 - « Acceptée » sans module de signature devient directement « confirmée ». Une convention

@@ -38,6 +38,7 @@ import {
   todayParisISO,
   toParisWall,
 } from "@/lib/paris-time";
+import { referencePaiement } from "@/lib/payfip";
 import { pdfSimple } from "@/lib/pdf-simple";
 import type { Montants } from "@/lib/plan-budget";
 import { affecterCreneaux, reverifierAffectations } from "@/server/affectation";
@@ -1783,13 +1784,16 @@ function reservations(): ResaSpec[] {
       org: "ttmc",
       titre: "Conseil d'administration",
       nature: "Réunion",
-      jour: js(2, 9),
+      // Dans les quinze jours quel que soit le jour du chargement : le planning du matériel, qui
+      // s'ouvre sur cette fenêtre, a ainsi toujours des unités retenues à montrer.
+      jour: js(2, 7),
       de: "19:00",
       a: "21:00",
       statut: "a_traiter",
       participants: 12,
       depuis: 1,
       source: "portail",
+      materiels: [["videoprojecteur", 1]],
     },
     {
       espace: "doret",
@@ -2108,7 +2112,9 @@ function reservations(): ResaSpec[] {
       org: "dupont",
       titre: "Repas de quartier des Pierrelais",
       nature: "Fête familiale",
-      jour: js(7, 16),
+      // Dans les quinze jours, comme le conseil d'administration : ses chaises et ses tables se
+      // voient au planning du matériel dès l'ouverture.
+      jour: js(7, 8),
       de: "12:00",
       a: "18:30",
       statut: "confirmee",
@@ -3640,7 +3646,7 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
       cumulAides: "",
       engagementRepublicain: false,
     };
-    await prisma.subvention.create({
+    const brouillon = await prisma.subvention.create({
       data: {
         numero: await prochainNumero("PRO", annee + 1),
         organisationId: yoga.id,
@@ -3662,6 +3668,28 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
       },
     });
     compter("subventions");
+    // Deux pièces déjà déposées : la fiche « Pièces » montre ainsi les deux états, fournie et manquante.
+    for (const [kind, nom, titre] of [
+      ["pv_ag", "pv-assemblee-generale.pdf", "Procès-verbal de l'assemblée générale"],
+      ["rib", "rib.pdf", "RIB de l'association"],
+    ] as const) {
+      await deposerDocument({
+        kind: "subvention",
+        parentId: brouillon.id,
+        fichier: {
+          nom,
+          mime: "application/pdf",
+          octets: pdfSimple(titre, [
+            `${yoga.name} · exercice ${annee}`,
+            "Document de démonstration : ce fichier tient lieu de la pièce demandée et n'a aucune valeur réelle.",
+          ]),
+        },
+        docKind: kind,
+        title: titre,
+        uploadedById: yoga.user.id,
+      });
+      compter("documents");
+    }
   }
   // Trois exercices antérieurs pour Around dance, tous versés : « Mes subventions » montre ainsi
   // plusieurs années. Déposés en dernier et sans tirage aléatoire, ils ne changent ni les
@@ -4431,6 +4459,36 @@ async function creerNotificationsEtJournal(
     [karim?.email ?? "admin", "reservation refusee", "Vide-grenier du club", "reservations", 11],
     [
       sophie?.email ?? "admin",
+      "modification creneau",
+      "Entraînement jeunes et adultes · séance déplacée de 14h00 à 15h00",
+      "reservations",
+      10,
+    ],
+    [
+      sophie?.email ?? "admin",
+      "priorite municipale",
+      "Cérémonie des vœux · créneau repris à la Salle de la Folie Desmares",
+      "reservations",
+      8,
+    ],
+    [sophie?.email ?? "admin", "caution encaissee", "Noces d'or · 400 €", "reservations", 7],
+    [
+      sophie?.email ?? "admin",
+      "etat des lieux de sortie",
+      "Noces d'or · rien à signaler, caution restituée",
+      "reservations",
+      6,
+    ],
+    [ctx.admin.email, "creation campagne", "Créneaux annuels", "reservations", 5],
+    [
+      sophie?.email ?? "admin",
+      "voeu attribue",
+      "Entraînement twirling et acrodanse · Salle de la Folie Desmares",
+      "reservations",
+      3,
+    ],
+    [
+      sophie?.email ?? "admin",
       "emission facture",
       "Acompte · Gala de fin d'année d'Around dance",
       "paiements",
@@ -4463,6 +4521,122 @@ async function creerNotificationsEtJournal(
       },
     });
     compter("journal");
+  }
+}
+
+// ── Journaux : paiements en ligne et courriels ──
+
+/**
+ * Le journal des paiements en ligne et celui des courriels envoyés ne se remplissent qu'à
+ * l'usage : sans ces lignes, leurs écrans seraient vides au sortir du chargement. Les paiements
+ * sont ceux du simulateur intégré (aucun appel à PayFiP), les courriels sont marqués simulés :
+ * rien n'est parti.
+ */
+async function creerJournauxDemo(): Promise<void> {
+  console.log("→ Journal des paiements en ligne et des courriels…");
+  const utilisateur = { select: { id: true, email: true, name: true } };
+  // Deux règlements récents de particuliers ou d'entreprises deviennent des paiements par carte.
+  const regles = await prisma.paiement.findMany({
+    where: {
+      mode: { in: ["virement", "cheque", "regie"] },
+      facture: { type: { in: ["acompte", "solde"] }, reservationId: { not: null } },
+    },
+    include: { facture: { include: { reservation: { include: { user: utilisateur } } } } },
+    orderBy: { paidAt: "desc" },
+    take: 2,
+  });
+  for (const [i, p] of regles.entries()) {
+    const numauto = `SIMUL${i + 1}`;
+    await prisma.paiement.update({
+      where: { id: p.id },
+      data: { mode: "payfip", reference: referencePaiement("P", numauto) },
+    });
+    await prisma.paiementEnLigne.create({
+      data: {
+        factureId: p.factureId,
+        idOp: `demo-${p.facture.numero}-1`,
+        refdet: p.facture.numero,
+        exer: p.paidAt.getFullYear(),
+        montant: p.montant,
+        mel: p.facture.reservation?.user?.email ?? "usager@exemple.fr",
+        saisie: "T",
+        simulateur: true,
+        simule: "P",
+        status: "paye",
+        resultrans: "P",
+        numauto,
+        transactionAt: p.paidAt,
+        paiementId: p.id,
+        userId: p.facture.reservation?.user?.id ?? null,
+        createdAt: new Date(p.paidAt.getTime() - 4 * 60_000),
+        verifiedAt: new Date(p.paidAt.getTime() + 60_000),
+      },
+    });
+    compter("paiements en ligne");
+  }
+  // Et deux tentatives sans suite sur des factures encore à payer : un abandon, un refus.
+  const aPayer = await prisma.facture.findMany({
+    where: { status: "a_payer", type: { in: ["acompte", "solde"] }, reservationId: { not: null } },
+    include: { reservation: { include: { user: utilisateur } } },
+    orderBy: { numero: "asc" },
+    take: 2,
+  });
+  for (const [i, f] of aPayer.entries()) {
+    const quand = ilYA(i + 1, 3 + i);
+    const resultat = i === 0 ? "A" : "R";
+    await prisma.paiementEnLigne.create({
+      data: {
+        factureId: f.id,
+        idOp: `demo-${f.numero}-1`,
+        refdet: f.numero,
+        exer: quand.getFullYear(),
+        montant: f.montantTtc,
+        mel: f.reservation?.user?.email ?? "usager@exemple.fr",
+        saisie: "T",
+        simulateur: true,
+        simule: resultat,
+        status: resultat === "A" ? "abandonne" : "refuse",
+        resultrans: resultat,
+        userId: f.reservation?.user?.id ?? null,
+        createdAt: quand,
+        verifiedAt: new Date(quand.getTime() + 3 * 60_000),
+      },
+    });
+    compter("paiements en ligne");
+  }
+
+  // Les courriels : ceux qu'auraient produits les derniers dossiers, du plus ancien au plus récent.
+  const dossiers = await prisma.reservation.findMany({
+    where: { status: { in: ["acceptee", "signee", "confirmee", "refusee"] } },
+    include: { user: { select: { email: true } } },
+    orderBy: { createdAt: "desc" },
+    take: 6,
+  });
+  const MODELES: Record<string, [string, string][]> = {
+    acceptee: [["reservation_acceptee", "Votre demande est acceptée"]],
+    signee: [["reservation_signee", "Votre convention est signée"]],
+    confirmee: [
+      ["reservation_confirmee", "Votre réservation est confirmée"],
+      ["facture_emise", "Une facture est à votre disposition"],
+    ],
+    refusee: [["reservation_refusee", "Votre demande n'a pas pu être acceptée"]],
+  };
+  let rang = 0;
+  for (const d of dossiers.reverse()) {
+    for (const [templateKey, objet] of MODELES[d.status] ?? []) {
+      rang++;
+      await prisma.mailLog.create({
+        data: {
+          recipient: d.user?.email ?? "usager@exemple.fr",
+          subject: `${objet} · ${d.numero}`.slice(0, 200),
+          templateKey,
+          status: "simule",
+          reservationId: d.id,
+          sentAt: plusTot(new Date(d.createdAt.getTime() + rang * 3_600_000)),
+        },
+      });
+      compter("courriels");
+    }
   }
 }
 
@@ -4528,6 +4702,7 @@ async function main(): Promise<void> {
   await creerPersonnel();
   await creerSubventions(ctx);
   await creerNotificationsEtJournal(ctx, parStatut);
+  await creerJournauxDemo();
   // En dernier : services, circuits et aiguillage des dossiers (aucun tirage aléatoire).
   console.log("→ Processus et circuits…");
   const processus = await creerProcessusDemo(MOT_DE_PASSE);

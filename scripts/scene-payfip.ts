@@ -7,7 +7,7 @@
  *
  * - F260003 : une tentative expirée la veille (onglet « Sans réponse », bouton rouge, triangle
  *   du menu) ;
- * - F260009 : une tentative ouverte à l'instant (verrou : « Payer en ligne » grisé un quart
+ * - F260005 : une tentative ouverte à l'instant (verrou : « Payer en ligne » grisé un quart
  *   d'heure sur le portail).
  *
  * Appelé par scripts/captures-guide.mjs (captures marquées `scene: "payfip"`) ; les tentatives,
@@ -51,6 +51,6 @@ if (action === "--poser") {
     });
   };
   await poser("F260003", "expire", 25 * 3_600_000);
-  await poser("F260009", "cree", 0);
+  await poser("F260005", "cree", 0);
 }
 await prisma.$disconnect();

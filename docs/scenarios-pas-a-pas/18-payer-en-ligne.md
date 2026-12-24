@@ -41,7 +41,7 @@ rouvrez le portail. Gardez la **console** du serveur visible, les courriels s'y 
    de l'étape suivante manque, attendez une minute et rechargez la page : un réglage met jusqu'à
    une minute à s'appliquer.
 
-   ✔ **Résultat attendu** : le solde **F260009**, « À payer », porte un bouton **Payer en
+   ✔ **Résultat attendu** : le solde **F260005**, « À payer », porte un bouton **Payer en
    ligne**. La caution C26… n'en porte pas : elle se règle en régie. Sous le tableau, le texte
    annonce le paiement par carte sur PayFiP. Le bandeau **Prochaine étape** porte lui aussi
    **Payer en ligne**.
@@ -49,7 +49,7 @@ rouvrez le portail. Gardez la **console** du serveur visible, les courriels s'y 
 4. Cliquez sur **Payer en ligne**.
 
    ✔ **Résultat attendu** : l'écran **Paiement simulé** s'ouvre : la facture, la référence
-   PayFiP (F260009), le montant de 284,90 €, et trois boutons. Avec le vrai service, c'est ici
+   PayFiP (F260005), le montant de 284,90 €, et trois boutons. Avec le vrai service, c'est ici
    que s'ouvrirait la page de paiement de la DGFiP.
 
 5. Cliquez sur **Paiement refusé par la banque**.
@@ -59,7 +59,7 @@ rouvrez le portail. Gardez la **console** du serveur visible, les courriels s'y 
 
 6. Cliquez de nouveau sur **Payer en ligne**, puis sur **Paiement accepté**.
 
-   ✔ **Résultat attendu** : « Paiement de 284,90 € reçu : la facture F260009 est réglée. Merci. »
+   ✔ **Résultat attendu** : « Paiement de 284,90 € reçu : la facture F260005 est réglée. Merci. »
    La facture est **Payée** et n'a plus de bouton. Dans la console, le courriel « paiement
    reçu » adressé à Martine. La cloche du portail porte une notification « Paiement reçu ».
 
@@ -71,11 +71,11 @@ rouvrez le portail. Gardez la **console** du serveur visible, les courriels s'y 
 7. Connectez-vous, cliquez sur **Paiements** dans le menu, puis sur le bouton **Paiements en
    ligne**, en haut à droite.
 
-   ✔ **Résultat attendu** : le journal montre deux lignes pour F260009, payeur Martine Dupont :
-   l'une **Refusé**, l'autre **Payé**, référence F260009, mention « simulateur ». La pastille
+   ✔ **Résultat attendu** : le journal montre deux lignes pour F260005, payeur Martine Dupont :
+   l'une **Refusé**, l'autre **Payé**, référence F260005, mention « simulateur ». La pastille
    en haut à droite rappelle le mode en cours.
 
-8. Cliquez sur **F260009** dans la ligne « Payé ».
+8. Cliquez sur **F260005** dans la ligne « Payé ».
 
    ✔ **Résultat attendu** : dans **Paiements**, un règlement de 284,90 €, mode **En ligne
    (PayFiP)**, référence « Carte · autorisation SIMUL1 », et un tiret dans « Saisi par » : aucun

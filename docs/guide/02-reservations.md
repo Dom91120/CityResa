@@ -19,7 +19,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 - Une zone de recherche (numéro, titre, organisation, demandeur) et des filtres. **Sites**, **Espaces**, **Types** et **Agents** sont des boutons qui ouvrent des cases à cocher, comme sur le planning : vous pouvez retenir plusieurs sites, plusieurs espaces (ceux des sites cochés), plusieurs types ou plusieurs agents ; rien de coché = tous. Au repos, un filtre ne porte que son nom ; dès qu'un choix est fait, il se teinte en vert pâle et affiche ce choix à la place (« Maison Blanche », « 2 sites »). Son menu propose alors de revenir à l'ensemble (« Tous les sites »). Si la Ville a déclaré ses services (chapitre 12), un bouton **Services** s'y ajoute : pour un agent qui appartient à un service, il affiche **Mes services** et la liste se limite par défaut à ses dossiers. Viennent ensuite, sous la même forme de bouton mais à choix unique, la période (**Dates** : ce mois-ci, ce trimestre, cette année, 30 ou 90 derniers jours, 12 derniers mois), le suivi des cautions (**Cautions** : attendues sur un dossier confirmé, à restituer ou retenir en retard, retenues à valider) et l'ordre de tri.
 - Deux petits boutons à droite pour passer de l'affichage en **cartes** à l'affichage en **tableau**. Dans le tableau, le numéro et la date de réception de la demande s'écrivent sous le titre du dossier, et la date du dernier changement d'état s'écrit sous la pastille de la colonne **Statut** (« le 06/11/2026 », « il y a 2 j »).
 - Chaque carte présente la photo de l'espace, le titre de l'événement, la pastille de statut, suivie sur un dossier confirmé de la pastille orange **Caution à encaisser** tant que la caution n'est pas reçue, l'espace et son site, le demandeur avec son type (Particulier, Association, Entreprise…), la nature de l'événement, le nombre de participants, la date et les horaires (et le nombre de créneaux quand il y en a plusieurs).
-- À droite de chaque carte, le numéro du dossier (de la forme R260001 : R pour réservation, l'année sur deux chiffres, puis le rang sur quatre) suivi de la date de réception de la demande (« R260024 · 12/10/2026 »), puis une frise d'avancement en quatre étapes (Demande, Signature, Confirmée, Terminée), cinq avec l'étape **Acompte** quand le dossier en attend un, et un bouton, qui se repère à sa couleur : **Répondre** en vert plein pour une demande à traiter, **Suivre** en vert pâle pour un dossier accepté, signé ou confirmé, **Voir** en simple lien gris pour les autres. Le tableau reprend les mêmes boutons en bout de ligne.
+- À droite de chaque carte, le numéro du dossier (de la forme R260001 : R pour réservation, l'année sur deux chiffres, puis le rang sur quatre) suivi de la date de réception de la demande (« R260014 · 09/12/2026 »), puis une frise d'avancement en quatre étapes (Demande, Signature, Confirmée, Terminée), cinq avec l'étape **Acompte** quand le dossier en attend un, et un bouton, qui se repère à sa couleur : **Répondre** en vert plein pour une demande à traiter, **Suivre** en vert pâle pour un dossier accepté, signé ou confirmé, **Voir** en simple lien gris pour les autres. Le tableau reprend les mêmes boutons en bout de ligne.
 - Sous la frise, à gauche du bouton, depuis quand le dossier est dans son état : « demande reçue il y a 2 j », « complément demandé le … », « acceptée le … », « signée le … », « confirmée le … », « refusée le … » ou « annulée le … ». Un dossier signé depuis un mois et toujours sans acompte se repère ainsi d'un coup d'œil. Rien n'est écrit pour un dossier terminé ou archivé.
 
 **Comment faire**
@@ -79,7 +79,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
   - **Matériel** : le matériel prêté, sa quantité et son mouvement (voir 2.16). La section n'apparaît que si du matériel est demandé.
   - **Montants** : le détail ligne par ligne (créneau, options, matériel), le total HT, la TVA éventuelle, le total TTC, l'acompte et la caution, et le bouton **Recalculer** (voir 2.9).
   - **Documents** : les pièces du dossier et celles de l'organisation ; un formulaire pour déposer une pièce justificative, une attestation d'assurance ou un autre document ; le bouton **Régénérer la convention** une fois le dossier accepté.
-  - **Convention & signature**, **Caution & états des lieux**, **Factures** : voir 2.6.
+  - **Convention & signature**, **Caution & états des lieux**, **Factures & caution** : voir 2.6.
   - **Courriels envoyés** : chaque courriel ou SMS parti pour ce dossier (date, objet, destinataire, modèle) ; une pastille signale un envoi **Simulé** (messagerie non configurée) ou **En erreur**. Les traces sont gardées un an.
   - **Historique** : chaque étape du dossier, horodatée, avec son auteur.
 
@@ -388,16 +388,16 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 
 ![Dossier récurrent](captures/reservation-recurrente.webp)
 
-*Figure — un dossier hebdomadaire confirmé de 21 créneaux : séances passées, absence constatée, séances à venir et leurs boutons.*
+*Figure — un dossier hebdomadaire confirmé de 20 créneaux : séances passées, séances à venir et leurs boutons.*
 
 **Ce que l'on voit**
 
-- Dans **Événement**, la ligne **Récurrence** (« Chaque semaine le mercredi, jusqu'au 31/01/2027 »).
+- Dans **Événement**, la ligne **Récurrence** (« Chaque semaine le mercredi, jusqu'au 22/03/2027 »).
 - La liste **Créneaux (20)** : pour chaque séance, la date, les horaires, la durée et une pastille : « Passé », « Présent » avec les heures constatées, « Absent sans prévenir », « Prévu » ou « Annulé » (barré).
 - Pour chaque créneau prévu, de petits boutons : le crayon (**Modifier ce créneau**), le bâtiment public (**Réquisitionner ce créneau pour la Ville**, sur les séances à venir d'un dossier accepté, signé ou confirmé) et la croix (**Annuler ce créneau**).
 - Si le module **Personnel de service** est actif, une colonne de plus montre qui est de service sur chaque séance à venir (nom de la personne, ou pastille **À couvrir** / **Partiel**), avec le bouton en forme de silhouette suivie d'un « + » (**Personne de service**) pour épingler quelqu'un sur ce créneau précis (chapitre 11).
 - Les boutons **Présences** (constat des séances passées) et **Ajouter un créneau**.
-- Dans **Montants**, une ligne par créneau. Ici le tarif du profil « Association de la commune » est nul : le total affiche « Gratuit ».
+- Dans **Montants**, une ligne par créneau quand une redevance est due. Ici le tarif du profil « Association de la commune » est nul : la section indique « Aucune redevance » et le total affiche « Gratuit ».
 
 **Comment faire**
 

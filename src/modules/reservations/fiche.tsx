@@ -1582,9 +1582,15 @@ export function SectionMontants({
         ) : devis.exonere ? (
           <Chip
             teinte="emerald"
-            titre="Les associations ne paient pas sur ce secteur (Paramètres › Réservations)."
+            titre={
+              devis.exonereMotif === "service"
+                ? "Un service de la collectivité ne paie pas : ni redevance, ni acompte, ni caution, ni facture."
+                : "Les associations ne paient pas sur ce secteur (Paramètres › Réservations)."
+            }
           >
-            Gratuit pour les associations
+            {devis.exonereMotif === "service"
+              ? "Gratuit pour les services de la Ville"
+              : "Gratuit pour les associations"}
           </Chip>
         ) : (
           <strong>{montant(r.montantTtc)}</strong>

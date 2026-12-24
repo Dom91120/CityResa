@@ -158,14 +158,14 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 **Qui** — Usagers connectés. Les membres d'une même organisation voient les dossiers de celle-ci.
 
 ![Mes réservations d'un particulier](captures/usager-mes-reservations.webp)
-*Figure — « Mes réservations » de Martine Dupont : trois dossiers en cours, chacun à une étape différente.*
+*Figure — « Mes réservations » de Martine Dupont : quatre dossiers en cours, à des étapes différentes.*
 
 **Ce que l'on voit**
 - Le menu de l'espace usager : **Espaces**, **Mes réservations**, **Mes vœux**, **Mes messages** et, pour une association, **Mes subventions**. À droite, le bouton à votre prénom ouvre **Mon organisation**, **Mon compte** et **Déconnexion** (sur un petit écran, tout se trouve dans le menu ☰). La pastille rose à côté de **Mes réservations** compte les conventions à signer (survolez-la : « 1 à signer ») et disparaît quand il n'y en a plus ; le chiffre à côté de **Mes messages** compte les messages non lus.
 - Le bouton **Nouvelle demande** et les onglets **En cours**, **À signer** et **Passées et archivées**, avec leur nombre de dossiers. **À signer** ne montre que les demandes acceptées dont la convention attend votre signature : son chiffre est celui de la pastille rose de **Mes réservations** dans le menu, et l'onglet n'apparaît que s'il y a au moins une convention à signer.
-- Une ligne par dossier : photo, objet, statut (Confirmée, À signer, À l'étude…), espace, date et horaires, numéro (N° R260026) et bouton **Voir le dossier**.
+- Une ligne par dossier : photo, objet, statut (Confirmée, À signer, À l'étude…), espace, date et horaires, numéro (N° R260025) et bouton **Voir le dossier**.
 - Trois statuts portent ici le mot de l'usager : **À l'étude** (la Ville lit « À traiter » dans son outil), **Complément à fournir**, abrégé « Compl. à fournir » sur la pastille (« Complément demandé » pour la Ville) et **À régler**, pour un dossier signé dont l'acompte ou la totalité est attendu (« Paiement attendu » pour la Ville). Les autres sont les mêmes des deux côtés, dont **À signer** pour une demande acceptée dont la convention reste à signer. Au survol, la pastille situe le dossier sur la frise (« Étape Signature ») avant de dire ce qui est attendu.
-- Sous chaque dossier, la phrase « prochaine étape », en gras et à la couleur du statut quand c'est à vous d'agir (répondre, signer, régler), et une frise en quatre étapes : Demande, Signature, Confirmée, Terminée. Quand un acompte est attendu, une étape **Acompte** s'intercale avant Confirmée : le dossier signé y reste jusqu'au règlement.
+- Sous chaque dossier, la phrase « prochaine étape », en gras et à la couleur du statut quand c'est à vous d'agir (répondre, signer, régler), et une frise en quatre étapes : Demande, Signature, Confirmée, Terminée. Quand un acompte est attendu, une étape **Acompte** s'intercale avant Confirmée : le dossier signé y reste jusqu'au règlement (c'est le cas des quatre dossiers de la figure).
 
 **Comment faire**
 1. Lisez la phrase de chaque dossier : elle dit ce que vous devez faire, par exemple « il vous reste à signer la convention ».
@@ -228,7 +228,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - La carte **Signer la convention** :
   - **Étape 1 · Recevoir mon code** : la confirmation de l'envoi par SMS et sa date limite, le **Téléphone mobile**, le bouton **Renvoyer un code** ;
   - **Étape 2 · Signer** : **Code reçu (6 chiffres)**, **Votre nom complet**, case **J'ai lu la convention et j'en accepte les termes**, bouton **Signer la convention**, grisé tant que la case n'est pas cochée. Un code refusé est signalé à droite du champ, avec le nombre d'essais restants.
-- Les rubriques du dossier : **Événement**, **Montants** (repliée ici), **Messages**, **Documents**, **Factures**, **Historique**.
+- Les rubriques du dossier : **Événement**, **Montants** et **Caution & états des lieux** (repliées ici), **Messages**, **Documents**, **Factures & caution**, **Historique**.
 
 **Comment faire**
 1. Lisez la convention : quand elle est prête, un lien **Lire la convention (PDF)** apparaît dans la carte. Sur la capture, elle est encore « en cours de préparation ».
@@ -255,7 +255,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 *Figure — un dossier « Confirmée » : signature consignée, détail des montants et trois factures.*
 
 **Ce que l'on voit**
-- **Événement** : la ligne **Signature** indique « Convention signée le 10/10/2026 à 15h26 par Martine Dupont ».
+- **Événement** : la ligne **Signature** indique « Convention signée le 27/11/2026 à 23h38 par Martine Dupont ».
 - **Montants** : le créneau (« journée »), les options et le matériel ligne par ligne, le **Total**, la part d'acompte à la signature et la **Caution** restituée après l'événement.
 - L'encadré **Consignes pour l'espace** (remise du badge d'accès, par exemple).
 - La rubrique **Caution & états des lieux**, repliée.
@@ -295,7 +295,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 **Ce que l'on voit**
 - Le statut **À régler** et la phrase « Convention signée : votre réservation sera confirmée à réception de l'acompte. »
 - **Montants** : location, options, régisseur à l'heure et matériel, total de 1 852,50 €, dont 555,75 € d'acompte à la signature, et caution de 1 000 €.
-- **Factures** : une seule facture d'acompte, « À payer », avec son échéance et son **PDF**.
+- **Factures & caution** : la facture d'acompte et la caution, toutes deux « À payer », avec leur échéance et leur **PDF**.
 
 **Comment faire**
 1. Cliquez sur **Voir la facture** dans le bandeau : la page descend aux factures.
@@ -316,7 +316,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 
 **Ce que l'on voit**
 - Le menu comporte en plus **Mes subventions**.
-- « Éveil à la danse des tout-petits » couvre une période (« du Sam. 19/09/2026 … au Sam. 23/01/2027 · 10 créneaux ») : c'est une réservation récurrente.
+- « Éveil à la danse des tout-petits » couvre une période (« du Sam. 07/11/2026 … au Sam. 13/03/2027 · 10 créneaux ») : c'est une réservation récurrente.
 - « Spectacle de fin d'année des enfants » porte la pastille **Compl. à fournir** (complément à fournir) : « La collectivité vous a demandé des précisions : répondez dans le fil de discussion. »
 
 **Comment faire**
@@ -330,12 +330,12 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 **Qui** — Les usagers ayant une réservation répétée (le plus souvent les associations).
 
 ![Dossier récurrent](captures/asso-dossier-recurrent.webp)
-*Figure — le dossier « Éveil à la danse des tout-petits » : règle de récurrence, liste des 10 créneaux et montants à 0 €.*
+*Figure — le dossier « Éveil à la danse des tout-petits » : règle de récurrence, liste des 10 créneaux et montants : « Gratuit ».*
 
 **Ce que l'on voit**
-- **Récurrence** : « Une semaine sur deux le samedi, jusqu'au 27/01/2027 ».
+- **Récurrence** : « Une semaine sur deux le samedi, jusqu'au 18/03/2027 ».
 - **Créneaux** : la liste des dates et horaires, puis **Total : 10 créneaux**.
-- **Montants** : une ligne par créneau, ici à 0 € (salle gratuite pour une association de la commune) ; la caution n'y figure que si elle est demandée (les associations n'en versent pas sur les salles, par défaut).
+- **Montants** : une ligne par créneau quand une redevance est due ; ici « Aucune redevance », total « Gratuit » (salle gratuite pour une association de la commune) ; la caution n'y figure que si elle est demandée (les associations n'en versent pas sur les salles, par défaut).
 - En bas de page : « L'annulation en ligne n'est plus possible : elle doit se faire au moins 7 jours avant l'événement… » avec un lien vers le fil de discussion.
 
 **Comment faire**
@@ -356,7 +356,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 *Figure — « Mes messages » : une conversation sur le dossier « Mariage de Claire et Mehdi ».*
 
 **Ce que l'on voit**
-- Une ligne par dossier ayant des messages : initiales de l'auteur, objet, statut, numéro, espace, dernier message et ancienneté (« il y a 2 j »).
+- Une ligne par dossier ayant des messages : initiales de l'auteur, objet, statut, numéro, espace, dernier message et ancienneté (« hier », « il y a 2 j »…).
 
 **Comment faire**
 1. Cliquez sur une ligne : le dossier s'ouvre directement sur sa rubrique **Messages**.
@@ -376,7 +376,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 *Figure — la fiche de l'association Around dance : situation validée, un membre, deux pièces manquantes, coordonnées et président(e).*
 
 **Ce que l'on voit**
-- **Situation** : la validation (« Validée le 23/03/2026 ») et le **Profil tarifaire** (« Association de la commune »), attribué par la Ville.
+- **Situation** : la validation (« Validée le 12/05/2026 ») et le **Profil tarifaire** (« Association de la commune »), attribué par la Ville.
 - **Membres** : les comptes rattachés, avec leur fonction, et le lien **Inviter un membre**.
 - **Documents** :
   - l'encadré **Pièces attendues** (ici « 2 à fournir » : statuts et attestation d'assurance, marqués **Manquante**) ;
@@ -507,7 +507,7 @@ Pendant le dépôt (la figure montre la page après sa clôture) :
 4. Enregistrez chaque fiche : vous pouvez quitter et reprendre plus tard, le dossier reste en rédaction.
 
 ![Fiche Pièces](captures/asso-subvention-pieces.webp)
-*Figure — la fiche « Pièces » : les pièces attendues, précédées d'une coche verte (fournie) ou d'un signal orange (manquante), avec sous chacune le fichier déposé ; puis le dépôt d'une pièce avec sa nature.*
+*Figure — la fiche « Pièces » : les pièces attendues, précédées d'une coche verte (fournie) ou d'un signal orange (manquante), avec sous chacune le fichier déposé (ici, deux pièces fournies sur cinq) ; puis le dépôt d'une pièce avec sa nature.*
 
 5. Dans **Pièces**, déposez chaque document attendu en choisissant sa **Nature** (procès-verbal d'assemblée générale, comptes approuvés, RIB, compte rendu des actions subventionnées, statuts…). La liste s'adapte à votre situation : première demande, commissaire aux comptes, changement de statuts, signature par mandataire, actions spécifiques.
 

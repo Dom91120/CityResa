@@ -596,7 +596,9 @@ export function Montants({ devis, gratuit }: { devis: Devis; gratuit: boolean })
         ) : devis.exonere ? (
           <tr>
             <td className="text-muted" colSpan={2}>
-              Gratuit pour les associations.
+              {devis.exonereMotif === "service"
+                ? "Gratuit pour les services de la Ville."
+                : "Gratuit pour les associations."}
             </td>
           </tr>
         ) : null}
