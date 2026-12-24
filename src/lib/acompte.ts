@@ -26,6 +26,14 @@ export function usagerDevis(
 }
 
 /** Lit « association:0;entreprise:50 » ; les types inconnus et les taux invalides sont ignorés. */
+/**
+ * Les types d'usager à qui un taux d'acompte peut être réglé : tous, sauf le service de la
+ * collectivité, qui ne paie rien (`exonerationDe`) et n'a donc pas d'acompte à régler.
+ */
+export function typesAvecAcompte<T extends string>(types: readonly T[]): T[] {
+  return types.filter((t) => t !== "service_interne");
+}
+
 export function lireAcomptes(texte: string | null | undefined): AcomptesParType {
   const out: AcomptesParType = {};
   if (!texte) return out;

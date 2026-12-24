@@ -36,7 +36,7 @@ import {
 import { manquesDossier, nomRepresentant, phraseManques } from "@/lib/dossier-usager";
 import { tauxGeneralAcompte } from "@/lib/facturation";
 import { dateHeure, dateMoyenne, montant, plage } from "@/lib/libelles";
-import { proposable } from "@/lib/materiel-stock";
+import { proposable, retenuesDossier, retenuSurCreneaux } from "@/lib/materiel-stock";
 import { STATUTS_OPTION } from "@/lib/options";
 import { variablesService } from "@/lib/services";
 import { calculerDevis, type Devis } from "@/lib/tarification";
@@ -345,20 +345,50 @@ export async function stockDisponible(
   a: Date,
   excludeReservationId: number | null = null,
 ): Promise<number> {
+  return stockDisponibleSur(materielId, [{ startAt: de, endAt: a }], excludeReservationId);
+}
+
+/**
+ * Le stock disponible sur des créneaux : au pire d'entre eux, ce qui reste une fois ôté ce que
+ * les autres dossiers vivants retiennent à ce moment-là. Un dossier ne retient son matériel que
+ * pendant ses créneaux prévus (`retenuesDossier`) : une série ne bloque pas le stock entre deux
+ * séances.
+ */
+export async function stockDisponibleSur(
+  materielId: number,
+  creneaux: readonly Intervalle[],
+  excludeReservationId: number | null = null,
+): Promise<number> {
   const m = await prisma.materiel.findUnique({ where: { id: materielId } });
   if (!m) return 0;
+  if (!creneaux.length) return m.stockTotal - m.horsService;
+  const b = bornes([...creneaux]);
   const mobilise = await prisma.reservationMateriel.findMany({
     where: {
       materielId,
       reservation: {
         status: { in: STATUTS_OCCUPANTS },
-        startAt: { lt: a },
-        endAt: { gt: de },
+        startAt: { lt: b.endAt },
+        endAt: { gt: b.startAt },
         ...(excludeReservationId ? { id: { not: excludeReservationId } } : {}),
       },
     },
+    select: {
+      quantite: true,
+      reservation: {
+        select: {
+          startAt: true,
+          endAt: true,
+          creneaux: { select: { startAt: true, endAt: true, status: true } },
+        },
+      },
+    },
   });
-  return m.stockTotal - m.horsService - mobilise.reduce((s, x) => s + x.quantite, 0);
+  const retenu = retenuSurCreneaux(
+    creneaux,
+    mobilise.map((x) => retenuesDossier(x.reservation.creneaux, x.quantite, x.reservation)),
+  );
+  return m.stockTotal - m.horsService - retenu;
 }
 
 /** Crée un dossier complet. Lève une UserFacingError sur toute règle non respectée. */
@@ -409,7 +439,7 @@ export async function creerReservation(
     espace,
   );
   for (const m of e.materiels) {
-    const dispo = await stockDisponible(m.materielId, b.startAt, b.endAt);
+    const dispo = await stockDisponibleSur(m.materielId, creneaux);
     if (m.quantite > dispo) {
       const mat = await prisma.materiel.findUnique({ where: { id: m.materielId } });
       throw new UserFacingError(

@@ -9,6 +9,7 @@ import {
   lireAcomptes,
   tauxAcompte,
   tauxAcompteDe,
+  typesAvecAcompte,
   usagerDevis,
 } from "@/lib/acompte";
 
@@ -90,6 +91,15 @@ describe("associationSansCaution", () => {
     expect(associationSansCaution(versent, "sport", "entreprise")).toBe(false);
     expect(associationSansCaution(versent, "sport", null)).toBe(false);
     expect(associationSansCaution(versent, "autre", "association")).toBe(false);
+  });
+});
+
+describe("typesAvecAcompte", () => {
+  it("écarte le service de la collectivité, qui ne paie rien", () => {
+    expect(typesAvecAcompte(["association", "service_interne", "collectivite"])).toEqual([
+      "association",
+      "collectivite",
+    ]);
   });
 });
 

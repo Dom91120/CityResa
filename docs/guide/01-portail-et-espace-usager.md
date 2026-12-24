@@ -298,7 +298,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - **Factures & caution** : la facture d'acompte et la caution, toutes deux « À payer », avec leur échéance et leur **PDF**.
 
 **Comment faire**
-1. Cliquez sur **Voir la facture** dans le bandeau : la page descend aux factures.
+1. Cliquez sur le bouton du bandeau : la page descend aux factures. Il s'appelle **Payer en ligne** quand la Ville a ouvert le paiement en ligne, comme sur la figure, **Voir la facture** sinon.
 2. Téléchargez la facture d'acompte avec **PDF** et réglez-la avant l'échéance.
 3. Dès que la Ville enregistre le paiement, le dossier passe en « Confirmée ».
 

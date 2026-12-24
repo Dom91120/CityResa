@@ -330,7 +330,7 @@ Le formulaire compte trois parties.
 
 **Règles à connaître**
 
-- À chaque demande, le stock réellement disponible est calculé sur la période du dossier : stock total, moins les unités hors service, moins les quantités déjà retenues par les dossiers en cours sur les mêmes dates. Une demande qui dépasse le disponible est refusée.
+- À chaque demande, le stock réellement disponible est calculé sur les créneaux du dossier : stock total, moins les unités hors service, moins les quantités déjà retenues par les autres dossiers en cours à ces moments-là (pour une série, le créneau le plus chargé compte). Une demande qui dépasse le disponible est refusée.
 - Un matériel inactif n'est plus proposé dans les demandes.
 - Un matériel rattaché à un site n'est proposé, au guichet comme sur le portail, que pour les espaces de ce site ; rattaché à un espace, que pour cet espace. Le stock commun est proposé partout. Si un espace est choisi, son site est repris automatiquement.
 - Changer le rattachement d'un matériel ne touche pas aux dossiers qui le retiennent déjà : ils le conservent.
@@ -401,6 +401,7 @@ Le formulaire compte trois parties.
 
 - Un dossier retient son matériel sur toute sa durée, du début de son premier créneau à la fin du dernier, comme pour le contrôle du stock à la demande.
 - Le nombre d'une case est le plus grand nombre d'unités retenues en même temps ce jour-là : deux dossiers qui se suivent sans se recouvrir ne s'additionnent pas.
+- Un dossier retient son matériel pendant ses créneaux, pas entre deux : une série d'un samedi sur deux ne garde la sonorisation que ces samedis-là, elle reste disponible les autres jours.
 - Le stock de référence est le stock utilisable d'aujourd'hui (stock total moins les unités hors service). Comme une demande qui dépasse le disponible est refusée, un dépassement n'apparaît en pratique qu'après une panne ou une perte signalée : il indique les dossiers à revoir.
 - Sans filtre de statut, tous les dossiers en cours comptent, demandes à traiter comprises.
 - Le filtre de rattachement choisit les articles affichés, pas les dossiers comptés : chaque case reste comparée à tout ce qui retient l'article.

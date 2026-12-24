@@ -201,7 +201,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 ![Liste des circuits](captures/processus-circuits.webp)
 
-*Figure — les circuits du jeu de démonstration, dans leur ordre d'examen, et le circuit par défaut.*
+*Figure — les circuits du jeu de démonstration, dans leur ordre d'examen, avec le circuit par défaut de chaque type de dossier.*
 
 **Ce que l'on voit** — Pour chaque circuit : son **Ordre**, son nom, ce qu'il **Reçoit** (sa règle d'aiguillage en clair), le **Service**, ses **Étapes** et sa **Version** (en service, brouillon en cours).
 
@@ -237,7 +237,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 **Règles à connaître**
 
-- À la création d'une demande, les circuits sont examinés dans l'**ordre** : le premier dont la règle est vraie la reçoit ; le **circuit par défaut** prend le reste. Il y en a un seul, sans règle.
+- À la création d'une demande, les circuits sont examinés dans l'**ordre** : le premier dont la règle est vraie la reçoit ; le **circuit par défaut** prend le reste. Il y en a un par type de dossier (réservations, campagnes de créneaux, subventions), sans règle.
 - La publication est refusée tant qu'il reste une incohérence (étape sans libellé, service sans membre, délégation sans élu, circuit sans règle) : la fiche les liste.
 - Les dossiers en cours **gardent la version** de leur circuit ; la nouvelle version s'applique aux demandes créées ensuite.
 - Un dossier en cours peut **rejoindre la version en service** : quand il en suit une autre, sa carte Circuit l'indique et l'agent qui l'instruit dispose du bouton **Passer à la version N** (réservation, subvention ou campagne). Les étapes déjà demandées qui existent encore dans la nouvelle version sont conservées avec leur réponse ; celles en attente qui n'existent plus sont annulées ; le dossier prend le service que désigne la nouvelle version (une campagne garde le sien). Le passage est inscrit à l'historique et ne se défait pas.

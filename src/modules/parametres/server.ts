@@ -2,7 +2,7 @@
  * Paramètres : les onglets, les clés que chacun enregistre, et la lecture d'un onglet
  * depuis son formulaire (booléens non cochés → "false", secret vide → inchangé).
  */
-import { ecrireAcomptes, lireAcomptes } from "@/lib/acompte";
+import { ecrireAcomptes, lireAcomptes, typesAvecAcompte } from "@/lib/acompte";
 import { ecrireBareme, lireBareme } from "@/lib/annulation";
 import { ORGANISATION_TYPES } from "@/lib/constantes";
 import { lireMomentSolde } from "@/lib/facturation";
@@ -198,7 +198,7 @@ export function lireOnglet(form: FormData, o: Onglet): Record<string, string> {
       // Un champ par type d'usager ; un champ vide laisse le type au taux général.
       maj[key] = ecrireAcomptes(
         lireAcomptes(
-          Object.keys(ORGANISATION_TYPES)
+          typesAvecAcompte(Object.keys(ORGANISATION_TYPES))
             .map((t) => [t, form.get(`ACOMPTE_TYPE_${t}`)] as const)
             .filter(([, x]) => typeof x === "string" && x.trim() !== "")
             .map(([t, x]) => `${t}:${String(x).trim()}`)

@@ -10,6 +10,8 @@ import {
   niveauCharge,
   picMobilisation,
   proposable,
+  retenuesDossier,
+  retenuSurCreneaux,
   stockUtilisable,
   verifierPanne,
   verifierRemise,
@@ -195,5 +197,61 @@ describe("rattachement", () => {
     expect(libelleRattachement({ site: { name: "Gymnase" }, espace: { name: "Dojo" } })).toBe(
       "Espace : Dojo",
     );
+  });
+});
+
+describe("retenuesDossier", () => {
+  const h = (j: number, heure: number) => new Date(Date.UTC(2027, 0, j, heure));
+  const dossier = { startAt: h(2, 9), endAt: h(30, 11) };
+
+  it("retient le matériel pendant chaque créneau prévu, pas entre deux", () => {
+    const r = retenuesDossier(
+      [
+        { startAt: h(2, 9), endAt: h(2, 11), status: "prevu" },
+        { startAt: h(16, 9), endAt: h(16, 11), status: "prevu" },
+        { startAt: h(30, 9), endAt: h(30, 11), status: "annule" },
+      ],
+      1,
+      dossier,
+    );
+    expect(r).toEqual([
+      { debut: h(2, 9), fin: h(2, 11), quantite: 1 },
+      { debut: h(16, 9), fin: h(16, 11), quantite: 1 },
+    ]);
+    // Le samedi sans séance, rien n'est retenu.
+    expect(chargeSurFenetre(r, h(9, 0), h(10, 0))).toBe(0);
+    expect(chargeSurFenetre(r, h(16, 0), h(17, 0))).toBe(1);
+  });
+
+  it("retombe sur la durée du dossier quand ses créneaux ne sont pas connus", () => {
+    expect(retenuesDossier([], 3, dossier)).toEqual([
+      { debut: dossier.startAt, fin: dossier.endAt, quantite: 3 },
+    ]);
+  });
+});
+
+describe("retenuSurCreneaux", () => {
+  const h = (j: number, heure: number) => new Date(Date.UTC(2027, 0, j, heure));
+  const serie = [
+    { debut: h(2, 9), fin: h(2, 11), quantite: 1 },
+    { debut: h(16, 9), fin: h(16, 11), quantite: 1 },
+  ];
+  const ponctuel = [{ debut: h(16, 10), fin: h(16, 18), quantite: 2 }];
+
+  it("ne compte un dossier que sur les créneaux où il retient le matériel", () => {
+    expect(retenuSurCreneaux([{ startAt: h(9, 9), endAt: h(9, 18) }], [serie, ponctuel])).toBe(0);
+    expect(retenuSurCreneaux([{ startAt: h(2, 10), endAt: h(2, 12) }], [serie, ponctuel])).toBe(1);
+  });
+
+  it("retient le créneau demandé le plus chargé", () => {
+    expect(
+      retenuSurCreneaux(
+        [
+          { startAt: h(2, 10), endAt: h(2, 12) },
+          { startAt: h(16, 9), endAt: h(16, 12) },
+        ],
+        [serie, ponctuel],
+      ),
+    ).toBe(3);
   });
 });

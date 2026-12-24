@@ -378,7 +378,8 @@ disposition gracieuses accordées aux associations, top organisations ; export *
   avec toutes les réservations ; sinon, matériel proposé et accepté pour les seuls espaces du
   site, ou pour le seul espace. Distinct des équipements d'un espace, descriptifs et non
   réservables.
-- Stock disponible calculé sur la période du dossier (dossiers vivants) ; refus si insuffisant.
+- Stock disponible calculé sur les créneaux du dossier (dossiers vivants) ; refus si insuffisant.
+  Un dossier retient son matériel pendant ses créneaux prévus, pas entre deux séances d'une série.
   La liste et la fiche affichent le **pic de mobilisation** à venir (seuls les dossiers qui se
   recouvrent s'additionnent).
 - **Planning du matériel** : articles regroupés par catégorie, une colonne par jour (7, 15 ou

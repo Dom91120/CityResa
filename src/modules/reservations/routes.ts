@@ -55,7 +55,7 @@ import {
   poserOption,
   type ReservationComplete,
   recalculerMontants,
-  stockDisponible,
+  stockDisponibleSur,
   verifierDisponibilite,
   verifierRattachement,
 } from "@/server/reservations";
@@ -153,7 +153,11 @@ async function appliquerChoix(
   for (const m of materiels) {
     const mat = mats.find((x) => x.id === m.id);
     if (!mat) continue;
-    const dispo = await stockDisponible(m.id, r.startAt, r.endAt, r.id);
+    const dispo = await stockDisponibleSur(
+      m.id,
+      r.creneaux.filter((c) => c.status !== "annule"),
+      r.id,
+    );
     if (m.quantite > dispo)
       throw new UserFacingError(`Stock insuffisant pour « ${mat.name} » : ${dispo} disponible(s).`);
   }

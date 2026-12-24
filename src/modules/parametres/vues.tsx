@@ -8,7 +8,7 @@ import { BoutonOuvrir } from "@/components/fiche";
 import { Champ, Grille, Interrupteur, Select, Zone } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
 import { ETATS_ACCESSIBILITE } from "@/lib/accessibilite";
-import { lireAcomptes } from "@/lib/acompte";
+import { lireAcomptes, typesAvecAcompte } from "@/lib/acompte";
 import { estAdresseLocale } from "@/lib/adresse-site";
 import { decrireBareme, lireBareme } from "@/lib/annulation";
 import { JOURS_ISO, ORGANISATION_TYPES } from "@/lib/constantes";
@@ -353,10 +353,10 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
         <fieldset className="grille-pleine" style={{ gridColumn: "1 / -1" }}>
           <legend className="form-label">Acompte par type d'usager (% du montant)</legend>
           <Grille colonnes={3}>
-            {Object.entries(ORGANISATION_TYPES).map(([type, label]) => (
+            {typesAvecAcompte(Object.keys(ORGANISATION_TYPES)).map((type) => (
               <Champ
                 key={type}
-                label={label}
+                label={ORGANISATION_TYPES[type]}
                 name={`ACOMPTE_TYPE_${type}`}
                 type="number"
                 min={0}
@@ -369,8 +369,9 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
           </Grille>
           <div className="form-text">
             Un champ vide laisse le type au taux général ; 0 dispense ce type d'acompte, 100 le fait
-            payer d'avance. Un dossier sans organisation est celui d'un particulier. Le taux
-            s'applique aux devis à venir : les dossiers déjà chiffrés gardent leur acompte.
+            payer d'avance. Un dossier sans organisation est celui d'un particulier ; un service de
+            la collectivité ne paie rien et n'a donc pas de taux. Le taux s'applique aux devis à
+            venir : les dossiers déjà chiffrés gardent leur acompte.
           </div>
         </fieldset>
         <Champ

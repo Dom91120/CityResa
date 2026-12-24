@@ -3487,6 +3487,17 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
     compter("campagnes_subvention");
   }
   /**
+   * Les dates de dépôt du jeu sont relatives au jour du chargement, celles des campagnes tiennent à
+   * l'exercice : chargé après la clôture du dépôt, un dossier se retrouverait daté hors délai. Il
+   * est alors ramené dans les jours qui précèdent la clôture, à la même heure.
+   */
+  const avantCloture = (date: Date, exercice: number, rang: number): Date => {
+    const cloture = parseYmdUtc(datesParDefaut(exercice).cloture);
+    if (date < cloture) return date;
+    const jours = Math.ceil((date.getTime() - cloture.getTime()) / 86_400_000) + 1 + (rang % 12);
+    return new Date(date.getTime() - jours * 86_400_000);
+  };
+  /**
    * Dépose un dossier de démonstration. `fixe` donne l'heure du dépôt (en journée, heure de Paris),
    * l'adresse de signature et la nature sans rien tirer au hasard : un dossier ajouté ainsi ne
    * décale pas le reste du jeu.
@@ -3497,7 +3508,11 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
   ) => {
     const org = ctx.orgs.get(s.org);
     if (!org) return;
-    const createdAt = fixe ? a(-s.depuis, fixe.heure) : ilYA(s.depuis, entre(1, 10));
+    const createdAt = avantCloture(
+      fixe ? a(-s.depuis, fixe.heure) : ilYA(s.depuis, entre(1, 10)),
+      s.exercice,
+      s.depuis,
+    );
     const numero = await prochainNumero("SUB", s.exercice);
     const decision = ["votee", "versee", "refusee"].includes(s.status)
       ? plusTot(new Date(createdAt.getTime() + 60 * 86_400_000))
@@ -3659,10 +3674,14 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
         status: "brouillon",
         depositedBy: yoga.user.nom,
         dossier: d as unknown as Prisma.InputJsonValue,
-        createdAt: ilYA(3),
+        createdAt: avantCloture(ilYA(3), annee + 1, 3),
         histories: {
           create: [
-            { action: "Dossier commencé", performedBy: yoga.user.nom, performedAt: ilYA(3) },
+            {
+              action: "Dossier commencé",
+              performedBy: yoga.user.nom,
+              performedAt: avantCloture(ilYA(3), annee + 1, 3),
+            },
           ],
         },
       },

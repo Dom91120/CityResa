@@ -113,6 +113,45 @@ export function decrireControle(
 
 export type Mobilisation = { debut: Date; fin: Date; quantite: number };
 
+type CreneauRetenue = { startAt: Date; endAt: Date; status?: string | null };
+
+/**
+ * Quand un dossier retient-il son matériel ? Pendant chacun de ses créneaux prévus, et seulement
+ * alors : une série d'un samedi sur deux ne garde pas la sonorisation toute la saison, les autres
+ * jours elle reste disponible. Un créneau annulé ne retient rien. Sans créneau connu (dossier
+ * ancien), c'est la durée du dossier qui compte.
+ */
+export function retenuesDossier(
+  creneaux: readonly CreneauRetenue[],
+  quantite: number,
+  dossier: { startAt: Date; endAt: Date },
+): Mobilisation[] {
+  if (!creneaux.length) return [{ debut: dossier.startAt, fin: dossier.endAt, quantite }];
+  return creneaux
+    .filter((c) => c.status !== "annule")
+    .map((c) => ({ debut: c.startAt, fin: c.endAt, quantite }));
+}
+
+/**
+ * Ce que les autres dossiers retiennent au pire sur les créneaux demandés : pour chaque créneau,
+ * la somme des dossiers qui retiennent le matériel à ce moment-là ; le plus chargé l'emporte.
+ */
+export function retenuSurCreneaux(
+  demandes: readonly { startAt: Date; endAt: Date }[],
+  dossiers: readonly Mobilisation[][],
+): number {
+  let pire = 0;
+  for (const d of demandes) {
+    let somme = 0;
+    for (const retenues of dossiers) {
+      const touche = retenues.find((r) => r.debut < d.endAt && r.fin > d.startAt);
+      if (touche) somme += touche.quantite;
+    }
+    if (somme > pire) pire = somme;
+  }
+  return pire;
+}
+
 /**
  * Le plus grand nombre d'unités retenues en même temps par des dossiers (bornes exclues :
  * un dossier qui finit à 12 h ne gêne pas celui qui commence à 12 h). C'est ce qui manque

@@ -7,7 +7,7 @@
 import type { Prisma } from "@/generated/prisma/client";
 import { MATERIEL_UNITES, STATUTS_OCCUPANTS } from "@/lib/constantes";
 import { champ, champOuNull, coche, idOuNull, parseFloat_, parseInt_ } from "@/lib/forms-util";
-import { type Mobilisation, picMobilisation } from "@/lib/materiel-stock";
+import { type Mobilisation, picMobilisation, retenuesDossier } from "@/lib/materiel-stock";
 import { prisma } from "@/server/db";
 import { UserFacingError } from "@/server/errors";
 
@@ -60,13 +60,25 @@ export async function stockMobilise(materielIds: number[]): Promise<Map<number, 
     select: {
       materielId: true,
       quantite: true,
-      reservation: { select: { startAt: true, endAt: true } },
+      reservation: {
+        select: {
+          startAt: true,
+          endAt: true,
+          creneaux: { select: { startAt: true, endAt: true, status: true } },
+        },
+      },
     },
   });
+  const maintenant = new Date();
   const parMateriel = new Map<number, Mobilisation[]>();
   for (const l of lignes) {
     const liste = parMateriel.get(l.materielId) ?? [];
-    liste.push({ debut: l.reservation.startAt, fin: l.reservation.endAt, quantite: l.quantite });
+    // Créneau par créneau, et seulement ceux qui ne sont pas passés.
+    liste.push(
+      ...retenuesDossier(l.reservation.creneaux, l.quantite, l.reservation).filter(
+        (m) => m.fin >= maintenant,
+      ),
+    );
     parMateriel.set(l.materielId, liste);
   }
   for (const [id, liste] of parMateriel) out.set(id, picMobilisation(liste));
@@ -201,8 +213,8 @@ export type MobilisationDossier = Mobilisation & {
 
 /**
  * Le matériel retenu par les dossiers qui touchent la période (planning du matériel), pour les
- * statuts demandés : comme pour le stock mobilisé, c'est toute la durée du dossier qui retient
- * le matériel.
+ * statuts demandés : comme pour le stock mobilisé, un dossier retient le matériel pendant ses
+ * créneaux (une ligne par créneau qui touche la période), pas entre deux séances d'une série.
  */
 export async function mobilisationsPeriode(
   de: Date,
@@ -228,6 +240,7 @@ export async function mobilisationsPeriode(
           acompte: true,
           startAt: true,
           endAt: true,
+          creneaux: { select: { startAt: true, endAt: true, status: true } },
           organisation: { select: { name: true } },
           user: { select: { firstName: true, lastName: true } },
         },
@@ -235,19 +248,26 @@ export async function mobilisationsPeriode(
     },
     orderBy: { reservation: { startAt: "asc" } },
   });
-  return lignes.map((l) => ({
-    materielId: l.materielId,
-    quantite: l.quantite,
-    debut: l.reservation.startAt,
-    fin: l.reservation.endAt,
-    reservationId: l.reservation.id,
-    numero: l.reservation.numero,
-    titre: l.reservation.title,
-    status: l.reservation.status,
-    qui:
-      l.reservation.organisation?.name ??
-      (l.reservation.user
-        ? `${l.reservation.user.firstName} ${l.reservation.user.lastName}`.trim()
-        : ""),
-  }));
+  return lignes.flatMap((l) =>
+    retenuesDossier(l.reservation.creneaux, l.quantite, l.reservation)
+      .filter((m) => m.debut < a && m.fin > de)
+      .map((m) => ligneDossier(l, m)),
+  );
+  function ligneDossier(l: (typeof lignes)[number], m: Mobilisation): MobilisationDossier {
+    return {
+      materielId: l.materielId,
+      quantite: l.quantite,
+      debut: m.debut,
+      fin: m.fin,
+      reservationId: l.reservation.id,
+      numero: l.reservation.numero,
+      titre: l.reservation.title,
+      status: l.reservation.status,
+      qui:
+        l.reservation.organisation?.name ??
+        (l.reservation.user
+          ? `${l.reservation.user.firstName} ${l.reservation.user.lastName}`.trim()
+          : ""),
+    };
+  }
 }
