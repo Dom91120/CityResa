@@ -289,14 +289,20 @@ export function calculerDevis(e: EntreeDevis): Devis {
   };
 }
 
-/** « À partir de 25 €/h », « Gratuit », pour la vignette d'un espace sur le portail. */
+/**
+ * « À partir de 25 €/h », « Gratuit », pour la vignette d'un espace. Sans profil connu (agent,
+ * visiteur), seule la grille « tous profils » compte : « Selon le profil » quand les tarifs sont
+ * tous propres à un profil, « Sur demande » quand il n'y en a aucun.
+ */
 export function aPartirDe(
   tarifs: LigneTarif[],
   profilId: number | null = null,
   a: Date = new Date(),
 ): string {
-  const grille = grillePour(grilleEnVigueur(tarifs, a), profilId);
-  if (!grille.length) return "Sur demande";
+  const enVigueur = grilleEnVigueur(tarifs, a);
+  const grille = grillePour(enVigueur, profilId);
+  // Des tarifs existent, mais aucun pour ce profil ni « tous profils » : le prix dépend de l'usager.
+  if (!grille.length) return enVigueur.length ? "Selon le profil" : "Sur demande";
   const min = grille.reduce((m, t) => (t.montant < m.montant ? t : m), grille[0]);
   if (min.montant === 0) return "Gratuit";
   const unite = UNITE_LIBELLES[min.unite] ?? min.unite;

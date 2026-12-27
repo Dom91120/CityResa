@@ -224,6 +224,11 @@ export const FICHES: Fiche[] = [
   },
 ];
 
+/** Le rang d'une fiche dans la saisie, à partir de 1 : le même numéro partout où elle est citée. */
+export function numeroFiche(cle: FicheCle): number {
+  return FICHES.findIndex((f) => f.cle === cle) + 1;
+}
+
 export function ficheSuivante(cle: FicheCle): FicheCle | null {
   const i = FICHES.findIndex((f) => f.cle === cle);
   return i >= 0 && i < FICHES.length - 1 ? FICHES[i + 1].cle : null;

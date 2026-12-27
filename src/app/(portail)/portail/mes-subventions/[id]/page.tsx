@@ -5,7 +5,7 @@ import { Icone } from "@/components/icones";
 import { Chip, StatutSubvention } from "@/components/macros";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { SUBVENTION_NATURES, SUBVENTION_STATUS } from "@/lib/constantes";
-import { etatPieces, FICHES } from "@/lib/dossier-subvention";
+import { etatPieces, FICHES, numeroFiche } from "@/lib/dossier-subvention";
 import { dateCourte, dateHeure, montant } from "@/lib/libelles";
 import { planDe } from "@/lib/plan-budget";
 import { organisationDe } from "@/modules/portail/catalogue";
@@ -148,10 +148,10 @@ export default async function SubventionPortailPage({
           </Section>
         ) : null}
 
-        {FICHES.filter((f) => f.cle !== "pieces").map((f, i) => (
+        {FICHES.filter((f) => f.cle !== "pieces" && f.cle !== "attestation").map((f) => (
           <Section
             key={f.cle}
-            titre={`${i + 1}. ${f.titre}`}
+            titre={`${numeroFiche(f.cle)}. ${f.titre}`}
             icone={f.icone}
             ouverte={f.cle === "motivation"}
           >
@@ -159,7 +159,11 @@ export default async function SubventionPortailPage({
           </Section>
         ))}
 
-        <Section titre="Pièces" icone="paperclip" nb={pieces.length || null}>
+        <Section
+          titre={`${numeroFiche("pieces")}. Pièces`}
+          icone="paperclip"
+          nb={pieces.length || null}
+        >
           <PiecesDossier
             etats={etatPieces(
               pourManques(s, d),
@@ -188,6 +192,17 @@ export default async function SubventionPortailPage({
             </div>
           ) : null}
         </Section>
+
+        {FICHES.filter((f) => f.cle === "attestation").map((f) => (
+          <Section
+            key={f.cle}
+            titre={`${numeroFiche(f.cle)}. ${f.titre}`}
+            icone={f.icone}
+            ouverte={f.cle === "motivation"}
+          >
+            <LectureFiche cle={f.cle as Exclude<typeof f.cle, "pieces">} ctx={ctx} org={org} />
+          </Section>
+        ))}
 
         <Section titre="Historique" icone="history" ouverte={false} nb={s.histories.length || null}>
           <ul className="liste-simple mb-0" style={{ margin: "0 -18px" }}>

@@ -335,7 +335,8 @@ describe("aPartirDe", () => {
     const tarifs = [t("heure", 25), t("heure", 0, 3)];
     expect(aPartirDe(tarifs, 3)).toBe("Gratuit");
     expect(aPartirDe(tarifs, 4)).toBe("À partir de 25 €/h");
-    expect(aPartirDe([t("heure", 60, 5)], null)).toBe("Sur demande");
+    expect(aPartirDe([t("heure", 60, 5)], null)).toBe("Selon le profil");
+    expect(aPartirDe([t("heure", 60, 5)], 4)).toBe("Selon le profil");
   });
 });
 

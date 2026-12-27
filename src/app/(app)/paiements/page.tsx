@@ -270,10 +270,11 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                           {peutEditer && f.status === "a_payer" ? (
                             <a
                               href={`/paiements/${f.id}#encaisser`}
-                              className="btn btn-sm btn-primary"
+                              className="btn btn-primary btn-icone btn-sm"
                               title="Enregistrer un paiement"
+                              aria-label="Enregistrer un paiement"
                             >
-                              <Icone nom="banknote" taille={14} /> Encaisser
+                              <Icone nom="banknote" taille={14} />
                             </a>
                           ) : null}
                           <a

@@ -76,7 +76,7 @@ Ce chapitre explique comment décrire les lieux de la Ville (sites), ce qui s'y 
 - Une recherche (nom, site, nature) et trois filtres : **Sites**, **Natures** et **Salles et sports** (le secteur : Salles ou Sports).
 - En haut à droite, **Planning** (ouvre le planning de tous les espaces) et **Nouvel espace**.
 - Pour chaque espace :
-  - la pastille de couleur (celle du planning), le nom et, dessous, le tarif « à partir de » (par exemple « À partir de 12 €/h ») ou **Sur demande** si aucun tarif n'est saisi ;
+  - la pastille de couleur (celle du planning), le nom et, dessous, le tarif « à partir de » (par exemple « À partir de 12 €/h ») **Selon le profil** quand tous les tarifs sont propres à un profil d'usager (aucune ligne « tous profils »), ou **Sur demande** si aucun tarif n'est saisi ;
   - la **Capacité** sous la forme « debout / assis » (500 / 300) ; un tiret indique une capacité non renseignée ;
   - la **Visibilité** : **Public** si l'espace est visible sur le portail, **Interne** s'il n'existe que pour les agents ;
   - **Ouvert à** : qui peut déposer une demande, **Tous les profils** ou le nombre de profils autorisés (« 3 profils » pour la salle du 2e étage, ouverte aux seules associations de la commune, associations extérieures et services de la collectivité ; survolez la pastille pour lire la liste, ou ouvrez la fiche) ;
@@ -195,7 +195,7 @@ Le formulaire compte trois parties.
 - Le tarif appliqué est celui **en vigueur à la date du créneau**, pas à la date de la demande : une ligne à date future n'est utilisée que pour les créneaux qui tombent après cette date. Un dossier qui enjambe un changement de grille tarife chaque créneau à sa propre grille.
 - Modifier une grille ne recalcule jamais les dossiers existants ; le recalcul se fait volontairement depuis le dossier.
 - On ne peut pas avoir deux lignes pour le même profil, la même unité et la même date d'effet : supprimez l'ancienne ou donnez une date d'effet à la nouvelle.
-- Sans aucun tarif, l'espace est affiché **Sur demande**.
+- Sans aucun tarif, l'espace est affiché **Sur demande**. Avec des tarifs tous propres à un profil, il est affiché **Selon le profil** aux agents et aux visiteurs non connectés ; l'usager connecté voit le prix de son profil.
 
 ## 4.8 Les prestations (options)
 

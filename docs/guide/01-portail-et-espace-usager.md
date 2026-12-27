@@ -90,7 +90,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 **Ce que l'on voit**
 - En haut, les boutons **Se connecter** et **Créer mon espace**, repris dans le bandeau vert.
 - La barre de recherche : **Rechercher un espace…**, **Tous les sites**, **Tous les types**, nombre de **Personnes**, date souhaitée, puis le bouton **Filtrer**.
-- Le nombre d'espaces trouvés, puis une carte par espace : photo, type (Salle des fêtes, Gymnase, Dojo…), nom, site, capacité, surface et prix (« À partir de 12 €/h », « Sur demande »).
+- Le nombre d'espaces trouvés, puis une carte par espace : photo, type (Salle des fêtes, Gymnase, Dojo…), nom, site, capacité, surface et prix (« À partir de 12 €/h », « Selon le profil », « Sur demande »).
 - Certaines cartes signalent un accès limité, par exemple « Réservé aux association de la commune, association extérieure, service de la collectivité ».
 
 **Comment faire**

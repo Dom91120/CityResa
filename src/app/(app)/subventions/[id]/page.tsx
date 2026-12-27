@@ -21,7 +21,7 @@ import {
   SUBVENTION_STATUS,
   SUBVENTION_TYPES,
 } from "@/lib/constantes";
-import { etatPieces, FICHES, fichesIncompletes } from "@/lib/dossier-subvention";
+import { etatPieces, FICHES, fichesIncompletes, numeroFiche } from "@/lib/dossier-subvention";
 import { nomRepresentant } from "@/lib/dossier-usager";
 import { dateCourte, dateHeure, depuis, montant, pluriel } from "@/lib/libelles";
 import { todayParisISO } from "@/lib/paris-time";
@@ -378,10 +378,10 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
             ) : null}
           </Section>
 
-          {FICHES.filter((f) => f.cle !== "pieces").map((f, i) => (
+          {FICHES.filter((f) => f.cle !== "pieces" && f.cle !== "attestation").map((f) => (
             <Section
               key={f.cle}
-              titre={`${i + 1}. ${f.titre}`}
+              titre={`${numeroFiche(f.cle)}. ${f.titre}`}
               icone={f.icone}
               ouverte={false}
               droite={
@@ -428,7 +428,7 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
             </Lus>
           </Section>
 
-          <Section titre="Pièces" icone="paperclip" nb={pieces.length}>
+          <Section titre={`${numeroFiche("pieces")}. Pièces`} icone="paperclip" nb={pieces.length}>
             <PiecesDossier
               etats={etatPieces(
                 pourManques(s, d),
@@ -459,6 +459,26 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
               </div>
             ) : null}
           </Section>
+
+          {FICHES.filter((f) => f.cle === "attestation").map((f) => (
+            <Section
+              key={f.cle}
+              titre={`${numeroFiche(f.cle)}. ${f.titre}`}
+              icone={f.icone}
+              ouverte={false}
+              droite={
+                incompletes.has(f.cle) ? (
+                  <Chip teinte="amber">incomplète</Chip>
+                ) : decide && redaction ? (
+                  <a href={`${ici}/dossier/${f.cle}`} className="small">
+                    modifier
+                  </a>
+                ) : undefined
+              }
+            >
+              <LectureFiche cle={f.cle as Exclude<typeof f.cle, "pieces">} ctx={ctx} org={org} />
+            </Section>
+          ))}
         </div>
 
         <div className="d-flex flex-column gap-3">
