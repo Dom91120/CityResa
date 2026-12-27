@@ -372,7 +372,9 @@ export default async function PersonnelPage({
                                 <option key={r.personne.id} value={r.personne.id}>
                                   {nomPersonne(r.personne)}
                                   {r.principal ? " · site principal" : ""}
-                                  {r.heuresSemaine ? ` · ${r.heuresSemaine} h cette semaine` : ""}
+                                  {r.heuresSemaine
+                                    ? ` · ${String(r.heuresSemaine).replace(".", ",")} h cette semaine`
+                                    : ""}
                                 </option>
                               ))}
                             </select>

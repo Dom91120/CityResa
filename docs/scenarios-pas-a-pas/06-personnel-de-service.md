@@ -82,19 +82,25 @@ elle ne travaille pas : à l'étape 5, la vacation est acceptée avec un avertis
 
 > **Vous êtes** Karim Benali, agent (Service des sports). Fenêtre du back-office.
 
-10. Revenez au planning de service. Sur la ligne d'Hermione Granger, survolez la case du jour de
-    la vacation de l'étape 5 et cliquez sur le petit bouton au calendrier barré, en haut à droite
-    de la case.
+10. Le petit bouton au calendrier barré, qui apparaît au survol d'une case du planning, pose une
+    absence un jour travaillé. Le mardi de l'étape 5 est un jour de repos d'Hermione Granger :
+    la case ne le propose pas. Passez par sa fiche : cliquez sur le bouton **Personnes**, puis
+    sur **Hermione Granger** et, dans la section **Absences**, sur **Ajouter une absence**.
 
-    ✔ **Résultat attendu** : la page **Ajouter une absence** s'ouvre, le jour déjà rempli.
+    ✔ **Résultat attendu** : la page **Ajouter une absence · Hermione Granger** s'ouvre.
 
-11. Dans **Motif**, choisissez la maladie. Laissez **Journée(s) entière(s)** coché, puis cliquez
-    sur **Ajouter**.
+11. Dans **Motif**, choisissez la maladie. Dans **Du**, saisissez le jour de la vacation de
+    l'étape 5 (**Au (inclus)** peut rester vide : c'est le même jour). Laissez **Journée(s) entière(s)** coché, puis cliquez sur
+    **Ajouter**. Revenez au planning de service, sur la semaine de ce jour.
 
-    ✔ **Résultat attendu** : vous revenez au planning, où la case est hachurée. Le message dit
-    que des créneaux repassent en affectation. Le créneau de l'étape 5 redevient **À couvrir**.
+    ✔ **Résultat attendu** : le message « Absence enregistrée : Maladie, … · journée entière.
+    1 vacation sur la période ne compte plus dans la couverture : les créneaux concernés sont
+    remis en affectation. » s'affiche. Au planning, la case du mardi porte « Maladie · Toute
+    la journée » au-dessus de la vacation (elle reste grise, c'est un jour de repos ; un jour
+    travaillé, elle serait hachurée et marquée « Absent »). Le créneau de l'étape 5 redevient
+    **À couvrir**.
 
-    En cas d'erreur de saisie, cliquez sur la mention « Absent » de la case : la page
+    En cas d'erreur de saisie, cliquez sur la mention de l'absence dans la case : la page
     **Modifier l'absence** permet de la corriger (**Enregistrer**) ou de la retirer
     (**Supprimer cette absence**). Ne la supprimez pas ici : la suite du scénario s'en sert.
 
