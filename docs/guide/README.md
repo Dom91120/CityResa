@@ -50,11 +50,16 @@ Les captures se refont automatiquement à partir du jeu de démonstration, serve
 développement lancé :
 
 ```
-pnpm db:demo --reset
+pnpm db:demo --reset --guide
 node scripts/captures-guide.mjs            # toutes les captures
 node scripts/captures-guide.mjs planning-semaine espace   # seulement celles-ci
 node scripts/guide-pdf.mjs                 # rassemble le guide en un PDF
 ```
+
+L'option `--guide` charge le jeu à l'instant que ce guide décrit (le 24/12/2026) : les dates, les
+numéros de dossier et les montants cités dans le texte restent ainsi ceux des captures. Sans
+elle, le jeu est daté du jour du chargement, ce qui convient pour jouer les scénarios mais décale
+les dates du guide.
 
 Les écrans d'administration demandent un compte administrateur : `GUIDE_ADMIN` (adresse) et
 `GUIDE_ADMIN_MDP` (mot de passe), par exemple celui affiché par `pnpm db:init`. La capture

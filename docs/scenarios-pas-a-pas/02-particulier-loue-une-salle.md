@@ -369,8 +369,8 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 
     ✔ **Résultat attendu** : le devis applique le tarif « extérieur » : 400 € la journée.
 
-54. Toujours avec Antoine, demandez un créneau **déjà pris** sur la même salle (par exemple le
-    dimanche 03/01/2027 de `13:00` à `17:00`, occupé par le dossier R260025). Saisissez un
+54. Toujours avec Antoine, demandez un créneau **déjà pris** sur la même salle (à plus de dix jours, le délai de la
+    salle : par exemple le dimanche du dossier R260020, « Baby shower », de `15:00` à `17:00`). Saisissez un
     **Objet**, un **Nombre de participants prévus**, cochez l'acceptation du règlement, puis
     cliquez sur **Envoyer ma demande**.
 
@@ -411,7 +411,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     ✔ **Résultat attendu** : la demande repasse « À traiter ».
 
 59. Ouvrez un dossier au statut **À signer** (onglet **À signer** de la liste des
-    réservations). Dans la carte **Convention à signer**, cliquez sur **Marquer signée
+    réservations), de moins de 1 000 € : par exemple R260017. Dans la carte **Convention à signer**, cliquez sur **Marquer signée
     (papier)**, saisissez le **Nom du signataire**, puis cliquez sur **Marquer signée**.
 
     ✔ **Résultat attendu** : la convention est enregistrée comme signée sur papier, sans

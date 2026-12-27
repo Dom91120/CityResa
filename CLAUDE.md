@@ -20,6 +20,7 @@ pnpm build
 pnpm db:migrate          # migrations Prisma (dev)
 pnpm db:init             # rôles, référentiels, modèles de courriel, compte admin
 pnpm db:demo             # jeu de données de démonstration (sites, espaces, usagers, réservations)
+pnpm db:demo --reset --guide   # le recharge à l'instant que le guide décrit (dates, numéros, montants de docs/guide) : à faire avant de refaire des captures
 pnpm tsx prisma/seed-processus.ts   # services, délégation et circuits de démonstration sur une base déjà chargée
 node scripts/build-lucide-sprite.mjs   # régénère public/vendor/lucide.svg après ajout d'une icône
 pnpm illustration        # refait l'illustration de la connexion (captures du portail, serveur dev + démo)

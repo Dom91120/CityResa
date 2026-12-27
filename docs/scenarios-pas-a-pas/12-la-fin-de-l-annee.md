@@ -29,8 +29,8 @@ est dans le `README.md`.
 2. Sur la ligne d'une association, cliquez sur le lien « N dossiers » pour déplier le détail.
 
    ✔ **Résultat attendu** : chaque dossier de l'association, avec son numéro, son espace, ses
-   heures de l'exercice, sa valeur de référence et l'avantage qui en résulte (par exemple
-   « 230 € − 230 € dus → 0 € » pour un événement facturé).
+   heures de l'exercice, sa valeur de référence et l'avantage qui en résulte (pour un
+   événement facturé, la redevance due se retranche : « … € − … € dus → … € »).
 
 3. Comparez ce détail avec les réservations de l'association (un clic sur un numéro ouvre le
    dossier) et avec les présences constatées au scénario 5. Sophie n'ouvre que les dossiers des

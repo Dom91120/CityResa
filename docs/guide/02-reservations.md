@@ -370,6 +370,10 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 - **Autres dates exclues** : des dates à retirer à la main ;
 - **Occupation continue** : pour une exposition ou un salon dont l'installation reste en place. L'espace et le matériel restent réservés du premier début à la dernière fin, entre les séances aussi, nuits comprises ; les séances deviennent les heures d'ouverture.
 
+![Occupation continue à la saisie](captures/reservation-nouvelle-continue.webp)
+
+*Figure — une exposition de cinq jours : le créneau répété « Chaque jour » jusqu'au 20/02/2027 et l'interrupteur **Occupation continue** activé.*
+
 **Les alternatives en cas de conflit** — Si le créneau demandé est déjà occupé, la page se réaffiche avec un encadré **Créneaux équivalents libres** : jusqu'à trois propositions (même espace à une autre heure le même jour, même espace aux mêmes heures un autre jour, ou autre espace de même nature et de capacité suffisante). Cliquez sur l'une d'elles pour reprendre la saisie pré-remplie.
 
 **Règles à connaître**
@@ -400,6 +404,10 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 - Si le module **Personnel de service** est actif, une colonne de plus montre qui est de service sur chaque séance à venir (nom de la personne, ou pastille **À couvrir** / **Partiel**), avec le bouton en forme de silhouette suivie d'un « + » (**Personne de service**) pour épingler quelqu'un sur ce créneau précis (chapitre 11).
 - Les boutons **Présences** (constat des séances passées) et **Ajouter un créneau**.
 - Le bouton **Occupation continue**, sur un dossier de plusieurs créneaux : il fait tenir l'espace et le matériel entre les créneaux (exposition de plusieurs jours), après avoir vérifié que tout l'intervalle est libre. Le dossier affiche alors la ligne **Occupation** dans **Événement**, le planning le signale au survol, et le bouton devient **Libérer entre les créneaux**. Le personnel de service reste demandé créneau par créneau.
+
+![Dossier en occupation continue](captures/reservation-occupation-continue.webp)
+
+*Figure — la démonstration d'aïkido, cinq jours de 10 h à 19 h : la ligne **Occupation** dans **Événement**, le bouton **Libérer entre les créneaux** et une pastille **À couvrir** par créneau.*
 - Dans **Montants**, une ligne par créneau quand une redevance est due. Ici le tarif du profil « Association de la commune » est nul : la section indique « Aucune redevance » et le total affiche « Gratuit ».
 
 **Comment faire**

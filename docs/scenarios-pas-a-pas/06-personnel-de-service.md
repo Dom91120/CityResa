@@ -133,7 +133,7 @@ elle ne travaille pas : à l'étape 5, la vacation est acceptée avec un avertis
 > **Vous êtes** Karim Benali, agent (Service des sports). Fenêtre du back-office.
 
 16. Ouvrez la réservation d'un créneau : dans l'onglet **À couvrir** ou **Propositions**,
-    cliquez sur le titre de la réservation (par exemple « Entraînement twirling et acrodanse »).
+    cliquez sur le titre de la réservation (par exemple « Entraînement seniors masculins »).
 
     ✔ **Résultat attendu** : dans la section **Événement**, chaque séance à venir de la liste
     des créneaux montre qui est de service : « À couvrir », « Proposé : … » ou le nom de la

@@ -118,9 +118,10 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     dans ses présences.
 
 12. Dans le menu de gauche, cliquez sur **Espaces**, ouvrez la **Salle de la Folie Desmares**,
-    puis son onglet **Blocages**, et cliquez sur **Bloquer un créneau**. Saisissez **Du** : mercredi 16 décembre,
-    **Début** : `17:00`, **Au** : jeudi 17 décembre, **Fin** : `23:00`,
-    et un **Motif**. Cliquez sur **Bloquer**.
+    puis son onglet **Blocages**, et cliquez sur **Bloquer un créneau**. Saisissez **Du** : le mercredi d'un
+    Conseil municipal à venir (lisez les dates sur le dossier R260022 ; prenez-en un autre que
+    celui du scénario 14 si vous l'avez joué), **Début** : `17:00`, **Au** : le lendemain jeudi,
+    **Fin** : `23:00`, et un **Motif**. Cliquez sur **Bloquer**.
 
     ✔ **Résultat attendu** : la page **Fermeture exceptionnelle** s'ouvre, avec l'aperçu des
     réservations touchées : le Conseil municipal du mercredi (R260022, sans service) et

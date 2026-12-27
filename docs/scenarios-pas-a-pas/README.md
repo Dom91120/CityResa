@@ -87,7 +87,7 @@ l'administrateur est celui affiché par `pnpm db:init`.
 | Julien Bernard | `julien.bernard@exemple.fr` | Usager | Entreprise (Atelier Numérique SAS) |
 | Sandra Da Silva | `sandra.da-silva@exemple.fr` | Usager | Association non sportive (Around dance) |
 | Madeleine Legouez | `madeleine.legouez@exemple.fr` | Usager | Association (Espace Yoga) |
-| Redouane El Bennane | `redouane.el-bennane@exemple.fr` | Usager | Association sportive (ASCB, basket) |
+| Rédouane El Bennane | `redouane.el-bennane@exemple.fr` | Usager | Association sportive (ASCB, basket) |
 | Jean-Luc Vandamme | `jean-luc.vandamme@exemple.fr` | Usager | Association sportive (TTMC, tennis de table) |
 | Josette Nickels | `josette.nickels@exemple.fr` | Usager | Association extérieure (GAMA), fiche à valider |
 | Léa Fontaine | `lea.fontaine@exemple.fr` | Usager | Service interne (Service Culturel) |

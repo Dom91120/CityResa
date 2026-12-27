@@ -268,7 +268,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 ![Présences](captures/planning-presences.webp)
 
-*Figure — l'écran « Présences » de la semaine : un créneau reste à constater, avec les boutons Présent et Absent.*
+*Figure — l'écran « Présences » de la semaine : deux créneaux restent à constater, avec les boutons Présent et Absent.*
 
 **Ce que l'on voit**
 

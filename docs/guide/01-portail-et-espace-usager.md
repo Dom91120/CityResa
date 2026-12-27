@@ -255,7 +255,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 *Figure — un dossier « Confirmée » : signature consignée, détail des montants et trois factures.*
 
 **Ce que l'on voit**
-- **Événement** : la ligne **Signature** indique « Convention signée le 27/11/2026 à 23h38 par Martine Dupont ».
+- **Événement** : la ligne **Signature** indique « Convention signée le 28/11/2026 à 16h04 par Martine Dupont ».
 - **Montants** : le créneau (« journée »), les options et le matériel ligne par ligne, le **Total**, la part d'acompte à la signature et la **Caution** restituée après l'événement.
 - L'encadré **Consignes pour l'espace** (remise du badge d'accès, par exemple).
 - La rubrique **Caution & états des lieux**, repliée.

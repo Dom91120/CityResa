@@ -23,11 +23,13 @@ démonstration est dans le `README.md`.
    **Paiements**. Cliquez tour à tour sur les onglets **À payer**, **En retard** et
    **Payées**.
 
-   ✔ **Résultat attendu** : des factures d'acompte, de solde, de caution et de frais
-   d'annulation, numérotées F26…. Les associations de la commune et les services de la Ville
-   n'en ont que pour leurs événements facturés (gala, tournoi, conseil municipal), pas pour
-   leurs créneaux mis à disposition. Avec le jeu de démonstration, l'onglet **En retard** est
-   vide : « Aucune échéance dépassée : tout est à jour. »
+   ✔ **Résultat attendu** : des factures d'acompte et de solde numérotées F26…, des cautions
+   numérotées C26… (les frais d'annulation et les avoirs, numérotés A26…, n'apparaissent
+   qu'après une annulation : scénario 3 et partie C). Les associations de la commune n'en ont
+   que pour leurs événements facturés (le tournoi de l'ASCB), pas pour leurs créneaux mis à
+   disposition ; les services de la Ville n'en ont aucune. Sur un jeu de démonstration chargé
+   le jour même, l'onglet **En retard** est vide : « Aucune échéance dépassée : tout est à
+   jour. » ; les premières échéances tombent quelques jours après le chargement.
 
 2. Dans l'onglet **À payer**, ouvrez une facture. En haut à droite, cliquez sur **Enregistrer un
    paiement**.
@@ -117,8 +119,8 @@ démonstration est dans le `README.md`.
 
     ✔ **Résultat attendu** : les factures échues sont relancées. L'usager auteur du dossier
     reçoit une notification sur le portail ; une même facture n'est pas relancée plus d'une
-    fois par semaine. Avec le jeu de démonstration, aucune échéance n'est dépassée : la tâche
-    répond « 0 relance(s) de paiement ».
+    fois par semaine. Sur un jeu de démonstration chargé le jour même, aucune échéance n'est
+    dépassée : la tâche répond « 0 relance(s) de paiement ».
 
 12. Revenez à **Paiements**. Réglez l'onglet et les filtres sur les factures voulues, puis
     cliquez sur **Export CSV**, en haut à droite.

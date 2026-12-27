@@ -272,6 +272,37 @@ const CAPTURES = [
     hauteur: 3400,
   },
   {
+    // Une exposition de cinq jours : la récurrence quotidienne et l'occupation continue cochées.
+    nom: "reservation-nouvelle-continue",
+    compte: "gestionnaire",
+    url: "/reservations/nouvelle?espace=5&date=2027-02-16&organisation=42",
+    script: `(() => {
+      const poser = (s, v) => {
+        const e = document.querySelector(s);
+        e.value = v;
+        e.dispatchEvent(new Event("change", { bubbles: true }));
+      };
+      poser('[name="heure_debut"]', "14:00");
+      poser('[name="heure_fin"]', "18:00");
+      poser('[name="title"]', "Exposition des créateurs");
+      poser('[name="participants"]', "40");
+      document.querySelector("#f-recurrence").click();
+      poser('[name="freq"]', "daily");
+      poser('[name="until"]', "2027-02-20");
+      document.querySelector("#f-continu").click();
+      document.querySelector("#f-continu").scrollIntoView({ block: "center" });
+    })()`,
+    montre: "Occupation continue",
+    hauteur: 2300,
+  },
+  {
+    nom: "reservation-occupation-continue",
+    compte: "gestionnaire",
+    url: "/reservations/{dossier:Démonstration et initiation à l'aïkido}",
+    montre: "entre les créneaux aussi",
+    hauteur: 1500,
+  },
+  {
     nom: "reservation-modifier",
     compte: "gestionnaire",
     url: "/reservations/{dossier:Mariage de Claire et Mehdi}/modifier",

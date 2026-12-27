@@ -75,7 +75,7 @@ l'administrateur est celui affiché par `pnpm db:init`.
 | Julien Bernard | `julien.bernard@exemple.fr` | Usager | Entreprise (Atelier Numérique SAS) |
 | Sandra Da Silva | `sandra.da-silva@exemple.fr` | Usager | Association non sportive (Around dance) |
 | Madeleine Legouez | `madeleine.legouez@exemple.fr` | Usager | Association (Espace Yoga), dossier de subvention en rédaction |
-| Redouane El Bennane | `redouane.el-bennane@exemple.fr` | Usager | Association sportive (ASCB, basket) |
+| Rédouane El Bennane | `redouane.el-bennane@exemple.fr` | Usager | Association sportive (ASCB, basket) |
 | Jean-Luc Vandamme | `jean-luc.vandamme@exemple.fr` | Usager | Association sportive (TTMC, tennis de table) |
 | Josette Nickels | `josette.nickels@exemple.fr` | Usager | Association extérieure (GAMA), fiche à valider |
 | Léa Fontaine | `lea.fontaine@exemple.fr` | Usager | Service interne (Service Culturel) |
@@ -113,8 +113,8 @@ Un circuit « Campagnes de créneaux » demande le visa de l'élu avant que les 
 campagne soient prévenus (scénario 5). Toutes les étapes du jeu se closent à la première
 réponse ; le scénario 14 montre les règles « tous » et « majorité ».
 
-Trois étapes ont déjà reçu leur réponse (un visa de gratuité sur R260026, deux visas du
-responsable sur les refus R260036 et R260038, dont un hors délai) : elles alimentent l'onglet
+Trois étapes ont déjà reçu leur réponse (un visa de gratuité sur R260027, deux visas du
+responsable sur les refus R260037 et R260039, dont un hors délai) : elles alimentent l'onglet
 **Délais** de « Mes étapes ».
 
 ### Comment lire un scénario
@@ -358,14 +358,14 @@ gratuit est quand même **valorisé** en fin d'année.
 sportives, arbitre et attribue les créneaux hebdomadaires des gymnases. Deux clubs veulent le
 même créneau.
 
-**Comptes** — Karim (Service des sports), Redouane El Bennane (ASCB), Jean-Luc Vandamme (TTMC).
+**Comptes** — Karim (Service des sports), Rédouane El Bennane (ASCB), Jean-Luc Vandamme (TTMC).
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 1 | Karim | **Campagnes** › **Nouvelle campagne** (ch. 3.12) : « Créneaux gymnases (test) », saison active, date limite dans quinze jours, consignes ; cochez **Gymnase Gambetta**. **Créer la campagne**. | Campagne en **Brouillon**, conduite par le **Service des sports**. La liste des espaces ne lui propose que les équipements sportifs, et la liste des campagnes ne lui montre pas celle des salles. |
-| 2 | Redouane | Portail › **Mes vœux**. | « Aucune campagne n'est ouverte au dépôt pour l'instant. » |
+| 2 | Rédouane | Portail › **Mes vœux**. | « Aucune campagne n'est ouverte au dépôt pour l'instant. » |
 | 3 | Karim | Menu « … » › **Ouvrir le dépôt des vœux**. | État **Dépôt ouvert**. |
-| 4 | Redouane | **Mes vœux** › Nouveau vœu : Gymnase Gambetta, jeudi 20 h – 22 h, « Entraînement seniors », 20 participants, hors vacances scolaires. **Déposer ce vœu**. | Vœu « En attente » ; le bandeau rappelle la date limite et les consignes. |
+| 4 | Rédouane | **Mes vœux** › Nouveau vœu : Gymnase Gambetta, jeudi 20 h – 22 h, « Entraînement seniors », 20 participants, hors vacances scolaires. **Déposer ce vœu**. | Vœu « En attente » ; le bandeau rappelle la date limite et les consignes. |
 | 5 | Jean-Luc | **Mes vœux** : même gymnase, jeudi **20 h 30 – 22 h 30**, « Entraînement compétition ». Ajoutez un second vœu le mardi 18 h – 20 h. | Deux vœux « En attente ». |
 | 6 | Karim | Ouvrez la campagne (ch. 3.13). | Onglet Gymnase Gambetta : trois vœux, dont deux portent la pastille **1 conflit**. |
 | 7 | Karim | Menu « … » › **Clore le dépôt et instruire**. | État **En instruction**. Côté portail, le formulaire de vœu a disparu. |
@@ -373,7 +373,7 @@ même créneau.
 | 9 | Karim | **Prévenir les demandeurs**. | Envoi **retenu** : message jaune, le « Visa de l'élu sur l'attribution » est demandé d'office avec le bilan de l'arbitrage (carte **Circuit** de la campagne). |
 | 9a | Pierre | **Mes étapes** : ouvrez la campagne, puis **Visa accordé**. | Il lit la campagne sans pouvoir l'arbitrer ; Karim est prévenu par la cloche. |
 | 9b | Karim | **Prévenir les demandeurs** de nouveau. | Un seul courriel par association dans la console, avec attributions (numéro de dossier) et refus (motif). |
-| 10 | Redouane | **Mes vœux**, puis **Mes réservations**. | Vœu « Attribué » avec son dossier ; le dossier récurrent est à signer. Signez-le : il est **Confirmée** aussitôt (gratuit). |
+| 10 | Rédouane | **Mes vœux**, puis **Mes réservations**. | Vœu « Attribué » avec son dossier ; le dossier récurrent est à signer. Signez-le : il est **Confirmée** aussitôt (gratuit). |
 | 11 | Karim | Ouvrez le dossier d'ASCB (ch. 2.12). | Récurrence « Chaque semaine le jeudi, jusqu'au 31/08/2027, hors vacances scolaires et jours fériés » ; une liste de créneaux **sans** les vacances scolaires ni les jours fériés ; Montants : « Gratuit ». |
 | 12 | Karim | **Planning** › **Semaine type** (ch. 3.9). | Les créneaux attribués y figurent une fois signés ou acceptés ; PDF A4 / A3. |
 | 13 | Karim | Sur le dossier : annulez **une** séance (croix), puis déplacez la suivante (crayon, « Cette occurrence seulement »). | La séance annulée est barrée ; la série reste un seul dossier ; convention déjà signée, donc avenant. |
@@ -451,7 +451,7 @@ association y a son créneau. Puis des travaux ferment un gymnase une semaine.
 | 4 ter | Sophie | Refaites la réquisition. | Le créneau de l'association est déplacé, un avenant est édité (convention signée), le courriel « Priorité municipale » est dans la console ; la page de saisie s'ouvre pré-remplie sur le créneau libéré. |
 | 5 | Sophie | Terminez la saisie au nom du **Service Culturel**, statut « Confirmée ». | La Ville occupe le créneau ; l'historique du dossier de l'association porte « Réquisition municipale » et son motif. |
 | 6 | Association | Connectez-vous avec son compte : dossier, puis signature de l'avenant. | Le déplacement et son motif sont visibles. |
-| 7 | Karim | Fiche du Gymnase les Sablons › onglet **Blocages** › **Bloquer un créneau** (ch. 3.7) : du lundi au vendredi d'une semaine où il est réservé, motif « Travaux ». | La page **Fermeture exceptionnelle** liste les dossiers et créneaux touchés, avec des créneaux de remplacement. |
+| 7 | Karim | Fiche du Gymnase les Sablons › onglet **Blocages** › **Bloquer un créneau** (ch. 3.7) : du lundi au vendredi d'une semaine où il est réservé (l'entraînement de basket du mardi, R260049), motif « Travaux ». | La page **Fermeture exceptionnelle** liste les dossiers et créneaux touchés, avec des créneaux de remplacement. |
 | 8 | Karim | **Annuler les créneaux touchés** et **Prévenir les usagers**, puis **Fermer l'espace**. | Créneaux annulés et retirés des montants ; un courriel « Fermeture exceptionnelle » par dossier ; le blocage est hachuré au planning ; chaque dossier garde la trace. |
 | 9 | Karim | Levez le blocage (cliquez sur la zone hachurée de la case, puis sur **Lever ce blocage**). | Le blocage disparaît ; les créneaux annulés ne reviennent pas d'eux-mêmes. |
 
@@ -609,7 +609,7 @@ plus, ce qui fait découvrir l'administration des comptes.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Sophie | **Paiements** (ch. 6.1) : onglets à payer, échues, payées. | Factures d'acompte, de solde, de frais d'annulation, numérotées F26…, cautions numérotées C26… et avoirs numérotés A26…. Les associations de la commune et les services de la Ville n'en ont que pour leurs événements facturés, pas pour leurs créneaux mis à disposition. |
+| 1 | Sophie | **Paiements** (ch. 6.1) : onglets à payer, échues, payées. | Factures d'acompte et de solde numérotées F26…, cautions numérotées C26… (frais d'annulation et avoirs, numérotés A26…, seulement après une annulation). Les associations de la commune n'en ont que pour leurs événements facturés, pas pour leurs créneaux mis à disposition ; les services de la Ville n'en ont aucune. |
 | 2 | Sophie | Ouvrez une facture « À payer » : enregistrez un règlement **partiel**, puis le reste. | Reste dû mis à jour ; **Payée** quand le total est atteint. Une date de règlement future est refusée. |
 | 3 | Sophie | Ouvrez la facture d'acompte, payée, du dossier annulé au scénario 3 : menu « … », **Annuler par un avoir**, saisissez un motif, **Émettre l'avoir** (ch. 6.3). | Sans motif, refus. L'avoir A26… s'ouvre, **À rembourser** pour le montant réglé ; il cite la facture et le motif, et part à l'usager (console, PDF joint). La facture est **Annulée** et renvoie à l'avoir. **Marquer remboursé** le clôt. |
 | 4 | Sophie | Annulez de même une facture « À payer » sans règlement ; puis ouvrez le menu d'une caution « À payer ». | L'avoir naît **Sans remboursement** : rien à rendre. Pour la caution, le menu propose **Annuler la caution**, sans avoir. Un avoir libre (ch. 6.4) reste possible hors de toute facture. |
@@ -706,7 +706,7 @@ le décrit, on le simule, on le publie, on le vérifie.
 | 12 | Administrateur | Service **Vie associative** : **Suppléé par** Communication, du jour à dans une semaine. Ajoutez au circuit « Salles · associations » une étape adressée au « service du dossier », publiez, provoquez-la. | Les comptes de la Communication reçoivent l'étape de la Vie associative pendant la période, plus après. |
 | 13 | Administrateur | Ajoutez une étape « Visa de l'élu » sur le critère « Demande hors du délai de l'espace », publiez ; avec Sophie, saisissez une réservation en **passant outre le délai**, statut initial « Acceptée ». | Le dossier naît « À traiter » et attend le visa. |
 | 13a | Administrateur | Sur l'étape « Visa de l'élu sur la gratuité » du circuit **Salles · associations** : **En copie** : Communication. **Publier** ; Sophie fait passer R260008, qui attend déjà son visa, sur la nouvelle version. | La carte Circuit du dossier nomme, après « en copie : », les membres de la Communication. Quand Pierre répond, Camille reçoit la réponse par la cloche ; quand une étape en copie est demandée ou redemandée, elle reçoit « Pour information ». Ce visa n'apparaît pas dans ses **Mes étapes**. |
-| 13b | Administrateur, puis Sophie | Circuit **Salles · associations** : étape « Visa de l'élu avant d'annuler », moment **Avant une annulation par la collectivité**, **Publier** ; R260003 (twirling du jeudi soir) passe sur la nouvelle version. Sophie bloque la **Salle de la Folie Desmares** (onglet **Blocages**) du 9 au 10 décembre, motif « Dégât des eaux ». | L'aperçu indique pour R260003 « Avant l'annulation : Visa de l'élu avant d'annuler ». Après **Fermer l'espace** : le créneau du Conseil municipal (R260022), s'il tombe sur ces deux jours, est annulé, celui de R260003 reste en place, et Pierre reçoit le visa avec la période et le motif. |
+| 13b | Administrateur, puis Sophie | Circuit **Salles · associations** : étape « Visa de l'élu avant d'annuler », moment **Avant une annulation par la collectivité**, **Publier** ; R260003 (twirling du jeudi soir) passe sur la nouvelle version. Sophie bloque la **Salle de la Folie Desmares** (onglet **Blocages**) le mercredi du prochain Conseil municipal (R260022) et le lendemain, motif « Dégât des eaux ». | L'aperçu indique pour R260003 « Avant l'annulation : Visa de l'élu avant d'annuler ». Après **Fermer l'espace** : le créneau du Conseil municipal (R260022), s'il tombe sur ces deux jours, est annulé, celui de R260003 reste en place, et Pierre reçoit le visa avec la période et le motif. |
 | 13c | Administrateur, puis Sophie | Circuit **Salles · particuliers et entreprises**, étape « Visa de la régie avant de facturer » : une **Consigne** (« Vérifier le RIB et le devis signé ») et **Joindre le document du dossier**. **Publier** ; R260015 (accepté, plus de 1 000 €) passe sur la nouvelle version. Sophie régénère sa convention (section **Documents** ; facultatif, elle est sinon éditée d'office à la signature), la marque signée (**Marquer signée (papier)**), puis tente **Facturer l'acompte** (section **Factures & caution**). | Le logigramme porte « avec consigne · document joint » sur l'étape. L'acompte ne part pas d'office à la signature : le visa de la régie est demandé, l'historique porte « Facture en attente », et l'émission reste retenue (« La facture n'est pas encore émise : son circuit demande une étape préalable… »). Dans la console, le courriel à Hélène porte la consigne et « [pièce jointe] convention-R260015-signee.pdf ». |
 | 14 | Administrateur | **Paramètres › Modules** : désactivez **Processus et circuits**. | « Mes étapes » et la carte Circuit disparaissent ; une demande s'accepte sans étape. Réactivez. |
 
@@ -802,7 +802,7 @@ en version 1 : après le scénario 14, rechargez le jeu de démonstration avant 
 | 3 | Nadia | Ouvrez une demande d'un particulier, **Approuver**. | À signer. Dans la console, le courriel à l'usager est signé « Communication, Ville de Châtillon », avec le courriel du service. |
 | 4 | Usager du dossier | Portail : le dossier, puis **Lire la convention (PDF)**. | « Votre interlocuteur : Communication » sur le dossier ; « Dossier suivi par : Communication » sur la convention. |
 | 4b | Sophie, puis Karim | Sophie : ouvrez R260002 (Around dance, Vie associative, confirmé) › section **Documents** › **Régénérer la convention**, puis l'**Aperçu PDF**. Karim : faites de même sur R260018 (Gymnase les Sablons). | La convention de la Vie associative est « représentée par Claire Vasseur, Directrice de la communication », qui figure aussi dans le bloc « Pour la collectivité » : c'est le signataire saisi sur ce service et sur la Communication (Administration › Processus et circuits › Services). Celle du Service des sports, qui n'en a pas, porte le signataire de la collectivité (« La Maire »). |
-| 4a | Nadia | **Planning** › **Présences**, puis, depuis la fiche de la **Salle de la Folie Desmares** (onglet **Blocages** › **Bloquer un créneau**), bloquez-la du mercredi 16 décembre 17 h au jeudi 17 décembre 23 h. | Les créneaux de la Vie associative n'apparaissent pas dans ses présences. L'aperçu de fermeture marque R260003 « Vie associative · décide de l'annulation » ; après **Fermer l'espace**, seul le créneau sans service (le Conseil municipal, R260022) est annulé et Sophie reçoit « Fermeture exceptionnelle · R260003 ». |
+| 4a | Nadia | **Planning** › **Présences**, puis, depuis la fiche de la **Salle de la Folie Desmares** (onglet **Blocages** › **Bloquer un créneau**), bloquez-la du mercredi d'un Conseil municipal à venir (R260022), 17 h, au lendemain jeudi, 23 h. | Les créneaux de la Vie associative n'apparaissent pas dans ses présences. L'aperçu de fermeture marque R260003 « Vie associative · décide de l'annulation » ; après **Fermer l'espace**, seul le créneau sans service (le Conseil municipal, R260022) est annulé et Sophie reçoit « Fermeture exceptionnelle · R260003 ». |
 | 5 | Camille | **Réservations**. | Par défaut, les dossiers de la Communication (particuliers, entreprises). Avec **Tous les services**, elle consulte aussi ceux des associations, sans y décider, et peut écrire dans leur fil. |
 | 5b | Sophie, puis Hélène | Sophie : sur R260015 (1 141 €, signé au scénario 14), section Factures & caution › **Facturer l'acompte**. Hélène : **Mes étapes** › **Visa accordé**. Sophie : **Facturer l'acompte** de nouveau. | Émission **retenue**, le « Visa de la régie avant de facturer » est demandé d'office ; après l'accord, la facture d'acompte et la caution partent ensemble, dans un seul courriel. Sur R260020 (285 €, déjà signé), le solde part sans visa. |
 | 5a | Hélène | **Paiements** › onglet **Toutes** › filtre **Communication** ; ouvrez une facture, puis son PDF. | Seules les factures des dossiers de ce service ; chaque ligne nomme le service sous le dossier ; le PDF porte « Dossier suivi par : Communication ». |

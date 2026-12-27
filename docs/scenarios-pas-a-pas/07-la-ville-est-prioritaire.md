@@ -168,7 +168,7 @@ courriels et les codes de signature y sont simulés.
 23. Dans la fenêtre du back-office, déconnectez Sophie et connectez-vous avec le compte de
     Karim. Dans le menu de gauche, cliquez sur **Planning**. Avec les flèches, repérez une
     semaine où le **Gymnase les Sablons** porte des réservations entre le lundi et le
-    vendredi (par exemple l'entraînement de basket du mardi).
+    vendredi (par exemple l'entraînement de basket du mardi, R260049).
 
 24. Un blocage de plusieurs jours se pose du planning (**Bloquer un créneau**, champs **Du** et
     **Au**) ou de la fiche de l'espace. Ici, passez par la fiche : dans le menu de gauche, cliquez

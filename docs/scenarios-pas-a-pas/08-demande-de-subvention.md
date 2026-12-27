@@ -81,7 +81,8 @@ des comptes de démonstration est dans le `README.md`.
 8. Ouvrez la fiche **Pièces**. Pour chaque pièce marquée « Manquante : », servez-vous du
    formulaire en bas de la fiche : choisissez un **Fichier** (un PDF quelconque), choisissez
    sa **Nature** dans la liste, puis cliquez sur **Déposer**. Recommencez pour chaque pièce
-   manquante (cinq sur la base de démonstration).
+   manquante (trois sur la base de démonstration : les comptes approuvés, les statuts et la liste
+   des membres élus ; le procès-verbal et le RIB y sont déjà).
 
    ✔ **Résultat attendu** : chaque pièce attendue passe de « Manquante : » (signal orange) à
    « Fournie : » (coche verte), avec le fichier déposé dessous.

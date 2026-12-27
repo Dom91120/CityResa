@@ -52,9 +52,10 @@ associative) attend déjà le visa de Pierre. Le mot de passe commun des comptes
 ## B. Agir : l'avis et le visa
 
 6. Dans le menu de gauche, cliquez sur **Subventions**, puis sur l'onglet **Avis**. Ouvrez un
-   dossier. Dans le bloc **Avis**, sous **Donner mon avis** (ou **Modifier mon avis** si vous
-   avez joué le scénario 8), choisissez un **Avis**, puis cliquez sur **Enregistrer mon avis**
-   (ou **Mettre à jour**). Si vous avez joué le scénario 8 jusqu'au vote, l'onglet **Avis** est
+   dossier. Dans le bloc **Avis**, sous **Modifier mon avis** (le jeu de démonstration porte
+   déjà un avis de Pierre sur S270001 ; sur un dossier sans avis, le bloc s'appelle **Donner mon
+   avis**), choisissez un **Avis**, puis cliquez sur **Mettre à jour** (ou **Enregistrer mon
+   avis**). Si vous avez joué le scénario 8 jusqu'au vote, l'onglet **Avis** est
    vide : ouvrez alors un dossier **Votée** de l'onglet **Toutes** et lisez son bloc **Avis**.
 
    ✔ **Résultat attendu** : l'avis est enregistré. Avec le visa, c'est la seule autre action

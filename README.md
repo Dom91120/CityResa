@@ -128,7 +128,9 @@ subvention et des notifications. Les dossiers « acceptés » se signent avec le
 `pnpm db:demo --reset` vide les tables métier et recharge le jeu (l'administrateur, les rôles
 d'origine, les référentiels et la configuration sont conservés). Les comptes d'agents du domaine
 fictif `@exemple.fr`, hors administrateurs, et les rôles sur mesure que plus personne ne porte
-sont retirés : ce sont les comptes d'essai créés en jouant les scénarios.
+sont retirés : ce sont les comptes d'essai créés en jouant les scénarios. Les dates du jeu sont
+relatives au jour du chargement ; `pnpm db:demo --reset --guide` le charge à l'instant que décrit
+le guide utilisateur, pour en refaire les captures.
 
 ## Commandes
 

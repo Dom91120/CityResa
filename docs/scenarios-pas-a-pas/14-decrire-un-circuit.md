@@ -161,7 +161,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     paraître à l'agenda de la ville)**, cochez **J'ai lu et j'accepte le règlement et les
     conditions de réservation**, puis cliquez sur **Envoyer ma demande**.
 
-    ✔ **Résultat attendu** : la demande est déposée ; le dossier est « À traiter ». Notez son
+    ✔ **Résultat attendu** : la demande est déposée ; le dossier est « À l'étude ». Notez son
     numéro.
 
 19. En haut à droite, cliquez sur le prénom **Sandra**, puis sur **Déconnexion**.
@@ -388,8 +388,8 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 47. Dans le menu de gauche, cliquez sur **Espaces**, ouvrez la **Salle de la Folie Desmares**,
     puis son onglet **Blocages**, et cliquez sur **Bloquer un créneau**. Saisissez
-    **Du** : le 9 décembre, **Au** : le 10 décembre, **Motif** : `Dégât des
-    eaux`, puis cliquez sur **Bloquer**.
+    **Du** : le mercredi du prochain Conseil municipal (lisez sa date sur le dossier R260022),
+    **Au** : le lendemain jeudi, **Motif** : `Dégât des eaux`, puis cliquez sur **Bloquer**.
 
     ✔ **Résultat attendu** : comme des réservations sont touchées, la page **Fermeture
     exceptionnelle** s'ouvre. Son aperçu indique pour R260003 « Avant l'annulation : Visa de

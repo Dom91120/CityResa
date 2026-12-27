@@ -67,7 +67,23 @@ const MOT_DE_PASSE = "Demo-2026!!";
 const CODE_SIGNATURE = "123456";
 const RESET = process.argv.includes("--reset");
 
-const now = new Date();
+/** L'instant du chargement que décrit le guide utilisateur (texte et captures de docs/guide). */
+const DATE_GUIDE = "2026-12-24T18:04:00+01:00";
+
+/**
+ * Le « jour J » du jeu : maintenant ; avec `--guide`, l'instant que le guide décrit, pour retrouver
+ * ses dates, ses numéros et ses montants ; ou tout autre instant révolu donné par DEMO_DATE.
+ */
+function jourJ(): Date {
+  const brut = process.argv.includes("--guide") ? DATE_GUIDE : process.env.DEMO_DATE?.trim();
+  if (!brut) return new Date();
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(brut) ? `${brut}T12:00:00+01:00` : brut);
+  if (Number.isNaN(d.getTime())) throw new Error(`DEMO_DATE illisible : ${brut}`);
+  if (d > new Date())
+    throw new Error("DEMO_DATE doit être passée : le jeu se charge à une date révolue.");
+  return d;
+}
+const now = jourJ();
 const minuit = parisMidnight(todayParisISO(now));
 const limite = new Date(now.getTime() - 3_600_000);
 
@@ -1581,6 +1597,13 @@ type ResaSpec = {
   recurrence?: Recurrence;
   /** Occupation continue : la salle et le matériel restent réservés entre les créneaux. */
   continu?: boolean;
+  /**
+   * Dossier ajouté en fin de jeu : ses tirages au hasard sont rendus après lui, pour que le reste
+   * du jeu (subventions, notifications, personnel) ne bouge pas.
+   */
+  horsSuite?: boolean;
+  /** Créneau de saison, comme ceux qu'attribue une campagne : il ne porte pas la caution de l'espace. */
+  deSaison?: boolean;
   options?: [string, number][];
   materiels?: [string, number][];
   participants?: number;
@@ -2446,6 +2469,49 @@ function reservations(): ResaSpec[] {
       depuis: 3,
       source: "portail",
     },
+    // ── Série de semaine au gymnase ── L'entraînement de basket du mardi : le créneau que le
+    // personnel de service couvre (scénario 6) et que la fermeture pour travaux touche (scénario 7).
+    // Il saute la semaine des travaux déjà posés aux Sablons. Placé en fin de jeu, il ne décale
+    // aucun numéro de dossier.
+    {
+      espace: "sablons",
+      org: "ascb",
+      titre: "Entraînement seniors masculins",
+      nature: "Activité sportive",
+      jour: js(2, -75),
+      de: "18:00",
+      a: "20:00",
+      statut: "confirmee",
+      participants: 24,
+      public: false,
+      recurrence: {
+        freq: "weekly",
+        interval: 1,
+        byWeekday: [2],
+        until: ymd(85),
+        horsVacances: true,
+        horsFeries: true,
+        except: [ymd(js(2, 21))],
+      },
+      description: "Créneau annuel du club, hors vacances scolaires et jours fériés.",
+      depuis: 95,
+      horsSuite: true,
+      deSaison: true,
+      messages: [
+        {
+          qui: "usager",
+          texte:
+            "Bonjour, pourrions-nous disposer des tribunes le mardi où nous recevons Bagneux (match amical) ?",
+          lu: true,
+        },
+        {
+          qui: "agent",
+          texte:
+            "Bonjour Nadia, oui : indiquez-nous la date une semaine avant et Karim fera déployer les tribunes.",
+          lu: true,
+        },
+      ],
+    },
   ];
 }
 
@@ -2899,7 +2965,9 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
   const sophie = ctx.agents.get("sophie");
   const karim = ctx.agents.get("karim");
   if (!sophie || !karim) throw new Error("Agents de démonstration absents.");
+  let graineAvant: number | null = null;
   for (const s of reservations()) {
+    if (s.horsSuite && graineAvant === null) graineAvant = graine;
     const espace = ctx.espaces.get(s.espace);
     const org = ctx.orgs.get(s.org);
     if (!espace || !org)
@@ -2942,6 +3010,7 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
       options,
       materiels,
       s.gratuit ?? false,
+      s.deSaison ?? false,
     );
     const b = bornes(creneaux);
     const depuis = s.depuis ?? (s.jour < 0 ? -s.jour + 25 : 21);
@@ -3307,6 +3376,7 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
       compter("messages");
     }
   }
+  if (graineAvant !== null) graine = graineAvant;
   return parStatut;
 }
 
@@ -3331,7 +3401,7 @@ async function cyclerCautions(): Promise<void> {
     if (f.reservationId)
       await prisma.reservation.update({
         where: { id: f.reservationId },
-        data: { cautionStatus: "encaissee", cautionEncaisseeAt: f.paidAt ?? new Date() },
+        data: { cautionStatus: "encaissee", cautionEncaisseeAt: f.paidAt ?? now },
       });
 }
 
@@ -4179,7 +4249,7 @@ async function creerPersonnel(): Promise<void> {
         contratTypeId: contrats.get(p.contrat) ?? null,
         quotite: p.quotite,
         heuresHebdo: p.heures,
-        contratDebut: parseYmdUtc(`${new Date().getUTCFullYear() - 1}-09-01`),
+        contratDebut: parseYmdUtc(`${now.getUTCFullYear() - 1}-09-01`),
         // Ron suit le planning type de son contrat ; les autres gardent leurs horaires propres.
         horairesMode: p.cle === "ron" ? "contrat" : p.horaires ? "perso" : "libre",
         horaires: p.horaires ?? Prisma.DbNull,
@@ -4372,7 +4442,7 @@ async function creerNotificationsEtJournal(
           title: `Convention ${r.numero} signée`,
           body: `par ${r.signerName}`,
           link: `/reservations/${r.id}`,
-          readAt: new Date(),
+          readAt: now,
           createdAt: r.signedAt ?? r.createdAt,
         },
       });

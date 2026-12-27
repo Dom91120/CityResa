@@ -7,7 +7,7 @@ attribué devient un dossier sur toute la saison.
 
 **Durée** — 35 minutes.
 
-**Comptes** — Karim Benali (Service des sports), Redouane El Bennane (ASCB), Jean-Luc Vandamme
+**Comptes** — Karim Benali (Service des sports), Rédouane El Bennane (ASCB), Jean-Luc Vandamme
 (TTMC), Pierre Durand (élu, pour le visa). Le mot de passe commun des comptes de démonstration est
 dans le `README.md`.
 
@@ -45,13 +45,13 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
    ✔ **Résultat attendu** : la campagne est en **Brouillon**, conduite par le **Service des
    sports**.
 
-## B. Redouane regarde ses vœux avant l'ouverture
+## B. Rédouane regarde ses vœux avant l'ouverture
 
-> **Vous êtes** Redouane El Bennane, usager (association sportive ASCB). Fenêtre de navigation
+> **Vous êtes** Rédouane El Bennane, usager (association sportive ASCB). Fenêtre de navigation
 > privée, compte `redouane.el-bennane@exemple.fr`.
 
 7. Dans la fenêtre privée, ouvrez `http://localhost:3000/portail`, cliquez sur **Se connecter** et
-   connectez-vous avec le compte de Redouane.
+   connectez-vous avec le compte de Rédouane.
 
 8. Dans la barre du haut, cliquez sur **Mes vœux**.
 
@@ -68,9 +68,9 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
 
    ✔ **Résultat attendu** : la campagne passe à l'état **Dépôt ouvert**.
 
-## D. Redouane dépose un vœu
+## D. Rédouane dépose un vœu
 
-> **Vous êtes** Redouane El Bennane, usager (ASCB). Fenêtre de navigation privée, compte
+> **Vous êtes** Rédouane El Bennane, usager (ASCB). Fenêtre de navigation privée, compte
 > `redouane.el-bennane@exemple.fr`.
 
 10. Dans la fenêtre privée, cliquez de nouveau sur **Mes vœux**.
@@ -186,13 +186,13 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
     ✔ **Résultat attendu** : dans la console du serveur, un seul courriel par association, avec
     ses attributions (numéro de dossier) et ses refus (motif).
 
-## J. Redouane signe le dossier de la saison
+## J. Rédouane signe le dossier de la saison
 
-> **Vous êtes** Redouane El Bennane, usager (ASCB). Fenêtre de navigation privée, compte
+> **Vous êtes** Rédouane El Bennane, usager (ASCB). Fenêtre de navigation privée, compte
 > `redouane.el-bennane@exemple.fr`.
 
 29. Dans la fenêtre privée, déconnectez Jean-Luc (prénom **Jean-Luc** en haut à droite, puis
-    **Déconnexion**) et connectez-vous avec le compte de Redouane.
+    **Déconnexion**) et connectez-vous avec le compte de Rédouane.
 
 30. Cliquez sur **Mes vœux**.
 
@@ -203,7 +203,7 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
     ✔ **Résultat attendu** : le dossier récurrent est à signer.
 
 32. Cliquez sur **Voir le dossier**. Dans la carte **Signer la convention**, cliquez d'abord sur
-    **Recevoir mon code** (sans numéro de mobile, le code part par courriel). Saisissez ensuite
+    **Recevoir mon code** (les SMS étant désactivés dans la démonstration, le code part par courriel). Saisissez ensuite
     le **Code reçu (6 chiffres)**, que vous lisez dans la console du serveur, puis **Votre nom
     complet**. Cochez **J'ai lu la convention et j'en accepte les termes** et cliquez sur
     **Signer la convention**.
