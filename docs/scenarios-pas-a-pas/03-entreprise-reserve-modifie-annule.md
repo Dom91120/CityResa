@@ -182,8 +182,9 @@ choisissez un jour ouvré, hors jours fériés.
 22. Dans le menu de gauche, cliquez sur **Personnel de service**. Avec les flèches de la
     période, allez à la semaine du séminaire et cherchez son créneau.
 
-    ✔ **Résultat attendu** : le site Maison Blanche est en **affectation automatique** : une
-    personne est déjà affectée au créneau, qui apparaît sur sa ligne avec un signet vert.
+    ✔ **Résultat attendu** : le site Maison Blanche est en **affectation automatique** : le
+    créneau est déjà affecté (à une personne, ou à deux qui se relaient sur la journée) et
+    apparaît sur leur ligne avec un signet vert.
 
 23. Rouvrez le dossier du séminaire et dépliez la section **Historique**.
 

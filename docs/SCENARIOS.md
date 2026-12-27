@@ -278,7 +278,7 @@ d'horaire, puis annule tard.
 | 7 | Sophie | Enregistrez le paiement de l'acompte (Virement). | Dossier **Confirmée**. |
 | 8 | Sophie | Sur le dossier, crayon du créneau (ch. 2.13) : décalez à 10 h – 19 h, **Prévenir l'usager par courriel**, **Déplacer**. | Les montants sont recalculés ; la convention étant signée, un **avenant** numéroté est édité. |
 | 9 | Julien | Ouvrez le dossier : signez l'avenant comme la convention. | L'avenant est signé ; il est listé dans Convention & signature côté Sophie. |
-| 10 | Sophie | **Personnel de service** (ch. 11) : cherchez le créneau du séminaire. | Le site Maison Blanche est en **affectation automatique** : une personne est déjà affectée au créneau (signet vert), et l'historique du dossier le dit. |
+| 10 | Sophie | **Personnel de service** (ch. 11) : cherchez le créneau du séminaire. | Le site Maison Blanche est en **affectation automatique** : le créneau est déjà affecté (signet vert), à une personne ou à deux qui se relaient sur la journée, et l'historique du dossier le dit. |
 | 11 | Julien | **Annuler ma réservation**. | La fenêtre annonce les frais prévus : 20 % (on est à moins de 30 jours). Confirmez. |
 | 12 | Sophie | Rouvrez le dossier, puis **Paiements**. | Statut **Annulée** ; une facture **Frais d'annulation** est émise (une facture encore due aurait été annulée par un avoir). L'acompte déjà réglé n'est **pas** déduit : c'est à l'agent d'annuler sa facture par un avoir (scénario 11). |
 | 13 | Sophie | **Planning** : le créneau. | Il est libéré. |
@@ -314,7 +314,7 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | 5 | Sophie | **Approuver**. | Statut **À signer**, convention à signer. |
 | 6 | Sandra | Signez la convention. | Le dossier passe **directement Confirmée** : pas d'acompte attendu, donc pas d'étape « Paiement attendu ». Aucune facture, aucune caution. |
 | 7 | Sophie | Section **Factures & caution** du dossier. | Section vide : ni acompte ni solde (mise à disposition gratuite), ni caution (secteur Salles). |
-| 8 | Sophie | **Valorisation** (ch. 7.5), exercice en cours, ligne Around dance, dépliez « N dossiers ». | Le dossier compte dans les heures mises à disposition et dans l'**avantage en nature** (valeur de référence moins redevance nulle). |
+| 8 | Sophie | **Valorisation** (ch. 7.5), exercice de l'année du gala (2027 s'il tombe en janvier), ligne Around dance, dépliez « N dossiers ». | Le dossier compte dans les heures mises à disposition et dans l'**avantage en nature** (valeur de référence moins redevance nulle). |
 
 ### B. La gratuité accordée à la main
 
@@ -615,7 +615,7 @@ plus, ce qui fait découvrir l'administration des comptes.
 | 4 | Sophie | Annulez de même une facture « À payer » sans règlement ; puis ouvrez le menu d'une caution « À payer ». | L'avoir naît **Sans remboursement** : rien à rendre. Pour la caution, le menu propose **Annuler la caution**, sans avoir. Un avoir libre (ch. 6.4) reste possible hors de toute facture. |
 | 5 | Sophie | Créez une **facture libre** pour la chaise manquante du scénario 2. | Facture hors dossier, envoyée par courriel (console). |
 | 6 | Sophie | Menu « … » d'une facture : **Renvoyer à l'usager**. | Courriel avec le PDF dans la console. |
-| 7 | Sophie | Lancez les relances : `pnpm tsx scripts/executer-tache.ts relances_paiement` (ou, pour l'administrateur, Administration › Tâches planifiées). | Les factures échues sont relancées (ch. 6.5). |
+| 7 | Sophie | Lancez les relances : `pnpm tsx scripts/executer-tache.ts relances_paiement` (ou, pour l'administrateur, Administration › Tâches planifiées). | Les factures échues sont relancées (ch. 6.5) ; sur un jeu tout juste rechargé, aucune n'est échue : « 0 relance(s) de paiement ». |
 | 8 | Sophie | **Exporter** (ch. 6.6). | Le journal pour la comptabilité. |
 | 9 | Hélène | Parcourez l'application. | Écriture et suppression sur Paiements, lecture partout ailleurs. |
 
@@ -633,7 +633,7 @@ plus, ce qui fait découvrir l'administration des comptes.
 | 3 | Sophie | Icône d'attestation d'une ligne. | L'attestation annuelle en aperçu PDF. |
 | 4 | Sophie | **Figer l'exercice et déposer les attestations**. | Montants arrêtés ; une attestation déposée sur la fiche de chaque organisation. |
 | 5 | Sandra | Portail › **Mon organisation**. | L'attestation de valorisation est dans ses documents. |
-| 6 | Sophie | Créez une réservation gratuite de plus pour Around dance, revenez à la Valorisation. | Pastille **écart** sur la ligne ; le bouton devient **Refiger et rééditer les attestations**. |
+| 6 | Sophie | Créez une réservation gratuite de plus pour Around dance, datée de l'exercice (en passant outre le délai si elle est proche), revenez à la Valorisation. | Pastille **écart** sur la ligne, avec le montant figé ; le bouton, devenu **Refiger et rééditer les attestations** depuis le gel, remet les montants à jour. |
 | 7 | Sophie | **Annexe (CSV)**. | L'annexe du compte administratif. |
 | 8 | Sophie | **Statistiques** : période « cette année », export Excel. | Occupation par espace, recettes, valeur des mises à disposition. |
 
