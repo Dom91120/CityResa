@@ -2,6 +2,7 @@ import { usagerDevis } from "@/lib/acompte";
 import {
   decrireRecurrence,
   developperRecurrence,
+  occupationDossier,
   reglesAuCreneau,
   verifierRegles,
 } from "@/lib/creneaux";
@@ -47,7 +48,9 @@ export async function POST(req: Request) {
       }))
         erreurs.add(e);
     const excl = Number(form.get("reservation_id")) || null;
-    const conflits = (await verifierDisponibilite(espace, creneaux, excl))
+    const conflits = (
+      await verifierDisponibilite(espace, occupationDossier(creneaux, Boolean(d.continu)), excl)
+    )
       .slice(0, 5)
       .map((c) => `${plage(c.demande.startAt, c.demande.endAt)} (${c.existant.libelle})`);
     const org = d.organisationId

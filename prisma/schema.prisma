@@ -727,6 +727,9 @@ model Reservation {
   participants  Int?
   /// Événement ouvert au public (affichable à l'agenda de la ville).
   isPublicEvent Boolean      @default(false) @map("is_public_event")
+  /// Occupation continue : l'espace et le matériel restent réservés entre deux créneaux du dossier
+  /// (exposition de plusieurs jours) ; les créneaux en sont les tranches d'ouverture.
+  continu       Boolean      @default(false)
 
   /// brouillon | a_traiter | en_traitement | acceptee | signee | confirmee | terminee |
   /// refusee | annulee | archivee

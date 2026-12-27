@@ -28,6 +28,7 @@ import {
   conflitsCapacite,
   developperRecurrence,
   type Intervalle,
+  occupationDossier,
   type Recurrence,
   reglesAuCreneau,
   utiliseCalendrier,
@@ -127,19 +128,46 @@ export async function occupants(
   excludeReservationId: number | null = null,
 ): Promise<Occupant[]> {
   const ids = await familleEspace(espaceId);
-  const [creneaux, blocages] = await Promise.all([
+  const vivant = {
+    status: { in: STATUTS_OCCUPANTS },
+    ...(excludeReservationId ? { id: { not: excludeReservationId } } : {}),
+  };
+  const [creneaux, continus, blocages] = await Promise.all([
     prisma.creneau.findMany({
       where: {
         espaceId: { in: ids },
         status: "prevu",
         startAt: { lt: a },
         endAt: { gt: de },
-        reservation: {
-          status: { in: STATUTS_OCCUPANTS },
-          ...(excludeReservationId ? { id: { not: excludeReservationId } } : {}),
-        },
+        reservation: { ...vivant, continu: false },
       },
       include: { reservation: { select: { numero: true, title: true, status: true } } },
+    }),
+    // Un dossier en occupation continue tient l'espace d'un bout à l'autre, entre ses créneaux
+    // aussi : c'est son intervalle entier qui occupe (`occupationDossier`).
+    prisma.reservation.findMany({
+      where: {
+        ...vivant,
+        continu: true,
+        espaceId: { in: ids },
+        startAt: { lt: a },
+        endAt: { gt: de },
+        creneaux: { some: { status: "prevu" } },
+      },
+      select: {
+        id: true,
+        espaceId: true,
+        numero: true,
+        title: true,
+        startAt: true,
+        endAt: true,
+        creneaux: {
+          where: { status: "prevu" },
+          select: { id: true },
+          orderBy: { startAt: "asc" },
+          take: 1,
+        },
+      },
     }),
     prisma.indisponibilite.findMany({
       where: { espaceId: { in: ids }, startAt: { lt: a }, endAt: { gt: de } },
@@ -153,6 +181,15 @@ export async function occupants(
       startAt: c.startAt,
       endAt: c.endAt,
       libelle: `${c.reservation.numero} · ${c.reservation.title}`,
+      genre: "reservation" as const,
+    })),
+    ...continus.map((r) => ({
+      id: r.creneaux[0]?.id ?? 0,
+      reservationId: r.id,
+      espaceId: r.espaceId,
+      startAt: r.startAt,
+      endAt: r.endAt,
+      libelle: `${r.numero} · ${r.title} (occupation continue)`,
       genre: "reservation" as const,
     })),
     ...blocages.map((b) => ({
@@ -217,6 +254,11 @@ export type DemandeEntree = {
   isPublicEvent: boolean;
   premier: Intervalle;
   recurrence: Recurrence | null;
+  /**
+   * Occupation continue : l'espace et le matériel restent réservés entre les créneaux, qui ne sont
+   * plus que les tranches d'ouverture. Sans effet sur un dossier d'un seul créneau.
+   */
+  continu?: boolean;
   options: { optionId: number; quantite: number }[];
   materiels: { materielId: number; quantite: number }[];
   organisationId: number | null;
@@ -379,6 +421,7 @@ export async function stockDisponibleSur(
         select: {
           startAt: true,
           endAt: true,
+          continu: true,
           creneaux: { select: { startAt: true, endAt: true, status: true } },
         },
       },
@@ -426,7 +469,9 @@ export async function creerReservation(
     if (erreurs.length)
       throw new UserFacingError(`${dateMoyenne(c.startAt)} : ${erreurs.join(" ")}`);
   }
-  const conflitsTrouves = await verifierDisponibilite(espace, creneaux);
+  // En occupation continue, c'est tout l'intervalle qui doit être libre, pas seulement les créneaux.
+  const continu = Boolean(e.continu) && creneaux.length > 1;
+  const conflitsTrouves = await verifierDisponibilite(espace, occupationDossier(creneaux, continu));
   if (conflitsTrouves.length) {
     const c = conflitsTrouves[0];
     throw new UserFacingError(
@@ -439,7 +484,7 @@ export async function creerReservation(
     espace,
   );
   for (const m of e.materiels) {
-    const dispo = await stockDisponibleSur(m.materielId, creneaux);
+    const dispo = await stockDisponibleSur(m.materielId, occupationDossier(creneaux, continu));
     if (m.quantite > dispo) {
       const mat = await prisma.materiel.findUnique({ where: { id: m.materielId } });
       throw new UserFacingError(
@@ -565,6 +610,7 @@ export async function creerReservation(
       description: e.description,
       participants: e.participants,
       isPublicEvent: e.isPublicEvent,
+      continu,
       status: statut,
       startAt: b.startAt,
       endAt: b.endAt,
@@ -950,7 +996,10 @@ export async function changerStatut(
   ) {
     const c = await verifierDisponibilite(
       r.espace,
-      r.creneaux.filter((x) => x.status === "prevu"),
+      occupationDossier(
+        r.creneaux.filter((x) => x.status === "prevu"),
+        r.continu,
+      ),
       r.id,
     );
     if (c.length)

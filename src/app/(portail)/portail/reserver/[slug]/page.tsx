@@ -441,6 +441,7 @@ export default async function ReserverPage({
                     <CochesCalendrier
                       horsVacances={v("hors_vacances") === "on"}
                       horsFeries={v("hors_feries") === "on"}
+                      continu={v("continu") === "on"}
                       saison={saison}
                     />
                   </div>

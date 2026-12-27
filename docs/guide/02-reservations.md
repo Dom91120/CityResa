@@ -367,7 +367,8 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 - **Jusqu'au** : date de fin, pré-remplie avec la fin de la saison active ;
 - **Jours** : les jours de la semaine pour une récurrence hebdomadaire ;
 - **Hors vacances scolaires** et **Hors jours fériés** : les séances qui tombent pendant les vacances (zone C) ou un jour férié ne sont pas créées ;
-- **Autres dates exclues** : des dates à retirer à la main.
+- **Autres dates exclues** : des dates à retirer à la main ;
+- **Occupation continue** : pour une exposition ou un salon dont l'installation reste en place. L'espace et le matériel restent réservés du premier début à la dernière fin, entre les séances aussi, nuits comprises ; les séances deviennent les heures d'ouverture.
 
 **Les alternatives en cas de conflit** — Si le créneau demandé est déjà occupé, la page se réaffiche avec un encadré **Créneaux équivalents libres** : jusqu'à trois propositions (même espace à une autre heure le même jour, même espace aux mêmes heures un autre jour, ou autre espace de même nature et de capacité suffisante). Cliquez sur l'une d'elles pour reprendre la saisie pré-remplie.
 
@@ -376,6 +377,7 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 - **Passer outre le délai et l'horizon** : un agent peut réserver moins de jours à l'avance que le délai minimal de l'espace, ou plus loin que son horizon. Les horaires d'ouverture, la durée et la disponibilité restent vérifiés.
 - Une récurrence compte au plus 200 séances ; chaque séance devient un créneau distinct, que l'on peut modifier ou annuler seul.
 - Les heures se saisissent en heure de Paris : « tous les mercredis 18 h-20 h » reste à 18 h après le changement d'heure.
+- Sans **Occupation continue**, l'espace et le matériel sont libres entre deux séances : un autre dossier peut les prendre. Avec elle, personne d'autre ne peut réserver l'espace pendant toute la période, et la demande n'est acceptée que si l'espace et le matériel sont libres d'un bout à l'autre. Le tarif, les horaires d'ouverture et le personnel de service restent comptés sur les séances.
 - Les temps de montage et de démontage de l'espace sont ajoutés autour du créneau pour vérifier les conflits.
 - Réserver une salle bloque aussi ses sous-espaces et la salle qui la contient.
 - Une réservation pour la Ville se saisit au nom du service organisateur.
@@ -397,6 +399,7 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 - Pour chaque créneau prévu, de petits boutons : le crayon (**Modifier ce créneau**), le bâtiment public (**Réquisitionner ce créneau pour la Ville**, sur les séances à venir d'un dossier accepté, signé ou confirmé) et la croix (**Annuler ce créneau**).
 - Si le module **Personnel de service** est actif, une colonne de plus montre qui est de service sur chaque séance à venir (nom de la personne, ou pastille **À couvrir** / **Partiel**), avec le bouton en forme de silhouette suivie d'un « + » (**Personne de service**) pour épingler quelqu'un sur ce créneau précis (chapitre 11).
 - Les boutons **Présences** (constat des séances passées) et **Ajouter un créneau**.
+- Le bouton **Occupation continue**, sur un dossier de plusieurs créneaux : il fait tenir l'espace et le matériel entre les créneaux (exposition de plusieurs jours), après avoir vérifié que tout l'intervalle est libre. Le dossier affiche alors la ligne **Occupation** dans **Événement**, le planning le signale au survol, et le bouton devient **Libérer entre les créneaux**. Le personnel de service reste demandé créneau par créneau.
 - Dans **Montants**, une ligne par créneau quand une redevance est due. Ici le tarif du profil « Association de la commune » est nul : la section indique « Aucune redevance » et le total affiche « Gratuit ».
 
 **Comment faire**

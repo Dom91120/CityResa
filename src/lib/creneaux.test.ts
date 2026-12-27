@@ -16,6 +16,7 @@ import {
   lireHoraires,
   lireRecurrence,
   MAX_OCCURRENCES,
+  occupationDossier,
   reglesAuCreneau,
   utiliseCalendrier,
   verifierRegles,
@@ -599,5 +600,34 @@ describe("conflitsCapacite (espace partageable)", () => {
       2,
     );
     expect(c).toHaveLength(1);
+  });
+});
+
+describe("occupationDossier", () => {
+  const h = (j: number, heure: number) => new Date(Date.UTC(2027, 1, j, heure));
+  const jours = [
+    { startAt: h(2, 10), endAt: h(2, 19) },
+    { startAt: h(3, 10), endAt: h(3, 19) },
+    { startAt: h(4, 10), endAt: h(4, 19) },
+  ];
+
+  it("laisse l'espace libre entre les créneaux d'un dossier ordinaire", () => {
+    expect(occupationDossier(jours, false)).toBe(jours);
+    expect(
+      conflits([{ startAt: h(2, 20), endAt: h(2, 23) }], occupationDossier(jours, false)),
+    ).toEqual([]);
+  });
+
+  it("tient l'espace du premier début à la dernière fin en occupation continue", () => {
+    const occupe = occupationDossier(jours, true);
+    expect(occupe).toEqual([{ startAt: h(2, 10), endAt: h(4, 19) }]);
+    // Une soirée entre deux jours d'exposition : refusée.
+    expect(conflits([{ startAt: h(2, 20), endAt: h(2, 23) }], occupe)).toHaveLength(1);
+    // Après le démontage : libre.
+    expect(conflits([{ startAt: h(4, 19), endAt: h(4, 22) }], occupe)).toEqual([]);
+  });
+
+  it("n'a rien à relier sur un seul créneau", () => {
+    expect(occupationDossier([jours[0]], true)).toEqual([jours[0]]);
   });
 });

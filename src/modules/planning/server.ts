@@ -299,6 +299,11 @@ export type EvtResa = {
   /** Type de l'organisation demandeuse ; null = particulier sans organisation. */
   typeUsager: string | null;
   serviceId: number | null;
+  /**
+   * Dossier en occupation continue : l'espace reste tenu entre ses créneaux, sur cette période
+   * (premier début, dernière fin). null : dossier ordinaire.
+   */
+  continu: { startAt: Date; endAt: Date } | null;
   espaceId: number;
   startAt: Date;
   endAt: Date;
@@ -380,6 +385,9 @@ export async function occupationsPlanning(
             numero: true,
             title: true,
             status: true,
+            continu: true,
+            startAt: true,
+            endAt: true,
             montantTtc: true,
             acompte: true,
             caution: true,
@@ -415,6 +423,9 @@ export async function occupationsPlanning(
           : ""),
       typeUsager: c.reservation.organisation?.type ?? null,
       serviceId: c.reservation.serviceId,
+      continu: c.reservation.continu
+        ? { startAt: c.reservation.startAt, endAt: c.reservation.endAt }
+        : null,
       espaceId: c.espaceId,
       startAt: c.startAt,
       endAt: c.endAt,

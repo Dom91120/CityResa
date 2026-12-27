@@ -9,7 +9,15 @@ import { lienApercu } from "@/lib/apercu-pdf";
 import { decrireCaution } from "@/lib/caution";
 import { DOCUMENTS_OFFICIELS, FACTURE_TYPES, RESERVATION_SOURCES } from "@/lib/constantes";
 import { decrireRecurrence, lireRecurrence } from "@/lib/creneaux";
-import { dateCourte, dateHeure, espaceEtSite, montant, plage, pluriel } from "@/lib/libelles";
+import {
+  dateCourte,
+  dateHeure,
+  espaceEtSite,
+  montant,
+  periode,
+  plage,
+  pluriel,
+} from "@/lib/libelles";
 import { decrireOption, estOption } from "@/lib/options";
 import { hm, parisParts } from "@/lib/paris-time";
 import { payableEnLigne } from "@/lib/payfip";
@@ -208,6 +216,13 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
             <Lu label="Précisions" valeur={r.description} pleine pre />
             {recurrence ? (
               <Lu label="Récurrence" valeur={decrireRecurrence(recurrence)} pleine />
+            ) : null}
+            {r.continu ? (
+              <Lu
+                label="Occupation"
+                valeur={`Continue : l'espace vous reste réservé ${periode(r.startAt, r.endAt)}, entre les créneaux aussi.`}
+                pleine
+              />
             ) : null}
             {estOption(r) ? (
               <Lu

@@ -25,7 +25,13 @@ import { saisonDe } from "@/lib/calendrier";
 import { datesParDefaut, labelCampagne } from "@/lib/campagne-subvention";
 import type { ReservationStatus } from "@/lib/constantes";
 import { COULEURS_ESPACE, FACTURE_TYPES, RESERVATION_STATUS, ROLE_SEEDS } from "@/lib/constantes";
-import { bornes, developperRecurrence, type Intervalle, type Recurrence } from "@/lib/creneaux";
+import {
+  bornes,
+  developperRecurrence,
+  type Intervalle,
+  occupationDossier,
+  type Recurrence,
+} from "@/lib/creneaux";
 import { parseYmdUtc } from "@/lib/date-utc";
 import { type DossierSubvention, dossierVide } from "@/lib/dossier-subvention";
 import { montant, plage } from "@/lib/libelles";
@@ -1573,6 +1579,8 @@ type ResaSpec = {
   a: string;
   statut: ReservationStatus;
   recurrence?: Recurrence;
+  /** Occupation continue : la salle et le matériel restent réservés entre les créneaux. */
+  continu?: boolean;
   options?: [string, number][];
   materiels?: [string, number][];
   participants?: number;
@@ -1770,6 +1778,8 @@ function reservations(): ResaSpec[] {
       depuis: 4,
       source: "portail",
       recurrence: { freq: "daily", interval: 1, count: 5 },
+      // Cinq jours d'un seul tenant : les tatamis et les grilles restent en place la nuit.
+      continu: true,
       materiels: [["grilles", 20]],
       messages: [
         {
@@ -2939,7 +2949,10 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
       s.recurrence ?? null,
       await joursExclus(premier, s.recurrence ?? null),
     );
-    const conflitsTrouves = await verifierDisponibilite(espace, creneaux);
+    const conflitsTrouves = await verifierDisponibilite(
+      espace,
+      occupationDossier(creneaux, s.continu ?? false),
+    );
     if (conflitsTrouves.length) {
       const c = conflitsTrouves[0];
       console.log(
@@ -3109,6 +3122,7 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
         description: s.description ?? null,
         participants: s.participants ?? null,
         isPublicEvent: s.public ?? false,
+        continu: (s.continu ?? false) && creneaux.length > 1,
         status: s.statut,
         startAt: b.startAt,
         endAt: b.endAt,

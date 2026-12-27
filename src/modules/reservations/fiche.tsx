@@ -50,6 +50,7 @@ import {
   isoParis,
   montant,
   montantOuGratuit,
+  periode,
   plage,
   plageHoraire,
 } from "@/lib/libelles";
@@ -658,6 +659,7 @@ export function PanneauApprobation({
         {rec ? (
           <>
             <input type="hidden" name="recurrence" value="on" />
+            {r.continu ? <input type="hidden" name="continu" value="on" /> : null}
             <input type="hidden" name="freq" value={rec.freq} />
             <input type="hidden" name="interval" value={rec.interval ?? 1} />
             {rec.until ? <input type="hidden" name="until" value={rec.until} /> : null}
@@ -1153,6 +1155,12 @@ export function SectionEvenement({
         <Lu label="Participants" valeur={r.participants ? String(r.participants) : null} />
         <Lu label="Public" valeur={<OuiNon v={r.isPublicEvent} />} />
         <Lu label="Récurrence" valeur={decrireRecurrence(rec)} />
+        {r.continu ? (
+          <Lu
+            label="Occupation"
+            valeur={`Continue : l'espace et le matériel restent réservés ${periode(r.startAt, r.endAt)}, entre les créneaux aussi.`}
+          />
+        ) : null}
         {estOption(r) || (peutDecider && vivant && STATUTS_OPTION.includes(r.status as never)) ? (
           <Lu
             label="Option"
@@ -1226,6 +1234,22 @@ export function SectionEvenement({
             >
               <Icone nom="calendar-check" taille={14} /> Présences
             </a>
+          ) : null}
+          {peutDecider && vivant && (r.continu || prevus.length > 1) ? (
+            <BoutonPost
+              action={`/reservations/${r.id}/occupation`}
+              libelle={r.continu ? "Libérer entre les créneaux" : "Occupation continue"}
+              icone={r.continu ? "unlock" : "lock"}
+              csrf={csrf}
+              champs={{ continu: r.continu ? "0" : "1" }}
+              confirm={
+                r.continu
+                  ? undefined
+                  : `Réserver l'espace et le matériel sans interruption ${periode(r.startAt, r.endAt)}, entre les créneaux aussi ?`
+              }
+              classe="btn-ghost"
+              sm
+            />
           ) : null}
           {peutDecider && vivant ? (
             <BoutonOuvrir

@@ -331,6 +331,7 @@ Le formulaire compte trois parties.
 **Règles à connaître**
 
 - À chaque demande, le stock réellement disponible est calculé sur les créneaux du dossier : stock total, moins les unités hors service, moins les quantités déjà retenues par les autres dossiers en cours à ces moments-là (pour une série, le créneau le plus chargé compte). Une demande qui dépasse le disponible est refusée.
+- Un dossier en **occupation continue** (chapitre 2.11) garde son matériel du premier début à la dernière fin, entre ses créneaux aussi : les grilles d'une exposition de cinq jours ne sont pas prêtées ailleurs la nuit.
 - Un matériel inactif n'est plus proposé dans les demandes.
 - Un matériel rattaché à un site n'est proposé, au guichet comme sur le portail, que pour les espaces de ce site ; rattaché à un espace, que pour cet espace. Le stock commun est proposé partout. Si un espace est choisi, son site est repris automatiquement.
 - Changer le rattachement d'un matériel ne touche pas aux dossiers qui le retiennent déjà : ils le conservent.

@@ -3,6 +3,7 @@
  * le même vocabulaire de champs partout.
  *
  *   espace_id · date (YYYY-MM-DD) · heure_debut / heure_fin (HH:MM)
+ *   continu=on (occupation continue entre les créneaux d'une récurrence)
  *   recurrence=on · freq (daily|weekly|monthly) · interval · until (YYYY-MM-DD) · weekday (1-7, multiple)
  *   · except (YYYY-MM-DD, multiple) · hors_vacances · hors_feries
  *   title · nature_id · description · participants · is_public_event
@@ -104,6 +105,7 @@ export function lireDemande(form: FormData, ctx: LectureDemande): DemandeEntree 
     isPublicEvent: coche(form, "is_public_event"),
     premier,
     recurrence,
+    continu: recurrence !== null && coche(form, "continu"),
     options: lireChoix(form, "option").map((o) => ({ optionId: o.id, quantite: o.quantite })),
     materiels: lireChoix(form, "materiel").map((m) => ({ materielId: m.id, quantite: m.quantite })),
     organisationId: ctx.agent

@@ -5,7 +5,13 @@
  */
 import { after } from "next/server";
 import { type ReservationStatus, STATUTS_OCCUPANTS } from "@/lib/constantes";
-import { type Intervalle, lireRecurrence, reglesAuCreneau, verifierRegles } from "@/lib/creneaux";
+import {
+  type Intervalle,
+  lireRecurrence,
+  occupationDossier,
+  reglesAuCreneau,
+  verifierRegles,
+} from "@/lib/creneaux";
 import { dateMoyenne, montant, plage } from "@/lib/libelles";
 import {
   chevauchementInterne,
@@ -86,9 +92,12 @@ export async function deplacerSerie(opts: {
     throw new UserFacingError(
       `Deux créneaux du dossier se chevaucheraient : ${plage(interne.a.startAt, interne.a.endAt)} et ${plage(interne.b.startAt, interne.b.endAt)}.`,
     );
+  // En occupation continue, déplacer un créneau peut étendre l'intervalle tenu par le dossier.
   const conflits = await verifierDisponibilite(
     r.espace,
-    deps.map((x) => x.apres),
+    r.continu
+      ? occupationDossier([...fixes, ...deps.map((x) => x.apres)], true)
+      : deps.map((x) => x.apres),
     r.id,
   );
   if (conflits.length) {

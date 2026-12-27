@@ -192,7 +192,9 @@ agents, réinitialisation par courriel.
 
 Formulaire en plusieurs étapes : espace, date et horaires (par pas de l'espace), **récurrence**
 (quotidienne, hebdomadaire sur plusieurs jours, une semaine sur deux, mensuelle, avec date de
-fin ou nombre d'occurrences et dates exclues), objet, nature de l'événement, participants,
+fin ou nombre d'occurrences et dates exclues), **occupation continue** (exposition, salon :
+l'espace et le matériel restent réservés entre les créneaux, qui sont les tranches d'ouverture ;
+tarif, horaires et personnel de service restent comptés sur les créneaux), objet, nature de l'événement, participants,
 événement public ou non, options, matériel (stock vérifié), pièces jointes. Un **devis en
 direct** affiche le détail (créneaux, options, matériel, TVA, acompte, caution). Les règles de
 l'espace (horaires, durée, délai, horizon, conflits) sont vérifiées avant dépôt. Accusé de
@@ -379,7 +381,8 @@ disposition gracieuses accordées aux associations, top organisations ; export *
   site, ou pour le seul espace. Distinct des équipements d'un espace, descriptifs et non
   réservables.
 - Stock disponible calculé sur les créneaux du dossier (dossiers vivants) ; refus si insuffisant.
-  Un dossier retient son matériel pendant ses créneaux prévus, pas entre deux séances d'une série.
+  Un dossier retient son matériel pendant ses créneaux prévus, pas entre deux séances d'une série,
+  sauf en occupation continue, où il le garde d'un bout à l'autre.
   La liste et la fiche affichent le **pic de mobilisation** à venir (seuls les dossiers qui se
   recouvrent s'additionnent).
 - **Planning du matériel** : articles regroupés par catégorie, une colonne par jour (7, 15 ou

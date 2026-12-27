@@ -255,3 +255,21 @@ describe("retenuSurCreneaux", () => {
     ).toBe(3);
   });
 });
+
+describe("retenuesDossier en occupation continue", () => {
+  const h = (j: number, heure: number) => new Date(Date.UTC(2027, 1, j, heure));
+
+  it("retient le matériel d'un bout à l'autre du dossier, nuits comprises", () => {
+    const r = retenuesDossier(
+      [
+        { startAt: h(2, 10), endAt: h(2, 19), status: "prevu" },
+        { startAt: h(3, 10), endAt: h(3, 19), status: "prevu" },
+      ],
+      20,
+      { startAt: h(2, 10), endAt: h(3, 19), continu: true },
+    );
+    expect(r).toEqual([{ debut: h(2, 10), fin: h(3, 19), quantite: 20 }]);
+    // La nuit entre les deux jours : toujours retenu.
+    expect(chargeSurFenetre(r, h(2, 22), h(3, 6))).toBe(20);
+  });
+});

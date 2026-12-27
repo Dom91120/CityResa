@@ -135,10 +135,12 @@ export function ChoixMateriel({
 export function CochesCalendrier({
   horsVacances = false,
   horsFeries = false,
+  continu = false,
   saison,
 }: {
   horsVacances?: boolean;
   horsFeries?: boolean;
+  continu?: boolean;
   /** La saison active, pour l'aide (« vacances de la zone C de la saison 2026-2027 »). */
   saison?: { label: string } | null;
 }) {
@@ -158,6 +160,25 @@ export function CochesCalendrier({
       <div className="form-text">
         Les séances qui tombent pendant les vacances
         {saison ? ` (zone C, saison ${saison.label})` : ""} ou un jour férié ne sont pas créées.
+      </div>
+      <div className="form-check form-switch mt-3">
+        <input
+          className="form-check-input"
+          type="checkbox"
+          role="switch"
+          name="continu"
+          id="f-continu"
+          value="on"
+          defaultChecked={continu}
+        />
+        <label className="form-check-label" htmlFor="f-continu">
+          Occupation continue (exposition, salon : l'installation reste en place)
+        </label>
+        <div className="form-text">
+          L'espace et le matériel restent réservés entre les séances, nuits comprises ; les séances
+          sont alors les heures d'ouverture. Sans cette option, l'espace est libre entre deux
+          séances.
+        </div>
       </div>
     </div>
   );

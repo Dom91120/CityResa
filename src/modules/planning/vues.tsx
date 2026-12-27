@@ -121,6 +121,12 @@ export function Evt({
           <StatutResa status={e.status} dossier={e} />
           {caution ? <span className="chip chip-amber ms-1">Caution à encaisser</span> : null}
         </span>
+        {e.continu ? (
+          <span className="evt-bulle-ligne">
+            Occupation continue : l'espace reste réservé{" "}
+            {libellePeriode(e.continu.startAt, e.continu.endAt)}
+          </span>
+        ) : null}
       </span>
       <span className="evt-titre">{e.titre}</span>
       <span className="evt-heure">

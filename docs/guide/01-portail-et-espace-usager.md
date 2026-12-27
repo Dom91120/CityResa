@@ -196,7 +196,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 
 **Comment faire**
 1. Choisissez la date et les heures. Une fin à 00:00, ou avant le début, signifie le lendemain.
-2. Pour une activité régulière, activez **Répéter ce créneau** : choisissez la fréquence (chaque jour, chaque semaine, chaque mois), l'intervalle (2 = une fois sur deux), la date de fin, les jours de la semaine, et si besoin « hors vacances scolaires », « hors jours fériés » ou des dates à exclure.
+2. Pour une activité régulière, activez **Répéter ce créneau** : choisissez la fréquence (chaque jour, chaque semaine, chaque mois), l'intervalle (2 = une fois sur deux), la date de fin, les jours de la semaine, et si besoin « hors vacances scolaires », « hors jours fériés » ou des dates à exclure. Pour une exposition ou un salon qui reste installé plusieurs jours, répétez le créneau **chaque jour** et activez **Occupation continue** : la salle et le matériel vous restent réservés entre les séances, nuits comprises, et les séances sont vos heures d'ouverture.
 3. Renseignez l'objet et le nombre de participants (obligatoires), puis les précisions.
 4. Cochez les options et saisissez les quantités de matériel souhaitées. Le devis se met à jour à droite, avec la quantité devant tout ce qui se compte à l'unité (« 6 × Chaises pliantes », « 1 × Vidéoprojecteur ») ; sous le total, il rappelle l'acompte demandé à la signature et la caution.
 5. Cochez **J'ai lu et j'accepte le règlement et les conditions de réservation**, puis cliquez sur **Envoyer ma demande**. Un accusé de réception vous est envoyé par courriel.

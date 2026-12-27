@@ -386,6 +386,19 @@ export function conflitsCapacite<T extends Intervalle>(
   return out;
 }
 
+/**
+ * Ce qu'un dossier occupe vraiment. D'ordinaire, ses créneaux : entre deux séances l'espace est
+ * libre. En occupation continue (une exposition installée cinq jours), tout l'intervalle du premier
+ * début à la dernière fin, nuits comprises : les créneaux n'en sont plus que les tranches
+ * d'ouverture. Un dossier d'un seul créneau n'a rien à relier.
+ */
+export function occupationDossier<T extends Intervalle>(
+  creneaux: T[],
+  continu: boolean,
+): Intervalle[] {
+  return continu && creneaux.length > 1 ? [bornes(creneaux)] : creneaux;
+}
+
 /** Bornes (premier début, dernière fin) d'un ensemble de créneaux. */
 export function bornes(creneaux: Intervalle[]): Intervalle {
   const startAt = new Date(Math.min(...creneaux.map((c) => c.startAt.getTime())));

@@ -6,7 +6,7 @@
  */
 import { STATUTS_DU_MOMENT } from "@/lib/circuits";
 import { FACTURE_TYPES, RESERVATION_STATUS, type ReservationStatus } from "@/lib/constantes";
-import { reglesAuCreneau, verifierRegles } from "@/lib/creneaux";
+import { occupationDossier, reglesAuCreneau, verifierRegles } from "@/lib/creneaux";
 import { ecartFacturation, montantsFiges, paieDAvance, piecesDeDepart } from "@/lib/facturation";
 import { champ, champOuNull, coche, idOuNull, parseFloat_, parseInt_ } from "@/lib/forms-util";
 import { dateHeure, montant, plage } from "@/lib/libelles";
@@ -155,7 +155,10 @@ async function appliquerChoix(
     if (!mat) continue;
     const dispo = await stockDisponibleSur(
       m.id,
-      r.creneaux.filter((c) => c.status !== "annule"),
+      occupationDossier(
+        r.creneaux.filter((c) => c.status !== "annule"),
+        r.continu,
+      ),
       r.id,
     );
     if (m.quantite > dispo)
@@ -349,7 +352,14 @@ async function ajouterCreneau({ user, r, fiche }: Contexte, form: FormData): Pro
   const regles = reglesAuCreneau(r.espace, await horairesSaisonDe(r.espaceId), i);
   const erreurs = verifierRegles(regles, i, new Date(), { ignorerDelai: true });
   if (erreurs.length) throw new UserFacingError(erreurs.join(" "));
-  const conflits = await verifierDisponibilite(r.espace, [i], r.id);
+  // Un dossier en occupation continue s'étend jusqu'au nouveau créneau : tout l'intervalle se vérifie.
+  const conflits = await verifierDisponibilite(
+    r.espace,
+    r.continu
+      ? occupationDossier([...r.creneaux.filter((c) => c.status !== "annule"), i], true)
+      : [i],
+    r.id,
+  );
   if (conflits.length)
     throw new UserFacingError(
       `Créneau indisponible : ${plage(i.startAt, i.endAt)} chevauche « ${conflits[0].existant.libelle} ».`,
@@ -361,6 +371,51 @@ async function ajouterCreneau({ user, r, fiche }: Contexte, form: FormData): Pro
   await recalculerMontants(r.id);
   await historiser(r.id, "Créneau ajouté", plage(i.startAt, i.endAt), user.name);
   return redirigerAvecMessage(fiche, `Créneau ajouté : ${plage(i.startAt, i.endAt)}.`, "success");
+}
+
+/**
+ * Occupation continue : tenir l'espace et le matériel entre les créneaux du dossier (exposition
+ * de plusieurs jours), ou les libérer. La poser exige que tout l'intervalle soit libre.
+ */
+async function occupation({ user, r, fiche }: Contexte, form: FormData): Promise<Response> {
+  const continu = form.get("continu") === "1";
+  if (continu === r.continu) return redirigerAvecMessage(fiche, "Rien à changer.", "info");
+  const prevus = r.creneaux.filter((c) => c.status === "prevu");
+  if (continu) {
+    if (prevus.length < 2)
+      throw new UserFacingError(
+        "L'occupation continue relie plusieurs créneaux : ce dossier n'en a qu'un.",
+      );
+    const tout = occupationDossier(prevus, true);
+    const conflits = await verifierDisponibilite(r.espace, tout, r.id);
+    if (conflits.length)
+      throw new UserFacingError(
+        `Occupation continue impossible : entre les créneaux, l'espace est pris par « ${conflits[0].existant.libelle} ».`,
+      );
+    for (const m of r.materiels) {
+      const dispo = await stockDisponibleSur(m.materielId, tout, r.id);
+      if (m.quantite > dispo)
+        throw new UserFacingError(
+          `Occupation continue impossible : « ${m.materiel.name} » n'est pas disponible entre les créneaux (${dispo} sur ${m.quantite}).`,
+        );
+    }
+  }
+  await prisma.reservation.update({ where: { id: r.id }, data: { continu } });
+  await historiser(
+    r.id,
+    continu ? "Occupation continue posée" : "Occupation continue levée",
+    continu
+      ? "L'espace et le matériel restent réservés entre les créneaux."
+      : "L'espace et le matériel sont libres entre les créneaux.",
+    user.name,
+  );
+  return redirigerAvecMessage(
+    fiche,
+    continu
+      ? "Occupation continue : l'espace et le matériel restent réservés entre les créneaux."
+      : "L'espace et le matériel sont de nouveau libres entre les créneaux.",
+    "success",
+  );
 }
 
 async function annulerCreneau({ user, r, fiche }: Contexte, cid: number): Promise<Response> {
@@ -745,6 +800,8 @@ export async function actionReservation(
           "success",
         );
       }
+      case "occupation":
+        return await occupation(ctx, form);
       case "creneaux/ajouter":
         return await ajouterCreneau(ctx, form);
       case "convention/regenerer":

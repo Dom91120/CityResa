@@ -119,14 +119,16 @@ type CreneauRetenue = { startAt: Date; endAt: Date; status?: string | null };
  * Quand un dossier retient-il son matériel ? Pendant chacun de ses créneaux prévus, et seulement
  * alors : une série d'un samedi sur deux ne garde pas la sonorisation toute la saison, les autres
  * jours elle reste disponible. Un créneau annulé ne retient rien. Sans créneau connu (dossier
- * ancien), c'est la durée du dossier qui compte.
+ * ancien), ou en occupation continue (le matériel reste en place entre deux créneaux), c'est la
+ * durée du dossier qui compte.
  */
 export function retenuesDossier(
   creneaux: readonly CreneauRetenue[],
   quantite: number,
-  dossier: { startAt: Date; endAt: Date },
+  dossier: { startAt: Date; endAt: Date; continu?: boolean },
 ): Mobilisation[] {
-  if (!creneaux.length) return [{ debut: dossier.startAt, fin: dossier.endAt, quantite }];
+  if (!creneaux.length || dossier.continu)
+    return [{ debut: dossier.startAt, fin: dossier.endAt, quantite }];
   return creneaux
     .filter((c) => c.status !== "annule")
     .map((c) => ({ debut: c.startAt, fin: c.endAt, quantite }));
