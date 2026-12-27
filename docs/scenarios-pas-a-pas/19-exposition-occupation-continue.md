@@ -73,7 +73,7 @@ chargement : celles de ce scénario se lisent à l'écran.
 
 9. Cliquez sur **Créer la réservation**.
 
-   ✔ **Résultat attendu** : « Réservation R26… créée · À traiter · 5 créneaux. » La fiche
+   ✔ **Résultat attendu** : « Réservation R… créée · À traiter · 5 créneaux. » La fiche
    porte la ligne **Occupation** « Continue : … du Mar. … à 14h00 au Sam. … à 18h00, entre les
    créneaux aussi. » Si le module **Personnel de service** est actif, chaque créneau porte sa
    propre pastille **À couvrir** : le personnel n'est demandé que pendant les séances.
@@ -85,7 +85,7 @@ chargement : celles de ce scénario se lisent à l'écran.
     de participants.
 
     ✔ **Résultat attendu** : le devis affiche « Créneau indisponible : Mer. … · 19h00 - 22h00
-    (R26… · Exposition des créateurs (occupation continue)) ». L'exposition est fermée à cette
+    (R… · Exposition des créateurs (occupation continue)) ». L'exposition est fermée à cette
     heure, mais la salle reste prise.
 
 11. Cliquez sur **Annuler** pour quitter la saisie sans rien créer.

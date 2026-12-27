@@ -189,7 +189,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     ✔ **Résultat attendu** : le statut passe à **À régler** (« Paiement attendu » pour la Ville). La phrase du dossier indique que
     « votre réservation sera confirmée à réception de l'acompte ». Dans la rubrique
     **Factures & caution**, la facture d'acompte (30 %) et la caution de 400 € (numérotée
-    C26…) sont « À payer » : elles sont parties ensemble, dans un seul courriel « Vos documents
+    C…) sont « À payer » : elles sont parties ensemble, dans un seul courriel « Vos documents
     de paiement », PDF joints (console du serveur).
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, membre de la Communication). Fenêtre du
@@ -222,7 +222,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     dossier de Martine porte la pastille orange **Caution à encaisser** ; cliquez sur son titre.
 
     ✔ **Résultat attendu** : la carte de décision s'intitule « Confirmée, caution attendue » et
-    rappelle la caution de 400 € à encaisser, avec son numéro C26… : elle a été émise à la
+    rappelle la caution de 400 € à encaisser, avec son numéro C… : elle a été émise à la
     signature, en même temps que l'acompte.
 
 31. Dans la section **Caution & états des lieux**, cliquez sur **Marquer encaissée**.

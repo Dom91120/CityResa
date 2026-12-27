@@ -128,8 +128,8 @@ choisissez un jour ouvré, hors jours fériés.
 
 15 ter. Ouvrez le dossier du séminaire et cliquez sur **Facturer l'acompte**.
 
-    ✔ **Résultat attendu** : deux pièces sont émises ensemble, la facture d'acompte (F26…) et la
-    caution (C26…), envoyées à l'usager dans un seul courriel « Vos documents de paiement ».
+    ✔ **Résultat attendu** : deux pièces sont émises ensemble, la facture d'acompte (F…) et la
+    caution (C…), envoyées à l'usager dans un seul courriel « Vos documents de paiement ».
 
 16. Dans la fenêtre du back-office, cliquez sur **Paiements** dans le menu de gauche, puis sur
     le numéro de la facture d'acompte du séminaire. Cliquez sur **Enregistrer un paiement**,

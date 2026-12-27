@@ -189,7 +189,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     à payer) et, dans la section **Factures & caution**, cliquez sur **Facturer le solde**,
     puis sur **Confirmer** dans la fenêtre qui s'ouvre.
 
-    ✔ **Résultat attendu** : le message « Facture F26… émise (199,50 €) et envoyée à
+    ✔ **Résultat attendu** : le message « Facture F… émise (199,50 €) et envoyée à
     l'usager. » s'affiche : la facture de solde part sans visa, le dossier étant sous le seuil
     de 1 000 €.
 

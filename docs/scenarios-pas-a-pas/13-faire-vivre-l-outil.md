@@ -220,7 +220,7 @@ scénarios 1 à 12 : le journal d'audit en montre les traces.
     **Supprimer le dossier**. Une confirmation rappelle que les créneaux, les messages et les
     pièces sont effacés : cliquez sur **Confirmer**.
 
-    ✔ **Résultat attendu** : le message « Dossier R26… supprimé. » La suppression d'un dossier
+    ✔ **Résultat attendu** : le message « Dossier R… supprimé. » La suppression d'un dossier
     est réservée à l'administrateur, pour un brouillon, un refus ou une annulation.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte

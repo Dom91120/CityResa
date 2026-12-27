@@ -82,7 +82,7 @@ est dans le `README.md`.
    la date est trop proche, cochez **Passer outre le délai et l'horizon**. Vérifiez que le
    **Devis en direct** affiche un total de 0 €, puis cliquez sur **Créer la réservation**.
 
-   ✔ **Résultat attendu** : le message « Réservation R26… créée · Confirmée. » s'affiche : une
+   ✔ **Résultat attendu** : le message « Réservation R… créée · Confirmée. » s'affiche : une
    réservation gratuite de plus existe pour Around dance.
 
 8. Revenez à **Valorisation**.

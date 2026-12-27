@@ -23,8 +23,8 @@ démonstration est dans le `README.md`.
    **Paiements**. Cliquez tour à tour sur les onglets **À payer**, **En retard** et
    **Payées**.
 
-   ✔ **Résultat attendu** : des factures d'acompte et de solde numérotées F26…, des cautions
-   numérotées C26… (les frais d'annulation et les avoirs, numérotés A26…, n'apparaissent
+   ✔ **Résultat attendu** : des factures d'acompte et de solde numérotées F…, des cautions
+   numérotées C… (les frais d'annulation et les avoirs, numérotés A…, n'apparaissent
    qu'après une annulation : scénario 3 et partie C). Les associations de la commune n'en ont
    que pour leurs événements facturés (le tournoi de l'ASCB), pas pour leurs créneaux mis à
    disposition ; les services de la Ville n'en ont aucune. Sur un jeu de démonstration chargé
@@ -76,9 +76,9 @@ démonstration est dans le `README.md`.
    Cliquez sur **Annuler par un avoir**, saisissez le motif `Réservation annulée, acompte
    rendu`, puis cliquez sur **Émettre l'avoir**.
 
-   ✔ **Résultat attendu** : la fiche de l'avoir s'ouvre (numéro A26…), au statut **À
+   ✔ **Résultat attendu** : la fiche de l'avoir s'ouvre (numéro A…), au statut **À
    rembourser** pour le montant de l'acompte ; elle cite la facture annulée et le motif. Dans
-   la console, le courriel « Facture F26… annulée · avoir A26… », PDF joint. La facture
+   la console, le courriel « Facture F… annulée · avoir A… », PDF joint. La facture
    d'origine est **Annulée** et renvoie à l'avoir. Cliquez sur **Marquer remboursé** et
    confirmez : l'avoir passe **Remboursée**.
 
@@ -89,7 +89,7 @@ démonstration est dans le `README.md`.
    Saisissez un **Libellé** (par exemple `Trop-perçu sur location de matériel`) et un **Montant
    TTC (€)**, puis cliquez sur **Émettre la facture**.
 
-   ✔ **Résultat attendu** : la fiche de l'avoir s'ouvre (message « Avoir A26… émis : il reste
+   ✔ **Résultat attendu** : la fiche de l'avoir s'ouvre (message « Avoir A… émis : il reste
    à rembourser l'usager. »), au statut **À rembourser**, sans échéance ni bouton
    d'encaissement. Il est listé dans **Paiements** (onglet **À rembourser**), avec le type
    **Avoir** et la mention « Facture libre », rattaché à l'organisation ; la carte **À

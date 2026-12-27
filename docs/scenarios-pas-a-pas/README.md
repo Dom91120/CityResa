@@ -108,7 +108,9 @@ qui met les mêmes salles à disposition des associations. Le **Service des spor
 - Les dates sont données en relatif (« dans trois semaines ») : choisissez un jour ouvré, hors
   jours fériés.
 - Les numéros de dossier (R260016, S270002…) sont ceux du jeu de démonstration fraîchement
-  rechargé.
+  rechargé. Un numéro porte l'année de sa création sur deux chiffres : une pièce créée pendant un
+  scénario s'écrit ici « R… », « F… », « C… » ou « A… », soit R26…, puis R27… à partir du
+  1er janvier 2027. Un dossier de subvention porte l'année de son exercice (S27…).
 
 ## Les scénarios
 

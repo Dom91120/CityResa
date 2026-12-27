@@ -122,7 +122,7 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
 
     ✔ **Résultat attendu** : l'enregistrement est immédiat (message « Dossier assigné à
     Communication Suppléance. »). Le compte de suppléance reçoit une notification « Dossier
-    R26… assigné » (à vérifier à l'étape 18, sur sa cloche).
+    R… assigné » (à vérifier à l'étape 18, sur sa cloche).
 
 16. Revenez à la liste **Réservations**. Ouvrez le filtre **Agents** et cochez le
     compte de suppléance.
@@ -143,7 +143,7 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
 18. Reconnectez-vous avec le compte de suppléance. Cliquez sur la cloche, puis parcourez
     **Réservations**, **Planning** et **Espaces**.
 
-    ✔ **Résultat attendu** : la notification « Dossier R26… assigné » est là. Le compte ne voit
+    ✔ **Résultat attendu** : la notification « Dossier R… assigné » est là. Le compte ne voit
     plus que les deux salles cochées à l'étape 17.
 
 19. Déconnectez-vous.

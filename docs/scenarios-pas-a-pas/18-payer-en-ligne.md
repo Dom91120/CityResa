@@ -43,7 +43,7 @@ rouvrez le portail. Gardez la **console** du serveur visible, les courriels s'y 
    une minute à s'appliquer.
 
    ✔ **Résultat attendu** : le solde **F260005**, « À payer », porte un bouton **Payer en
-   ligne**. La caution C26… n'en porte pas : elle se règle en régie. Sous le tableau, le texte
+   ligne**. La caution C… n'en porte pas : elle se règle en régie. Sous le tableau, le texte
    annonce le paiement par carte sur PayFiP. Le bandeau **Prochaine étape** porte lui aussi
    **Payer en ligne**.
 

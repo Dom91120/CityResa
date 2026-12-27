@@ -125,6 +125,10 @@ responsable sur les refus R260037 et R260039, dont un hors délai) : elles alime
   grille de suivi en fin de document.
 - Les dates sont données en relatif (« dans trois semaines ») : choisissez un jour ouvré, hors
   jours fériés.
+- Les numéros complets (R260016, S270002…) sont ceux du jeu de démonstration fraîchement
+  rechargé. Un numéro porte l'année de sa création sur deux chiffres : une pièce créée pendant un
+  scénario s'écrit ici « R… », « F… », « C… » ou « A… », soit R26…, puis R27… à partir du
+  1er janvier 2027. Un dossier de subvention porte l'année de son exercice (S27…).
 
 ### L'ordre conseillé
 
@@ -219,7 +223,7 @@ des variantes.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 12 | Martine | **Mes réservations** : une pastille rose porte le nombre de conventions à signer. Ouvrez le dossier, **Lire la convention (PDF)**. | La convention reprend la salle, la date, le devis et l'identité de la Ville. |
-| 13 | Martine | Demandez le code ; lisez-le dans la console du serveur ; saisissez-le avec votre nom, cochez, **Signer la convention**. | Statut **À régler** (« Paiement attendu » pour la Ville). Phrase : « votre réservation sera confirmée à réception de l'acompte ». La **facture d'acompte** (30 %) et la **caution** (C26…) sont dans Factures & caution, « À payer » : parties ensemble, dans un seul courriel « Vos documents de paiement ». |
+| 13 | Martine | Demandez le code ; lisez-le dans la console du serveur ; saisissez-le avec votre nom, cochez, **Signer la convention**. | Statut **À régler** (« Paiement attendu » pour la Ville). Phrase : « votre réservation sera confirmée à réception de l'acompte ». La **facture d'acompte** (30 %) et la **caution** (C…) sont dans Factures & caution, « À payer » : parties ensemble, dans un seul courriel « Vos documents de paiement ». |
 | 14 | Martine | Essayez un mauvais code avant le bon. | Refus : le nombre d'essais restants s'affiche à droite du champ du code. |
 | 15 | Sophie | Sur le dossier : section **Convention & signature**. | « Signée le… », signataire, mode électronique, adresse IP. |
 | 16 | Sophie | **Paiements** (ch. 6) › la facture d'acompte › **Enregistrer un paiement** : mode Chèque, une référence. | Facture **Payée** ; le dossier passe **Confirmée** tout seul. Martine reçoit « Paiement reçu ». |
@@ -228,7 +232,7 @@ des variantes.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 17 | Sophie | Sur le dossier : **Marquer encaissée** (section Caution). | La pièce de caution (C26…) passe « Payée » avec ce constat. Avant : la carte du dossier s'intitule « Confirmée, caution attendue » et la liste porte la pastille **Caution à encaisser** (la caution de 400 €, C26…, est partie à la signature). Après : caution « encaissée », le signalement disparaît. |
+| 17 | Sophie | Sur le dossier : **Marquer encaissée** (section Caution). | La pièce de caution (C…) passe « Payée » avec ce constat. Avant : la carte du dossier s'intitule « Confirmée, caution attendue » et la liste porte la pastille **Caution à encaisser** (la caution de 400 €, C…, est partie à la signature). Après : caution « encaissée », le signalement disparaît. |
 | 18 | Sophie | **Planning** (ch. 3) : retrouvez le créneau. Filtrez sur la seule Salle Gabriel Péri ; à la flèche du bouton des éditions (**Semaine A4**), choisissez **Feuille de salle**, puis cliquez sur le bouton, devenu **Feuille de salle**. | Le créneau est sur la grille ; la feuille de salle s'ouvre en aperçu PDF. |
 | 19 | Sophie | Section **Matériel** : **Sortie** sur chaque article. | Pastille « Sorti » avec la date. |
 | 20 | Sophie | **Faire l'état des lieux** d'entrée (observations, nom de l'usager). | L'état des lieux est daté ; Martine le voit dans son dossier. |
@@ -274,7 +278,7 @@ d'horaire, puis annule tard.
 | 4 | Sophie | Recommencez l'étape 2 avec une date dans **dix jours**. | Refus (délai de 21 jours), sauf en cochant **Passer outre le délai et l'horizon**. Annulez la saisie. |
 | 5 | Sophie | Saisissez une autre réservation sur le **même créneau** que l'étape 2. | Conflit, avec l'encadré **Créneaux équivalents libres**. Annulez la saisie. |
 | 6 | Julien | Portail › dossier : l'échéance de l'option est affichée. Signez la convention (code dans la console). | Statut **À régler** ; l'option tombe. Le dossier dépassant 1 000 €, l'émission de l'acompte et de la caution est **retenue** : le « Visa de la régie avant de facturer » est demandé d'office (carte Circuit). |
-| 6 bis | Hélène, puis Sophie | Hélène : **Mes étapes** › **Visa accordé**. Sophie : sur le dossier, **Facturer l'acompte**. | La facture d'acompte et la caution (C26…) partent ensemble, dans un seul courriel. |
+| 6 bis | Hélène, puis Sophie | Hélène : **Mes étapes** › **Visa accordé**. Sophie : sur le dossier, **Facturer l'acompte**. | La facture d'acompte et la caution (C…) partent ensemble, dans un seul courriel. |
 | 7 | Sophie | Enregistrez le paiement de l'acompte (Virement). | Dossier **Confirmée**. |
 | 8 | Sophie | Sur le dossier, crayon du créneau (ch. 2.13) : décalez à 10 h – 19 h, **Prévenir l'usager par courriel**, **Déplacer**. | Les montants sont recalculés ; la convention étant signée, un **avenant** numéroté est édité. |
 | 9 | Julien | Ouvrez le dossier : signez l'avenant comme la convention. | L'avenant est signé ; il est listé dans Convention & signature côté Sophie. |
@@ -609,9 +613,9 @@ plus, ce qui fait découvrir l'administration des comptes.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Sophie | **Paiements** (ch. 6.1) : onglets à payer, échues, payées. | Factures d'acompte et de solde numérotées F26…, cautions numérotées C26… (frais d'annulation et avoirs, numérotés A26…, seulement après une annulation). Les associations de la commune n'en ont que pour leurs événements facturés, pas pour leurs créneaux mis à disposition ; les services de la Ville n'en ont aucune. |
+| 1 | Sophie | **Paiements** (ch. 6.1) : onglets à payer, échues, payées. | Factures d'acompte et de solde numérotées F…, cautions numérotées C… (frais d'annulation et avoirs, numérotés A…, seulement après une annulation). Les associations de la commune n'en ont que pour leurs événements facturés, pas pour leurs créneaux mis à disposition ; les services de la Ville n'en ont aucune. |
 | 2 | Sophie | Ouvrez une facture « À payer » : enregistrez un règlement **partiel**, puis le reste. | Reste dû mis à jour ; **Payée** quand le total est atteint. Une date de règlement future est refusée. |
-| 3 | Sophie | Ouvrez la facture d'acompte, payée, du dossier annulé au scénario 3 : menu « … », **Annuler par un avoir**, saisissez un motif, **Émettre l'avoir** (ch. 6.3). | Sans motif, refus. L'avoir A26… s'ouvre, **À rembourser** pour le montant réglé ; il cite la facture et le motif, et part à l'usager (console, PDF joint). La facture est **Annulée** et renvoie à l'avoir. **Marquer remboursé** le clôt. |
+| 3 | Sophie | Ouvrez la facture d'acompte, payée, du dossier annulé au scénario 3 : menu « … », **Annuler par un avoir**, saisissez un motif, **Émettre l'avoir** (ch. 6.3). | Sans motif, refus. L'avoir A… s'ouvre, **À rembourser** pour le montant réglé ; il cite la facture et le motif, et part à l'usager (console, PDF joint). La facture est **Annulée** et renvoie à l'avoir. **Marquer remboursé** le clôt. |
 | 4 | Sophie | Annulez de même une facture « À payer » sans règlement ; puis ouvrez le menu d'une caution « À payer ». | L'avoir naît **Sans remboursement** : rien à rendre. Pour la caution, le menu propose **Annuler la caution**, sans avoir. Un avoir libre (ch. 6.4) reste possible hors de toute facture. |
 | 5 | Sophie | Créez une **facture libre** pour la chaise manquante du scénario 2. | Facture hors dossier, envoyée par courriel (console). |
 | 6 | Sophie | Menu « … » d'une facture : **Renvoyer à l'usager**. | Courriel avec le PDF dans la console. |
@@ -917,7 +921,7 @@ le portail. Gardez la console du serveur visible.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 1 | Administrateur | **Paramètres** › onglet **Paiement en ligne** (ch. 9.23) : activez **Paiement en ligne (PayFiP)**, mode **Simulateur intégré**, **Enregistrer** (rien à faire s'il est déjà activé : le réglage survit au rechargement de la démonstration). | Un bandeau orange rappelle que rien n'est encaissé en mode simulateur. Les deux adresses appelées par PayFiP sont affichées en bas de l'onglet. |
-| 2 | Martine | Portail › **Mes réservations** › le dossier R260025, rubrique **Factures** (ch. 1.10). Attendez une minute après l'étape 1 si le bouton manque. | Le solde F260005, « À payer », porte **Payer en ligne** ; la caution C26… n'en porte pas. Le texte sous le tableau annonce PayFiP. |
+| 2 | Martine | Portail › **Mes réservations** › le dossier R260025, rubrique **Factures** (ch. 1.10). Attendez une minute après l'étape 1 si le bouton manque. | Le solde F260005, « À payer », porte **Payer en ligne** ; la caution C… n'en porte pas. Le texte sous le tableau annonce PayFiP. |
 | 3 | Martine | **Payer en ligne**, puis sur l'écran « Paiement simulé » : **Paiement refusé par la banque**. | Retour au dossier : « Paiement refusé par la banque : rien n'a été débité. » La facture reste « À payer ». |
 | 4 | Martine | **Payer en ligne** à nouveau, puis **Paiement accepté**. | « Paiement de 284,90 € reçu : la facture F260005 est réglée. » La facture est **Payée** et n'a plus de bouton ; dans la console, le courriel « paiement reçu ». |
 | 5 | Sophie | **Paiements** › **Paiements en ligne** (ch. 6.7). | Deux lignes pour F260005 : une **Refusé**, une **Payé**, référence F260005, « simulateur ». |
@@ -951,8 +955,8 @@ qui sont les heures d'ouverture au public.
 | 3 | Sophie | **Planning**, vue **Jour** sur un jour du dossier : survolez le créneau. | L'infobulle se termine par « Occupation continue : l'espace reste réservé du … au … ». |
 | 4 | Sophie | **Nouvelle réservation** (ch. 2.11) : Salle Gabriel Péri, usager Atelier Numérique SAS, du mardi au samedi d'une semaine où « Éveil à la danse » a sa séance du samedi matin, de 14 h à 18 h, **Répéter ce créneau** › **Chaque jour** jusqu'au samedi. | Le devis annonce « 5 créneaux », sans alerte : la séance du samedi matin ne chevauche aucune séance de l'exposition. |
 | 5 | Sophie | Activez **Occupation continue**. | « Créneau indisponible : du Mar. … à 14h00 au Sam. … à 18h00 (R260002 · Éveil à la danse des tout-petits) » : la salle doit être libre d'un bout à l'autre. |
-| 6 | Sophie | Décalez la date et **Jusqu'au** d'une semaine, puis **Créer la réservation**. | L'alerte disparaît ; le total reste celui de cinq séances de quatre heures. « Réservation R26… créée · À traiter · 5 créneaux. » La fiche porte la ligne **Occupation** ; chaque créneau garde sa propre pastille **À couvrir** (personnel de service). |
-| 7 | Sophie | **Nouvelle réservation** sur la même salle, le mercredi de l'exposition de 19 h à 22 h ; puis **Annuler**. | « Créneau indisponible : Mer. … · 19h00 - 22h00 (R26… · Exposition des créateurs (occupation continue)) » : l'exposition est fermée, la salle reste prise. |
+| 6 | Sophie | Décalez la date et **Jusqu'au** d'une semaine, puis **Créer la réservation**. | L'alerte disparaît ; le total reste celui de cinq séances de quatre heures. « Réservation R… créée · À traiter · 5 créneaux. » La fiche porte la ligne **Occupation** ; chaque créneau garde sa propre pastille **À couvrir** (personnel de service). |
+| 7 | Sophie | **Nouvelle réservation** sur la même salle, le mercredi de l'exposition de 19 h à 22 h ; puis **Annuler**. | « Créneau indisponible : Mer. … · 19h00 - 22h00 (R… · Exposition des créateurs (occupation continue)) » : l'exposition est fermée, la salle reste prise. |
 | 8 | Sophie | Sur le dossier de l'exposition : **Libérer entre les créneaux**. | « L'espace et le matériel sont de nouveau libres entre les créneaux. » La ligne **Occupation** disparaît ; l'historique porte « Occupation continue levée ». La demande de l'étape 7 serait acceptée. |
 | 9 | Sophie | **Occupation continue**, puis **Confirmer**. | Une fenêtre rappelle la période avant d'appliquer ; puis « Occupation continue : l'espace et le matériel restent réservés entre les créneaux. » |
 
