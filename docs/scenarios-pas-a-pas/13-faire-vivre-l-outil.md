@@ -118,6 +118,11 @@ scénarios 1 à 12 : le journal d'audit en montre les traces.
     ✔ **Résultat attendu** : « Loto » est proposé dans le formulaire de demande. Sur le
     portail, la même liste s'appelle **Type d'événement**.
 
+    Pour laisser la démonstration comme vous l'avez trouvée, revenez à **Référentiels**,
+    onglet **Natures d'événement**, et cliquez sur la corbeille (**Supprimer**) de la ligne
+    « Loto », puis confirmez : une valeur inutilisée se supprime. Un rechargement de la
+    démonstration ne touche pas aux référentiels.
+
 13. Dans la rubrique **ADMINISTRATION**, cliquez sur **Calendrier des saisons**.
 
     ✔ **Résultat attendu** : le bloc **Saisons** montre la saison active ; le bloc **Vacances
@@ -156,6 +161,11 @@ scénarios 1 à 12 : le journal d'audit en montre les traces.
 
     ✔ **Résultat attendu** : la demande est déposée. Dans la console du serveur, une ligne
     « Courriel (simulé) → … » adressée à Martine porte le nouveau sujet.
+
+    Dans la fenêtre du back-office, rouvrez ensuite le modèle **Demande reçue (usager)** et
+    cliquez sur **Rétablir le texte d'origine**, puis confirmez : le message « Modèle
+    « Demande reçue (usager) » rétabli. » s'affiche et l'étiquette redevient **Texte
+    d'origine**. Un rechargement de la démonstration ne touche pas non plus aux modèles.
 
 ## E. Les tâches planifiées, le journal et les sauvegardes
 

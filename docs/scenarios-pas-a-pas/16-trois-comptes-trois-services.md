@@ -185,11 +185,13 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     ✔ **Résultat attendu** : après l'accord, la facture d'acompte et la caution partent
     ensemble, dans un seul courriel.
 
-18. Ouvrez le dossier R260020 (« Baby shower », 285 €, déjà signé) et, dans la section
-    **Factures**, cliquez sur **Facturer le solde**.
+18. Ouvrez le dossier R260020 (« Baby shower », 285 €, déjà signé, acompte de 85,50 € encore
+    à payer) et, dans la section **Factures & caution**, cliquez sur **Facturer le solde**,
+    puis sur **Confirmer** dans la fenêtre qui s'ouvre.
 
-    ✔ **Résultat attendu** : la facture part sans visa : le dossier est sous le seuil de
-    1 000 €.
+    ✔ **Résultat attendu** : le message « Facture F26… émise (199,50 €) et envoyée à
+    l'usager. » s'affiche : la facture de solde part sans visa, le dossier étant sous le seuil
+    de 1 000 €.
 
 ## G. Hélène Petit, régisseuse sans service
 

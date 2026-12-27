@@ -26,11 +26,15 @@ est dans le `README.md`.
    disposition**, **Avantages en nature** et **Total des aides (avec subventions)** ; à côté de
    l'exercice, la pastille « Calcul en direct, exercice non figé ».
 
-2. Sur la ligne d'une association, cliquez sur le lien « N dossiers » pour déplier le détail.
+2. Sur la ligne d'une association, cliquez sur le lien « N dossiers » pour déplier le détail :
+   par exemple « 2 dossiers » sur la ligne de l'Association sportive Châtillon Basket - ASCB.
 
    ✔ **Résultat attendu** : chaque dossier de l'association, avec son numéro, son espace, ses
    heures de l'exercice, sa valeur de référence et l'avantage qui en résulte (pour un
-   événement facturé, la redevance due se retranche : « … € − … € dus → … € »).
+   événement facturé, la redevance due se retranche : le tournoi de fin de saison de l'ASCB,
+   R260044, affiche « 10 h · 158 € − 158 € dus → 0 € » ; son entraînement du mardi, R260049,
+   mis à disposition gratuitement, « 16 h · 0 € → 0 € » : ce gymnase n'a ni valeur horaire de
+   valorisation ni tarif « tous profils », ses heures ne sont donc pas valorisées).
 
 3. Comparez ce détail avec les réservations de l'association (un clic sur un numéro ouvre le
    dossier) et avec les présences constatées au scénario 5. Sophie n'ouvre que les dossiers des
