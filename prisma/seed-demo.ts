@@ -508,6 +508,8 @@ type EspaceSpec = {
   bufferBeforeMin?: number;
   bufferAfterMin?: number;
   cautionAmount?: number;
+  /** Valeur de référence (€/h) des espaces sans tarif « tous profils » : sans elle, leurs heures gratuites ne valent rien. */
+  valorisation?: number;
   rules?: string;
   instructions?: string;
   allowedProfiles?: string[];
@@ -780,6 +782,7 @@ const ESPACES: EspaceSpec[] = [
   // ── Maison Blanche ──
   {
     cle: "mb-polyvalente",
+    valorisation: 60,
     site: "maison-blanche",
     name: "Salle EMB - Rez de chaussée",
     court: null,
@@ -888,6 +891,7 @@ const ESPACES: EspaceSpec[] = [
   },
   {
     cle: "mb-reunion-2",
+    valorisation: 12,
     site: "maison-blanche",
     name: "Salle EMB - 2e étage",
     court: null,
@@ -942,6 +946,7 @@ const ESPACES: EspaceSpec[] = [
   // ── Salles de quartier ──
   {
     cle: "gabriel-peri",
+    valorisation: 35,
     site: "gabriel-peri",
     name: "Salle Gabriel Péri",
     nature: "Salle polyvalente",
@@ -1108,6 +1113,7 @@ const ESPACES: EspaceSpec[] = [
   },
   {
     cle: "chalet",
+    valorisation: 25,
     site: "chalet",
     name: "Chalet des quatre vents",
     nature: "Salle polyvalente",
@@ -1131,6 +1137,7 @@ const ESPACES: EspaceSpec[] = [
   // ── Équipements sportifs ──
   {
     cle: "terrain-multisport",
+    valorisation: 15,
     site: "terrain-multisport",
     name: "Terrain multisport",
     nature: "Stade / terrain",
@@ -1155,6 +1162,7 @@ const ESPACES: EspaceSpec[] = [
   },
   {
     cle: "sablons",
+    valorisation: 25,
     site: "sablons",
     name: "Gymnase les Sablons",
     nature: "Gymnase",
@@ -1195,6 +1203,7 @@ const ESPACES: EspaceSpec[] = [
   },
   {
     cle: "gambetta",
+    valorisation: 25,
     site: "gambetta",
     name: "Gymnase Gambetta",
     nature: "Gymnase",
@@ -1241,6 +1250,7 @@ const ESPACES: EspaceSpec[] = [
   },
   {
     cle: "moquet",
+    valorisation: 35,
     site: "moquet",
     name: "Stade Guy Môquet",
     nature: "Stade / terrain",
@@ -1272,6 +1282,7 @@ const ESPACES: EspaceSpec[] = [
   },
   {
     cle: "roland-garros",
+    valorisation: 25,
     site: "roland-garros",
     name: "Complexe sportif Roland Garros",
     nature: "Gymnase",
@@ -1294,6 +1305,7 @@ const ESPACES: EspaceSpec[] = [
   },
   {
     cle: "langevin",
+    valorisation: 25,
     site: "langevin",
     name: "Complexe sportif Langevin Wallon",
     nature: "Gymnase",
@@ -1316,6 +1328,7 @@ const ESPACES: EspaceSpec[] = [
   },
   {
     cle: "republique",
+    valorisation: 25,
     site: "republique",
     name: "Gymnase République",
     nature: "Gymnase",
@@ -2629,6 +2642,7 @@ async function creerSitesEtEspaces(): Promise<{
         bufferBeforeMin: e.bufferBeforeMin ?? 0,
         bufferAfterMin: e.bufferAfterMin ?? 0,
         cautionAmount: e.cautionAmount ?? 0,
+        valorisationHoraire: e.valorisation ?? null,
         rules: e.rules ?? null,
         instructions: e.instructions ?? null,
         position: i,

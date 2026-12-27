@@ -135,6 +135,32 @@ export async function calculerValorisation(exercice: number): Promise<LigneValor
   return cumuler(valorises, subventions, orgsSubv);
 }
 
+/**
+ * Les espaces occupés sur l'exercice par des dossiers valorisés, mais sans rien pour chiffrer
+ * leurs heures : ni valeur horaire de référence, ni tarif « tous profils ». Leurs mises à
+ * disposition gratuites comptent alors pour zéro.
+ */
+export async function espacesSansReference(exercice: number): Promise<string[]> {
+  const de = parisMidnight(`${exercice}-01-01`);
+  const a = parisMidnight(`${exercice + 1}-01-01`);
+  const espaces = await prisma.espace.findMany({
+    where: {
+      valorisationHoraire: null,
+      tarifs: { none: { profilId: null } },
+      reservations: {
+        some: {
+          organisationId: { not: null },
+          status: { in: STATUTS_VALORISES },
+          creneaux: { some: { status: "prevu", startAt: { gte: de, lt: a } } },
+        },
+      },
+    },
+    select: { name: true },
+    orderBy: { name: "asc" },
+  });
+  return espaces.map((e) => e.name);
+}
+
 export async function valorisationsFigees(exercice: number): Promise<Map<number, Valorisation>> {
   const rows = await prisma.valorisation.findMany({ where: { exercice } });
   return new Map(rows.map((v) => [v.organisationId, v]));

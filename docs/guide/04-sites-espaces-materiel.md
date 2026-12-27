@@ -153,7 +153,7 @@ Le formulaire compte trois parties.
 - **Demandes à valider par un agent** : décoché, une demande conforme aux règles est confirmée automatiquement, sans intervention d'un agent.
 - **Visible sur le portail public** : décoché, seuls les agents peuvent voir l'espace et y créer des réservations.
 - **Caution (€)** : 0 = aucune caution. La caution est facturée à part, hors devis, puis restituée ou retenue (voir chapitre 6).
-- **Valeur de référence (€/h)** : sert uniquement à la valorisation des avantages en nature (coût de revient ou valeur locative). Vide, c'est la grille tarifaire « tous profils » de l'espace qui sert de référence (voir chapitre 7).
+- **Valeur de référence (€/h)** : sert uniquement à la valorisation des avantages en nature (coût de revient ou valeur locative). Vide, c'est la grille tarifaire « tous profils » de l'espace qui sert de référence (voir chapitre 7). Un espace sans valeur de référence ni tarif « tous profils » n'est pas valorisé : la page **Valorisation** le signale dès qu'il est occupé dans l'exercice.
 - **Statut** : « En travaux » et « Inactif » bloquent les nouvelles demandes.
 
 > **Attention** — Le bouton **Supprimer** en bas à gauche du formulaire désactive l'espace s'il a déjà des réservations ; il ne le supprime réellement que s'il n'en a jamais eu.

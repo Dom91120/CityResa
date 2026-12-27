@@ -170,12 +170,13 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 ![Valorisation des avantages en nature](captures/valorisation.webp)
 
-*Figure — la valorisation de l'exercice 2026 : 8 organisations aidées, 200,5 heures mises à disposition, 2 379 € d'avantages en nature et 10 879 € d'aides au total.*
+*Figure — la valorisation de l'exercice 2026 : 8 organisations aidées, 200,5 heures mises à disposition, 4 106 € d'avantages en nature et 12 606 € d'aides au total.*
 
 **Ce que l'on voit**
 
 - En haut : **Annexe (CSV)** et **Figer l'exercice et déposer les attestations**, puis le choix de l'**Exercice** et une pastille d'état (**Calcul en direct, exercice non figé**, ou la date à laquelle l'exercice a été figé).
 - Quatre compteurs : **Organisations aidées**, **Heures mises à disposition**, **Avantages en nature** et **Total des aides (avec subventions)**.
+- Un bandeau d'alerte si des espaces occupés dans l'exercice n'ont **ni valeur de référence ni tarif « tous profils »** : il les nomme, car leurs heures ne sont pas valorisées et les mises à disposition gratuites y comptent pour zéro. Renseignez la **Valeur de référence (€/h)** sur la fiche de l'espace (section 4.5) et le bandeau disparaît.
 - Un bandeau d'alerte si des associations dépassent le seuil de convention sans être conventionnées.
 - Le tableau, une ligne par organisation : nom, type et pastille **Conventionnée** le cas échéant, le lien « N dossiers » qui déplie le détail de chaque dossier, puis **Dossiers**, **Heures**, **Valeur de référence**, **Redevance due**, **Avantage en nature**, **Subventions**, **Total des aides**, **Seuils** et deux icônes : l'attestation annuelle en PDF et le dépôt de l'attestation sur la fiche de l'organisation.
 
@@ -183,7 +184,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 1. Sont pris en compte les dossiers acquis (acceptés, signés, confirmés, terminés ou archivés) dont des créneaux tombent dans l'année.
 2. **Heures** : les heures réellement occupées. Lorsqu'une présence a été constatée, les heures constatées remplacent les heures prévues ; un créneau manqué sans prévenir compte zéro.
-3. **Valeur de référence** : les heures multipliées par la valeur horaire de valorisation de l'espace si elle est renseignée (coût de revient, valeur locative) ; sinon, le prix de la grille tarifaire « tous profils » de l'espace.
+3. **Valeur de référence** : les heures multipliées par la valeur horaire de valorisation de l'espace si elle est renseignée (coût de revient, valeur locative) ; sinon, le prix de la grille tarifaire « tous profils » de l'espace. Un espace qui n'a ni l'une ni l'autre n'est pas valorisé : la page le signale.
 4. **Redevance due** : ce que l'organisation doit réellement payer pour ces heures (zéro pour une mise à disposition gratuite).
 5. **Avantage en nature** : valeur de référence moins redevance, calculé **dossier par dossier** et jamais négatif.
 6. **Total des aides** : avantages en nature plus subventions votées ou versées sur l'exercice.

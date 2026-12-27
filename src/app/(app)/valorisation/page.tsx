@@ -9,6 +9,7 @@ import { contexteModule } from "@/server/module";
 import { param } from "@/server/paging";
 import {
   calculerValorisation,
+  espacesSansReference,
   exerciceCourant,
   exercicesDisponibles,
   seuilsDe,
@@ -29,9 +30,10 @@ export default async function ValorisationPage({
   const exercices = await exercicesDisponibles();
   const demande = Number(param(params, "exercice"));
   const exercice = exercices.includes(demande) ? demande : exerciceCourant();
-  const [lignes, figees] = await Promise.all([
+  const [lignes, figees, sansReference] = await Promise.all([
     calculerValorisation(exercice),
     valorisationsFigees(exercice),
+    espacesSansReference(exercice),
   ]);
   const seuils = seuilsDe(user.settings);
   const t = totaux(lignes);
@@ -143,6 +145,23 @@ export default async function ValorisationPage({
           valeur={montant(t.total)}
         />
       </div>
+
+      {sansReference.length ? (
+        <div className="alert alert-warning d-flex gap-2 align-items-start mb-3">
+          <Icone nom="triangle-alert" taille={18} />
+          <div>
+            <strong>
+              {pluriel(
+                sansReference.length,
+                "espace sans valeur de référence",
+                "espaces sans valeur de référence",
+              )}
+            </strong>{" "}
+            : {sansReference.join(", ")}. Leurs heures ne sont pas valorisées : renseignez la «
+            Valeur de référence (€/h) » sur la fiche de l'espace, ou un tarif « tous profils ».
+          </div>
+        </div>
+      ) : null}
 
       {alertes.length ? (
         <div className="alert alert-warning d-flex gap-2 align-items-start mb-3">
