@@ -22,6 +22,11 @@ src/app/envoi/    gestionnaires POST (route.ts) : un formulaire POST /x/y est R�
 src/app/api/      JSON (auth Better Auth, cron, devis, disponibilités, notifications)
 ```
 
+`/api/auth/*` ne sert de l'extérieur que le lien de réinitialisation du mot de passe
+(`src/lib/auth-routes.ts`) : connexion, déconnexion et double authentification passent par les
+formulaires de l'application, qui appellent Better Auth côté serveur après leurs contrôles
+(blocage après échecs, portail fermé). Ne pas y brancher de client Better Auth.
+
 ## Une page de liste (back-office)
 
 ```tsx

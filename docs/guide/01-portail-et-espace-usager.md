@@ -520,7 +520,7 @@ Pendant le dépôt (la figure montre la page après sa clôture) :
 
 **Règles à connaître**
 - Un dossier incomplet ne peut pas être déposé : chaque manque renvoie vers la fiche concernée.
-- Modifier une fiche après la signature annule celle-ci : il faut signer à nouveau.
+- Modifier une fiche après la signature annule celle-ci : un message orange le dit à l'enregistrement, il faut signer à nouveau.
 - Le montant demandé ne peut pas dépasser le total des produits prévisionnels.
 - Après le dépôt, le dossier ne se modifie plus, sauf si la Ville le renvoie comme incomplet (vous recevez un courriel avec ses remarques) : vous le corrigez, signez de nouveau l'attestation, puis le déposez à nouveau.
 

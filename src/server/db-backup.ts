@@ -8,6 +8,7 @@ import { spawn } from "node:child_process";
 import { createWriteStream } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { horodatageParis } from "@/lib/paris-time";
 import type { AppSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 
@@ -50,7 +51,7 @@ export async function dbSizeMb(): Promise<number> {
 }
 
 function stamp(): string {
-  return new Date().toISOString().replace(/[-:]/g, "").replace("T", "_").slice(0, 15);
+  return horodatageParis();
 }
 
 export async function dumpVers(

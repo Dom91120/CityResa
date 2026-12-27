@@ -215,9 +215,20 @@ export async function fiche(
     // Côté back-office, remplir une fiche au nom de l'association revient à instruire le dossier.
     if (user.isAgent) await exigerInstruction(user, id);
     const cle = lireCleFiche(ficheRaw);
-    await enregistrerFiche(id, cle, form, user);
+    const avant = await prisma.subvention.findUnique({
+      where: { id },
+      select: { signeAt: true },
+    });
+    const apres = await enregistrerFiche(id, cle, form, user);
     const suiteFiche = champ(form, "suite");
     const vers = estFiche(suiteFiche) ? suiteFiche : cle;
+    // Une fiche modifiée après la signature la fait tomber : on le dit, il faudra resigner.
+    if (avant?.signeAt && !apres.signeAt)
+      return redirigerAvecMessage(
+        `${base}/${id}/dossier/${vers}`,
+        "Fiche enregistrée. Le dossier a changé : la signature de l'attestation est annulée, elle sera à refaire avant le dépôt.",
+        "warning",
+      );
     return redirigerAvecMessage(
       `${base}/${id}/dossier/${vers}`,
       vers === cle ? "Fiche enregistrée." : "Fiche enregistrée, passons à la suivante.",

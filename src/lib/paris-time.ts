@@ -123,3 +123,19 @@ export function minutesDe(hmTexte: string): number | null {
   if (h > 23 || mi > 59) return null;
   return h * 60 + mi;
 }
+
+/** Horodatage « AAAAMMJJ_HHMMSS » à l'heure de Paris, pour un nom de fichier. */
+export function horodatageParis(now: Date = new Date()): string {
+  const p = new Intl.DateTimeFormat("en-GB", {
+    timeZone: PARIS_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const v = (t: string) => p.find((x) => x.type === t)?.value ?? "00";
+  return `${v("year")}${v("month")}${v("day")}_${v("hour")}${v("minute")}${v("second")}`;
+}

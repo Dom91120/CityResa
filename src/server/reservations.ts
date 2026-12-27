@@ -552,7 +552,6 @@ export async function creerReservation(
     demandeurId = membre?.id ?? null;
   }
   const cfg = await getSettings();
-  const numero = await prochainNumero("RES");
   let statut: ReservationStatus =
     e.statutInitial ?? (espace.requiresValidation ? "a_traiter" : "confirmee");
   // Processus : le dossier est confié à un circuit et à un service ; si ce circuit lui impose
@@ -599,6 +598,8 @@ export async function creerReservation(
       ? prisma.materiel.findMany({ where: { id: { in: e.materiels.map((m) => m.materielId) } } })
       : [],
   ]);
+  // Le numéro se prend en dernier : une création refusée plus haut n'en consomme aucun.
+  const numero = await prochainNumero("RES");
   const r = await prisma.reservation.create({
     data: {
       numero,

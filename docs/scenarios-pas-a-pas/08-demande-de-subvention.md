@@ -107,8 +107,8 @@ des comptes de démonstration est dans le `README.md`.
 12. Revenez sur une fiche déjà remplie (par exemple **Effectifs**), changez une valeur et
     cliquez sur **Enregistrer**. Retournez sur la fiche **Attestation**.
 
-    ✔ **Résultat attendu** : la signature est **annulée** ; le bloc **Signer l'attestation** est
-    de nouveau proposé.
+    ✔ **Résultat attendu** : à l'enregistrement, un message orange annonce que la signature de
+    l'attestation est **annulée** ; le bloc **Signer l'attestation** est de nouveau proposé.
 
 13. Signez de nouveau : **Recevoir mon code**, lecture du code dans la console, saisie, case
     cochée, **Signer**.

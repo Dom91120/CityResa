@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   addParisDays,
   hm,
+  horodatageParis,
   minutesDe,
   parisDateTimeToInstant,
   parisMidnight,
@@ -159,5 +160,12 @@ describe("hm / minutesDe", () => {
     expect(minutesDe("12:75")).toBeNull();
     expect(minutesDe("12h30")).toBeNull();
     expect(minutesDe("")).toBeNull();
+  });
+});
+
+describe("horodatageParis", () => {
+  it("donne l'heure de Paris, hiver comme été", () => {
+    expect(horodatageParis(new Date("2026-12-27T14:33:33Z"))).toBe("20261227_153333");
+    expect(horodatageParis(new Date("2026-07-01T22:05:09Z"))).toBe("20260702_000509");
   });
 });

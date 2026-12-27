@@ -87,8 +87,8 @@ services sans passer par l'administration, prenez Nadia ou Camille (Communicatio
 
 ### Les services et circuits de démonstration
 
-Le jeu de démonstration contient trois services et quatre circuits (module Processus et
-circuits, guide chapitre 12) :
+Le jeu de démonstration contient trois services et quatre circuits de réservation (module
+Processus et circuits, guide chapitre 12) :
 
 | Circuit | Reçoit | Service | Étape |
 | --- | --- | --- | --- |
@@ -486,7 +486,7 @@ vote puis le versement sont enregistrés.
 | 2 | Madeleine | Portail › **Mes subventions** (ch. 1.18) : **Reprendre mon dossier**. | Le dossier porte un numéro provisoire (P…) ; dix fiches, chacune avec une coche verte ou un point orange. |
 | 3 | Madeleine | Parcourez les fiches ; dans **Budget prévisionnel**, saisissez des montants. | Fiche enregistrée (totaux, résultat et part de la subvention se lisent dans l'**Aperçu PDF**). Demandez plus que le total des produits : la fiche passe à l'orange et le dépôt est bloqué. Complétez aussi le solde de fin d'exercice de la fiche **Trésorerie**. |
 | 4 | Madeleine | Fiche **Pièces** : déposez les pièces manquantes (un PDF quelconque), en choisissant leur nature. | Chaque pièce attendue passe du signal orange à la coche verte. |
-| 5 | Madeleine | Fiche **Attestation** : cochez les engagements, **Recevoir mon code**, signez. | Attestation signée. Modifiez ensuite une fiche : la signature est **annulée**, il faut resigner. |
+| 5 | Madeleine | Fiche **Attestation** : cochez les engagements, **Recevoir mon code**, signez. | Attestation signée. Modifiez ensuite une fiche : un message orange annonce que la signature est **annulée**, il faut resigner. |
 | 6 | Madeleine | **Aperçu PDF**, puis **Déposer mon dossier**. | Le bloc « Déposer le dossier » liste ce qui manque tant qu'il manque quelque chose. Au dépôt : numéro définitif (S…), PDF généré, accusé de réception. Le dossier ne se modifie plus. |
 
 ### B. L'instruction
@@ -651,8 +651,8 @@ obligatoire, au-delà de 153 000 € les comptes doivent être certifiés.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Administrateur | **Paramètres** (ch. 9.2 à 9.11) : parcourez les onglets. | Identité de la Ville, portail, réservations, convention, messagerie, SMS, modules, pièces jointes, apparence, données personnelles, sauvegardes. |
-| 2 | Administrateur | Onglet **Modules** : désactivez **Subventions**, enregistrez. | L'entrée disparaît du menu de Sophie et du portail de Sandra. Réactivez. |
+| 1 | Administrateur | **Paramètres** (ch. 9.2 à 9.11) : parcourez les onglets. | Douze onglets : collectivité (l'identité de la Ville), portail, réservations, convention, messagerie, SMS, paiement en ligne, modules, pièces jointes, apparence, données personnelles, sauvegardes. |
+| 2 | Administrateur | Onglet **Modules** : désactivez **Subventions**, enregistrez. | L'entrée disparaît du menu de Sophie, avec **Valorisation**, et du portail de Sandra. Réactivez. |
 | 3 | Administrateur | Onglet **Réservations** : passez « Pièces attendues manquantes ou expirées » sur **Bloquer le dépôt d'une demande sur le portail**. | Une association sans assurance à jour ne peut plus déposer : le portail lui propose **Déposer mes pièces**. Remettez « Signaler seulement ». |
 | 4 | Administrateur | **Référentiels** (ch. 9.15) : ajoutez une nature d'événement (« Loto », par exemple : « Vide-grenier / brocante » existe déjà). | Elle est proposée dans le formulaire de demande. Supprimez-la ensuite (corbeille de sa ligne) : un rechargement de la démonstration ne touche pas aux référentiels. |
 | 5 | Administrateur | **Calendrier des saisons** (ch. 9.16). | Saison active, vacances de la zone C, jours fériés : ce sont eux qui retirent des séances aux récurrences. |
@@ -693,7 +693,7 @@ le décrit, on le simule, on le publie, on le vérifie.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Administrateur | **Processus et circuits** (ch. 12.6) : lisez les quatre circuits et leur ordre. | Trois circuits à règle, puis le Circuit standard « par défaut ». |
+| 1 | Administrateur | **Processus et circuits** (ch. 12.6) : lisez les quatre circuits de réservation et leur ordre (la liste en compte sept, avec celui des campagnes de créneaux et les deux des subventions). | Trois circuits à règle, puis le Circuit standard « par défaut ». |
 | 2 | Administrateur | Onglet **Services** › crayon de **Communication** : vérifiez que le compte de suppléance du scénario 10 est coché ; laissez « Communication Suivi » hors du service. | Quatre membres : Camille, Nadia, Sophie et le compte de suppléance (colonne des membres : « … +1 »). |
 | 3 | Administrateur | Circuit **Salles · associations** › **Étapes** › **Ajouter** : « Relecture par la Communication », nature Relecture, qui répond : le service Communication, délai 3 jours ; critère « Événement ouvert au public » : Oui. | Le circuit passe en **Brouillon v2** ; le bandeau dit « prêt à être publié » et ce qui a changé ; le logigramme montre la nouvelle étape. |
 | 4 | Administrateur | Créez un service d'essai sans membre, tentez la même étape avec lui, puis **Publier**. Supprimez ensuite l'étape d'essai. | Publication refusée : « le service n'a aucun membre ». |

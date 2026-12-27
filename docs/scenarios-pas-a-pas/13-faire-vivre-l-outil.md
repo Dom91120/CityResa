@@ -28,12 +28,12 @@ scénarios 1 à 12 : le journal d'audit en montre les traces.
    de la Ville.
 
 2. Cliquez tour à tour sur chaque onglet, sans rien modifier : **Portail**, **Réservations**,
-   **Convention**, **Messagerie**, **SMS**, **Modules**, **Pièces jointes**, **Apparence**,
-   **Données personnelles**, **Sauvegardes**.
+   **Convention**, **Messagerie**, **SMS**, **Paiement en ligne**, **Modules**, **Pièces
+   jointes**, **Apparence**, **Données personnelles**, **Sauvegardes**.
 
    ✔ **Résultat attendu** : vous avez vu l'identité de la Ville, le portail, les réservations,
-   la convention, la messagerie, les SMS, les modules, les pièces jointes, l'apparence, les
-   données personnelles et la rotation des sauvegardes. Chaque onglet a son propre bouton
+   la convention, la messagerie, les SMS, le paiement en ligne (PayFiP), les modules, les pièces
+   jointes, l'apparence, les données personnelles et la rotation des sauvegardes. Chaque onglet a son propre bouton
    **Enregistrer**.
 
 3. Cliquez sur l'onglet **Modules**. Désactivez l'interrupteur **Demandes de subvention (module
