@@ -4,6 +4,7 @@
  * l'attribution, courriel groupé des décisions. Règles pures dans src/lib/campagnes.ts.
  */
 import type { Prisma } from "@/generated/prisma/client";
+import { ajouterJours } from "@/lib/calendrier";
 import {
   arbitrer,
   type CampagneStatus,
@@ -19,6 +20,7 @@ import {
 } from "@/lib/campagnes";
 import { reglesAuCreneau, verifierRegles } from "@/lib/creneaux";
 import { pluriel } from "@/lib/libelles";
+import { todayParisISO } from "@/lib/paris-time";
 import { auditRecord } from "@/server/audit";
 import { saisonLue } from "@/server/calendrier";
 import { getSettings } from "@/server/config-store";
@@ -356,7 +358,14 @@ export async function attribuerVoeu(
   if (v.status === "attribue" && v.reservationId)
     throw new UserFacingError("Ce vœu est déjà attribué.");
   const cfg = await getSettings();
-  const { premier, recurrence } = voeuVersDemande(v, saisonLue(c.saison));
+  // En cours de saison, la série part du lendemain : aucune séance déjà passée.
+  const saison = saisonLue(c.saison);
+  const demain = ajouterJours(todayParisISO(), 1);
+  if (demain > saison.fin)
+    throw new UserFacingError(
+      "La saison de cette campagne est terminée : plus aucune séance à créer.",
+    );
+  const { premier, recurrence } = voeuVersDemande(v, saison, demain);
   const r = await creerReservation(
     {
       espaceId: v.espaceId,

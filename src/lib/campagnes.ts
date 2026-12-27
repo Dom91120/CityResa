@@ -177,12 +177,18 @@ export function premiereOccurrence(saisonDebut: string, weekday: number): string
   return ajouterJours(saisonDebut, (weekday - jour + 7) % 7);
 }
 
-/** Le premier créneau et la récurrence hebdomadaire d'un vœu sur toute la saison. */
+/**
+ * Le premier créneau et la récurrence hebdomadaire d'un vœu sur la saison. `aPartirDu`
+ * (« YYYY-MM-DD ») borne le départ quand la saison a déjà commencé : un vœu attribué en cours
+ * de saison ne crée aucune séance passée.
+ */
 export function voeuVersDemande(
   v: CreneauHebdo & { horsVacances: boolean },
   saison: { debut: string; fin: string },
+  aPartirDu?: string,
 ): { premier: Intervalle; recurrence: Recurrence } {
-  const jour = premiereOccurrence(saison.debut, v.weekday);
+  const depart = aPartirDu && aPartirDu > saison.debut ? aPartirDu : saison.debut;
+  const jour = premiereOccurrence(depart, v.weekday);
   const startAt = parisDateTimeToInstant(jour, hm(v.startMin));
   const endAt = parisDateTimeToInstant(jour, hm(v.endMin));
   if (!startAt || !endAt) throw new Error("créneau hebdomadaire invalide");

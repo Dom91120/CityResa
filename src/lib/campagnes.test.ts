@@ -140,6 +140,16 @@ describe("du vœu à la demande", () => {
       horsFeries: true,
     });
   });
+  it("en cours de saison, part de la date donnée et non du début de la saison", () => {
+    const v = { weekday: 4, startMin: 20 * 60, endMin: 22 * 60, horsVacances: true };
+    const saison = { debut: "2026-09-01", fin: "2027-08-31" };
+    // Le 28 décembre 2026 est un lundi : premier jeudi le 31.
+    const w = toParisWall(voeuVersDemande(v, saison, "2026-12-28").premier.startAt);
+    expect([w.y, w.mo, w.da]).toEqual([2026, 12, 31]);
+    // Avant le début de la saison, la date ne joue pas.
+    const avant = toParisWall(voeuVersDemande(v, saison, "2026-06-15").premier.startAt);
+    expect([avant.y, avant.mo, avant.da]).toEqual([2026, 9, 3]);
+  });
 });
 
 describe("statuts et bilan", () => {

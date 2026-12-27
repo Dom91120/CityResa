@@ -382,7 +382,7 @@ même créneau.
 
 **Règles illustrées** — plusieurs campagnes peuvent être ouvertes en même temps, sur des espaces distincts ; ordre de priorité
 (Ville, collectivité ou scolaire, association conventionnée, association, autres), puis
-ancienneté du dépôt ; un vœu attribué devient un dossier sur toute la saison ; chaque séance se
+ancienneté du dépôt ; un vœu attribué devient un dossier sur toute la saison (sur ce qu'il en reste, s'il est attribué en cours de saison : aucune séance passée) ; chaque séance se
 modifie ou s'annule seule ; les heures constatées remplacent les heures prévues dans la
 valorisation.
 

@@ -289,7 +289,8 @@ Cette partie se joue **avant l'étape 20** (l'arbitrage), à la place du déroul
   espaces distincts.
 - L'ordre de priorité est : Ville, collectivité ou scolaire, association conventionnée,
   association, autres ; puis l'ancienneté du dépôt.
-- Un vœu attribué devient un dossier sur toute la saison.
+- Un vœu attribué devient un dossier sur toute la saison ; attribué en cours de saison, comme
+  ici, il part du lendemain de l'attribution et ne crée aucune séance passée.
 - Chaque séance se modifie ou s'annule seule.
 - Les heures constatées remplacent les heures prévues dans la valorisation.
 
