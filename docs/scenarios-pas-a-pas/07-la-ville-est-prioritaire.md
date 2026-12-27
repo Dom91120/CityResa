@@ -168,7 +168,9 @@ courriels et les codes de signature y sont simulés.
 23. Dans la fenêtre du back-office, déconnectez Sophie et connectez-vous avec le compte de
     Karim. Dans le menu de gauche, cliquez sur **Planning**. Avec les flèches, repérez une
     semaine où le **Gymnase les Sablons** porte des réservations entre le lundi et le
-    vendredi (par exemple l'entraînement de basket du mardi, R260049).
+    vendredi (par exemple l'entraînement de basket du mardi, R260049). Écartez la semaine où le
+    gymnase est déjà fermé pour « Travaux : reprise du sol sportif » : la série n'y a pas de
+    séance.
 
 24. Un blocage de plusieurs jours se pose du planning (**Bloquer un créneau**, champs **Du** et
     **Au**) ou de la fiche de l'espace. Ici, passez par la fiche : dans le menu de gauche, cliquez
@@ -183,7 +185,9 @@ courriels et les codes de signature y sont simulés.
 25. Sous **Suite à donner**, laissez activés **Annuler les créneaux touchés** et **Prévenir les
     usagers par courriel**, puis cliquez sur **Fermer l'espace**.
 
-    ✔ **Résultat attendu** : les créneaux sont annulés et retirés des montants. Un dossier
+    ✔ **Résultat attendu** : le message « Fermeture posée sur Gymnase les Sablons (…) :
+    1 dossier concerné, 1 créneau annulé, 1 usager prévenu. » s'affiche (les nombres suivent
+    la semaine choisie). Les créneaux sont annulés et retirés des montants. Un dossier
     dont la fermeture couvre tous les créneaux est laissé tel quel : il reste à l'annuler ou à
     le reporter depuis sa fiche. La console du serveur montre un courriel « Fermeture
     exceptionnelle » par dossier. Le blocage est hachuré au planning. Chaque dossier dont un
