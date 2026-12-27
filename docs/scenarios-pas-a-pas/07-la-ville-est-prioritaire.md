@@ -71,7 +71,7 @@ courriels et les codes de signature y sont simulés.
 > compte `sophie.martin@exemple.fr`.
 
 9. Dans le menu de gauche, cliquez sur **Réservations**. Dans le champ de recherche de la
-   liste, saisissez `R260004` et validez, puis ouvrez ce dossier : l'entraînement de twirling
+   liste, saisissez `R260003` et validez, puis ouvrez ce dossier : l'entraînement de twirling
    du jeudi soir à la Salle de la Folie Desmares, un dossier récurrent confirmé d'une
    association.
 
@@ -106,10 +106,10 @@ courriels et les codes de signature y sont simulés.
     ✔ **Résultat attendu** : le visa demandé figure dans la liste, avec la mention
     « Réquisition envisagée : Conseil municipal ».
 
-15. Sur la ligne du dossier R260004, cliquez sur **Visa accordé**, puis validez avec **Visa
+15. Sur la ligne du dossier R260003, cliquez sur **Visa accordé**, puis validez avec **Visa
     accordé** dans la fenêtre qui s'ouvre.
 
-    ✔ **Résultat attendu** : le message « Visa accordé · dossier R260004. » s'affiche et
+    ✔ **Résultat attendu** : le message « Visa accordé · dossier R260003. » s'affiche et
     l'étape quitte la liste. Sophie est prévenue par la cloche.
 
 16. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.
@@ -119,7 +119,7 @@ courriels et les codes de signature y sont simulés.
 > **Vous êtes** Sophie Martin, agent (Gestionnaire, Vie associative). Fenêtre du back-office,
 > compte `sophie.martin@exemple.fr`.
 
-17. Connectez-vous avec le compte de Sophie et rouvrez le dossier **R260004**. Refaites la
+17. Connectez-vous avec le compte de Sophie et rouvrez le dossier **R260003**. Refaites la
     réquisition, comme aux étapes 10 à 12 : même séance, événement `Conseil municipal`,
     **Déplacer** sur un créneau proposé, les deux interrupteurs activés, puis
     **Réquisitionner**.
@@ -137,7 +137,7 @@ courriels et les codes de signature y sont simulés.
     l'avance. ») : activez **Passer outre le délai et l'horizon**, choisissez de nouveau
     « Confirmée », puis recréez.
 
-19. Rouvrez le dossier **R260004** et dépliez la section **Historique**.
+19. Rouvrez le dossier **R260003** et dépliez la section **Historique**.
 
     ✔ **Résultat attendu** : l'historique du dossier de l'association porte « Réquisition
     municipale » et son motif.

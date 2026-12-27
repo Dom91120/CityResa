@@ -23,7 +23,7 @@ encore (Administration › **Processus et circuits** › **Services** › crayon
 associative** › **Suppléé par** : « — personne — ») : tant qu'elle dure, Nadia et Camille
 décident aussi pour la Vie associative, et les constats des parties A, D et E ne tiennent plus.
 
-Les parties J et K supposent que le dossier R260009 attend encore son visa et que son circuit
+Les parties J et K supposent que le dossier R260008 attend encore son visa et que son circuit
 est en version 1. Le scénario 14 accorde ce visa et republie le circuit : si vous l'avez joué,
 rechargez le jeu de démonstration (`pnpm db:demo --reset`) avant ces deux parties.
 
@@ -44,7 +44,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
    d'entreprises, celles de la Communication. Le bouton des services affiche **Mes services**.
 
 3. Cliquez sur le bouton **Mes services**, choisissez **Tous les services**, puis ouvrez le
-   dossier R260009 (« Démonstration et initiation à l'aïkido », Salle Henri Matisse), celui
+   dossier R260008 (« Démonstration et initiation à l'aïkido », Salle Henri Matisse), celui
    d'une association.
 
    ✔ **Résultat attendu** : Nadia lit le dossier. La décision revient à la Vie associative : la
@@ -82,7 +82,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > `sophie.martin@exemple.fr`.
 
 8. Dans la fenêtre du back-office, déconnectez Nadia et connectez-vous avec le compte de Sophie.
-   Dans **Réservations**, ouvrez le dossier R260003 (« Éveil à la danse des tout-petits »,
+   Dans **Réservations**, ouvrez le dossier R260002 (« Éveil à la danse des tout-petits »,
    Around dance, Salle Gabriel Péri), confirmé et confié à la Vie associative. Dépliez la
    section **Documents**, cliquez sur **Régénérer la convention**, puis sur **Confirmer**.
 
@@ -99,7 +99,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > `karim.benali@exemple.fr`.
 
 10. Déconnectez Sophie et connectez-vous avec le compte de Karim. Dans **Réservations**, ouvrez
-    le dossier R260019 (« Stage de ken jutsu », Gymnase les Sablons), accepté et confié au
+    le dossier R260018 (« Stage de ken jutsu », Gymnase les Sablons), accepté et confié au
     Service des sports. Cliquez sur **Régénérer la convention**, puis sur **Aperçu PDF**, comme
     aux étapes 8 et 9.
 
@@ -123,16 +123,16 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     et un **Motif**. Cliquez sur **Bloquer**.
 
     ✔ **Résultat attendu** : la page **Fermeture exceptionnelle** s'ouvre, avec l'aperçu des
-    réservations touchées : le Conseil municipal du mercredi (R260023, sans service) et
-    l'entraînement de twirling du jeudi (R260004). Ce dernier y est marqué « Vie associative ·
+    réservations touchées : le Conseil municipal du mercredi (R260022, sans service) et
+    l'entraînement de twirling du jeudi (R260003). Ce dernier y est marqué « Vie associative ·
     décide de l'annulation ».
 
 13. Laissez cochées les cases **Annuler les créneaux touchés** et **Prévenir les usagers par
     courriel**, puis cliquez sur **Fermer l'espace**.
 
-    ✔ **Résultat attendu** : seul le créneau du dossier sans service (R260023) est annulé ;
-    celui de R260004 reste en place. Sophie reçoit par la cloche « Fermeture exceptionnelle ·
-    R260004 » (à vérifier quand vous reprendrez son compte, à l'étape 15).
+    ✔ **Résultat attendu** : seul le créneau du dossier sans service (R260022) est annulé ;
+    celui de R260003 reste en place. Sophie reçoit par la cloche « Fermeture exceptionnelle ·
+    R260003 » (à vérifier quand vous reprendrez son compte, à l'étape 15).
 
 ## E. Camille Roche, responsable de la Communication
 
@@ -155,7 +155,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > `sophie.martin@exemple.fr`.
 
 15. Déconnectez Camille et connectez-vous avec le compte de Sophie. Dans **Réservations**,
-    ouvrez le dossier R260016 (« Repas de famille (baptême) », 1 141 €). Une facture ne
+    ouvrez le dossier R260015 (« Repas de famille (baptême) », 1 141 €). Une facture ne
     s'émet qu'une fois la convention signée : si le dossier est encore « À signer », marquez-le
     signé comme au scénario 14 (**Marquer signée (papier)**). Sur un dossier ordinaire,
     l'acompte part d'office à la signature ; ici, il attend le visa de la régie. Dans la
@@ -169,22 +169,22 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > compte `helene.petit@exemple.fr`.
 
 16. Déconnectez Sophie et connectez-vous avec le compte d'Hélène. Dans le menu de gauche,
-    cliquez sur **Mes étapes**. Sur l'étape du dossier R260016, cliquez sur **Visa accordé**,
+    cliquez sur **Mes étapes**. Sur l'étape du dossier R260015, cliquez sur **Visa accordé**,
     puis de nouveau sur **Visa accordé** dans la fenêtre qui s'ouvre.
 
-    ✔ **Résultat attendu** : le message « Visa accordé · dossier R260016. » s'affiche et
+    ✔ **Résultat attendu** : le message « Visa accordé · dossier R260015. » s'affiche et
     l'étape quitte **Mes étapes** d'Hélène.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
-17. Déconnectez Hélène et connectez-vous avec le compte de Sophie. Rouvrez le dossier R260016
+17. Déconnectez Hélène et connectez-vous avec le compte de Sophie. Rouvrez le dossier R260015
     et, dans la section **Factures & caution**, cliquez de nouveau sur **Facturer l'acompte**.
 
     ✔ **Résultat attendu** : après l'accord, la facture d'acompte et la caution partent
     ensemble, dans un seul courriel.
 
-18. Ouvrez le dossier R260021 (« Baby shower », 285 €, déjà signé) et, dans la section
+18. Ouvrez le dossier R260020 (« Baby shower », 285 €, déjà signé) et, dans la section
     **Factures**, cliquez sur **Facturer le solde**.
 
     ✔ **Résultat attendu** : la facture part sans visa : le dossier est sous le seuil de
@@ -289,7 +289,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
-32. Déconnectez Karim et connectez-vous avec le compte de Sophie. Ouvrez le dossier R260009 et
+32. Déconnectez Karim et connectez-vous avec le compte de Sophie. Ouvrez le dossier R260008 et
     lisez la carte **Circuit**.
 
     ✔ **Résultat attendu** : la carte indique l'échéance du visa attendu de l'élu (« attendu
@@ -326,21 +326,21 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
     ✔ **Résultat attendu** : l'échéance de l'étape est en rouge. Dans la console du serveur, à
     la suite de la commande de l'étape 33, le courriel « En retard : Visa de l'élu sur la
-    gratuité · R260009 » est adressé à Pierre.
+    gratuité · R260008 » est adressé à Pierre.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
 38. Déconnectez Pierre et connectez-vous avec le compte de Sophie. Cliquez sur la cloche.
 
-    ✔ **Résultat attendu** : une notification « Étape en retard · R260009 ». Sophie la reçoit
+    ✔ **Résultat attendu** : une notification « Étape en retard · R260008 ». Sophie la reçoit
     parce qu'elle est responsable du service.
 
-39. Ouvrez le dossier R260009 et dépliez la section **Historique**.
+39. Ouvrez le dossier R260008 et dépliez la section **Historique**.
 
     ✔ **Résultat attendu** : l'historique porte « Étape en retard relancée ».
 
-## K. Variante : le silence vaut accord (dossier R260009)
+## K. Variante : le silence vaut accord (dossier R260008)
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
@@ -364,7 +364,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > `sophie.martin@exemple.fr`.
 
 43. Déconnectez l'administrateur et connectez-vous avec le compte de Sophie. Ouvrez le dossier
-    R260009. Dans la carte **Circuit**, cliquez sur le bouton **Passer à la version…** (il
+    R260008. Dans la carte **Circuit**, cliquez sur le bouton **Passer à la version…** (il
     porte le numéro de la version en service : 2 sur une base fraîche), puis sur
     **Confirmer**.
 
@@ -388,9 +388,9 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
 45. Dans la fenêtre du back-office, rechargez la page et cliquez sur la cloche.
 
-    ✔ **Résultat attendu** : une notification « Visa accordé d'office · R260009 ».
+    ✔ **Résultat attendu** : une notification « Visa accordé d'office · R260008 ».
 
-46. Ouvrez le dossier R260009 et lisez la carte **Circuit**.
+46. Ouvrez le dossier R260008 et lisez la carte **Circuit**.
 
     ✔ **Résultat attendu** : la carte indique « Visa accordé … d'office : sans réponse à
     l'échéance ».

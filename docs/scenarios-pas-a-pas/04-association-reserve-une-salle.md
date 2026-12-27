@@ -145,7 +145,7 @@ sont données en relatif : choisissez un jour hors jours fériés.
     puis cliquez dessus.
 
     ✔ **Résultat attendu** : le compteur de **Mes étapes** est à 2 : le dossier de Martine et
-    le dossier R260009, qui attendait déjà son visa.
+    le dossier R260008, qui attendait déjà son visa.
 
 19. Cliquez sur le dossier de Martine pour le lire, puis revenez à **Mes étapes**. Sur sa ligne,
     cliquez sur **Visa accordé** ; dans la fenêtre qui s'ouvre, saisissez un **Commentaire

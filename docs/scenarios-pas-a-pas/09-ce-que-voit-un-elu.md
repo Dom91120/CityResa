@@ -8,7 +8,7 @@ l'application avec son compte pour voir ce qu'un élu lit, les deux seules chose
 
 **Comptes** — Pierre Durand ; Sophie Martin pour la dernière vérification.
 
-**Avant de commencer** — Une seule fenêtre suffit, celle du back-office. Le dossier R260009 du
+**Avant de commencer** — Une seule fenêtre suffit, celle du back-office. Le dossier R260008 du
 jeu de démonstration (la demande de salle d'une association extérieure, confiée à la Vie
 associative) attend déjà le visa de Pierre. Le mot de passe commun des comptes de démonstration est dans le `README.md`.
 
@@ -62,9 +62,9 @@ associative) attend déjà le visa de Pierre. Le mot de passe commun des comptes
 
 7. Dans le menu de gauche, cliquez sur **Mes étapes**.
 
-   ✔ **Résultat attendu** : dans l'onglet **Pour moi**, le dossier R260009 attend son visa.
+   ✔ **Résultat attendu** : dans l'onglet **Pour moi**, le dossier R260008 attend son visa.
 
-8. Cliquez sur le dossier R260009 pour l'ouvrir.
+8. Cliquez sur le dossier R260008 pour l'ouvrir.
 
    ✔ **Résultat attendu** : Pierre lit tout le dossier, sans bouton de décision : ni
    **Approuver**, ni **Décliner**. La carte **Circuit** lui propose seulement **Visa accordé**
@@ -78,7 +78,7 @@ associative) attend déjà le visa de Pierre. Le mot de passe commun des comptes
 
 10. Saisissez un **Motif**, puis validez avec **Visa refusé**.
 
-    ✔ **Résultat attendu** : le message « Visa refusé · dossier R260009. » s'affiche et l'étape
+    ✔ **Résultat attendu** : le message « Visa refusé · dossier R260008. » s'affiche et l'étape
     quitte la liste de Pierre.
 
 11. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.
@@ -87,7 +87,7 @@ associative) attend déjà le visa de Pierre. Le mot de passe commun des comptes
 > back-office, compte `sophie.martin@exemple.fr`.
 
 12. Connectez-vous avec le compte de Sophie, qui avait demandé le visa. Dans **Réservations**,
-    ouvrez le dossier R260009 et lisez la carte **Circuit**. Cliquez sur **Approuver**, puis validez avec
+    ouvrez le dossier R260008 et lisez la carte **Circuit**. Cliquez sur **Approuver**, puis validez avec
     **Approuver** au bas du panneau.
 
     ✔ **Résultat attendu** : la carte **Circuit** montre le visa refusé et le motif de Pierre.

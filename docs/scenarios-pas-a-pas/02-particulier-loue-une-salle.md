@@ -370,7 +370,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     ✔ **Résultat attendu** : le devis applique le tarif « extérieur » : 400 € la journée.
 
 54. Toujours avec Antoine, demandez un créneau **déjà pris** sur la même salle (par exemple le
-    dimanche 20/12/2026 de `13:00` à `17:00`, occupé par le dossier R260026). Saisissez un
+    dimanche 03/01/2027 de `13:00` à `17:00`, occupé par le dossier R260025). Saisissez un
     **Objet**, un **Nombre de participants prévus**, cochez l'acceptation du règlement, puis
     cliquez sur **Envoyer ma demande**.
 

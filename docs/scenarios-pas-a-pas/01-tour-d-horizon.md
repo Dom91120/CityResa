@@ -61,10 +61,10 @@ le back-office, une fenêtre de navigation privée pour le portail.
 
 7. Dans le menu de gauche, cliquez sur **Réservations**. Parcourez la liste.
 
-   ✔ **Résultat attendu** : aucun dossier d'une salle ; le dossier R260017 (Salle de la Folie
+   ✔ **Résultat attendu** : aucun dossier d'une salle ; le dossier R260016 (Salle de la Folie
    Desmares) n'y est pas.
 
-8. Dans la barre d'adresse, ouvrez `http://localhost:3000/reservations/17`.
+8. Dans la barre d'adresse, ouvrez `http://localhost:3000/reservations/16`.
 
    ✔ **Résultat attendu** : vous êtes ramené à la liste des réservations, avec le message « Ce
    dossier ne relève pas des espaces dont vous avez la charge. »

@@ -126,7 +126,7 @@ d'utilisation du jeu de démonstration doivent être en place (Paramètres, ongl
     créneau sort des horaires d'ouverture de l'espace. » Les règles de l'espace s'appliquent
     comme sur le portail.
 
-15. Dans le menu de gauche, cliquez sur **Réservations**. Cherchez le dossier `R260017` (Ctrl K,
+15. Dans le menu de gauche, cliquez sur **Réservations**. Cherchez le dossier `R260016` (Ctrl K,
     ou la liste) et ouvrez-le.
 
     ✔ **Résultat attendu** : c'est la conférence « IA et collectivités » de l'Atelier Numérique
@@ -138,8 +138,8 @@ d'utilisation du jeu de démonstration doivent être en place (Paramètres, ongl
 
     ✔ **Résultat attendu** : le message « Relance envoyée à julien.bernard@exemple.fr. »
     s'affiche. Dans la console du serveur, un courriel « Convention à nous retourner signée pour
-    la réservation R260017 » est adressé à Julien, avec la pièce jointe
-    `convention-R260017.pdf`. Il ne contient aucun lien vers le portail.
+    la réservation R260016 » est adressé à Julien, avec la pièce jointe
+    `convention-R260016.pdf`. Il ne contient aucun lien vers le portail.
 
 17. Toujours dans la carte **Convention à signer**, cliquez sur **Marquer signée (papier)**.
     Le **Nom du signataire** est prérempli (`Julien Bernard`) : vérifiez-le, puis cliquez sur

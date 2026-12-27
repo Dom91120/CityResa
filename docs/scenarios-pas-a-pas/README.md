@@ -1,6 +1,6 @@
 # CityRésa — scénarios pas à pas
 
-Ce document reprend les dix-huit scénarios de test et de prise en main de `docs/SCENARIOS.md`,
+Ce document reprend les dix-neuf scénarios de test et de prise en main de `docs/SCENARIOS.md`,
 dans une version **guidée** : chaque action est décrite (où cliquer, quoi saisir), sous le compte
 de la personne qui la fait, et suivie du **résultat attendu**. Il s'adresse à quelqu'un qui
 découvre l'outil, ou qui veut dérouler un test sans rien avoir à deviner.
@@ -107,7 +107,7 @@ qui met les mêmes salles à disposition des associations. Le **Service des spor
   synthétique.
 - Les dates sont données en relatif (« dans trois semaines ») : choisissez un jour ouvré, hors
   jours fériés.
-- Les numéros de dossier (R260017, S270002…) sont ceux du jeu de démonstration fraîchement
+- Les numéros de dossier (R260016, S270002…) sont ceux du jeu de démonstration fraîchement
   rechargé.
 
 ## Les scénarios
@@ -132,3 +132,4 @@ qui met les mêmes salles à disposition des associations. Le **Service des spor
 | 16 | Trois comptes, trois services | Tous | 20 min |
 | 17 | Démarrer sans portail, puis l'ouvrir | Administrateur, Vie associative | 35 min |
 | 18 | Payer une facture en ligne | Administrateur, Communication | 15 min |
+| 19 | Une exposition de plusieurs jours | Communication | 15 min |

@@ -104,7 +104,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 ## D. Simuler avant de publier
 
 11. Repérez d'abord le numéro d'un dossier d'association ouvert au public sur une salle : dans
-    le jeu de démonstration, R260015 (« Spectacle de fin d'année des enfants », Around dance,
+    le jeu de démonstration, R260014 (« Spectacle de fin d'année des enfants », Around dance,
     Salle de la Folie Desmares).
 
 12. Revenez à **Processus et circuits** et cliquez sur **Simuler**, en haut à droite.
@@ -339,7 +339,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
-42. Ouvrez le dossier R260009, qui attend déjà son visa. Sur la carte **Circuit**, cliquez sur
+42. Ouvrez le dossier R260008, qui attend déjà son visa. Sur la carte **Circuit**, cliquez sur
     le bouton **Passer à la version…** (il porte le numéro de la version en service) et
     confirmez.
 
@@ -351,7 +351,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 > `pierre.durand@exemple.fr`.
 
 43. Déconnectez Sophie et connectez-vous avec le compte de Pierre. Dans **Mes étapes**,
-    répondez au visa du dossier R260009 par **Visa accordé**, et validez dans la fenêtre.
+    répondez au visa du dossier R260008 par **Visa accordé**, et validez dans la fenêtre.
 
     ✔ **Résultat attendu** : l'étape quitte les **Mes étapes** de Pierre.
 
@@ -362,7 +362,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     notifications, puis **Mes étapes**.
 
     ✔ **Résultat attendu** : Camille a reçu la réponse de Pierre par la cloche (« Visa
-    accordé · R260009 »). Quand une étape en copie est demandée ou redemandée, elle reçoit
+    accordé · R260008 »). Quand une étape en copie est demandée ou redemandée, elle reçoit
     « Pour information ». Ce visa n'apparaît pas dans ses **Mes étapes** : être en copie
     n'oblige pas à répondre.
 
@@ -380,7 +380,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
-46. Connectez-vous avec le compte de Sophie. Ouvrez le dossier R260004 (l'entraînement de
+46. Connectez-vous avec le compte de Sophie. Ouvrez le dossier R260003 (l'entraînement de
     twirling du jeudi soir, Salle de la Folie Desmares) et, sur sa carte **Circuit**,
     faites-le passer sur la nouvelle version comme à l'étape 42.
 
@@ -392,13 +392,13 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     eaux`, puis cliquez sur **Bloquer**.
 
     ✔ **Résultat attendu** : comme des réservations sont touchées, la page **Fermeture
-    exceptionnelle** s'ouvre. Son aperçu indique pour R260004 « Avant l'annulation : Visa de
+    exceptionnelle** s'ouvre. Son aperçu indique pour R260003 « Avant l'annulation : Visa de
     l'élu avant d'annuler ».
 
 48. Laissez **Annuler les créneaux touchés** activé et cliquez sur **Fermer l'espace**.
 
-    ✔ **Résultat attendu** : le créneau du Conseil municipal (R260023), s'il tombe sur ces
-    deux jours, est annulé ; celui de R260004 reste en place : le message précise qu'un dossier
+    ✔ **Résultat attendu** : le créneau du Conseil municipal (R260022), s'il tombe sur ces
+    deux jours, est annulé ; celui de R260003 reste en place : le message précise qu'un dossier
     attend une étape de son circuit. Pierre Durand reçoit le visa dans ses **Mes étapes**,
     avec la période et le motif.
 
@@ -419,7 +419,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
-50. Ouvrez le dossier R260016 (« Repas de famille (baptême) », accepté, plus de 1 000 €) et
+50. Ouvrez le dossier R260015 (« Repas de famille (baptême) », accepté, plus de 1 000 €) et
     faites-le passer sur la nouvelle version depuis sa carte **Circuit** : **Passer à la
     version 2**, puis **Confirmer**.
 
@@ -441,7 +441,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     attente » dans la carte **Circuit**), la section **Documents** porte la « Convention
     signée », et l'**Historique** porte « Facture en attente ». Dans la console, le courriel
     adressé à Hélène Petit porte la consigne et la ligne
-    « [pièce jointe] convention-R260016-signee.pdf ».
+    « [pièce jointe] convention-R260015-signee.pdf ».
 
 53. Dépliez la section **Factures & caution** (elle est vide) et cliquez sur **Facturer l'acompte
     (342,30 €)**.

@@ -101,7 +101,7 @@ Camille Roche est responsable de la Communication. La directrice de la communica
 Vasseur (personnage fictif, sans compte), signe les conventions de la Communication et celles de
 la Vie associative ; le Service des sports n'a pas de signataire, celui de la collectivité signe
 pour lui. La délégation « Sports, vie associative et fêtes » est confiée à Pierre Durand. Le
-dossier R260009 attend déjà son visa.
+dossier R260008 attend déjà son visa.
 
 Deux circuits de subvention complètent le jeu : les demandes des **associations sportives** sont
 instruites par le Service des sports (Karim), les **autres** par la Vie associative (Sophie) ;
@@ -113,8 +113,8 @@ Un circuit « Campagnes de créneaux » demande le visa de l'élu avant que les 
 campagne soient prévenus (scénario 5). Toutes les étapes du jeu se closent à la première
 réponse ; le scénario 14 montre les règles « tous » et « majorité ».
 
-Trois étapes ont déjà reçu leur réponse (un visa de gratuité sur R260027, deux visas du
-responsable sur les refus R260037 et R260039, dont un hors délai) : elles alimentent l'onglet
+Trois étapes ont déjà reçu leur réponse (un visa de gratuité sur R260026, deux visas du
+responsable sur les refus R260036 et R260038, dont un hors délai) : elles alimentent l'onglet
 **Délais** de « Mes étapes ».
 
 ### Comment lire un scénario
@@ -148,6 +148,7 @@ responsable sur les refus R260037 et R260039, dont un hors délai) : elles alime
 | 16 | Trois comptes, trois services | Tous | 20 min | Comptes par service, service nommé, étapes en retard |
 | 17 | Démarrer sans portail, puis l'ouvrir | Administrateur, Vie associative | 35 min | Portail fermé, saisie par les agents, invitations, conditions d'utilisation |
 | 18 | Payer une facture en ligne | Administrateur, Communication | 15 min | PayFiP en mode simulateur, règlement automatique, journal des paiements en ligne |
+| 19 | Une exposition de plusieurs jours | Communication | 15 min | Occupation continue : la salle et le matériel tenus entre les créneaux |
 
 ---
 
@@ -162,7 +163,7 @@ chacun. Les mêmes données ne donnent pas les mêmes écrans.
 | 2 | Sophie | Ouvrez **Espaces**. | Les huit salles ; aucun gymnase. Le filtre « Secteur » ne propose rien d'utile : elle n'a qu'un secteur. |
 | 3 | Sophie | Ouvrez **Mon équipe** (ch. 5). | Les agents du secteur Salles (elle-même, Nadia, Camille) et les agents transversaux (Pierre, Hélène). La colonne **Service** nomme le ou les services de chacun (Sophie : Vie associative et Communication ; un tiret pour Pierre et Hélène). Karim, du secteur Sports, n'y est pas. |
 | 4 | Karim | Connectez-vous ; lisez le tableau de bord. | Demandes à traiter : uniquement des **équipements sportifs**. Pas d'entrée **Mon équipe** ni de rubrique Administration dans son menu. |
-| 5 | Karim | Ouvrez **Réservations**, puis cherchez « R260017 » avec Ctrl K (un dossier de salle). | Le dossier d'une salle n'est pas dans sa liste ; s'il en saisit l'adresse (`/reservations/17`), il est ramené à la liste avec « Ce dossier ne relève pas des espaces dont vous avez la charge. » |
+| 5 | Karim | Ouvrez **Réservations**, puis cherchez « R260016 » avec Ctrl K (un dossier de salle). | Le dossier d'une salle n'est pas dans sa liste ; s'il en saisit l'adresse (`/reservations/16`), il est ramené à la liste avec « Ce dossier ne relève pas des espaces dont vous avez la charge. » |
 | 6 | Karim | Ouvrez **Subventions**, puis un dossier d'Around dance et celui du TTMC. | Son rôle « Agent instructeur » a l'écriture sur les subventions, mais il n'instruit que les dossiers de son service : aucun bouton sur Around dance (Vie associative), les boutons d'instruction sur le TTMC (association sportive). |
 | 7 | Pierre | Connectez-vous. | Tableau de bord complet, salles et sports confondus ; pas de lien **+ Nouvelle réservation** dans la barre du haut. |
 | 8 | Pierre | Ouvrez une demande « À traiter ». | Aucun bouton **Approuver** ni **Décliner**. |
@@ -321,7 +322,7 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | --- | --- | --- | --- |
 | 9 | Sophie | **+ Nouvelle réservation** pour **Martine Dupont** (particulier), Salle Gabriel Péri, dans trois semaines ; dans Décision, activez **Mise à disposition gratuite** sans fondement. | Refus : le fondement est obligatoire. |
 | 10 | Sophie | Réactivez **Mise à disposition gratuite** (remise à l'arrêt par le refus), saisissez le fondement (« Intérêt général – fête de quartier »), statut initial « Confirmée ». | Le dossier naît **À traiter**, pas « Confirmée » : son circuit soumet la gratuité accordée à la main au **visa de l'élu**. Carte **Circuit** : « L'acceptation attend : Visa de l'élu sur la gratuité », étape « En attente » ; historique « Dossier retenu par son circuit ». |
-| 10 bis | Pierre | **Mes étapes** (compteur à 2 avec R260009) : ouvrez le dossier, puis **Visa accordé** avec un commentaire. | L'étape passe « Visa accordé » ; Sophie est prévenue par la cloche. |
+| 10 bis | Pierre | **Mes étapes** (compteur à 2 avec R260008) : ouvrez le dossier, puis **Visa accordé** avec un commentaire. | L'étape passe « Visa accordé » ; Sophie est prévenue par la cloche. |
 | 10 ter | Sophie | Rouvrez le dossier, **Approuver** en laissant la gratuité et son fondement. | **À signer** ; pastille **Gratuité** dans Montants ; redevance et caution à zéro ; aucune facture. Essayez avant le visa : l'approbation est retenue avec un message jaune. |
 
 ### C. L'association extérieure à valider
@@ -444,7 +445,7 @@ association y a son créneau. Puis des travaux ferment un gymnase une semaine.
 | --- | --- | --- | --- |
 | 1 | Léa | Portail : demandez la Salle Gabriel Péri pour une réunion, dans deux semaines. | Profil « Service de la collectivité » : devis **gratuit**, sans caution (un service de la Ville n'en verse pas). |
 | 2 | Sophie | Approuvez ; laissez Léa signer. | Confirmée, sans facture ni caution. |
-| 3 | Sophie | Ouvrez un dossier **récurrent confirmé** d'une association à la Folie Desmares (R260004, l'entraînement de twirling du jeudi soir). Sur une séance à venir, dans plus de quatorze jours (délai de la salle), icône de bâtiment public : **Réquisitionner ce créneau pour la Ville** (ch. 2.14). | Page « Priorité municipale ». |
+| 3 | Sophie | Ouvrez un dossier **récurrent confirmé** d'une association à la Folie Desmares (R260003, l'entraînement de twirling du jeudi soir). Sur une séance à venir, dans plus de quatorze jours (délai de la salle), icône de bâtiment public : **Réquisitionner ce créneau pour la Ville** (ch. 2.14). | Page « Priorité municipale ». |
 | 4 | Sophie | Événement « Conseil municipal » ; **Déplacer** sur l'un des créneaux libres proposés ; laissez **Prévenir l'usager** et **Enchaîner sur la saisie** ; **Réquisitionner**. | La réquisition est **retenue** : le circuit des associations demande le visa de l'élu. Message jaune ; carte **Circuit** : « La réquisition attend : Visa de l'élu sur la réquisition ». Rien n'a bougé. |
 | 4 bis | Pierre | **Mes étapes** : le visa demandé, avec « Réquisition envisagée : Conseil municipal ». **Visa accordé**. | Sophie est prévenue par la cloche. |
 | 4 ter | Sophie | Refaites la réquisition. | Le créneau de l'association est déplacé, un avenant est édité (convention signée), le courriel « Priorité municipale » est dans la console ; la page de saisie s'ouvre pré-remplie sur le créneau libéré. |
@@ -555,7 +556,7 @@ budget.
 | 3 | Pierre | **Planning**, **Réservations**, **Usagers**, **Paiements**. | Tout se lit ; aucun bouton de création, de décision ou de modification. |
 | 4 | Pierre | **Valorisation**. | Le total des aides par association. Il a aussi le bouton **Figer l'exercice et déposer les attestations**, parce que le rôle Élu a l'écriture sur les subventions : à noter « À revoir », ce geste revient au service. |
 | 5 | Pierre | **Subventions** : donnez un avis (scénario 8). | Avec le visa, la seule autre action de l'élu. |
-| 6 | Pierre | **Mes étapes** : le dossier R260009 attend son visa. Ouvrez-le, puis **Visa refusé** avec un motif. | Il lit tout le dossier sans bouton de décision ; le refus exige un motif ; côté Sophie (le dossier, à la Salle Henri Matisse, relève de la Vie associative), l'approbation reste retenue et l'étape se **redemande**. |
+| 6 | Pierre | **Mes étapes** : le dossier R260008 attend son visa. Ouvrez-le, puis **Visa refusé** avec un motif. | Il lit tout le dossier sans bouton de décision ; le refus exige un motif ; côté Sophie (le dossier, à la Salle Henri Matisse, relève de la Vie associative), l'approbation reste retenue et l'étape se **redemande**. |
 
 > **Écart E3, traité en partie** — Le module Processus et circuits permet de soumettre une
 > acceptation, un refus, une annulation ou une réquisition à un avis ou à un visa d'élu. Le jeu
@@ -704,9 +705,9 @@ le décrit, on le simule, on le publie, on le vérifie.
 | 11a | Sophie | Sur ce dossier : **Passer à la version 2**, confirmez. | La carte affiche **v2** ; une étape déjà demandée y figure toujours avec sa réponse ; l'historique porte « Circuit : passage à la version 2 ». La relecture ajoutée à l'étape 3 s'applique désormais à ce dossier s'il est ouvert au public. |
 | 12 | Administrateur | Service **Vie associative** : **Suppléé par** Communication, du jour à dans une semaine. Ajoutez au circuit « Salles · associations » une étape adressée au « service du dossier », publiez, provoquez-la. | Les comptes de la Communication reçoivent l'étape de la Vie associative pendant la période, plus après. |
 | 13 | Administrateur | Ajoutez une étape « Visa de l'élu » sur le critère « Demande hors du délai de l'espace », publiez ; avec Sophie, saisissez une réservation en **passant outre le délai**, statut initial « Acceptée ». | Le dossier naît « À traiter » et attend le visa. |
-| 13a | Administrateur | Sur l'étape « Visa de l'élu sur la gratuité » du circuit **Salles · associations** : **En copie** : Communication. **Publier** ; Sophie fait passer R260009, qui attend déjà son visa, sur la nouvelle version. | La carte Circuit du dossier nomme, après « en copie : », les membres de la Communication. Quand Pierre répond, Camille reçoit la réponse par la cloche ; quand une étape en copie est demandée ou redemandée, elle reçoit « Pour information ». Ce visa n'apparaît pas dans ses **Mes étapes**. |
-| 13b | Administrateur, puis Sophie | Circuit **Salles · associations** : étape « Visa de l'élu avant d'annuler », moment **Avant une annulation par la collectivité**, **Publier** ; R260004 (twirling du jeudi soir) passe sur la nouvelle version. Sophie bloque la **Salle de la Folie Desmares** (onglet **Blocages**) du 9 au 10 décembre, motif « Dégât des eaux ». | L'aperçu indique pour R260004 « Avant l'annulation : Visa de l'élu avant d'annuler ». Après **Fermer l'espace** : le créneau du Conseil municipal (R260023), s'il tombe sur ces deux jours, est annulé, celui de R260004 reste en place, et Pierre reçoit le visa avec la période et le motif. |
-| 13c | Administrateur, puis Sophie | Circuit **Salles · particuliers et entreprises**, étape « Visa de la régie avant de facturer » : une **Consigne** (« Vérifier le RIB et le devis signé ») et **Joindre le document du dossier**. **Publier** ; R260016 (accepté, plus de 1 000 €) passe sur la nouvelle version. Sophie régénère sa convention (section **Documents** ; facultatif, elle est sinon éditée d'office à la signature), la marque signée (**Marquer signée (papier)**), puis tente **Facturer l'acompte** (section **Factures & caution**). | Le logigramme porte « avec consigne · document joint » sur l'étape. L'acompte ne part pas d'office à la signature : le visa de la régie est demandé, l'historique porte « Facture en attente », et l'émission reste retenue (« La facture n'est pas encore émise : son circuit demande une étape préalable… »). Dans la console, le courriel à Hélène porte la consigne et « [pièce jointe] convention-R260016-signee.pdf ». |
+| 13a | Administrateur | Sur l'étape « Visa de l'élu sur la gratuité » du circuit **Salles · associations** : **En copie** : Communication. **Publier** ; Sophie fait passer R260008, qui attend déjà son visa, sur la nouvelle version. | La carte Circuit du dossier nomme, après « en copie : », les membres de la Communication. Quand Pierre répond, Camille reçoit la réponse par la cloche ; quand une étape en copie est demandée ou redemandée, elle reçoit « Pour information ». Ce visa n'apparaît pas dans ses **Mes étapes**. |
+| 13b | Administrateur, puis Sophie | Circuit **Salles · associations** : étape « Visa de l'élu avant d'annuler », moment **Avant une annulation par la collectivité**, **Publier** ; R260003 (twirling du jeudi soir) passe sur la nouvelle version. Sophie bloque la **Salle de la Folie Desmares** (onglet **Blocages**) du 9 au 10 décembre, motif « Dégât des eaux ». | L'aperçu indique pour R260003 « Avant l'annulation : Visa de l'élu avant d'annuler ». Après **Fermer l'espace** : le créneau du Conseil municipal (R260022), s'il tombe sur ces deux jours, est annulé, celui de R260003 reste en place, et Pierre reçoit le visa avec la période et le motif. |
+| 13c | Administrateur, puis Sophie | Circuit **Salles · particuliers et entreprises**, étape « Visa de la régie avant de facturer » : une **Consigne** (« Vérifier le RIB et le devis signé ») et **Joindre le document du dossier**. **Publier** ; R260015 (accepté, plus de 1 000 €) passe sur la nouvelle version. Sophie régénère sa convention (section **Documents** ; facultatif, elle est sinon éditée d'office à la signature), la marque signée (**Marquer signée (papier)**), puis tente **Facturer l'acompte** (section **Factures & caution**). | Le logigramme porte « avec consigne · document joint » sur l'étape. L'acompte ne part pas d'office à la signature : le visa de la régie est demandé, l'historique porte « Facture en attente », et l'émission reste retenue (« La facture n'est pas encore émise : son circuit demande une étape préalable… »). Dans la console, le courriel à Hélène porte la consigne et « [pièce jointe] convention-R260015-signee.pdf ». |
 | 14 | Administrateur | **Paramètres › Modules** : désactivez **Processus et circuits**. | « Mes étapes » et la carte Circuit disparaissent ; une demande s'accepte sans étape. Réactivez. |
 
 **Variante — mesurer les délais** (ch. 12.2)
@@ -790,39 +791,39 @@ mêmes droits pendant sa période ; un service peut voir tous les espaces sans r
 **Situation** — Sans rien régler : on prend tour à tour les comptes de Nadia, de Camille et
 d'Hélène pour voir ce que chaque service peut faire, et ce que l'usager en perçoit. Si la
 suppléance de la Vie associative posée aux scénarios 14 ou 15 court encore, retirez-la d'abord :
-sinon Nadia et Camille décident aussi pour la Vie associative. Les étapes sur le visa de R260009
+sinon Nadia et Camille décident aussi pour la Vie associative. Les étapes sur le visa de R260008
 (échéance, retard, silence qui vaut accord) supposent qu'il attend encore et que son circuit est
 en version 1 : après le scénario 14, rechargez le jeu de démonstration avant de les jouer.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 1 | Nadia | Tableau de bord, puis **Réservations** › **À traiter**. | Sa file ne contient que les demandes de particuliers et d'entreprises (Communication) ; le filtre des services affiche **Mes services**. |
-| 2 | Nadia | Ouvrez R260009 (association), via **Tous les services**. | Elle le lit ; la décision revient à la Vie associative. |
+| 2 | Nadia | Ouvrez R260008 (association), via **Tous les services**. | Elle le lit ; la décision revient à la Vie associative. |
 | 3 | Nadia | Ouvrez une demande d'un particulier, **Approuver**. | À signer. Dans la console, le courriel à l'usager est signé « Communication, Ville de Châtillon », avec le courriel du service. |
 | 4 | Usager du dossier | Portail : le dossier, puis **Lire la convention (PDF)**. | « Votre interlocuteur : Communication » sur le dossier ; « Dossier suivi par : Communication » sur la convention. |
-| 4b | Sophie, puis Karim | Sophie : ouvrez R260003 (Around dance, Vie associative, confirmé) › section **Documents** › **Régénérer la convention**, puis l'**Aperçu PDF**. Karim : faites de même sur R260019 (Gymnase les Sablons). | La convention de la Vie associative est « représentée par Claire Vasseur, Directrice de la communication », qui figure aussi dans le bloc « Pour la collectivité » : c'est le signataire saisi sur ce service et sur la Communication (Administration › Processus et circuits › Services). Celle du Service des sports, qui n'en a pas, porte le signataire de la collectivité (« La Maire »). |
-| 4a | Nadia | **Planning** › **Présences**, puis, depuis la fiche de la **Salle de la Folie Desmares** (onglet **Blocages** › **Bloquer un créneau**), bloquez-la du mercredi 16 décembre 17 h au jeudi 17 décembre 23 h. | Les créneaux de la Vie associative n'apparaissent pas dans ses présences. L'aperçu de fermeture marque R260004 « Vie associative · décide de l'annulation » ; après **Fermer l'espace**, seul le créneau sans service (le Conseil municipal, R260023) est annulé et Sophie reçoit « Fermeture exceptionnelle · R260004 ». |
+| 4b | Sophie, puis Karim | Sophie : ouvrez R260002 (Around dance, Vie associative, confirmé) › section **Documents** › **Régénérer la convention**, puis l'**Aperçu PDF**. Karim : faites de même sur R260018 (Gymnase les Sablons). | La convention de la Vie associative est « représentée par Claire Vasseur, Directrice de la communication », qui figure aussi dans le bloc « Pour la collectivité » : c'est le signataire saisi sur ce service et sur la Communication (Administration › Processus et circuits › Services). Celle du Service des sports, qui n'en a pas, porte le signataire de la collectivité (« La Maire »). |
+| 4a | Nadia | **Planning** › **Présences**, puis, depuis la fiche de la **Salle de la Folie Desmares** (onglet **Blocages** › **Bloquer un créneau**), bloquez-la du mercredi 16 décembre 17 h au jeudi 17 décembre 23 h. | Les créneaux de la Vie associative n'apparaissent pas dans ses présences. L'aperçu de fermeture marque R260003 « Vie associative · décide de l'annulation » ; après **Fermer l'espace**, seul le créneau sans service (le Conseil municipal, R260022) est annulé et Sophie reçoit « Fermeture exceptionnelle · R260003 ». |
 | 5 | Camille | **Réservations**. | Par défaut, les dossiers de la Communication (particuliers, entreprises). Avec **Tous les services**, elle consulte aussi ceux des associations, sans y décider, et peut écrire dans leur fil. |
-| 5b | Sophie, puis Hélène | Sophie : sur R260016 (1 141 €, signé au scénario 14), section Factures & caution › **Facturer l'acompte**. Hélène : **Mes étapes** › **Visa accordé**. Sophie : **Facturer l'acompte** de nouveau. | Émission **retenue**, le « Visa de la régie avant de facturer » est demandé d'office ; après l'accord, la facture d'acompte et la caution partent ensemble, dans un seul courriel. Sur R260021 (285 €, déjà signé), le solde part sans visa. |
+| 5b | Sophie, puis Hélène | Sophie : sur R260015 (1 141 €, signé au scénario 14), section Factures & caution › **Facturer l'acompte**. Hélène : **Mes étapes** › **Visa accordé**. Sophie : **Facturer l'acompte** de nouveau. | Émission **retenue**, le « Visa de la régie avant de facturer » est demandé d'office ; après l'accord, la facture d'acompte et la caution partent ensemble, dans un seul courriel. Sur R260020 (285 €, déjà signé), le solde part sans visa. |
 | 5a | Hélène | **Paiements** › onglet **Toutes** › filtre **Communication** ; ouvrez une facture, puis son PDF. | Seules les factures des dossiers de ce service ; chaque ligne nomme le service sous le dossier ; le PDF porte « Dossier suivi par : Communication ». |
 | 6 | Hélène | **Paiements** : enregistrez un règlement. Puis ouvrez le dossier correspondant. | Elle encaisse pour tous les services (elle n'en a aucun) ; sur le dossier, aucun bouton de décision. |
 | 6a | Sophie | **Planning** › bouton des filtres › **Service du dossier** : cochez **Vie associative**. | Seuls restent les créneaux des dossiers de ce service ; le résumé « Service : Vie associative » s'affiche sous la barre, et le PDF de la semaine le reprend. |
 | 6b | Sophie | **Subventions** › onglet **Toutes** › filtre **Service des sports**, puis **Sans service**. | Les dossiers des associations sportives ; puis le seul brouillon, qui n'a pas encore de service. |
 | 6d | Sophie, puis Karim | Sophie : Administration › **Processus et circuits**, ouvrez un circuit, puis **Simuler**. Karim : cherchez la même entrée. | Sophie consulte tout (logigramme, versions, simulation, export) sans aucun bouton de modification : le rôle Gestionnaire a la lecture. Karim n'a pas l'entrée de menu. Un administrateur donne l'écriture à un rôle dans **Rôles & permissions**, colonne **Processus et circuits**. |
 | 6c | Karim, puis Jean-Luc | Karim : sur S270002, **Renvoyer comme incomplet** avec un motif. Jean-Luc : portail › **Mes subventions** › le dossier. | Dans la console, le courriel est signé « Service des sports, Ville de Châtillon » avec le courriel du service. Sur le portail, le bandeau indique « Votre interlocuteur : Service des sports ». |
-| 7 | Sophie | Sur R260009 : la carte **Circuit** indique l'échéance du visa attendu de l'élu. | — |
+| 7 | Sophie | Sur R260008 : la carte **Circuit** indique l'échéance du visa attendu de l'élu. | — |
 | 8 | Vous | Laissez passer l'échéance, ou avancez-la en base, puis lancez `pnpm tsx scripts/executer-tache.ts relances_etapes`. | « 1 étape(s) en retard relancée(s) » ; relancée une seconde fois : 0. |
-| 9 | Pierre | Tableau de bord, cloche, **Mes étapes**. | Alerte « 1 étape de circuit en retard », notification « En retard · Visa de l'élu… », échéance en rouge. Dans la console de l'étape 8, le courriel « En retard : Visa de l'élu sur la gratuité · R260009 » lui est adressé. |
-| 10 | Sophie | Cloche, puis historique de R260009. | « Étape en retard · R260009 » (elle est responsable du service) ; l'historique porte « Étape en retard relancée ». |
+| 9 | Pierre | Tableau de bord, cloche, **Mes étapes**. | Alerte « 1 étape de circuit en retard », notification « En retard · Visa de l'élu… », échéance en rouge. Dans la console de l'étape 8, le courriel « En retard : Visa de l'élu sur la gratuité · R260008 » lui est adressé. |
+| 10 | Sophie | Cloche, puis historique de R260008. | « Étape en retard · R260008 » (elle est responsable du service) ; l'historique porte « Étape en retard relancée ». |
 
-**Variante — le silence vaut accord** (dossier R260009)
+**Variante — le silence vaut accord** (dossier R260008)
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | a | Administrateur | Circuit **Salles · associations** › étape « Visa de l'élu sur la gratuité » : **À l'échéance, sans réponse** : **Tenir l'étape pour accordée**. **Publier**. | Le logigramme porte « accord d'office à l'échéance ». Sans délai sur l'étape, la publication serait refusée. |
-| b | Sophie | Sur R260009 : **Passer à la version 2**. | Le visa en attente suit le dossier. |
+| b | Sophie | Sur R260008 : **Passer à la version 2**. | Le visa en attente suit le dossier. |
 | c | Vous | Laissez passer l'échéance, ou avancez-la en base, puis lancez `pnpm tsx scripts/executer-tache.ts relances_etapes`. | « 1 tenue(s) pour accordée(s) ». |
-| d | Sophie | Cloche, puis R260009. | « Visa accordé d'office · R260009 » ; la carte Circuit indique « Visa accordé … d'office : sans réponse à l'échéance » ; **Approuver** aboutit. |
+| d | Sophie | Cloche, puis R260008. | « Visa accordé d'office · R260008 » ; la carte Circuit indique « Visa accordé … d'office : sans réponse à l'échéance » ; **Approuver** aboutit. |
 
 **Variante — un avis de subvention en retard** (dossier S270002 du TTMC)
 
@@ -862,8 +863,8 @@ portail et invite les usagers qu'elle a enregistrés entre-temps (guide 9.3).
 | --- | --- | --- | --- |
 | 4 | Sophie | **Usagers** › **Créer un usager** : une association « Amicale des essais », avec un **Courriel de l'organisation** et un représentant (prénom, nom). | Le formulaire n'a plus la partie « Premier compte d'accès ». La fiche est créée « sans compte d'accès » ; la section Membres explique que le compte viendra à l'ouverture. Dans la liste, l'onglet **Sans compte** la contient. |
 | 5 | Sophie | **Campagnes** › « Créneaux annuels 2026-2027 » › **Saisir un vœu** : l'Amicale, Salle Henri Matisse, samedi, 14 h à 18 h, une activité. | « Vœu enregistré pour Amicale des essais ». Il apparaît « En attente » dans l'onglet de la salle et s'arbitre comme les autres. Un créneau de moins de quatre heures ou hors des horaires de la salle est refusé avec le motif, comme sur le portail. |
-| 6 | Sophie | Ouvrez R260017 (acceptée, à signer) : lisez la carte « Convention à signer », puis **Relancer l'usager**. | La carte dit que la signature se fait sur papier. Dans la console : « Convention à nous retourner signée… », avec `convention-R260017.pdf` en pièce jointe et aucun lien vers le portail. |
-| 7 | Sophie | Sur R260017 : **Marquer signée (papier)**, vérifiez le nom du signataire (prérempli). | Le dossier passe « Paiement attendu » (ou « Confirmée » sans acompte) ; l'historique porte la signature sur papier. |
+| 6 | Sophie | Ouvrez R260016 (acceptée, à signer) : lisez la carte « Convention à signer », puis **Relancer l'usager**. | La carte dit que la signature se fait sur papier. Dans la console : « Convention à nous retourner signée… », avec `convention-R260016.pdf` en pièce jointe et aucun lien vers le portail. |
+| 7 | Sophie | Sur R260016 : **Marquer signée (papier)**, vérifiez le nom du signataire (prérempli). | Le dossier passe « Paiement attendu » (ou « Confirmée » sans acompte) ; l'historique porte la signature sur papier. |
 
 ### C. Les conditions d'utilisation
 
@@ -935,6 +936,33 @@ réglée en ligne confirme un dossier signé, comme en régie ; une caution ne s
 
 ---
 
+## Scénario 19 — Une exposition de plusieurs jours (occupation continue)
+
+**Situation** — Une exposition reste installée cinq jours dans une salle : les grilles et les
+tables ne bougent pas, même la nuit. La salle se réserve pour toute la période, avec des séances
+qui sont les heures d'ouverture au public.
+
+**Comptes** — Sophie. Les dates se lisent à l'écran : elles dépendent du jour de chargement.
+
+| # | Qui | Action | Constat |
+| --- | --- | --- | --- |
+| 1 | Sophie | Ouvrez R260008 (« Démonstration et initiation à l'aïkido », Salle Henri Matisse) (ch. 2.12). | Cinq créneaux, un par jour. Dans **Événement**, la ligne **Occupation** : « Continue : l'espace et le matériel restent réservés du … au …, entre les créneaux aussi. » Le bouton au-dessus des créneaux s'appelle **Libérer entre les créneaux**. |
+| 2 | Sophie | **Matériel** › bouton **Planning**, semaine du dossier (ch. 4). | **Grilles d'exposition** : 20 sur 40 retenues chacun des cinq jours. |
+| 3 | Sophie | **Planning**, vue **Jour** sur un jour du dossier : survolez le créneau. | L'infobulle se termine par « Occupation continue : l'espace reste réservé du … au … ». |
+| 4 | Sophie | **Nouvelle réservation** (ch. 2.11) : Salle Gabriel Péri, usager Atelier Numérique SAS, du mardi au samedi d'une semaine où « Éveil à la danse » a sa séance du samedi matin, de 14 h à 18 h, **Répéter ce créneau** › **Chaque jour** jusqu'au samedi. | Le devis annonce « 5 créneaux », sans alerte : la séance du samedi matin ne chevauche aucune séance de l'exposition. |
+| 5 | Sophie | Activez **Occupation continue**. | « Créneau indisponible : du Mar. … à 14h00 au Sam. … à 18h00 (R260002 · Éveil à la danse des tout-petits) » : la salle doit être libre d'un bout à l'autre. |
+| 6 | Sophie | Décalez la date et **Jusqu'au** d'une semaine, puis **Créer la réservation**. | L'alerte disparaît ; le total reste celui de cinq séances de quatre heures. « Réservation R26… créée · À traiter · 5 créneaux. » La fiche porte la ligne **Occupation** ; chaque créneau garde sa propre pastille **À couvrir** (personnel de service). |
+| 7 | Sophie | **Nouvelle réservation** sur la même salle, le mercredi de l'exposition de 19 h à 22 h ; puis **Annuler**. | « Créneau indisponible : Mer. … · 19h00 - 22h00 (R26… · Exposition des créateurs (occupation continue)) » : l'exposition est fermée, la salle reste prise. |
+| 8 | Sophie | Sur le dossier de l'exposition : **Libérer entre les créneaux**. | « L'espace et le matériel sont de nouveau libres entre les créneaux. » La ligne **Occupation** disparaît ; l'historique porte « Occupation continue levée ». La demande de l'étape 7 serait acceptée. |
+| 9 | Sophie | **Occupation continue**, puis **Confirmer**. | Une fenêtre rappelle la période avant d'appliquer ; puis « Occupation continue : l'espace et le matériel restent réservés entre les créneaux. » |
+
+**Règles illustrées** — sans occupation continue, un dossier ne tient l'espace et le matériel que
+pendant ses créneaux ; avec elle, du premier début à la dernière fin, nuits comprises, et
+seulement si tout l'intervalle est libre ; le tarif, les horaires d'ouverture et le personnel de
+service restent comptés sur les créneaux.
+
+---
+
 ## Grille de suivi
 
 À remplir au fil de l'eau : **OK**, **KO** (l'application ne fait pas ce qui est écrit) ou
@@ -961,6 +989,7 @@ réglée en ligne confirme un dossier signé, comme en régie ; une caution ne s
 | 16 | Trois comptes, trois services | | | | |
 | 17 | Démarrer sans portail, puis l'ouvrir | | | | |
 | 18 | Payer une facture en ligne | | | | |
+| 19 | Une exposition de plusieurs jours | | | | |
 
 ### Les écarts rencontrés
 

@@ -1595,48 +1595,11 @@ type ResaSpec = {
 };
 
 function reservations(): ResaSpec[] {
-  const mardi = js(2, -75);
   const mercredi = js(3, -60);
   const samedi = js(6, -50);
   const jeudi = js(4, -40);
   return [
     // ── Récurrences hebdomadaires (confirmées) ──
-    {
-      espace: "sablons",
-      org: "ascb",
-      titre: "Entraînement seniors masculins",
-      nature: "Activité sportive",
-      jour: mardi,
-      de: "18:00",
-      a: "20:00",
-      statut: "confirmee",
-      participants: 24,
-      public: false,
-      recurrence: {
-        freq: "weekly",
-        interval: 1,
-        byWeekday: [2],
-        until: ymd(85),
-        horsVacances: true,
-        horsFeries: true,
-      },
-      description: "Créneau annuel du club, hors vacances scolaires et jours fériés.",
-      depuis: 95,
-      messages: [
-        {
-          qui: "usager",
-          texte:
-            "Bonjour, pourrions-nous disposer des tribunes le mardi où nous recevons Bagneux (match amical) ?",
-          lu: true,
-        },
-        {
-          qui: "agent",
-          texte:
-            "Bonjour Nadia, oui : indiquez-nous la date une semaine avant et Karim fera déployer les tribunes.",
-          lu: true,
-        },
-      ],
-    },
     {
       espace: "mb-reunion-2",
       org: "ttmc",
