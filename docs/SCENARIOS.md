@@ -893,7 +893,7 @@ portail et invite les usagers qu'elle a enregistrés entre-temps (guide 9.3).
 | --- | --- | --- | --- |
 | a | Administrateur | Refermez le portail, créez un second usager sans compte, puis **Ouvrir le portail…** › **Ouvrir le portail sans créer de compte**. | « Portail ouvert. Aucun compte créé… » ; aucun courriel dans la console. |
 | b | Administrateur | **Usagers** › onglet **Sans compte** › **Inviter les usagers sans compte**, confirmez. | « 1 compte créé et invité. » L'onglet et le bouton disparaissent quand toutes les fiches ont un compte. Relancée, l'opération n'invite personne une seconde fois. |
-| c | Administrateur | Créez un usager sans compte **sans courriel**, puis rouvrez la fenêtre d'invitation. | L'encadré jaune le nomme : « aucun courriel sur la fiche ». Il n'est pas invité tant que sa fiche n'est pas complétée. |
+| c | Administrateur | Refermez le portail (ouvert, la création impose un premier compte), créez un usager **sans courriel**, puis cliquez sur **Ouvrir le portail…**. | L'encadré jaune le nomme : « aucun courriel sur la fiche ». Il n'est pas invité tant que sa fiche n'est pas complétée. |
 
 **Règles illustrées** — fermer le portail ne touche jamais un agent ; portail fermé, l'agent
 saisit la demande, le vœu et la signature reçue sur papier ; aucun courriel ne renvoie vers un

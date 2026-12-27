@@ -190,7 +190,7 @@ export async function poserFermeture(opts: {
         action: dossiersAnnules.has(t.reservationId)
           ? "Créneaux annulés (fermeture)"
           : "Fermeture exceptionnelle",
-        comment: `${espace.name} fermé (${periode})${motif ? ` · ${motif}` : ""} : ${dates.get(t.reservationId)}`,
+        comment: `Fermeture de ${espace.name} (${periode})${motif ? ` · ${motif}` : ""} : ${dates.get(t.reservationId)}`,
         performedBy: acteur.name,
       })),
     }),
@@ -216,7 +216,7 @@ export async function poserFermeture(opts: {
           a.id,
           "reservation",
           `Fermeture exceptionnelle · ${t.numero}`,
-          `${espace.name} fermé (${periode}) par ${acteur.name} : créneaux à annuler ou reporter`,
+          `Fermeture de ${espace.name} (${periode}) par ${acteur.name} : créneaux à annuler ou reporter`,
           `/reservations/${t.reservationId}`,
         ),
       ),

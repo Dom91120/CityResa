@@ -131,7 +131,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     label: "Fermeture exceptionnelle (usager)",
     subject: "Fermeture exceptionnelle de {{espace}} : votre réservation {{numero}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>{{espace}} sera exceptionnellement fermé ({{fermeture}}). Motif : {{motif}}.</p><p>Votre réservation <strong>{{numero}}</strong> est concernée : {{occurrences}}.</p><p>{{suite}}</p><p>Pour convenir d\'un report, répondez-nous depuis votre dossier : <a href="{{lien}}">Ouvrir mon dossier</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Fermeture exceptionnelle de {{espace}} ({{fermeture}}). Motif : {{motif}}.</p><p>Votre réservation <strong>{{numero}}</strong> est concernée : {{occurrences}}.</p><p>{{suite}}</p><p>Pour convenir d\'un report, répondez-nous depuis votre dossier : <a href="{{lien}}">Ouvrir mon dossier</a></p>' +
       SIGNATURE,
     aide: "Envoyé aux usagers dont des créneaux tombent pendant une fermeture exceptionnelle. {{occurrences}} liste les créneaux concernés, {{suite}} dit s'ils sont annulés.",
   },
