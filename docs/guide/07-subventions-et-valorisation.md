@@ -19,7 +19,7 @@ Ce chapitre couvre le module destiné aux associations : le circuit des demandes
 - Quatre cartes d'indicateurs (elles ne se cliquent pas : les onglets et le filtre d'exercice filtrent la liste) : **Demandé** pour l'exercice, **Accordé** (montant et nombre de subventions votées), **Versé** (montant et nombre de versements) et **En cours d'instruction**.
 - Les onglets **Brouillons**, **Déposées**, **En instruction**, **Avis**, **Votées**, **Refusées**, **Versées** et **Toutes**.
 - La recherche (numéro, association, objet) et les filtres **Exercices**, **Campagnes**, **Types**, **Associations**, puis **Filtrer**. Quand des services sont décrits (chapitre 12), un filtre **Tous les services** retient les dossiers d'un service instructeur, ou ceux **Sans service** ; l'export CSV le suit.
-- Pour chaque dossier : le **Numéro** (de la forme S270001 : S pour subvention, l'exercice sur deux chiffres, puis le rang sur quatre ; un dossier en rédaction porte un numéro provisoire, P270001, remplacé au dépôt) avec l'exercice et la date de dépôt, l'**Association** (avec la mention « Association sportive » le cas échéant), l'**Objet** avec le type et le nombre de bénéficiaires, les montants **Demandé** et **Accordé**, et le **Statut**.
+- Pour chaque dossier : le **Numéro** (de la forme S270001 : S pour subvention, l'exercice sur deux chiffres, puis le rang sur quatre ; un dossier en rédaction porte un numéro provisoire, P270001, remplacé au dépôt) avec l'exercice et la date de dépôt, l'**Association** (avec la mention « Association sportive » le cas échéant), l'**Objet** avec le type et le nombre de bénéficiaires, les montants **Demandé** et **Accordé**, le **Statut** et la colonne **Avis** (« aucun avis », ou le décompte des avis favorables, réservés et défavorables des élus).
 
 **Comment faire — commencer un dossier au nom d'une association**
 
@@ -170,7 +170,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 ![Valorisation des avantages en nature](captures/valorisation.webp)
 
-*Figure — la valorisation de l'exercice 2026 : 8 organisations aidées, 200,5 heures mises à disposition, 4 106 € d'avantages en nature et 12 606 € d'aides au total.*
+*Figure — la valorisation de l'exercice 2026 : 8 organisations aidées, 204,5 heures mises à disposition, 4 206 € d'avantages en nature et 12 706 € d'aides au total.*
 
 **Ce que l'on voit**
 

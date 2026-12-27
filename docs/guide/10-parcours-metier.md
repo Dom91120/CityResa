@@ -55,7 +55,7 @@ Gabriel Péri (dossier R260017).*
 | 4 | Dépose sa demande : date et horaires, objet, nombre de participants, options (ménage…), matériel ; le devis s'affiche en direct. Elle peut enregistrer un brouillon et revenir plus tard | Demande | 1 |
 | 5 | Reçoit l'accusé de réception ; pose une question dans le fil du dossier | Mes réservations › dossier | 1 |
 | 6 | Reçoit le courriel « demande acceptée » ; lit la convention, demande un code (SMS ou courriel), le saisit avec son nom et signe | Dossier › Signer la convention | 1 |
-| 7 | Reçoit la facture d'acompte, la règle en régie ou par virement ; le dossier passe « Confirmée » | Dossier › Factures | 1, 6 |
+| 7 | Reçoit la facture d'acompte, la règle en régie ou par virement ; le dossier passe « Confirmée » | Dossier › Factures & caution | 1, 6 |
 | 8 | Reçoit les rappels J-7 et J-1 avec les consignes d'accès ; état des lieux d'entrée et de sortie avec l'agent | Dossier › Caution & états des lieux | 1, 2 |
 | 9 | Après la fête : solde facturé, caution restituée (ou retenue motivée) | Dossier | 2, 6 |
 
@@ -89,7 +89,7 @@ Le parcours d'une association suit le rythme de la saison sportive et culturelle
 | Fin d'exercice | Reçoit l'attestation de valorisation des avantages en nature (mises à disposition gratuites) | Mes subventions | Valorisation | 7 |
 
 ![Les vœux de créneaux d'une association et leur sort](captures/asso-mes-voeux.webp)
-*Figure — « Mes vœux » après la clôture du dépôt : les vœux de l'association avec leur sort,
+*Figure — « Mes vœux » après la clôture du dépôt (ici ceux de Sport Gym Danse Twirling 92) : les vœux de l'association avec leur sort,
 l'un attribué (et son dossier), l'autre refusé (et son motif).*
 
 > **Astuce** — Tant que la fiche de l'association est incomplète (président, date d'AG,
@@ -100,7 +100,7 @@ l'un attribué (et son dossier), l'autre refusé (et son motif).*
 ## 10.4 Entreprise : séminaire ou formation payante
 
 *Exemple : Médéric Formation (Boulogne), convention annuelle à Maison Blanche
-(dossier R260019, statut « Paiement attendu »).*
+(dossier R260019, statut « À régler » pour l'usager, « Paiement attendu » pour la Ville).*
 
 1. **Inscription** avec raison sociale, SIRET et dirigeant ; le profil « entreprise » applique
    la grille tarifaire entreprise (chapitre 1).
@@ -138,8 +138,9 @@ pour le conseil municipal et le gymnase les Sablons pour le forum des associatio
 
 ## 10.6 Agent : la journée type
 
-*Exemple : Karim Benali, chargé des équipements sportifs ; il ne voit et ne traite que les
-espaces auxquels il est rattaché.*
+*Exemple : Karim Benali, chargé des équipements sportifs ; il ne traite que les espaces auxquels
+il est rattaché. Sur son tableau de bord, seuls **À traiter** et les alertes suivent ce périmètre :
+l'occupation et les sept prochains jours restent ceux de toute la Ville.*
 
 ![Tableau de bord d'un agent](captures/tableau-de-bord-agent.webp)
 *Figure — Le tableau de bord de l'agent, limité à son périmètre : demandes à traiter, alertes,
@@ -193,7 +194,7 @@ En plus du travail de l'agent, le gestionnaire :
 Le financier consulte le reste de l'application en lecture seule.
 
 ![Liste des paiements](captures/paiements.webp)
-*Figure — Le module Paiements : factures d'acompte, de solde et de caution avec leur statut.*
+*Figure — Le module Paiements (ici sous le compte d'une gestionnaire) : factures d'acompte, de solde et de caution avec leur statut.*
 
 ---
 

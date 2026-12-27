@@ -22,7 +22,8 @@ rouvrez le portail. Gardez la **console** du serveur visible, les courriels s'y 
 
    ✔ **Résultat attendu** : l'interrupteur **Paiement en ligne (PayFiP)** est désactivé ; le
    **Mode** est « Simulateur intégré (aucun appel à PayFiP) » ; en bas, les deux adresses que
-   PayFiP appelle (notification, retour de l'usager).
+   PayFiP appelle (notification, retour de l'usager). Si l'interrupteur est déjà activé (le
+   réglage survit au rechargement de la démonstration), passez à l'étape 3.
 
 2. Activez **Paiement en ligne (PayFiP)**, laissez le mode **Simulateur intégré** et cliquez
    sur **Enregistrer**.

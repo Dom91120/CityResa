@@ -72,7 +72,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 **Ce que l'on voit**
 
 - **En-tête** : lien de retour (vers l'écran d'où vous venez : liste filtrée, planning, tableau de bord, fiche d'un usager…) et numéro du dossier, titre de l'événement, statut, espace et date ; bouton **Modifier** et menu « ... » (**Convention (PDF)**, **Planning de l'espace**, **Fiche de l'usager**, et pour un administrateur **Supprimer le dossier**).
-- **Colonne de gauche** : la carte de décision (son titre, la frise d'avancement du dossier, puis un texte et des boutons qui changent selon le statut, voir 2.4) puis le fil de discussion (voir 2.7).
+- **Colonne de gauche** : la carte de décision (son titre, la frise d'avancement du dossier, puis un texte et des boutons qui changent selon le statut, voir 2.4), la carte **Circuit** quand des processus sont décrits (le circuit suivi, le service à qui le dossier est confié et les étapes à demander, voir le chapitre 12), puis le fil de discussion (voir 2.7).
 - **Colonne de droite**, en sections que l'on replie ou déplie d'un clic sur leur titre :
   - **Événement** : date de création et origine (Portail ou Back-office), espace, site, nature, participants, événement public ou non, récurrence, option, heures d'arrivée et de départ (temps de montage et de démontage compris), description, liste des créneaux, agent assigné, notes internes.
   - **Demandeur** : organisation et son type, profil tarifaire, contact, courriel, téléphone, adresse. Un compte pas encore validé par la Ville porte la mention « Compte non validé ».
@@ -404,11 +404,11 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 - Si le module **Personnel de service** est actif, une colonne de plus montre qui est de service sur chaque séance à venir (nom de la personne, ou pastille **À couvrir** / **Partiel**), avec le bouton en forme de silhouette suivie d'un « + » (**Personne de service**) pour épingler quelqu'un sur ce créneau précis (chapitre 11).
 - Les boutons **Présences** (constat des séances passées) et **Ajouter un créneau**.
 - Le bouton **Occupation continue**, sur un dossier de plusieurs créneaux : il fait tenir l'espace et le matériel entre les créneaux (exposition de plusieurs jours), après avoir vérifié que tout l'intervalle est libre. Le dossier affiche alors la ligne **Occupation** dans **Événement**, le planning le signale au survol, et le bouton devient **Libérer entre les créneaux**. Le personnel de service reste demandé créneau par créneau.
+- Dans **Montants**, une ligne par créneau quand une redevance est due. Sur la première figure, le tarif du profil « Association de la commune » est nul : la section indique « Aucune redevance » et le total affiche « Gratuit ».
 
 ![Dossier en occupation continue](captures/reservation-occupation-continue.webp)
 
 *Figure — la démonstration d'aïkido, cinq jours de 10 h à 19 h : la ligne **Occupation** dans **Événement**, le bouton **Libérer entre les créneaux** et une pastille **À couvrir** par créneau.*
-- Dans **Montants**, une ligne par créneau quand une redevance est due. Ici le tarif du profil « Association de la commune » est nul : la section indique « Aucune redevance » et le total affiche « Gratuit ».
 
 **Comment faire**
 

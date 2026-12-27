@@ -204,6 +204,9 @@ describe("libelleAction", () => {
     expect(libelleAction("constat presence")).toBe("Constat présence");
     expect(libelleAction("depot voeu")).toBe("Dépôt vœu");
     expect(libelleAction("purge rgpd")).toBe("Purge RGPD");
+    expect(libelleAction("modification creneau")).toBe("Modification créneau");
+    expect(libelleAction("priorite municipale")).toBe("Priorité municipale");
+    expect(libelleAction("voeu attribue")).toBe("Vœu attribué");
   });
   it("laisse les mots inconnus tels quels", () => {
     expect(libelleAction("connexion")).toBe("Connexion");

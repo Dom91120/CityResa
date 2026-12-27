@@ -15,7 +15,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
 - **La barre latérale** (à gauche) :
   - en haut, le logo et le nom de la collectivité (« Ville de Châtillon ») ; un clic ramène au tableau de bord ;
   - la rubrique **GÉNÉRAL** : Tableau de bord, Réservations, Mes étapes (les relectures, avis et visas qui vous attendent, chapitre 12), Planning, Campagnes, Sites, Espaces, Matériel, Messages, Usagers, Mon équipe, Personnel de service, Paiements, Subventions, Valorisation, Statistiques. Une entrée n'apparaît que si votre rôle vous donne accès au domaine et si le module correspondant est activé ;
-  - des **pastilles chiffrées** à droite de certaines entrées : demandes à traiter (Réservations), conversations à répondre (Messages), fiches d'usager à valider (Usagers), factures à payer (Paiements), demandes de subvention à traiter (Subventions). Les pastilles vertes (Réservations, Messages) signalent ce qui demande une action rapide ;
+  - des **pastilles chiffrées** à droite de certaines entrées : demandes à traiter (Réservations), conversations à répondre (Messages), fiches d'usager à valider (Usagers), factures à payer (Paiements), demandes de subvention à traiter (Subventions), étapes de circuit qui vous attendent (Mes étapes), propositions d'affectation à valider (Personnel de service). Les pastilles vertes (Réservations, Messages) signalent ce qui demande une action rapide ;
   - la rubrique **ADMINISTRATION**, complète pour les administrateurs (un gestionnaire n'y trouve que **Processus et circuits**, en lecture), repliable d'un clic sur son titre (voir le chapitre 9) ;
   - en bas, **votre nom et votre rôle**. Un clic ouvre un menu : **Mon profil** (identité, notifications, agenda, mot de passe et double authentification), **Guide utilisateur** (ce guide, affiché dans l'application chapitre par chapitre, avec un bouton **Guide en PDF** pour le télécharger en entier), **Thème clair / sombre**, **Déconnexion**.
 - **La barre du haut** :
@@ -58,7 +58,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
   - **Réservations confirmées** : dossiers confirmés, signés ou terminés dont l'événement tombe dans la période ;
   - **Annulées ou refusées** pendant la période.
   
-  Le pied de chaque carte, sous un filet, rappelle à gauche la période comptée (« Décembre 2026 », « 4e trimestre 2026 », « 30 derniers jours »…) ; **Espaces en ligne**, qui ne dépend pas de la période, porte « Aujourd'hui ». À droite du pied, un petit badge compare avec la période précédente de même durée (par exemple « +76,9 % ») ; « = » signifie aucune variation, et le badge est absent quand la période précédente ne compte rien. Chaque carte est cliquable et ouvre la liste correspondante.
+  Le pied de chaque carte, sous un filet, rappelle à gauche la période comptée (« Décembre 2026 », « 4e trimestre 2026 », « 30 derniers jours »…) ; **Espaces en ligne**, qui ne dépend pas de la période, porte « Aujourd'hui ». À droite du pied, un petit badge compare avec la période précédente de même durée (par exemple « +64,3 % ») ; « = » signifie aucune variation, et le badge est absent quand la période précédente ne compte rien. Chaque carte est cliquable et ouvre la liste correspondante.
 - **À traiter** : les demandes en attente de décision, les plus anciennes en tête, avec l'intitulé, le numéro suivi de la date de réception, l'espace, le demandeur et, sous la pastille de statut, depuis quand la demande attend (« il y a 3 j ») ou depuis quand un complément est demandé. **Tout voir** ouvre la liste filtrée des demandes à traiter.
 - **Occupation des espaces** : les huit espaces les plus occupés, avec le nombre de créneaux, les heures réservées et un taux (heures réservées rapportées aux heures d'ouverture). La période comptée est rappelée à côté du titre. Le bouton **Détail** ouvre les statistiques.
 - **Répartition des usagers** : un anneau qui montre la part des réservations par type d'usager (association, particulier, entreprise, service de la collectivité), sur la période rappelée à côté du titre.
@@ -114,6 +114,7 @@ Les alertes possibles, des plus urgentes (en rouge) aux simples informations :
 | Pièces qui expirent bientôt | Dans le délai réglé par l'administrateur (30 jours par défaut) ; les usagers sont prévenus par courriel | Usagers, filtre pièces |
 | Associations au-delà du seuil d'aides sans convention | Avantages en nature et subventions de l'exercice au-delà du seuil (23 000 € par défaut) | Valorisation |
 | Matériels à contrôler | Contrôle périodique échu | Matériel |
+| Propositions d'affectation du personnel à valider | Module Personnel de service : une personne disponible est proposée sur un créneau réservé, à valider ou à écarter | Personnel de service, onglet Propositions |
 | Créneaux réservés sans personne de service | Module Personnel de service : dans les 7 jours, un créneau accepté, signé ou confirmé qu'aucune vacation ne couvre entièrement | Personnel de service, onglet À couvrir |
 | Conventions en attente de signature | Toujours pas signée plusieurs jours après l'envoi (3 jours par défaut) | Réservations acceptées |
 | Options arrivant à échéance | Une option approche de sa date limite ; sans confirmation, le créneau sera libéré d'office | Réservations à traiter |
@@ -141,7 +142,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 
 - Les mêmes indicateurs, graphiques, alertes et le bloc **À traiter** (ici les huit premières de treize demandes, toutes les salles confondues, puisque l'élu n'est pas limité à certains espaces).
 - Dans la barre du haut, seuls **Rechercher partout**, **Portail**, **Astuces** et la cloche apparaissent : le lien **+ Nouvelle réservation** est absent, faute de droit d'écriture sur les réservations.
-- Le bloc **Notifications** indique « Aucune notification. » quand l'élu n'a rien reçu.
+- Le bloc **Notifications** liste ce qui lui est adressé (sur la figure, un visa attendu sur le dossier R260008) ; il indique « Aucune notification. » quand l'élu n'a rien reçu.
 
 **Comment faire**
 
@@ -155,7 +156,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 **Qui** — Tous les agents (l'entrée **Statistiques** est visible par tous les rôles du back-office).
 
 ![Page Statistiques](captures/statistiques.webp)
-*Figure — Les statistiques de décembre 2026 : neuf indicateurs, occupation des espaces, nature des événements, demandes et revenus, répartition des usagers, statuts, carte des créneaux par jour et tranche horaire, et classements.*
+*Figure — Les statistiques de décembre 2026 : neuf indicateurs, occupation des espaces, nature des événements, demandes et revenus, répartition des usagers, statuts, carte des créneaux par jour et tranche horaire, classements et mises à disposition gracieuses.*
 
 **Ce que l'on voit**
 
@@ -173,8 +174,8 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
   - **Annulées ou refusées**.
 - **Graphiques** : **Occupation des espaces** (barres horizontales en pourcentage), **Nature des événements** (anneau), **Demandes et revenus sur 12 mois**, **Répartition des usagers** (nombre et pourcentage), **Réservations par statut** (barres colorées).
 - **Créneaux par jour et tranche horaire** : un tableau croisé des jours de la semaine (lundi à dimanche) et des tranches de deux heures ; plus la case est foncée, plus il y a d'heures réservées. Utile pour repérer les heures creuses.
-- **Top 10 des espaces** (heures et nombre de réservations) et **Top 10 des usagers** (type, réservations, heures, montant, gratuités). Les liens **Espaces** et **Usagers** ouvrent les listes complètes.
-- **Mises à disposition gracieuses par bénéficiaire** : la valeur théorique, au tarif de l'usager, de ce qui a été accordé gratuitement (le bloc n'apparaît que si une gratuité a été accordée sur la période ; il est absent de la figure).
+- **Top 10 des espaces** (heures, nombre de réservations et revenus) et **Top 10 des usagers** (type, réservations, heures, montant, gratuités). Les liens **Espaces** et **Usagers** ouvrent les listes complètes.
+- **Mises à disposition gracieuses par bénéficiaire** : la valeur théorique, au tarif de l'usager, de ce qui a été accordé gratuitement (le bloc n'apparaît que si une gratuité a été accordée sur la période ; sur la figure, une ligne : Médéric Formation, 240 €).
 
 **Comment faire**
 
@@ -240,7 +241,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 1. Appuyez sur **Ctrl K** depuis n'importe quelle page : le curseur se place dans **Rechercher partout**.
 2. Tapez au moins deux caractères : un nom, un numéro de dossier (par exemple R260004), le nom d'une salle, une adresse de courriel.
 3. Appuyez sur **Entrée**.
-4. Cliquez sur un résultat ou sur sa flèche pour l'ouvrir.
+4. Cliquez sur un résultat ou sur l'œil en bout de ligne pour l'ouvrir.
 
 > **Astuce** — Les dossiers archivés sont aussi trouvés : c'est le moyen le plus rapide de retrouver une ancienne réservation.
 

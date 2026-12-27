@@ -272,7 +272,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 **Ce que l'on voit**
 
-- En tête : le bilan de la semaine (créneaux passés, présents, absents sans prévenir, heures constatées sur heures prévues).
+- En tête : le bilan de la semaine (créneaux passés, présents, absents sans prévenir, heures constatées sur heures prévues) ; tant que rien n'est constaté, comme sur la figure, il indique « aucun constat pour l'instant ».
 - La navigation de semaine en semaine et le bouton **Planning**.
 - Les onglets **À constater** et **Tous les créneaux passés**, et le filtre **Site**.
 - Le tableau : **Créneau**, **Espace**, **Dossier**, **Constat**. Dans la colonne Constat : les boutons **Présent** et **Absent** (aucun des deux enfoncé = non constaté), les heures d'arrivée et de départ réellement constatées (préremplies avec celles du créneau, grisées si l'usager est absent), une **Remarque** et le bouton à la coche (**Enregistrer le constat**), le tout sur une seule ligne.

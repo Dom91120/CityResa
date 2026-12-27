@@ -74,7 +74,7 @@ Chaque facture est produite en PDF, jointe au dossier et envoyée par courriel �
 **Ce que l'on voit**
 
 - En haut : le numéro, le type (**Solde**), le statut (**À payer**) et le libellé ; une pastille rouge **Échéance dépassée** s'ajoute si la facture est en retard. À droite, **Enregistrer un paiement**, **PDF** et le menu « … ».
-- Le bloc **Facture** : numéro, type, date d'émission, échéance (avec le nombre de jours restants), débiteur, auteur, contact, libellé, puis le détail des montants : **Montant TTC**, déjà réglé et **Reste dû**.
+- Le bloc **Facture** : numéro, type, date d'émission, échéance (avec le nombre de jours restants), débiteur, auteur, contact, libellé, puis le détail des montants : **Montant TTC**, **Déjà réglé** (dès qu'un règlement est enregistré) et **Reste dû**.
 - Le bloc **Dossier lié** : numéro et objet du dossier, espace, dates, statut, montant, acompte et caution, ainsi que les **Autres factures du dossier** (ici l'acompte payé et la caution à payer).
 - Le bloc **Paiements** à droite : la liste des règlements, ou « Aucun règlement enregistré » avec le reste à encaisser.
 
@@ -202,7 +202,7 @@ Ce qui se passe alors :
 - Sur la fiche d'une facture, le règlement reçu apparaît dans **Paiements** avec le mode **En ligne (PayFiP)** et le numéro d'autorisation, sans agent dans « Saisi par ». La rubrique **Paiements en ligne** liste les tentatives de l'usager.
 - Sur la page Paiements, le bouton **Paiements en ligne** ouvre le journal. Ses onglets : **À rapprocher**, **Sans réponse**, **En cours**, **Payés**, **Sans suite** (abandonnés, refusés, expirés), **Tous**. Le bouton passe au rouge et annonce le nombre de paiements « à rapprocher » ou « sans réponse » dès qu'il y en a.
 - **Sans réponse** : les paiements pour lesquels PayFiP n'a rendu ni résultat ni abandon en vingt-quatre heures. Vérifiez auprès de la régie si la somme a été reçue. Le paiement y reste sept jours, le temps qu'il est encore relu ; passé ce délai il ne figure plus que dans **Sans suite**.
-- **Par service** : le journal indique sous chaque dossier son service, c'est-à-dire la régie à qui le paiement est allé (son numéro client figure sous la référence), et le filtre **Services** n'affiche que les paiements d'une régie.
+- **Par service** : le journal indique sous chaque dossier son service, c'est-à-dire la régie à qui le paiement est allé (son numéro client figure sous la référence ; en mode simulateur, comme sur la figure, on y lit « simulateur »), et le filtre **Services** n'affiche que les paiements d'une régie.
 - **Qui est prévenu** : quand un paiement entre dans **À rapprocher** ou dans **Sans réponse**, les membres du service du dossier qui ont le droit de modifier les paiements (à défaut, tous les agents qui l'ont) et les administrateurs reçoivent une notification (cloche) et un courriel (modèle « Paiement en ligne à vérifier », pour ceux qui acceptent les courriels). Tant qu'il en reste un, l'entrée **Paiements** du menu porte un triangle d'alerte, dont l'infobulle donne le nombre ; un agent rattaché à des services n'y compte, comme sur le bouton, que les paiements de leurs dossiers.
 
 ![Le bouton Paiements en ligne en alerte](captures/paiements-alerte.webp)

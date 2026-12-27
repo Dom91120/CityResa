@@ -346,7 +346,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 - **Sécurité** : double authentification, notifications par courriel, lien d'agenda personnel (Oui / Non).
 - **Droits** (agents) : pour chaque domaine, le niveau donné par le **rôle** et celui de **ce compte**. Tout est sur « Comme le rôle » tant que le compte n'a pas de droits personnalisés ; un domaine dérogé a son menu cerclé d'orange, et l'en-tête porte alors la pastille **Droits personnalisés**. Un administrateur a tous les droits : rien n'y est proposé.
 - **Espaces en charge** : les espaces confiés à l'agent et son rôle sur chacun (ici « gestionnaire »). Si la liste est vide, l'agent intervient sur tous les espaces selon son rôle.
-- **Données liées** : par exemple « 9 réservation(s) assignée(s) », et l'indication que le compte ne peut pas être supprimé.
+- **Données liées** : par exemple « 10 réservation(s) assignée(s) », et l'indication que le compte ne peut pas être supprimé.
 - **Journal** (replié) : les actions enregistrées pour ce compte.
 
 **Comment faire**
@@ -409,11 +409,11 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 | Rôle | Réglage de départ |
 |---|---|
 | Administrateur | Accès total, y compris l'administration. |
-| Gestionnaire | Suppression partout. |
-| Agent | Écriture partout, sauf Subventions en lecture et Mon équipe sans accès. |
-| Financier | Suppression sur Paiements, lecture ailleurs. |
-| Élu | Écriture sur Subventions (pour donner un avis), lecture ailleurs. |
-| Lecteur | Lecture partout. |
+| Gestionnaire | Suppression partout, sauf Processus et circuits en lecture. |
+| Agent | Écriture partout, sauf Subventions en lecture, Mon équipe et Processus et circuits sans accès. |
+| Financier | Suppression sur Paiements, lecture ailleurs, sauf Mon équipe et Processus et circuits sans accès. |
+| Élu | Écriture sur Subventions (pour donner un avis), lecture ailleurs, sauf Mon équipe et Processus et circuits sans accès. |
+| Lecteur | Lecture partout, sauf Mon équipe et Processus et circuits sans accès. |
 | Usager | Aucun accès au back-office (portail seulement). |
 
 Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agent, avec l'écriture sur Subventions, pour l'agent qui instruit les demandes de son service (chapitre 12.7).
@@ -569,7 +569,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 **Ce que l'on voit**
 
 - Les filtres : une recherche libre (action, détail, utilisateur), **Utilisateurs**, **Catégories**, deux dates (du… au…), et le bouton **Filtrer**.
-- Le tableau : **Quand** (date et heure), **Utilisateur** (adresse de courriel), **Catégorie** (étiquette colorée : Sécurité, Réservations, Matériel, Planning…), **Action** (Connexion, Modification créneaux, Réquisition municipale, Caution encaissée, Dépôt vœu…) et **Détail** (numéro de dossier, créneau, quantité…).
+- Le tableau : **Quand** (date et heure), **Utilisateur** (adresse de courriel), **Catégorie** (étiquette colorée : Sécurité, Réservations, Matériel, Planning…), **Action** (Connexion, Modification créneau, Priorité municipale, Caution encaissée, Vœu attribué…) et **Détail** (numéro de dossier, créneau, quantité…).
 
 **Comment faire**
 

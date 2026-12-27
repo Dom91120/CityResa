@@ -58,7 +58,7 @@ Ce chapitre explique comment décrire les lieux de la Ville (sites), ce qui s'y 
 2. Cliquez sur **Ajouter une photo**.
 3. Pour retirer une photo, cliquez sur la corbeille en haut à droite de la vignette et confirmez.
 
-> **Astuce** — Les noms affichés dans le bloc « Espaces du site » sont parfois plus courts que dans la liste des espaces (« Salle du 1er étage - EMB ») : c'est le **libellé court** de l'espace, prévu pour les zones étroites comme le planning.
+> **Astuce** — Les noms affichés dans le bloc « Espaces du site » peuvent être plus courts que dans la liste des espaces : c'est le **libellé court** de l'espace, prévu pour les zones étroites comme le planning.
 
 ## 4.3 La liste des espaces
 
@@ -80,7 +80,7 @@ Ce chapitre explique comment décrire les lieux de la Ville (sites), ce qui s'y 
   - la **Capacité** sous la forme « debout / assis » (500 / 300) ; un tiret indique une capacité non renseignée ;
   - la **Visibilité** : **Public** si l'espace est visible sur le portail, **Interne** s'il n'existe que pour les agents ;
   - **Ouvert à** : qui peut déposer une demande, **Tous les profils** ou le nombre de profils autorisés (« 3 profils » pour la salle du 2e étage, ouverte aux seules associations de la commune, associations extérieures et services de la collectivité ; survolez la pastille pour lire la liste, ou ouvrez la fiche) ;
-  - le **Statut** et, dans la colonne **Gest.** (gestionnaires), les initiales des agents qui gèrent l'espace (SM pour Sophie Martin, KB pour Karim Benali).
+  - le **Statut** et, dans la colonne **Gest.** (gestionnaires), les initiales des agents qui gèrent l'espace (SM pour Sophie Martin sur les salles de la figure, KB pour Karim Benali sur les équipements sportifs).
 - Le menu de chaque ligne propose **Voir la fiche**, **Voir au planning**, **Modifier**, **Nouvelle réservation** et **Supprimer**.
 
 **Règles à connaître**
@@ -348,7 +348,7 @@ Le formulaire compte trois parties.
 
 ![Fiche d'un matériel](captures/materiel-fiche.webp)
 
-*Figure — la fiche des chaises pliantes : compteurs de stock, synthèse, réservations à venir et journal des mouvements.*
+*Figure — la fiche des chaises pliantes : compteurs de stock, synthèse, réservations à venir et journal des mouvements (replié, encore vide).*
 
 **Ce que l'on voit**
 

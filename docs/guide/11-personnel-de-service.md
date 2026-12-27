@@ -10,7 +10,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 ![Planning de service](captures/personnel-planning.webp)
 
-*Figure — la semaine de service de Sophie Martin : la ligne « À couvrir » avec les créneaux réservés de ses sites, puis une ligne par personne avec ses vacations.*
+*Figure — la semaine de service de Sophie Martin : la ligne « À couvrir » avec les créneaux réservés de ses sites, puis une ligne par personne avec ses vacations ; le mardi de Ron Weasley, hachuré, porte « Absent · RTT ».*
 
 **Ce que l'on voit**
 
@@ -83,7 +83,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 *Figure — les cinq personnes du jeu de démonstration : fonction, contact, vacations à venir, lien d'agenda et état.*
 
-**Ce que l'on voit** — Une recherche (nom, fonction, courriel, téléphone), le filtre **En service / Plus en service / Tous**, et pour chaque personne : sa couleur, son nom et sa fonction en dessous, son **Contact**, ses **Vacations** à venir (« 8 à venir », lien vers son planning), une pastille **ICS** si un lien d'agenda existe, et son **État**.
+**Ce que l'on voit** — Une recherche (nom, fonction, courriel, téléphone), le filtre **En service / Plus en service / Tous**, et pour chaque personne : sa couleur, son nom et sa fonction en dessous, son **Contact**, ses **Vacations** à venir (« 7 à venir », lien vers son planning), une pastille **ICS** si un lien d'agenda existe, et son **État**.
 
 **Comment faire — ajouter une personne**
 
@@ -148,7 +148,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 ![Fiche d'une personne avec son contrat](captures/personnel-fiche.webp)
 
-*Figure — la fiche de Hermione Granger, gardienne contractuelle à 80 % : contrat, cycle du jeudi au dimanche, sites d'intervention, absence de congés et créneaux affectés.*
+*Figure — la fiche de Hermione Granger, gardienne contractuelle à 80 % : contrat, cycle du jeudi au dimanche, sites d'intervention, absence de congés et créneaux affectés (repliés).*
 
 **Ce que l'on voit** — Dans la section **Contrat et temps de travail** : le **Contrat** (type), la **Quotité** et la durée hebdomadaire, la **Période** du contrat, et les **Horaires** de la semaine **en image** : un jour par ligne, les heures de minuit à minuit, une barre verte par plage travaillée et le total du jour à droite, avec en dessous le rappel en clair (« Jeu. 14h00 - 23h00 · … ») et le total d'heures du cycle. Au-dessus, la fiche précise s'il s'agit du planning type du contrat ou d'horaires personnalisés. Quand ce total s'écarte des heures attendues (35 h × quotité, ou la durée saisie pour un temps non complet), une pastille orange le signale : c'est une information, pas un blocage. La section **Sites d'intervention** liste les sites où la personne peut être affectée, le principal marqué d'une étoile.
 

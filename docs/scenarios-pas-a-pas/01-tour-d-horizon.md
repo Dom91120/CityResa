@@ -30,8 +30,8 @@ le back-office, une fenêtre de navigation privée pour le portail.
 
    ✔ **Résultat attendu** : dans le bloc **À traiter**, toutes les demandes concernent des
    **salles** ; aucun gymnase, aucun stade. Les blocs **Occupation des espaces** et **Les 7
-   prochains jours**, eux, montrent l'activité de toute la Ville : un entraînement au Gymnase
-   les Sablons y figure.
+   prochains jours**, eux, montrent l'activité de toute la Ville : des équipements
+   sportifs (Gymnase les Sablons, Stade Guy Môquet) y figurent à côté des salles.
 
 3. Dans le menu de gauche, cliquez sur **Espaces**.
 

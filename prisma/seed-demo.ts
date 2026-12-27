@@ -2520,10 +2520,29 @@ function reservations(): ResaSpec[] {
         {
           qui: "agent",
           texte:
-            "Bonjour Nadia, oui : indiquez-nous la date une semaine avant et Karim fera déployer les tribunes.",
+            "Bonjour Rédouane, oui : indiquez-nous la date une semaine avant et Karim fera déployer les tribunes.",
           lu: true,
         },
       ],
+    },
+    // Une mise à disposition gracieuse dans le mois en cours : sans elle, le bloc des gratuités
+    // des statistiques reste vide. En fin de liste, comme la série ci-dessus.
+    {
+      espace: "chalet",
+      org: "mederic",
+      titre: "Forum des métiers du numérique",
+      nature: "Formation",
+      jour: js(3, -14),
+      de: "14:00",
+      a: "18:00",
+      statut: "terminee",
+      participants: 60,
+      public: true,
+      gratuit: true,
+      description: "Forum ouvert aux jeunes de la commune, organisé avec la Mission locale.",
+      depuis: 40,
+      source: "backoffice",
+      horsSuite: true,
     },
   ];
 }
@@ -4299,7 +4318,18 @@ async function creerPersonnel(): Promise<void> {
       },
     ],
   });
-  compter("absences", 2);
+  // Et une absence dans la semaine en cours, pour que le planning de la semaine en montre une.
+  await prisma.absence.create({
+    data: {
+      personnelId: personnes.get("ron")?.id as number,
+      motifId: motifs.get("rtt") ?? null,
+      startAt: a(js(1, -6) + 1, "00:00"),
+      endAt: a(js(1, -6) + 2, "00:00"),
+      note: "RTT",
+      createdBy: "sophie.martin@exemple.fr",
+    },
+  });
+  compter("absences", 3);
   const id = (cle: string) => personnes.get(cle)?.id as number;
   const lundi = js(1, -7);
   const vac = async (

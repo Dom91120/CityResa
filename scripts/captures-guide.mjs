@@ -68,6 +68,12 @@ const COMPTES = {
  * le garde-fou contre un écran qui ne correspond plus à sa légende),
  * `clic` (sélecteur cliqué avant la capture), `script` (code exécuté dans la page avant), `selecteur` (un élément seul), `marge` (pixels gardés autour de cet élément), `fenetre`.
  */
+const MOIS_SUIVANT = (() => {
+  const d = new Date();
+  const m = new Date(Date.UTC(d.getFullYear(), d.getMonth() + 1, 1));
+  return `${m.getUTCFullYear()}-${String(m.getUTCMonth() + 1).padStart(2, "0")}`;
+})();
+
 const CAPTURES = [
   // Processus et circuits
   { nom: "processus-circuits", compte: "admin", url: "/processus", hauteur: 1100 },
@@ -125,7 +131,8 @@ const CAPTURES = [
   {
     nom: "portail-espace",
     compte: null,
-    url: "/portail/espaces/salle-gabriel-peri",
+    // Le mois suivant : le délai de dépôt grise presque tout le mois en cours.
+    url: `/portail/espaces/salle-gabriel-peri?mois=${MOIS_SUIVANT}`,
     hauteur: 3200,
   },
   { nom: "portail-accessibilite", compte: null, url: "/portail/accessibilite", hauteur: 1400 },

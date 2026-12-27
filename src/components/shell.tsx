@@ -287,7 +287,9 @@ export function Shell({
               <Avatar nom={user.name} agent />
               <span className="sidebar-user-text">
                 <span className="sidebar-username">{user.name}</span>
-                <span className="sidebar-role">{ROLE_LABELS[user.role] ?? user.role}</span>
+                <span className="sidebar-role">
+                  {user.roleObj?.label ?? ROLE_LABELS[user.role] ?? user.role}
+                </span>
               </span>
               <Icone nom="chevron-down" taille={14} classes="ms-auto text-muted" />
             </summary>
