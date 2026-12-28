@@ -65,6 +65,12 @@ export default async function NouvelleReservationPage({
     parseInt_(param(params, "organisation"), null, 1);
   const titre = param(params, "title") ?? "";
   const participants = param(params, "participants") ?? "";
+  // La décision saisie avant un refus (délai, conflit) : rendue telle quelle.
+  const statutInitial = (["a_traiter", "acceptee", "confirmee"] as const).find(
+    (s) => s === param(params, "statut_initial"),
+  );
+  const gratuit = Boolean(param(params, "gratuit"));
+  const gratuitMotif = (param(params, "gratuit_motif") ?? "").slice(0, 300);
 
   const [espaces, organisations, natures, saison] = await Promise.all([
     espacesSaisie(page.user),
@@ -339,7 +345,7 @@ export default async function NouvelleReservationPage({
                   <Select
                     label="Statut initial"
                     name="statut_initial"
-                    valeur="a_traiter"
+                    valeur={statutInitial ?? "a_traiter"}
                     options={(["a_traiter", "acceptee", "confirmee"] as const).map((s) => [
                       s,
                       RESERVATION_STATUS[s].label,
@@ -350,7 +356,7 @@ export default async function NouvelleReservationPage({
                     <Interrupteur
                       label="Mise à disposition gratuite"
                       name="gratuit"
-                      coche={false}
+                      coche={gratuit}
                       aide="Aucune redevance ni caution ; le fondement est alors obligatoire."
                     />
                     <input
@@ -359,6 +365,7 @@ export default async function NouvelleReservationPage({
                       className="form-control form-control-sm mt-1"
                       placeholder="Fondement : délibération, convention…"
                       aria-label="Fondement de la gratuité"
+                      defaultValue={gratuitMotif}
                       maxLength={300}
                     />
                   </div>

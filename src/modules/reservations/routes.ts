@@ -74,6 +74,11 @@ function retourSaisie(form: FormData): string {
     "organisation_id",
     "title",
     "participants",
+    // La décision de l'agent : sans elle, un refus (délai, conflit) rendrait le formulaire sur
+    // « À traiter » et le dossier se créerait dans un autre statut que celui choisi.
+    "statut_initial",
+    "gratuit",
+    "gratuit_motif",
   ]) {
     const v = champ(form, k);
     if (v) p.set(k === "espace_id" ? "espace" : k, v);

@@ -80,7 +80,8 @@ est dans le `README.md`.
    **Créneau**, saisissez une date de l'exercice en cours et des heures ; dans **Événement**,
    saisissez un objet. Dans **Décision**, choisissez le **Statut initial** « Confirmée » ; si
    la date est trop proche, cochez **Passer outre le délai et l'horizon**. Vérifiez que le
-   **Devis en direct** affiche un total de 0 €, puis cliquez sur **Créer la réservation**.
+   **Devis en direct** affiche « Aucune redevance » et un total **Gratuit**, puis cliquez sur
+   **Créer la réservation**.
 
    ✔ **Résultat attendu** : le message « Réservation R… créée · Confirmée. » s'affiche : une
    réservation gratuite de plus existe pour Around dance.
@@ -108,16 +109,6 @@ est dans le `README.md`.
 
     ✔ **Résultat attendu** : un classeur Excel est téléchargé, avec les mêmes chiffres.
 
-12. Déconnectez-vous : cliquez sur **Sophie Martin** en bas à gauche, puis sur **Déconnexion**.
-    Dans la fenêtre privée, cliquez sur le prénom **Sandra**, puis sur **Déconnexion**.
-
-## Ce qu'il faut retenir
-
-- L'avantage en nature se calcule dossier par dossier : valeur de référence moins redevance,
-  jamais négatif.
-- Au-delà de 23 000 € d'aides, une convention est obligatoire.
-- Au-delà de 153 000 € d'aides, les comptes doivent être certifiés.
-
 ## E. Le seuil de convention
 
 12. Revenez à **Valorisation** et regardez la ligne de l'Association sportive Châtillon Basket -
@@ -142,3 +133,13 @@ est dans le `README.md`.
     pastille **Conv. obligatoire** est toujours là, en bleu, à côté d'une pastille
     **Conventionnée** : l'obligation demeure, elle est remplie. Décochez ensuite la case pour
     remettre la démonstration dans son état de départ.
+
+15. Déconnectez-vous : cliquez sur **Sophie Martin** en bas à gauche, puis sur **Déconnexion**.
+    Dans la fenêtre privée, cliquez sur le prénom **Sandra**, puis sur **Déconnexion**.
+
+## Ce qu'il faut retenir
+
+- L'avantage en nature se calcule dossier par dossier : valeur de référence moins redevance,
+  jamais négatif.
+- Au-delà de 23 000 € d'aides, une convention est obligatoire.
+- Au-delà de 153 000 € d'aides, les comptes doivent être certifiés.
