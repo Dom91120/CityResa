@@ -166,7 +166,7 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
     fenêtre s'ouvre : laissez le **Commentaire (facultatif)** vide et cliquez de nouveau sur
     **Visa accordé**.
 
-    ✔ **Résultat attendu** : le message « Visa accordé · dossier Campagne 2026-2027. » s'affiche
+    ✔ **Résultat attendu** : le message « Visa accordé · campagne « Créneaux annuels 2026-2027 ». » s'affiche
     et l'étape quitte la liste de Pierre. Karim est prévenu par la cloche.
 
 26. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.

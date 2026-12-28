@@ -35,7 +35,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
           champOuNull(form, "commentaire"),
         );
         // Une campagne n'a pas de numéro de dossier : elle se nomme par son intitulé.
-        const quoi = r.objet === "campagne" ? `campagne « ${r.titre} »` : `dossier ${r.numero}`;
+        const quoi = r.objet === "campagne" ? `campagne « ${r.numero} »` : `dossier ${r.numero}`;
         return redirigerAvecMessage(retour, `${issue} · ${quoi}.`, "success");
       } catch (e) {
         if (e instanceof UserFacingError) return redirigerAvecMessage(retour, e.message, "danger");

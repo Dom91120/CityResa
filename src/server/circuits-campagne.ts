@@ -46,8 +46,10 @@ export function porteurCampagne(c: CampagnePorteur): Porteur {
   return {
     objet: "campagne",
     id: c.id,
-    numero: `Campagne ${c.saison.label}`,
-    titre: c.label,
+    // La campagne se désigne par son intitulé, comme un dossier par son numéro : deux campagnes
+    // d'une même saison se distinguent ainsi dans la cloche et les courriels.
+    numero: c.label,
+    titre: `Saison ${c.saison.label}`,
     detail: `${pluriel(nb("attribue"), "vœu attribué", "vœux attribués")}, ${pluriel(nb("refuse"), "refusé", "refusés")}, ${nb("en_attente")} en attente`,
     lien: `/campagnes/${c.id}`,
     demandeur: pluriel(
