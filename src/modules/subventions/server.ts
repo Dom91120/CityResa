@@ -20,6 +20,7 @@ import { notifier } from "@/server/notifications";
 import { prochainNumero } from "@/server/numerotation";
 import { normaliser, type Params, param } from "@/server/paging";
 import { variablesServiceSubvention } from "@/server/services";
+import { invaliderCacheValorisation } from "@/server/valorisation";
 
 export const INCLUDE_SUBVENTION_LISTE = {
   organisation: { select: { id: true, name: true, type: true, sportive: true } },
@@ -602,6 +603,9 @@ export async function changerStatutSubvention(
     data.verseAt = d;
   }
   await prisma.subvention.update({ where: { id }, data });
+  // Un vote, un versement ou un retour en arrière change le total des aides de l'association :
+  // l'alerte « sans convention » du tableau de bord se recalcule sans attendre son cache.
+  invaliderCacheValorisation();
   await prisma.subventionHistory.create({
     data: {
       subventionId: id,
