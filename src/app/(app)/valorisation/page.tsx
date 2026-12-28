@@ -258,11 +258,14 @@ export default async function ValorisationPage({
                       </td>
                       <td className="text-center">
                         {f.certification ? (
-                          <Chip teinte="red">Comptes certifiés</Chip>
+                          <Chip teinte="red" classes="chip-deux-lignes">
+                            Comptes certifiés
+                          </Chip>
                         ) : f.convention ? (
                           <Chip
                             teinte={l.conventionnee ? "sky" : "amber"}
                             titre="Convention obligatoire"
+                            classes="chip-deux-lignes"
                           >
                             Conv. obligatoire
                           </Chip>
