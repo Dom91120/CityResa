@@ -3899,6 +3899,40 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
     },
     { heure: "16:20", ip: "92.154.20.50", nature: "renouvellement" },
   );
+  // L'office municipal des sports, qui fédère les clubs : sa subvention de fonctionnement dépasse à
+  // elle seule le seuil de certification des comptes (153 000 €). Il est conventionné, comme la
+  // loi l'exige au-delà de 23 000 € : la valorisation montre ainsi l'obligation remplie et la
+  // pastille « Comptes certifiés ». Déposée en tout dernier et sans tirage, elle ne décale rien.
+  await deposer(
+    {
+      org: "omeps",
+      exercice: annee,
+      type: "fonctionnement",
+      objet: "Fonctionnement de l'office et animation sportive de la ville",
+      montant: 160_000,
+      accorde: 158_000,
+      status: "votee",
+      budget: 245_000,
+      beneficiaires: 6_500,
+      description:
+        "Coordination des 39 associations sportives, postes du développeur associatif et de l'animateur sportif local, Foulées Châtillonnaises, Fête du Sport et Forum des associations.",
+      note: "Subvention votée au conseil municipal : 158 000 €. Au-delà de 153 000 € d'aides, les comptes de l'office sont certifiés par un commissaire aux comptes ; la convention d'objectifs pluriannuelle est en cours.",
+      avis: [
+        {
+          qui: "pierre",
+          avis: "favorable",
+          montant: 158_000,
+          commentaire:
+            "Partenaire de la politique sportive de la Ville ; reconduire l'aide dans le cadre de la convention d'objectifs, comptes certifiés à joindre.",
+        },
+      ],
+      depuis: 150,
+    },
+    { heure: "10:05", ip: "92.154.20.51", nature: "renouvellement" },
+  );
+  const omeps = ctx.orgs.get("omeps");
+  if (omeps)
+    await prisma.organisation.update({ where: { id: omeps.id }, data: { conventionnee: true } });
 }
 
 /** Un dossier déposé : la demande, sa décision, les avis et l'ancienneté du dépôt en jours. */

@@ -641,7 +641,7 @@ plus, ce qui fait découvrir l'administration des comptes.
 | 6 | Sophie | Créez une réservation gratuite de plus pour Around dance, datée de l'exercice (en passant outre le délai si elle est proche), revenez à la Valorisation. | Pastille **écart** sur la ligne, avec le montant figé ; le bouton, devenu **Refiger et rééditer les attestations** depuis le gel, remet les montants à jour. |
 | 7 | Sophie | **Annexe (CSV)**. | L'annexe du compte administratif. |
 | 8 | Sophie | **Statistiques** : période « cette année », export Excel. | Occupation par espace, recettes, valeur des mises à disposition. |
-| 9 | Sophie | **Valorisation** : ligne de l'ASCB, puis **Tableau de bord**. | 23 000 € de subventions et 492 € d'avantages en nature : 23 492 €, pastille **Conv. obligatoire**, bandeau en tête de page ; au tableau de bord, l'alerte « 1 association dépasse 23 000 € d'aides sans convention ». |
+| 9 | Sophie | **Valorisation** : ligne de l'OMEPS, puis celle de l'ASCB, puis **Tableau de bord**. | OMEPS : 158 000 € de subventions, pastilles **Conventionnée** et **Comptes certifiés**. ASCB : 23 000 € de subventions et 492 € d'avantages en nature : 23 492 €, pastille **Conv. obligatoire**, bandeau en tête de page ; au tableau de bord, l'alerte « 1 association dépasse 23 000 € d'aides sans convention ». |
 | 10 | Sophie | **Usagers** › ASCB › **Modifier** : cochez **Association conventionnée avec la Ville**, enregistrez ; revenez à la Valorisation puis au tableau de bord. | Bandeau et alerte disparus ; la pastille **Conv. obligatoire** reste, en bleu, à côté de **Conventionnée**. Décochez la case pour retrouver l'état de départ. |
 
 **Règles illustrées** — l'avantage en nature se calcule dossier par dossier (valeur de

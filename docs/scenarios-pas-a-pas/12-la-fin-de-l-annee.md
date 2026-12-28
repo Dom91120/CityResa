@@ -112,10 +112,14 @@ est dans le `README.md`.
 
 ## E. Le seuil de convention
 
-12. Revenez à **Valorisation** et regardez la ligne de l'Association sportive Châtillon Basket -
-    ASCB, en tête du tableau.
+12. Revenez à **Valorisation** et regardez les deux premières lignes du tableau : l'Office
+    Municipal d'Éducation Physique et Sportive - OMEPS, puis l'Association sportive Châtillon
+    Basket - ASCB.
 
-    ✔ **Résultat attendu** : 23 000 € dans la colonne **Subventions** (deux aides votées, 4 000 €
+    ✔ **Résultat attendu** : l'OMEPS n'a aucune salle mise à disposition mais 158 000 € de
+    **Subventions** : au-delà de 153 000 €, la colonne **Seuils** porte la pastille rouge
+    **Comptes certifiés** ; l'office est conventionné (pastille **Conventionnée**), il n'est donc
+    pas signalé. Pour l'ASCB : 23 000 € dans la colonne **Subventions** (deux aides votées, 4 000 €
     et 19 000 €), 492 € d'**Avantage en nature**, soit 23 492 € de **Total des aides**. La colonne
     **Seuils** porte la pastille orange **Conv. obligatoire**, et un bandeau en tête de page
     nomme l'association : ce sont les gymnases mis à disposition qui lui font franchir les
