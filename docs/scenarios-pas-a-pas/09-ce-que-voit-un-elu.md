@@ -68,10 +68,10 @@ associative) attend déjà le visa de Pierre. Le mot de passe commun des comptes
 8. Cliquez sur le dossier R260008 pour l'ouvrir.
 
    ✔ **Résultat attendu** : Pierre lit tout le dossier, sans bouton de décision : ni
-   **Approuver**, ni **Décliner**. La carte **Circuit** lui propose seulement **Visa accordé**
-   et **Visa refusé**, comme la page **Mes étapes**.
+   **Approuver**, ni **Décliner**. La carte **Circuit** lui propose seulement la coche **Visa
+   accordé** et la croix **Visa refusé**, comme la page **Mes étapes**.
 
-9. Revenez à **Mes étapes**. Sur la ligne du dossier, cliquez sur **Visa refusé**. Dans la
+9. Revenez à **Mes étapes**. Sur la ligne du dossier, cliquez sur la croix **Visa refusé**. Dans la
    fenêtre qui s'ouvre, laissez le champ **Motif** vide et cliquez sur **Visa refusé**.
 
    ✔ **Résultat attendu** : le refus exige un motif : le navigateur réclame le champ et rien

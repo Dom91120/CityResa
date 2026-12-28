@@ -177,32 +177,38 @@ export default async function EtapesPage({
                             ) : null}
                           </span>
                         </td>
-                        <td className="text-end text-nowrap">
+                        <td className="actions text-nowrap">
                           {e.pourMoi ? (
                             <>
                               <button
                                 type="button"
-                                className="btn btn-sm btn-primary"
+                                className="btn btn-ghost btn-ghost-primary btn-icone btn-sm"
                                 data-bs-toggle="modal"
                                 data-bs-target={`#modal-accord-${e.id}`}
+                                title={NATURES[e.nature].issues[0]}
+                                aria-label={NATURES[e.nature].issues[0]}
                               >
-                                <Icone nom="check" taille={13} /> {NATURES[e.nature].issues[0]}
-                              </button>{" "}
+                                <Icone nom="check" taille={14} />
+                              </button>
                               <button
                                 type="button"
-                                className="btn btn-sm btn-outline-danger"
+                                className="btn btn-ghost btn-ghost-danger btn-icone btn-sm"
                                 data-bs-toggle="modal"
                                 data-bs-target={`#modal-refus-${e.id}`}
+                                title={NATURES[e.nature].issues[1]}
+                                aria-label={NATURES[e.nature].issues[1]}
                               >
-                                {NATURES[e.nature].issues[1]}
+                                <Icone nom="x" taille={14} />
                               </button>
                             </>
                           ) : (
                             <a
                               href={`${e.dossier.lien}#circuit`}
-                              className="btn btn-sm btn-outline-secondary"
+                              className="btn btn-ghost btn-icone btn-sm"
+                              title="Voir le dossier"
+                              aria-label="Voir le dossier"
                             >
-                              Voir
+                              <Icone nom="eye" taille={14} />
                             </a>
                           )}
                         </td>

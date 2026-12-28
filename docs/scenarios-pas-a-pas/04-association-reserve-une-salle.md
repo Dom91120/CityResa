@@ -148,7 +148,7 @@ sont données en relatif : choisissez un jour hors jours fériés.
     le dossier R260008, qui attendait déjà son visa.
 
 19. Cliquez sur le dossier de Martine pour le lire, puis revenez à **Mes étapes**. Sur sa ligne,
-    cliquez sur **Visa accordé** ; dans la fenêtre qui s'ouvre, saisissez un **Commentaire
+    cliquez sur la coche **Visa accordé** ; dans la fenêtre qui s'ouvre, saisissez un **Commentaire
     (facultatif)**, puis cliquez sur **Visa accordé**.
 
     ✔ **Résultat attendu** : l'étape passe « Visa accordé » et quitte la liste de Pierre.

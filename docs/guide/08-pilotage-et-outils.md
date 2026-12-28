@@ -59,7 +59,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
   - **Annulées ou refusées** pendant la période.
   
   Le pied de chaque carte, sous un filet, rappelle à gauche la période comptée (« Décembre 2026 », « 4e trimestre 2026 », « 30 derniers jours »…) ; **Espaces en ligne**, qui ne dépend pas de la période, porte « Aujourd'hui ». À droite du pied, un petit badge compare avec la période précédente de même durée (par exemple « +64,3 % ») ; « = » signifie aucune variation, et le badge est absent quand la période précédente ne compte rien. Chaque carte est cliquable et ouvre la liste correspondante.
-- **À traiter** : les demandes en attente de décision, les plus anciennes en tête, avec l'intitulé, le numéro suivi de la date de réception, l'espace, le demandeur et, sous la pastille de statut, depuis quand la demande attend (« il y a 3 j ») ou depuis quand un complément est demandé. **Tout voir** ouvre la liste filtrée des demandes à traiter.
+- **À traiter** : les demandes en attente de décision, les plus anciennes en tête, avec l'intitulé, le numéro suivi de la date de réception, l'espace, le demandeur et, sous la pastille de statut, depuis quand la demande attend (« il y a 3 j ») ou depuis quand un complément est demandé. En bout de ligne, un œil ouvre le dossier. **Tout voir** ouvre la liste filtrée des demandes à traiter.
 - **Occupation des espaces** : les huit espaces les plus occupés, avec le nombre de créneaux, les heures réservées et un taux (heures réservées rapportées aux heures d'ouverture). La période comptée est rappelée à côté du titre. Le bouton **Détail** ouvre les statistiques.
 - **Répartition des usagers** : un anneau qui montre la part des réservations par type d'usager (association, particulier, entreprise, service de la collectivité), sur la période rappelée à côté du titre.
 - **Alertes** : voir la section 8.3.
@@ -71,7 +71,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
 **Comment faire**
 
 1. Pour changer de période, cliquez sur **Ce mois-ci** sous **PÉRIODE** et choisissez : **Ce mois-ci**, **Ce trimestre**, **Cette année**, **30 derniers jours**, **90 derniers jours** ou **12 derniers mois**. La page se recharge seule.
-2. Pour traiter une demande, cliquez sur son intitulé dans le bloc **À traiter** : la fiche de la réservation s'ouvre (voir le chapitre sur les réservations).
+2. Pour traiter une demande, cliquez sur son intitulé, ou sur l'œil en bout de ligne, dans le bloc **À traiter** : la fiche de la réservation s'ouvre (voir le chapitre sur les réservations).
 3. Pour récupérer la liste des réservations de la période dans un tableur, cliquez sur **Exporter les données** : un fichier au format CSV est téléchargé.
 
 **Règles à connaître**

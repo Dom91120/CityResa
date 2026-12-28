@@ -106,7 +106,7 @@ courriels et les codes de signature y sont simulés.
     ✔ **Résultat attendu** : le visa demandé figure dans la liste, avec la mention
     « Réquisition envisagée : Conseil municipal ».
 
-15. Sur la ligne du dossier R260003, cliquez sur **Visa accordé**, puis validez avec **Visa
+15. Sur la ligne du dossier R260003, cliquez sur la coche **Visa accordé**, puis validez avec **Visa
     accordé** dans la fenêtre qui s'ouvre.
 
     ✔ **Résultat attendu** : le message « Visa accordé · dossier R260003. » s'affiche et

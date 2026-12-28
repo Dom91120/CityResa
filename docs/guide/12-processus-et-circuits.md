@@ -48,13 +48,13 @@ Une étape précède l'un de six gestes sur une réservation :
 
 - L'entrée **Mes étapes** du menu, avec le nombre d'étapes qui vous attendent.
 - Quatre onglets : **Pour moi**, **Toutes les étapes en attente** (pour suivre, sans pouvoir répondre à la place d'un autre), **Circuits en service** (le logigramme de chaque circuit) et **Délais**.
-- Pour chaque étape : son libellé et sa nature, le dossier (numéro, objet, demandeur, espace, dates), **ce qui est soumis** (ce que l'agent a écrit en la demandant), qui l'a demandée et quand, et l'échéance s'il y en a une (en rouge quand elle est dépassée).
+- Pour chaque étape : son libellé et sa nature, le dossier (numéro, objet, demandeur, espace, dates), **ce qui est soumis** (ce que l'agent a écrit en la demandant), qui l'a demandée et quand, et l'échéance s'il y en a une (en rouge quand elle est dépassée). En bout de ligne, deux icônes : la coche verte de l'accord et la croix rouge du refus ; leur nom s'affiche au survol. Sur l'onglet **Toutes les étapes en attente**, une étape qui n'est pas la vôtre ne porte qu'un œil, qui ouvre le dossier.
 
 **Comment faire**
 
 1. Cliquez sur le dossier pour le lire : vous y accédez même s'il ne relève pas de vos espaces.
-2. Cliquez sur le bouton d'accord (**Visa accordé**, **Relu, bon pour envoi**, **Avis favorable**) ; un commentaire est possible.
-3. Ou cliquez sur le bouton de refus (**Visa refusé**, **À revoir**, **Avis défavorable**) et indiquez le **Motif** : il est obligatoire et le service le lira sur le dossier.
+2. Cliquez sur la coche de l'accord (au survol : **Visa accordé**, **Relu, bon pour envoi** ou **Avis favorable**, selon la nature de l'étape) ; une fenêtre s'ouvre, un commentaire est possible, et le bouton qui valide porte ce même nom.
+3. Ou cliquez sur la croix du refus (**Visa refusé**, **À revoir**, **Avis défavorable**) et indiquez le **Motif** : il est obligatoire et le service le lira sur le dossier.
 
 **Règles à connaître**
 
@@ -92,7 +92,7 @@ Une étape précède l'un de six gestes sur une réservation :
 
 *Figure — un dossier « À traiter » dont l'acceptation attend le visa de l'élu.*
 
-**Ce que l'on voit** — Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand une étape retient l'acceptation, puis chaque étape applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire).
+**Ce que l'on voit** — Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand une étape retient l'acceptation, puis chaque étape applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire). La personne attendue y trouve, sous l'étape, la même coche et la même croix que dans **Mes étapes**.
 
 **Comment faire**
 

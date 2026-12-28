@@ -315,8 +315,8 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     ✔ **Résultat attendu** : l'onglet **Pour moi** liste le visa demandé sur le dossier de
     Martine, avec le montant et le motif de la retenue envisagée.
 
-47. Cliquez sur le dossier pour le lire, revenez à **Mes étapes**, puis cliquez sur **Visa
-    accordé** en face du dossier de Martine. Dans la fenêtre qui s'ouvre, le **Commentaire** est
+47. Cliquez sur le dossier pour le lire, revenez à **Mes étapes**, puis cliquez sur la coche
+    **Visa accordé** en face du dossier de Martine. Dans la fenêtre qui s'ouvre, le **Commentaire** est
     facultatif : validez avec **Visa accordé**.
 
     ✔ **Résultat attendu** : l'étape quitte la liste de Pierre. Sophie est prévenue par la
@@ -393,7 +393,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 > back-office, compte `camille.roche@exemple.fr`.
 
 56. Déconnectez Nadia et connectez-vous avec le compte de Camille. Dans le menu de gauche,
-    cliquez sur **Mes étapes**, puis sur **Visa accordé** en face de la demande de Nadia, et
+    cliquez sur **Mes étapes**, puis sur la coche **Visa accordé** en face de la demande de Nadia, et
     validez avec **Visa accordé** dans la fenêtre qui s'ouvre.
 
     ✔ **Résultat attendu** : l'étape quitte la liste de Camille.

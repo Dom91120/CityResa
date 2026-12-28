@@ -195,11 +195,11 @@ export default async function DashboardPage({
                 <table className="table table-hover table-serree">
                   <colgroup>
                     <col />
-                    <col style={{ width: "18%" }} />
-                    <col style={{ width: "17%" }} />
-                    <col style={{ width: 140 }} />
-                    <col style={{ width: 130 }} />
-                    <col style={{ width: 96 }} />
+                    <col style={{ width: "21%" }} />
+                    <col style={{ width: "21%" }} />
+                    <col style={{ width: 128 }} />
+                    <col style={{ width: 92 }} />
+                    <col style={{ width: 48 }} />
                   </colgroup>
                   <thead>
                     <tr>
@@ -263,14 +263,19 @@ export default async function DashboardPage({
                           </span>
                         </td>
                         <td>
-                          <span className="d-flex flex-column align-items-start gap-1">
+                          <span className="statut-date d-flex flex-column align-items-start gap-1">
                             <StatutResa status={r.status} dossier={r} />
                             <DateEtat r={r} />
                           </span>
                         </td>
                         <td className="actions">
-                          <a href={`/reservations/${r.id}`} className="btn btn-sm btn-primary">
-                            Répondre
+                          <a
+                            href={`/reservations/${r.id}`}
+                            className="btn btn-ghost btn-icone btn-sm"
+                            title="Ouvrir le dossier pour répondre"
+                            aria-label={`Répondre à la demande ${r.numero}`}
+                          >
+                            <Icone nom="eye" taille={14} />
                           </a>
                         </td>
                       </tr>

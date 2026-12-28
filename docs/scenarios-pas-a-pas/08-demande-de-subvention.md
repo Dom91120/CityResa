@@ -251,7 +251,7 @@ des comptes de démonstration est dans le `README.md`.
     ✔ **Résultat attendu** : elle lit le dossier en entier, sans pouvoir l'instruire : aucun
     bouton d'instruction ne lui est proposé.
 
-33. Revenez à **Mes étapes**. Sur la ligne du dossier, cliquez sur **Visa accordé**, ajoutez un
+33. Revenez à **Mes étapes**. Sur la ligne du dossier, cliquez sur la coche **Visa accordé**, ajoutez un
     commentaire si vous le souhaitez, puis validez avec **Visa accordé**.
 
     ✔ **Résultat attendu** : l'étape quitte la liste d'Hélène. Sophie est prévenue par la
@@ -339,7 +339,7 @@ aux élus.
 
     ✔ **Résultat attendu** : elle lit le dossier sans pouvoir l'instruire.
 
-43. Revenez à **Mes étapes**. Sur la ligne du dossier, cliquez sur **Relu, bon pour envoi**,
+43. Revenez à **Mes étapes**. Sur la ligne du dossier, cliquez sur la coche **Relu, bon pour envoi**,
     puis validez avec **Relu, bon pour envoi**.
 
     ✔ **Résultat attendu** : l'étape quitte sa liste ; Sophie est prévenue par la cloche.

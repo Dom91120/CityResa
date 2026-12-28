@@ -170,7 +170,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > compte `helene.petit@exemple.fr`.
 
 16. Déconnectez Sophie et connectez-vous avec le compte d'Hélène. Dans le menu de gauche,
-    cliquez sur **Mes étapes**. Sur l'étape du dossier R260015, cliquez sur **Visa accordé**,
+    cliquez sur **Mes étapes**. Sur l'étape du dossier R260015, cliquez sur la coche **Visa accordé**,
     puis de nouveau sur **Visa accordé** dans la fenêtre qui s'ouvre.
 
     ✔ **Résultat attendu** : le message « Visa accordé · dossier R260015. » s'affiche et

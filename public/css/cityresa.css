@@ -751,7 +751,10 @@ textarea.form-control { min-height: 90px; }
 /* Pastilles centrées dans une case de largeur fixe : les montants à leur gauche s'alignent à droite. */
 .liste-lignes .pastille { flex: 0 0 84px; text-align: center; }
 /* Un statut long (« Compl. demandé ») tient dans la case sur deux lignes, un corps en dessous. */
-.liste-lignes .pastille .chip-long, .chip-deux-lignes { width: min-content; max-width: 84px; white-space: normal; justify-content: center; text-align: center; font-size: 0.64rem; line-height: 1.05; padding: 3px 10px; border-radius: 10px; }
+/* Tableau de bord : la pastille sur deux lignes (27,5 px) mord sur ses marges pour que la ligne
+   garde la hauteur d'une ligne à pastille simple (22,1 px). */
+.statut-date .chip-long { margin-block: -2.7px; }
+.liste-lignes .pastille .chip-long, .statut-date .chip-long, .chip-deux-lignes { width: min-content; max-width: 84px; white-space: normal; justify-content: center; text-align: center; font-size: 0.64rem; line-height: 1.05; padding: 3px 10px; border-radius: 10px; }
 .liste-lignes small { display: block; margin-top: 3px; color: var(--muted); font-size: 0.76rem; }
 #documents > .section-corps { line-height: 1.15; }
 .pieces-attendues li > span:not(.chip) { line-height: 1; }

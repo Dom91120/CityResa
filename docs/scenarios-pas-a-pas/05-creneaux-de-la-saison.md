@@ -162,7 +162,7 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
 
     ✔ **Résultat attendu** : Pierre lit la campagne sans pouvoir l'arbitrer.
 
-25. Revenez à **Mes étapes** et, sur la ligne de la campagne, cliquez sur **Visa accordé**. Une
+25. Revenez à **Mes étapes** et, sur la ligne de la campagne, cliquez sur la coche **Visa accordé**. Une
     fenêtre s'ouvre : laissez le **Commentaire (facultatif)** vide et cliquez de nouveau sur
     **Visa accordé**.
 

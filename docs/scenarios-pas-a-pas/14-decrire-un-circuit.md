@@ -193,8 +193,8 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     ✔ **Résultat attendu** : sur l'onglet **Pour moi**, la relecture demandée par Sophie, avec
     le dossier et ce qui est soumis.
 
-24. Cliquez sur le dossier pour le lire, puis revenez à **Mes étapes** et cliquez sur **Relu,
-    bon pour envoi**. Dans la fenêtre, validez par le bouton **Relu, bon pour envoi** (le
+24. Cliquez sur le dossier pour le lire, puis revenez à **Mes étapes** et cliquez sur la coche
+    **Relu, bon pour envoi**. Dans la fenêtre, validez par le bouton **Relu, bon pour envoi** (le
     commentaire est facultatif).
 
     ✔ **Résultat attendu** : le compte a pu lire le dossier, sans bouton de décision ; l'étape
@@ -351,7 +351,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 > `pierre.durand@exemple.fr`.
 
 43. Déconnectez Sophie et connectez-vous avec le compte de Pierre. Dans **Mes étapes**,
-    répondez au visa du dossier R260008 par **Visa accordé**, et validez dans la fenêtre.
+    répondez au visa du dossier R260008 par la coche **Visa accordé**, et validez dans la fenêtre.
 
     ✔ **Résultat attendu** : l'étape quitte les **Mes étapes** de Pierre.
 
@@ -533,7 +533,7 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
     ✔ **Résultat attendu** : le refus est **retenu** : le visa est demandé d'office. La carte
     **Circuit** nomme les trois membres de la Communication et indique « accord de tous ».
 
-64. Sur la carte **Circuit**, cliquez sur **Visa accordé** et validez dans la fenêtre.
+64. Sur la carte **Circuit**, cliquez sur la coche **Visa accordé** et validez dans la fenêtre.
 
     ✔ **Résultat attendu** : le message « Visa accordé · accord de tous : 2 réponses encore
     attendues ». L'étape reste **En attente** ; la carte liste « Réponses (1 sur 3) » ; les
@@ -547,7 +547,7 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
 > `nadia.lefevre@exemple.fr`.
 
 66. Déconnectez Sophie et connectez-vous avec le compte de Nadia. Dans **Mes étapes**, cliquez
-    sur **Visa accordé** et validez.
+    sur la coche **Visa accordé** et validez.
 
     ✔ **Résultat attendu** : une réponse est encore attendue ; l'étape reste en attente.
 
@@ -555,7 +555,7 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
 > `camille.roche@exemple.fr`.
 
 67. Déconnectez Nadia et connectez-vous avec le compte de Camille. Dans **Mes étapes**, cliquez
-    sur **Visa accordé** et validez.
+    sur la coche **Visa accordé** et validez.
 
     ✔ **Résultat attendu** : l'étape est validée et Sophie est prévenue par la cloche.
     L'historique du dossier porte les trois réponses, puis « Visa accordé (accord de tous) ».
@@ -585,7 +585,7 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
 
     ✔ **Résultat attendu** : le refus est retenu et le visa demandé d'office.
 
-71. Sur la carte **Circuit**, cliquez sur **Visa refusé**, saisissez le **Motif** (il est
+71. Sur la carte **Circuit**, cliquez sur la croix **Visa refusé**, saisissez le **Motif** (il est
     obligatoire) et validez.
 
     ✔ **Résultat attendu** : avec trois membres, il faut deux accords ou deux refus : le
