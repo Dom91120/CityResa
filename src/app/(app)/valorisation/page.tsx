@@ -16,6 +16,9 @@ import {
   valorisationsFigees,
 } from "@/server/valorisation";
 
+/** La colonne du nom prend toute la place que laissent les chiffres ; en dessous, le nom se coupe. */
+const LARGEUR_ORGANISATION = { width: "100%", minWidth: "14rem" };
+
 export const metadata = { title: "Valorisation des avantages en nature - CityRésa" };
 
 /** Les avantages en nature par organisation et par exercice, seuils réglementaires, clôture. */
@@ -180,17 +183,19 @@ export default async function ValorisationPage({
       <div className="data-card">
         {lignes.length ? (
           <div className="table-responsive">
-            <table className="table table-hover align-middle">
+            <table className="table table-compacte table-hover align-middle">
               <thead>
                 <tr>
-                  <th>Organisation</th>
-                  <th className="text-end">Dossiers</th>
-                  <th className="text-end">Heures</th>
-                  <th className="text-end">Valeur de référence</th>
-                  <th className="text-end">Redevance due</th>
-                  <th className="text-end">Avantage en nature</th>
-                  <th className="text-end">Subventions</th>
-                  <th className="text-end">Total des aides</th>
+                  <th className="col-souple" style={LARGEUR_ORGANISATION}>
+                    Organisation
+                  </th>
+                  <th className="text-end text-wrap">Dossiers</th>
+                  <th className="text-end text-wrap">Heures</th>
+                  <th className="text-end text-wrap">Valeur de référence</th>
+                  <th className="text-end text-wrap">Redevance due</th>
+                  <th className="text-end text-wrap">Avantage en nature</th>
+                  <th className="text-end text-wrap">Subventions</th>
+                  <th className="text-end text-wrap">Total des{"\u00a0"}aides</th>
                   <th>Seuils</th>
                   <th className="actions" />
                 </tr>
@@ -202,11 +207,15 @@ export default async function ValorisationPage({
                   const ecart = fig && Math.abs(fig.total - l.total) >= 0.005;
                   return (
                     <tr key={l.organisationId}>
-                      <td>
-                        <a href={`/usagers/${l.organisationId}`} className="fw-medium">
-                          {l.nom}
-                        </a>
-                        <div className="d-flex gap-1 flex-wrap mt-1">
+                      <td className="col-souple" style={LARGEUR_ORGANISATION}>
+                        <div className="d-flex align-items-center gap-2 text-nowrap">
+                          <a
+                            href={`/usagers/${l.organisationId}`}
+                            className="fw-medium text-truncate"
+                            title={l.nom}
+                          >
+                            {l.nom}
+                          </a>
                           <TypeOrganisation type={l.type} />
                           {l.conventionnee ? <Chip teinte="emerald">Conventionnée</Chip> : null}
                         </div>
@@ -269,7 +278,7 @@ export default async function ValorisationPage({
                           title="Attestation annuelle (PDF)"
                           aria-label="Attestation annuelle (PDF)"
                         >
-                          <Icone nom="file-text" taille={14} />
+                          <Icone nom="printer" taille={14} />
                         </a>
                         {peutEditer ? (
                           <form

@@ -2229,7 +2229,7 @@ export function SectionConvention({
                         title="Voir le PDF"
                         aria-label="Voir le PDF"
                       >
-                        <Icone nom="file-text" taille={14} />
+                        <Icone nom="printer" taille={14} />
                       </a>
                     ) : null}
                     {peutDecider && !a.signedAt ? (

@@ -413,6 +413,9 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 .btn-ghost:hover { background: var(--inset); color: var(--strong); }
 .btn-ghost-danger { color: var(--danger); }
 .btn-ghost-danger:hover { background: var(--danger-dim); color: var(--danger-text); }
+/* L'action principale d'une ligne de liste : même gabarit que ses voisines, seule la couleur la distingue. */
+.btn-ghost-primary { color: var(--primary); }
+.btn-ghost-primary:hover { background: var(--primary-dim); color: var(--primary-text); }
 .btn-soft { background: var(--primary-soft); color: var(--primary); border: 0; }
 .btn-soft:hover { background: var(--primary); color: #fff; }
 .btn-icone { width: 34px; height: 34px; padding: 0; border-radius: 10px; }

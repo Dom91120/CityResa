@@ -67,6 +67,8 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
   const perPage = await resolvePerPage(params, page.user, "paiements.list");
   const [rows, pg] = paginate(triees, params, perPage);
   const peutEditer = page.user.canEdit("paiements");
+  // Sans droit d'écriture, seule l'impression existe : aucune place à réserver.
+  const placeVide = peutEditer ? <span className="btn-icone btn-sm" aria-hidden="true" /> : null;
   // Le journal PayFiP : tant que le module sert, ou qu'un paiement reçu attend un agent.
   const { aRapprocher, sansReponse } = await compterASurveiller(page.user.fileDeTravail);
   const aSurveiller = aRapprocher + sansReponse;
@@ -266,29 +268,8 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                         <StatutFacture status={f.status} />
                       </td>
                       <td className="actions">
+                        {/* Chaque action garde sa colonne : une action absente laisse sa place vide. */}
                         <span className="row-actions">
-                          {peutEditer && f.status === "a_payer" ? (
-                            <a
-                              href={`/paiements/${f.id}#encaisser`}
-                              className="btn btn-primary btn-icone btn-sm"
-                              title="Enregistrer un paiement"
-                              aria-label="Enregistrer un paiement"
-                            >
-                              <Icone nom="banknote" taille={14} />
-                            </a>
-                          ) : null}
-                          <a
-                            href={lienApercu(
-                              `/paiements/${f.id}/pdf`,
-                              `${f.type === "caution" ? "Caution" : f.type === "avoir" ? "Avoir" : "Facture"} ${f.numero}`,
-                              urlAvec(page.pathname, page.search, {}),
-                            )}
-                            className="btn btn-ghost btn-icone btn-sm"
-                            title="PDF"
-                            aria-label="PDF"
-                          >
-                            <Icone nom="file-text" taille={14} />
-                          </a>
                           {/* Une facture s'annule par un avoir, depuis sa fiche (motif demandé). */}
                           {peutEditer &&
                           f.type === "caution" &&
@@ -311,7 +292,33 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                                 <Icone nom="ban" taille={14} />
                               </button>
                             </form>
-                          ) : null}
+                          ) : (
+                            placeVide
+                          )}
+                          {peutEditer && f.status === "a_payer" ? (
+                            <a
+                              href={`/paiements/${f.id}#encaisser`}
+                              className="btn btn-ghost btn-ghost-primary btn-icone btn-sm"
+                              title="Enregistrer un paiement"
+                              aria-label="Enregistrer un paiement"
+                            >
+                              <Icone nom="banknote" taille={14} />
+                            </a>
+                          ) : (
+                            placeVide
+                          )}
+                          <a
+                            href={lienApercu(
+                              `/paiements/${f.id}/pdf`,
+                              `${f.type === "caution" ? "Caution" : f.type === "avoir" ? "Avoir" : "Facture"} ${f.numero}`,
+                              urlAvec(page.pathname, page.search, {}),
+                            )}
+                            className="btn btn-ghost btn-icone btn-sm"
+                            title="PDF"
+                            aria-label="PDF"
+                          >
+                            <Icone nom="printer" taille={14} />
+                          </a>
                         </span>
                       </td>
                     </tr>
