@@ -8,7 +8,6 @@
 import type { Intervalle } from "@/lib/creneaux";
 import { dureeMinutes } from "@/lib/creneaux";
 import { parisParts } from "@/lib/paris-time";
-import { type CreneauPresence, heuresEffectives } from "@/lib/presences";
 
 const arrondi = (n: number) => Math.round(n * 100) / 100;
 
@@ -19,23 +18,21 @@ export function exerciceDe(d: Date): number {
 
 /**
  * Les créneaux d'un dossier qui tombent dans l'exercice, et la part d'heures que cela représente.
- * Les heures sont celles réellement occupées quand un constat de présence existe (un créneau
- * manqué sans prévenir compte zéro, des heures constatées remplacent les heures prévues).
+ * Les heures sont toujours celles RÉSERVÉES : l'espace était mis à disposition et indisponible
+ * pour tout autre, que l'usager soit venu moins longtemps ou pas du tout. Un constat de présence
+ * (heures réelles, absence) ne change donc ni les heures valorisées ni la redevance due ; il ne
+ * sert qu'aux statistiques d'occupation. L'appelant ne passe que les créneaux maintenus.
  */
 export function partExercice(
-  creneaux: readonly CreneauValorise[],
+  creneaux: readonly Intervalle[],
   exercice: number,
 ): { dedans: Intervalle[]; heures: number; part: number } {
   const dedans = creneaux.filter((c) => exerciceDe(c.startAt) === exercice);
-  const effectives = (c: CreneauValorise) =>
-    c.status === undefined ? dureeMinutes(c) / 60 : heuresEffectives({ ...c, status: c.status });
-  const heures = dedans.reduce((s, c) => s + effectives(c), 0);
-  const total = creneaux.reduce((s, c) => s + effectives(c), 0);
+  const reservees = (c: Intervalle) => dureeMinutes(c) / 60;
+  const heures = dedans.reduce((s, c) => s + reservees(c), 0);
+  const total = creneaux.reduce((s, c) => s + reservees(c), 0);
   return { dedans, heures: arrondi(heures), part: total > 0 ? heures / total : 0 };
 }
-
-/** Un créneau tel que la valorisation le lit : intervalle, et constat de présence s'il existe. */
-export type CreneauValorise = Intervalle & Partial<Omit<CreneauPresence, keyof Intervalle>>;
 
 /**
  * La valeur de référence des heures d'un espace : sa valeur horaire de valorisation si elle

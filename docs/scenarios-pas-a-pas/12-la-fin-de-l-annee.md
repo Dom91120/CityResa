@@ -10,8 +10,8 @@ statistiques.
 **Comptes** — Sophie Martin, Sandra Da Silva.
 
 **Avant de commencer** — Le portail est ouvert. Gardez deux fenêtres : une fenêtre normale pour
-le back-office, une fenêtre de navigation privée pour le portail. Le scénario 5 a été joué (les
-présences constatées servent à l'étape 3). Le mot de passe commun des comptes de démonstration
+le back-office, une fenêtre de navigation privée pour le portail. Le scénario 5 a été joué (ses
+constats de présence servent à l'étape 3). Le mot de passe commun des comptes de démonstration
 est dans le `README.md`.
 
 ## A. Contrôler la valorisation
@@ -41,9 +41,10 @@ est dans le `README.md`.
    salles : ceux des gymnases, où les présences ont été constatées, se lisent avec le compte de
    Karim Benali.
 
-   ✔ **Résultat attendu** : les heures constatées remplacent les heures prévues (un créneau de
-   2 h constaté « 1 h 30 » compte 1,5 h) ; une absence compte zéro. Seuls les créneaux de
-   l'exercice sont comptés.
+   ✔ **Résultat attendu** : la valorisation compte les heures réservées. Un créneau de 2 h
+   constaté « 1 h 30 » compte 2 h, un créneau manqué sans prévenir aussi : l'espace était mis
+   à disposition. Seuls les créneaux de l'exercice sont comptés, et un créneau annulé ne l'est
+   pas.
 
 4. Au bout d'une ligne, cliquez sur l'icône d'attestation (**Attestation annuelle (PDF)**).
 

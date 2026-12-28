@@ -294,7 +294,8 @@ Cette partie se joue **avant l'étape 20** (l'arbitrage), à la place du déroul
 - Un vœu attribué devient un dossier sur toute la saison ; attribué en cours de saison, comme
   ici, il part du lendemain de l'attribution et ne crée aucune séance passée.
 - Chaque séance se modifie ou s'annule seule.
-- Les heures constatées remplacent les heures prévues dans la valorisation.
+- Un constat de présence nourrit les statistiques et le compteur d'absences de l'usager ; la
+  valorisation, elle, compte toujours les heures réservées.
 
 > **Écart E11, traité** — Karim ne voit plus la campagne des salles, conduite par la Vie
 > associative, et sa propre campagne ne propose que les équipements sportifs. Essayez aussi,

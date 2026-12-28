@@ -388,8 +388,8 @@ Pierre Durand (élu, pour le visa).
 **Règles illustrées** — plusieurs campagnes peuvent être ouvertes en même temps, sur des espaces distincts ; ordre de priorité
 (Ville, collectivité ou scolaire, association conventionnée, association, autres), puis
 ancienneté du dépôt ; un vœu attribué devient un dossier sur toute la saison (sur ce qu'il en reste, s'il est attribué en cours de saison : aucune séance passée) ; chaque séance se
-modifie ou s'annule seule ; les heures constatées remplacent les heures prévues dans la
-valorisation.
+modifie ou s'annule seule ; un constat de présence nourrit les statistiques et la fiche de
+l'usager, pas la valorisation, qui compte les heures réservées.
 
 **Variante** — Avant l'étape 8, cochez **Conventionnée** sur la fiche de TTMC (Usagers) : c'est
 TTMC qui obtient le jeudi, bien qu'il ait déposé après.
@@ -634,7 +634,7 @@ plus, ce qui fait découvrir l'administration des comptes.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 1 | Sophie | **Valorisation** (ch. 7.5), exercice en cours. | Organisations aidées, heures mises à disposition, avantages en nature, total des aides ; « Calcul en direct, exercice non figé ». |
-| 2 | Sophie | Dépliez « N dossiers » d'une association ; comparez avec ses réservations et les présences constatées au scénario 5. | Les heures constatées remplacent les heures prévues ; une absence compte zéro. |
+| 2 | Sophie | Dépliez « N dossiers » d'une association ; comparez avec ses réservations et les présences constatées au scénario 5. | La valorisation compte les heures réservées : ni les heures constatées ni une absence ne les changent. Seuls les créneaux de l'exercice sont comptés. |
 | 3 | Sophie | Icône d'attestation d'une ligne. | L'attestation annuelle en aperçu PDF. |
 | 4 | Sophie | **Figer l'exercice et déposer les attestations**. | Montants arrêtés ; une attestation déposée sur la fiche de chaque organisation. |
 | 5 | Sandra | Portail › **Mon organisation**. | L'attestation de valorisation est dans ses documents. |

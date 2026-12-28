@@ -183,7 +183,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 **Comment le calcul est fait**
 
 1. Sont pris en compte les dossiers acquis (acceptés, signés, confirmés, terminés ou archivés) dont des créneaux tombent dans l'année.
-2. **Heures** : les heures réellement occupées. Lorsqu'une présence a été constatée, les heures constatées remplacent les heures prévues ; un créneau manqué sans prévenir compte zéro.
+2. **Heures** : les heures réservées, créneaux annulés exclus. Un constat de présence ne les change pas : que l'usager soit parti plus tôt ou ne soit pas venu, l'espace était mis à sa disposition et indisponible pour tout autre.
 3. **Valeur de référence** : les heures multipliées par la valeur horaire de valorisation de l'espace si elle est renseignée (coût de revient, valeur locative) ; sinon, le prix de la grille tarifaire « tous profils » de l'espace. Un espace qui n'a ni l'une ni l'autre n'est pas valorisé : la page le signale.
 4. **Redevance due** : ce que l'organisation doit réellement payer pour ces heures (zéro pour une mise à disposition gratuite).
 5. **Avantage en nature** : valeur de référence moins redevance, calculé **dossier par dossier** et jamais négatif.

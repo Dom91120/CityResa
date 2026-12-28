@@ -288,7 +288,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 **Règles à connaître**
 
 - Sur la fiche du dossier, la pastille du créneau devient « Présent » avec les heures constatées, ou « Absent sans prévenir ».
-- Les heures effectives (constatées si présent, zéro si absent, prévues sans constat) servent à la valorisation des avantages en nature et aux statistiques de présence.
+- Les constats servent aux statistiques de présence (heures réellement occupées, absences non signalées) et au compteur **Absences non signalées** de la fiche de l'usager. Ils ne changent ni la valorisation des avantages en nature ni la redevance : l'espace était réservé, la valorisation compte toujours les heures réservées.
 - La fiche de l'usager compte ses absences non signalées.
 - Quand des services sont décrits, vous ne voyez et ne constatez que les créneaux des dossiers de votre service (et ceux sans service) ; un agent sans service les constate tous.
 - Il n'y a pas de relance automatique des constats manquants.

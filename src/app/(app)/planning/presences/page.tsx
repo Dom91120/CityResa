@@ -73,7 +73,8 @@ export default async function PresencesPage({
             {resume.renseignes
               ? ` · ${resume.presents} présent${resume.presents > 1 ? "s" : ""}, ${resume.absents} absent${resume.absents > 1 ? "s" : ""} sans prévenir · ${resume.heuresReelles.toLocaleString("fr-FR")} h constatées sur ${resume.heuresPrevues.toLocaleString("fr-FR")} h prévues`
               : " · aucun constat pour l'instant"}
-            . Les heures constatées nourrissent la valorisation et les statistiques.
+            . Les constats nourrissent les statistiques d'occupation ; la valorisation compte
+            toujours les heures réservées.
           </p>
         </div>
         <div className="page-actions">

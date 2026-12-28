@@ -55,6 +55,21 @@ describe("exercice et part", () => {
     expect(r.part).toBeCloseTo(0.6);
     expect(partExercice([], 2027)).toEqual({ dedans: [], heures: 0, part: 0 });
   });
+
+  it("compte les heures réservées, quel que soit le constat de présence", () => {
+    const creneau = { startAt: inst("2027-01-05", "18:00"), endAt: inst("2027-01-05", "20:00") };
+    const absent = { ...creneau, status: "prevu", presence: "absente" };
+    const parti = {
+      ...creneau,
+      status: "prevu",
+      presence: "presente",
+      realStartAt: inst("2027-01-05", "18:00"),
+      realEndAt: inst("2027-01-05", "19:30"),
+    };
+    // Un dossier dont la seule séance est manquée garde ses heures et toute sa redevance.
+    expect(partExercice([absent], 2027)).toMatchObject({ heures: 2, part: 1 });
+    expect(partExercice([parti], 2027)).toMatchObject({ heures: 2, part: 1 });
+  });
 });
 
 describe("valeur et avantage", () => {
