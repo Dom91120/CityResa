@@ -362,7 +362,8 @@ gratuit est quand même **valorisé** en fin d'année.
 sportives, arbitre et attribue les créneaux hebdomadaires des gymnases. Deux clubs veulent le
 même créneau.
 
-**Comptes** — Karim (Service des sports), Rédouane El Bennane (ASCB), Jean-Luc Vandamme (TTMC).
+**Comptes** — Karim (Service des sports), Rédouane El Bennane (ASCB), Jean-Luc Vandamme (TTMC),
+Pierre Durand (élu, pour le visa).
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |

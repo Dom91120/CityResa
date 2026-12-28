@@ -166,8 +166,8 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
     fenêtre s'ouvre : laissez le **Commentaire (facultatif)** vide et cliquez de nouveau sur
     **Visa accordé**.
 
-    ✔ **Résultat attendu** : le message « Visa accordé · campagne « Créneaux annuels 2026-2027 ». » s'affiche
-    et l'étape quitte la liste de Pierre. Karim est prévenu par la cloche.
+    ✔ **Résultat attendu** : le message « Visa accordé · campagne « Créneaux gymnases (test) ». »
+    s'affiche et l'étape quitte la liste de Pierre. Karim est prévenu par la cloche.
 
 26. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.
 
@@ -220,9 +220,9 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
 
     ✔ **Résultat attendu** : dans la section **Événement**, la ligne **Récurrence** indique
     « Chaque semaine le jeudi, jusqu'au 31/08/2027, hors vacances scolaires et jours fériés ».
-    La liste des créneaux couvre toute la saison, depuis sa rentrée de septembre (les séances
-    déjà écoulées sont marquées « Passé ») ; elle ne contient **ni** les vacances scolaires
-    **ni** les jours fériés. La section **Montants** indique « Gratuit » en total TTC.
+    La liste des créneaux part de la première séance qui suit l'attribution et court jusqu'à
+    la fin de la saison : aucune séance passée n'est créée ; elle ne contient **ni** les
+    vacances scolaires **ni** les jours fériés. La section **Montants** indique « Gratuit » en total TTC.
 
 34. Dans le menu de gauche, cliquez sur **Planning**, puis sur **Semaine type**.
 
@@ -248,7 +248,9 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
     ✔ **Résultat attendu** : la campagne passe à l'état **Clôturée**.
 
 38. Dans le menu de gauche, cliquez sur **Planning**, puis sur **Présences**. Avec les flèches,
-    placez-vous sur une semaine passée.
+    placez-vous sur une semaine passée où des créneaux se sont tenus (pas une semaine de vacances
+    scolaires : les séries « hors vacances » n'y ont aucune séance). Le dossier créé par la
+    campagne n'a pas encore de séance passée : les constats portent sur d'autres dossiers.
 
 39. Sur un premier créneau, cliquez sur **Présent**, corrigez au besoin les heures, puis cliquez
     sur le bouton à la coche (**Enregistrer le constat**). Sur un second créneau, cliquez sur
