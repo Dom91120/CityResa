@@ -166,23 +166,19 @@ export function CarteCircuit({
                     <>
                       <button
                         type="button"
-                        className="btn btn-ghost btn-ghost-primary btn-icone btn-sm"
+                        className="btn btn-sm btn-primary"
                         data-bs-toggle="modal"
                         data-bs-target={`#modal-etape-accord-${d?.id}`}
-                        title={NATURES[e.nature].issues[0]}
-                        aria-label={NATURES[e.nature].issues[0]}
                       >
-                        <Icone nom="check" taille={14} />
+                        <Icone nom="check" taille={13} /> {NATURES[e.nature].issues[0]}
                       </button>
                       <button
                         type="button"
-                        className="btn btn-ghost btn-ghost-danger btn-icone btn-sm"
+                        className="btn btn-sm btn-outline-danger"
                         data-bs-toggle="modal"
                         data-bs-target={`#modal-etape-refus-${d?.id}`}
-                        title={NATURES[e.nature].issues[1]}
-                        aria-label={NATURES[e.nature].issues[1]}
                       >
-                        <Icone nom="x" taille={14} />
+                        {NATURES[e.nature].issues[1]}
                       </button>
                     </>
                   ) : null}

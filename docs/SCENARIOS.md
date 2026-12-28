@@ -123,9 +123,10 @@ responsable sur les refus R260037 et R260039, dont un hors délai) : elles alime
   veut dire : passez dans l'autre fenêtre, ou déconnectez-vous et reconnectez-vous.
 - **Constat** : ce qui doit être vrai après l'étape. Si ce n'est pas le cas, notez-le dans la
   grille de suivi en fin de document.
-- Dans **Mes étapes** et sur la carte **Circuit** d'un dossier, l'accord et le refus sont deux
-  icônes : une coche verte et une croix rouge. Leur nom s'affiche au survol (**Visa accordé**,
-  **Visa refusé**, **Relu, bon pour envoi**…) ; c'est par ce nom que les scénarios les désignent.
+- Dans **Mes étapes**, l'accord et le refus sont deux icônes : une coche verte et une croix
+  rouge. Leur nom s'affiche au survol (**Visa accordé**, **Visa refusé**, **Relu, bon pour
+  envoi**…) ; c'est par ce nom que les scénarios les désignent. Sur la carte **Circuit** d'un
+  dossier, ce sont deux boutons qui portent ce nom en toutes lettres.
 - Les dates sont données en relatif (« dans trois semaines ») : choisissez un jour ouvré, hors
   jours fériés.
 - Les numéros complets (R260016, S270002…) sont ceux du jeu de démonstration fraîchement

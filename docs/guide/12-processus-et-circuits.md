@@ -92,7 +92,7 @@ Une étape précède l'un de six gestes sur une réservation :
 
 *Figure — un dossier « À traiter » dont l'acceptation attend le visa de l'élu.*
 
-**Ce que l'on voit** — Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand une étape retient l'acceptation, puis chaque étape applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire). La personne attendue y trouve, sous l'étape, la même coche et la même croix que dans **Mes étapes**.
+**Ce que l'on voit** — Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand une étape retient l'acceptation, puis chaque étape applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire). La personne attendue y trouve, sous l'étape, les deux boutons de sa réponse, en toutes lettres (**Visa accordé** et **Visa refusé**, par exemple).
 
 **Comment faire**
 

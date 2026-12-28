@@ -533,7 +533,7 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
     ✔ **Résultat attendu** : le refus est **retenu** : le visa est demandé d'office. La carte
     **Circuit** nomme les trois membres de la Communication et indique « accord de tous ».
 
-64. Sur la carte **Circuit**, cliquez sur la coche **Visa accordé** et validez dans la fenêtre.
+64. Sur la carte **Circuit**, cliquez sur **Visa accordé** et validez dans la fenêtre.
 
     ✔ **Résultat attendu** : le message « Visa accordé · accord de tous : 2 réponses encore
     attendues ». L'étape reste **En attente** ; la carte liste « Réponses (1 sur 3) » ; les
@@ -585,7 +585,7 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
 
     ✔ **Résultat attendu** : le refus est retenu et le visa demandé d'office.
 
-71. Sur la carte **Circuit**, cliquez sur la croix **Visa refusé**, saisissez le **Motif** (il est
+71. Sur la carte **Circuit**, cliquez sur **Visa refusé**, saisissez le **Motif** (il est
     obligatoire) et validez.
 
     ✔ **Résultat attendu** : avec trois membres, il faut deux accords ou deux refus : le
