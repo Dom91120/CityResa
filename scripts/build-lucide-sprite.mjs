@@ -189,7 +189,7 @@ const ICONES = [
   "file-text",
   "file-check",
   "file-down",
-  "file-up",
+  "cloud-upload",
   "file-signature",
   "download",
   "upload",

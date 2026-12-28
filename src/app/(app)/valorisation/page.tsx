@@ -268,18 +268,6 @@ export default async function ValorisationPage({
                         )}
                       </td>
                       <td className="actions text-nowrap">
-                        <a
-                          href={lienApercu(
-                            `/valorisation/${l.organisationId}/attestation.pdf?exercice=${exercice}`,
-                            `Attestation ${exercice}`,
-                            `/valorisation?exercice=${exercice}`,
-                          )}
-                          className="btn btn-ghost btn-icone btn-sm"
-                          title="Attestation annuelle (PDF)"
-                          aria-label="Attestation annuelle (PDF)"
-                        >
-                          <Icone nom="printer" taille={14} />
-                        </a>
                         {peutEditer ? (
                           <form
                             method="POST"
@@ -298,10 +286,22 @@ export default async function ValorisationPage({
                               }
                               aria-label="Déposer l'attestation"
                             >
-                              <Icone nom="file-up" taille={14} />
+                              <Icone nom="cloud-upload" taille={14} />
                             </button>
                           </form>
                         ) : null}
+                        <a
+                          href={lienApercu(
+                            `/valorisation/${l.organisationId}/attestation.pdf?exercice=${exercice}`,
+                            `Attestation ${exercice}`,
+                            `/valorisation?exercice=${exercice}`,
+                          )}
+                          className="btn btn-ghost btn-icone btn-sm"
+                          title="Attestation annuelle (PDF)"
+                          aria-label="Attestation annuelle (PDF)"
+                        >
+                          <Icone nom="printer" taille={14} />
+                        </a>
                       </td>
                     </tr>
                   );

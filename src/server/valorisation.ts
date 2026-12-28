@@ -240,15 +240,19 @@ export async function deposerAttestation(
   })) as Valorisation | null;
   const pdf = await pdfAttestation(ligne, exercice, figee);
   const org = await prisma.organisation.findUniqueOrThrow({ where: { id: ligne.organisationId } });
-  if (figee?.documentId)
-    await prisma.document.delete({ where: { id: figee.documentId } }).catch(() => {});
+  // L'attestation d'un exercice est unique sur la fiche : la nouvelle remplace la précédente, que
+  // l'exercice soit figé ou non (sans gel, aucune ligne ne retient le document déposé).
+  const titre = `Attestation de valorisation ${exercice}`;
+  await prisma.document.deleteMany({
+    where: { organisationId: ligne.organisationId, kind: "attestation", title: titre },
+  });
   const doc = await enregistrerPdf(
     "organisation",
     ligne.organisationId,
     `attestation-valorisation-${exercice}-${org.name.replace(/[^\w-]+/g, "-").toLowerCase()}.pdf`,
     pdf,
     "attestation",
-    `Attestation de valorisation ${exercice}`,
+    titre,
   );
   if (figee)
     await prisma.valorisation.update({ where: { id: figee.id }, data: { documentId: doc.id } });
