@@ -750,6 +750,8 @@ textarea.form-control { min-height: 90px; }
 .liste-lignes li:last-child { border-bottom: 0; padding-bottom: 0; }
 /* Pastilles centrées dans une case de largeur fixe : les montants à leur gauche s'alignent à droite. */
 .liste-lignes .pastille { flex: 0 0 84px; text-align: center; }
+/* Un statut long (« Compl. demandé ») tient dans la case sur deux lignes, un corps en dessous. */
+.liste-lignes .pastille .chip-long { width: min-content; max-width: 84px; white-space: normal; justify-content: center; text-align: center; font-size: 0.64rem; line-height: 1.05; padding: 3px 10px; border-radius: 10px; }
 .liste-lignes small { display: block; margin-top: 3px; color: var(--muted); font-size: 0.76rem; }
 #documents > .section-corps { line-height: 1.15; }
 .pieces-attendues li > span:not(.chip) { line-height: 1; }
@@ -758,6 +760,13 @@ textarea.form-control { min-height: 90px; }
 .liste-alertes .alerte-ligne:hover { color: var(--body); }
 .doc-ligne .nom { color: var(--strong); font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .doc-ligne .meta { color: var(--muted); font-size: 0.74rem; }
+/* Nature, taille, date et déposant se lisent en entier : dans une colonne étroite, les actions
+   passent sous le nom plutôt que de le réduire à quelques lettres. */
+.doc-ligne { flex-wrap: wrap; row-gap: 4px; }
+/* Champ date ramené à la largeur d'une date (jj/mm/aaaa et son calendrier). */
+.form-control.date-courte { width: 7.4rem; padding-inline: 7px; }
+.doc-ligne .cell2 { flex: 1 1 13rem; }
+.doc-ligne .cell2 small { white-space: normal; overflow: visible; line-height: 1.2; }
 .doc-ligne .droite { margin-left: auto; display: flex; gap: 4px; align-items: center; }
 .historique { font-size: 0.8rem; line-height: 1.15; }
 .historique li { display: grid; grid-template-columns: max-content 1fr; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); }

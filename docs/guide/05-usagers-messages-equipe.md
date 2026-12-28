@@ -74,7 +74,7 @@ Ce chapitre présente le fichier des usagers (organisations et leurs comptes), l
 - Le titre porte la pastille **À valider** ; sous le titre, le type, le profil et la date de création.
 - Un bandeau rappelle que les membres ne bénéficient pas encore des tarifs de leur profil et que certains espaces leur restent inaccessibles.
 - Le bloc **Organisation** affiche **Validée le : En attente de validation**.
-- Le bloc **Pièces** signale les **Pièces attendues** et le nombre de pièces « à réclamer » (ici les statuts et l'attestation d'assurance, toutes deux **Manquante**).
+- Le bloc **Documents** signale les **Pièces attendues** et le nombre de pièces « à réclamer » (ici les statuts et l'attestation d'assurance, toutes deux **Manquante**).
 - Le bloc **Réservations** montre que l'organisation peut déjà déposer des demandes.
 
 **Comment faire**
@@ -97,14 +97,14 @@ Ce chapitre présente le fichier des usagers (organisations et leurs comptes), l
 
 ![Fiche d'un usager](captures/usager-fiche.webp)
 
-*Figure — la fiche de l'association Around dance : organisation, membre, réservations, factures, subventions, pièces et historique.*
+*Figure — la fiche de l'association Around dance : organisation, membre, réservations, factures, subventions, documents et historique.*
 
 **Ce que l'on voit**
 
 - À gauche, le bloc **Organisation** : type, profil tarifaire, président(e), date de l'AG de nomination, **Conventionnée**, téléphone, statut, date de validation, adresse, courriel, site web et **Notes internes** (visibles des seuls agents). Si l'usager a manqué des créneaux sans prévenir, un compteur **Absences non signalées** apparaît.
 - Le bloc **Membres** : chaque compte avec son nom, son statut (**Actif**, **Désactivé** ou **Anonymisé**), son courriel, son téléphone, sa fonction et sa dernière connexion, et le bouton **Ajouter un membre**. Un administrateur y voit en plus la pastille **2FA** des comptes protégés par la double authentification, et le nom de chaque membre ouvre la fiche de son compte (chapitre 9).
 - Les blocs **Réservations** (numéro, montant et statut, puis date, espace et objet) et **Factures** (numéro, montant et statut, puis libellé et échéance), et le bloc **Subventions**. Factures et Subventions sont repliés : cliquez sur leur titre pour les ouvrir.
-- À droite, le bloc **Pièces** et le bloc **Historique** des actions.
+- À droite, le bloc **Documents** et le bloc **Historique** des actions.
 
 **Comment faire**
 
@@ -121,10 +121,10 @@ Ce chapitre présente le fichier des usagers (organisations et leurs comptes), l
 
 **Qui** — Agents et gestionnaires en écriture sur « Usagers ». L'usager peut aussi déposer ses pièces depuis « Mon organisation » sur le portail.
 
-**Ce que l'on voit** — Dans le bloc **Pièces** de la fiche (voir les figures ci-dessus) :
+**Ce que l'on voit** — Dans le bloc **Documents** de la fiche (voir les figures ci-dessus), le même que le bloc **Documents** de « Mon organisation » sur le portail : l'usager et les agents y déposent tous deux, et l'attestation de valorisation remise par la Ville s'y range aussi (chapitre 7) :
 
 - le cadre **Pièces attendues**, qui liste ce que le type d'usager doit fournir, avec l'état de chaque pièce : **Manquante**, fournie, valide, à renouveler ou expirée ;
-- la liste des pièces déposées, avec une pastille « Valide jusqu'au … », « Expire dans … jours » ou « Expirée le … » pour les pièces datées ;
+- la liste des pièces déposées, avec une pastille « Valide jusqu'au … », « Expire dans … jours » ou « Expirée le … » pour les pièces datées ; sous chaque nom, la nature, la taille, la date et **qui a déposé** : « par Sophie Martin » pour un agent, « par Sandra Da Silva (usager) » pour un dépôt venu du portail. L'usager, lui, lit « par vous », le nom d'un autre membre de son organisation ou « par la Ville » : le nom d'un agent ne lui est pas donné. Un document édité par l'application (convention, facture) ne porte pas de déposant ;
 - le formulaire de dépôt : **Fichier**, **Nature**, **Catégorie**, **Valide jusqu'au** et le bouton **Déposer**.
 
 **Comment faire**

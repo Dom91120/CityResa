@@ -117,3 +117,28 @@ est dans le `README.md`.
   jamais négatif.
 - Au-delà de 23 000 € d'aides, une convention est obligatoire.
 - Au-delà de 153 000 € d'aides, les comptes doivent être certifiés.
+
+## E. Le seuil de convention
+
+12. Revenez à **Valorisation** et regardez la ligne de l'Association sportive Châtillon Basket -
+    ASCB, en tête du tableau.
+
+    ✔ **Résultat attendu** : 23 000 € dans la colonne **Subventions** (deux aides votées, 4 000 €
+    et 19 000 €), 492 € d'**Avantage en nature**, soit 23 492 € de **Total des aides**. La colonne
+    **Seuils** porte la pastille orange **Conv. obligatoire**, et un bandeau en tête de page
+    nomme l'association : ce sont les gymnases mis à disposition qui lui font franchir les
+    23 000 €.
+
+13. Dans le menu de gauche, cliquez sur **Tableau de bord** et regardez le bloc **Alertes**.
+
+    ✔ **Résultat attendu** : l'alerte « 1 association dépasse 23 000 € d'aides sans convention » ;
+    un clic dessus ramène à la Valorisation.
+
+14. Dans le menu de gauche, cliquez sur **Usagers**, ouvrez la fiche de l'ASCB, puis cliquez sur
+    **Modifier**. Cochez **Association conventionnée avec la Ville** et cliquez sur
+    **Enregistrer**. Revenez à **Valorisation**, puis au **Tableau de bord**.
+
+    ✔ **Résultat attendu** : le bandeau et l'alerte ont disparu. Sur la ligne de l'ASCB, la
+    pastille **Conv. obligatoire** est toujours là, en bleu, à côté d'une pastille
+    **Conventionnée** : l'obligation demeure, elle est remplie. Décochez ensuite la case pour
+    remettre la démonstration dans son état de départ.

@@ -3868,6 +3868,37 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
       ip: `92.154.20.${40 + i}`,
       nature: i === anterieurs.length - 1 ? "premiere" : "renouvellement",
     });
+  // Une seconde aide votée au club de basket sur l'exercice en cours : avec la première (4 000 €),
+  // elle atteint 23 000 € de subventions, et les mises à disposition font franchir le seuil de
+  // convention obligatoire. La valorisation et le tableau de bord montrent ainsi le cas à traiter.
+  // Déposée en tout dernier et sans tirage, elle ne décale rien.
+  await deposer(
+    {
+      org: "ascb",
+      exercice: annee,
+      type: "projet",
+      objet: "École de basket et section sport adapté",
+      montant: 20_000,
+      accorde: 19_000,
+      status: "votee",
+      budget: 52_000,
+      beneficiaires: 180,
+      description:
+        "Encadrement de l'école de basket (6-11 ans) par un éducateur diplômé, ouverture d'une section sport adapté et achat de fauteuils de sport.",
+      note: "Subvention votée au conseil municipal : 19 000 €. Avec l'aide au fonctionnement et les gymnases mis à disposition, le club dépasse le seuil de convention : convention d'objectifs à signer.",
+      avis: [
+        {
+          qui: "pierre",
+          avis: "favorable",
+          montant: 19_000,
+          commentaire:
+            "Projet prioritaire du contrat de ville ; proposer 19 000 € et adosser l'aide à une convention d'objectifs.",
+        },
+      ],
+      depuis: 120,
+    },
+    { heure: "16:20", ip: "92.154.20.50", nature: "renouvellement" },
+  );
 }
 
 /** Un dossier déposé : la demande, sa décision, les avis et l'ancienneté du dépôt en jours. */

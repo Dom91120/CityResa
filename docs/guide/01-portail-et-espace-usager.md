@@ -380,6 +380,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - **Membres** : les comptes rattachés, avec leur fonction, et le lien **Inviter un membre**.
 - **Documents** :
   - l'encadré **Pièces attendues** (ici « 2 à fournir » : statuts et attestation d'assurance, marqués **Manquante**) ;
+  - la liste des documents de l'organisation, ceux que vous avez déposés comme ceux que la Ville vous remet (l'attestation de valorisation, par exemple) ; sous chacun, « par vous », le nom d'un autre membre ou « par la Ville » dit qui l'a déposé, et vous ne pouvez retirer que les vôtres ;
   - le formulaire de dépôt : **Fichier**, **Nature**, **Intitulé**, **Valide jusqu'au**, bouton **Déposer**.
 - **Coordonnées** : nom, adresse du siège, code postal, ville, courriel, téléphone, site web, SIRET, N° RNA.
 - **Président(e)** : prénom, nom, **Date de l'AG de nomination**, et le bouton **Enregistrer**.

@@ -79,7 +79,13 @@ export async function StatutResa({
     .map((x) => `${x}. `)
     .join("");
   return (
-    <Chip teinte={s.teinte} lg={lg} titre={`${titre}${mot.aide}`}>
+    <Chip
+      teinte={s.teinte}
+      lg={lg}
+      titre={`${titre}${mot.aide}`}
+      // Un libellé long : une liste étroite l'écrit sur deux lignes (.liste-lignes .chip-long).
+      classes={(mot.court ?? mot.label).length > 11 ? "chip-long" : ""}
+    >
       {mot.court ?? mot.label}
     </Chip>
   );

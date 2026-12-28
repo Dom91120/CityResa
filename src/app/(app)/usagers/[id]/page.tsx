@@ -570,7 +570,7 @@ export default async function UsagerPage({ params }: { params: Promise<{ id: str
 
         <div className="data-card overflow-visible">
           {features.documents ? (
-            <Section titre="Pièces" icone="paperclip" nb={documents.length} id="documents">
+            <Section titre="Documents" icone="paperclip" nb={documents.length} id="documents">
               <PiecesAttendues
                 type={org.type}
                 pieces={documents}
@@ -583,7 +583,7 @@ export default async function UsagerPage({ params }: { params: Promise<{ id: str
                 peutSupprimer={() => peutEditer}
                 peutDater={(d) => peutEditer && d.kind !== "photo"}
                 seuilJours={user.settings.ALERTE_PIECES_JOURS}
-                vide="Aucune pièce : statuts, attestation d'assurance, justificatifs…"
+                vide="Aucun document : statuts, attestation d'assurance, justificatifs…"
               />
               {peutEditer ? (
                 <div className="mt-3">

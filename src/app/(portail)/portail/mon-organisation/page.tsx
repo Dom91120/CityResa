@@ -183,6 +183,7 @@ export default async function MonOrganisationPage() {
                 csrf={csrf}
                 next={ici}
                 peutSupprimer={(d) => d.uploadedById === user.id}
+                lecteur={user.id}
                 seuilJours={cfg.ALERTE_PIECES_JOURS}
                 vide="Aucun document déposé."
               />

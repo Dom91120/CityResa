@@ -13,7 +13,7 @@ export async function POST(req: Request) {
       const user = await requireEdit("subventions");
       const exercice =
         parseInt_(form.get("exercice"), exerciceCourant(), 2001) ?? exerciceCourant();
-      const n = await figerExercice(exercice, { name: user.name, email: user.email });
+      const n = await figerExercice(exercice, { id: user.id, name: user.name, email: user.email });
       invaliderCacheValorisation();
       return redirigerAvecMessage(
         `/valorisation?exercice=${exercice}`,

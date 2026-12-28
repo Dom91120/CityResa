@@ -1743,12 +1743,15 @@ export function PiecesDossier({
   csrf,
   next,
   peutSupprimer,
+  lecteur,
 }: {
   etats: { piece: Piece; fournie: boolean }[];
   documents: DocLigne[];
   csrf: string;
   next: string;
   peutSupprimer?: (d: DocLigne) => boolean;
+  /** Côté portail : l'usager qui lit. */
+  lecteur?: string;
 }) {
   const { attendues, autres } = rangerPieces(etats, documents);
   return (
@@ -1780,6 +1783,7 @@ export function PiecesDossier({
                     csrf={csrf}
                     next={next}
                     peutSupprimer={peutSupprimer}
+                    lecteur={lecteur}
                     sansNature
                   />
                 ))}
@@ -1796,6 +1800,7 @@ export function PiecesDossier({
             csrf={csrf}
             next={next}
             peutSupprimer={peutSupprimer}
+            lecteur={lecteur}
           />
         </>
       ) : null}

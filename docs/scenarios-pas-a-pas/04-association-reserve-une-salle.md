@@ -207,7 +207,7 @@ sont données en relatif : choisissez un jour hors jours fériés.
 27. Connectez-vous avec le compte de Karim. Dans le menu de gauche, cliquez sur **Usagers**,
     puis sur l'onglet **À valider**, puis ouvrez la fiche de GAMA.
 
-    ✔ **Résultat attendu** : le titre porte la pastille **À valider**. Dans le bloc **Pièces**,
+    ✔ **Résultat attendu** : le titre porte la pastille **À valider**. Dans le bloc **Documents**,
     les **Pièces attendues** (statuts, attestation d'assurance) sont marquées **Manquante**.
 
 28. Cliquez sur **Valider**, en haut à droite.

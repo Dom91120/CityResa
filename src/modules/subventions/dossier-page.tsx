@@ -89,6 +89,7 @@ export async function CorpsFiche({
             csrf={page.csrf}
             next={ici}
             peutSupprimer={(doc) => redaction && (!portail || doc.uploadedById === page.user.id)}
+            lecteur={portail ? page.user.id : undefined}
           />
           {page.features.documents && redaction ? (
             <div className="mt-3">

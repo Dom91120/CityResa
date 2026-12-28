@@ -21,6 +21,30 @@ export const PIECES_ATTENDUES: Record<string, { kind: string; libelle: string }[
   particulier: [{ kind: "assurance", libelle: "Attestation d'assurance responsabilité civile" }],
 };
 
+/** Celui qui a déposé une pièce, tel que la liste le charge. */
+export type Deposant = { id: string; firstName: string; lastName: string; kind: string };
+
+/**
+ * « par … » : qui a déposé la pièce. Un agent lit le nom, suivi de « (usager) » pour un dépôt venu
+ * du portail. Un usager (`lecteurUsagerId`) lit « par vous », le nom d'un autre membre de son
+ * organisation, ou « par la Ville » : le nom d'un agent ne lui est pas donné. Rien sans déposant
+ * (document édité par l'application : convention, facture…).
+ */
+export function libelleDeposant(
+  deposant: Deposant | null | undefined,
+  lecteurUsagerId?: string,
+): string | null {
+  if (!deposant) return null;
+  const nom = `${deposant.firstName} ${deposant.lastName}`.trim();
+  const usager = deposant.kind === "usager";
+  if (lecteurUsagerId !== undefined) {
+    if (deposant.id === lecteurUsagerId) return "par vous";
+    return usager && nom ? `par ${nom}` : usager ? null : "par la Ville";
+  }
+  if (!nom) return null;
+  return usager ? `par ${nom} (usager)` : `par ${nom}`;
+}
+
 export function piecesAttendues(type: string): { kind: string; libelle: string }[] {
   return PIECES_ATTENDUES[type] ?? [];
 }

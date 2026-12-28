@@ -173,6 +173,7 @@ export default async function SubventionPortailPage({
             csrf={page.csrf}
             next={ici}
             peutSupprimer={(doc) => doc.uploadedById === page.user.id && !decidee}
+            lecteur={page.user.id}
           />
           {page.features.documents && !decidee ? (
             <div className="mt-3">

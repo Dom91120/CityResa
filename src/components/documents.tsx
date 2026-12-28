@@ -10,12 +10,19 @@ import { DOCUMENT_KINDS, DOCUMENTS_COMPTABLES } from "@/lib/constantes";
 import { ymdUtc } from "@/lib/date-utc";
 import { dateCourte, tailleLabel } from "@/lib/libelles";
 import { todayParisISO } from "@/lib/paris-time";
-import { etatPiecesAttendues, etatValidite, libelleValidite, type PieceJugee } from "@/lib/pieces";
+import {
+  type Deposant,
+  etatPiecesAttendues,
+  etatValidite,
+  libelleDeposant,
+  libelleValidite,
+  type PieceJugee,
+} from "@/lib/pieces";
 import { estImage, viewable } from "@/server/documents";
 
 export type DocLigne = Document & {
   category?: Referential | null;
-  uploadedBy?: { firstName: string; lastName: string } | null;
+  uploadedBy?: Deposant | null;
 };
 
 /** La pastille de validité d'une pièce datée (rien si elle n'a pas de date). */
@@ -53,6 +60,7 @@ export function ListeDocuments({
   peutDater,
   seuilJours = 30,
   vide = "Aucune pièce jointe.",
+  lecteur,
 }: {
   documents: DocLigne[];
   csrf: string;
@@ -62,6 +70,8 @@ export function ListeDocuments({
   peutDater?: (d: DocLigne) => boolean;
   seuilJours?: number;
   vide?: string;
+  /** Côté portail : l'usager qui lit (il ne voit pas le nom d'un agent déposant). */
+  lecteur?: string;
 }) {
   if (!documents.length) return <p className="text-muted small mb-0">{vide}</p>;
   return (
@@ -75,6 +85,7 @@ export function ListeDocuments({
           peutSupprimer={peutSupprimer}
           peutDater={peutDater}
           seuilJours={seuilJours}
+          lecteur={lecteur}
         />
       ))}
     </div>
@@ -93,6 +104,7 @@ export function LigneDocument({
   peutDater,
   seuilJours = 30,
   sansNature = false,
+  lecteur,
 }: {
   d: DocLigne;
   csrf: string;
@@ -101,11 +113,12 @@ export function LigneDocument({
   peutDater?: (d: DocLigne) => boolean;
   seuilJours?: number;
   sansNature?: boolean;
+  lecteur?: string;
 }) {
   return (
     <div className="doc-ligne">
       <Icone nom={icone(d)} taille={18} classes="doc-ico" />
-      <span className="cell2" style={{ minWidth: 0, flex: 1 }}>
+      <span className="cell2">
         <span className="d-flex align-items-center gap-2 flex-wrap">
           <a
             href={
@@ -116,6 +129,7 @@ export function LigneDocument({
                   : `/documents/${d.id}/download`
             }
             className="nom"
+            title={d.title || d.filename}
             target={viewable(d) && !estPdf(d) ? "_blank" : undefined}
             rel="noopener"
           >
@@ -131,7 +145,7 @@ export function LigneDocument({
             d.category?.label,
             tailleLabel(d.size),
             dateCourte(d.createdAt),
-            d.uploadedBy ? `par ${d.uploadedBy.firstName} ${d.uploadedBy.lastName}` : null,
+            libelleDeposant(d.uploadedBy, lecteur),
           ]
             .filter(Boolean)
             .join(" · ")}
@@ -149,8 +163,7 @@ export function LigneDocument({
             <input
               type="date"
               name="valid_until"
-              className="form-control form-control-sm"
-              style={{ width: 150 }}
+              className="form-control form-control-sm date-courte"
               defaultValue={d.validUntil ? ymdUtc(d.validUntil) : ""}
               aria-label="Valide jusqu'au"
               title="Valide jusqu'au"
@@ -297,7 +310,7 @@ export function FormDocument({
             type="date"
             name="valid_until"
             id={`doc-valid-${parentKind}`}
-            className="form-control form-control-sm"
+            className="form-control form-control-sm date-courte"
             title="Date de fin de validité de la pièce (facultative)"
           />
         </div>

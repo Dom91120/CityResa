@@ -19,7 +19,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       const ligne = (await calculerValorisation(exercice)).find((l) => l.organisationId === id);
       if (!ligne)
         return redirigerAvecMessage(retour, "Organisation sans aide sur cet exercice.", "warning");
-      await deposerAttestation(ligne, exercice, { name: user.name, email: user.email });
+      await deposerAttestation(ligne, exercice, {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      });
       return redirigerAvecMessage(
         retour,
         `Attestation ${exercice} déposée sur la fiche de ${ligne.nom} : l'usager la trouve dans ses documents.`,

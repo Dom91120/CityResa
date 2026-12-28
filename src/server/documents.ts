@@ -2,8 +2,10 @@
  * Pièces jointes : règles de dépôt, vignettes des photos (sharp), lecture et droits.
  * Les octets vivent dans document_content, à part de la fiche.
  */
+
 import type { Document, Referential } from "@/generated/prisma/client";
 import { DOCUMENT_PARENTS, type PermissionCategory } from "@/lib/constantes";
+import type { Deposant } from "@/lib/pieces";
 import type { AppSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import type { CurrentUser } from "@/server/guards";
@@ -71,7 +73,10 @@ export function maxBytes(cfg: AppSettings): number {
   return Math.max(1, Number.isFinite(mo) ? mo : DEFAULT_MAX_MB) * 1024 * 1024;
 }
 
-export type DocumentAvecCategorie = Document & { category: Referential | null };
+export type DocumentAvecCategorie = Document & {
+  category: Referential | null;
+  uploadedBy: Deposant | null;
+};
 
 /** Les pièces d'une fiche, dans l'ordre (position puis date). */
 export async function forParent(
@@ -84,7 +89,10 @@ export async function forParent(
   return prisma.document.findMany({
     where: { [parent[0]]: parentId, ...(opts.kinds ? { kind: { in: opts.kinds } } : {}) },
     orderBy: [{ position: "asc" }, { createdAt: "desc" }],
-    include: { category: true },
+    include: {
+      category: true,
+      uploadedBy: { select: { id: true, firstName: true, lastName: true, kind: true } },
+    },
   });
 }
 
@@ -239,6 +247,7 @@ export async function enregistrerPdf(
   octets: Buffer,
   docKind: "convention" | "avenant" | "facture" | "caution" | "attestation" | "dossier" | "autre",
   title?: string,
+  uploadedById?: string,
 ): Promise<Document> {
   const col = DOCUMENT_PARENTS[kind][0];
   return prisma.document.create({
@@ -248,6 +257,7 @@ export async function enregistrerPdf(
       size: octets.length,
       kind: docKind,
       title: title ?? null,
+      uploadedById: uploadedById ?? null,
       [col]: parentIdValue,
       content: { create: { data: new Uint8Array(octets) } },
     },

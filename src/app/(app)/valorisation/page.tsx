@@ -189,14 +189,14 @@ export default async function ValorisationPage({
                   <th className="col-souple" style={LARGEUR_ORGANISATION}>
                     Organisation
                   </th>
-                  <th className="text-end text-wrap">Dossiers</th>
-                  <th className="text-end text-wrap">Heures</th>
-                  <th className="text-end text-wrap">Valeur de référence</th>
-                  <th className="text-end text-wrap">Redevance due</th>
-                  <th className="text-end text-wrap">Avantage en nature</th>
-                  <th className="text-end text-wrap">Subventions</th>
-                  <th className="text-end text-wrap">Total des{"\u00a0"}aides</th>
-                  <th>Seuils</th>
+                  <th className="text-center text-wrap">Dossiers</th>
+                  <th className="text-center text-wrap">Heures</th>
+                  <th className="text-center text-wrap">Valeur de référence</th>
+                  <th className="text-center text-wrap">Redevance due</th>
+                  <th className="text-center text-wrap">Avantage en nature</th>
+                  <th className="text-center text-wrap">Subventions</th>
+                  <th className="text-center text-wrap">Total des{"\u00a0"}aides</th>
+                  <th className="text-center">Seuils</th>
                   <th className="actions" />
                 </tr>
               </thead>
@@ -238,7 +238,7 @@ export default async function ValorisationPage({
                           </details>
                         ) : null}
                       </td>
-                      <td className="text-end">{l.nbDossiers}</td>
+                      <td className="text-center">{l.nbDossiers}</td>
                       <td className="text-end text-nowrap">{l.heures.toLocaleString("fr-FR")} h</td>
                       <td className="text-end text-nowrap">{montant(l.valeurReference)}</td>
                       <td className="text-end text-nowrap">{montant(l.redevance)}</td>
@@ -256,12 +256,15 @@ export default async function ValorisationPage({
                           </div>
                         ) : null}
                       </td>
-                      <td>
+                      <td className="text-center">
                         {f.certification ? (
                           <Chip teinte="red">Comptes certifiés</Chip>
                         ) : f.convention ? (
-                          <Chip teinte={l.conventionnee ? "sky" : "amber"}>
-                            Convention obligatoire
+                          <Chip
+                            teinte={l.conventionnee ? "sky" : "amber"}
+                            titre="Convention obligatoire"
+                          >
+                            Conv. obligatoire
                           </Chip>
                         ) : (
                           <span className="text-faint">—</span>

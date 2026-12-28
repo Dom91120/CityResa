@@ -170,7 +170,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 ![Valorisation des avantages en nature](captures/valorisation.webp)
 
-*Figure — la valorisation de l'exercice 2026 : 8 organisations aidées, 204,5 heures mises à disposition, 4 206 € d'avantages en nature et 12 706 € d'aides au total.*
+*Figure — la valorisation de l'exercice 2026 : 8 organisations aidées, 204,5 heures mises à disposition, 4 206 € d'avantages en nature et 31 706 € d'aides au total. Le club de basket dépasse le seuil de convention : bandeau en tête de page et pastille **Conv. obligatoire** sur sa ligne.*
 
 **Ce que l'on voit**
 
@@ -199,8 +199,9 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 **Règles à connaître**
 
-- **Seuils** : au-delà de 23 000 € d'aides sur l'exercice, une convention avec l'association est obligatoire (pastille **Convention obligatoire**) ; au-delà de 153 000 €, l'association doit faire certifier ses comptes (pastille **Comptes certifiés**). Ces deux montants se règlent dans Paramètres › Réservations.
-- Une association qui dépasse le seuil de convention sans être cochée « conventionnée » sur sa fiche est signalée en tête de page et dans les alertes du tableau de bord. Cochez la case sur sa fiche une fois la convention signée.
+- **Seuils** : au-delà de 23 000 € d'aides sur l'exercice, une convention avec l'association est obligatoire (pastille **Conv. obligatoire**) ; au-delà de 153 000 €, l'association doit faire certifier ses comptes (pastille **Comptes certifiés**). Ces deux montants se règlent dans Paramètres › Réservations.
+- Une association qui dépasse le seuil de convention sans être cochée « conventionnée » sur sa fiche est signalée en tête de page et dans les alertes du tableau de bord. Cochez la case sur sa fiche une fois la convention signée : le bandeau et l'alerte disparaissent aussitôt, la pastille reste, en bleu, à côté de la pastille **Conventionnée**.
+- Le seuil s'apprécie sur le **total des aides**, pas sur les seules subventions. Dans la démonstration, le club de basket a reçu 23 000 € de subventions en deux votes (4 000 € et 19 000 €) ; ce sont les 492 € de gymnase mis à disposition qui portent le total à 23 492 € et lui font franchir le seuil.
 - Tant que l'exercice n'est pas figé, les montants sont recalculés en direct. Une fois figé, la ligne affiche aussi le montant figé et une pastille **écart** si le calcul a changé depuis ; le bouton devient **Refiger et rééditer les attestations**.
 - Le matériel n'est valorisé qu'à travers le prix de l'espace ; le temps de personnel (gardiennage) n'est pas valorisé.
 

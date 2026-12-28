@@ -233,7 +233,7 @@ export async function pdfAttestation(
 export async function deposerAttestation(
   ligne: LigneValorisation,
   exercice: number,
-  acteur: { name: string; email: string },
+  acteur: { id: string; name: string; email: string },
 ): Promise<number> {
   const figee = (await prisma.valorisation.findUnique({
     where: { organisationId_exercice: { organisationId: ligne.organisationId, exercice } },
@@ -253,6 +253,7 @@ export async function deposerAttestation(
     pdf,
     "attestation",
     titre,
+    acteur.id,
   );
   if (figee)
     await prisma.valorisation.update({ where: { id: figee.id }, data: { documentId: doc.id } });
@@ -272,7 +273,7 @@ export async function deposerAttestation(
  */
 export async function figerExercice(
   exercice: number,
-  acteur: { name: string; email: string },
+  acteur: { id: string; name: string; email: string },
 ): Promise<number> {
   const lignes = await calculerValorisation(exercice);
   for (const l of lignes) {

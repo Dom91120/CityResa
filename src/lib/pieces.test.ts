@@ -4,6 +4,7 @@ import {
   etatPiecesAttendues,
   etatValidite,
   joursRestants,
+  libelleDeposant,
   libelleValidite,
   lireReglePieces,
   phrasePiecesBloquantes,
@@ -147,5 +148,26 @@ describe("règle de blocage des pièces", () => {
     expect(phrasePiecesBloquantes(b)).toBe(
       "statuts de l'association manquants, attestation d'assurance responsabilité civile expirée le 01/10/2026",
     );
+  });
+});
+
+describe("qui a déposé une pièce", () => {
+  const sandra = { id: "u1", firstName: "Sandra", lastName: "Da Silva", kind: "usager" };
+  const sophie = { id: "a1", firstName: "Sophie", lastName: "Martin", kind: "agent" };
+
+  it("donne à l'agent le nom, et signale le dépôt d'un usager", () => {
+    expect(libelleDeposant(sophie)).toBe("par Sophie Martin");
+    expect(libelleDeposant(sandra)).toBe("par Sandra Da Silva (usager)");
+  });
+
+  it("ne donne pas à l'usager le nom d'un agent", () => {
+    expect(libelleDeposant(sophie, "u1")).toBe("par la Ville");
+    expect(libelleDeposant(sandra, "u1")).toBe("par vous");
+    expect(libelleDeposant(sandra, "u2")).toBe("par Sandra Da Silva");
+  });
+
+  it("ne dit rien d'un document sans déposant", () => {
+    expect(libelleDeposant(null)).toBeNull();
+    expect(libelleDeposant(undefined, "u1")).toBeNull();
   });
 });

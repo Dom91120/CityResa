@@ -4,6 +4,7 @@ import { prisma } from "@/server/db";
 import { UserFacingError } from "@/server/errors";
 import { requireEdit } from "@/server/guards";
 import { idDe, pasTrouve, redirigerAvecMessage, traiterFormulaire } from "@/server/http";
+import { invaliderCacheValorisation } from "@/server/valorisation";
 
 /** POST /usagers/[id]/modifier */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -38,6 +39,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
           notes: e.notes,
         },
       });
+      // La case « conventionnée » lève l'alerte du tableau de bord : elle se recalcule tout de suite.
+      if (e.conventionnee !== org.conventionnee) invaliderCacheValorisation();
     } catch (err) {
       if (err instanceof UserFacingError)
         return redirigerAvecMessage(`/usagers/${id}/modifier`, err.message, "danger");

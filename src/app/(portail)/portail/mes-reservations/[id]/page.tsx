@@ -372,6 +372,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                 documents={pieces.filter((d) => DOCUMENTS_OFFICIELS.includes(d.kind))}
                 csrf={csrf}
                 next={`${ici}#documents`}
+                lecteur={user.id}
               />
               <hr />
             </>
@@ -382,6 +383,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
             csrf={csrf}
             next={`${ici}#documents`}
             peutSupprimer={(d) => d.uploadedById === user.id}
+            lecteur={user.id}
             vide="Aucune pièce déposée. Une attestation d'assurance est généralement demandée avant l'événement."
           />
           {features.documents && vivant ? (
