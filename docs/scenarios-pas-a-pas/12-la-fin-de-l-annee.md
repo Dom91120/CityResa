@@ -118,7 +118,7 @@ est dans le `README.md`.
 
     ✔ **Résultat attendu** : l'OMEPS n'a aucune salle mise à disposition mais 158 000 € de
     **Subventions** : au-delà de 153 000 €, la colonne **Seuils** porte la pastille rouge
-    **Comptes certifiés** ; l'office est conventionné (pastille **Conventionnée**), il n'est donc
+    **Comptes certifiés**, et dessous la pastille **Conventionnée** : l'office l'étant, il n'est
     pas signalé. Pour l'ASCB : 23 000 € dans la colonne **Subventions** (deux aides votées, 4 000 €
     et 19 000 €), 492 € d'**Avantage en nature**, soit 23 492 € de **Total des aides**. La colonne
     **Seuils** porte la pastille orange **Conv. obligatoire**, et un bandeau en tête de page
@@ -135,8 +135,8 @@ est dans le `README.md`.
     **Enregistrer**. Revenez à **Valorisation**, puis au **Tableau de bord**.
 
     ✔ **Résultat attendu** : le bandeau et l'alerte ont disparu. Sur la ligne de l'ASCB, la
-    pastille **Conv. obligatoire** est toujours là, en bleu, à côté d'une pastille
-    **Conventionnée** : l'obligation demeure, elle est remplie. Décochez ensuite la case pour
+    pastille **Conv. obligatoire** est toujours là, en bleu, au-dessus d'une pastille
+    **Conventionnée**, dans la colonne **Seuils** : l'obligation demeure, elle est remplie. Décochez ensuite la case pour
     remettre la démonstration dans son état de départ.
 
 15. Déconnectez-vous : cliquez sur **Sophie Martin** en bas à gauche, puis sur **Déconnexion**.

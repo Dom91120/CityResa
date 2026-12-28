@@ -86,7 +86,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
 **Qui** — Tous les agents. Une alerte n'est montrée que si vous avez accès au domaine concerné ; certaines tiennent compte des espaces dont vous avez la charge.
 
 ![Tableau de bord d'un agent](captures/tableau-de-bord-agent.webp)
-*Figure — Le tableau de bord de Karim Benali, agent chargé des équipements sportifs : huit alertes à droite, et une liste « À traiter » réduite aux demandes de ses espaces.*
+*Figure — Le tableau de bord de Karim Benali, agent chargé des équipements sportifs : ses alertes à droite, et une liste « À traiter » réduite aux demandes de ses espaces.*
 
 **Ce que l'on voit**
 

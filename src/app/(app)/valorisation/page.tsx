@@ -217,7 +217,6 @@ export default async function ValorisationPage({
                             {l.nom}
                           </a>
                           <TypeOrganisation type={l.type} />
-                          {l.conventionnee ? <Chip teinte="emerald">Conventionnée</Chip> : null}
                         </div>
                         {l.dossiers.length ? (
                           <details className="mt-1 small">
@@ -256,22 +255,32 @@ export default async function ValorisationPage({
                           </div>
                         ) : null}
                       </td>
+                      {/* L'obligation (seuil franchi) puis sa réponse : « Conventionnée » se lit ici,
+                          et non près du nom, qui garde toute la largeur de sa colonne. */}
                       <td className="text-center">
-                        {f.certification ? (
-                          <Chip teinte="red" classes="chip-deux-lignes">
-                            Comptes certifiés
-                          </Chip>
-                        ) : f.convention ? (
-                          <Chip
-                            teinte={l.conventionnee ? "sky" : "amber"}
-                            titre="Convention obligatoire"
-                            classes="chip-deux-lignes"
-                          >
-                            Conv. obligatoire
-                          </Chip>
-                        ) : (
-                          <span className="text-faint">—</span>
-                        )}
+                        <div className="d-flex flex-column align-items-center gap-1">
+                          {f.certification ? (
+                            <Chip teinte="red" classes="chip-deux-lignes">
+                              Comptes certifiés
+                            </Chip>
+                          ) : f.convention ? (
+                            <Chip
+                              teinte={l.conventionnee ? "sky" : "amber"}
+                              titre="Convention obligatoire"
+                              classes="chip-deux-lignes"
+                            >
+                              Conv. obligatoire
+                            </Chip>
+                          ) : null}
+                          {l.conventionnee ? (
+                            <Chip teinte="emerald" classes="chip-deux-lignes">
+                              Conventionnée
+                            </Chip>
+                          ) : null}
+                          {!f.certification && !f.convention && !l.conventionnee ? (
+                            <span className="text-faint">—</span>
+                          ) : null}
+                        </div>
                       </td>
                       <td className="actions text-nowrap">
                         {peutEditer ? (

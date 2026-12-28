@@ -178,7 +178,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 - Quatre compteurs : **Organisations aidées**, **Heures mises à disposition**, **Avantages en nature** et **Total des aides (avec subventions)**.
 - Un bandeau d'alerte si des espaces occupés dans l'exercice n'ont **ni valeur de référence ni tarif « tous profils »** : il les nomme, car leurs heures ne sont pas valorisées et les mises à disposition gratuites y comptent pour zéro. Renseignez la **Valeur de référence (€/h)** sur la fiche de l'espace (section 4.5) et le bandeau disparaît.
 - Un bandeau d'alerte si des associations dépassent le seuil de convention sans être conventionnées.
-- Le tableau, une ligne par organisation : nom, type et pastille **Conventionnée** le cas échéant, le lien « N dossiers » qui déplie le détail de chaque dossier, puis **Dossiers**, **Heures**, **Valeur de référence**, **Redevance due**, **Avantage en nature**, **Subventions**, **Total des aides**, **Seuils** et deux icônes : l'attestation annuelle en PDF et le dépôt de l'attestation sur la fiche de l'organisation.
+- Le tableau, une ligne par organisation : nom et type, le lien « N dossiers » qui déplie le détail de chaque dossier, puis **Dossiers**, **Heures**, **Valeur de référence**, **Redevance due**, **Avantage en nature**, **Subventions**, **Total des aides**, **Seuils** et deux icônes : l'attestation annuelle en PDF et le dépôt de l'attestation sur la fiche de l'organisation.
 
 **Comment le calcul est fait**
 
@@ -199,8 +199,9 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 **Règles à connaître**
 
+- La pastille verte **Conventionnée** se lit elle aussi dans la colonne **Seuils**, sous la pastille de seuil s'il y en a une : l'obligation, puis sa réponse.
 - **Seuils** : au-delà de 23 000 € d'aides sur l'exercice, une convention avec l'association est obligatoire (pastille **Conv. obligatoire**) ; au-delà de 153 000 €, l'association doit faire certifier ses comptes (pastille **Comptes certifiés**). Ces deux montants se règlent dans Paramètres › Réservations.
-- Une association qui dépasse le seuil de convention sans être cochée « conventionnée » sur sa fiche est signalée en tête de page et dans les alertes du tableau de bord. Cochez la case sur sa fiche une fois la convention signée : le bandeau et l'alerte disparaissent aussitôt, la pastille reste, en bleu, à côté de la pastille **Conventionnée**.
+- Une association qui dépasse le seuil de convention sans être cochée « conventionnée » sur sa fiche est signalée en tête de page et dans les alertes du tableau de bord. Cochez la case sur sa fiche une fois la convention signée : le bandeau et l'alerte disparaissent aussitôt, la pastille reste, en bleu, au-dessus de la pastille **Conventionnée**, dans la colonne **Seuils**.
 - Une organisation aidée par une seule subvention, sans salle mise à disposition, figure aussi dans le tableau : c'est le cas de l'office municipal des sports (OMEPS), dont les 158 000 € votés dépassent le seuil de certification. La pastille **Comptes certifiés** prend alors la place de **Conv. obligatoire** dans la colonne **Seuils** ; l'obligation de convention demeure, et le bandeau signalerait l'office s'il n'était pas conventionné.
 - Le seuil s'apprécie sur le **total des aides**, pas sur les seules subventions. Dans la démonstration, le club de basket a reçu 23 000 € de subventions en deux votes (4 000 € et 19 000 €) ; ce sont les 492 € de gymnase mis à disposition qui portent le total à 23 492 € et lui font franchir le seuil.
 - Tant que l'exercice n'est pas figé, les montants sont recalculés en direct. Une fois figé, la ligne affiche aussi le montant figé et une pastille **écart** si le calcul a changé depuis ; le bouton devient **Refiger et rééditer les attestations**.
