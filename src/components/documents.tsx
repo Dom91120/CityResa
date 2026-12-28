@@ -142,7 +142,10 @@ export function LigneDocument({
             !sansNature && DOCUMENT_KINDS[d.kind] !== "Pièce justificative"
               ? DOCUMENT_KINDS[d.kind]
               : null,
-            d.category?.label,
+            // Une catégorie du même nom que la nature (« Statuts ») ne se répète pas.
+            d.category && (sansNature || d.category.label !== DOCUMENT_KINDS[d.kind])
+              ? d.category.label
+              : null,
             tailleLabel(d.size),
             dateCourte(d.createdAt),
             libelleDeposant(d.uploadedBy, lecteur),
