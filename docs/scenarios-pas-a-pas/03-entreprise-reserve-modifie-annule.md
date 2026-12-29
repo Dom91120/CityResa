@@ -86,7 +86,7 @@ choisissez un jour ouvré, hors jours fériés.
 
     ✔ **Résultat attendu** : la saisie est refusée, car la salle se demande au moins 21 jours à
     l'avance : « La demande doit être déposée au moins 21 jour(s) à l'avance. » Dans
-    **Décision**, l'interrupteur **Passer outre le délai et l'horizon** permettrait de passer
+    **Créneau**, l'interrupteur **Passer outre le délai et l'horizon** permettrait de passer
     outre. Ne l'activez pas : cliquez sur **Annuler** pour abandonner la saisie.
 
 13. Cliquez encore sur **+ Nouvelle réservation**. Saisissez une autre réservation sur la même

@@ -134,8 +134,8 @@ courriels et les codes de signature y sont simulés.
 
     ✔ **Résultat attendu** : la Ville occupe le créneau. Si la séance est à moins de quatorze
     jours, la saisie est refusée (« La demande doit être déposée au moins 14 jour(s) à
-    l'avance. ») : activez **Passer outre le délai et l'horizon**, choisissez de nouveau
-    « Confirmée », puis recréez.
+    l'avance. ») : dans **Créneau**, activez **Passer outre le délai et
+    l'horizon**, puis recréez (le **Statut initial** « Confirmée » est resté choisi).
 
 19. Rouvrez le dossier **R260003** et dépliez la section **Historique**.
 

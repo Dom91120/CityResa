@@ -266,6 +266,16 @@ export default async function NouvelleReservationPage({
                   />
                   <BlocRecurrence saison={saison} />
                 </Grille>
+                {/* La dérogation porte sur la date du créneau : elle se lit à côté d'elle. Elle revient
+                    décochée après un refus, pour rester un geste voulu à chaque essai. */}
+                <div className="mt-3">
+                  <Interrupteur
+                    label="Passer outre le délai et l'horizon"
+                    name="ignorer_delai"
+                    coche={false}
+                    aide={`Délai de l'espace : ${espace.delayMinDays} j, horizon ${espace.horizonMaxDays} j.`}
+                  />
+                </div>
               </SectionForm>
 
               <SectionForm titre="Événement" icone="calendar-days">
@@ -367,14 +377,6 @@ export default async function NouvelleReservationPage({
                       aria-label="Fondement de la gratuité"
                       defaultValue={gratuitMotif}
                       maxLength={300}
-                    />
-                  </div>
-                  <div className="pt-4">
-                    <Interrupteur
-                      label="Passer outre le délai et l'horizon"
-                      name="ignorer_delai"
-                      coche={false}
-                      aide={`Délai de l'espace : ${espace.delayMinDays} j, horizon ${espace.horizonMaxDays} j.`}
                     />
                   </div>
                   <Champ

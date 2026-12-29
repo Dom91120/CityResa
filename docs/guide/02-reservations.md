@@ -341,11 +341,11 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 
 - **Espace** : le champ **Espace à réserver** et le bouton **Appliquer**. Les options, le matériel et les tarifs suivent l'espace choisi.
 - **Demandeur** : la liste **Usager (organisation ou particulier)**, qui affiche le type et le profil tarifaire, et le lien **Nouvel usager**.
-- **Créneau** : **Date**, **Heure de début**, **Heure de fin** (par pas de 30 minutes pour cet espace) et l'interrupteur **Répéter ce créneau**.
+- **Créneau** : **Date**, **Heure de début**, **Heure de fin** (par pas de 30 minutes pour cet espace), l'interrupteur **Répéter ce créneau** et l'interrupteur **Passer outre le délai et l'horizon**, avec le rappel du délai de l'espace.
 - **Événement** : objet, nature, participants attendus (avec le rappel de la capacité de la salle), description, interrupteur **Événement ouvert au public**.
 - **Options** : chaque prestation avec sa description et son prix (forfait, à l'heure ou à l'unité).
 - **Matériel** : chaque article avec son stock et son tarif. Tant que la date et les heures ne sont pas saisies, c'est le stock total qui s'affiche.
-- **Décision** : **Statut initial**, **Mise à disposition gratuite** et son fondement, **Passer outre le délai et l'horizon** (avec le rappel du délai de l'espace) et **Option jusqu'au**.
+- **Décision** : **Statut initial**, **Mise à disposition gratuite** et son fondement, et **Option jusqu'au**.
 - À droite : le **Devis en direct**, qui demande d'abord la date et les heures, puis le résumé de l'espace. On y trouve le pas de réservation, la durée minimale, le délai, l'horizon, le montage, le démontage, la capacité et la caution, puis les horaires d'ouverture et les tarifs par profil, avec un lien **Fiche**.
 
 **Comment faire**

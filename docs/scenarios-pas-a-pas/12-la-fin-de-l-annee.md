@@ -75,9 +75,9 @@ est dans le `README.md`.
 7. Dans la barre du haut, cliquez sur **+ Nouvelle réservation**. Choisissez une salle dans
    **Espace à réserver** : le formulaire se recharge (sinon, cliquez sur **Appliquer**). Dans
    **Demandeur**, liste **Usager (organisation ou particulier)**, choisissez Around dance. Dans
-   **Créneau**, saisissez une date de l'exercice en cours et des heures ; dans **Événement**,
-   saisissez un objet. Dans **Décision**, choisissez le **Statut initial** « Confirmée » ; si
-   la date est trop proche, cochez **Passer outre le délai et l'horizon**. Vérifiez que le
+   **Créneau**, saisissez une date de l'exercice en cours et des heures et, si la date est
+   trop proche, cochez **Passer outre le délai et l'horizon** ; dans **Événement**, saisissez un
+   objet. Dans **Décision**, choisissez le **Statut initial** « Confirmée ». Vérifiez que le
    **Devis en direct** affiche « Aucune redevance » et un total **Gratuit**, puis cliquez sur
    **Créer la réservation**.
 
