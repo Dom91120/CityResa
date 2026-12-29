@@ -347,7 +347,6 @@ const CAPTURES = [
     url: "/planning/semaine-type",
     hauteur: 1600,
   },
-  { nom: "planning-presences", compte: "gestionnaire", url: "/planning/presences", hauteur: 1500 },
   {
     // La semaine d'un blocage long : sa bande continue.
     nom: "planning-blocage-long",

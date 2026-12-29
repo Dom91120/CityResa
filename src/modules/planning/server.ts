@@ -342,7 +342,7 @@ export async function espacesPlanning(
 /**
  * Tous les espaces du périmètre (pour le filtre), sans tenir compte de la sélection.
  * `consultation` : le périmètre de lecture (planning, liste des dossiers) plutôt que celui de
- * gestion (présences, saisie).
+ * gestion (saisie).
  */
 export async function espacesDuPerimetre(user: CurrentUser, consultation = false) {
   const perimetre = consultation ? user.espacesVus : user.espacesGeres;

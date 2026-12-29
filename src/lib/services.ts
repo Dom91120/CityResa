@@ -115,7 +115,7 @@ export function factureOuverte(a: Acteur, serviceId: number | null | undefined):
 
 /**
  * Peut-elle accomplir un geste de terrain ou de gestion sur un dossier de ce service (facture,
- * constat de présence, personnel de service) ? Comme la décision, sauf pour un agent sans
+ * personnel de service) ? Comme la décision, sauf pour un agent sans
  * service (régie, accueil), qui agit pour tous.
  */
 export function dossierOuvert(a: Acteur, serviceId: number | null | undefined): boolean {

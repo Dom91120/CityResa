@@ -210,7 +210,7 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
 
     ✔ **Résultat attendu** : le dossier est **Confirmée** aussitôt, car il est gratuit.
 
-## K. Karim suit le dossier, la semaine type, la clôture et les présences
+## K. Karim suit le dossier, la semaine type et la clôture
 
 > **Vous êtes** Karim Benali, agent (Service des sports). Fenêtre du back-office, compte
 > `karim.benali@exemple.fr`.
@@ -247,24 +247,6 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
 
     ✔ **Résultat attendu** : la campagne passe à l'état **Clôturée**.
 
-38. Dans le menu de gauche, cliquez sur **Planning**, puis sur **Présences**. Avec les flèches,
-    placez-vous sur une semaine passée où des créneaux se sont tenus (pas une semaine de vacances
-    scolaires : les séries « hors vacances » n'y ont aucune séance). Le dossier créé par la
-    campagne n'a pas encore de séance passée : les constats portent sur d'autres dossiers.
-
-39. Sur un premier créneau, cliquez sur **Présent**, corrigez au besoin les heures, puis cliquez
-    sur le bouton à la coche (**Enregistrer le constat**). Sur un second créneau, cliquez sur
-    **Absent**, puis sur le bouton à la coche.
-
-    ✔ **Résultat attendu** : sur les dossiers concernés, les créneaux portent les pastilles
-    « Présent », avec les heures, et « Absent sans prévenir ».
-
-40. Dans le menu de gauche, cliquez sur **Usagers** et ouvrez la fiche de l'usager constaté
-    absent (la liste est paginée : cherchez son nom dans le champ de recherche).
-
-    ✔ **Résultat attendu** : la fiche de l'usager compte l'absence, sur la ligne **Absences non
-    signalées**.
-
 ## L. Variante : TTMC est conventionnée
 
 Cette partie se joue **avant l'étape 20** (l'arbitrage), à la place du déroulé normal.
@@ -272,16 +254,16 @@ Cette partie se joue **avant l'étape 20** (l'arbitrage), à la place du déroul
 > **Vous êtes** Karim Benali, agent (Service des sports). Fenêtre du back-office, compte
 > `karim.benali@exemple.fr`.
 
-41. Dans le menu de gauche, cliquez sur **Usagers**, cherchez « TTMC » et ouvrez la fiche du
+38. Dans le menu de gauche, cliquez sur **Usagers**, cherchez « TTMC » et ouvrez la fiche du
     **Tennis de Table Municipal de Châtillon - TTMC**.
 
-42. Cliquez sur **Modifier**, activez **Association conventionnée avec la Ville** (section
+39. Cliquez sur **Modifier**, activez **Association conventionnée avec la Ville** (section
     **Représentant légal**) et cliquez sur **Enregistrer**.
 
     ✔ **Résultat attendu** : sur la fiche, la ligne **Conventionnée** indique « Oui ·
     prioritaire ».
 
-43. Revenez à la campagne et reprenez à l'étape 20.
+40. Revenez à la campagne et reprenez à l'étape 20.
 
     ✔ **Résultat attendu** : c'est TTMC qui obtient le jeudi, bien qu'il ait déposé après.
 
@@ -294,8 +276,7 @@ Cette partie se joue **avant l'étape 20** (l'arbitrage), à la place du déroul
 - Un vœu attribué devient un dossier sur toute la saison ; attribué en cours de saison, comme
   ici, il part du lendemain de l'attribution et ne crée aucune séance passée.
 - Chaque séance se modifie ou s'annule seule.
-- Un constat de présence nourrit les statistiques et le compteur d'absences de l'usager ; la
-  valorisation, elle, compte toujours les heures réservées.
+- La valorisation compte les heures réservées : l'application ne constate pas les présences.
 
 > **Écart E11, traité** — Karim ne voit plus la campagne des salles, conduite par la Vie
 > associative, et sa propre campagne ne propose que les équipements sportifs. Essayez aussi,

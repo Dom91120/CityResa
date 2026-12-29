@@ -101,7 +101,7 @@ Ce chapitre présente le fichier des usagers (organisations et leurs comptes), l
 
 **Ce que l'on voit**
 
-- À gauche, le bloc **Organisation** : type, profil tarifaire, président(e), date de l'AG de nomination, **Conventionnée**, téléphone, statut, date de validation, adresse, courriel, site web et **Notes internes** (visibles des seuls agents). Si l'usager a manqué des créneaux sans prévenir, un compteur **Absences non signalées** apparaît.
+- À gauche, le bloc **Organisation** : type, profil tarifaire, président(e), date de l'AG de nomination, **Conventionnée**, téléphone, statut, date de validation, adresse, courriel, site web et **Notes internes** (visibles des seuls agents).
 - Le bloc **Membres** : chaque compte avec son nom, son statut (**Actif**, **Désactivé** ou **Anonymisé**), son courriel, son téléphone, sa fonction et sa dernière connexion, et le bouton **Ajouter un membre**. Un administrateur y voit en plus la pastille **2FA** des comptes protégés par la double authentification, et le nom de chaque membre ouvre la fiche de son compte (chapitre 9).
 - Les blocs **Réservations** (numéro, montant et statut, puis date, espace et objet) et **Factures** (numéro, montant et statut, puis libellé et échéance), et le bloc **Subventions**. Factures et Subventions sont repliés : cliquez sur leur titre pour les ouvrir.
 - À droite, le bloc **Documents** et le bloc **Historique** des actions.

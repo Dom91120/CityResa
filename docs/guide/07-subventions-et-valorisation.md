@@ -170,7 +170,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 ![Valorisation des avantages en nature](captures/valorisation.webp)
 
-*Figure — la valorisation de l'exercice 2026 : 9 organisations aidées, 204,5 heures mises à disposition, 4 206 € d'avantages en nature et 189 706 € d'aides au total. L'office municipal des sports, conventionné, dépasse le seuil de certification (pastille **Comptes certifiés**) ; le club de basket dépasse le seuil de convention sans être conventionné : bandeau en tête de page et pastille **Conv. obligatoire** sur sa ligne.*
+*Figure — la valorisation de l'exercice 2026 : 9 organisations aidées, 204,5 heures mises à disposition, 4 206 € d'avantages en nature et 189 706 € d'aides au total. L'office municipal des sports, conventionné, dépasse le seuil de certification (pastille **Comptes certifiés**) ; le club de basket dépasse le seuil de convention sans être conventionné : bandeau en tête de page et pastille **Convention obligatoire** sur sa ligne.*
 
 **Ce que l'on voit**
 
@@ -183,7 +183,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 **Comment le calcul est fait**
 
 1. Sont pris en compte les dossiers acquis (acceptés, signés, confirmés, terminés ou archivés) dont des créneaux tombent dans l'année.
-2. **Heures** : les heures réservées, créneaux annulés exclus. Un constat de présence ne les change pas : que l'usager soit parti plus tôt ou ne soit pas venu, l'espace était mis à sa disposition et indisponible pour tout autre.
+2. **Heures** : les heures réservées, créneaux annulés exclus. L'application ne constate pas les présences : que l'usager soit parti plus tôt ou ne soit pas venu, l'espace était mis à sa disposition et indisponible pour tout autre.
 3. **Valeur de référence** : les heures multipliées par la valeur horaire de valorisation de l'espace si elle est renseignée (coût de revient, valeur locative) ; sinon, le prix de la grille tarifaire « tous profils » de l'espace. Un espace qui n'a ni l'une ni l'autre n'est pas valorisé : la page le signale.
 4. **Redevance due** : ce que l'organisation doit réellement payer pour ces heures (zéro pour une mise à disposition gratuite).
 5. **Avantage en nature** : valeur de référence moins redevance, calculé **dossier par dossier** et jamais négatif.
@@ -200,9 +200,9 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 **Règles à connaître**
 
 - La pastille verte **Conventionnée** se lit elle aussi dans la colonne **Seuils**, sous la pastille de seuil s'il y en a une : l'obligation, puis sa réponse.
-- **Seuils** : au-delà de 23 000 € d'aides sur l'exercice, une convention avec l'association est obligatoire (pastille **Conv. obligatoire**) ; au-delà de 153 000 €, l'association doit faire certifier ses comptes (pastille **Comptes certifiés**). Ces deux montants se règlent dans Paramètres › Réservations.
+- **Seuils** : au-delà de 23 000 € d'aides sur l'exercice, une convention avec l'association est obligatoire (pastille **Convention obligatoire**) ; au-delà de 153 000 €, l'association doit faire certifier ses comptes (pastille **Comptes certifiés**). Ces deux montants se règlent dans Paramètres › Réservations.
 - Une association qui dépasse le seuil de convention sans être cochée « conventionnée » sur sa fiche est signalée en tête de page et dans les alertes du tableau de bord. Cochez la case sur sa fiche une fois la convention signée : le bandeau et l'alerte disparaissent aussitôt, la pastille reste, en bleu, au-dessus de la pastille **Conventionnée**, dans la colonne **Seuils**.
-- Une organisation aidée par une seule subvention, sans salle mise à disposition, figure aussi dans le tableau : c'est le cas de l'office municipal des sports (OMEPS), dont les 158 000 € votés dépassent le seuil de certification. La pastille **Comptes certifiés** prend alors la place de **Conv. obligatoire** dans la colonne **Seuils** ; l'obligation de convention demeure, et le bandeau signalerait l'office s'il n'était pas conventionné.
+- Une organisation aidée par une seule subvention, sans salle mise à disposition, figure aussi dans le tableau : c'est le cas de l'office municipal des sports (OMEPS), dont les 158 000 € votés dépassent le seuil de certification. La pastille **Comptes certifiés** prend alors la place de **Convention obligatoire** dans la colonne **Seuils** ; l'obligation de convention demeure, et le bandeau signalerait l'office s'il n'était pas conventionné.
 - Le seuil s'apprécie sur le **total des aides**, pas sur les seules subventions. Dans la démonstration, le club de basket a reçu 23 000 € de subventions en deux votes (4 000 € et 19 000 €) ; ce sont les 492 € de gymnase mis à disposition qui portent le total à 23 492 € et lui font franchir le seuil.
 - Tant que l'exercice n'est pas figé, les montants sont recalculés en direct. Une fois figé, la ligne affiche aussi le montant figé et une pastille **écart** si le calcul a changé depuis ; le bouton devient **Refiger et rééditer les attestations**.
 - Le matériel n'est valorisé qu'à travers le prix de l'espace ; le temps de personnel (gardiennage) n'est pas valorisé.

@@ -306,7 +306,6 @@ const ACCENTS_AUDIT: Record<string, string> = {
   parametres: "paramètres",
   periode: "période",
   piece: "pièce",
-  presence: "présence",
   priorite: "priorité",
   referentiel: "référentiel",
   refusee: "refusée",

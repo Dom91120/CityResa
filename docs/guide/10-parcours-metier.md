@@ -34,7 +34,7 @@ Les niveaux de chaque rôle se règlent dans **Administration › Rôles & permi
 | 6 | Signature | Signe avec le code reçu par SMS ou courriel | — | Relance de signature ; acompte facturé | Paiement attendu |
 | 7 | Paiement | Règle (régie, chèque, virement, mandat) | Enregistre le règlement | Confirme le dossier à réception de l'acompte | Confirmée |
 | 8 | Avant l'événement | Reçoit les consignes d'accès | Sort le matériel, état des lieux d'entrée | Rappels J-7 et J-1 | Confirmée |
-| 9 | Après l'événement | — | Présences, retour du matériel, état des lieux de sortie, caution | Clôture, facture de solde, archivage | Terminée › Archivée |
+| 9 | Après l'événement | — | Retour du matériel, état des lieux de sortie, caution | Clôture, facture de solde, archivage | Terminée › Archivée |
 
 Un espace « sans validation » passe directement de l'étape 3 à « Confirmée » ; sans module de
 signature, l'étape 6 disparaît ; un service de la ville ou une mise à disposition gracieuse ne
@@ -83,7 +83,7 @@ Le parcours d'une association suit le rythme de la saison sportive et culturelle
 | Campagne annuelle | Dépose ses vœux de créneaux hebdomadaires pour la saison suivante (espace, jour, heures, activité) | Mes vœux | Instruit, arbitre les conflits, attribue en lot | 1, 3 |
 | Attribution | Reçoit un courriel unique avec ses attributions et refus ; ses créneaux deviennent un dossier récurrent (chaque semaine, hors vacances scolaires et jours fériés) | Mes réservations | Dossiers créés par la campagne | 1, 2 |
 | Convention | Signe la convention de la saison | Dossier | — | 1 |
-| Au fil de l'année | Demande des créneaux ponctuels (gala, spectacle), souvent à titre gracieux ; échange avec la Ville dans le fil du dossier | Demande, Mes messages | Instruit, présences constatées après chaque séance | 1, 2, 3 |
+| Au fil de l'année | Demande des créneaux ponctuels (gala, spectacle), souvent à titre gracieux ; échange avec la Ville dans le fil du dossier | Demande, Mes messages | Instruit | 1, 2, 3 |
 | Imprévus | Est prévenue en cas de fermeture exceptionnelle ou de réquisition d'un créneau pour un événement de la Ville, avec une proposition de report | Courriel, dossier | Fermeture, réquisition | 2, 3 |
 | Subvention | Remplit pendant la campagne le dossier de demande de subvention (fiches, budget par postes, pièces, attestation signée par code), le dépose et en suit l'avancement | Mes subventions | Instruction, avis des élus, vote, versement | 1, 7 |
 | Fin d'exercice | Reçoit l'attestation de valorisation des avantages en nature (mises à disposition gratuites) | Mes subventions | Valorisation | 7 |
@@ -154,7 +154,6 @@ sept prochains jours.*
 | Au téléphone | Saisit une demande pour un usager (**Nouvelle réservation**) ; en cas de conflit, choisit une des alternatives proposées | Nouvelle réservation | 2 |
 | Planification | Vérifie l'occupation de la semaine, déplace un créneau, imprime la feuille de salle | Planning | 3 |
 | Sur place | Sortie du matériel, état des lieux d'entrée ; après l'événement, retour du matériel et état des lieux de sortie | Fiche dossier | 2 |
-| Fin de semaine | Constate les présences (présent, absent, heures réalisées) | Planning › Présences | 3 |
 
 > **Attention** — L'agent ne peut rien supprimer et consulte les subventions sans les modifier.
 

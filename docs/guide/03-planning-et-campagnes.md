@@ -1,12 +1,12 @@
 # 3. Planning et campagnes annuelles
 
-Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions, les blocages et les présences) puis les campagnes annuelles, qui permettent d'attribuer en une fois les créneaux hebdomadaires de la saison.
+Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions et les blocages) puis les campagnes annuelles, qui permettent d'attribuer en une fois les créneaux hebdomadaires de la saison.
 
 ## 3.1 Le planning en vue semaine
 
 **À quoi ça sert** — Voir l'occupation de tous vos espaces sur une semaine et réserver une case libre d'un clic.
 
-**Qui** — Tout agent qui a accès au planning. Les boutons qui modifient quelque chose (blocage, nouvelle réservation, présences, glisser-déposer) demandent le droit d'écriture sur les réservations.
+**Qui** — Tout agent qui a accès au planning. Les boutons qui modifient quelque chose (blocage, nouvelle réservation, glisser-déposer) demandent le droit d'écriture sur les réservations.
 
 ![Planning semaine](captures/planning-semaine.webp)
 
@@ -15,7 +15,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 **Ce que l'on voit**
 
 - Sous le titre : la période affichée, le nombre d'espaces et de créneaux réservés, et le rappel, à la ligne, « Cliquez sur une case pour réserver ».
-- La barre d'outils : **Semaine type**, **Présences**, le bouton des éditions (**Semaine A4** au départ), **Bloquer un créneau** et **Nouvelle réservation**.
+- La barre d'outils : **Semaine type**, le bouton des éditions (**Semaine A4** au départ), **Bloquer un créneau** et **Nouvelle réservation**.
 - Les onglets **Semaine**, **Mois**, **Jour** et **Liste**, la période en cours, encadrée de deux flèches pour passer à la période précédente ou suivante, avec dans le même cadre l'icône d'agenda qui ouvre un calendrier pour aller à une date, puis l'icône du calendrier fléché pour revenir à aujourd'hui.
 - Sous le tableau des vues Semaine, Mois et Jour, une **légende** : ce que dit la couleur d'un créneau, fond et liseré (par défaut, le statut du dossier : ambre « À traiter », bleu « Complément demandé », rose « À signer », violet « Paiement attendu », vert « Confirmée », gris « Terminée »), le liseré en pointillés d'une **demande à traiter**, puis les fonds de cases : les hachures jaunes et grises d'un **blocage** et le fond propre à la vue (**Week-end et jours fériés** en vue Semaine, **Jour d'un autre mois** et **Jour férié** en vue Mois, **Fermé** en vue Jour).
 - Les **jours fériés** sont grisés comme un week-end et nommés : sous la date de la colonne en vue Semaine (« Noël »), à côté du numéro du jour en vue Mois, dans le titre de la page en vue Jour. Ce sont ceux du **Calendrier** (un pont ajouté à la main compris) et les fériés légaux. Un jour férié reste réservable : il est seulement signalé. Le planning du matériel, le planning de service et les éditions PDF (planning de la semaine, feuille de salle) les signalent de la même façon.
@@ -260,40 +260,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 - Un dossier qui se répète plusieurs jours par semaine apparaît dans chacun de ces jours.
 - Sans saison déclarée, la page invite à en créer une dans Administration › Calendrier des saisons.
 
-## 3.10 Les présences
-
-**À quoi ça sert** — Constater après coup si l'usager est venu, et combien de temps, pour chaque créneau passé.
-
-**Qui** — Les agents qui ont le droit d'écriture sur les réservations, pour les espaces de leur périmètre.
-
-![Présences](captures/planning-presences.webp)
-
-*Figure — l'écran « Présences » de la semaine : deux créneaux restent à constater, avec les boutons Présent et Absent.*
-
-**Ce que l'on voit**
-
-- En tête : le bilan de la semaine (créneaux passés, présents, absents sans prévenir, heures constatées sur heures prévues) ; tant que rien n'est constaté, comme sur la figure, il indique « aucun constat pour l'instant ».
-- La navigation de semaine en semaine et le bouton **Planning**.
-- Les onglets **À constater** et **Tous les créneaux passés**, et le filtre **Site**.
-- Le tableau : **Créneau**, **Espace**, **Dossier**, **Constat**. Dans la colonne Constat : les boutons **Présent** et **Absent** (aucun des deux enfoncé = non constaté), les heures d'arrivée et de départ réellement constatées (préremplies avec celles du créneau, grisées si l'usager est absent), une **Remarque** et le bouton à la coche (**Enregistrer le constat**), le tout sur une seule ligne.
-
-**Comment faire**
-
-1. Dans le planning, cliquez sur **Présences** (ou, depuis la fiche d'un dossier, sur **Présences** au-dessus de la liste des créneaux).
-2. Pour chaque créneau, cliquez sur **Présent** ou **Absent**.
-3. Si l'usager est arrivé ou parti à d'autres heures que prévu, corrigez les heures.
-4. Ajoutez une remarque si besoin, puis cliquez sur le bouton à la coche, en bout de ligne, pour enregistrer.
-5. Pour corriger ou effacer un constat, ouvrez l'onglet **Tous les créneaux passés** ; cliquez de nouveau sur le bouton enfoncé (**Présent** ou **Absent**) pour qu'aucun ne le soit, puis sur le bouton à la coche : le créneau redevient « à constater ».
-
-**Règles à connaître**
-
-- Sur la fiche du dossier, la pastille du créneau devient « Présent » avec les heures constatées, ou « Absent sans prévenir ».
-- Les constats servent aux statistiques de présence (heures réellement occupées, absences non signalées) et au compteur **Absences non signalées** de la fiche de l'usager. Ils ne changent ni la valorisation des avantages en nature ni la redevance : l'espace était réservé, la valorisation compte toujours les heures réservées.
-- La fiche de l'usager compte ses absences non signalées.
-- Quand des services sont décrits, vous ne voyez et ne constatez que les créneaux des dossiers de votre service (et ceux sans service) ; un agent sans service les constate tous.
-- Il n'y a pas de relance automatique des constats manquants.
-
-## 3.11 L'envoi hebdomadaire du planning
+## 3.10 L'envoi hebdomadaire du planning
 
 **À quoi ça sert** — Recevoir chaque semaine par courriel le planning des espaces dont vous avez la charge.
 
@@ -315,7 +282,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 - Un agent reçoit un seul envoi par jour, au format A4.
 - Les adresses supplémentaires à notifier saisies dans les paramètres ne reçoivent pas ce planning.
 
-## 3.12 Les campagnes de créneaux
+## 3.11 Les campagnes de créneaux
 
 **À quoi ça sert** — Organiser chaque saison l'attribution des créneaux hebdomadaires : les associations déposent leurs vœux sur le portail, la Ville arbitre les conflits par priorité et attribue en lot.
 
@@ -361,7 +328,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions,
 
 - **Portail fermé** : à « Prévenir les demandeurs », chaque organisation reçoit aussi, par courriel, la convention de chaque créneau attribué, à retourner signée.
 
-## 3.13 Instruire une campagne
+## 3.12 Instruire une campagne
 
 **À quoi ça sert** — Décider, vœu par vœu ou automatiquement, quels créneaux sont attribués, puis prévenir les demandeurs.
 

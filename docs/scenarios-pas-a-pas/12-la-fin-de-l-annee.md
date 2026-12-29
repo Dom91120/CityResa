@@ -10,8 +10,7 @@ statistiques.
 **Comptes** — Sophie Martin, Sandra Da Silva.
 
 **Avant de commencer** — Le portail est ouvert. Gardez deux fenêtres : une fenêtre normale pour
-le back-office, une fenêtre de navigation privée pour le portail. Le scénario 5 a été joué (ses
-constats de présence servent à l'étape 3). Le mot de passe commun des comptes de démonstration
+le back-office, une fenêtre de navigation privée pour le portail. Aucun autre scénario n'est requis. Le mot de passe commun des comptes de démonstration
 est dans le `README.md`.
 
 ## A. Contrôler la valorisation
@@ -37,13 +36,11 @@ est dans le `README.md`.
    sa **Valeur de référence** sur la fiche de l'espace).
 
 3. Comparez ce détail avec les réservations de l'association (un clic sur un numéro ouvre le
-   dossier) et avec les présences constatées au scénario 5. Sophie n'ouvre que les dossiers des
-   salles : ceux des gymnases, où les présences ont été constatées, se lisent avec le compte de
-   Karim Benali.
+   dossier). Sophie n'ouvre que les dossiers des salles : ceux des gymnases se lisent avec le
+   compte de Karim Benali.
 
-   ✔ **Résultat attendu** : la valorisation compte les heures réservées. Un créneau de 2 h
-   constaté « 1 h 30 » compte 2 h, un créneau manqué sans prévenir aussi : l'espace était mis
-   à disposition. Seuls les créneaux de l'exercice sont comptés, et un créneau annulé ne l'est
+   ✔ **Résultat attendu** : la valorisation compte les heures réservées, que l'usager
+   soit venu ou non : l'espace était mis à disposition. Seuls les créneaux de l'exercice sont comptés, et un créneau annulé ne l'est
    pas.
 
 4. Au bout d'une ligne, cliquez sur l'icône d'attestation (**Attestation annuelle (PDF)**).
@@ -121,7 +118,7 @@ est dans le `README.md`.
     **Comptes certifiés**, et dessous la pastille **Conventionnée** : l'office l'étant, il n'est
     pas signalé. Pour l'ASCB : 23 000 € dans la colonne **Subventions** (deux aides votées, 4 000 €
     et 19 000 €), 492 € d'**Avantage en nature**, soit 23 492 € de **Total des aides**. La colonne
-    **Seuils** porte la pastille orange **Conv. obligatoire**, et un bandeau en tête de page
+    **Seuils** porte la pastille orange **Convention obligatoire**, et un bandeau en tête de page
     nomme l'association : ce sont les gymnases mis à disposition qui lui font franchir les
     23 000 €.
 
@@ -135,7 +132,7 @@ est dans le `README.md`.
     **Enregistrer**. Revenez à **Valorisation**, puis au **Tableau de bord**.
 
     ✔ **Résultat attendu** : le bandeau et l'alerte ont disparu. Sur la ligne de l'ASCB, la
-    pastille **Conv. obligatoire** est toujours là, en bleu, au-dessus d'une pastille
+    pastille **Convention obligatoire** est toujours là, en bleu, au-dessus d'une pastille
     **Conventionnée**, dans la colonne **Seuils** : l'obligation demeure, elle est remplie. Décochez ensuite la case pour
     remettre la démonstration dans son état de départ.
 

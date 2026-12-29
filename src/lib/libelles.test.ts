@@ -201,7 +201,6 @@ describe("isoParis", () => {
 describe("libelleAction", () => {
   it("rétablit les accents et la majuscule", () => {
     expect(libelleAction("modification creneaux")).toBe("Modification créneaux");
-    expect(libelleAction("constat presence")).toBe("Constat présence");
     expect(libelleAction("depot voeu")).toBe("Dépôt vœu");
     expect(libelleAction("purge rgpd")).toBe("Purge RGPD");
     expect(libelleAction("modification creneau")).toBe("Modification créneau");

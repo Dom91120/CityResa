@@ -227,15 +227,6 @@ export default async function PlanningPage({
           >
             <Icone nom="repeat" taille={14} /> Semaine type
           </a>
-          {peutEditer ? (
-            <a
-              href={`/planning/presences?date=${fen.date}${filtresQs ? `&${filtresQs}` : ""}`}
-              className="btn btn-ghost btn-sm"
-              title="Constater les présences et les heures réelles des créneaux passés"
-            >
-              <Icone nom="calendar-check" taille={14} /> Présences
-            </a>
-          ) : null}
           {/* Bouton scindé, le même que sur la semaine type : à gauche l'édition choisie en
               dernier ; à droite le choix de l'édition, qui ne génère rien (en gras dans la liste, retenu dans le
               navigateur par dom-actions.js). */}

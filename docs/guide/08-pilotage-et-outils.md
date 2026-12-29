@@ -156,19 +156,18 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 **Qui** — Tous les agents (l'entrée **Statistiques** est visible par tous les rôles du back-office).
 
 ![Page Statistiques](captures/statistiques.webp)
-*Figure — Les statistiques de décembre 2026 : neuf indicateurs, occupation des espaces, nature des événements, demandes et revenus, répartition des usagers, statuts, carte des créneaux par jour et tranche horaire, classements et mises à disposition gracieuses.*
+*Figure — Les statistiques de décembre 2026 : huit indicateurs, occupation des espaces, nature des événements, demandes et revenus, répartition des usagers, statuts, carte des créneaux par jour et tranche horaire, classements et mises à disposition gracieuses.*
 
 **Ce que l'on voit**
 
 - **En-tête** : le rappel de la période et du nombre de réservations dont l'événement tombe dedans. À droite, les boutons **CSV** et **Classeur Excel**.
 - **Barre de période** : une liste **Période**, deux dates **Du** et **Au**, le bouton **Appliquer** et le rappel « Comparaison avec la période précédente de même durée ».
-- **Neuf indicateurs** :
+- **Huit indicateurs** :
   - **Demandes reçues** (déposées sur la période) ;
   - **Réservations confirmées** (dont l'événement a lieu sur la période) ;
   - **Taux d'acceptation** (acceptées rapportées aux acceptées plus refusées) ;
   - **Délai moyen de traitement** (entre la demande et la décision) ;
   - **Heures réservées** ;
-  - **Présence constatée** (part des heures réellement occupées, d'après les constats de présence, avec le nombre d'absences non signalées) ;
   - **Revenus encaissés** (hors cautions) ;
   - **Mises à disposition gracieuses** (valeur théorique des réservations gratuites) ;
   - **Annulées ou refusées**.

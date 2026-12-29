@@ -266,10 +266,9 @@ export default async function ValorisationPage({
                           ) : f.convention ? (
                             <Chip
                               teinte={l.conventionnee ? "sky" : "amber"}
-                              titre="Convention obligatoire"
                               classes="chip-deux-lignes"
                             >
-                              Conv. obligatoire
+                              Convention obligatoire
                             </Chip>
                           ) : null}
                           {l.conventionnee ? (

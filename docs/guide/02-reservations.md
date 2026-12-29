@@ -399,10 +399,10 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 **Ce que l'on voit**
 
 - Dans **Événement**, la ligne **Récurrence** (« Chaque semaine le mercredi, jusqu'au 22/03/2027 »).
-- La liste **Créneaux (20)** : pour chaque séance, la date, les horaires, la durée et une pastille : « Passé », « Présent » avec les heures constatées, « Absent sans prévenir », « Prévu » ou « Annulé » (barré).
+- La liste **Créneaux (20)** : pour chaque séance, la date, les horaires, la durée et une pastille : « Passé », « Prévu » ou « Annulé » (barré).
 - Pour chaque créneau prévu, de petits boutons : le crayon (**Modifier ce créneau**), le bâtiment public (**Réquisitionner ce créneau pour la Ville**, sur les séances à venir d'un dossier accepté, signé ou confirmé) et la croix (**Annuler ce créneau**).
 - Si le module **Personnel de service** est actif, une colonne de plus montre qui est de service sur chaque séance à venir (nom de la personne, ou pastille **À couvrir** / **Partiel**), avec le bouton en forme de silhouette suivie d'un « + » (**Personne de service**) pour épingler quelqu'un sur ce créneau précis (chapitre 11).
-- Les boutons **Présences** (constat des séances passées) et **Ajouter un créneau**.
+- Le bouton **Ajouter un créneau**.
 - Le bouton **Occupation continue**, sur un dossier de plusieurs créneaux : il fait tenir l'espace et le matériel entre les créneaux (exposition de plusieurs jours), après avoir vérifié que tout l'intervalle est libre. Le dossier affiche alors la ligne **Occupation** dans **Événement**, le planning le signale au survol, et le bouton devient **Libérer entre les créneaux**. Le personnel de service reste demandé créneau par créneau.
 - Dans **Montants**, une ligne par créneau quand une redevance est due. Sur la première figure, le tarif du profil « Association de la commune » est nul : la section indique « Aucune redevance » et le total affiche « Gratuit ».
 
@@ -415,7 +415,6 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 - **Ajouter une séance** : cliquez sur **Ajouter un créneau**, saisissez la date, le début et la fin, puis **Ajouter**.
 - **Annuler une seule séance** : cliquez sur la croix de la ligne et confirmez. La séance est retirée du montant.
 - **Déplacer une ou plusieurs séances** : cliquez sur le crayon (voir 2.13).
-- **Constater les présences** : cliquez sur **Présences** (voir le chapitre 3).
 
 **Règles à connaître**
 

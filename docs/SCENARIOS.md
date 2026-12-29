@@ -371,12 +371,12 @@ Pierre Durand (élu, pour le visa).
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Karim | **Campagnes** › **Nouvelle campagne** (ch. 3.12) : « Créneaux gymnases (test) », saison active, date limite dans quinze jours, consignes ; cochez **Gymnase Gambetta**. **Créer la campagne**. | Campagne en **Brouillon**, conduite par le **Service des sports**. La liste des espaces ne lui propose que les équipements sportifs, et la liste des campagnes ne lui montre pas celle des salles. |
+| 1 | Karim | **Campagnes** › **Nouvelle campagne** (ch. 3.11) : « Créneaux gymnases (test) », saison active, date limite dans quinze jours, consignes ; cochez **Gymnase Gambetta**. **Créer la campagne**. | Campagne en **Brouillon**, conduite par le **Service des sports**. La liste des espaces ne lui propose que les équipements sportifs, et la liste des campagnes ne lui montre pas celle des salles. |
 | 2 | Rédouane | Portail › **Mes vœux**. | « Aucune campagne n'est ouverte au dépôt pour l'instant. » |
 | 3 | Karim | Menu « … » › **Ouvrir le dépôt des vœux**. | État **Dépôt ouvert**. |
 | 4 | Rédouane | **Mes vœux** › Nouveau vœu : Gymnase Gambetta, jeudi 20 h – 22 h, « Entraînement seniors », 20 participants, hors vacances scolaires. **Déposer ce vœu**. | Vœu « En attente » ; le bandeau rappelle la date limite et les consignes. |
 | 5 | Jean-Luc | **Mes vœux** : même gymnase, jeudi **20 h 30 – 22 h 30**, « Entraînement compétition ». Ajoutez un second vœu le mardi 18 h – 20 h. | Deux vœux « En attente ». |
-| 6 | Karim | Ouvrez la campagne (ch. 3.13). | Onglet Gymnase Gambetta : trois vœux, dont deux portent la pastille **1 conflit**. |
+| 6 | Karim | Ouvrez la campagne (ch. 3.12). | Onglet Gymnase Gambetta : trois vœux, dont deux portent la pastille **1 conflit**. |
 | 7 | Karim | Menu « … » › **Clore le dépôt et instruire**. | État **En instruction**. Côté portail, le formulaire de vœu a disparu. |
 | 8 | Karim | **Arbitrer automatiquement**, confirmez. | Deux associations de même priorité : le vœu déposé **le premier** (ASCB) est attribué ; celui de TTMC qui le chevauche est refusé avec « Créneau attribué en priorité à… ». Le vœu du mardi est attribué. |
 | 9 | Karim | **Prévenir les demandeurs**. | Envoi **retenu** : message jaune, le « Visa de l'élu sur l'attribution » est demandé d'office avec le bilan de l'arbitrage (carte **Circuit** de la campagne). |
@@ -387,13 +387,11 @@ Pierre Durand (élu, pour le visa).
 | 12 | Karim | **Planning** › **Semaine type** (ch. 3.9). | Les créneaux attribués y figurent une fois signés ou acceptés ; PDF A4 / A3. |
 | 13 | Karim | Sur le dossier : annulez **une** séance (croix), puis déplacez la suivante (crayon, « Cette occurrence seulement »). | La séance annulée est barrée ; la série reste un seul dossier ; convention déjà signée, donc avenant. |
 | 14 | Karim | Menu « … » de la campagne › **Clôturer la campagne**. | État **Clôturée**. |
-| 15 | Karim | **Planning** › **Présences** (ch. 3.10) : sur une semaine passée, constatez une présence et une absence. | Pastilles « Présent » avec les heures et « Absent sans prévenir » sur les dossiers ; la fiche de l'usager compte l'absence. |
 
 **Règles illustrées** — plusieurs campagnes peuvent être ouvertes en même temps, sur des espaces distincts ; ordre de priorité
 (Ville, collectivité ou scolaire, association conventionnée, association, autres), puis
 ancienneté du dépôt ; un vœu attribué devient un dossier sur toute la saison (sur ce qu'il en reste, s'il est attribué en cours de saison : aucune séance passée) ; chaque séance se
-modifie ou s'annule seule ; un constat de présence nourrit les statistiques et la fiche de
-l'usager, pas la valorisation, qui compte les heures réservées.
+modifie ou s'annule seule.
 
 **Variante** — Avant l'étape 8, cochez **Conventionnée** sur la fiche de TTMC (Usagers) : c'est
 TTMC qui obtient le jeudi, bien qu'il ait déposé après.
@@ -638,15 +636,15 @@ plus, ce qui fait découvrir l'administration des comptes.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 1 | Sophie | **Valorisation** (ch. 7.5), exercice en cours. | Organisations aidées, heures mises à disposition, avantages en nature, total des aides ; « Calcul en direct, exercice non figé ». |
-| 2 | Sophie | Dépliez « N dossiers » d'une association ; comparez avec ses réservations et les présences constatées au scénario 5. | La valorisation compte les heures réservées : ni les heures constatées ni une absence ne les changent. Seuls les créneaux de l'exercice sont comptés. |
+| 2 | Sophie | Dépliez « N dossiers » d'une association ; comparez avec ses réservations. | La valorisation compte les heures réservées, que l'usager soit venu ou non. Seuls les créneaux de l'exercice sont comptés. |
 | 3 | Sophie | Icône d'attestation d'une ligne. | L'attestation annuelle en aperçu PDF. |
 | 4 | Sophie | **Figer l'exercice et déposer les attestations**. | Montants arrêtés ; une attestation déposée sur la fiche de chaque organisation. |
 | 5 | Sandra | Portail › **Mon organisation**. | L'attestation de valorisation est dans ses documents. |
 | 6 | Sophie | Créez une réservation gratuite de plus pour Around dance, datée de l'exercice (en passant outre le délai si elle est proche), revenez à la Valorisation. | Pastille **écart** sur la ligne, avec le montant figé ; le bouton, devenu **Refiger et rééditer les attestations** depuis le gel, remet les montants à jour. |
 | 7 | Sophie | **Annexe (CSV)**. | L'annexe du compte administratif. |
 | 8 | Sophie | **Statistiques** : période « cette année », export Excel. | Occupation par espace, recettes, valeur des mises à disposition. |
-| 9 | Sophie | **Valorisation** : ligne de l'OMEPS, puis celle de l'ASCB, puis **Tableau de bord**. | OMEPS : 158 000 € de subventions, pastilles **Conventionnée** et **Comptes certifiés**. ASCB : 23 000 € de subventions et 492 € d'avantages en nature : 23 492 €, pastille **Conv. obligatoire**, bandeau en tête de page ; au tableau de bord, l'alerte « 1 association dépasse 23 000 € d'aides sans convention ». |
-| 10 | Sophie | **Usagers** › ASCB › **Modifier** : cochez **Association conventionnée avec la Ville**, enregistrez ; revenez à la Valorisation puis au tableau de bord. | Bandeau et alerte disparus ; la pastille **Conv. obligatoire** reste, en bleu, au-dessus de **Conventionnée**, dans la colonne **Seuils**. Décochez la case pour retrouver l'état de départ. |
+| 9 | Sophie | **Valorisation** : ligne de l'OMEPS, puis celle de l'ASCB, puis **Tableau de bord**. | OMEPS : 158 000 € de subventions, pastilles **Conventionnée** et **Comptes certifiés**. ASCB : 23 000 € de subventions et 492 € d'avantages en nature : 23 492 €, pastille **Convention obligatoire**, bandeau en tête de page ; au tableau de bord, l'alerte « 1 association dépasse 23 000 € d'aides sans convention ». |
+| 10 | Sophie | **Usagers** › ASCB › **Modifier** : cochez **Association conventionnée avec la Ville**, enregistrez ; revenez à la Valorisation puis au tableau de bord. | Bandeau et alerte disparus ; la pastille **Convention obligatoire** reste, en bleu, au-dessus de **Conventionnée**, dans la colonne **Seuils**. Décochez la case pour retrouver l'état de départ. |
 
 **Règles illustrées** — l'avantage en nature se calcule dossier par dossier (valeur de
 référence moins redevance, jamais négatif) ; au-delà de 23 000 € d'aides une convention est
@@ -813,7 +811,7 @@ en version 1 : après le scénario 14, rechargez le jeu de démonstration avant 
 | 3 | Nadia | Ouvrez une demande d'un particulier, **Approuver**. | À signer. Dans la console, le courriel à l'usager est signé « Communication, Ville de Châtillon », avec le courriel du service. |
 | 4 | Usager du dossier | Portail : le dossier, puis **Lire la convention (PDF)**. | « Votre interlocuteur : Communication » sur le dossier ; « Dossier suivi par : Communication » sur la convention. |
 | 4b | Sophie, puis Karim | Sophie : ouvrez R260002 (Around dance, Vie associative, confirmé) › section **Documents** › **Régénérer la convention**, puis l'**Aperçu PDF**. Karim : faites de même sur R260018 (Gymnase les Sablons). | La convention de la Vie associative est « représentée par Claire Vasseur, Directrice de la communication », qui figure aussi dans le bloc « Pour la collectivité » : c'est le signataire saisi sur ce service et sur la Communication (Administration › Processus et circuits › Services). Celle du Service des sports, qui n'en a pas, porte le signataire de la collectivité (« La Maire »). |
-| 4a | Nadia | **Planning** › **Présences**, puis, depuis la fiche de la **Salle de la Folie Desmares** (onglet **Blocages** › **Bloquer un créneau**), bloquez-la du mercredi d'un Conseil municipal à venir (R260022), 17 h, au lendemain jeudi, 23 h. | Les créneaux de la Vie associative n'apparaissent pas dans ses présences. L'aperçu de fermeture marque R260003 « Vie associative · décide de l'annulation » ; après **Fermer l'espace**, seul le créneau sans service (le Conseil municipal, R260022) est annulé et Sophie reçoit « Fermeture exceptionnelle · R260003 ». |
+| 4a | Nadia | Depuis la fiche de la **Salle de la Folie Desmares** (onglet **Blocages** › **Bloquer un créneau**), bloquez-la du mercredi d'un Conseil municipal à venir (R260022), 17 h, au lendemain jeudi, 23 h. | L'aperçu de fermeture marque R260003 « Vie associative · décide de l'annulation » ; après **Fermer l'espace**, seul le créneau sans service (le Conseil municipal, R260022) est annulé et Sophie reçoit « Fermeture exceptionnelle · R260003 ». |
 | 5 | Camille | **Réservations**. | Par défaut, les dossiers de la Communication (particuliers, entreprises). Avec **Tous les services**, elle consulte aussi ceux des associations, sans y décider, et peut écrire dans leur fil. |
 | 5b | Sophie, puis Hélène | Sophie : sur R260015 (1 141 €, signé au scénario 14), section Factures & caution › **Facturer l'acompte**. Hélène : **Mes étapes** › **Visa accordé**. Sophie : **Facturer l'acompte** de nouveau. | Émission **retenue**, le « Visa de la régie avant de facturer » est demandé d'office ; après l'accord, la facture d'acompte et la caution partent ensemble, dans un seul courriel. Sur R260020 (285 €, déjà signé, acompte encore à payer), **Facturer le solde** puis **Confirmer** : la facture de solde (199,50 €) part sans visa. |
 | 5a | Hélène | **Paiements** › onglet **Toutes** › filtre **Communication** ; ouvrez une facture, puis son PDF. | Seules les factures des dossiers de ce service ; chaque ligne nomme le service sous le dossier ; le PDF porte « Dossier suivi par : Communication ». |

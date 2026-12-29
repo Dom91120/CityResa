@@ -121,7 +121,7 @@ Une étape précède l'un de six gestes sur une réservation :
 
 - **Décider** : approuver, décliner, demander des informations, modifier, annuler, toucher aux créneaux, à la convention, à la caution. Sur le dossier d'un autre service, la carte de décision indique « Ce dossier est confié à … : la décision lui revient ».
 - **Facturer et encaisser** les factures du dossier.
-- **Les gestes de terrain** sur ses créneaux : constater la présence (chapitre 3.10), valider ou écarter une proposition de personnel de service et affecter quelqu'un (chapitre 11.8). L'écran **Présences**, l'onglet **Propositions** et l'affectation automatique se limitent à la file de travail. Comme pour les factures, un agent sans service (accueil, régie) les accomplit pour tous.
+- **Les gestes de terrain** sur ses créneaux : valider ou écarter une proposition de personnel de service et affecter quelqu'un (chapitre 11.8). L'onglet **Propositions** et l'affectation automatique se limitent à la file de travail. Comme pour les factures, un agent sans service (accueil, régie) les accomplit pour tous.
 - **Annuler des créneaux par une fermeture** : une fermeture exceptionnelle reste l'affaire de l'espace, tout agent qui en a la charge la pose ; mais elle n'annule que les créneaux des dossiers de son service. Ceux d'un autre service sont signalés dans l'aperçu (« … · décide de l'annulation »), laissés en place, et ce service est prévenu par la cloche pour annuler ou reporter.
 - **Être prévenu** : une nouvelle demande, un message de l'usager ou une annulation préviennent les personnes du service, plus les gestionnaires de l'espace.
 
@@ -180,11 +180,11 @@ Consulter et modifier une fiche reste ouvert à tous les agents qui ont l'écrit
 
 - le **Planning**, les listes **Espaces** et **Sites** et leurs fiches montrent tous les espaces ; sur ceux qu'ils ne gèrent pas, le planning ne propose ni réservation, ni déplacement, ni blocage, et les fiches n'ont pas de bouton de modification ;
 - dans **Réservations**, le filtre **Tous les services** montre aussi les dossiers de ces espaces ; ouverts, ils portent le bandeau « Vous consultez ce dossier » et se lisent, sans fil de discussion à écrire, sans pièce à déposer, sans décision ;
-- la file de travail ne change pas : compteurs du menu, alertes, liste par défaut, messages et présences restent ceux des espaces dont l'agent a la charge.
+- la file de travail ne change pas : compteurs du menu, alertes, liste par défaut et messages restent ceux des espaces dont l'agent a la charge.
 
 Sur la liste des services, la mention « Consulte tous les espaces » est rappelée sous le nom du service.
 
-**Les campagnes de créneaux d'un service** — Une campagne de créneaux est conduite par un service (chapitre 3.12) : ses membres l'ouvrent, la modifient, l'arbitrent et préviennent les demandeurs. Deux services peuvent mener leur campagne en même temps, sur des espaces distincts.
+**Les campagnes de créneaux d'un service** — Une campagne de créneaux est conduite par un service (chapitre 3.11) : ses membres l'ouvrent, la modifient, l'arbitrent et préviennent les demandeurs. Deux services peuvent mener leur campagne en même temps, sur des espaces distincts.
 
 **Comment faire — une délégation** — Onglet **Délégations des élus**, bouton **Nouvelle délégation** : l'**Intitulé**, l'**Élu** et, si besoin, son **Suppléant**, qui est sollicité avec lui.
 
@@ -295,7 +295,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 ## 12.8 Les circuits des campagnes de créneaux
 
-**À quoi ça sert** — Soumettre l'attribution des créneaux d'une campagne (chapitre 3.13) à un élu, ou à une relecture, avant que les demandeurs soient prévenus.
+**À quoi ça sert** — Soumettre l'attribution des créneaux d'une campagne (chapitre 3.12) à un élu, ou à une relecture, avant que les demandeurs soient prévenus.
 
 **Qui** — Administrateurs pour décrire le circuit ; le service qui conduit la campagne et la personne sollicitée pour s'en servir.
 

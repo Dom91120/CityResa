@@ -19,9 +19,8 @@ export function exerciceDe(d: Date): number {
 /**
  * Les créneaux d'un dossier qui tombent dans l'exercice, et la part d'heures que cela représente.
  * Les heures sont toujours celles RÉSERVÉES : l'espace était mis à disposition et indisponible
- * pour tout autre, que l'usager soit venu moins longtemps ou pas du tout. Un constat de présence
- * (heures réelles, absence) ne change donc ni les heures valorisées ni la redevance due ; il ne
- * sert qu'aux statistiques d'occupation. L'appelant ne passe que les créneaux maintenus.
+ * pour tout autre, que l'usager soit venu moins longtemps ou pas du tout :
+ * l'application ne constate pas les présences. L'appelant ne passe que les créneaux maintenus.
  */
 export function partExercice(
   creneaux: readonly Intervalle[],

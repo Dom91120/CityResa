@@ -106,19 +106,15 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     ✔ **Résultat attendu** : le Service des sports n'a pas de signataire propre. Sa convention
     porte le signataire de la collectivité : « représentée par La Maire ».
 
-## D. Nadia Lefèvre : présences et fermeture d'une salle
+## D. Nadia Lefèvre : fermeture d'une salle
 
 > **Vous êtes** Nadia Lefèvre, agent (rôle Agent). Fenêtre du back-office, compte
 > `nadia.lefevre@exemple.fr`.
 
 11. Déconnectez Karim et connectez-vous avec le compte de Nadia. Dans le menu de gauche, cliquez
-    sur **Planning**, puis sur **Présences**.
+    sur **Espaces** et ouvrez la **Salle de la Folie Desmares**.
 
-    ✔ **Résultat attendu** : les créneaux des dossiers de la Vie associative n'apparaissent pas
-    dans ses présences.
-
-12. Dans le menu de gauche, cliquez sur **Espaces**, ouvrez la **Salle de la Folie Desmares**,
-    puis son onglet **Blocages**, et cliquez sur **Bloquer un créneau**. Saisissez **Du** : le mercredi d'un
+12. Ouvrez son onglet **Blocages** et cliquez sur **Bloquer un créneau**. Saisissez **Du** : le mercredi d'un
     Conseil municipal à venir (lisez les dates sur le dossier R260022 ; prenez-en un autre que
     celui du scénario 14 si vous l'avez joué), **Début** : `17:00`, **Au** : le lendemain jeudi,
     **Fin** : `23:00`, et un **Motif**. Cliquez sur **Bloquer**.

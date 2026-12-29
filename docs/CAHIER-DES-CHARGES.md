@@ -94,7 +94,7 @@ périmètre de **consultation** plus large que leur périmètre de **gestion**. 
 planning, les fiches d'espace et de site et, par le filtre « Tous les services », les dossiers de
 tous les espaces ; ils ne réservent, ne modifient et ne décident toujours que sur les espaces
 dont ils ont la charge et sur les dossiers de leurs services. La file de travail (compteurs,
-alertes, liste par défaut, messages, présences) reste celle du périmètre de gestion. C'est ce
+alertes, liste par défaut, messages) reste celle du périmètre de gestion. C'est ce
 qui permet à la Vie associative de suivre l'occupation des équipements sportifs. Règle pure et
 testée (`perimetreDeConsultation`, `src/lib/secteurs.ts`).
 
@@ -1258,8 +1258,9 @@ Pour l'écart **E2**, la Communication peut ainsi suivre une décision sans la r
 
 **Lot 25, livré** — droits par service sur les gestes de terrain :
 
-- **présences** : l'écran se limite à la file de travail et le constat est refusé sur le
-  créneau d'un dossier d'un autre service ;
+- **présences** : l'écran se limitait à la file de travail et le constat était refusé sur le
+  créneau d'un dossier d'un autre service (écran retiré le 29 décembre 2026 : la valorisation
+  compte les heures réservées, le constat ne servait plus) ;
 - **personnel de service** : propositions, validation, écart et affectation automatique
   suivent la même règle, depuis le module comme depuis la fiche du dossier ;
 - **fermetures** : la fermeture reste posée par l'agent qui a la charge de l'espace, mais
