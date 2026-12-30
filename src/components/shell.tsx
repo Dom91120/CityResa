@@ -349,8 +349,9 @@ export function Shell({
             <kbd aria-hidden="true">Ctrl K</kbd>
           </form>
           {user.canEdit("reservations") ? (
-            <a href="/reservations/nouvelle" className="topbar-link">
-              <Icone nom="plus" taille={15} /> Nouvelle réservation
+            <a href="/reservations/nouvelle" className="topbar-link" title="Nouvelle réservation">
+              <Icone nom="plus" taille={15} />
+              <span className="topbar-libelle">Nouvelle réservation</span>
             </a>
           ) : null}
           {features.portail ? (
@@ -361,11 +362,13 @@ export function Shell({
               rel="noopener"
               title="Ouvrir le portail des usagers dans un nouvel onglet"
             >
-              <Icone nom="globe" taille={15} /> Portail
+              <Icone nom="globe" taille={15} />
+              <span className="topbar-libelle">Portail</span>
             </a>
           ) : null}
-          <a href="/aide" className="topbar-link">
-            <Icone nom="lightbulb" taille={15} /> Astuces
+          <a href="/aide" className="topbar-link" title="Astuces">
+            <Icone nom="lightbulb" taille={15} />
+            <span className="topbar-libelle">Astuces</span>
           </a>
           <Cloche
             notifications={notifications}

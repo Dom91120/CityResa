@@ -899,8 +899,10 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 .planning-barre .seg-tab { font-size: 0.78rem; letter-spacing: -0.05em; padding: 5px 12px; }
 .planning-barre > .planning-barre-vide { flex: 1 1 0; order: 1; }
 .planning-barre > form { flex: 1 1 100%; order: 2; }
-/* Barre assez large (planning) : les filtres remontent sur la première ligne, à la place du vide. */
-@container (min-width: 1000px) {
+/* Barre assez large (planning) : les filtres remontent sur la première ligne, à la place du vide.
+   Les cinq filtres réduits à leur icône font 322 px (332 avec un filtre actif) et la période 248 px
+   au plus : centrée, la ligne demande 2 × 332 + 248 + 20 = 932 px. */
+@container (min-width: 940px) {
   .planning-barre--une-ligne > .planning-barre-vide { display: none; }
   .planning-barre--une-ligne > form { flex: 1 1 0; min-width: max-content; order: 0; }
 }
@@ -911,6 +913,12 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 @container (min-width: 1100px) {
   .planning-barre--une-ligne-large > .planning-barre-vide { display: none; }
   .planning-barre--une-ligne-large > form { flex: 1 1 0; min-width: max-content; order: 0; }
+}
+/* Barre très étroite (petit téléphone) : les cinq filtres ne tiennent plus sur une ligne, ils se
+   replient, calés à gauche. */
+@container (max-width: 330px) {
+  .planning-barre > form { flex-wrap: wrap; }
+  .planning-barre > form .ms-auto { margin-left: 0 !important; }
 }
 .planning-barre form .btn { min-height: 30.3px; }
 .planning-barre .filtre-libelle { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1296,6 +1304,14 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
     .topbar-search { display: none; }
     .main-content { margin-left: 0; padding: 16px 16px 40px; }
     .stat-grid { gap: 12px; }
+}
+/* Téléphone : les liens de la barre du haut se réduisent à leur icône (le libellé reste lu par les
+   lecteurs d'écran et en infobulle) ; sans cela la barre dépasse de l'écran et toute la page défile
+   de côté. */
+@media (max-width: 575px) {
+    .topbar-libelle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .topbar-link { position: relative; padding: 9px; }
+    .topbar-right { gap: 2px; }
 }
 
 /* Logo de la collectivité (Paramètres › Collectivité) */

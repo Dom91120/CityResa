@@ -38,7 +38,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
 
 > **À savoir** — Si vous ouvrez une page directement (favori, lien reçu par courriel, nouvel onglet vide), il n'y a pas d'écran précédent : le lien de retour mène alors à la liste de la rubrique, ou à la fiche pour un formulaire.
 
-> **Astuce** — Sur un écran étroit (tablette, petit portable), la barre latérale se replie. Ouvrez-la avec le bouton menu (trois traits) en haut à gauche.
+> **Astuce** — Sur un écran étroit (tablette, petit portable), la barre latérale se replie. Ouvrez-la avec le bouton menu (trois traits) en haut à gauche. Sur un téléphone, les liens du haut de page (**Nouvelle réservation**, **Portail**, **Astuces**) se réduisent à leur icône, et les filtres du planning passent sur deux lignes si nécessaire.
 
 ## 8.2 Le tableau de bord
 
