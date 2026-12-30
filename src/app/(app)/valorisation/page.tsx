@@ -5,7 +5,12 @@ import { CarteStat } from "@/components/stats";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { ORGANISATION_TYPE_TEINTES, ORGANISATION_TYPES } from "@/lib/constantes";
 import { dateCourte, montant, pluriel } from "@/lib/libelles";
-import { peutEtreConventionnee, seuilsFranchis, totaux } from "@/lib/valorisation";
+import {
+  motSansConvention,
+  peutEtreConventionnee,
+  seuilsFranchis,
+  totaux,
+} from "@/lib/valorisation";
 import { contexteModule } from "@/server/module";
 import { param } from "@/server/paging";
 import {
@@ -47,6 +52,7 @@ export default async function ValorisationPage({
     (a, b) => b.figeeAt.getTime() - a.figeeAt.getTime(),
   )[0];
   const alertes = lignes.filter((l) => seuilsFranchis(l, seuils).convention && !l.conventionnee);
+  const motAlertes = motSansConvention(alertes);
 
   return (
     <>
@@ -171,7 +177,7 @@ export default async function ValorisationPage({
           <Icone nom="triangle-alert" taille={18} />
           <div>
             <strong>
-              {pluriel(alertes.length, "association dépasse", "associations dépassent")}{" "}
+              {pluriel(alertes.length, `${motAlertes} dépasse`, `${motAlertes}s dépassent`)}{" "}
               {montant(seuils.convention)} d'aides sans être conventionnée
               {alertes.length > 1 ? "s" : ""}
             </strong>{" "}

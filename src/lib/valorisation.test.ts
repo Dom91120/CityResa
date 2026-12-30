@@ -5,6 +5,7 @@ import {
   cumuler,
   exerciceDe,
   lignesAnnexe,
+  motSansConvention,
   partExercice,
   peutEtreConventionnee,
   sansConvention,
@@ -132,6 +133,16 @@ describe("cumul par organisation et seuils", () => {
       false,
     );
     expect(sansConvention(lignes, SEUILS).map((l) => l.nom)).toEqual(["Asso A"]);
+  });
+
+  it("dit « association » tant qu'aucune entreprise n'est concernée", () => {
+    expect(motSansConvention([{ type: "association" }, { type: "association" }])).toBe(
+      "association",
+    );
+    expect(motSansConvention([{ type: "association" }, { type: "entreprise" }])).toBe(
+      "organisation",
+    );
+    expect(motSansConvention([{ type: "entreprise" }])).toBe("organisation");
   });
 
   it("ne dit conventionnés que les organismes de droit privé", () => {

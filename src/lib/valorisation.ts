@@ -169,6 +169,16 @@ export function seuilsFranchis(
 }
 
 /** Les organisations au-delà du seuil de convention qui n'en ont pas. */
+/**
+ * Le mot qui désigne celles qui dépassent le seuil sans convention : « association » tant qu'il n'y
+ * a qu'elles (le cas courant), « organisation » dès qu'une entreprise est du nombre.
+ */
+export function motSansConvention(
+  lignes: readonly { type: string }[],
+): "association" | "organisation" {
+  return lignes.every((l) => l.type === "association") ? "association" : "organisation";
+}
+
 export function sansConvention(
   lignes: readonly LigneValorisation[],
   s: Seuils,

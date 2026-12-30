@@ -197,13 +197,16 @@ export async function alertes(
   out.push(...(await alertesPieces(user, cfg, today)));
 
   if (features.subventions && user.canView("subventions")) {
-    const n = await organisationsSansConvention(cfg).catch(() => 0);
+    const { nb: n, mot } = await organisationsSansConvention(cfg).catch(() => ({
+      nb: 0,
+      mot: "association" as const,
+    }));
     if (n)
       out.push({
         cle: "valorisation_convention",
         niveau: "warning",
         icone: "handshake",
-        titre: `${n} association${n > 1 ? "s" : ""} dépasse${n > 1 ? "nt" : ""} ${Math.round(cfg.VALORISATION_SEUIL_CONVENTION).toLocaleString("fr-FR")} € d'aides sans convention`,
+        titre: `${n} ${mot}${n > 1 ? "s" : ""} dépasse${n > 1 ? "nt" : ""} ${Math.round(cfg.VALORISATION_SEUIL_CONVENTION).toLocaleString("fr-FR")} € d'aides sans convention`,
         detail:
           "Avantages en nature et subventions de l'exercice : une convention d'objectifs est obligatoire.",
         nb: n,

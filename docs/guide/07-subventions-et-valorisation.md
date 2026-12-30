@@ -177,7 +177,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 - En haut : **Annexe (CSV)** et **Figer l'exercice et déposer les attestations**, puis le choix de l'**Exercice** et une pastille d'état (**Calcul en direct, exercice non figé**, ou la date à laquelle l'exercice a été figé).
 - Quatre compteurs : **Organisations aidées**, **Heures mises à disposition**, **Avantages en nature** et **Total des aides (avec subventions)**.
 - Un bandeau d'alerte si des espaces occupés dans l'exercice n'ont **ni valeur de référence ni tarif « tous profils »** : il les nomme, car leurs heures ne sont pas valorisées et les mises à disposition gratuites y comptent pour zéro. Renseignez la **Valeur de référence (€/h)** sur la fiche de l'espace (section 4.5) et le bandeau disparaît.
-- Un bandeau d'alerte si des associations dépassent le seuil de convention sans être conventionnées.
+- Un bandeau d'alerte si des associations dépassent le seuil de convention sans être conventionnées. Si une entreprise est du nombre, le bandeau et l'alerte du tableau de bord parlent d'« organisations ».
 - Le tableau, une ligne par organisation : nom et type, le lien « N dossiers » qui déplie le détail de chaque dossier, puis **Dossiers**, **Heures**, **Valeur de référence**, **Redevance due**, **Avantage en nature**, **Subventions**, **Total des aides**, **Seuils** et deux icônes : l'attestation annuelle en PDF et le dépôt de l'attestation sur la fiche de l'organisation.
 
 **Comment le calcul est fait**

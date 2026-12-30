@@ -13,6 +13,7 @@ import {
   cumuler,
   type DossierValorise,
   type LigneValorisation,
+  motSansConvention,
   partExercice,
   type Seuils,
   sansConvention,
@@ -316,16 +317,23 @@ export async function figerExercice(
 
 // ── Alerte ──
 
-type CacheAlerte = { at: number; exercice: number; sans: number };
+type SansConvention = { nb: number; mot: "association" | "organisation" };
+type CacheAlerte = { at: number; exercice: number; sans: SansConvention };
 const partage = globalThis as unknown as { __cityresaValo?: { cache: CacheAlerte | null } };
 partage.__cityresaValo ??= { cache: null };
 
-/** Le nombre d'organisations au-delà du seuil de convention sans convention (calcul mis en cache 10 min). */
-export async function organisationsSansConvention(cfg: AppSettings): Promise<number> {
+/**
+ * Les organisations au-delà du seuil de convention sans convention : leur nombre et le mot qui
+ * les désigne (calcul mis en cache 10 min).
+ */
+export async function organisationsSansConvention(cfg: AppSettings): Promise<SansConvention> {
   const exercice = exerciceCourant();
   const c = partage.__cityresaValo?.cache;
-  if (c && c.exercice === exercice && Date.now() - c.at < 10 * 60_000) return c.sans;
-  const sans = sansConvention(await calculerValorisation(exercice), seuilsDe(cfg)).length;
+  // typeof : un cache posé avant un rechargement à chaud peut encore avoir l'ancienne forme (un nombre).
+  if (c && typeof c.sans === "object" && c.exercice === exercice && Date.now() - c.at < 10 * 60_000)
+    return c.sans;
+  const lignes = sansConvention(await calculerValorisation(exercice), seuilsDe(cfg));
+  const sans: SansConvention = { nb: lignes.length, mot: motSansConvention(lignes) };
   if (partage.__cityresaValo) partage.__cityresaValo.cache = { at: Date.now(), exercice, sans };
   return sans;
 }
