@@ -292,6 +292,9 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 /* Pastille du titre (compteur de la liste, période du planning) : un fond vert doux la détache de la page. */
 .page-count { font-size: 0.75rem; font-weight: 500; color: var(--primary-text); background: var(--primary-soft); border-radius: 8px; padding: 2px 8px; }
 .page-subtitle { color: var(--muted); margin: 4px 0 0; font-size: 0.75rem; line-height: 1; }
+/* Sous-titre long, posé sous l'en-tête pour prendre toute la largeur au lieu de la seule colonne du
+   titre : il remonte contre l'en-tête et reprend sa marge basse. */
+.page-subtitle--large { margin: -8px 0 14px; line-height: 1.25; }
 .page-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .fil-ariane { font-size: 0.78rem; color: var(--muted); display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
 .fil-ariane a { color: var(--muted); }

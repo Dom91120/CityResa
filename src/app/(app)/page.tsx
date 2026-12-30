@@ -116,17 +116,6 @@ export default async function DashboardPage({
       <h1 className="visually-hidden">Tableau de bord</h1>
       <div className="page-header">
         <div>
-          <div
-            className="text-faint"
-            style={{
-              fontSize: ".7rem",
-              letterSpacing: ".08em",
-              textTransform: "uppercase",
-              fontWeight: 600,
-            }}
-          >
-            Période
-          </div>
           <form method="GET" className="d-flex align-items-center gap-2" data-auto-submit>
             <select
               name="periode"

@@ -55,13 +55,6 @@ export default async function ValorisationPage({
           <h1 className="page-title">
             Valorisation des avantages en nature <span className="page-count">{exercice}</span>
           </h1>
-          <p className="page-subtitle">
-            Pour chaque organisation, la valeur de référence des mises à disposition de l'exercice,
-            la redevance due, l'avantage en nature qui en résulte et les subventions en numéraire ;
-            seuils de convention obligatoire ({montant(seuils.convention)} d'aides, avantages en
-            nature compris) et de certification des comptes ({montant(seuils.certification)} de
-            subventions).
-          </p>
         </div>
         <div className="page-actions">
           <a
@@ -88,6 +81,13 @@ export default async function ValorisationPage({
           ) : null}
         </div>
       </div>
+      {/* Sous l'en-tête et non dedans : trop long pour la colonne que lui laissent les boutons. */}
+      <p className="page-subtitle page-subtitle--large">
+        Pour chaque organisation, la valeur de référence des mises à disposition de l'exercice, la
+        redevance due, l'avantage en nature qui en résulte et les subventions en numéraire ; seuils
+        de convention obligatoire ({montant(seuils.convention)} d'aides, avantages en nature
+        compris) et de certification des comptes ({montant(seuils.certification)} de subventions).
+      </p>
 
       <form
         method="GET"

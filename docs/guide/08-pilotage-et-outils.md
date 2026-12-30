@@ -51,7 +51,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
 
 **Ce que l'on voit**
 
-- **En-tête** : le sélecteur **PÉRIODE** (ici « Ce mois-ci »), puis une phrase de synthèse : la date du jour et le nombre de demandes à traiter, de conversations à répondre et de signatures en attente (« rien d'urgent » s'il n'y a rien). À droite, les boutons **Exporter les données** et **Planning**.
+- **En-tête** : le sélecteur de période (ici « Ce mois-ci »), puis une phrase de synthèse : la date du jour et le nombre de demandes à traiter, de conversations à répondre et de signatures en attente (« rien d'urgent » s'il n'y a rien). À droite, les boutons **Exporter les données** et **Planning**.
 - **Quatre cartes indicateurs** :
   - **Espaces en ligne** : espaces actifs et visibles sur le portail ;
   - **Demandes de réservation** : demandes déposées pendant la période ;
@@ -70,7 +70,7 @@ Ce chapitre présente les écrans qui vous servent tous les jours, quel que soit
 
 **Comment faire**
 
-1. Pour changer de période, cliquez sur **Ce mois-ci** sous **PÉRIODE** et choisissez : **Ce mois-ci**, **Ce trimestre**, **Cette année**, **30 derniers jours**, **90 derniers jours** ou **12 derniers mois**. La page se recharge seule.
+1. Pour changer de période, cliquez sur **Ce mois-ci**, en haut de la page, et choisissez : **Ce mois-ci**, **Ce trimestre**, **Cette année**, **30 derniers jours**, **90 derniers jours** ou **12 derniers mois**. La page se recharge seule.
 2. Pour traiter une demande, cliquez sur son intitulé, ou sur l'œil en bout de ligne, dans le bloc **À traiter** : la fiche de la réservation s'ouvre (voir le chapitre sur les réservations).
 3. Pour récupérer la liste des réservations de la période dans un tableur, cliquez sur **Exporter les données** : un fichier au format CSV est téléchargé.
 

@@ -212,12 +212,6 @@ export default async function PlanningPage({
             {blocages.length
               ? ` · ${blocages.length} blocage${blocages.length > 1 ? "s" : ""}`
               : ""}
-            {peutEditer ? (
-              <>
-                <br />
-                Cliquez sur une case pour réserver.
-              </>
-            ) : null}
           </p>
         </div>
         <div className="page-actions">
