@@ -292,6 +292,12 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 /* Pastille du titre (compteur de la liste, période du planning) : un fond vert doux la détache de la page. */
 .page-count { font-size: 0.75rem; font-weight: 500; color: var(--primary-text); background: var(--primary-soft); border-radius: 8px; padding: 2px 8px; }
 .page-subtitle { color: var(--muted); margin: 4px 0 0; font-size: 0.75rem; line-height: 1; }
+/* Saison « 2026-2027 » : sur une ligne, le tiret se lit ; quand la seconde année passe à la ligne,
+   elle recule de la largeur du tiret, que le cadre rogne. */
+.saison-annees { display: inline-flex; flex-wrap: wrap; overflow: hidden; vertical-align: bottom; margin-left: 0.56em; }
+.saison-annees > :first-child { padding-right: 0.56em; }
+/* La marge de droite et celle du cadre équilibrent le blanc : le tout reste centré dans sa cellule. */
+.saison-annees > :last-child { margin: 0 0.56em 0 -0.56em; }
 /* Sous-titre long, posé sous l'en-tête pour prendre toute la largeur au lieu de la seule colonne du
    titre : il remonte contre l'en-tête et reprend sa marge basse. */
 .page-subtitle--large { margin: -8px 0 14px; line-height: 1.25; }

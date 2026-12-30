@@ -10,6 +10,21 @@ import { contexteModule } from "@/server/module";
 
 export const metadata = { title: "Campagnes de créneaux - CityRésa" };
 
+/**
+ * « 2026-2027 » : quand la colonne est trop étroite, les deux années passent l'une sous l'autre
+ * et le tiret, devenu inutile, disparaît (voir .saison-annees dans la feuille de style).
+ */
+function Saison({ label }: { label: string }) {
+  const m = /^(\d{4})-(\d{4})$/.exec(label);
+  if (!m) return <>{label}</>;
+  return (
+    <span className="saison-annees">
+      <span>{m[1]}</span>
+      <span>-{m[2]}</span>
+    </span>
+  );
+}
+
 export default async function CampagnesPage() {
   const page = await contexteModule("reservations", "campagnes");
   const peutEditer = page.user.canEdit("reservations");
@@ -70,13 +85,13 @@ export default async function CampagnesPage() {
             <thead>
               <tr>
                 <th>Campagne</th>
-                <th>Saison</th>
-                <th>État</th>
+                <th className="text-center">Saison</th>
+                <th className="text-center">État</th>
                 <th>Date limite</th>
-                <th className="text-end">Espaces</th>
-                <th className="text-end">En attente</th>
-                <th className="text-end">Attribués</th>
-                <th className="text-end">Refusés</th>
+                <th className="text-center">Espaces</th>
+                <th className="text-center">En attente</th>
+                <th className="text-center">Attribués</th>
+                <th className="text-center">Refusés</th>
                 <th />
               </tr>
             </thead>
@@ -90,17 +105,19 @@ export default async function CampagnesPage() {
                         {c.service ? <small>{c.service.name}</small> : null}
                       </span>
                     </td>
-                    <td>{c.saison.label}</td>
-                    <td>
+                    <td className="text-center">
+                      <Saison label={c.saison.label} />
+                    </td>
+                    <td className="text-center">
                       <StatutCampagne status={c.status} />
                     </td>
                     <td>{c.closeDate ? dateCourte(c.closeDate) : "—"}</td>
-                    <td className="text-end tabular">
+                    <td className="text-center tabular">
                       {c.espaces.length ? c.espaces.length : "Tous"}
                     </td>
-                    <td className="text-end tabular">{compte(c, "en_attente")}</td>
-                    <td className="text-end tabular">{compte(c, "attribue")}</td>
-                    <td className="text-end tabular">{compte(c, "refuse")}</td>
+                    <td className="text-center tabular">{compte(c, "en_attente")}</td>
+                    <td className="text-center tabular">{compte(c, "attribue")}</td>
+                    <td className="text-center tabular">{compte(c, "refuse")}</td>
                     <td className="actions">
                       <a
                         href={`/campagnes/${c.id}`}
