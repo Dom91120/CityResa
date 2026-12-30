@@ -542,6 +542,7 @@ export default async function PersonnelPage({
           retour={retour}
           occupations={occupations}
           semaine={semaine}
+          seule={personnesChoisies.length === 1}
         />
       )}
 

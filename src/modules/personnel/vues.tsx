@@ -27,7 +27,14 @@ import {
 import { JOURS_ISO } from "@/lib/constantes";
 import { type Horaires, lireHoraires } from "@/lib/creneaux";
 import { ymdUtc } from "@/lib/date-utc";
-import { bornesFrise, minutesDuJour } from "@/lib/frise";
+import {
+  bornesFrise,
+  empiler,
+  graduations,
+  libelleHeure,
+  minutesDuJour,
+  positionFrise,
+} from "@/lib/frise";
 import { heure, isoParis, nomCourt, plageHoraire } from "@/lib/libelles";
 import { ENTRE_HEURES, parisMidnight, parisParts, toParisWall } from "@/lib/paris-time";
 import {
@@ -245,6 +252,7 @@ function JourTravail({
   absences,
   hrefHoraires,
   suiteAbsence,
+  sansVignettes = false,
 }: {
   p: PersonneAffectable;
   jour: string;
@@ -253,6 +261,8 @@ function JourTravail({
   hrefHoraires?: string;
   /** Le retour (« ?next=… ») des pages d'absence, pour l'agent qui peut les corriger. */
   suiteAbsence?: string;
+  /** Sans les vignettes des absences de quelques heures : l'agenda les pose à leurs heures. */
+  sansVignettes?: boolean;
 }) {
   const t = periodesTravaillees(p, jour, absences);
   const abs = absencesDuJour(absences, p.id, jour);
@@ -286,13 +296,15 @@ function JourTravail({
         </span>
       )}
       {/* Une absence de quelques heures : sa vignette hachurée, parmi celles de la journée. */}
-      {abs.map((a) => (
-        <Absence
-          key={`a${a.id}`}
-          a={a}
-          href={suiteAbsence === undefined ? undefined : hrefAbsence(p.id, a.id, suiteAbsence)}
-        />
-      ))}
+      {sansVignettes
+        ? null
+        : abs.map((a) => (
+            <Absence
+              key={`a${a.id}`}
+              a={a}
+              href={suiteAbsence === undefined ? undefined : hrefAbsence(p.id, a.id, suiteAbsence)}
+            />
+          ))}
     </>
   );
 }
@@ -410,7 +422,13 @@ export function GrilleService({
   retour,
   occupations,
   semaine,
+  seule = false,
 }: {
+  /**
+   * Le filtre ne retient qu'une personne : son agenda remplace la grille, les heures en ordonnée,
+   * sans la ligne « À couvrir ».
+   */
+  seule?: boolean;
   /** Le nom des vacances scolaires de chaque jour de vacances de la période. */
   vacances?: Record<string, string>;
   /** Le nom des jours fériés de la période, par jour « YYYY-MM-DD » : grisés comme un week-end. */
@@ -436,8 +454,9 @@ export function GrilleService({
   /** La semaine que couvrent ces occupations : en vue Jour, celle qui contient le jour affiché. */
   semaine?: { startAt: Date; endAt: Date };
 }) {
+  const seulePersonne = seule && personnes.length === 1 ? personnes[0] : null;
   // Un seul jour affiché : la largeur sert à dérouler ses heures.
-  if (fen.vue === "jour")
+  if (fen.vue === "jour" && !seulePersonne)
     return (
       <FriseService
         ferie={Boolean(feries[fen.jours[0]])}
@@ -490,6 +509,40 @@ export function GrilleService({
       : affichees;
     return decompteSemaine(p, planifiees, affichees);
   };
+  if (seulePersonne) {
+    // En vue Jour, le décompte reste celui de la semaine qui contient le jour affiché.
+    const h =
+      fen.vue !== "jour"
+        ? heuresSemaine(seulePersonne)
+        : occupations && semaine
+          ? (() => {
+              const n = heuresPlanifiees(
+                occupations.filter((o) => o.personnelId === seulePersonne.id),
+                semaine.startAt,
+                semaine.endAt,
+              );
+              return decompteSemaine(seulePersonne, n, n);
+            })()
+          : undefined;
+    return (
+      <AgendaPersonne
+        p={seulePersonne}
+        h={h}
+        jours={fen.jours}
+        aujourdhui={aujourdhui}
+        feries={feries}
+        vacances={vacances}
+        vacations={vacations.filter((v) => v.personnelId === seulePersonne.id)}
+        affectations={affectations.filter(
+          (c) =>
+            (c.personnelId ?? (c.proposeAt ? c.personnelProposeId : null)) === seulePersonne.id,
+        )}
+        contexte={contexte}
+        peutEditer={peutEditer}
+        retour={retour}
+      />
+    );
+  }
   return (
     <>
       <div className="planning planning-service">
@@ -498,32 +551,7 @@ export function GrilleService({
             <tr>
               <th className="col-espace">Personne</th>
               {fen.jours.map((j) => (
-                <th
-                  key={j}
-                  className={
-                    [j === aujourdhui ? "aujourdhui" : "", vacances[j] ? "vacances" : ""]
-                      .filter(Boolean)
-                      .join(" ") || undefined
-                  }
-                >
-                  {enteteJour(j)}
-                  {j === aujourdhui ? (
-                    <span className="d-block small fw-normal">aujourd'hui</span>
-                  ) : null}
-                  {feries[j] ? (
-                    <span
-                      className="d-block small fw-normal entete-ferie"
-                      title={`Jour férié : ${feries[j]}`}
-                    >
-                      {feries[j]}
-                    </span>
-                  ) : null}
-                  {vacances[j] && !feries[j] ? (
-                    <span className="d-block small fw-normal entete-vacances" title={vacances[j]}>
-                      vacances
-                    </span>
-                  ) : null}
-                </th>
+                <ThJour key={j} j={j} aujourdhui={aujourdhui} feries={feries} vacances={vacances} />
               ))}
             </tr>
           </thead>
@@ -643,6 +671,237 @@ export function GrilleService({
   );
 }
 
+/** L'en-tête d'un jour : date, « aujourd'hui », jour férié ou vacances scolaires. */
+function ThJour({
+  j,
+  aujourdhui,
+  feries,
+  vacances,
+}: {
+  j: string;
+  aujourdhui: string;
+  feries: Record<string, string>;
+  vacances: Record<string, string>;
+}) {
+  return (
+    <th
+      className={
+        [j === aujourdhui ? "aujourdhui" : "", vacances[j] ? "vacances" : ""]
+          .filter(Boolean)
+          .join(" ") || undefined
+      }
+    >
+      {enteteJour(j)}
+      {j === aujourdhui ? <span className="d-block small fw-normal">aujourd'hui</span> : null}
+      {feries[j] ? (
+        <span className="d-block small fw-normal entete-ferie" title={`Jour férié : ${feries[j]}`}>
+          {feries[j]}
+        </span>
+      ) : null}
+      {vacances[j] && !feries[j] ? (
+        <span className="d-block small fw-normal entete-vacances" title={vacances[j]}>
+          vacances
+        </span>
+      ) : null}
+    </th>
+  );
+}
+
+/** La hauteur d'une heure de l'agenda d'une personne, en pixels. */
+const AGENDA_HEURE = 44;
+
+/**
+ * Le planning d'une seule personne : ses jours en colonnes, les heures en ordonnée. Vacations,
+ * créneaux et absences de quelques heures se posent à leurs heures, sur le fond des plages de
+ * travail ; deux éléments simultanés se partagent la largeur du jour. Pas de ligne « À couvrir » :
+ * elle concerne l'équipe, pas la personne. Le placement vient de `lib/frise.ts`.
+ */
+function AgendaPersonne({
+  p,
+  h,
+  jours,
+  aujourdhui,
+  feries,
+  vacances,
+  vacations,
+  affectations,
+  contexte,
+  peutEditer,
+  retour,
+}: {
+  p: PersonneRow;
+  h?: Decompte;
+  jours: string[];
+  aujourdhui: string;
+  feries: Record<string, string>;
+  vacances: Record<string, string>;
+  /** Les vacations et les créneaux (affectés ou proposés) de cette personne. */
+  vacations: VacationRow[];
+  affectations: AffectationRow[];
+  contexte: { personnes: PersonneAffectable[]; absences: AbsenceRef[] };
+  peutEditer: boolean;
+  retour?: string;
+}) {
+  const aff = contexte.personnes.find((x) => x.id === p.id);
+  const suite = retour ? `?next=${encodeURIComponent(retour)}` : "";
+  const colonnes = jours.map((j) => {
+    const travail = aff ? periodesTravaillees(aff, j, contexte.absences) : null;
+    const fond = aff ? classeJour(aff, j, contexte.absences) : "";
+    const poser = (i: { startAt: Date; endAt: Date }, cle: string, rendu: ReactNode) => {
+      const m = minutesDuJour(i, j);
+      return m ? [{ ...m, cle, rendu }] : [];
+    };
+    return {
+      jour: j,
+      fond,
+      plages: travail?.etat === "travail" ? travail.plages : [],
+      elements: [
+        ...vacations.flatMap((v) =>
+          poser(v, `v${v.id}`, <Vac v={v} jour={j} peutEditer={peutEditer} neutre />),
+        ),
+        ...affectations.flatMap((c) =>
+          poser(c, `c${c.id}`, <Affectation c={c} jour={j} retour={retour} />),
+        ),
+        // Absente toute la journée : le fond hachuré et la mention du haut le disent déjà.
+        ...(aff && fond !== "jour-absent" ? absencesDuJour(contexte.absences, p.id, j) : []).map(
+          (a) => ({
+            ...a,
+            cle: `a${a.id}`,
+            rendu: <Absence a={a} href={peutEditer ? hrefAbsence(p.id, a.id, suite) : undefined} />,
+          }),
+        ),
+      ],
+    };
+  });
+  // Les mêmes heures pour tous les jours : ils se comparent d'un coup d'œil.
+  const bornes = bornesFrise(colonnes.flatMap((c) => [...c.elements, ...c.plages]));
+  const heures = graduations(bornes);
+  const hauteur = (heures.length - 1) * AGENDA_HEURE;
+  const style = { "--agenda-heure": `${AGENDA_HEURE}px` } as React.CSSProperties;
+  return (
+    <>
+      <div className="planning planning-service planning-agenda">
+        <table style={style}>
+          <thead>
+            <tr>
+              {/* Une seule personne : sa fiche de ligne tient la place du mot « Personne ». */}
+              <th className="col-espace">
+                <EnteteLigne p={p} h={h} peutEditer={peutEditer} suite={suite} retour={retour} />
+              </th>
+              {jours.map((j) => (
+                <ThJour key={j} j={j} aujourdhui={aujourdhui} feries={feries} vacances={vacances} />
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="agenda-resume">
+              <td className="col-espace">
+                <span className="agenda-libelle">Plages horaires</span>
+              </td>
+              {colonnes.map((c) => (
+                <td
+                  key={c.jour}
+                  className={
+                    `${estWeekend(c.jour) || feries[c.jour] ? "weekend" : ""} ${c.fond}`.trim() ||
+                    undefined
+                  }
+                >
+                  {/* Rien à poser un jour de repos ou déjà absent toute la journée. */}
+                  {peutEditer && c.fond !== "jour-repos" && c.fond !== "jour-absent" ? (
+                    <a
+                      href={`/personnel/personnes/${p.id}/absence?date=${c.jour}${suite ? `&${suite.slice(1)}` : ""}`}
+                      className="cell-action"
+                      title={`Ajouter une absence à ${nomPersonne(p)} ce jour`}
+                      aria-label={`Ajouter une absence à ${nomPersonne(p)} le ${enteteJour(c.jour)}`}
+                    >
+                      <Icone nom="calendar-x" taille={12} />
+                    </a>
+                  ) : null}
+                  {aff ? (
+                    <JourTravail
+                      p={aff}
+                      jour={c.jour}
+                      absences={contexte.absences}
+                      hrefHoraires={
+                        peutEditer ? `/personnel/personnes/${p.id}/horaires${suite}` : undefined
+                      }
+                      suiteAbsence={peutEditer ? suite : undefined}
+                      sansVignettes
+                    />
+                  ) : null}
+                </td>
+              ))}
+            </tr>
+            <tr className="agenda-heures">
+              <td className="col-espace">
+                <div className="agenda-echelle" style={{ height: hauteur }} aria-hidden="true">
+                  {heures.slice(1, -1).map((m) => (
+                    <span
+                      key={m}
+                      style={{
+                        top: `${positionFrise({ debutMin: m, finMin: m }, bornes).gauche}%`,
+                      }}
+                    >
+                      {libelleHeure(m)}
+                    </span>
+                  ))}
+                </div>
+              </td>
+              {colonnes.map((c) => {
+                const { places, niveaux } = empiler(c.elements);
+                return (
+                  <td
+                    key={c.jour}
+                    className={
+                      c.fond === "jour-repos" || c.fond === "jour-absent"
+                        ? c.fond
+                        : estWeekend(c.jour) || feries[c.jour]
+                          ? "weekend"
+                          : undefined
+                    }
+                  >
+                    <div className="agenda-jour" style={{ height: hauteur }}>
+                      {c.plages.map((pl) => {
+                        const pos = positionFrise(pl, bornes);
+                        return (
+                          <span
+                            key={pl.debutMin}
+                            className="agenda-plage"
+                            style={{ top: `${pos.gauche}%`, height: `${pos.largeur}%` }}
+                            title={`Plage de travail : ${libellePlages([pl])}`}
+                          />
+                        );
+                      })}
+                      {places.map(({ element, niveau }) => {
+                        const pos = positionFrise(element, bornes);
+                        return (
+                          <div
+                            key={element.cle}
+                            className="agenda-item"
+                            style={{
+                              top: `${pos.gauche}%`,
+                              height: `${pos.largeur}%`,
+                              left: `${(niveau / niveaux) * 100}%`,
+                              width: `${100 / niveaux}%`,
+                            }}
+                          >
+                            {element.rendu}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </td>
+                );
+              })}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <LegendeService sansCouverture />
+    </>
+  );
+}
+
 /**
  * Un échantillon de vignette pour la légende : liseré, pointillés ou hachures, avec au besoin
  * l'icône que porte la vignette, dessinée dedans.
@@ -668,22 +927,33 @@ function Echantillon({
 }
 
 /** La légende du planning de service : ce que disent les liserés, les pointillés et les fonds. */
-function LegendeService({ frise = false }: { frise?: boolean }) {
+function LegendeService({
+  frise = false,
+  sansCouverture = false,
+}: {
+  frise?: boolean;
+  /** L'agenda d'une personne n'a pas de ligne « À couvrir » : sa légende non plus. */
+  sansCouverture?: boolean;
+}) {
   return (
     <div className="legende-service small text-muted">
-      <span className="legende-titre fw-semibold">À couvrir</span>
-      <ul className="list-inline mb-0" aria-label="Légende de la ligne À couvrir">
-        <li className="list-inline-item">
-          <Echantillon couleur={TEINTE_VAR.couvert} /> Couvert
-        </li>
-        <li className="list-inline-item">
-          <Echantillon couleur={TEINTE_VAR.partiel} /> Partiel
-        </li>
-        <li className="list-inline-item">
-          <Echantillon couleur={TEINTE_VAR.non_couvert} variante="evt--attente" /> À couvrir
-        </li>
-      </ul>
-      <span className="legende-titre fw-semibold">Personnes</span>
+      {sansCouverture ? null : (
+        <>
+          <span className="legende-titre fw-semibold">À couvrir</span>
+          <ul className="list-inline mb-0" aria-label="Légende de la ligne À couvrir">
+            <li className="list-inline-item">
+              <Echantillon couleur={TEINTE_VAR.couvert} /> Couvert
+            </li>
+            <li className="list-inline-item">
+              <Echantillon couleur={TEINTE_VAR.partiel} /> Partiel
+            </li>
+            <li className="list-inline-item">
+              <Echantillon couleur={TEINTE_VAR.non_couvert} variante="evt--attente" /> À couvrir
+            </li>
+          </ul>
+        </>
+      )}
+      <span className="legende-titre fw-semibold">{sansCouverture ? "Agenda" : "Personnes"}</span>
       <ul className="list-inline mb-0" aria-label="Légende des lignes de personnes">
         <li className="list-inline-item">
           <Echantillon couleur="var(--faint)" /> Vacation

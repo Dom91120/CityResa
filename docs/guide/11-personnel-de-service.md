@@ -33,6 +33,12 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 *Figure — la journée du mercredi 2 décembre 2026 en frise horaire : un créneau réservé encore à couvrir, et les plages de travail de chacun.*
 
+**Le planning d'une seule personne** — Quand le filtre **Personnes** ne retient qu'une personne, le tableau devient son **agenda** : ses jours en colonnes (un seul en vue **Jour**) et les **heures en ordonnée**, de 7 h à minuit, davantage si un élément commence plus tôt. Sa fiche de ligne (horloge des horaires, nom, fonction, décompte de la semaine et jauge) prend la place du mot « Personne » en tête de la première colonne. La ligne **Plages horaires** garde le résumé de chaque jour (plages de travail, « Repos », « Absent » et son motif, bouton pour ajouter une absence) ; elle reste vide pour une personne sans horaires fixes. Dessous, vacations, créneaux affectés ou proposés et absences de quelques heures se posent **à leurs heures**, avec une hauteur proportionnelle à leur durée, sur le fond vert très pâle des plages de travail. Deux éléments simultanés se partagent la largeur du jour. La ligne **À couvrir** disparaît, puisqu'elle concerne l'équipe : les onglets **À couvrir** et **Propositions** restent accessibles. Pour revenir à la grille de l'équipe, décochez la personne ou choisissez **Toutes les personnes** dans le filtre.
+
+![Planning de service, agenda d'une personne](captures/personnel-agenda.webp)
+
+*Figure — l'agenda d'un gardien sur une semaine : ses vacations du soir posées à leurs heures, sur le fond de ses plages de travail.*
+
 **Comment faire — modifier les horaires ou poser une absence depuis le planning**
 
 1. Pour changer les **horaires de travail** d'une personne, cliquez sur ses horaires dans une case (« 14h-23h », « Repos »…) ou sur l'horloge à côté de son nom : la page de ses horaires s'ouvre (section 11.6). Après l'enregistrement, vous revenez au planning.

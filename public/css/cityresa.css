@@ -1557,6 +1557,26 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
     .guide-article { padding: 16px; }
 }
 
+/* ── Planning de service, une seule personne : agenda ──
+   Les jours en colonnes, les heures en ordonnée (--agenda-heure : la hauteur d'une heure). La
+   première ligne garde le résumé du jour (horaires, absence), la seconde déroule les heures. */
+.planning-agenda th.col-espace { text-align: left; font-weight: 400; vertical-align: middle; padding: 6px; font-size: inherit; line-height: inherit; }
+.planning-agenda .agenda-resume td { height: 30px; vertical-align: top; }
+.planning-agenda .agenda-libelle { display: block; text-align: center; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+.planning-agenda .agenda-resume .plages-jour { text-align: center; }
+.planning-agenda .agenda-heures td { padding: 0; height: auto; vertical-align: top; }
+.planning-agenda .agenda-echelle { position: relative; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+.planning-agenda .agenda-echelle span { position: absolute; right: 8px; transform: translateY(-50%); white-space: nowrap; }
+/* Les traits d'heure se posent sur la colonne, pas sur la case : le fond de la case (repos grisé,
+   absence hachurée) reste visible dessous. */
+.planning-agenda .agenda-jour { position: relative; background-image: repeating-linear-gradient(to bottom, var(--filet-planning) 0, var(--filet-planning) 1px, transparent 1px, transparent var(--agenda-heure, 44px)); }
+.planning-agenda .agenda-plage { position: absolute; left: 0; right: 0; background: var(--primary-soft); mix-blend-mode: multiply; }
+[data-theme="dark"] .planning-agenda .agenda-plage { mix-blend-mode: normal; background: color-mix(in srgb, var(--primary-soft) 85%, transparent); }
+.planning-agenda .agenda-item { position: absolute; min-height: 22px; padding: 1px 3px 1px 2px; box-sizing: border-box; z-index: 1; }
+.planning-agenda .agenda-item:hover { z-index: 2; }
+.planning-agenda .agenda-item > .evt { height: 100%; margin: 0; }
+.planning-agenda .evt .evt-ligne { -webkit-line-clamp: 2; line-clamp: 2; }
+
 /* ── Planning de service, vue Jour : frise horaire ──
    Les heures en abscisse (`--frise-heures` = nombre d’heures montrées), une piste par ligne. Chaque
    élément est posé en pourcentage de la piste ; deux éléments simultanés s’empilent sur deux niveaux. */

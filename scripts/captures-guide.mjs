@@ -436,6 +436,12 @@ const CAPTURES = [
     hauteur: 1300,
   },
   {
+    nom: "personnel-agenda",
+    compte: "gestionnaire",
+    url: "/personnel?personne=5&date=2026-12-02",
+    hauteur: 1500,
+  },
+  {
     nom: "personnel-a-couvrir",
     compte: "gestionnaire",
     url: "/personnel?onglet=a_couvrir",
