@@ -49,7 +49,10 @@ export function Entete({
   badges,
   actions,
   menu,
+  compact = false,
 }: {
+  /** Les actions sont en petite taille (`btn-sm`) : le bouton du menu s'y accorde. */
+  compact?: boolean;
   titre: React.ReactNode;
   sousTitre?: React.ReactNode;
   retour?: string;
@@ -75,7 +78,7 @@ export function Entete({
         {entrees.length ? (
           <div className="dropdown">
             <button
-              className="btn btn-outline-secondary btn-icone"
+              className={`btn btn-outline-secondary btn-icone${compact ? " btn-sm" : ""}`}
               type="button"
               data-bs-toggle="dropdown"
               aria-expanded="false"

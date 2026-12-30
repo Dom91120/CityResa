@@ -105,7 +105,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 - **Identité** : fonction, courriel, téléphone, note, date d'ajout ; le bouton **Modifier** ouvre le formulaire.
 - **Calendrier (ICS)** : **Générer le lien ICS** crée une adresse personnelle à coller dans l'agenda de la personne (Outlook, Google Agenda, téléphone) ; ses vacations et les créneaux où elle est épinglée s'y mettent à jour seuls. **Révoquer le lien** l'invalide.
-- **Vacations à venir** : les 30 prochaines, avec le site, la note et la mention « chaque semaine » pour celles d'une série ; le crayon ouvre la vacation. Le nombre de vacations passées est rappelé dessous.
+- **Vacations à venir** : les 30 prochaines, sur une ligne chacune : la date (l'horaire dessous), le site et la note, puis une icône de répétition pour celles d'une série hebdomadaire (« Chaque semaine » au survol) ; le crayon ouvre la vacation. Le nombre de vacations passées est rappelé dessous.
 - **Créneaux affectés** : les créneaux de réservation sur lesquels la personne a été placée nommément (section 11.4).
 - Le menu **⋯** : **Envoyer son planning de la semaine** (courriel immédiat avec le PDF de la semaine en cours, si la personne a une adresse), **Plus en service** / **Remettre en service**, **Supprimer**.
 
@@ -156,7 +156,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 *Figure — la fiche de Hermione Granger, gardienne contractuelle à 80 % : contrat, cycle du jeudi au dimanche, sites d'intervention, absence de congés et créneaux affectés (repliés).*
 
-**Ce que l'on voit** — Dans la section **Contrat et temps de travail** : le **Contrat** (type), la **Quotité** et la durée hebdomadaire, la **Période** du contrat, et les **Horaires** de la semaine **en image** : un jour par ligne, les heures de minuit à minuit, une barre verte par plage travaillée et le total du jour à droite, avec en dessous le rappel en clair (« Jeu. 14h00 - 23h00 · … ») et le total d'heures du cycle. Au-dessus, la fiche précise s'il s'agit du planning type du contrat ou d'horaires personnalisés. Quand ce total s'écarte des heures attendues (35 h × quotité, ou la durée saisie pour un temps non complet), une pastille orange le signale : c'est une information, pas un blocage. La section **Sites d'intervention** liste les sites où la personne peut être affectée, le principal marqué d'une étoile.
+**Ce que l'on voit** — Dans la section **Contrat et temps de travail** : le **Contrat** (type), la **Quotité** (suivie de la durée hebdomadaire quand la personne n'a pas d'horaires fixes ; sinon le total de la semaine se lit sous les horaires), la **Période** du contrat, et les **Horaires** de la semaine **en image** : un jour par ligne, les heures de minuit à minuit, une barre verte par plage travaillée (la journée, de 8 h à 18 h, se détache sur fond blanc) et le total du jour à droite, avec en dessous l'échelle des heures (0h, 4h, 8h… chaque repère sous son trait vertical) et le total d'heures du cycle. L'heure exacte d'une plage se lit en la survolant. Au-dessus, la fiche précise s'il s'agit du planning type du contrat ou d'horaires personnalisés. Quand ce total s'écarte des heures attendues (35 h × quotité, ou la durée saisie pour un temps non complet), une pastille orange le signale : c'est une information, pas un blocage. La section **Sites d'intervention** liste les sites où la personne peut être affectée, le principal marqué d'une étoile.
 
 **Comment faire**
 
@@ -213,7 +213,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 **Qui** — Agents et gestionnaires en écriture sur « Personnel de service ».
 
-**Ce que l'on voit** — Sur la fiche, la section **Absences** liste les absences récentes et à venir : période (« Sam. 28/11/2026 · journée entière », ou la plage horaire), **motif** (pastille) et note, avec le crayon pour la modifier et la croix pour la supprimer. Dans le planning de service, vue Semaine, une absence de toute la journée hachure le fond de la case, qui porte la mention « Absent » et le motif ; une absence de quelques heures apparaît en vignette aux mêmes hachures, et les plages travaillées du jour en sont réduites. Un clic sur la mention ou sur la vignette ouvre la page de l'absence. La vue Jour suit la même règle : ligne hachurée et mention pour la journée entière, vignette posée sur la frise pour quelques heures.
+**Ce que l'on voit** — Sur la fiche, la section **Absences** liste les absences récentes et à venir : période (la date, et dessous « journée entière » ou la plage horaire), note, puis le **motif** en pastille réduite à son icône (son libellé se lit au survol ; sans note, il s'écrit en clair à sa place), avec le crayon pour la modifier et la croix pour la supprimer. Dans le planning de service, vue Semaine, une absence de toute la journée hachure le fond de la case, qui porte la mention « Absent » et le motif ; une absence de quelques heures apparaît en vignette aux mêmes hachures, et les plages travaillées du jour en sont réduites. Un clic sur la mention ou sur la vignette ouvre la page de l'absence. La vue Jour suit la même règle : ligne hachurée et mention pour la journée entière, vignette posée sur la frise pour quelques heures.
 
 **Comment faire**
 

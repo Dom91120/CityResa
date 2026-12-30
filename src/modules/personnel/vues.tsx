@@ -1270,17 +1270,21 @@ const REPERES_HEURES = [0, 4, 8, 12, 16, 20, 24];
  * Une semaine d'horaires en image : un jour par ligne, les heures de minuit à minuit en abscisse,
  * une barre par plage travaillée, le total du jour à droite et celui de la semaine en bas.
  * `vivant` : l'aperçu d'un formulaire, redessiné par horaires.js à chaque saisie (le planning
- * type du contrat lui est passé dans `type`). `compacte` : sans libellé dans les barres.
+ * type du contrat lui est passé dans `type`). `compacte` : sans libellé dans les barres, et sans
+ * échelle des heures sauf `axe`, qui la pose sous le dimanche.
  */
 export function SemaineHoraires({
   horaires,
   compacte = false,
+  axe = false,
   vivant = false,
   type,
   vide = "Pas d'horaires fixes : disponible à toute heure",
 }: {
   horaires: Horaires | null;
   compacte?: boolean;
+  /** Version compacte : l'échelle des heures sous le dimanche, au droit des traits verticaux. */
+  axe?: boolean;
   vivant?: boolean;
   type?: Horaires | null;
   /** Le message affiché quand il n'y a pas d'horaires. */
@@ -1337,6 +1341,19 @@ export function SemaineHoraires({
           </div>
         );
       })}
+      {compacte && axe ? (
+        <div className="sh-ligne sh-entete sh-axe" aria-hidden="true">
+          <span />
+          <div className="sh-piste">
+            {REPERES_HEURES.map((x) => (
+              <span key={x} style={{ left: `${(x / 24) * 100}%` }}>
+                {x}h
+              </span>
+            ))}
+          </div>
+          <span />
+        </div>
+      ) : null}
       <div className="sh-ligne sh-pied" aria-hidden="true">
         <span />
         <span className="sh-vide">{horaires ? "" : vide}</span>

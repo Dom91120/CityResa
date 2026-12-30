@@ -17,12 +17,7 @@ import { dateCourte, dateHeure, plage } from "@/lib/libelles";
 import { todayParisISO } from "@/lib/paris-time";
 import { libelleAbsence, nomPersonne } from "@/lib/personnel";
 import { avecRetour } from "@/lib/url";
-import {
-  ChampsAbsence,
-  ChampsContrat,
-  resumeHoraires,
-  SemaineHoraires,
-} from "@/modules/personnel/vues";
+import { ChampsAbsence, ChampsContrat, SemaineHoraires } from "@/modules/personnel/vues";
 import { prisma } from "@/server/db";
 import { idDeRoute } from "@/server/guards";
 import { contexteModule } from "@/server/module";
@@ -38,6 +33,19 @@ import { retourFiche } from "@/server/retour";
 import { ChampsPersonne } from "../page";
 
 export const metadata = { title: "Personne de service - CityRésa" };
+
+/** « Mer. 30/12/2026 · 8h00 - 12h30 » sur deux lignes : la date, puis ce qui suit le point médian. */
+function DatePuisHeures({ libelle }: { libelle: string }) {
+  const i = libelle.indexOf(" · ");
+  if (i < 0) return <>{libelle}</>;
+  return (
+    <>
+      {libelle.slice(0, i)}
+      <br />
+      <span className="small">{libelle.slice(i + 3)}</span>
+    </>
+  );
+}
 
 export default async function PersonnePage({ params }: { params: Promise<{ id: string }> }) {
   const page = await contexteModule("personnel", "personnel");
@@ -115,9 +123,10 @@ export default async function PersonnePage({ params }: { params: Promise<{ id: s
             </Chip>
           )
         }
+        compact
         actions={
           <>
-            <a href={`/personnel?personne=${p.id}`} className="btn btn-outline-secondary">
+            <a href={`/personnel?personne=${p.id}`} className="btn btn-outline-secondary btn-sm">
               <Icone nom="calendar-days" taille={14} /> Son planning
             </a>
             {peutEditer ? (
@@ -125,11 +134,16 @@ export default async function PersonnePage({ params }: { params: Promise<{ id: s
                 cible="modal-absence"
                 libelle="Ajouter une absence"
                 icone="calendar-x"
-                classe="btn-outline-secondary"
+                classe="btn-outline-secondary btn-sm"
               />
             ) : null}
             {peutEditer ? (
-              <BoutonOuvrir cible="modal-modifier" libelle="Modifier" icone="pencil" />
+              <BoutonOuvrir
+                cible="modal-modifier"
+                libelle="Modifier"
+                icone="pencil"
+                classe="btn-primary btn-sm"
+              />
             ) : null}
           </>
         }
@@ -175,7 +189,7 @@ export default async function PersonnePage({ params }: { params: Promise<{ id: s
         }
       />
 
-      <div className="fiche-colonnes">
+      <div className="fiche-colonnes fiche-colonnes--50-50">
         <div className="d-flex flex-column gap-3">
           <div className="data-card">
             <Section titre="Identité" icone="id-card">
@@ -184,15 +198,17 @@ export default async function PersonnePage({ params }: { params: Promise<{ id: s
                 <Lu label="Courriel" valeur={p.email} tiret />
                 <Lu label="Téléphone" valeur={p.phone} tiret />
                 <Lu label="Note" valeur={p.note} pleine pre />
-                <Lu label="Ajouté le" valeur={dateHeure(p.createdAt)} />
+                <Lu label="Ajouté le" valeur={dateHeure(p.createdAt)} pleine />
               </Lus>
             </Section>
             <Section titre="Contrat et temps de travail" icone="briefcase">
               <Lus intitule="54px">
                 <Lu label="Contrat" valeur={p.contratType?.label} tiret />
+                {/* La durée hebdomadaire ne se répète pas ici quand le total de la semaine se lit
+                    sous les horaires (un écart avec la durée attendue y est signalé). */}
                 <Lu
                   label="Quotité"
-                  valeur={`${p.quotite} %${p.heuresHebdo !== null ? ` · ${String(p.heuresHebdo).replace(".", ",")} h / semaine` : ""}`}
+                  valeur={`${p.quotite} %${p.heuresHebdo !== null && !horaires ? ` · ${String(p.heuresHebdo).replace(".", ",")} h / semaine` : ""}`}
                 />
                 <Lu
                   label="Période"
@@ -202,33 +218,36 @@ export default async function PersonnePage({ params }: { params: Promise<{ id: s
                       : null
                   }
                   tiret
+                  pleine
                 />
                 <Lu
                   label="Horaires"
                   valeur={
                     horaires ? (
                       <>
-                        <div className="small text-muted mb-1">
+                        <div>
                           {modeHoraires === "contrat"
                             ? `Planning type du contrat « ${p.contratType?.label ?? ""} »`
                             : "Horaires personnalisés"}
                         </div>
-                        <SemaineHoraires horaires={horaires} compacte />
-                        <div className="small text-muted mb-1">{resumeHoraires(horaires)}</div>
-                        <span className="small text-muted">
-                          {String(heuresCycle).replace(".", ",")} h par semaine
-                          {ecart ? (
-                            <Chip
-                              teinte="amber"
-                              classes="ms-2"
-                              titre="Écart avec la quotité (information)"
-                            >
-                              {ecart > 0 ? "+" : ""}
-                              {String(ecart).replace(".", ",")} h par rapport aux{" "}
-                              {String(attendues).replace(".", ",")} h attendues
-                            </Chip>
-                          ) : null}
-                        </span>
+                        {/* La semaine, son résumé et le total partent du bord gauche, sous l'intitulé. */}
+                        <div className="lu-sous-intitule">
+                          <SemaineHoraires horaires={horaires} compacte axe />
+                          <span className="small">
+                            <strong>{String(heuresCycle).replace(".", ",")} h par semaine</strong>
+                            {ecart ? (
+                              <Chip
+                                teinte="amber"
+                                classes="ms-2"
+                                titre="Écart avec la quotité (information)"
+                              >
+                                {ecart > 0 ? "+" : ""}
+                                {String(ecart).replace(".", ",")} h par rapport aux{" "}
+                                {String(attendues).replace(".", ",")} h attendues
+                              </Chip>
+                            ) : null}
+                          </span>
+                        </div>
                       </>
                     ) : (
                       <span className="text-muted">
@@ -313,19 +332,30 @@ export default async function PersonnePage({ params }: { params: Promise<{ id: s
                 <tbody>
                   {absences.map((a) => (
                     <tr key={a.id} className={a.endAt < now ? "text-muted" : undefined}>
-                      <td className="text-nowrap">{libelleAbsence(a)}</td>
-                      <td>
-                        {a.motif ? (
-                          <Chip teinte="amber">
-                            {a.motif.icon ? <Icone nom={a.motif.icon} taille={11} /> : null}{" "}
-                            {a.motif.label}
-                          </Chip>
-                        ) : (
-                          <span className="text-faint">Sans motif</span>
-                        )}
+                      <td className="text-nowrap ps-0">
+                        <DatePuisHeures libelle={libelleAbsence(a)} />
                       </td>
-                      <td className="text-muted small">{a.note}</td>
-                      <td className="actions text-nowrap">
+                      {/* Une ligne : la note (à défaut le motif en clair), puis le motif réduit à son icône,
+                          son libellé au survol ; un motif sans icône garde son libellé. */}
+                      <td className="cellule-motif">
+                        <div className="d-flex align-items-center gap-2">
+                          <span
+                            className={`text-truncate${a.note || a.motif ? "" : " text-faint"}`}
+                            title={a.note || a.motif?.label || undefined}
+                          >
+                            {a.note || a.motif?.label || "Sans motif"}
+                          </span>
+                          {a.motif?.icon ? (
+                            <Chip teinte="amber" classes="chip-icone" titre={a.motif.label}>
+                              <Icone nom={a.motif.icon} taille={11} />
+                              <span className="visually-hidden">{a.motif.label}</span>
+                            </Chip>
+                          ) : a.motif && a.note ? (
+                            <Chip teinte="amber">{a.motif.label}</Chip>
+                          ) : null}
+                        </div>
+                      </td>
+                      <td className="actions actions-serrees text-nowrap">
                         {peutEditer ? (
                           <a
                             href={`${fiche}/absence?absence=${a.id}`}
@@ -374,18 +404,32 @@ export default async function PersonnePage({ params }: { params: Promise<{ id: s
                 <tbody>
                   {aVenir.map((v) => (
                     <tr key={v.id}>
-                      <td className="text-nowrap">{plage(v.startAt, v.endAt)}</td>
-                      <td>{v.site.name}</td>
-                      <td className="text-muted small">
-                        {v.note}
-                        {v.serieId ? (
-                          <span title="Vacation d'une série hebdomadaire">
-                            {v.note ? " · " : ""}
-                            <Icone nom="repeat" taille={12} /> chaque semaine
-                          </span>
-                        ) : null}
+                      <td className="text-nowrap ps-0">
+                        <DatePuisHeures libelle={plage(v.startAt, v.endAt)} />
                       </td>
-                      <td className="actions text-nowrap">
+                      {/* Même ligne que les absences : le site (et la note), puis la série en icône. */}
+                      <td className="cellule-motif">
+                        <div className="d-flex align-items-center gap-2">
+                          <span
+                            className="text-truncate"
+                            title={v.note ? `${v.site.name} · ${v.note}` : v.site.name}
+                          >
+                            {v.site.name}
+                            {v.note ? ` · ${v.note}` : ""}
+                          </span>
+                          {v.serieId ? (
+                            <Chip
+                              teinte="slate"
+                              classes="chip-icone"
+                              titre="Chaque semaine (série hebdomadaire)"
+                            >
+                              <Icone nom="repeat" taille={11} />
+                              <span className="visually-hidden">Chaque semaine</span>
+                            </Chip>
+                          ) : null}
+                        </div>
+                      </td>
+                      <td className="actions actions-serrees text-nowrap">
                         {peutEditer ? (
                           <a
                             href={`/personnel/vacations/${v.id}`}
@@ -419,8 +463,10 @@ export default async function PersonnePage({ params }: { params: Promise<{ id: s
                 <tbody>
                   {epingles.map((c) => (
                     <tr key={c.id}>
-                      <td className="text-nowrap">{plage(c.startAt, c.endAt)}</td>
-                      <td>
+                      <td className="text-nowrap ps-0">
+                        <DatePuisHeures libelle={plage(c.startAt, c.endAt)} />
+                      </td>
+                      <td className="cellule-motif">
                         <a
                           href={avecRetour(
                             `/reservations/${c.reservation.id}`,

@@ -358,6 +358,9 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 .lu { display: grid; grid-template-columns: var(--lu-intitule, 96px) 1fr; gap: 8px; align-items: baseline; font-size: 0.84rem; line-height: 1.15; }
 .lu--pleine { grid-column: 1 / -1; }
 .lu-label { color: var(--muted); font-size: 0.78rem; }
+/* Un bloc de la valeur qui repart du bord gauche, sous l'intitulé (largeur de l'intitulé + gouttière). */
+.lu-sous-intitule { margin-left: calc(-1 * (var(--lu-intitule, 96px) + 8px)); margin-top: 12px; }
+.lu-sous-intitule > .semaine-horaires { margin-bottom: 12px; }
 .lu-valeur { color: var(--strong); font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
 .lu-valeur.pre { white-space: pre-wrap; font-weight: 400; color: var(--body); line-height: 1.4; }
 @media (max-width: 767px) { .lu-grille, .lu-grille--3 { grid-template-columns: 1fr; } }
@@ -366,6 +369,11 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 /* ============================ PASTILLES ============================ */
 .chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.05em; white-space: nowrap; }
 .chip .lucide { width: 12px; height: 12px; }
+/* Pastille réduite à son icône (son libellé se lit au survol) ; elle ne se comprime pas. */
+.chip.chip-icone { padding: 4px 6px; gap: 0; flex: none; }
+/* Cellule qui prend la place restante et coupe son texte plutôt que d'élargir le tableau. */
+.table td.cellule-motif { width: 100%; max-width: 0; padding-left: 0; padding-right: 6px; }
+.table td.cellule-motif .text-truncate { min-width: 0; }
 .chip-rose { background: var(--rose-dim); color: var(--rose-text); }
 .chip-primary { background: var(--primary-soft); color: var(--primary-text); }
 .chip-amber { background: var(--amber-dim); color: var(--amber-text); }
@@ -557,6 +565,8 @@ textarea.form-control { min-height: 90px; }
 .table thead th { line-height: 1; }
 .table tbody tr:last-child td { border-bottom: 0; }
 .table td.actions { text-align: right; white-space: nowrap; }
+/* Cellule d'actions au plus juste : la largeur de ses boutons, sans marge à gauche (listes étroites d'une fiche). */
+.table td.actions.actions-serrees { width: 1%; padding-left: 0; padding-right: 4px; }
 /* Colonne souple : elle prend la place que laissent les autres et coupe son texte par « … », pour
    que le tableau tienne dans la largeur sans défilement horizontal. */
 .table .col-souple { max-width: 0; width: 26%; min-width: 130px; }
@@ -1458,6 +1468,20 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
 .semaine-horaires--compacte .sh-piste { height: 14px; border-radius: 5px; background-color: var(--zebra); background-image: linear-gradient(to right, color-mix(in srgb, var(--line) 80%, transparent) 1px, transparent 1px); background-size: calc(100% / 6) 100%; box-shadow: inset 0 0 0 1px var(--line); }
 .semaine-horaires--compacte .sh-plage { top: 2px; bottom: 2px; border-radius: 3px; background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, #34d399)); box-shadow: 0 1px 2px rgba(var(--primary-rgb), 0.3); }
 .semaine-horaires--compacte .sh-total { font-size: 0.68rem; font-weight: 600; color: var(--body); }
+/* La journée, de 8 h à 18 h, se détache en blanc sur le fond grisé de la nuit et du soir. */
+.semaine-horaires--compacte .sh-ligne[data-jour] .sh-piste { background-image: linear-gradient(to right, color-mix(in srgb, var(--line) 80%, transparent) 1px, transparent 1px), linear-gradient(to right, transparent calc(100% * 8 / 24), var(--surface) calc(100% * 8 / 24), var(--surface) calc(100% * 18 / 24), transparent calc(100% * 18 / 24)); background-size: calc(100% / 6) 100%, 100% 100%; }
+/* Barres et lignes à coins carrés : leurs bords tombent net sur l'échelle des heures. */
+.semaine-horaires--compacte .sh-plage, .semaine-horaires--compacte .sh-ligne[data-jour] .sh-piste { border-radius: 0; }
+/* L'aperçu d'un formulaire et la vue large suivent : coins carrés, journée de 8 h à 18 h en blanc. */
+.semaine-horaires:not(.semaine-horaires--compacte) .sh-ligne[data-jour] .sh-plage, .semaine-horaires:not(.semaine-horaires--compacte) .sh-ligne[data-jour] .sh-piste, .semaine-horaires.est-modifiable .sh-ligne[data-jour] .sh-plage::before, .semaine-horaires.est-modifiable .sh-ligne[data-jour] .sh-plage::after { border-radius: 0; }
+.semaine-horaires:not(.semaine-horaires--compacte) .sh-ligne[data-jour] .sh-piste { background-image: linear-gradient(to right, color-mix(in srgb, var(--line) 80%, transparent) 1px, transparent 1px), linear-gradient(to right, transparent calc(100% * 8 / 24), var(--surface) calc(100% * 8 / 24), var(--surface) calc(100% * 18 / 24), transparent calc(100% * 18 / 24)); background-size: calc(100% / 6) 100%, 100% 100%; }
+/* La colonne de droite se centre : durées et « Repos » sur un même axe. */
+.semaine-horaires--compacte .sh-ligne[data-jour] .sh-total { text-align: center; }
+.semaine-horaires--compacte .sh-ligne[data-jour] .sh-piste:empty + .sh-total:not(:empty) { justify-self: center; }
+/* L'échelle des heures sous le dimanche (fiche d'une personne) : chaque repère sous son trait. */
+.semaine-horaires--compacte .sh-entete.sh-axe { display: grid; margin-top: 1px; }
+.semaine-horaires--compacte .sh-axe .sh-piste { box-shadow: none; background: none; height: 12px; }
+.semaine-horaires--compacte .sh-axe .sh-piste span { font-size: 0.62rem; white-space: nowrap; }
 .semaine-horaires--compacte .sh-ligne[data-jour] .sh-piste:empty + .sh-total:not(:empty) { justify-self: end; padding: 0 6px; border-radius: var(--radius-pill); background: var(--inset); color: var(--muted); font-size: 0.62rem; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .semaine-horaires .sh-plage { transition: none; } .semaine-horaires.est-modifiable .sh-plage:hover { transform: none; } }
 .horaires-travail { display: grid; grid-template-columns: 70px 54px 1fr 1fr 1fr 1fr; gap: 6px 8px; align-items: center; max-width: 620px; }
@@ -1561,9 +1585,11 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
    Les jours en colonnes, les heures en ordonnée (--agenda-heure : la hauteur d'une heure). La
    première ligne garde le résumé du jour (horaires, absence), la seconde déroule les heures. */
 .planning-agenda th.col-espace { text-align: left; font-weight: 400; vertical-align: middle; padding: 6px; font-size: inherit; line-height: inherit; }
-.planning-agenda .agenda-resume td { height: 30px; vertical-align: top; }
+.planning-agenda .agenda-resume td { height: 30px; vertical-align: middle; }
 .planning-agenda .agenda-libelle { display: block; text-align: center; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
-.planning-agenda .agenda-resume .plages-jour { text-align: center; }
+/* La mention du jour et le bouton d'absence se centrent dans la hauteur de la ligne. */
+.planning-agenda .agenda-resume td > .plages-jour { text-align: center; top: 50%; transform: translateY(-50%); }
+.planning-agenda .agenda-resume .cell-action { top: 50%; transform: translateY(-50%); }
 .planning-agenda .agenda-heures td { padding: 0; height: auto; vertical-align: top; }
 .planning-agenda .agenda-echelle { position: relative; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
 .planning-agenda .agenda-echelle span { position: absolute; right: 8px; transform: translateY(-50%); white-space: nowrap; }
