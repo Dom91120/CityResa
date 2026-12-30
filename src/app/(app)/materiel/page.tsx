@@ -121,7 +121,8 @@ export default async function MaterielPage({ searchParams }: { searchParams: Pro
           <table className="table table-hover align-middle mb-0 table-compacte table-materiel">
             <thead>
               <tr>
-                <th style={{ width: 56 }} />
+                {/* 10 px de marge, 44 px de photo : le nom suit à 10 px. */}
+                <th style={{ width: 54 }} />
                 <Th col="nom" label="Matériel" pathname={page.pathname} search={page.search} />
                 <Th
                   col="categorie"

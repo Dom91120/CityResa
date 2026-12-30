@@ -104,7 +104,13 @@ export default async function SitesPage({ searchParams }: { searchParams: Promis
             <thead>
               <tr>
                 <th />
-                <Th col="nom" label="Site" pathname={page.pathname} search={page.search} />
+                <Th
+                  col="nom"
+                  label="Site"
+                  pathname={page.pathname}
+                  search={page.search}
+                  classes="apres-photo"
+                />
                 <Th col="ville" label="Adresse" pathname={page.pathname} search={page.search} />
                 <Th
                   col="espaces"
@@ -121,13 +127,14 @@ export default async function SitesPage({ searchParams }: { searchParams: Promis
               {rows.length ? (
                 rows.map((s) => (
                   <tr key={s.id}>
-                    <td style={{ width: 56 }}>
+                    <td className="pe-0" style={{ width: 56 }}>
                       <Vignette
                         photo={vignettes.has(s.id) ? { id: vignettes.get(s.id) as number } : null}
                         alt={s.name}
                       />
                     </td>
-                    <td>
+                    {/* Le nom suit la photo à 10 px, comme dans les autres listes. */}
+                    <td className="apres-photo">
                       <span className="cell2">
                         <a
                           href={`/sites/${s.id}`}

@@ -203,6 +203,10 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 .sidebar-link .nb { margin-left: auto; min-width: 20px; height: 20px; padding: 1px 6px 0; border-radius: var(--radius-pill); background: var(--primary); color: #fff; font-size: 0.7rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
 /* L'icône d'alerte de « Tableau de bord » : présente dès qu'une alerte rouge attend, sans chiffre. */
 .sidebar-link .alerte-menu { margin-left: auto; display: inline-flex; align-items: center; }
+/* La case de fin de ligne du menu (alerte, compteur) : même largeur partout, contenu centré. */
+.sidebar-link .fin-menu { margin-left: auto; width: 24px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+.sidebar-link .fin-menu + .fin-menu { margin-left: 4px; }
+.sidebar-link .fin-menu > .nb, .sidebar-link .fin-menu > .alerte-menu { margin-left: 0; flex-shrink: 0; }
 .sidebar-link .alerte-menu .lucide,
 .sidebar-link.active .alerte-menu .lucide { width: 16px; height: 16px; color: var(--bs-danger, #dc2626); }
 .sidebar-link .nb.nb-muted { background: var(--slate-dim); color: var(--slate-text); }
@@ -580,6 +584,8 @@ textarea.form-control { min-height: 90px; }
    description prennent le reste et sont coupés par « … », le tarif tient sur une ligne. */
 .table-materiel { table-layout: fixed; width: 100%; min-width: 880px; }
 .table-materiel td { overflow: hidden; text-overflow: ellipsis; }
+/* La case de la photo n'a pas de texte à couper : sans cela, un point de « … » s'y dessine. */
+.table-materiel td:first-child { text-overflow: clip; }
 .table-materiel th:nth-child(3) { width: 160px; }
 .table-materiel th:nth-child(4) { width: 74px; }
 .table-materiel th:nth-child(5) { width: 118px; }
@@ -635,7 +641,7 @@ textarea.form-control { min-height: 90px; }
 .table-serree.table-courte th:not(:last-child), .table-serree.table-courte td:not(:last-child) { width: 1%; padding-right: 20px; }
 /* Espaces d'un site : cinq colonnes courtes dans une demi-page, sans défilement horizontal. */
 .table-serree.table-espaces-site { min-width: 0; }
-.table-espaces-site th:nth-child(1) { width: 56px; }
+.table-espaces-site th:nth-child(1) { width: 72px; }
 .table-espaces-site th:nth-child(3) { width: 116px; }
 .table-espaces-site td:nth-child(3) { text-overflow: ellipsis; }
 /* Nature et places : un cran plus petites que le nom de l'espace. */
@@ -652,7 +658,9 @@ textarea.form-control { min-height: 90px; }
 .cell2 > span, .cell2 > strong, .cell2 > a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cell2 small { color: var(--muted); font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cell2 strong { color: var(--strong); font-weight: 600; }
-.vignette { width: 44px; height: 34px; border-radius: 8px; object-fit: cover; background: var(--inset); flex-shrink: 0; }
+.vignette { width: 44px; height: 34px; border-radius: 0; object-fit: cover; background: var(--inset); flex-shrink: 0; }
+/* La colonne du nom, juste après celle de la photo : 10 px entre les deux. */
+.table > :not(caption) > * > .apres-photo { padding-left: 10px; }
 .vignette-lg { width: 180px; height: 120px; border-radius: 12px; }
 .vignette-vide { display: inline-flex; align-items: center; justify-content: center; color: var(--faint); }
 .ligne-vide { text-align: center; padding: 40px 16px; color: var(--muted); }

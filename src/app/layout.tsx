@@ -17,14 +17,20 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export const dynamic = "force-dynamic";
 
 /** Une version qui change avec le fichier, pour forcer le rechargement de la feuille. */
-const CSS_VERSION = (() => {
+function versionCss(): string {
   try {
     const octets = readFileSync(path.join(process.cwd(), "public", "css", "cityresa.css"));
     return createHash("sha256").update(octets).digest("hex").slice(0, 10);
   } catch {
     return "1";
   }
-})();
+}
+const CSS_FIGEE = versionCss();
+/**
+ * En développement la feuille change sans que le serveur redémarre : la version se recalcule à
+ * chaque page, sinon le navigateur garde une feuille périmée sous la même adresse.
+ */
+const cssVersion = () => (process.env.NODE_ENV === "production" ? CSS_FIGEE : versionCss());
 
 // Anti-FOUC : applique le thème avant le premier rendu.
 const BOOT =
@@ -50,7 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
         <link href="/vendor/bootstrap.min.css" rel="stylesheet" />
         <link href="/vendor/fonts/poppins.css" rel="stylesheet" />
-        <link href={`/css/cityresa.css?v=${CSS_VERSION}`} rel="stylesheet" />
+        <link href={`/css/cityresa.css?v=${cssVersion()}`} rel="stylesheet" />
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: CSS calculée côté serveur depuis une couleur validée (#rrggbb). */}
         {surcharge ? <style dangerouslySetInnerHTML={{ __html: surcharge }} /> : null}
         <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />

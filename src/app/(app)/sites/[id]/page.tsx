@@ -144,23 +144,26 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
                       const photo = vignettes.get(e.id);
                       return (
                         <tr key={e.id}>
-                          <td style={{ width: 56 }}>
-                            {photo ? (
-                              <img
-                                src={`/documents/${photo}/thumb`}
-                                alt=""
-                                className="vignette"
-                                loading="lazy"
-                              />
-                            ) : (
-                              <span className="vignette vignette-vide">
-                                <Icone nom="door-open" taille={18} />
-                              </span>
-                            )}
+                          <td className="pe-0">
+                            {/* Comme dans la liste des espaces : couleur, photo, puis le nom. */}
+                            <span className="d-flex align-items-center gap-2">
+                              <PastilleEspace couleur={e.color} />
+                              {photo ? (
+                                <img
+                                  src={`/documents/${photo}/thumb`}
+                                  alt=""
+                                  className="vignette"
+                                  loading="lazy"
+                                />
+                              ) : (
+                                <span className="vignette vignette-vide">
+                                  <Icone nom="door-open" taille={18} />
+                                </span>
+                              )}
+                            </span>
                           </td>
                           <td>
                             <span className="d-flex align-items-center gap-2 min-w-0">
-                              <PastilleEspace couleur={e.color} />
                               <span className="cell2">
                                 <a
                                   href={`/espaces/${e.id}`}

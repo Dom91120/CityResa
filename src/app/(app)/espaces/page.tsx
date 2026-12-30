@@ -216,12 +216,15 @@ export default async function EspacesPage({ searchParams }: { searchParams: Prom
                   const photo = vignettes.get(e.id);
                   return (
                     <tr key={e.id}>
-                      <td>
-                        <Vignette photo={photo ? { id: photo } : null} alt={e.name} />
+                      <td className="pe-0">
+                        {/* La couleur de l'espace, puis sa photo ; le nom suit de près. */}
+                        <span className="d-flex align-items-center gap-2">
+                          <PastilleEspace couleur={e.color} />
+                          <Vignette photo={photo ? { id: photo } : null} alt={e.name} />
+                        </span>
                       </td>
                       <td>
                         <span className="d-flex align-items-center gap-2 min-w-0">
-                          <PastilleEspace couleur={e.color} />
                           <span className="cell2">
                             <a
                               href={`/espaces/${e.id}`}

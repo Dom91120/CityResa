@@ -238,17 +238,23 @@ export function Shell({
                 >
                   <Icone nom={e.icon} />
                   <span>{e.label}</span>
+                  {/* Alerte et compteur logent dans une case de largeur fixe : centrés sur un
+                      même axe d'une ligne à l'autre, quel que soit le nombre de chiffres. */}
                   {urgentes ? (
-                    <span className="alerte-menu" title={texteUrgentes}>
-                      <Icone nom="triangle-alert" taille={16} />
-                      <span className="visually-hidden">{texteUrgentes}</span>
+                    <span className="fin-menu">
+                      <span className="alerte-menu" title={texteUrgentes}>
+                        <Icone nom="triangle-alert" taille={16} />
+                        <span className="visually-hidden">{texteUrgentes}</span>
+                      </span>
                     </span>
                   ) : null}
                   {n ? (
-                    <span
-                      className={`nb${e.count === "messages" || e.count === "a_traiter" ? "" : " nb-muted"}`}
-                    >
-                      {n}
+                    <span className="fin-menu">
+                      <span
+                        className={`nb${e.count === "messages" || e.count === "a_traiter" ? "" : " nb-muted"}`}
+                      >
+                        {n}
+                      </span>
                     </span>
                   ) : null}
                 </a>
