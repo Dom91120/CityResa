@@ -1,3 +1,4 @@
+import { FilRetour } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
 import { heuresDuCycle } from "@/lib/affectation";
@@ -20,6 +21,7 @@ export default async function PlanningsTypesPage() {
     <>
       <div className="page-header">
         <div>
+          <FilRetour retour="/personnel" />
           <h1 className="page-title">
             Plannings types <span className="page-count">{definis}</span>
           </h1>
@@ -29,10 +31,7 @@ export default async function PlanningsTypesPage() {
           </p>
         </div>
         <div className="page-actions">
-          <a href="/personnel" className="btn btn-ghost btn-sm">
-            <Icone nom="calendar-days" taille={14} /> Planning de service
-          </a>
-          <a href="/personnel/personnes" className="btn btn-outline-secondary btn-sm">
+          <a href="/personnel/personnes" className="btn btn-ghost btn-sm">
             <Icone nom="personnel-service" taille={14} /> Personnels
           </a>
         </div>

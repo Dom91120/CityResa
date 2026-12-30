@@ -1,4 +1,4 @@
-import { BoutonOuvrir, ModalAction } from "@/components/fiche";
+import { BoutonOuvrir, FilRetour, ModalAction } from "@/components/fiche";
 import { Champ, Grille, Zone } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
 import { Barre, Filtre, Th, trier, Vide } from "@/components/liste";
@@ -42,6 +42,7 @@ export default async function PersonnesPage({ searchParams }: { searchParams: Pr
     <>
       <div className="page-header">
         <div>
+          <FilRetour retour="/personnel" />
           <h1 className="page-title">
             Personnels <span className="page-count">{items.length}</span>
           </h1>
@@ -51,8 +52,8 @@ export default async function PersonnesPage({ searchParams }: { searchParams: Pr
           </p>
         </div>
         <div className="page-actions">
-          <a href="/personnel" className="btn btn-ghost btn-sm">
-            <Icone nom="calendar-days" taille={14} /> Planning de service
+          <a href="/personnel/plannings-types" className="btn btn-ghost btn-sm">
+            <Icone nom="clock" taille={14} /> Plannings types
           </a>
           {peutEditer ? (
             <BoutonOuvrir
