@@ -573,11 +573,16 @@ textarea.form-control { min-height: 90px; }
 .table tbody tr:last-child td { border-bottom: 0; }
 .table td.actions { text-align: right; white-space: nowrap; }
 /* Cellule d'actions au plus juste : la largeur de ses boutons, sans marge à gauche (listes étroites d'une fiche). */
+/* Colonne au plus juste : la largeur de son contenu, sur une ligne ; la place rendue va aux colonnes de texte. */
+.table .col-juste { width: 1%; white-space: nowrap; }
 .table td.actions.actions-serrees { width: 1%; padding-left: 0; padding-right: 4px; }
 /* Colonne souple : elle prend la place que laissent les autres et coupe son texte par « … », pour
    que le tableau tienne dans la largeur sans défilement horizontal. */
 .table .col-souple { max-width: 0; width: 26%; min-width: 130px; }
 .table .col-souple--large { width: 34%; min-width: 170px; }
+/* Deux colonnes souples qui se partagent toute la place restante (liste des sites : le nom, plus long, puis l'adresse). */
+.table .col-souple--nom { width: 58%; }
+.table .col-souple--suite { width: 42%; }
 /* Tableau resserré (tableau de bord) : lignes moins hautes. */
 .table-serree > :not(caption) > * > * { padding: 8px 12px; }
 /* Tableau compact (liste des réservations) : marges réduites et espacement serré. */

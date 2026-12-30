@@ -109,19 +109,31 @@ export default async function SitesPage({ searchParams }: { searchParams: Promis
                   label="Site"
                   pathname={page.pathname}
                   search={page.search}
-                  classes="apres-photo"
+                  classes="apres-photo col-souple col-souple--nom"
                 />
-                <Th col="ville" label="Adresse" pathname={page.pathname} search={page.search} />
-                <th>Téléphone</th>
+                <Th
+                  col="ville"
+                  label="Adresse"
+                  pathname={page.pathname}
+                  search={page.search}
+                  classes="col-souple col-souple--suite"
+                />
+                <th className="col-juste">Téléphone</th>
                 <Th
                   col="espaces"
                   label="Espaces"
                   pathname={page.pathname}
                   search={page.search}
-                  classes="text-end"
+                  classes="text-center col-juste"
                 />
-                <Th col="actif" label="État" pathname={page.pathname} search={page.search} />
-                <th />
+                <Th
+                  col="actif"
+                  label="État"
+                  pathname={page.pathname}
+                  search={page.search}
+                  classes="col-juste"
+                />
+                <th className="col-juste" />
               </tr>
             </thead>
             <tbody>
@@ -135,41 +147,42 @@ export default async function SitesPage({ searchParams }: { searchParams: Promis
                       />
                     </td>
                     {/* Le nom suit la photo à 10 px, comme dans les autres listes. */}
-                    <td className="apres-photo">
+                    <td className="apres-photo col-souple col-souple--nom">
                       <span className="cell2">
                         <a
                           href={`/sites/${s.id}`}
                           className="fw-medium"
                           style={{ color: "var(--strong)" }}
+                          title={s.name}
                         >
                           {s.name}
                         </a>
                       </span>
                     </td>
-                    <td>
+                    <td className="col-souple col-souple--suite">
                       <span className="cell2">
                         <span>{s.address ?? <span className="text-faint">—</span>}</span>
                         <small>{[s.postalCode, s.city].filter(Boolean).join(" ")}</small>
                       </span>
                     </td>
-                    <td className="text-nowrap">
+                    <td className="col-juste">
                       {s.phone ? (
                         <a href={`tel:${s.phone}`}>{s.phone}</a>
                       ) : (
                         <span className="text-faint">—</span>
                       )}
                     </td>
-                    <td className="text-end tabular">
+                    <td className="text-center tabular col-juste">
                       <a href={`/espaces?site=${s.id}`}>{s.nbEspaces}</a>
                     </td>
-                    <td>
+                    <td className="col-juste">
                       {s.isActive ? (
                         <Chip teinte="emerald">Actif</Chip>
                       ) : (
                         <Chip teinte="slate">Inactif</Chip>
                       )}
                     </td>
-                    <td className="actions">
+                    <td className="actions actions-serrees">
                       <div className="row-actions">
                         <a
                           href={`/sites/${s.id}`}
