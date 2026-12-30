@@ -104,7 +104,11 @@ export default async function ModifierUsagerPage({ params }: { params: Promise<{
                 aide="Une convention est signée avec la Ville : obligatoire au-delà du seuil d'aides (voir Valorisation). Une association conventionnée est en outre prioritaire dans les campagnes annuelles de créneaux, après les services de la Ville et les autres collectivités."
               />
             </div>
-            <div style={{ gridColumn: "1 / -1" }}>
+            {/* Retenu pour une association seulement : masqué pour tout autre type. */}
+            <div
+              style={{ gridColumn: "1 / -1" }}
+              data-masque-si="#f-type=entreprise|particulier|service_interne|collectivite|autre"
+            >
               <Interrupteur
                 label="Association sportive"
                 name="sportive"
