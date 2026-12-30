@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { EnteteForm, PiedForm } from "@/components/formulaire";
+import { ScriptDiffere } from "@/components/scripts";
 import { referentielsEspaces } from "@/modules/espaces/server";
 import { FormulaireEspace } from "@/modules/espaces/vues";
 import { sitesPourSelect } from "@/modules/sites/server";
@@ -44,6 +45,8 @@ export default async function ModifierEspacePage({ params }: { params: Promise<{
         profils={refs.profils}
         saisons={saisons}
       />
+      {/* Les horaires d'ouverture se dessinent dans l'aperçu de la semaine. */}
+      <ScriptDiffere src="/js/horaires.js" nonce={page.nonce} />
       <PiedForm
         retour={`/espaces/${id}`}
         supprimer={page.user.canDelete("espaces") ? `/espaces/${id}/supprimer` : null}

@@ -82,13 +82,14 @@
         return h;
     }
 
-    function plagesDuJour(form, j) {
+    // `el` rend un champ du formulaire par son nom (le préfixe de la grille est déjà appliqué).
+    function plagesDuJour(el, j) {
         var plages = [];
-        var repos = form.elements['repos_' + j];
+        var repos = el('repos_' + j);
         if (!repos || !repos.checked) {
             [1, 2].forEach(function (k) {
-                var de = form.elements['h' + k + '_de_' + j];
-                var a = form.elements['h' + k + '_a_' + j];
+                var de = el('h' + k + '_de_' + j);
+                var a = el('h' + k + '_a_' + j);
                 var p = de && a ? plage(de.value, a.value) : null;
                 if (p) plages.push(p);
             });
@@ -96,23 +97,23 @@
         return plages.sort(function (x, y) { return x[0] - y[0]; });
     }
 
-    function depuisGrille(form) {
+    function depuisGrille(el) {
         var h = {};
-        for (var j = 1; j <= 7; j++) h[j] = plagesDuJour(form, j);
+        for (var j = 1; j <= 7; j++) h[j] = plagesDuJour(el, j);
         return h;
     }
 
     // Reporte les plages d'un jour dans les champs de la grille (et sa case « Repos »).
-    function ecrire(form, j, plages) {
+    function ecrire(el, j, plages) {
         var tri = plages
             .filter(function (p) { return p && p[1] > p[0]; })
             .sort(function (x, y) { return x[0] - y[0]; })
             .slice(0, MAX_PLAGES);
-        var repos = form.elements['repos_' + j];
+        var repos = el('repos_' + j);
         if (repos) repos.checked = tri.length === 0;
         [1, 2].forEach(function (k) {
-            var de = form.elements['h' + k + '_de_' + j];
-            var a = form.elements['h' + k + '_a_' + j];
+            var de = el('h' + k + '_de_' + j);
+            var a = el('h' + k + '_a_' + j);
             if (!de || !a) return;
             var p = tri[k - 1];
             de.value = p ? champ(p[0]) : '';
@@ -130,8 +131,14 @@
             } catch (e) {
                 type = null;
             }
-            var grille = form.querySelector('[data-grille-perso]');
-            var aide = form.querySelector('[data-aide-dessin]');
+            // Plusieurs grilles dans un formulaire (horaires d'un espace et de ses saisons) : chacune
+            // a son bloc et le préfixe de ses champs.
+            var bloc = vue.closest('[data-horaires-bloc]') || form;
+            var prefixe = vue.dataset.prefixe || '';
+            var el = function (nom) { return form.elements[prefixe + nom]; };
+            var motRepos = vue.dataset.repos || 'Repos';
+            var grille = bloc.querySelector('[data-grille-perso]');
+            var aide = bloc.querySelector('[data-aide-dessin]');
             var pied = vue.querySelector('.sh-pied');
             var geste = null;
             // Le dessin suffit le plus souvent : la grille de saisie se replie, un clic la rouvre.
@@ -149,7 +156,7 @@
             function dessiner() {
                 var m = mode();
                 var modifiable = m === 'perso';
-                var h = m === 'libre' ? null : m === 'contrat' ? (type ? depuisCycle(type) : null) : depuisGrille(form);
+                var h = m === 'libre' ? null : m === 'contrat' ? (type ? depuisCycle(type) : null) : depuisGrille(el);
                 var semaine = 0;
                 vue.querySelectorAll('.sh-ligne[data-jour]').forEach(function (ligne) {
                     var piste = ligne.querySelector('.sh-piste');
@@ -174,7 +181,7 @@
                         jour += (p[1] - p[0]) / 60;
                     });
                     semaine += jour;
-                    total.textContent = h ? (jour ? nombre(jour) + ' h' : 'Repos') : '';
+                    total.textContent = h ? (jour ? nombre(jour) + ' h' : motRepos) : '';
                 });
                 if (pied) {
                     pied.querySelector('.sh-vide').textContent = h
@@ -213,7 +220,7 @@
                 var piste = e.target.closest('.sh-ligne[data-jour] .sh-piste');
                 if (!piste || !vue.contains(piste)) return;
                 var j = Number(piste.closest('.sh-ligne').dataset.jour);
-                var plages = plagesDuJour(form, j);
+                var plages = plagesDuJour(el, j);
                 var barre = e.target.closest('.sh-plage');
                 var m = minuteSous(piste, e.clientX);
                 if (barre) {
@@ -223,7 +230,7 @@
                     var maintenant = Date.now();
                     if (dernier && !dernier.bouge && dernier.j === j && maintenant - dernier.t < 450 && Math.abs(e.clientX - dernier.x) < 6) {
                         dernier = null;
-                        ecrire(form, j, plages.filter(function (_, k) { return k !== i; }));
+                        ecrire(el, j, plages.filter(function (_, k) { return k !== i; }));
                         dessiner();
                         e.preventDefault();
                         return;
@@ -262,7 +269,7 @@
                     var d = borner(o[0] + (m - geste.depart), min, max - (o[1] - o[0]));
                     p = [d, d + (o[1] - o[0])];
                 }
-                ecrire(form, geste.j, geste.autres.concat([p]));
+                ecrire(el, geste.j, geste.autres.concat([p]));
                 dessiner();
             });
 
@@ -292,9 +299,9 @@
             function copier(source, cibles) {
                 cibles = cibles.filter(function (c) { return c !== source; });
                 if (!cibles.length || mode() !== 'perso') return;
-                var plages = plagesDuJour(form, source);
+                var plages = plagesDuJour(el, source);
                 cibles.forEach(function (c) {
-                    ecrire(form, c, plages.map(function (p) { return p.slice(); }));
+                    ecrire(el, c, plages.map(function (p) { return p.slice(); }));
                 });
                 dessiner();
                 cibles.forEach(function (c) {
@@ -441,6 +448,16 @@
             // être ajusté : l'aperçu se redessine quand la fenêtre s'ouvre.
             var fenetre = vue.closest('.modal');
             if (fenetre) fenetre.addEventListener('shown.bs.modal', dessiner);
+            // De même pour un bloc replié puis montré (horaires d'une saison) : l'aperçu se
+            // redessine quand sa largeur change.
+            if (window.ResizeObserver) {
+                var largeur = vue.clientWidth;
+                new ResizeObserver(function () {
+                    if (vue.clientWidth === largeur) return;
+                    largeur = vue.clientWidth;
+                    if (!geste) dessiner();
+                }).observe(vue);
+            }
         });
     });
 })();

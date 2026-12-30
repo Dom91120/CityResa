@@ -373,17 +373,41 @@ function Bandes({
   });
 }
 
+/** L'adresse du planning affiché (`retour`), réduit à ce seul espace. */
+function urlEspaceSeul(retour: string, espaceId: number): string {
+  const [chemin, requete = ""] = retour.split("?");
+  const p = new URLSearchParams(requete);
+  p.delete("espace");
+  p.set("espace", String(espaceId));
+  return `${chemin}?${p.toString()}`;
+}
+
 /**
  * La cellule d'un espace dans une grille : nom et site ; nom complet et capacité en infobulle.
  * Pas de photo : à cette taille elle ne distingue rien, et sa place sert à lire le nom.
+ * Le nom ouvre la fiche de l'espace ; avec `seul` (une ligne parmi d'autres), il réduit le
+ * planning à cet espace, dont l'en-tête mène ensuite à la fiche.
  */
-export function EspaceCell({ e, retour }: { e: EspacePlanning; retour?: string }) {
+export function EspaceCell({
+  e,
+  retour,
+  seul = false,
+}: {
+  e: EspacePlanning;
+  retour?: string;
+  seul?: boolean;
+}) {
   const cap = e.capacitySeated ?? e.capacityStanding;
   const infobulle = `${e.name} · ${e.site.name}${cap ? ` · ${cap} pers.` : ""}`;
+  const filtrer = seul && retour;
   return (
     <div className="espace-cell" title={infobulle}>
       <span className="cell2">
-        <a href={avecRetour(`/espaces/${e.id}`, retour)} className="nom" title={infobulle}>
+        <a
+          href={filtrer ? urlEspaceSeul(retour, e.id) : avecRetour(`/espaces/${e.id}`, retour)}
+          className="nom"
+          title={filtrer ? `${infobulle} — n'afficher que cet espace` : infobulle}
+        >
           {nomCourt(e)}
         </a>
         <small title={infobulle}>{e.site.name}</small>
@@ -591,8 +615,18 @@ function AgendaEspace({
                       </a>
                     ))
                   ) : c.ouverture ? (
-                    <span className="agenda-mention">
-                      {c.ouverture.length ? libellePlages(c.ouverture) : "Fermé"}
+                    <span
+                      className="agenda-mention"
+                      title={c.ouverture.length ? libellePlages(c.ouverture) : undefined}
+                    >
+                      {/* Deux plages : heures abrégées, pour tenir dans la colonne. */}
+                      {c.ouverture.length > 1
+                        ? c.ouverture
+                            .map((p) => `${libelleHeure(p.debutMin)}-${libelleHeure(p.finMin)}`)
+                            .join(" · ")
+                        : c.ouverture.length
+                          ? libellePlages(c.ouverture)
+                          : "Fermé"}
                     </span>
                   ) : null}
                 </td>
@@ -757,7 +791,7 @@ export function VueSemaine({
               return (
                 <tr key={e.id} className={bandes.nb ? "a-bandes" : undefined}>
                   <td className="col-espace">
-                    <EspaceCell e={e} retour={retour} />
+                    <EspaceCell e={e} retour={retour} seul={espaces.length > 1} />
                   </td>
                   {fen.jours.map((j) => {
                     // Un espace seulement consulté ne se réserve ni ne se modifie d'ici.
@@ -1156,7 +1190,7 @@ export function VueJour({
               .map((l) => (
                 <tr key={l.espace.id}>
                   <td className="col-espace">
-                    <EspaceCell e={l.espace} retour={retour} />
+                    <EspaceCell e={l.espace} retour={retour} seul={espaces.length > 1} />
                   </td>
                   <td
                     className={l.bloque.length ? "jour-bloque" : undefined}

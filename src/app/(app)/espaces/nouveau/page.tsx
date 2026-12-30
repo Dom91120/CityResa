@@ -1,4 +1,5 @@
 import { EnteteForm } from "@/components/formulaire";
+import { ScriptDiffere } from "@/components/scripts";
 import { referentielsEspaces } from "@/modules/espaces/server";
 import { FormulaireEspace } from "@/modules/espaces/vues";
 import { sitesPourSelect } from "@/modules/sites/server";
@@ -50,6 +51,8 @@ export default async function NouvelEspacePage({
         siteParDefaut={siteParDefaut}
         saisons={saisons}
       />
+      {/* Les horaires d'ouverture se dessinent dans l'aperçu de la semaine. */}
+      <ScriptDiffere src="/js/horaires.js" nonce={page.nonce} />
     </>
   );
 }

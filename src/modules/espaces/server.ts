@@ -5,7 +5,7 @@
  *
  *   name · short_name · slug · site_id · parent_id · nature_id · secteur · description · capacity_standing ·
  *   capacity_seated · surface · floor · color · is_public · profil (codes, multiple) ·
- *   requires_validation · ferme_<j> / ouv_<j> / ferm_<j> (j = 1..7) · slot_step_min ·
+ *   requires_validation · repos_<j> / h1_de_<j> / h1_a_<j> / h2_de_<j> / h2_a_<j> (j = 1..7) · slot_step_min ·
  *   min_duration_min · max_duration_min · delay_min_days · horizon_max_days ·
  *   buffer_before_min · buffer_after_min · caution_amount · status · rules · instructions
  */
@@ -19,7 +19,7 @@ import {
   STATUTS_OCCUPANTS,
   TARIF_UNITES,
 } from "@/lib/constantes";
-import { type Horaires, lireHoraires } from "@/lib/creneaux";
+import type { Horaires } from "@/lib/creneaux";
 import {
   champ,
   champOuNull,
@@ -31,12 +31,12 @@ import {
   slugifier,
 } from "@/lib/forms-util";
 import { duree, montant } from "@/lib/libelles";
-import { ENTRE_HEURES, minutesDe } from "@/lib/paris-time";
 import { periodeBlocage } from "@/lib/planning-vues";
 import { agentsHorsSecteur, libelleSecteur, rattachable } from "@/lib/secteurs";
 import { occupationParEspace } from "@/server/dashboard";
 import { prisma } from "@/server/db";
 import { UserFacingError } from "@/server/errors";
+import { lireGrilleHoraires } from "@/server/personnel";
 
 // ── Lecture du formulaire ──
 
@@ -74,27 +74,18 @@ export type EspaceEntree = {
   instructions: string | null;
 };
 
-/** La grille des horaires saisie : une plage par jour, « Fermé » = pas de plage. `prefixe` : grille d'une saison. */
+/**
+ * Les horaires d'ouverture saisis : par jour, « Fermé » ou jusqu'à deux plages (la même grille
+ * que les horaires de travail du personnel). `prefixe` : grille d'une saison.
+ */
 export function lireHorairesForm(form: FormData, prefixe = ""): Horaires {
-  const out: Horaires = {};
-  for (const j of JOURS_ISO) {
-    if (coche(form, `${prefixe}ferme_${j.iso}`)) {
-      out[String(j.iso)] = [];
-      continue;
-    }
-    const ouv = champ(form, `${prefixe}ouv_${j.iso}`);
-    const ferm = champ(form, `${prefixe}ferm_${j.iso}`);
-    const o = minutesDe(ouv);
-    const f = minutesDe(ferm);
-    if (o === null || f === null)
+  const h = lireGrilleHoraires(form, prefixe);
+  for (const j of JOURS_ISO)
+    if (!(h[String(j.iso)] ?? []).length && !coche(form, `${prefixe}repos_${j.iso}`))
       throw new UserFacingError(
         `${j.long} : indiquez l'heure d'ouverture et de fermeture, ou cochez « Fermé ».`,
       );
-    if (f !== 0 && f <= o)
-      throw new UserFacingError(`${j.long} : la fermeture doit être après l'ouverture.`);
-    out[String(j.iso)] = [[ouv, ferm]];
-  }
-  return out;
+  return h;
 }
 
 /** Les horaires particuliers par saison : la grille de chaque saison dont la case est cochée, null sinon. */
@@ -312,22 +303,6 @@ export function decrireRegles(e: EspaceRegles): string[] {
       : "Les demandes sont confirmées automatiquement",
   );
   return out;
-}
-
-/** Les horaires d'ouverture à afficher : 7 lignes (jour, plages ou « Fermé »). */
-export function horairesTableau(json: unknown): { jour: string; plages: string }[] {
-  const h = lireHoraires(json);
-  return JOURS_ISO.map((j) => {
-    const plages = h ? (h[String(j.iso)] ?? []) : [["08:00", "22:00"]];
-    return {
-      jour: j.long,
-      plages: plages.length
-        ? plages
-            .map(([o, f]) => `${o.replace(":", "h")}${ENTRE_HEURES}${f.replace(":", "h")}`)
-            .join(", ")
-        : "Fermé",
-    };
-  });
 }
 
 // ── Suppression ──

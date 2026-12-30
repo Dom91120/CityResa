@@ -1283,8 +1283,14 @@ export function SemaineHoraires({
   vivant = false,
   type,
   vide = "Pas d'horaires fixes : disponible à toute heure",
+  motRepos = "Repos",
+  prefixe = "",
 }: {
   horaires: Horaires | null;
+  /** Ce que dit un jour sans plage : « Repos » pour une personne, « Fermé » pour un espace. */
+  motRepos?: string;
+  /** Aperçu vivant : le préfixe des champs de sa grille (plusieurs grilles dans un formulaire). */
+  prefixe?: string;
   compacte?: boolean;
   /** Version compacte : l'échelle des heures sous le dimanche, au droit des traits verticaux. */
   axe?: boolean;
@@ -1307,6 +1313,8 @@ export function SemaineHoraires({
       data-semaine-horaires={vivant ? "" : undefined}
       data-type={vivant && type ? JSON.stringify(type) : undefined}
       data-vide={vivant ? vide : undefined}
+      data-repos={vivant ? motRepos : undefined}
+      data-prefixe={vivant && prefixe ? prefixe : undefined}
     >
       <div className="sh-ligne sh-entete" aria-hidden="true">
         <span />
@@ -1340,7 +1348,9 @@ export function SemaineHoraires({
                 </span>
               ))}
             </div>
-            <span className="sh-total">{horaires ? (total ? `${fr(total)} h` : "Repos") : ""}</span>
+            <span className="sh-total">
+              {horaires ? (total ? `${fr(total)} h` : motRepos) : ""}
+            </span>
           </div>
         );
       })}
@@ -1428,16 +1438,89 @@ export function GrilleHorairesTravail({
           </div>
         </fieldset>
       ) : null}
-      <div className="form-label">Aperçu de la semaine</div>
-      <SemaineHoraires
-        horaires={mode === "contrat" ? (type?.horaires ?? null) : mode === "libre" ? null : saisie}
-        vivant
+      <SaisieSemaine
+        saisie={saisie}
+        apercu={mode === "contrat" ? (type?.horaires ?? null) : mode === "libre" ? null : saisie}
         type={type?.horaires ?? null}
         vide={
           mode === "contrat"
             ? "Pas de planning type pour ce contrat : disponible à toute heure"
             : undefined
         }
+      />
+    </div>
+  );
+}
+
+/** Les mots d'une grille d'horaires : ceux du travail d'une personne ou de l'ouverture d'un espace. */
+type MotsHoraires = {
+  titre: string;
+  repos: string;
+  debut: string;
+  fin: string;
+  debut2: string;
+  fin2: string;
+  /** Sous la grille : ce que fait la case et à quoi sert la seconde plage. */
+  note: string;
+};
+
+const MOTS_TRAVAIL: MotsHoraires = {
+  titre: "Aperçu de la semaine",
+  repos: "Repos",
+  debut: "Début",
+  fin: "Fin",
+  debut2: "2e début",
+  fin2: "2e fin",
+  note: "Une case « Repos » cochée ignore les heures du jour. La seconde plage sert à la coupure méridienne.",
+};
+
+/** Les mots des horaires d'ouverture d'un espace. */
+export const MOTS_OUVERTURE: MotsHoraires = {
+  titre: "Horaires d'ouverture",
+  repos: "Fermé",
+  debut: "Ouverture",
+  fin: "Fermeture",
+  debut2: "2e ouverture",
+  fin2: "2e fermeture",
+  note: "Une case « Fermé » cochée ignore les heures du jour. La seconde plage sert à une fermeture en milieu de journée. Une fermeture à 00:00 signifie minuit. Les demandes hors horaires sont refusées.",
+};
+
+/**
+ * La saisie d'une semaine d'horaires : l'aperçu où l'on dessine les plages (horaires.js), son
+ * mode d'emploi, et la grille des heures au clavier, que le formulaire envoie
+ * (`repos_<j>`, `h1_de_<j>`, `h1_a_<j>`, `h2_de_<j>`, `h2_a_<j>`, précédés de `prefixe`).
+ * Commune aux horaires de travail du personnel et aux horaires d'ouverture des espaces.
+ */
+export function SaisieSemaine({
+  saisie,
+  apercu = saisie,
+  type,
+  vide,
+  prefixe = "",
+  mots = MOTS_TRAVAIL,
+  titre = mots.titre,
+}: {
+  /** Ce que la grille au clavier affiche, jour par jour. */
+  saisie: Horaires;
+  /** Ce que l'aperçu dessine au chargement (la saisie, sauf pour un mode qui ne la lit pas). */
+  apercu?: Horaires | null;
+  type?: Horaires | null;
+  vide?: string;
+  prefixe?: string;
+  mots?: MotsHoraires;
+  /** L'intitulé au-dessus de l'aperçu (`null` : aucun). */
+  titre?: string | null;
+}) {
+  return (
+    <div data-horaires-bloc>
+      {titre ? <div className="form-label">{titre}</div> : null}
+      <SemaineHoraires
+        horaires={apercu}
+        vivant
+        type={type}
+        vide={vide}
+        motRepos={mots.repos}
+        prefixe={prefixe}
       />
       {/* Le mode d'emploi du dessin : montré par horaires.js quand l'aperçu est modifiable. */}
       <p className="form-text mt-0 mb-3" data-aide-dessin hidden>
@@ -1457,56 +1540,53 @@ export function GrilleHorairesTravail({
         </summary>
         <div className="horaires-travail">
           <span className="entete">Jour</span>
-          <span className="entete">Repos</span>
-          <span className="entete">Début</span>
-          <span className="entete">Fin</span>
-          <span className="entete">2e début</span>
-          <span className="entete">2e fin</span>
+          <span className="entete">{mots.repos}</span>
+          <span className="entete">{mots.debut}</span>
+          <span className="entete">{mots.fin}</span>
+          <span className="entete">{mots.debut2}</span>
+          <span className="entete">{mots.fin2}</span>
           {JOURS_ISO.map((j) => {
-            const plages = h ? (h[String(j.iso)] ?? []) : j.iso <= 5 ? DEFAUT_SEMAINE : [];
+            const plages = saisie[String(j.iso)] ?? [];
             const repos = plages.length === 0;
             const [p1, p2] = plages;
             const champs: [string, string, string][] = [
-              ["h1_de", p1?.[0] ?? "", "début"],
-              ["h1_a", p1?.[1] ?? "", "fin"],
-              ["h2_de", p2?.[0] ?? "", "second début"],
-              ["h2_a", p2?.[1] ?? "", "seconde fin"],
+              ["h1_de", p1?.[0] ?? "", mots.debut],
+              ["h1_a", p1?.[1] ?? "", mots.fin],
+              ["h2_de", p2?.[0] ?? "", mots.debut2],
+              ["h2_a", p2?.[1] ?? "", mots.fin2],
             ];
             return (
               <Fragment key={j.iso}>
-                <label className="jour" htmlFor={`f-h1_de_${j.iso}`}>
+                <label className="jour" htmlFor={`f-${prefixe}h1_de_${j.iso}`}>
                   {j.long}
                 </label>
                 <div className="form-check m-0">
                   <input
                     type="checkbox"
                     className="form-check-input"
-                    name={`repos_${j.iso}`}
-                    id={`f-repos_${j.iso}`}
+                    name={`${prefixe}repos_${j.iso}`}
+                    id={`f-${prefixe}repos_${j.iso}`}
                     defaultChecked={repos}
-                    aria-label={`${j.long} : repos`}
+                    aria-label={`${j.long} : ${mots.repos.toLowerCase()}`}
                   />
                 </div>
                 {champs.map(([cle, val, libelle]) => (
                   <input
                     key={cle}
                     type="time"
-                    name={`${cle}_${j.iso}`}
-                    id={`f-${cle}_${j.iso}`}
+                    name={`${prefixe}${cle}_${j.iso}`}
+                    id={`f-${prefixe}${cle}_${j.iso}`}
                     className="form-control form-control-sm"
                     defaultValue={val}
                     step={300}
-                    aria-label={`${j.long} : ${libelle}`}
+                    aria-label={`${j.long} : ${libelle.toLowerCase()}`}
                   />
                 ))}
               </Fragment>
             );
           })}
         </div>
-        <div className="form-text">
-          Une case « Repos » cochée ignore les heures du jour. La seconde plage sert à la coupure
-          méridienne.
-        </div>
+        <div className="form-text">{mots.note}</div>
       </details>
     </div>
   );

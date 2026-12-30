@@ -15,7 +15,8 @@ import { Icone } from "@/components/icones";
 import { Avatar, Chip } from "@/components/macros";
 import type { Espace, Referential } from "@/generated/prisma/client";
 import { COULEURS_ESPACE, ESPACE_SECTEURS, ESPACE_STATUS, JOURS_ISO } from "@/lib/constantes";
-import { HORAIRES_DEFAUT, lireHoraires } from "@/lib/creneaux";
+import { HORAIRES_DEFAUT, type Horaires, lireHoraires } from "@/lib/creneaux";
+import { MOTS_OUVERTURE, SaisieSemaine } from "@/modules/personnel/vues";
 import type { SaisonHoraires } from "@/server/horaires";
 
 /** La pastille de statut d'un espace (un espace désactivé est toujours « Inactif »). */
@@ -149,50 +150,26 @@ export function Volet({
   );
 }
 
-/** La grille des horaires d'ouverture (une plage par jour + case « Fermé »). `prefixe` : grille d'une saison. */
+/**
+ * La saisie des horaires d'ouverture : la même que les horaires de travail du personnel (aperçu
+ * où l'on dessine les plages, grille au clavier, deux plages par jour). `prefixe` : une saison.
+ */
 function GrilleHoraires({
   openHours,
   prefixe = "",
-  titre = "Horaires d'ouverture",
-  aide = true,
+  titre = MOTS_OUVERTURE.titre,
 }: {
   openHours: unknown;
   prefixe?: string;
   titre?: string | null;
-  aide?: boolean;
 }) {
   const h = lireHoraires(openHours) ?? HORAIRES_DEFAUT;
+  const saisie: Horaires = Object.fromEntries(
+    JOURS_ISO.map((j) => [String(j.iso), h[String(j.iso)] ?? []]),
+  );
   return (
     <div style={{ gridColumn: "1 / -1" }}>
-      {titre ? <div className="form-label">{titre}</div> : null}
-      <div className="horaires-grille">
-        <span className="jour text-muted">Jour</span>
-        <span className="small text-muted">Ouverture</span>
-        <span className="small text-muted">Fermeture</span>
-        <span className="small text-muted">Fermé</span>
-        {JOURS_ISO.map((j) => {
-          const plages = h[String(j.iso)] ?? [];
-          const ferme = plages.length === 0;
-          const [ouv, ferm] = plages[0] ?? ["08:00", "22:00"];
-          return (
-            <HoraireLigne
-              key={j.iso}
-              iso={j.iso}
-              jour={j.long}
-              ouv={ouv}
-              ferm={ferm}
-              ferme={ferme}
-              prefixe={prefixe}
-            />
-          );
-        })}
-      </div>
-      {aide ? (
-        <div className="form-text">
-          Une plage par jour. Une fermeture à 00:00 signifie minuit. Les demandes hors horaires sont
-          refusées.
-        </div>
-      ) : null}
+      <SaisieSemaine saisie={saisie} prefixe={prefixe} mots={MOTS_OUVERTURE} titre={titre} />
     </div>
   );
 }
@@ -219,68 +196,11 @@ function HorairesSaisons({ saisons, base }: { saisons: SaisonHoraires[]; base: u
             attrs={{ "data-recurrence": `#horaires-saison-${s.id}` }}
           />
           <div id={`horaires-saison-${s.id}`} className="ms-4 mt-1">
-            <GrilleHoraires
-              openHours={s.openHours ?? base}
-              prefixe={`s${s.id}_`}
-              titre={null}
-              aide={false}
-            />
+            <GrilleHoraires openHours={s.openHours ?? base} prefixe={`s${s.id}_`} titre={null} />
           </div>
         </div>
       ))}
     </div>
-  );
-}
-
-function HoraireLigne({
-  iso,
-  jour,
-  ouv,
-  ferm,
-  ferme,
-  prefixe = "",
-}: {
-  iso: number;
-  jour: string;
-  ouv: string;
-  ferm: string;
-  ferme: boolean;
-  prefixe?: string;
-}) {
-  return (
-    <>
-      <label className="jour" htmlFor={`f-${prefixe}ouv_${iso}`}>
-        {jour}
-      </label>
-      <input
-        type="time"
-        name={`${prefixe}ouv_${iso}`}
-        id={`f-${prefixe}ouv_${iso}`}
-        className="form-control form-control-sm"
-        defaultValue={ouv}
-        step={300}
-        aria-label={`${jour} : ouverture`}
-      />
-      <input
-        type="time"
-        name={`${prefixe}ferm_${iso}`}
-        id={`f-${prefixe}ferm_${iso}`}
-        className="form-control form-control-sm"
-        defaultValue={ferm}
-        step={300}
-        aria-label={`${jour} : fermeture`}
-      />
-      <div className="form-check m-0">
-        <input
-          type="checkbox"
-          name={`${prefixe}ferme_${iso}`}
-          id={`f-${prefixe}ferme_${iso}`}
-          className="form-check-input"
-          defaultChecked={ferme}
-          aria-label={`${jour} : fermé`}
-        />
-      </div>
-    </>
   );
 }
 

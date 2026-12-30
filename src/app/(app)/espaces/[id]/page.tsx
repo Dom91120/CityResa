@@ -18,13 +18,13 @@ import { Avatar, Chip, OuiNon, PastilleEspace, StatutResa } from "@/components/m
 import { CarteStat } from "@/components/stats";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { ESPACE_SECTEURS, OPTION_UNITES, TARIF_UNITES } from "@/lib/constantes";
+import { lireHoraires } from "@/lib/creneaux";
 import { dateCourte, montantOuGratuit, periode, plage } from "@/lib/libelles";
 import { aPartirDe, grilleEnVigueur } from "@/lib/tarification";
 import {
   agentsDisponibles,
   chargerEspace,
   decrireRegles,
-  horairesTableau,
   indisponibilitesAVenir,
   libellesProfils,
   occupation30Jours,
@@ -33,6 +33,7 @@ import {
   referentielsEspaces,
 } from "@/modules/espaces/server";
 import { Onglets, OuvertA, PastilleVisibilite, StatutEspace, Volet } from "@/modules/espaces/vues";
+import { SemaineHoraires } from "@/modules/personnel/vues";
 import { forParent } from "@/server/documents";
 import { idDeRoute } from "@/server/guards";
 import { entreesEspace } from "@/server/liste-attente";
@@ -306,18 +307,14 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
                 ].map((bloc) => (
                   <div key={bloc.cle}>
                     {bloc.titre ? <div className="form-label mt-2">{bloc.titre}</div> : null}
-                    <table className="table">
-                      <tbody>
-                        {horairesTableau(bloc.json).map((h) => (
-                          <tr key={h.jour}>
-                            <td className="fw-medium" style={{ width: 120 }}>
-                              {h.jour}
-                            </td>
-                            <td className={h.plages === "Fermé" ? "text-muted" : ""}>{h.plages}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                    {/* Le même tableau de semaine que sur la fiche d'une personne. */}
+                    <SemaineHoraires
+                      horaires={lireHoraires(bloc.json)}
+                      compacte
+                      axe
+                      motRepos="Fermé"
+                      vide="Pas d'horaires déclarés : réservable à toute heure"
+                    />
                   </div>
                 ))}
               </Section>

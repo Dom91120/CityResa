@@ -789,18 +789,22 @@ export function lireHorairesPersonne(form: FormData): {
     : { horairesMode };
 }
 
-/** Le cycle hebdomadaire saisi dans la grille : par jour, repos ou jusqu'à deux plages. */
-export function lireGrilleHoraires(form: FormData): Horaires {
+/**
+ * Le cycle hebdomadaire saisi dans la grille : par jour, repos ou jusqu'à deux plages.
+ * `prefixe` : celui des champs quand le formulaire porte plusieurs grilles (horaires d'un espace
+ * et de ses saisons, où « repos » se lit « fermé »).
+ */
+export function lireGrilleHoraires(form: FormData, prefixe = ""): Horaires {
   const out: Horaires = {};
   for (const j of JOURS_ISO) {
-    if (coche(form, `repos_${j.iso}`)) {
+    if (coche(form, `${prefixe}repos_${j.iso}`)) {
       out[String(j.iso)] = [];
       continue;
     }
     const plages: [string, string][] = [];
     for (const k of [1, 2]) {
-      const de = champ(form, `h${k}_de_${j.iso}`);
-      const a = champ(form, `h${k}_a_${j.iso}`);
+      const de = champ(form, `${prefixe}h${k}_de_${j.iso}`);
+      const a = champ(form, `${prefixe}h${k}_a_${j.iso}`);
       if (!de && !a) continue;
       const d = minutesDe(de);
       const f = minutesDe(a);

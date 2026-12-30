@@ -47,7 +47,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions 
 
 - Un agent rattaché à certains espaces ne voit que ceux-ci.
 
-**La semaine d'un seul espace** — Quand le filtre **Espaces** ne retient qu'un espace (ou que votre périmètre n'en compte qu'un), la vue Semaine devient son **agenda** : ses jours en colonnes et les **heures en ordonnée**, de 7 h à minuit, davantage si un créneau commence plus tôt. La fiche de l'espace (nom, site) tient la place du mot « Espace ».
+**La semaine d'un seul espace** — Dans la grille, **cliquez sur le nom d'un espace** pour n'afficher que lui (le filtre **Espaces** fait la même chose ; en vue Jour, le nom réduit de même la frise à cet espace). Quand un seul espace est affiché (ou que votre périmètre n'en compte qu'un), la vue Semaine devient son **agenda** : ses jours en colonnes et les **heures en ordonnée**, de 7 h à minuit, davantage si un créneau commence plus tôt. Le nom et le site de l'espace tiennent la place du mot « Espace » ; ce nom ouvre alors la **fiche de l'espace**. Pour revenir à tous les espaces, videz le filtre **Espaces**.
 
 ![L'agenda d'un espace](captures/planning-agenda.webp)
 
