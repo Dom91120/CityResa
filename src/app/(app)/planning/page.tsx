@@ -11,6 +11,7 @@ import {
   lireFiltresEvts,
   lireGroupe,
   lireVuesEnregistrees,
+  mentionsPeriode,
   qsVue,
   resumeFiltres,
 } from "@/lib/planning-vues";
@@ -192,20 +193,24 @@ export default async function PlanningPage({
     groupe,
   };
 
+  const mentions =
+    fen.vue === "jour"
+      ? mentionsPeriode([fen.date], feries, vacances)
+      : fen.vue === "semaine"
+        ? mentionsPeriode(fen.jours, feries, vacances)
+        : [];
   return (
     <>
       <div className="page-header">
         <div>
           <h1 className="page-title">
             Planning
-            {/* La période se lit dans la barre du dessous : la pastille ne signale plus que le jour
-                férié ou les vacances, en vue Jour. */}
-            {fen.vue === "jour" && (feries[fen.date] || vacances[fen.date]) ? (
+            {/* La période se lit dans la barre du dessous : la pastille ne signale que les jours
+                fériés et les vacances du jour ou de la semaine affichés. */}
+            {mentions.length ? (
               <>
                 {" "}
-                <span className="page-count">
-                  {[feries[fen.date], vacances[fen.date]].filter(Boolean).join(" · ")}
-                </span>
+                <span className="page-count">{mentions.join(" · ")}</span>
               </>
             ) : null}
           </h1>

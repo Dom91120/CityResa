@@ -22,6 +22,7 @@ import {
   lireSecteur,
   lireVuesEnregistrees,
   MAX_VUES,
+  mentionsPeriode,
   nbFiltresEvts,
   partDuJour,
   periodeBlocage,
@@ -643,5 +644,26 @@ describe("blocagesAffiches", () => {
     const soir = b(4, 7, "2026-12-31T17:00:00Z", "2026-12-31T19:00:00Z");
     expect(blocagesAffiches([travaux, soir], "2026-12-31").map((x) => x.id)).toEqual([1, 4]);
     expect(blocagesAffiches([maintenance, peinture], "2026-12-17")).toHaveLength(2);
+  });
+});
+
+describe("mentions de la période", () => {
+  const feries = { "2027-01-01": "Jour de l'an" };
+  const vacances = {
+    "2026-12-28": "Vacances de Noël",
+    "2026-12-29": "Vacances de Noël",
+    "2027-01-01": "Vacances de Noël",
+  };
+
+  it("cite chaque férié puis chaque période de vacances une seule fois", () => {
+    expect(mentionsPeriode(["2026-12-28", "2026-12-29", "2027-01-01"], feries, vacances)).toEqual([
+      "Jour de l'an",
+      "Vacances de Noël",
+    ]);
+    expect(mentionsPeriode(["2026-12-28"], feries, vacances)).toEqual(["Vacances de Noël"]);
+  });
+
+  it("ne dit rien d'une période ordinaire", () => {
+    expect(mentionsPeriode(["2027-01-12", "2027-01-13"], feries, vacances)).toEqual([]);
   });
 });

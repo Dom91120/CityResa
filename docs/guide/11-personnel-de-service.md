@@ -14,7 +14,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 **Ce que l'on voit**
 
-- Le titre, puis le résumé (la période se lit dans la barre du dessous ; en vue **Jour**, une pastille signale un jour férié ou des vacances scolaires) : nombre de vacations, nombre de créneaux réservés et leur état (couverts, partiels, à couvrir).
+- Le titre, puis le résumé (la période se lit dans la barre du dessous ; une pastille à côté du titre signale les jours fériés et les vacances scolaires de la semaine ou du jour affichés) : nombre de vacations, nombre de créneaux réservés et leur état (couverts, partiels, à couvrir).
 - Les boutons **Personnels** (la liste du personnel, section 11.3), **Plannings types** (les horaires de travail par type de contrat, section 11.6), **Imprimer** (semaine en PDF A4 ou A3, une page par site, créneaux à couvrir hachurés ; le PDF reprend les sites et les personnes retenus dans les filtres) **Affecter** (section 11.8) et **Ajouter une vacation**.
 - Les onglets **Planning**, **À couvrir** (avec le nombre de créneaux pas entièrement couverts) et **Propositions** (section 11.8), la période, centrée et encadrée de deux flèches, avec l'icône d'agenda pour aller à une date et l'icône du calendrier fléché pour revenir à aujourd'hui, précédée de la bascule **Semaine | Jour**, et à droite les filtres **Sites** et **Personnes** (deux boutons à cases à cocher : un ou plusieurs choix, rien de coché = tous ; un filtre actif se teinte et affiche son choix).
 - La première ligne, **À couvrir**, liste par jour les créneaux réservés (dossiers acceptés, signés ou confirmés) de vos sites, avec l'espace, les heures et une mention colorée :

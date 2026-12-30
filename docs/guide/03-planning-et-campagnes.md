@@ -14,7 +14,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions 
 
 **Ce que l'on voit**
 
-- Sous le titre : le nombre d'espaces et de créneaux réservés, et, s'il y en a, de blocages. La période se lit dans la barre du dessous ; en vue **Jour**, une pastille à côté du titre signale un jour férié ou des vacances scolaires.
+- Sous le titre : le nombre d'espaces et de créneaux réservés, et, s'il y en a, de blocages. La période se lit dans la barre du dessous ; en vues **Semaine** et **Jour**, une pastille à côté du titre signale les jours fériés et les vacances scolaires de la période (« Jour de l'an · Vacances de Noël »).
 - La barre d'outils : **Semaine type**, le bouton des éditions (**Semaine A4** au départ), **Bloquer un créneau** et **Nouvelle réservation**.
 - Les onglets **Semaine**, **Mois**, **Jour** et **Liste**, la période en cours, encadrée de deux flèches pour passer à la période précédente ou suivante, avec dans le même cadre l'icône d'agenda qui ouvre un calendrier pour aller à une date, puis l'icône du calendrier fléché pour revenir à aujourd'hui.
 - Sous le tableau des vues Semaine, Mois et Jour, une **légende** : ce que dit la couleur d'un créneau, fond et liseré (par défaut, le statut du dossier : ambre « À traiter », bleu « Complément demandé », rose « À signer », violet « Paiement attendu », vert « Confirmée », gris « Terminée »), le liseré en pointillés d'une **demande à traiter**, puis les fonds de cases : les hachures jaunes et grises d'un **blocage** et le fond propre à la vue (**Week-end et jours fériés** en vue Semaine, **Jour d'un autre mois** et **Jour férié** en vue Mois, **Fermé** en vue Jour).

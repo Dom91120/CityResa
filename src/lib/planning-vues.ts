@@ -682,3 +682,17 @@ export function lignesExport(
     };
   });
 }
+
+/**
+ * Ce que la pastille du titre signale sur la période affichée : les jours fériés puis les vacances
+ * scolaires qui tombent sur l'un de ses jours, chacun cité une fois. Vide : pas de pastille.
+ */
+export function mentionsPeriode(
+  jours: readonly string[],
+  feries: Readonly<Record<string, string | undefined>>,
+  vacances: Readonly<Record<string, string | undefined>>,
+): string[] {
+  const de = (source: Readonly<Record<string, string | undefined>>) =>
+    jours.map((j) => source[j]).filter((x): x is string => Boolean(x));
+  return [...new Set([...de(feries), ...de(vacances)])];
+}
