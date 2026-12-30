@@ -6,6 +6,7 @@ import {
   exerciceDe,
   lignesAnnexe,
   partExercice,
+  peutEtreConventionnee,
   sansConvention,
   seuilsFranchis,
   totaux,
@@ -90,9 +91,10 @@ describe("cumul par organisation et seuils", () => {
   });
 
   it("repère les seuils franchis et les conventions manquantes", () => {
-    const aides = (subventions: number, avantage: number) => ({
+    const aides = (subventions: number, avantage: number, type = "association") => ({
       subventions,
       total: subventions + avantage,
+      type,
     });
     expect(seuilsFranchis(aides(23000, 500), SEUILS)).toEqual({
       convention: true,
@@ -114,10 +116,31 @@ describe("cumul par organisation et seuils", () => {
     });
     // À l'inverse, 20 000 € de subventions et 5 000 € de salles appellent une convention.
     expect(seuilsFranchis(aides(20000, 5000), SEUILS).convention).toBe(true);
+    // Les obligations pèsent sur les organismes de droit privé : ni service, ni collectivité, ni
+    // particulier, quel que soit le montant.
+    for (const type of ["service_interne", "collectivite", "particulier"])
+      expect(seuilsFranchis(aides(200000, 0, type), SEUILS)).toEqual({
+        convention: false,
+        certification: false,
+      });
+    // Une entreprise : convention oui, certification non (L. 612-4 ne vise que les associations).
+    expect(seuilsFranchis(aides(200000, 0, "entreprise"), SEUILS)).toEqual({
+      convention: true,
+      certification: false,
+    });
     expect(seuilsFranchis(aides(500, 0), { convention: 0, certification: 0 }).convention).toBe(
       false,
     );
     expect(sansConvention(lignes, SEUILS).map((l) => l.nom)).toEqual(["Asso A"]);
+  });
+
+  it("ne dit conventionnés que les organismes de droit privé", () => {
+    expect(peutEtreConventionnee("association")).toBe(true);
+    expect(peutEtreConventionnee("entreprise")).toBe(true);
+    expect(peutEtreConventionnee("service_interne")).toBe(false);
+    expect(peutEtreConventionnee("collectivite")).toBe(false);
+    expect(peutEtreConventionnee("particulier")).toBe(false);
+    expect(peutEtreConventionnee(null)).toBe(false);
   });
 
   it("totalise et produit l'annexe", () => {

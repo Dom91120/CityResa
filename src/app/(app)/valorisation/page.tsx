@@ -5,7 +5,7 @@ import { CarteStat } from "@/components/stats";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { ORGANISATION_TYPE_TEINTES, ORGANISATION_TYPES } from "@/lib/constantes";
 import { dateCourte, montant, pluriel } from "@/lib/libelles";
-import { seuilsFranchis, totaux } from "@/lib/valorisation";
+import { peutEtreConventionnee, seuilsFranchis, totaux } from "@/lib/valorisation";
 import { contexteModule } from "@/server/module";
 import { param } from "@/server/paging";
 import {
@@ -173,6 +173,7 @@ export default async function ValorisationPage({
             <strong>
               {pluriel(alertes.length, "association dépasse", "associations dépassent")}{" "}
               {montant(seuils.convention)} d'aides sans être conventionnée
+              {alertes.length > 1 ? "s" : ""}
             </strong>{" "}
             : {alertes.map((l) => l.nom).join(", ")}. Une convention d'objectifs est obligatoire ;
             cochez « conventionnée » sur la fiche de l'organisation une fois signée.
@@ -219,14 +220,14 @@ export default async function ValorisationPage({
                           {/* Une seule pastille : le type, complété de « conventionnée » quand la case de
                               la fiche est cochée. La colonne Seuils ne garde que l'obligation. */}
                           <div className="pastille-organisation">
-                            {l.conventionnee && l.type ? (
+                            {l.conventionnee && peutEtreConventionnee(l.type) ? (
                               <Chip
                                 teinte={ORGANISATION_TYPE_TEINTES[l.type] ?? "slate"}
                                 classes="chip-liseree"
                               >
                                 {ORGANISATION_TYPES[l.type] ?? l.type}
                                 <br />
-                                {l.type === "service_interne" ? "conventionné" : "conventionnée"}
+                                conventionnée
                               </Chip>
                             ) : (
                               <TypeOrganisation type={l.type} />

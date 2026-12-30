@@ -146,5 +146,7 @@ est dans le `README.md`.
   jamais négatif.
 - Au-delà de 23 000 € d'aides, subventions et avantages en nature réunis, une convention est
   obligatoire.
+- Les seuils ne valent que pour les associations et les entreprises : ni service de la Ville, ni
+  autre collectivité, ni particulier. « Comptes certifiés » ne vaut que pour les associations.
 - Au-delà de 153 000 € de subventions en numéraire, les comptes doivent être certifiés : les
   avantages en nature n'y entrent pas, et seules les subventions de la Ville sont comptées.

@@ -132,6 +132,15 @@ export function cumuler(
     .sort((a, b) => b.total - a.total || a.nom.localeCompare(b.nom, "fr"));
 }
 
+/**
+ * Une convention d'objectifs se conclut avec un organisme de droit privé (loi du 12 avril 2000,
+ * art. 9-1) : une association, une entreprise. Un service de la Ville, une autre collectivité ou un
+ * particulier ne sont pas « conventionnés », quoi que dise la case de leur fiche.
+ */
+export function peutEtreConventionnee(type: string | null | undefined): boolean {
+  return Boolean(type) && !["service_interne", "collectivite", "particulier"].includes(type ?? "");
+}
+
 export type Seuils = { convention: number; certification: number };
 
 /**
@@ -142,14 +151,20 @@ export type Seuils = { convention: number; certification: number };
  *   numéraire : une mise à disposition de salle n'y entre pas.
  * Seules les aides de la Ville sont connues : le seuil de certification s'apprécie en droit sur
  * toutes les subventions publiques reçues, il peut donc être franchi sans que cela se voie ici.
+ * Ni l'un ni l'autre ne vaut pour un service, une collectivité ou un particulier : ces obligations
+ * pèsent sur les organismes de droit privé (voir peutEtreConventionnee). La certification des
+ * comptes (Code de commerce, art. L. 612-4) ne vise que les associations : une entreprise a ses
+ * propres règles de commissariat aux comptes, sans rapport avec ce seuil.
  */
 export function seuilsFranchis(
-  aides: { total: number; subventions: number },
+  aides: { total: number; subventions: number; type: string | null | undefined },
   s: Seuils,
 ): { convention: boolean; certification: boolean } {
+  if (!peutEtreConventionnee(aides.type)) return { convention: false, certification: false };
   return {
     convention: s.convention > 0 && aides.total >= s.convention,
-    certification: s.certification > 0 && aides.subventions >= s.certification,
+    certification:
+      aides.type === "association" && s.certification > 0 && aides.subventions >= s.certification,
   };
 }
 

@@ -649,7 +649,7 @@ plus, ce qui fait découvrir l'administration des comptes.
 **Règles illustrées** — l'avantage en nature se calcule dossier par dossier (valeur de
 référence moins redevance, jamais négatif) ; au-delà de 23 000 € d'aides (subventions et avantages en nature) une
 convention est obligatoire, au-delà de 153 000 € de subventions en numéraire les comptes doivent
-être certifiés.
+être certifiés ; ces seuils ne valent que pour les associations et les entreprises, la certification pour les seules associations.
 
 ---
 
