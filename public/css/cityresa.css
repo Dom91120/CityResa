@@ -39,6 +39,8 @@
     --lime-dim: #ecfccb;   --lime-text: #4d7c0f;
     /* Jaune doré, lisible sur fond blanc : l'icône de l'euro (tarifs). */
     --or-text: #b8860b;
+    /* Le fond pâle de l'or, et un or plus soutenu pour un chiffre posé dessus (compteur d'onglet). */
+    --or-dim: #fbf0c9;  --or-fort: #8a6508;
     /* Le filet des vacances scolaires au planning : une teinte qu'aucun statut ne porte. */
     --vacances: #0e7490;
 
@@ -95,6 +97,7 @@
     --red-dim: #5b1a1a;    --red-text: #fca5a5;
     --lime-dim: #2b4010;   --lime-text: #bef264;
     --or-text: #f2c230;
+    --or-dim: #4a3a08;  --or-fort: #f2c230;
     --vacances: #22d3ee;
     --success-dim: #064e3b; --success-text: #6ee7b7;
     --warning-dim: #452a06; --warning-text: #fcd34d;
@@ -1352,6 +1355,8 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
 .nav-onglets .nav-link:hover { color: var(--strong); }
 .nav-onglets .nav-link.active { color: var(--primary); border-bottom-color: var(--primary); background: none; }
 .nav-onglets .nb { font-size: 0.66rem; background: var(--inset); color: var(--muted); border-radius: 6px; padding: 1px 6px; }
+/* Un compteur non nul prend la teinte claire de l'icône de son onglet ; à zéro il reste gris et s'efface. */
+.nav-onglets .nb.nb--teinte { background: var(--ico-fond, var(--inset)); color: var(--ico-nb, var(--muted)); }
 
 /* Toasts */
 .toast { border-radius: var(--radius); border: 1px solid var(--line); }

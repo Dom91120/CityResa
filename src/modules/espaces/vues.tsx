@@ -121,12 +121,20 @@ export function Onglets({
           aria-controls={`vol-${o.id}`}
           aria-selected={i === 0 ? "true" : "false"}
           style={
-            o.teinte ? ({ "--ico": `var(--${o.teinte}-text)` } as React.CSSProperties) : undefined
+            o.teinte
+              ? ({
+                  "--ico": `var(--${o.teinte}-text)`,
+                  "--ico-fond": `var(--${o.teinte}-dim)`,
+                  "--ico-nb": `var(--${o.teinte}-fort, var(--${o.teinte}-text))`,
+                } as React.CSSProperties)
+              : undefined
           }
         >
           <Icone nom={o.icone} taille={14} />
           {o.label}
-          {o.nb !== undefined && o.nb !== null ? <span className="nb">{o.nb}</span> : null}
+          {o.nb !== undefined && o.nb !== null ? (
+            <span className={o.nb > 0 ? "nb nb--teinte" : "nb"}>{o.nb}</span>
+          ) : null}
         </button>
       ))}
     </div>
