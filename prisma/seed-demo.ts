@@ -3695,6 +3695,12 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
         : nature === "premiere"
           ? pieces.slice(0, 3)
           : pieces;
+    if (s.commissaire && s.status !== "deposee")
+      aFournir.push([
+        "rapport_cac",
+        "rapport-commissaire-aux-comptes.pdf",
+        "Rapport du commissaire aux comptes",
+      ]);
     for (const [kind, nom, titre] of aFournir) {
       await deposerDocument({
         kind: "subvention",
@@ -3902,7 +3908,8 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
   // L'office municipal des sports, qui fédère les clubs : sa subvention de fonctionnement dépasse à
   // elle seule le seuil de certification des comptes (153 000 €). Il est conventionné, comme la
   // loi l'exige au-delà de 23 000 € : la valorisation montre ainsi l'obligation remplie et la
-  // pastille « Comptes certifiés ». Déposée en tout dernier et sans tirage, elle ne décale rien.
+  // pastille « Comptes certifiés » ; son dossier déclare le commissaire aux comptes et joint son
+  // rapport. Déposée en tout dernier et sans tirage, elle ne décale rien.
   await deposer(
     {
       org: "omeps",
@@ -3914,6 +3921,7 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
       status: "votee",
       budget: 245_000,
       beneficiaires: 6_500,
+      commissaire: true,
       description:
         "Coordination des 39 associations sportives, postes du développeur associatif et de l'animateur sportif local, Foulées Châtillonnaises, Fête du Sport et Forum des associations.",
       note: "Subvention votée au conseil municipal : 158 000 €. Au-delà de 153 000 € d'aides, les comptes de l'office sont certifiés par un commissaire aux comptes ; la convention d'objectifs pluriannuelle est en cours.",
@@ -3953,6 +3961,8 @@ type SpecDossier = {
   budget: number | null;
   beneficiaires: number | null;
   description: string;
+  /** L'association a un commissaire aux comptes : son rapport fait partie des pièces. */
+  commissaire?: boolean;
 };
 
 /** Un dossier de demande rempli de façon plausible à partir de la demande de démonstration. */
@@ -3971,7 +3981,7 @@ function dossierDemo(
     sigle: org.name.includes(" - ") ? (org.name.split(" - ").pop() ?? "") : "",
     dateJo: `${2005 + (org.id % 15)}-0${1 + (org.id % 9)}-15`,
     affiliation: sportive ? "Fédération française de la discipline" : "",
-    commissaireAuxComptes: false,
+    commissaireAuxComptes: s.commissaire ?? false,
     changementDepuisDerniereDemande: false,
   };
   d.bureau.president = {
