@@ -647,8 +647,9 @@ plus, ce qui fait découvrir l'administration des comptes.
 | 10 | Sophie | **Usagers** › ASCB › **Modifier** : cochez **Association conventionnée avec la Ville**, enregistrez ; revenez à la Valorisation puis au tableau de bord. | Bandeau et alerte disparus ; la pastille **Convention obligatoire** reste, en vert, dans la colonne **Seuils** ; dans la colonne **Organisation**, la pastille « Association » devient **Association conventionnée**, cernée d'un liseré. Décochez la case pour retrouver l'état de départ. |
 
 **Règles illustrées** — l'avantage en nature se calcule dossier par dossier (valeur de
-référence moins redevance, jamais négatif) ; au-delà de 23 000 € d'aides une convention est
-obligatoire, au-delà de 153 000 € les comptes doivent être certifiés.
+référence moins redevance, jamais négatif) ; au-delà de 23 000 € d'aides (subventions et avantages en nature) une
+convention est obligatoire, au-delà de 153 000 € de subventions en numéraire les comptes doivent
+être certifiés.
 
 ---
 

@@ -423,7 +423,7 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
           min={0}
           step="0.01"
           valeur={cfg.VALORISATION_SEUIL_CERTIFICATION}
-          aide="Au-delà, l'association doit faire certifier ses comptes (153 000 € par défaut)."
+          aide="Subventions en numéraire d'un exercice au-delà desquelles l'association doit faire certifier ses comptes (153 000 € par défaut). Les avantages en nature n'y entrent pas ; seules les subventions de la Ville sont connues."
         />
       </Grille>
       <div className="d-flex flex-column gap-2 mt-2 mb-3">

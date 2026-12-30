@@ -134,14 +134,22 @@ export function cumuler(
 
 export type Seuils = { convention: number; certification: number };
 
-/** Les seuils franchis par un total d'aides (avantages en nature + subventions). */
+/**
+ * Les seuils franchis par les aides d'une organisation. Les deux ne comptent pas la même chose :
+ * - la convention (loi n° 2000-321 du 12 avril 2000, art. 9-1 et 10) se juge sur le total des
+ *   aides, une subvention étant une contribution « de toute nature », avantages en nature compris ;
+ * - la certification des comptes (Code de commerce, art. L. 612-4) ne vise que les subventions en
+ *   numéraire : une mise à disposition de salle n'y entre pas.
+ * Seules les aides de la Ville sont connues : le seuil de certification s'apprécie en droit sur
+ * toutes les subventions publiques reçues, il peut donc être franchi sans que cela se voie ici.
+ */
 export function seuilsFranchis(
-  total: number,
+  aides: { total: number; subventions: number },
   s: Seuils,
 ): { convention: boolean; certification: boolean } {
   return {
-    convention: s.convention > 0 && total >= s.convention,
-    certification: s.certification > 0 && total >= s.certification,
+    convention: s.convention > 0 && aides.total >= s.convention,
+    certification: s.certification > 0 && aides.subventions >= s.certification,
   };
 }
 
@@ -150,7 +158,7 @@ export function sansConvention(
   lignes: readonly LigneValorisation[],
   s: Seuils,
 ): LigneValorisation[] {
-  return lignes.filter((l) => seuilsFranchis(l.total, s).convention && !l.conventionnee);
+  return lignes.filter((l) => seuilsFranchis(l, s).convention && !l.conventionnee);
 }
 
 /** Les totaux d'un exercice. */
@@ -202,12 +210,12 @@ export function lignesAnnexe(
     "Subventions (€)",
     "Total des aides (€)",
     `Seuil convention (${s.convention} €)`,
-    `Seuil certification (${s.certification} €)`,
+    `Seuil certification (${s.certification} € de subventions)`,
   ];
   return [
     tete,
     ...lignes.map((l) => {
-      const f = seuilsFranchis(l.total, s);
+      const f = seuilsFranchis(l, s);
       return [
         exercice,
         l.nom,

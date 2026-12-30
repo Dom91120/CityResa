@@ -46,9 +46,7 @@ export default async function ValorisationPage({
   const derniere = [...figees.values()].sort(
     (a, b) => b.figeeAt.getTime() - a.figeeAt.getTime(),
   )[0];
-  const alertes = lignes.filter(
-    (l) => seuilsFranchis(l.total, seuils).convention && !l.conventionnee,
-  );
+  const alertes = lignes.filter((l) => seuilsFranchis(l, seuils).convention && !l.conventionnee);
 
   return (
     <>
@@ -60,8 +58,9 @@ export default async function ValorisationPage({
           <p className="page-subtitle">
             Pour chaque organisation, la valeur de référence des mises à disposition de l'exercice,
             la redevance due, l'avantage en nature qui en résulte et les subventions en numéraire ;
-            seuils de convention obligatoire ({montant(seuils.convention)}) et de certification des
-            comptes ({montant(seuils.certification)}).
+            seuils de convention obligatoire ({montant(seuils.convention)} d'aides, avantages en
+            nature compris) et de certification des comptes ({montant(seuils.certification)} de
+            subventions).
           </p>
         </div>
         <div className="page-actions">
@@ -203,7 +202,7 @@ export default async function ValorisationPage({
               </thead>
               <tbody>
                 {lignes.map((l) => {
-                  const f = seuilsFranchis(l.total, seuils);
+                  const f = seuilsFranchis(l, seuils);
                   const fig = figees.get(l.organisationId);
                   const ecart = fig && Math.abs(fig.total - l.total) >= 0.005;
                   return (
@@ -276,7 +275,11 @@ export default async function ValorisationPage({
                       <td className="text-center">
                         <div className="d-flex flex-column align-items-center gap-1">
                           {f.certification ? (
-                            <Chip teinte="red" classes="chip-deux-lignes">
+                            <Chip
+                              teinte="red"
+                              classes="chip-deux-lignes"
+                              titre="Subventions de la Ville au-delà du seuil : comptes annuels et commissaire aux comptes. Les subventions d'autres financeurs ne sont pas comptées ici."
+                            >
                               Comptes certifiés
                             </Chip>
                           ) : f.convention ? (

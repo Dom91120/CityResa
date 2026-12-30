@@ -144,5 +144,7 @@ est dans le `README.md`.
 
 - L'avantage en nature se calcule dossier par dossier : valeur de référence moins redevance,
   jamais négatif.
-- Au-delà de 23 000 € d'aides, une convention est obligatoire.
-- Au-delà de 153 000 € d'aides, les comptes doivent être certifiés.
+- Au-delà de 23 000 € d'aides, subventions et avantages en nature réunis, une convention est
+  obligatoire.
+- Au-delà de 153 000 € de subventions en numéraire, les comptes doivent être certifiés : les
+  avantages en nature n'y entrent pas, et seules les subventions de la Ville sont comptées.

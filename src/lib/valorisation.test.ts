@@ -90,10 +90,33 @@ describe("cumul par organisation et seuils", () => {
   });
 
   it("repère les seuils franchis et les conventions manquantes", () => {
-    expect(seuilsFranchis(23500, SEUILS)).toEqual({ convention: true, certification: false });
-    expect(seuilsFranchis(160000, SEUILS)).toEqual({ convention: true, certification: true });
-    expect(seuilsFranchis(500, SEUILS)).toEqual({ convention: false, certification: false });
-    expect(seuilsFranchis(500, { convention: 0, certification: 0 }).convention).toBe(false);
+    const aides = (subventions: number, avantage: number) => ({
+      subventions,
+      total: subventions + avantage,
+    });
+    expect(seuilsFranchis(aides(23000, 500), SEUILS)).toEqual({
+      convention: true,
+      certification: false,
+    });
+    expect(seuilsFranchis(aides(160000, 0), SEUILS)).toEqual({
+      convention: true,
+      certification: true,
+    });
+    expect(seuilsFranchis(aides(500, 0), SEUILS)).toEqual({
+      convention: false,
+      certification: false,
+    });
+    // La convention compte les avantages en nature, la certification non : 150 000 € de
+    // subventions et 10 000 € de salles dépassent 153 000 € au total, sans obliger à certifier.
+    expect(seuilsFranchis(aides(150000, 10000), SEUILS)).toEqual({
+      convention: true,
+      certification: false,
+    });
+    // À l'inverse, 20 000 € de subventions et 5 000 € de salles appellent une convention.
+    expect(seuilsFranchis(aides(20000, 5000), SEUILS).convention).toBe(true);
+    expect(seuilsFranchis(aides(500, 0), { convention: 0, certification: 0 }).convention).toBe(
+      false,
+    );
     expect(sansConvention(lignes, SEUILS).map((l) => l.nom)).toEqual(["Asso A"]);
   });
 
