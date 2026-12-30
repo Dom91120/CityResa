@@ -124,7 +124,9 @@ export default async function MessagesPage({
                               {r.organisation ? ` · ${r.organisation.name}` : ""}
                             </small>
                           </span>
-                          <StatutResa status={r.status} dossier={r} />
+                          <span className="statut-deux-lignes">
+                            <StatutResa status={r.status} dossier={r} />
+                          </span>
                         </span>
                       </td>
                       <td style={{ maxWidth: 460 }}>
@@ -138,7 +140,9 @@ export default async function MessagesPage({
                             <span>
                               <span style={{ color: "var(--strong)" }}>{auteurDe(c.dernier)}</span>
                               {c.dernier.authorKind === "usager" ? (
-                                <TypeOrganisation type={r.organisation?.type ?? null} />
+                                <span className="ms-2">
+                                  <TypeOrganisation type={r.organisation?.type ?? null} />
+                                </span>
                               ) : null}
                               {c.nonLus ? (
                                 <Chip teinte="rose" classes="ms-2">

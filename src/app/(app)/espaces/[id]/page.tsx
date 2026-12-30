@@ -305,7 +305,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
             </div>
             <div className="data-card overflow-visible">
               <Section titre="Règles de réservation" icone="clock">
-                <ul className="liste-simple">
+                <ul className="liste-simple liste-simple--nue">
                   {decrireRegles(e).map((r) => (
                     <li key={r}>
                       <Icone nom="check" taille={14} classes="text-primary" /> {r}
