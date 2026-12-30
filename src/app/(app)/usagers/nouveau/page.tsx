@@ -99,8 +99,8 @@ export default async function NouvelUsagerPage() {
           icone="user-check"
           aide={
             avecCompte
-              ? "Président(e) d'une association, dirigeant(e) d'une entreprise. Une association doit aussi indiquer la date de l'assemblée générale qui l'a nommé(e) : ces données sont exigées avant toute demande de réservation."
-              : "Président(e) d'une association, dirigeant(e) d'une entreprise, ou le particulier lui-même. Une association doit aussi indiquer la date de l'assemblée générale qui l'a nommé(e). C'est à ce nom que le compte sera créé à l'ouverture du portail."
+              ? "Président(e) d'une association, dirigeant(e) d'une entreprise : ces données sont exigées avant toute demande de réservation. Pour une association s'y ajoute la date de l'assemblée générale qui l'a nommé(e)."
+              : "Président(e) d'une association, dirigeant(e) d'une entreprise, ou le particulier lui-même : c'est à ce nom que le compte sera créé à l'ouverture du portail. Pour une association s'y ajoute la date de l'assemblée générale qui l'a nommé(e)."
           }
         >
           <Grille colonnes={3}>

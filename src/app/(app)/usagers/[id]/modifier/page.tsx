@@ -79,7 +79,7 @@ export default async function ModifierUsagerPage({ params }: { params: Promise<{
         <SectionForm
           titre="Représentant légal"
           icone="user-check"
-          aide="Président(e) d'une association, dirigeant(e) d'une entreprise. Une association doit aussi indiquer la date de l'assemblée générale qui l'a nommé(e) : ces données sont exigées avant toute demande de réservation."
+          aide="Président(e) d'une association, dirigeant(e) d'une entreprise : ces données sont exigées avant toute demande de réservation. Pour une association s'y ajoute la date de l'assemblée générale qui l'a nommé(e)."
         >
           <Grille colonnes={3}>
             <Champ label="Prénom" name="legal_first_name" valeur={org.legalFirstName} />
