@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { Galerie } from "@/components/documents";
-import { Entete, Lu, Lus, MenuLien, MenuPost, MenuSep, Section } from "@/components/fiche";
+import { Entete, Lu, Lus, Section } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { VideBloc } from "@/components/liste";
 import { Chip, PastilleEspace } from "@/components/macros";
@@ -27,7 +27,6 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
     ...complet,
     espaces: complet.espaces.filter((e) => page.user.consulteEspace(e.id)),
   };
-  const toutGere = complet.espaces.every((e) => page.user.voitEspace(e.id));
   const [photos, vignettes] = await Promise.all([
     forParent("site", id, { kinds: ["photo"] }),
     premieresPhotos(site.espaces.map((e) => e.id)),
@@ -35,7 +34,6 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
   // Un site seulement consulté (service qui « voit tous les espaces ») ne se modifie pas.
   const peutEditer =
     page.user.canEdit("espaces") && siteVisible(page.user.espacesGeres, idsEspaces);
-  const peutSupprimer = page.user.canDelete("espaces") && toutGere;
   const carte = lienCarte(site);
   const plan = carteIntegree(site);
   const adresse = adresseComplete(site);
@@ -60,41 +58,6 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
             </a>
           ) : null
         }
-        menu={[
-          peutEditer ? (
-            <MenuLien
-              key="espace"
-              url={`/espaces/nouveau?site=${id}`}
-              libelle="Ajouter un espace"
-              icone="plus"
-            />
-          ) : null,
-          carte ? (
-            <MenuLien
-              key="carte"
-              url={carte}
-              libelle="Voir sur la carte"
-              icone="map"
-              cible="_blank"
-            />
-          ) : null,
-          peutSupprimer ? <MenuSep key="sep" /> : null,
-          peutSupprimer ? (
-            <MenuPost
-              key="suppr"
-              url={`/sites/${id}/supprimer`}
-              libelle={site.espaces.length ? "Désactiver le site" : "Supprimer le site"}
-              icone="trash-2"
-              csrf={page.csrf}
-              danger
-              confirm={
-                site.espaces.length
-                  ? `Ce site compte ${site.espaces.length} espace(s) : il sera désactivé, pas supprimé. Continuer ?`
-                  : "Supprimer définitivement ce site ?"
-              }
-            />
-          ) : null,
-        ]}
       />
 
       <div className="fiche-colonnes fiche-colonnes--50-50">
@@ -121,7 +84,24 @@ export default async function SitePage({ params }: { params: Promise<{ id: strin
             </Lus>
           </Section>
           {plan ? (
-            <Section titre="Carte" icone="map" id="carte">
+            <Section
+              titre="Carte"
+              icone="map"
+              id="carte"
+              droite={
+                carte ? (
+                  <a
+                    href={carte}
+                    className="btn btn-sm btn-outline-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Ouvrir ce site dans Google Maps (nouvel onglet)"
+                  >
+                    <Icone nom="external-link" taille={13} /> Ouvrir dans Google Maps
+                  </a>
+                ) : null
+              }
+            >
               <iframe
                 className="carte-site"
                 src={plan}

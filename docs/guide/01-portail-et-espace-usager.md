@@ -116,7 +116,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
   - **Simulateur de tarif** ;
   - **Horaires d'ouverture** jour par jour ;
   - **Règles et consignes** ;
-  - **Le site**, avec l'adresse, l'accès et le lien **Voir sur la carte** ;
+  - **Le site**, avec l'adresse, l'accès et le lien **Voir sur Google Maps** ;
   - **Disponibilités** : un calendrier du mois.
 - La légende du calendrier : Disponible, Partiellement réservé (jours en jaune), Complet ou fermé.
 

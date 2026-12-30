@@ -81,10 +81,19 @@ export async function chargerSite(id: number): Promise<SiteComplet | null> {
   return prisma.site.findUnique({ where: { id }, include: INCLUDE_SITE });
 }
 
-/** Le lien OpenStreetMap d'un site géolocalisé. */
-export function lienCarte(s: { lat: number | null; lng: number | null }): string | null {
-  if (s.lat === null || s.lng === null) return null;
-  return `https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=17/${s.lat}/${s.lng}`;
+/**
+ * Le lien qui ouvre un site dans Google Maps : sur ses coordonnées, à défaut sur son adresse
+ * postale (comme la carte encadrée dans la fiche). Rien si le site n'a ni l'une ni l'autre.
+ */
+export function lienCarte(s: {
+  lat: number | null;
+  lng: number | null;
+  address: string | null;
+  postalCode: string | null;
+  city: string | null;
+}): string | null {
+  const ou = s.lat !== null && s.lng !== null ? `${s.lat},${s.lng}` : adresseComplete(s);
+  return ou ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ou)}` : null;
 }
 
 /**

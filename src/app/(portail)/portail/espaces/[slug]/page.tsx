@@ -22,6 +22,7 @@ import {
 } from "@/modules/portail/catalogue";
 import { Simulateur } from "@/modules/portail/simulateur";
 import { CalendrierDispo } from "@/modules/portail/vues";
+import { lienCarte } from "@/modules/sites/server";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { getCurrentUser } from "@/server/guards";
@@ -93,10 +94,7 @@ export default async function FicheEspacePage({
     orderBy: { position: "asc" },
     select: { id: true, title: true },
   });
-  const carte =
-    site.lat && site.lng
-      ? `https://www.openstreetmap.org/?mlat=${site.lat}&mlon=${site.lng}#map=17/${site.lat}/${site.lng}`
-      : null;
+  const carte = lienCarte(site);
 
   const precedent = await retourFiche("/portail");
 
@@ -340,7 +338,7 @@ export default async function FicheEspacePage({
                   rel="noopener"
                   className="btn btn-outline-secondary btn-sm mt-2"
                 >
-                  <Icone nom="map" taille={14} /> Voir sur la carte
+                  <Icone nom="map" taille={14} /> Voir sur Google Maps
                 </a>
               ) : null}
             </Section>
