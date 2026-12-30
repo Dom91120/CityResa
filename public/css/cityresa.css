@@ -275,10 +275,12 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 /* ============================ CONTENU ============================ */
 .main-content { margin-left: var(--sidebar-w); padding: 24px 28px 48px; min-height: calc(100vh - var(--topbar-h)); }
 .page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
-/* Au-dessus de la tablette, les actions restent à droite du titre. Quand la place manque, ce sont
+/* Dès la tablette, les actions restent à droite du titre. Quand la place manque, ce sont
    elles qui passent à la ligne les premières : le bloc titre garde sa largeur naturelle et ne se
-   replie que lorsqu'il ne resterait plus 360px aux actions (deux boutons côte à côte). */
-@media (min-width: 992px) {
+   replie que lorsqu'il ne resterait plus 360px aux actions (deux boutons côte à côte).
+   Dès 768px et non 992 : sous 992px le menu de gauche se replie, la page est donc plus large à
+   800px qu'à 1000px, et y empiler titre et boutons laissait vide toute la droite de l'en-tête. */
+@media (min-width: 768px) {
   .page-header { flex-wrap: nowrap; }
   .page-header > :first-child { flex: 0 0 auto; min-width: 0; max-width: 100%; }
   .page-header > :first-child:not(:only-child) { max-width: calc(100% - 376px); }
@@ -301,6 +303,9 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 /* Sous-titre long, posé sous l'en-tête pour prendre toute la largeur au lieu de la seule colonne du
    titre : il remonte contre l'en-tête et reprend sa marge basse. */
 .page-subtitle--large { margin: -8px 0 14px; line-height: 1.25; }
+/* Sous-titre replié sous le titre : il ne dépasse pas sa largeur et laisse la place aux boutons.
+   À toutes les largeurs, pour garder la même forme quand les boutons passent sous le titre. */
+.page-subtitle--etroit { max-width: 300px; line-height: 1.2; text-wrap: balance; }
 .page-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .fil-ariane { font-size: 0.78rem; color: var(--muted); display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
 .fil-ariane a { color: var(--muted); }
@@ -325,7 +330,8 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 .card-header-custom h6, .card-titre { margin: 0; font-size: 0.95rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
 /* Sélecteur de période du tableau de bord : il se lit comme un titre, sans cadre ni fond, mais
    garde le chevron ; la liste ouverte reste à la taille des autres listes. */
-.form-select.filtre-select.periode-select:not([multiple]):not([size]) { font-size: 1.05rem; line-height: 1.3; border: 0; padding: 1px 24px 1px 0; background-color: transparent; background-position: right 2px center; color: var(--strong); min-width: 0; field-sizing: content; }
+/* Il tient lieu de titre au tableau de bord : taille et graisse de .page-title. */
+.form-select.filtre-select.periode-select:not([multiple]):not([size]) { font-size: 1.35rem; font-weight: 600; line-height: 1.2; border: 0; padding: 1px 24px 1px 0; background-color: transparent; background-position: right 2px center; color: var(--strong); min-width: 0; field-sizing: content; padding-right: 28px; }
 .filtre-select.periode-select option { font-size: 0.875rem; font-weight: 400; }
 /* Rappel de la période comptée, à côté du titre d'un bloc ou du chiffre d'un en-tête. */
 .periode-rappel { color: var(--muted); font-size: 0.766rem; font-weight: 400; }

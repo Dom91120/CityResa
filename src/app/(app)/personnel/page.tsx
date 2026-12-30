@@ -130,14 +130,19 @@ export default async function PersonnelPage({
       <div className="page-header">
         <div>
           <h1 className="page-title">
-            Planning de service{" "}
-            <span className="page-count">
-              {fen.label}
-              {fen.vue === "jour" && feries[fen.date] ? ` · ${feries[fen.date]}` : ""}
-              {fen.vue === "jour" && vacances[fen.date] ? ` · ${vacances[fen.date]}` : ""}
-            </span>
+            Planning de service
+            {/* La période se lit dans la barre du dessous : la pastille ne signale plus que le jour
+                férié ou les vacances, en vue Jour. */}
+            {fen.vue === "jour" && (feries[fen.date] || vacances[fen.date]) ? (
+              <>
+                {" "}
+                <span className="page-count">
+                  {[feries[fen.date], vacances[fen.date]].filter(Boolean).join(" · ")}
+                </span>
+              </>
+            ) : null}
           </h1>
-          <p className="page-subtitle">
+          <p className="page-subtitle page-subtitle--etroit">
             {vacations.length} vacation{vacations.length > 1 ? "s" : ""} · {resume.total} créneau
             {resume.total > 1 ? "x" : ""} réservé{resume.total > 1 ? "s" : ""}
             {resume.total

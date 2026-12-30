@@ -119,7 +119,7 @@ export default async function DashboardPage({
           <form method="GET" className="d-flex align-items-center gap-2" data-auto-submit>
             <select
               name="periode"
-              className="form-select filtre-select periode-select fw-medium"
+              className="form-select filtre-select periode-select"
               defaultValue={p.cle}
               aria-label="Période"
             >
