@@ -851,7 +851,9 @@ a.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); c
    que les alertes, en tête de la colonne de droite sur grand écran, remontent sous les chiffres
    du mois au lieu de passer après les graphiques. Le reste garde son ordre. */
 @media (max-width: 1199px) {
-  .dash-grid { grid-template-columns: 1fr; }
+  /* minmax(0, …) : sans ce plancher nul, un texte insécable d'une carte fixe la largeur de la
+     colonne et la page dépasse d'un petit téléphone. */
+  .dash-grid { grid-template-columns: minmax(0, 1fr); }
   .dash-grid > .dash-col { display: contents; }
   .dash-grid .dash-alertes { order: -1; }
 }
@@ -913,6 +915,15 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 @container (min-width: 1100px) {
   .planning-barre--une-ligne-large > .planning-barre-vide { display: none; }
   .planning-barre--une-ligne-large > form { flex: 1 1 0; min-width: max-content; order: 0; }
+}
+/* Vue Liste sur téléphone : le cadre de la période (étendue, dates, flèches) dépasse la barre. Le
+   menu de l'étendue prend sa propre ligne, en tête du cadre ; les dates passent dessous. */
+@container (max-width: 380px) {
+  .planning-barre > div.d-flex { flex-wrap: wrap; max-width: 100%; }
+  .planning-barre .periode--menu { flex-wrap: wrap; }
+  .planning-barre .periode--menu > .dropdown { flex: 1 1 100%; border-right: 0; border-bottom: 1px solid var(--line); }
+  .planning-barre .periode--menu > .dropdown > .btn.btn { border-radius: 9px 9px 0 0; padding-block: 5px; }
+  .planning-barre .periode--menu > :is(.periode-fleche, .periode-date):last-child { border-radius: 0 0 9px 0; }
 }
 /* Barre très étroite (petit téléphone) : les cinq filtres ne tiennent plus sur une ligne, ils se
    replient, calés à gauche. */
