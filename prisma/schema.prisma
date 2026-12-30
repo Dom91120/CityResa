@@ -678,7 +678,8 @@ model Organisation {
   /// Compte validé par la collectivité (accès aux tarifs et espaces réservés).
   validatedAt       DateTime?    @map("validated_at") @db.Timestamptz
   isActive          Boolean      @default(true) @map("is_active")
-  /// Association conventionnée avec la Ville : prioritaire dans les campagnes de créneaux.
+  /// Convention signée avec la Ville : une association ou une entreprise, jamais un service, une
+  /// collectivité ou un particulier. Une association conventionnée est prioritaire dans les campagnes.
   conventionnee     Boolean      @default(false)
   /// Association sportive : dossier de subvention et plan de budget sportifs.
   sportive          Boolean      @default(false)
