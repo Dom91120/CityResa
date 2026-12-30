@@ -755,6 +755,13 @@ textarea.form-control { min-height: 90px; }
    garde la hauteur d'une ligne à pastille simple (22,1 px). */
 .statut-date .chip-long { margin-block: -2.7px; }
 .liste-lignes .pastille .chip-long, .statut-date .chip-long, .chip-deux-lignes { width: min-content; max-width: 84px; white-space: normal; justify-content: center; text-align: center; font-size: 0.64rem; line-height: 1.05; padding: 3px 10px; border-radius: 10px; }
+/* Pastille de la colonne Organisation (Valorisation) : le type, sur deux lignes quand il se complète
+   de « conventionnée ». Le corps, les coins et les marges des pastilles de la colonne Seuils. */
+.pastille-organisation { flex-shrink: 0; }
+/* Organisation conventionnée : la teinte de son type, cernée d'un liseré de la couleur du texte
+   (tracé en ombre interne : la pastille garde ses dimensions). */
+.chip-liseree { box-shadow: inset 0 0 0 1px currentColor; }
+.pastille-organisation .chip { display: inline-block; text-align: center; font-size: 0.64rem; line-height: 1.05; padding: 3px 10px; border-radius: 10px; }
 .liste-lignes small { display: block; margin-top: 3px; color: var(--muted); font-size: 0.76rem; }
 #documents > .section-corps { line-height: 1.15; }
 .pieces-attendues li > span:not(.chip) { line-height: 1; }

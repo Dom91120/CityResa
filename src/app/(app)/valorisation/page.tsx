@@ -3,6 +3,7 @@ import { VideBloc } from "@/components/liste";
 import { Chip, TypeOrganisation } from "@/components/macros";
 import { CarteStat } from "@/components/stats";
 import { lienApercu } from "@/lib/apercu-pdf";
+import { ORGANISATION_TYPE_TEINTES, ORGANISATION_TYPES } from "@/lib/constantes";
 import { dateCourte, montant, pluriel } from "@/lib/libelles";
 import { seuilsFranchis, totaux } from "@/lib/valorisation";
 import { contexteModule } from "@/server/module";
@@ -216,7 +217,22 @@ export default async function ValorisationPage({
                           >
                             {l.nom}
                           </a>
-                          <TypeOrganisation type={l.type} />
+                          {/* Une seule pastille : le type, complété de « conventionnée » quand la case de
+                              la fiche est cochée. La colonne Seuils ne garde que l'obligation. */}
+                          <div className="pastille-organisation">
+                            {l.conventionnee && l.type ? (
+                              <Chip
+                                teinte={ORGANISATION_TYPE_TEINTES[l.type] ?? "slate"}
+                                classes="chip-liseree"
+                              >
+                                {ORGANISATION_TYPES[l.type] ?? l.type}
+                                <br />
+                                {l.type === "service_interne" ? "conventionné" : "conventionnée"}
+                              </Chip>
+                            ) : (
+                              <TypeOrganisation type={l.type} />
+                            )}
+                          </div>
                         </div>
                         {l.dossiers.length ? (
                           <details className="mt-1 small">
@@ -238,7 +254,9 @@ export default async function ValorisationPage({
                         ) : null}
                       </td>
                       <td className="text-center">{l.nbDossiers}</td>
-                      <td className="text-end text-nowrap">{l.heures.toLocaleString("fr-FR")} h</td>
+                      <td className="text-center text-nowrap">
+                        {l.heures.toLocaleString("fr-FR")} h
+                      </td>
                       <td className="text-end text-nowrap">{montant(l.valeurReference)}</td>
                       <td className="text-end text-nowrap">{montant(l.redevance)}</td>
                       <td className="text-end text-nowrap fw-medium">{montant(l.avantage)}</td>
@@ -255,8 +273,6 @@ export default async function ValorisationPage({
                           </div>
                         ) : null}
                       </td>
-                      {/* L'obligation (seuil franchi) puis sa réponse : « Conventionnée » se lit ici,
-                          et non près du nom, qui garde toute la largeur de sa colonne. */}
                       <td className="text-center">
                         <div className="d-flex flex-column align-items-center gap-1">
                           {f.certification ? (
@@ -265,18 +281,13 @@ export default async function ValorisationPage({
                             </Chip>
                           ) : f.convention ? (
                             <Chip
-                              teinte={l.conventionnee ? "sky" : "amber"}
+                              teinte={l.conventionnee ? "emerald" : "amber"}
                               classes="chip-deux-lignes"
                             >
                               Convention obligatoire
                             </Chip>
                           ) : null}
-                          {l.conventionnee ? (
-                            <Chip teinte="emerald" classes="chip-deux-lignes">
-                              Conventionnée
-                            </Chip>
-                          ) : null}
-                          {!f.certification && !f.convention && !l.conventionnee ? (
+                          {!f.certification && !f.convention ? (
                             <span className="text-faint">—</span>
                           ) : null}
                         </div>
