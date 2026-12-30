@@ -481,7 +481,12 @@ export default async function PlanningPage({
         <VueSemaine {...props} />
       )}
       {espaces.length && fen.vue !== "liste" ? (
-        <LegendePlanning couleur={couleur} suivi={page.features} vue={fen.vue} />
+        <LegendePlanning
+          couleur={couleur}
+          suivi={page.features}
+          vue={fen.vue}
+          agenda={fen.vue === "semaine" && espaces.length === 1}
+        />
       ) : null}
 
       {peutEditer ? (

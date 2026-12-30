@@ -1088,7 +1088,7 @@ a.pastille-action:hover::after { background: color-mix(in srgb, var(--primary) 1
 /* Heures et précision à la suite, sur trois lignes au plus (vacations du planning de service). */
 .evt .evt-ligne { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; padding-block: 0.14em; margin-block: -0.14em; }
 .evt .evt-qui { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-.evt--bloque, .bande, .jour-bloque, .fonds-bloques, .frise-bloque { --hachures-blocage: repeating-linear-gradient(135deg, var(--jaune-blocage) var(--ph, 0px), var(--jaune-blocage) calc(var(--ph, 0px) + 8px), var(--gris-blocage) calc(var(--ph, 0px) + 8px), var(--gris-blocage) calc(var(--ph, 0px) + 16px)); }
+.evt--bloque, .bande, .jour-bloque, .fonds-bloques, .frise-bloque, .agenda-bloque { --hachures-blocage: repeating-linear-gradient(135deg, var(--jaune-blocage) var(--ph, 0px), var(--jaune-blocage) calc(var(--ph, 0px) + 8px), var(--gris-blocage) calc(var(--ph, 0px) + 8px), var(--gris-blocage) calc(var(--ph, 0px) + 16px)); }
 .evt--bloque { background: var(--hachures-blocage); border-left-color: var(--faint); color: var(--muted); }
 /* Blocage : « Premier jour entier » ou « Dernier jour entier » coché, l'heure correspondante
    s'efface (elle n'est pas lue) en gardant sa place ; les deux cochés, la ligne disparaît. */
@@ -1601,6 +1601,22 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
 .planning-agenda .agenda-item { position: absolute; min-height: 22px; padding: 1px 3px 1px 2px; box-sizing: border-box; z-index: 1; }
 .planning-agenda .agenda-item:hover { z-index: 2; }
 .planning-agenda .agenda-item > .evt { height: 100%; margin: 0; }
+/* L'agenda d'un espace (planning, vue Semaine, un seul espace) : heures de fermeture grisées,
+   une case par heure pour réserver, blocages hachurés à leurs heures. */
+.planning-agenda .agenda-mention { display: block; text-align: center; font-size: 0.66rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.planning-agenda .agenda-mention--blocage { color: var(--strong); font-weight: 600; text-decoration: none; }
+.planning-agenda .agenda-mention--blocage:hover { color: var(--primary); text-decoration: underline; }
+.planning-agenda .agenda-mention > .lucide { vertical-align: -1px; }
+.planning-agenda .agenda-plage--ferme { background: var(--gris-planning); }
+.planning-agenda--espace td.jour-cellule { cursor: default; }
+.planning-agenda--espace td.jour-cellule:hover { background: var(--surface); }
+.planning-agenda .agenda-case { position: absolute; left: 0; right: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.66rem; font-weight: 600; color: var(--primary-text); }
+.planning-agenda .agenda-case:hover { background: var(--primary-soft); }
+.planning-agenda .agenda-case:hover::after { content: "+ " attr(data-libelle); }
+.planning-agenda .agenda-bloque { position: absolute; left: 0; right: 0; overflow: hidden; background: var(--hachures-blocage); text-decoration: none; }
+.planning-agenda .agenda-bloque-texte { display: block; margin: 4px 4px 0; font-size: 0.66rem; font-weight: 600; line-height: 1.2; color: var(--strong); }
+.planning-agenda .agenda-bloque:hover .agenda-bloque-texte, .planning-agenda .agenda-bloque:focus-visible .agenda-bloque-texte { color: var(--primary); text-decoration: underline; }
+.planning-agenda .agenda-bloque-texte > .lucide { vertical-align: -1px; }
 .planning-agenda .evt .evt-ligne { -webkit-line-clamp: 2; line-clamp: 2; }
 
 /* ── Planning de service, vue Jour : frise horaire ──
@@ -1709,6 +1725,8 @@ a.bande.bande--sans-bulle > .bulle-blocage.bulle-blocage { display: none; }
 /* Légende de la vue Jour du planning. */
 .legende-frise { padding-left: 9.5px; }
 .legende-frise .list-inline-item:not(:last-child) { margin-right: 14px; }
+.legende-frise > .legende-saut { display: block; height: 4px; }
+.legende-frise abbr[title] { text-decoration: none; cursor: default; }
 /* Les fonds de cases de la légende du planning (.legende-fond : coins carrés, sans liseré). */
 .legende-fond.legende-blocage { background: repeating-linear-gradient(135deg, var(--jaune-blocage), var(--jaune-blocage) 3px, var(--gris-blocage) 3px, var(--gris-blocage) 6px); }
 .legende-fond.legende-weekend { background: var(--gris-planning); }

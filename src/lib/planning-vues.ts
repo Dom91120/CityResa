@@ -83,7 +83,17 @@ export function seuilArchives(annees: number, maintenant: Date): Date | null {
   return d;
 }
 
-export function legende(mode: Couleur, suivi: Suivi = SANS_SUIVI): [string, string][] {
+/** Les statuts d'une demande dont la décision reste à prendre : liseré en pointillés au planning. */
+export const STATUTS_ATTENTE: readonly string[] = ["a_traiter", "en_traitement"];
+
+/**
+ * Les teintes de la légende : libellé, couleur et, par statut, si la vignette est en pointillés
+ * (demande dont la décision reste à prendre).
+ */
+export function legende(
+  mode: Couleur,
+  suivi: Suivi = SANS_SUIVI,
+): [libelle: string, couleur: string, attente?: boolean][] {
   if (mode === "statut")
     return (
       Object.entries(RESERVATION_STATUS) as [
@@ -92,7 +102,11 @@ export function legende(mode: Couleur, suivi: Suivi = SANS_SUIVI): [string, stri
       ][]
     )
       .filter(([k]) => STATUTS_PLANNING.includes(k))
-      .map(([k, v]) => [statutAgent(k, suivi).label, `var(--${v.teinte}-text)`]);
+      .map(([k, v]) => [
+        statutAgent(k, suivi).label,
+        `var(--${v.teinte}-text)`,
+        STATUTS_ATTENTE.includes(k),
+      ]);
   if (mode === "usager")
     return Object.entries(ORGANISATION_TYPE_TEINTES).map(([k, t]) => [
       LIBELLES_TYPES[k] ?? k,

@@ -17,7 +17,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions 
 - Sous le titre : le nombre d'espaces et de créneaux réservés, et, s'il y en a, de blocages. La période se lit dans la barre du dessous ; en vues **Semaine** et **Jour**, une pastille à côté du titre signale les jours fériés et les vacances scolaires de la période (« Jour de l'an · Vacances de Noël »).
 - La barre d'outils : **Semaine type**, le bouton des éditions (**Semaine A4** au départ), **Bloquer un créneau** et **Nouvelle réservation**.
 - Les onglets **Semaine**, **Mois**, **Jour** et **Liste**, la période en cours, encadrée de deux flèches pour passer à la période précédente ou suivante, avec dans le même cadre l'icône d'agenda qui ouvre un calendrier pour aller à une date, puis l'icône du calendrier fléché pour revenir à aujourd'hui.
-- Sous le tableau des vues Semaine, Mois et Jour, une **légende** : ce que dit la couleur d'un créneau, fond et liseré (par défaut, le statut du dossier : ambre « À traiter », bleu « Complément demandé », rose « À signer », violet « Paiement attendu », vert « Confirmée », gris « Terminée »), le liseré en pointillés d'une **demande à traiter**, puis les fonds de cases : les hachures jaunes et grises d'un **blocage** et le fond propre à la vue (**Week-end et jours fériés** en vue Semaine, **Jour d'un autre mois** et **Jour férié** en vue Mois, **Fermé** en vue Jour).
+- Sous le tableau des vues Semaine, Mois et Jour, une **légende** : ce que dit la couleur d'un créneau, fond et liseré (par défaut, le statut du dossier : ambre « À traiter », bleu « Compl. demandé » (complément demandé), rose « À signer », violet « Paiement attendu », vert « Confirmée », gris « Terminée » ; les deux premières pastilles ont un **liseré en pointillés**, celui d'une demande dont la décision reste à prendre ; en couleur par espace ou par type d'usager, une pastille « Demande à traiter » le rappelle), puis, sur une seconde ligne, les fonds de cases : les hachures jaunes et grises d'un **blocage** et le fond propre à la vue (**Week-end et jours fériés** en vue Semaine, **Jour d'un autre mois** et **Jour férié** en vue Mois, **Fermé** en vue Jour).
 - Les **jours fériés** sont grisés comme un week-end et nommés : sous la date de la colonne en vue Semaine (« Noël »), à côté du numéro du jour en vue Mois, dans le titre de la page en vue Jour. Ce sont ceux du **Calendrier** (un pont ajouté à la main compris) et les fériés légaux. Un jour férié reste réservable : il est seulement signalé. Le planning du matériel, le planning de service et les éditions PDF (planning de la semaine, feuille de salle) les signalent de la même façon.
 - Les **vacances scolaires** du calendrier des saisons se voient par un filet bleu canard en haut du jour : avec la mention « vacances » sous la date en vue Semaine (leur nom au survol), leur nom à côté du numéro du premier jour et de chaque lundi en vue Mois, et dans le titre de la page en vue Jour. Le fond de la case ne change pas : un jour de vacances se réserve comme un autre. Sans vacances importées pour la saison (**Administration → Calendrier des saisons**), rien ne s'affiche. Le planning du matériel, le planning de service et les éditions PDF datées (planning hebdomadaire, feuille de salle) les signalent aussi ; la semaine type, qui n'a pas de date, non.
 - Les filtres, à droite : **Sites** (le bouton au repère de carte) et **Espaces** (le bouton à la porte) ouvrent des cases à cocher : vous pouvez retenir plusieurs sites et plusieurs espaces ; rien de coché = tous. Viennent ensuite **Filtrer les créneaux** (le bouton à l'entonnoir) et **Affichage** (le bouton à la palette : couleur des créneaux et regroupement des espaces). Ces boutons sont réduits à leur icône ; leur nom et le choix en cours se lisent en les survolant. Un filtre actif se teinte en vert pâle et affiche le nombre de choix retenus (« 2 » sur le bouton des espaces : deux espaces cochés). Sur un écran assez large, vues, période et filtres tiennent sur une seule ligne.
@@ -46,6 +46,19 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions 
 *Figure — la réfection du sol du Terrain multisport, une semaine de janvier 2027 : toute la ligne est hachurée, le motif et la période s'écrivent une fois.*
 
 - Un agent rattaché à certains espaces ne voit que ceux-ci.
+
+**La semaine d'un seul espace** — Quand le filtre **Espaces** ne retient qu'un espace (ou que votre périmètre n'en compte qu'un), la vue Semaine devient son **agenda** : ses jours en colonnes et les **heures en ordonnée**, de 7 h à minuit, davantage si un créneau commence plus tôt. La fiche de l'espace (nom, site) tient la place du mot « Espace ».
+
+![L'agenda d'un espace](captures/planning-agenda.webp)
+
+*Figure — la semaine de la Salle de la Folie Desmares : la maintenance du mardi hachure ses heures, l'entraînement du jeudi se pose de 20 h à 22 h 30, les heures de fermeture sont grisées.*
+
+- Chaque créneau se pose **à ses heures** et occupe la hauteur de sa durée ; deux créneaux simultanés se partagent la largeur du jour.
+- La ligne **Ouverture** rappelle les heures d'ouverture de chaque jour (« Fermé » un jour de fermeture) ; en dessous, les **heures de fermeture sont grisées**. Ici le gris ne signale plus le week-end. La ligne n'apparaît pas pour un espace sans horaires ni blocage.
+- Un blocage de quelques heures **hachure ses heures**, avec son motif ; un clic l'ouvre. Un jour bloqué en entier a toute sa colonne hachurée et son motif sur la ligne **Ouverture**.
+- **Cliquer une heure libre** ouvre une réservation de cet espace, ce jour-là, à cette heure (un « + 14h » apparaît au survol).
+- Une étiquette se **glisse sur un autre jour** comme dans la grille : ses heures sont conservées. Pour changer l'heure, passez en vue **Jour**.
+- Avec deux espaces ou plus, la grille habituelle revient.
 
 ## 3.2 La vue jour
 
@@ -147,7 +160,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions 
 
 **Comment faire**
 
-1. En vue **Semaine**, faites glisser l'étiquette vers un autre jour sur la ligne du même espace : les heures sont conservées.
+1. En vue **Semaine**, faites glisser l'étiquette vers un autre jour sur la ligne du même espace : les heures sont conservées. Dans l'agenda d'un seul espace, déposez-la dans la colonne d'un autre jour.
 2. En vue **Jour**, faites-la glisser vers la gauche ou la droite sur la ligne du même espace : elle se décale d'autant d'heures que vous la déplacez de cases, quel que soit l'endroit où vous l'avez saisie ; ses minutes et sa durée sont conservées. La case où elle commencera est mise en évidence.
 3. Une fenêtre de confirmation rappelle la nouvelle date et les nouvelles heures. Cliquez sur **Confirmer**.
 4. La page se recharge avec un message de réussite ou la raison du refus.

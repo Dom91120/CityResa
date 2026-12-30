@@ -339,6 +339,13 @@ const CAPTURES = [
     url: "/planning?vue=jour&date={jour:Exposition des ateliers}",
     hauteur: 1500,
   },
+  {
+    nom: "planning-agenda",
+    compte: "gestionnaire",
+    // Un seul espace : la semaine devient son agenda (Salle de la Folie Desmares, espace 7).
+    url: "/planning?espace=7",
+    hauteur: 1500,
+  },
   { nom: "planning-mois", compte: "gestionnaire", url: "/planning?vue=mois", hauteur: 1500 },
   { nom: "planning-liste", compte: "gestionnaire", url: "/planning?vue=liste", hauteur: 1500 },
   {

@@ -12,6 +12,9 @@ import { hm } from "@/lib/paris-time";
 const FRISE_NIVEAU = 50;
 const FRISE_MARGE = 6;
 
+/** La hauteur d'une heure d'un agenda (heures en ordonnée : une personne, un espace), en pixels. */
+export const AGENDA_HEURE = 44;
+
 /** Un élément à poser sur la frise : ses minutes dans la journée et ce qu'il affiche. */
 export type ElementFrise = PlageMinutes & { cle: string; rendu: ReactNode };
 

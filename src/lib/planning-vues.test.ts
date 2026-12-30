@@ -62,6 +62,12 @@ describe("couleur", () => {
     expect(legende("statut").map(([l]) => l)).toContain("Confirmée");
     // Un dossier terminé reste au planning : sa couleur a sa ligne de légende, une seule.
     expect(legende("statut").map(([l]) => l)).toContain("Terminée");
+    // Les pointillés : les deux statuts dont la décision reste à prendre, et eux seuls.
+    expect(
+      legende("statut")
+        .filter(([, , attente]) => attente)
+        .map(([l]) => l),
+    ).toEqual(["À traiter", "Complément demandé"]);
     expect(legende("statut").map(([l]) => l)).not.toContain("Archivée");
     expect(legende("usager").length).toBe(6);
   });

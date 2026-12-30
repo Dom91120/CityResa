@@ -4,10 +4,16 @@
  * réservation préremplie (planning.js lit data-creer).
  */
 import type { ReactNode } from "react";
-import { type ElementFrise, EnteteFrise, PisteFrise, styleFrise } from "@/components/frise";
+import {
+  AGENDA_HEURE,
+  type ElementFrise,
+  EnteteFrise,
+  PisteFrise,
+  styleFrise,
+} from "@/components/frise";
 import { Icone } from "@/components/icones";
 import { StatutResa } from "@/components/macros";
-import { type PlageMinutes, soustraire } from "@/lib/affectation";
+import { libellePlages, type PlageMinutes, soustraire } from "@/lib/affectation";
 import { cautionAttendue } from "@/lib/caution";
 import {
   JOURS_ISO,
@@ -17,9 +23,17 @@ import {
   statutAgent,
 } from "@/lib/constantes";
 import { ymdUtc } from "@/lib/date-utc";
-import { bornesFrise, minutesDuJour, ouvertureDuJour, positionFrise } from "@/lib/frise";
+import {
+  bornesFrise,
+  empiler,
+  graduations,
+  libelleHeure,
+  minutesDuJour,
+  ouvertureDuJour,
+  positionFrise,
+} from "@/lib/frise";
 import { dateCourte, periode as libellePeriode, nomCourt } from "@/lib/libelles";
-import { parisMidnight, parisParts, toParisWall } from "@/lib/paris-time";
+import { hm, parisMidnight, parisParts, toParisWall } from "@/lib/paris-time";
 import {
   blocageLong,
   blocagesAffiches,
@@ -34,6 +48,7 @@ import {
   joursTouches,
   legende,
   partDuJour,
+  STATUTS_ATTENTE,
   segmentBande,
 } from "@/lib/planning-vues";
 import { avecRetour } from "@/lib/url";
@@ -46,7 +61,7 @@ import {
   type Fenetre,
 } from "@/modules/planning/server";
 
-const ATTENTE = ["a_traiter", "en_traitement"];
+const ATTENTE = STATUTS_ATTENTE;
 
 function urlCreer(espaceId: number, jour: string, heureDebut?: string): string {
   return `/reservations/nouvelle?espace=${espaceId}&date=${jour}${heureDebut ? `&heure_debut=${heureDebut}` : ""}`;
@@ -419,6 +434,272 @@ function enteteJour(jour: string): string {
   return `${JOURS_ISO[p.weekday - 1].court} ${String(w.da).padStart(2, "0")}/${String(w.mo).padStart(2, "0")}`;
 }
 
+/** L'en-tête d'un jour de la semaine : la date, puis « aujourd'hui », le férié ou les vacances. */
+function ThJour({
+  j,
+  aujourdhui,
+  feries,
+  vacances,
+}: {
+  j: string;
+  aujourdhui: string;
+  feries: Record<string, string>;
+  vacances: Record<string, string>;
+}) {
+  return (
+    <th
+      className={
+        [j === aujourdhui ? "aujourdhui" : "", vacances[j] ? "vacances" : ""]
+          .filter(Boolean)
+          .join(" ") || undefined
+      }
+    >
+      {enteteJour(j)}
+      {j === aujourdhui ? <span className="d-block small fw-normal">aujourd'hui</span> : null}
+      {feries[j] ? (
+        <span className="d-block small fw-normal entete-ferie" title={`Jour férié : ${feries[j]}`}>
+          {feries[j]}
+        </span>
+      ) : null}
+      {vacances[j] && !feries[j] ? (
+        <span className="d-block small fw-normal entete-vacances" title={vacances[j]}>
+          vacances
+        </span>
+      ) : null}
+    </th>
+  );
+}
+
+/**
+ * La semaine d'un seul espace : ses jours en colonnes, les heures en ordonnée, comme l'agenda
+ * d'une personne au planning de service. Les créneaux se posent à leurs heures (deux créneaux
+ * simultanés se partagent la largeur du jour), les heures de fermeture sont grisées, un blocage
+ * de quelques heures hachure ses heures et un blocage du jour entier toute la colonne. Cliquer
+ * une heure libre y ouvre une réservation ; un créneau se glisse sur un autre jour, à la même
+ * heure. Le placement vient de `lib/frise.ts`.
+ */
+function AgendaEspace({
+  e,
+  fen,
+  creneaux,
+  blocages,
+  peutEditer,
+  aujourdhui,
+  feries,
+  vacances,
+  retour,
+  couleur,
+  suivi,
+}: {
+  e: EspacePlanning;
+  fen: Fenetre;
+  creneaux: EvtResa[];
+  blocages: Blocage[];
+  peutEditer: boolean;
+  aujourdhui: string;
+  feries: Record<string, string>;
+  vacances: Record<string, string>;
+  retour: string;
+  couleur: Couleur;
+  suivi: Suivi;
+}) {
+  const editable = peutEditer && !e.lectureSeule;
+  const duEspace = blocages.filter((b) => b.espaceId === e.id);
+  const periodes = e.horairesSaisons.map((h) => ({
+    debut: ymdUtc(h.saison.startDate),
+    fin: ymdUtc(h.saison.endDate),
+    openHours: h.openHours,
+  }));
+  const colonnes = fen.jours.map((j) => {
+    const bloque = duEspace.filter((b) => couvreJour(b, j));
+    return {
+      jour: j,
+      bloque,
+      ouverture: ouvertureDuJour(e.openHours, periodes, j),
+      // Sur un jour bloqué en entier, les autres blocages ne se dessinent pas.
+      blocs: bloque.length
+        ? []
+        : blocagesAffiches(duJour(duEspace, j), j).flatMap((b) => {
+            const m = minutesDuJour(b, j);
+            return m ? [{ b, m }] : [];
+          }),
+      elements: duJour(
+        creneaux.filter((c) => c.espaceId === e.id),
+        j,
+      ).flatMap((ev): ElementFrise[] => {
+        const m = minutesDuJour(ev, j);
+        return m
+          ? [
+              {
+                ...m,
+                cle: `c${ev.id}`,
+                rendu: (
+                  <Evt
+                    retour={retour}
+                    e={ev}
+                    espace={e}
+                    jour={j}
+                    couleur={couleur}
+                    suivi={suivi}
+                    sansEspace
+                    deplacable={editable && STATUTS_DEPLACABLES.includes(ev.status)}
+                  />
+                ),
+              },
+            ]
+          : [];
+      }),
+    };
+  });
+  // Les mêmes heures pour tous les jours ; seuls les créneaux élargissent l'échelle.
+  const bornes = bornesFrise(colonnes.flatMap((c) => c.elements));
+  const heures = graduations(bornes);
+  const hauteur = (heures.length - 1) * AGENDA_HEURE;
+  // La ligne du haut n'a de sens que si l'espace déclare des horaires ou porte un blocage.
+  const avecResume = colonnes.some((c) => c.ouverture || c.bloque.length);
+  return (
+    <div className="planning planning-agenda planning-agenda--espace">
+      <table style={{ "--agenda-heure": `${AGENDA_HEURE}px` } as React.CSSProperties}>
+        <thead>
+          <tr>
+            {/* Un seul espace : sa fiche de ligne tient la place du mot « Espace ». */}
+            <th className="col-espace">
+              <EspaceCell e={e} retour={retour} />
+            </th>
+            {fen.jours.map((j) => (
+              <ThJour key={j} j={j} aujourdhui={aujourdhui} feries={feries} vacances={vacances} />
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {avecResume ? (
+            <tr className="agenda-resume">
+              <td className="col-espace">
+                <span className="agenda-libelle">Ouverture</span>
+              </td>
+              {colonnes.map((c) => (
+                <td key={c.jour} className={c.bloque.length ? "jour-bloque" : undefined}>
+                  {c.bloque.length ? (
+                    c.bloque.map((b) => (
+                      <a
+                        key={b.id}
+                        href={`/planning/blocage/${b.id}`}
+                        className="agenda-mention agenda-mention--blocage"
+                        title={`${b.motif || "Indisponible"} · ${heuresDuJour(b, c.jour)}`}
+                      >
+                        <Icone nom="ban" taille={10} /> {b.motif || "Indisponible"}
+                      </a>
+                    ))
+                  ) : c.ouverture ? (
+                    <span className="agenda-mention">
+                      {c.ouverture.length ? libellePlages(c.ouverture) : "Fermé"}
+                    </span>
+                  ) : null}
+                </td>
+              ))}
+            </tr>
+          ) : null}
+          <tr className="agenda-heures">
+            <td className="col-espace">
+              <div className="agenda-echelle" style={{ height: hauteur }} aria-hidden="true">
+                {heures.slice(1, -1).map((m) => (
+                  <span
+                    key={m}
+                    style={{ top: `${positionFrise({ debutMin: m, finMin: m }, bornes).gauche}%` }}
+                  >
+                    {libelleHeure(m)}
+                  </span>
+                ))}
+              </div>
+            </td>
+            {colonnes.map((c) => {
+              const { places, niveaux } = empiler(c.elements);
+              // On ne réserve pas (et on ne dépose rien) un jour bloqué en entier.
+              const reservable = editable && !c.bloque.length;
+              return (
+                <td
+                  key={c.jour}
+                  className={
+                    `${reservable ? "jour-cellule" : ""}${c.bloque.length ? " jour-bloque" : ""}`.trim() ||
+                    undefined
+                  }
+                  data-jour={reservable ? c.jour : undefined}
+                  data-espace-id={reservable ? e.id : undefined}
+                >
+                  <div className="agenda-jour" style={{ height: hauteur }}>
+                    {(c.ouverture && !c.bloque.length
+                      ? soustraire([JOURNEE], c.ouverture)
+                      : []
+                    ).map((pl) => {
+                      const pos = positionFrise(pl, bornes);
+                      return pos.largeur > 0 ? (
+                        <span
+                          key={pl.debutMin}
+                          className="agenda-plage agenda-plage--ferme"
+                          style={{ top: `${pos.gauche}%`, height: `${pos.largeur}%` }}
+                          title={`Fermé : ${libellePlages([pl])}`}
+                        />
+                      ) : null;
+                    })}
+                    {reservable
+                      ? heures.slice(0, -1).map((m) => (
+                          <div
+                            key={m}
+                            className="agenda-case jour-cellule"
+                            style={{
+                              top: `${positionFrise({ debutMin: m, finMin: m }, bornes).gauche}%`,
+                              height: AGENDA_HEURE,
+                            }}
+                            data-creer={urlCreer(e.id, c.jour, hm(m))}
+                            data-libelle={libelleHeure(m)}
+                            title={`Cliquer pour réserver à ${libelleHeure(m)}`}
+                          />
+                        ))
+                      : null}
+                    {c.blocs.map(({ b, m }) => {
+                      const pos = positionFrise(m, bornes);
+                      return (
+                        <a
+                          key={b.id}
+                          href={`/planning/blocage/${b.id}`}
+                          className="agenda-bloque"
+                          style={{ top: `${pos.gauche}%`, height: `${pos.largeur}%` }}
+                          title={`${b.motif || "Indisponible"} · ${heuresDuJour(b, c.jour)}`}
+                        >
+                          <span className="agenda-bloque-texte">
+                            <Icone nom="ban" taille={10} /> {b.motif || "Indisponible"}
+                          </span>
+                        </a>
+                      );
+                    })}
+                    {places.map(({ element, niveau }) => {
+                      const pos = positionFrise(element, bornes);
+                      return (
+                        <div
+                          key={element.cle}
+                          className="agenda-item"
+                          style={{
+                            top: `${pos.gauche}%`,
+                            height: `${pos.largeur}%`,
+                            left: `${(niveau / niveaux) * 100}%`,
+                            width: `${100 / niveaux}%`,
+                          }}
+                        >
+                          {element.rendu}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </td>
+              );
+            })}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function VueSemaine({
   fen,
   espaces,
@@ -433,6 +714,23 @@ export function VueSemaine({
   suivi = SANS_SUIVI,
   groupe = "",
 }: VueProps) {
+  // Un seul espace : ses jours en colonnes, les heures en ordonnée.
+  if (espaces.length === 1)
+    return (
+      <AgendaEspace
+        e={espaces[0]}
+        fen={fen}
+        creneaux={creneaux}
+        blocages={blocages}
+        peutEditer={peutEditer}
+        aujourdhui={aujourdhui}
+        feries={feries}
+        vacances={vacances}
+        retour={retour}
+        couleur={couleur}
+        suivi={suivi}
+      />
+    );
   return (
     <div className="planning">
       <table>
@@ -440,32 +738,7 @@ export function VueSemaine({
           <tr>
             <th className="col-espace">Espace</th>
             {fen.jours.map((j) => (
-              <th
-                key={j}
-                className={
-                  [j === aujourdhui ? "aujourdhui" : "", vacances[j] ? "vacances" : ""]
-                    .filter(Boolean)
-                    .join(" ") || undefined
-                }
-              >
-                {enteteJour(j)}
-                {j === aujourdhui ? (
-                  <span className="d-block small fw-normal">aujourd'hui</span>
-                ) : null}
-                {feries[j] ? (
-                  <span
-                    className="d-block small fw-normal entete-ferie"
-                    title={`Jour férié : ${feries[j]}`}
-                  >
-                    {feries[j]}
-                  </span>
-                ) : null}
-                {vacances[j] && !feries[j] ? (
-                  <span className="d-block small fw-normal entete-vacances" title={vacances[j]}>
-                    vacances
-                  </span>
-                ) : null}
-              </th>
+              <ThJour key={j} j={j} aujourdhui={aujourdhui} feries={feries} vacances={vacances} />
             ))}
           </tr>
         </thead>
@@ -960,6 +1233,9 @@ export function VueJour({
   );
 }
 
+/** Les libellés abrégés dans la légende, faute de place : le libellé entier reste au survol. */
+const ABREGES: Record<string, string> = { "Complément demandé": "Compl. demandé" };
+
 /**
  * La légende du planning, sous le tableau : ce que dit la couleur du liseré (selon le mode
  * choisi) et la vignette d'une demande, puis les fonds de cases : les hachures d'un blocage,
@@ -970,23 +1246,26 @@ export function LegendePlanning({
   couleur,
   suivi,
   vue,
+  agenda = false,
 }: {
   couleur: Couleur;
   suivi: Suivi;
   vue: "semaine" | "mois" | "jour";
+  /** La semaine d'un seul espace, heures en ordonnée : le gris y dit la fermeture, pas le week-end. */
+  agenda?: boolean;
 }) {
   const teintes = legende(couleur, suivi);
   return (
     <ul className="list-inline small text-muted mt-2 mb-0 legende-frise" aria-label="Légende">
       {teintes.length ? (
-        teintes.map(([l, c]) => (
+        teintes.map(([l, c, attente]) => (
           <li key={l} className="list-inline-item">
             <span
-              className="legende-evt"
+              className={`legende-evt${attente ? " evt--attente" : ""}`}
               style={{ borderLeftColor: c, background: fondEvt(c) }}
               aria-hidden="true"
             />{" "}
-            {l}
+            {ABREGES[l] ? <abbr title={l}>{ABREGES[l]}</abbr> : l}
           </li>
         ))
       ) : (
@@ -995,13 +1274,18 @@ export function LegendePlanning({
           l'espace
         </li>
       )}
-      <li className="list-inline-item">
-        <span className="legende-evt evt--attente" aria-hidden="true" /> Demande à traiter
-      </li>
+      {/* Par statut, les pastilles en pointillés le disent déjà. */}
+      {couleur !== "statut" ? (
+        <li className="list-inline-item">
+          <span className="legende-evt evt--attente" aria-hidden="true" /> Demande à traiter
+        </li>
+      ) : null}
+      {/* Les fonds de cases, à la ligne : ils ne disent pas un statut. */}
+      <li className="legende-saut" aria-hidden="true" />
       <li className="list-inline-item">
         <span className="legende-fond legende-blocage" aria-hidden="true" /> Blocage
       </li>
-      {vue === "semaine" ? (
+      {vue === "semaine" && !agenda ? (
         <li className="list-inline-item">
           <span className="legende-fond legende-weekend" aria-hidden="true" /> Week-end et jours
           fériés
@@ -1022,7 +1306,7 @@ export function LegendePlanning({
           <span className="legende-fond legende-weekend" aria-hidden="true" /> Jour férié
         </li>
       ) : null}
-      {vue === "jour" ? (
+      {vue === "jour" || agenda ? (
         <li className="list-inline-item">
           <span className="legende-fond legende-ferme" aria-hidden="true" /> Fermé (hors horaires
           d'ouverture)

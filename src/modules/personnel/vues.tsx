@@ -6,7 +6,13 @@
 import { Fragment, type ReactNode } from "react";
 import { ModalAction } from "@/components/fiche";
 import { Champ, Coches, Grille, Select } from "@/components/formulaire";
-import { type ElementFrise, EnteteFrise, PisteFrise, styleFrise } from "@/components/frise";
+import {
+  AGENDA_HEURE,
+  type ElementFrise,
+  EnteteFrise,
+  PisteFrise,
+  styleFrise,
+} from "@/components/frise";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
 import {
@@ -706,9 +712,6 @@ function ThJour({
     </th>
   );
 }
-
-/** La hauteur d'une heure de l'agenda d'une personne, en pixels. */
-const AGENDA_HEURE = 44;
 
 /**
  * Le planning d'une seule personne : ses jours en colonnes, les heures en ordonnée. Vacations,

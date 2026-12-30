@@ -240,7 +240,9 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     du bouton des éditions (**Semaine A4**), choisissez **Feuille de salle** et cliquez
     sur le bouton, devenu **Feuille de salle**.
 
-    ✔ **Résultat attendu** : la feuille de salle s'ouvre en aperçu PDF.
+    ✔ **Résultat attendu** : dès que la salle est seule à l'écran, la semaine devient son
+    **agenda** : les jours en colonnes, les heures en ordonnée, le créneau posé à ses heures.
+    La feuille de salle s'ouvre ensuite en aperçu PDF.
 
 34. Revenez sur le dossier (un clic sur l'étiquette du créneau, dans le planning, l'ouvre). Dans
     la section **Matériel**, cliquez sur **Sortie** sur la ligne de chaque article.
