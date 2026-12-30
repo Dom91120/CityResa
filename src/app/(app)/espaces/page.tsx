@@ -185,24 +185,48 @@ export default async function EspacesPage({ searchParams }: { searchParams: Prom
       </div>
       <div className="data-card">
         <div className="table-responsive">
-          <table className="table table-hover align-middle mb-0 table-compacte">
+          <table className="table table-hover align-middle mb-0 table-compacte table-espaces">
             <thead>
               <tr>
                 <th style={{ width: 56 }} />
-                <Th col="nom" label="Espace" pathname={page.pathname} search={page.search} />
-                <Th col="nature" label="Nature" pathname={page.pathname} search={page.search} />
+                <Th
+                  col="nom"
+                  label="Espace"
+                  pathname={page.pathname}
+                  search={page.search}
+                  classes="col-souple col-espace-nom"
+                />
+                <Th
+                  col="nature"
+                  label="Nature"
+                  pathname={page.pathname}
+                  search={page.search}
+                  classes="col-souple col-espace-nature"
+                />
                 <Th
                   col="capacite"
                   label="Capacité"
                   pathname={page.pathname}
                   search={page.search}
-                  classes="text-center"
+                  classes="text-center col-juste"
                 />
-                <Th col="site" label="Site" pathname={page.pathname} search={page.search} />
-                <th>Visibilité</th>
-                <th>Ouvert à</th>
-                <Th col="statut" label="Statut" pathname={page.pathname} search={page.search} />
-                <th>
+                <Th
+                  col="site"
+                  label="Site"
+                  pathname={page.pathname}
+                  search={page.search}
+                  classes="col-souple col-espace-site"
+                />
+                <th className="col-juste">Visibilité</th>
+                <th className="col-juste">Ouvert à</th>
+                <Th
+                  col="statut"
+                  label="Statut"
+                  pathname={page.pathname}
+                  search={page.search}
+                  classes="col-juste"
+                />
+                <th className="col-juste">
                   <abbr title="Gestionnaires" style={{ textDecoration: "none" }}>
                     Gest.
                   </abbr>
@@ -223,13 +247,14 @@ export default async function EspacesPage({ searchParams }: { searchParams: Prom
                           <Vignette photo={photo ? { id: photo } : null} alt={e.name} />
                         </span>
                       </td>
-                      <td>
+                      <td className="col-souple col-espace-nom">
                         <span className="d-flex align-items-center gap-2 min-w-0">
                           <span className="cell2">
                             <a
                               href={`/espaces/${e.id}`}
                               className="fw-medium"
                               style={{ color: "var(--strong)" }}
+                              title={e.name}
                             >
                               {e.name}
                             </a>
@@ -244,13 +269,13 @@ export default async function EspacesPage({ searchParams }: { searchParams: Prom
                           </span>
                         </span>
                       </td>
-                      <td className="text-nowrap">
+                      <td className="col-souple col-espace-nature" title={e.natureNom ?? undefined}>
                         <span className="cell2">
                           {e.natureNom || <span className="text-faint">—</span>}
                           <small>{e.secteurNom}</small>
                         </span>
                       </td>
-                      <td className="text-center tabular">
+                      <td className="text-center tabular col-juste">
                         {e.capacite !== null ? (
                           <span title="Debout / assis">
                             {e.capacityStanding ?? "—"} / {e.capacitySeated ?? "—"}
@@ -259,22 +284,24 @@ export default async function EspacesPage({ searchParams }: { searchParams: Prom
                           <span className="text-faint">—</span>
                         )}
                       </td>
-                      <td className="text-nowrap">
-                        <a href={`/sites/${e.siteId}`}>{e.siteNom}</a>
+                      <td className="col-souple col-espace-site">
+                        <a href={`/sites/${e.siteId}`} title={e.siteNom}>
+                          {e.siteNom}
+                        </a>
                       </td>
-                      <td>
+                      <td className="col-juste">
                         <PastilleVisibilite isPublic={e.isPublic} />
                       </td>
-                      <td className="text-nowrap">
+                      <td className="col-juste">
                         <OuvertA allowedProfiles={e.allowedProfiles} libelles={libelles} resume />
                       </td>
-                      <td>
+                      <td className="col-juste">
                         <StatutEspace status={e.status} isActive={e.isActive} />
                       </td>
-                      <td>
+                      <td className="col-juste">
                         <PileGestionnaires gestionnaires={e.gestionnaires} />
                       </td>
-                      <td className="actions">
+                      <td className="actions col-juste">
                         <div className="dropdown">
                           <button
                             type="button"

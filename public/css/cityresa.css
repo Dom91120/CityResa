@@ -588,6 +588,15 @@ textarea.form-control { min-height: 90px; }
 /* Tableau compact (liste des réservations) : marges réduites et espacement serré. */
 .table-compacte > :not(caption) > * > * { padding: 8px 10px; }
 .table-compacte td { letter-spacing: -0.02em; }
+/* Liste des espaces : dix colonnes. Les colonnes courtes sont au plus juste ; le nom, la nature et le
+   site se partagent le reste et se coupent par « … » plutôt que de faire défiler le tableau. */
+.table-espaces > :not(caption) > * > * { padding-left: 7px; padding-right: 7px; }
+.table-espaces > :not(caption) > * > :first-child { padding-left: 12px; }
+.table-espaces > :not(caption) > * > :last-child { padding-right: 10px; }
+.table-espaces .col-souple { min-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table-espaces .col-espace-nom { width: 54%; }
+.table-espaces .col-espace-nature { width: 16%; }
+.table-espaces .col-espace-site { width: 30%; }
 /* Liste du matériel : largeurs fixes, le tableau tient dans sa carte sans défiler ; le nom et sa
    description prennent le reste et sont coupés par « … », le tarif tient sur une ligne. */
 .table-materiel { table-layout: fixed; width: 100%; min-width: 880px; }
