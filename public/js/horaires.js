@@ -46,6 +46,8 @@
     function ajuster(barre, p) {
         var texte = barre.firstChild;
         var style = getComputedStyle(barre);
+        // Aperçu pas encore affiché (fenêtre fermée) : rien à mesurer, le texte complet reste.
+        if (!barre.clientWidth) return;
         // La place réelle du texte : la barre moins ses marges intérieures (où logent les poignées).
         var place = barre.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
         if (texte.offsetWidth <= place) return;
@@ -435,6 +437,10 @@
             // fenêtre change de taille.
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(dessiner);
             window.addEventListener('resize', function () { if (!geste) dessiner(); });
+            // Dans une fenêtre fermée, les barres n'ont pas de largeur et leur texte ne peut pas
+            // être ajusté : l'aperçu se redessine quand la fenêtre s'ouvre.
+            var fenetre = vue.closest('.modal');
+            if (fenetre) fenetre.addEventListener('shown.bs.modal', dessiner);
         });
     });
 })();

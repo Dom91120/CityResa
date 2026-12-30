@@ -34,15 +34,31 @@ import { ChampsPersonne } from "../page";
 
 export const metadata = { title: "Personne de service - CityRésa" };
 
-/** « Mer. 30/12/2026 · 8h00 - 12h30 » sur deux lignes : la date, puis ce qui suit le point médian. */
+/**
+ * « Mer. 30/12/2026 · 8h00 - 12h30 » sur deux lignes : la date, puis ce qui suit le point médian.
+ * Une période « du … au … » se coupe elle aussi en deux, devant « au ».
+ */
 function DatePuisHeures({ libelle }: { libelle: string }) {
   const i = libelle.indexOf(" · ");
-  if (i < 0) return <>{libelle}</>;
+  const date = i < 0 ? libelle : libelle.slice(0, i);
+  const au = date.startsWith("du ") ? date.indexOf(" au ") : -1;
   return (
     <>
-      {libelle.slice(0, i)}
-      <br />
-      <span className="small">{libelle.slice(i + 3)}</span>
+      {au < 0 ? (
+        date
+      ) : (
+        <>
+          {date.slice(0, au)}
+          <br />
+          {date.slice(au + 1)}
+        </>
+      )}
+      {i < 0 ? null : (
+        <>
+          <br />
+          <span className="small">{libelle.slice(i + 3)}</span>
+        </>
+      )}
     </>
   );
 }
@@ -194,9 +210,9 @@ export default async function PersonnePage({ params }: { params: Promise<{ id: s
           <div className="data-card">
             <Section titre="Identité" icone="id-card">
               <Lus intitule="68px">
-                <Lu label="Fonction" valeur={p.fonction} tiret />
-                <Lu label="Courriel" valeur={p.email} tiret />
-                <Lu label="Téléphone" valeur={p.phone} tiret />
+                <Lu label="Fonction" valeur={p.fonction} tiret pleine />
+                <Lu label="Courriel" valeur={p.email} tiret pleine />
+                <Lu label="Téléphone" valeur={p.phone} tiret pleine />
                 <Lu label="Note" valeur={p.note} pleine pre />
                 <Lu label="Ajouté le" valeur={dateHeure(p.createdAt)} pleine />
               </Lus>
