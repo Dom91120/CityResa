@@ -112,6 +112,7 @@ export default async function SitesPage({ searchParams }: { searchParams: Promis
                   classes="apres-photo"
                 />
                 <Th col="ville" label="Adresse" pathname={page.pathname} search={page.search} />
+                <th>Téléphone</th>
                 <Th
                   col="espaces"
                   label="Espaces"
@@ -151,6 +152,13 @@ export default async function SitesPage({ searchParams }: { searchParams: Promis
                         <small>{[s.postalCode, s.city].filter(Boolean).join(" ")}</small>
                       </span>
                     </td>
+                    <td className="text-nowrap">
+                      {s.phone ? (
+                        <a href={`tel:${s.phone}`}>{s.phone}</a>
+                      ) : (
+                        <span className="text-faint">—</span>
+                      )}
+                    </td>
                     <td className="text-end tabular">
                       <a href={`/espaces?site=${s.id}`}>{s.nbEspaces}</a>
                     </td>
@@ -187,7 +195,7 @@ export default async function SitesPage({ searchParams }: { searchParams: Promis
                 ))
               ) : (
                 <Vide
-                  colonnes={6}
+                  colonnes={7}
                   message={
                     q || etat
                       ? "Aucun site ne correspond à cette recherche."

@@ -10,13 +10,13 @@ Ce chapitre explique comment décrire les lieux de la Ville (sites), ce qui s'y 
 
 ![Liste des sites](captures/sites.webp)
 
-*Figure — la liste des sites vue par une gestionnaire du secteur Salles : ses 5 sites, avec leur vignette, leur adresse, le nombre d'espaces rattachés et leur état. La Ville en compte 13.*
+*Figure — la liste des sites vue par une gestionnaire du secteur Salles : ses 5 sites, avec leur vignette, leur adresse, leur téléphone, le nombre d'espaces rattachés et leur état. La Ville en compte 13.*
 
 **Ce que l'on voit**
 
 - En haut, le nombre de sites à votre portée (5 sur la figure, 13 pour toute la Ville) et le bouton **Nouveau site**.
 - Une zone de recherche (nom, adresse, ville) et un filtre **États** (Tous, Actifs, Inactifs).
-- Pour chaque site : sa photo principale, son nom, l'adresse postale, le nombre d'espaces (Maison Blanche en compte 4), l'état **Actif**, puis deux icônes : l'œil pour ouvrir la fiche, le crayon pour la modifier.
+- Pour chaque site : sa photo principale, son nom, l'adresse postale, le téléphone (un clic lance l'appel sur un poste qui le permet ; un tiret s'il n'est pas renseigné), le nombre d'espaces (Maison Blanche en compte 4), l'état **Actif**, puis deux icônes : l'œil pour ouvrir la fiche, le crayon pour la modifier.
 - Les colonnes marquées de flèches se trient d'un clic sur leur titre.
 
 **Comment faire — créer un site**
