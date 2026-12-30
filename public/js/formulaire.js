@@ -6,7 +6,9 @@
 //   [data-filtre-cases]         filtre une liste de cases à cocher par un champ texte
 //   [data-copier]               copie le texte du data-copier dans le presse-papiers
 //   [data-double-envoi]         désactive le bouton à l'envoi (anti double-clic)
-//   [data-masque-si="#sel=val"] masque le champ (et ne l'envoie pas) quand la liste #sel vaut val
+//   [data-masque-si="#sel=val"] masque le champ (et ne l'envoie pas) quand la liste #sel vaut val ;
+//                               plusieurs valeurs se séparent par | ; posé sur un bloc plutôt que
+//                               sur un champ, il masque le bloc et n'envoie aucun de ses champs
 //   [data-actif-si="id"]        bouton grisé tant que la case #id n'est pas cochée ; [data-aide-si="id"]
 //                               est l'aide affichée pendant ce temps (cachée dans le HTML : sans
 //                               JavaScript le bouton reste actif et la case obligatoire joue seule)
@@ -156,10 +158,17 @@
             var regle = champ.dataset.masqueSi.split('=');
             var liste = document.querySelector(regle[0]);
             if (!liste) return;
+            var valeurs = (regle[1] || '').split('|');
+            var estChamp = /^(INPUT|SELECT|TEXTAREA)$/.test(champ.tagName);
             var maj = function () {
-                var masque = liste.value === regle[1];
-                champ.disabled = masque;
-                if (champ.parentElement) champ.parentElement.hidden = masque;
+                var masque = valeurs.indexOf(liste.value) !== -1;
+                if (estChamp) {
+                    champ.disabled = masque;
+                    if (champ.parentElement) champ.parentElement.hidden = masque;
+                    return;
+                }
+                champ.hidden = masque;
+                champ.querySelectorAll('input, select, textarea').forEach(function (c) { c.disabled = masque; });
             };
             liste.addEventListener('change', maj);
             maj();

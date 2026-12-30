@@ -257,7 +257,7 @@ Cette partie se joue **avant l'étape 20** (l'arbitrage), à la place du déroul
 38. Dans le menu de gauche, cliquez sur **Usagers**, cherchez « TTMC » et ouvrez la fiche du
     **Tennis de Table Municipal de Châtillon - TTMC**.
 
-39. Cliquez sur **Modifier**, activez **Association conventionnée avec la Ville** (section
+39. Cliquez sur **Modifier**, activez **Conventionnée avec la Ville** (section
     **Représentant légal**) et cliquez sur **Enregistrer**.
 
     ✔ **Résultat attendu** : sur la fiche, la ligne **Conventionnée** indique « Oui ·

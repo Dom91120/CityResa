@@ -128,7 +128,7 @@ est dans le `README.md`.
     un clic dessus ramène à la Valorisation.
 
 14. Dans le menu de gauche, cliquez sur **Usagers**, ouvrez la fiche de l'ASCB, puis cliquez sur
-    **Modifier**. Cochez **Association conventionnée avec la Ville** et cliquez sur
+    **Modifier**. Cochez **Conventionnée avec la Ville** et cliquez sur
     **Enregistrer**. Revenez à **Valorisation**, puis au **Tableau de bord**.
 
     ✔ **Résultat attendu** : le bandeau et l'alerte ont disparu. Sur la ligne de l'ASCB, la

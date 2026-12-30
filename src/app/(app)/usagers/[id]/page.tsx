@@ -37,6 +37,7 @@ import {
   montantAuCentime,
 } from "@/lib/libelles";
 import { etatInactivite, libelleEtat, reglesDe } from "@/lib/rgpd";
+import { peutEtreConventionnee } from "@/lib/valorisation";
 import { chargerOrganisation } from "@/modules/usagers/server";
 import { nomComplet } from "@/modules/utilisateurs/server";
 import { prisma } from "@/server/db";
@@ -208,19 +209,23 @@ export default async function UsagerPage({ params }: { params: Promise<{ id: str
               <Lu label="Type" valeur={<TypeOrganisation type={org.type} />} />
               <Lu label="Profil tarifaire" valeur={org.profil?.label} tiret />
               <Lu label={qualiteRepresentant(org.type)} valeur={nomRepresentant(org)} tiret />
+              {peutEtreConventionnee(org.type) ? (
+                <Lu
+                  label="Conventionnée"
+                  valeur={
+                    org.conventionnee ? (
+                      <Chip teinte="emerald">
+                        {org.type === "association" ? "Oui · prioritaire" : "Oui"}
+                      </Chip>
+                    ) : (
+                      <span className="text-muted">Non</span>
+                    )
+                  }
+                />
+              ) : null}
               {org.type === "association" ? (
                 <>
                   <Lu label="AG de nomination" valeur={dateCourte(org.legalAppointedAt)} tiret />
-                  <Lu
-                    label="Conventionnée"
-                    valeur={
-                      org.conventionnee ? (
-                        <Chip teinte="emerald">Oui · prioritaire</Chip>
-                      ) : (
-                        <span className="text-muted">Non</span>
-                      )
-                    }
-                  />
                   <Lu
                     label="Sportive"
                     valeur={

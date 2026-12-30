@@ -91,12 +91,17 @@ export default async function ModifierUsagerPage({ params }: { params: Promise<{
               valeur={isoDate(org.legalAppointedAt)}
               aide="Associations seulement"
             />
-            <div style={{ gridColumn: "1 / -1" }}>
+            {/* Sans objet pour un service, une autre collectivité ou un particulier : le bloc suit
+                la liste « Type » (voir data-masque-si dans formulaire.js). */}
+            <div
+              style={{ gridColumn: "1 / -1" }}
+              data-masque-si="#f-type=service_interne|collectivite|particulier"
+            >
               <Interrupteur
-                label="Association conventionnée avec la Ville"
+                label="Conventionnée avec la Ville"
                 name="conventionnee"
                 coche={org.conventionnee}
-                aide="Prioritaire dans les campagnes annuelles de créneaux, après les services de la Ville et les autres collectivités."
+                aide="Une convention est signée avec la Ville : obligatoire au-delà du seuil d'aides (voir Valorisation). Une association conventionnée est en outre prioritaire dans les campagnes annuelles de créneaux, après les services de la Ville et les autres collectivités."
               />
             </div>
             <div style={{ gridColumn: "1 / -1" }}>
