@@ -89,7 +89,11 @@ export default async function ModifierUsagerPage({ params }: { params: Promise<{
               name="legal_appointed_at"
               type="date"
               valeur={isoDate(org.legalAppointedAt)}
-              aide="Associations seulement"
+              attrs={{
+                // Propre aux associations : masqué (et non envoyé) pour tout autre type.
+                "data-masque-si":
+                  "#f-type=entreprise|particulier|service_interne|collectivite|autre",
+              }}
             />
             {/* Sans objet pour un service, une autre collectivité ou un particulier : le bloc suit
                 la liste « Type » (voir data-masque-si dans formulaire.js). */}
