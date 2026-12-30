@@ -87,7 +87,7 @@ export default async function CampagnesPage() {
                 <th>Campagne</th>
                 <th className="text-center">Saison</th>
                 <th className="text-center">État</th>
-                <th>Date limite</th>
+                <th className="text-center">Date limite</th>
                 <th className="text-center">Espaces</th>
                 <th className="text-center">En attente</th>
                 <th className="text-center">Attribués</th>
@@ -111,7 +111,7 @@ export default async function CampagnesPage() {
                     <td className="text-center">
                       <StatutCampagne status={c.status} />
                     </td>
-                    <td>{c.closeDate ? dateCourte(c.closeDate) : "—"}</td>
+                    <td className="text-center">{c.closeDate ? dateCourte(c.closeDate) : "—"}</td>
                     <td className="text-center tabular">
                       {c.espaces.length ? c.espaces.length : "Tous"}
                     </td>
