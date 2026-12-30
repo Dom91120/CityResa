@@ -44,6 +44,7 @@ import {
 import { ChipAvis, TypeSubvention } from "@/modules/subventions/vues";
 import { etatCircuit } from "@/server/circuits";
 import { consultation, porteurSubvention } from "@/server/circuits-subvention";
+import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { docCategories, forParent } from "@/server/documents";
 import { idDeRoute } from "@/server/guards";
@@ -132,7 +133,8 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
   const org = s.organisation;
   const d = dossierDe(s);
   const plan = planDe(org.sportive);
-  const ctx = { s, d, sportive: org.sportive, plan };
+  const seuilCertification = (await getSettings()).VALORISATION_SEUIL_CERTIFICATION;
+  const ctx = { s, d, sportive: org.sportive, plan, seuilCertification };
   const pieces = documents.filter((x) => x.kind !== "dossier");
   const pdfId = s.dossierDocumentId ?? documents.find((x) => x.kind === "dossier")?.id ?? null;
   const redaction = enRedaction(s);
@@ -430,6 +432,7 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
 
           <Section titre={`${numeroFiche("pieces")}. Pièces`} icone="paperclip" nb={pieces.length}>
             <PiecesDossier
+              seuilCertification={seuilCertification}
               etats={etatPieces(
                 pourManques(s, d),
                 pieces.map((p) => p.kind),

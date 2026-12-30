@@ -11,6 +11,7 @@ import { planDe } from "@/lib/plan-budget";
 import { organisationDe } from "@/modules/portail/catalogue";
 import { LectureFiche, PiecesDossier } from "@/modules/subventions/dossier-vues";
 import { chargerSubvention } from "@/modules/subventions/server";
+import { getSettings } from "@/server/config-store";
 import { forParent } from "@/server/documents";
 import { idDeRoute } from "@/server/guards";
 import { contexteUsager } from "@/server/page";
@@ -73,7 +74,8 @@ export default async function SubventionPortailPage({
   const documents = await forParent("subvention", s.id);
   const pieces = documents.filter((d) => d.kind !== "dossier");
   const d = dossierDe(s);
-  const ctx = { s, d, sportive: org.sportive, plan: planDe(org.sportive) };
+  const seuilCertification = (await getSettings()).VALORISATION_SEUIL_CERTIFICATION;
+  const ctx = { s, d, sportive: org.sportive, plan: planDe(org.sportive), seuilCertification };
   const ici = `/portail/mes-subventions/${s.id}`;
   const etat = bandeau(s);
   const decidee = ["votee", "refusee", "versee"].includes(s.status);
@@ -165,6 +167,7 @@ export default async function SubventionPortailPage({
           nb={pieces.length || null}
         >
           <PiecesDossier
+            seuilCertification={seuilCertification}
             etats={etatPieces(
               pourManques(s, d),
               pieces.map((p) => p.kind),

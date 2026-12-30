@@ -24,7 +24,7 @@ import {
   MENTION_FAUSSE_DECLARATION,
   noticeDonnees,
 } from "@/lib/mentions-subvention";
-import type { ConditionPiece } from "@/lib/pieces-subvention";
+import { aidePiece, type ConditionPiece } from "@/lib/pieces-subvention";
 import {
   groupes,
   type Montants,
@@ -474,7 +474,7 @@ ${pr.agrements.length ? pr.agrements.map((a) => `<tr><td>${v(a.type)}</td><td>${
 <p style="margin-left:26px">Date de publication au Journal Officiel : ${v(dateFr(pr.utilitePubliqueDateJo))}</p>
 <p class="q">Votre association a-t-elle recours à un commissaire aux comptes ? <span style="font-weight:400">${ouiNon(pr.commissaireAuxComptes)}</span></p>
 <p class="q">Statuts ou dirigeants modifiés depuis la dernière demande ? <span style="font-weight:400">${ouiNon(pr.changementDepuisDerniereDemande)}</span></p>
-<p class="note">Le recours à un commissaire aux comptes est une obligation notamment pour toute association qui reçoit annuellement plus de 153 000 euros de dons ou de subventions (article L 612-4 du code de commerce, décret n°2006-335 du 21 mars 2006).</p>
+<p class="note">Le recours à un commissaire aux comptes est une obligation notamment pour toute association qui reçoit annuellement ${cfg.VALORISATION_SEUIL_CERTIFICATION > 0 ? `plus de ${p(montant(cfg.VALORISATION_SEUIL_CERTIFICATION, "euros"))} de dons ou de subventions` : "des dons ou des subventions au-delà du seuil légal"} (article L 612-4 du code de commerce, décret n°2006-335 du 21 mars 2006).</p>
 </div>
 
 <div class="page">${bandeau("1-2", suite)}
@@ -570,7 +570,7 @@ ${tablesActions(d.motivation.actions, true)}
 ${groupesPieces
   .map(
     (g, i) =>
-      `<p class="groupe-pieces">${g.titre}</p>${g.pieces.map((e) => `<p class="piece">${coche(e.fournie)} <strong>${p(e.piece.libelle)}</strong>${e.piece.aide ? ` <span class="petit">(${p(e.piece.aide.replace(/\.$/, ""))})</span>` : ""}</p>`).join("")}${i === 0 ? contratPiece : ""}`,
+      `<p class="groupe-pieces">${g.titre}</p>${g.pieces.map((e) => `<p class="piece">${coche(e.fournie)} <strong>${p(e.piece.libelle)}</strong>${aidePiece(e.piece, cfg.VALORISATION_SEUIL_CERTIFICATION) ? ` <span class="petit">(${p((aidePiece(e.piece, cfg.VALORISATION_SEUIL_CERTIFICATION) ?? "").replace(/\.$/, ""))})</span>` : ""}</p>`).join("")}${i === 0 ? contratPiece : ""}`,
   )
   .join("")}
 </div>

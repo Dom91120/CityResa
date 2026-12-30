@@ -50,13 +50,14 @@ export async function CorpsFiche({
 }) {
   const d = dossierDe(s);
   const sportive = s.organisation.sportive;
-  const ctx = { s, d, sportive, plan: planDe(sportive) };
   const redaction = enRedaction(s) && peutEditer;
   const [manques, documents, cfg] = await Promise.all([
     manquesDe(s, !portail),
     forParent("subvention", s.id),
     getSettings(),
   ]);
+  const seuilCertification = cfg.VALORISATION_SEUIL_CERTIFICATION;
+  const ctx = { s, d, sportive, plan: planDe(sportive), seuilCertification };
   const incompletes = fichesIncompletes(manques);
   const kinds = documents.map((x) => x.kind).filter((k) => k !== "dossier");
   const baseFiches = `${base}/${s.id}/dossier`;
@@ -84,6 +85,7 @@ export async function CorpsFiche({
             la nature correspondante.
           </p>
           <PiecesDossier
+            seuilCertification={seuilCertification}
             etats={etatPieces(pourManques(s, d), kinds)}
             documents={pieces}
             csrf={page.csrf}

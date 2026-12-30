@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  aidePiece,
   type ContextePieces,
+  PIECES,
   piecesManquantes,
   piecesRequises,
   rangerPieces,
+  rappelCommissaire,
 } from "@/lib/pieces-subvention";
 
 const base: ContextePieces = {
@@ -93,5 +96,26 @@ describe("rangerPieces", () => {
     ]);
     expect(r.autres.map((d) => d.id)).toEqual([3]);
     expect(r.attendues[0].documents.map((d) => d.id)).toEqual([4]);
+  });
+});
+
+describe("rappel du commissaire aux comptes", () => {
+  const rapport = PIECES.find((p) => p.kind === "rapport_cac");
+  const rib = PIECES.find((p) => p.kind === "rib");
+
+  it("cite le seuil réglé, pas un montant figé", () => {
+    expect(rappelCommissaire(153000)).toBe(
+      "Obligatoire au-delà de 153 000 € de dons ou de subventions par an.",
+    );
+    expect(rappelCommissaire(200000)).toContain("200 000 €");
+    expect(rappelCommissaire(0)).toBe(
+      "Obligatoire au-delà du seuil légal de dons ou de subventions par an.",
+    );
+  });
+
+  it("ne remplace que l'aide du rapport du commissaire aux comptes", () => {
+    if (!rapport || !rib) throw new Error("pièces attendues");
+    expect(aidePiece(rapport, 200000)).toContain("200 000 €");
+    expect(aidePiece(rib, 200000)).toBe(rib.aide);
   });
 });

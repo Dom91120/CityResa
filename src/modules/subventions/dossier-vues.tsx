@@ -30,7 +30,7 @@ import {
 } from "@/lib/mentions-subvention";
 import { todayParisISO } from "@/lib/paris-time";
 import type { Piece } from "@/lib/pieces-subvention";
-import { rangerPieces } from "@/lib/pieces-subvention";
+import { aidePiece, rangerPieces, rappelCommissaire } from "@/lib/pieces-subvention";
 import {
   ecartsBudgetRealise,
   groupes,
@@ -441,9 +441,11 @@ export type ContexteFiche = {
   d: DossierSubvention;
   sportive: boolean;
   plan: PlanBudget;
+  /** Le seuil de certification des comptes réglé dans Paramètres (rappel du commissaire aux comptes). */
+  seuilCertification: number;
 };
 
-function FichePresentation({ s, d }: ContexteFiche) {
+function FichePresentation({ s, d, seuilCertification }: ContexteFiche) {
   const p = d.presentation;
   return (
     <>
@@ -527,7 +529,7 @@ function FichePresentation({ s, d }: ContexteFiche) {
               label="L'association dispose d'un commissaire aux comptes"
               name="commissaireAuxComptes"
               coche={p.commissaireAuxComptes}
-              aide="Obligatoire au-delà de 153 000 € de dons ou de subventions par an : son rapport est alors à joindre."
+              aide={`${rappelCommissaire(seuilCertification).replace(/\.$/, "")} : son rapport est alors à joindre.`}
             />
           </div>
           <div style={{ gridColumn: "1 / -1" }}>
@@ -1744,7 +1746,10 @@ export function PiecesDossier({
   next,
   peutSupprimer,
   lecteur,
+  seuilCertification,
 }: {
+  /** Le seuil de certification des comptes réglé dans Paramètres. */
+  seuilCertification: number;
   etats: { piece: Piece; fournie: boolean }[];
   documents: DocLigne[];
   csrf: string;
@@ -1771,7 +1776,9 @@ export function PiecesDossier({
               </span>
               <span className="cell2" style={{ flex: 1, whiteSpace: "normal" }}>
                 <span>{piece.libelle}</span>
-                {!fournie && piece.aide ? <small>{piece.aide}</small> : null}
+                {!fournie && aidePiece(piece, seuilCertification) ? (
+                  <small>{aidePiece(piece, seuilCertification)}</small>
+                ) : null}
               </span>
             </div>
             {fichiers.length ? (

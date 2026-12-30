@@ -4,6 +4,8 @@
  * pieces-subvention.test.ts.
  */
 
+import { montant } from "@/lib/libelles";
+
 export type ConditionPiece =
   | "toutes"
   | "renouvellement"
@@ -49,7 +51,7 @@ export const PIECES: Piece[] = [
     kind: "rapport_cac",
     libelle: "Rapport du commissaire aux comptes",
     condition: "commissaire",
-    aide: "Obligatoire au-delà de 153 000 € de dons ou de subventions par an.",
+    // L'aide cite le seuil réglé dans Paramètres : voir aidePiece().
   },
   {
     kind: "statuts",
@@ -84,6 +86,21 @@ export const PIECES: Piece[] = [
     aide: "Pour une demande de subvention d'action.",
   },
 ];
+
+/**
+ * Le rappel de l'obligation de commissaire aux comptes (Code de commerce, art. L. 612-4). Le montant
+ * est celui du réglage « seuil de certification des comptes » : il suit le seuil légal le jour où
+ * celui-ci change, sans retoucher les textes. À 0 (seuil désactivé), la phrase ne cite pas de montant.
+ */
+export function rappelCommissaire(seuilCertification: number): string {
+  const seuil = seuilCertification > 0 ? `de ${montant(seuilCertification)}` : "du seuil légal";
+  return `Obligatoire au-delà ${seuil} de dons ou de subventions par an.`;
+}
+
+/** L'aide affichée sous une pièce : fixe, sauf celle du rapport du commissaire aux comptes. */
+export function aidePiece(piece: Piece, seuilCertification: number): string | undefined {
+  return piece.kind === "rapport_cac" ? rappelCommissaire(seuilCertification) : piece.aide;
+}
 
 export type ContextePieces = {
   nature: "premiere" | "renouvellement";
