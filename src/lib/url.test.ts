@@ -55,6 +55,7 @@ describe("adresse de retour", () => {
     expect(nomRetour("/reservations?statut=confirmee")).toBe("Réservations");
     expect(nomRetour("/planning/semaine-type?saison=2")).toBe("Semaine type");
     expect(nomRetour("/personnel/personnes/4")).toBe("Fiche de la personne");
+    expect(nomRetour("/personnel?vue=jour")).toBe("Planning de service");
     expect(nomRetour("/portail/mes-reservations")).toBe("Mes réservations");
     expect(nomRetour("/usagers/12#documents")).toBe("Usager");
     expect(nomRetour("/reservations/4?onglet=x")).toBe("Dossier");

@@ -178,6 +178,8 @@ const FICHES: [RegExp, string][] = [
 export function nomRetour(retour: string): string {
   const p = (retour.split(/[?#]/)[0] ?? "").replace(/\/+$/, "") || "/";
   if (p === "/planning/semaine-type") return "Semaine type";
+  // Le lien porte le titre de l'écran où il mène, pas le nom de la rubrique du menu.
+  if (p === "/personnel") return "Planning de service";
   if (/^\/personnel\/personnes\/\d+$/.test(p)) return "Fiche de la personne";
   const rubriques = [...GENERAL.entries, ...ADMINISTRATION.entries, ...PORTAIL];
   const rubrique = rubriques.find((en) => en.href === p)?.label ?? ORPHELINS[p]?.[1];

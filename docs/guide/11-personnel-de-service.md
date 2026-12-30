@@ -89,7 +89,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 *Figure — les cinq personnes du jeu de démonstration : fonction, contact, vacations à venir, lien d'agenda et état.*
 
-**Ce que l'on voit** — La page **Personnels**, ouverte par le bouton du même nom dans le planning de service ; le lien **← Personnel de service**, au-dessus du titre, y ramène (il figure aussi sur la page **Plannings types**, que le lien du même nom ouvre d'ici). On y trouve : une recherche (nom, fonction, courriel, téléphone), le filtre **En service / Plus en service / Tous**, et pour chaque personne : sa couleur, son nom et sa fonction en dessous, son **Contact**, ses **Vacations** à venir (« 7 à venir », lien vers son planning), une pastille **ICS** si un lien d'agenda existe, et son **État**.
+**Ce que l'on voit** — La page **Personnels**, ouverte par le bouton du même nom dans le planning de service ; le lien **← Planning de service**, au-dessus du titre, y ramène (il figure aussi sur la page **Plannings types**, que le lien du même nom ouvre d'ici). On y trouve : une recherche (nom, fonction, courriel, téléphone), le filtre **En service / Plus en service / Tous**, et pour chaque personne : sa couleur, son nom et sa fonction en dessous, son **Contact**, ses **Vacations** à venir (« 7 à venir », lien vers son planning), une pastille **ICS** si un lien d'agenda existe, et son **État**.
 
 **Comment faire — ajouter une personne**
 
