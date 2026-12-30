@@ -13,7 +13,8 @@ import { normalizeColor } from "@/lib/theming";
 import { BOOL_KEYS, FLOAT_KEYS, INT_KEYS, SECRET_KEYS } from "@/server/config-store";
 import { FEATURES, type FeatureName } from "@/server/features";
 
-export type Onglet = { cle: string; label: string; icone: string; cles: string[] };
+/** `teinte` : la couleur de l'icône de l'onglet, celle du menu pour le même sujet. */
+export type Onglet = { cle: string; label: string; icone: string; teinte?: string; cles: string[] };
 
 const MODULES_CLES = (Object.keys(FEATURES) as FeatureName[])
   .map((n) => FEATURES[n][0])
@@ -30,6 +31,7 @@ export const ONGLETS: Onglet[] = [
     cle: "collectivite",
     label: "Collectivité",
     icone: "landmark",
+    teinte: "sky",
     cles: [
       "COLLECTIVITE_NOM",
       "COLLECTIVITE_ADRESSE",
@@ -48,6 +50,7 @@ export const ONGLETS: Onglet[] = [
     cle: "portail",
     label: "Portail",
     icone: "globe",
+    teinte: "sky",
     // PORTAIL_ENABLED n'est pas ici : ouvrir ou fermer le portail passe par sa propre route
     // (/parametres/portail), qui crée les comptes ou ferme les sessions des usagers.
     cles: [
@@ -69,6 +72,7 @@ export const ONGLETS: Onglet[] = [
     cle: "reservations",
     label: "Réservations",
     icone: "clipboard-list",
+    teinte: "emerald",
     cles: [
       "DELAI_ANNULATION_JOURS",
       "ACOMPTE_PCT",
@@ -102,11 +106,18 @@ export const ONGLETS: Onglet[] = [
       "AGENTS_NOTIFIES",
     ],
   },
-  { cle: "convention", label: "Convention", icone: "file-signature", cles: ["CONVENTION_TEXTE"] },
+  {
+    cle: "convention",
+    label: "Convention",
+    icone: "file-signature",
+    teinte: "violet",
+    cles: ["CONVENTION_TEXTE"],
+  },
   {
     cle: "messagerie",
     label: "Messagerie",
     icone: "mail",
+    teinte: "rose",
     cles: [
       "MAIL_ENABLED",
       "MAIL_SERVER",
@@ -121,29 +132,45 @@ export const ONGLETS: Onglet[] = [
     cle: "sms",
     label: "SMS",
     icone: "smartphone",
+    teinte: "violet",
     cles: ["SMS_ENABLED", "SMS_PROVIDER", "SMS_API_URL", "SMS_API_KEY", "SMS_SENDER"],
   },
   {
     cle: "payfip",
     label: "Paiement en ligne",
     icone: "credit-card",
+    teinte: "emerald",
     cles: ["PAYFIP_ENABLED", "PAYFIP_MODE"],
   },
-  { cle: "modules", label: "Modules", icone: "puzzle", cles: MODULES_CLES },
+  { cle: "modules", label: "Modules", icone: "puzzle", teinte: "lime", cles: MODULES_CLES },
   {
     cle: "pieces",
     label: "Pièces jointes",
     icone: "paperclip",
+    teinte: "amber",
     cles: ["DOCUMENTS_ENABLED", "DOCUMENT_MAX_MB"],
   },
-  { cle: "apparence", label: "Apparence", icone: "palette", cles: ["UI_PRIMARY_COLOR"] },
+  {
+    cle: "apparence",
+    label: "Apparence",
+    icone: "palette",
+    teinte: "rose",
+    cles: ["UI_PRIMARY_COLOR"],
+  },
   {
     cle: "rgpd",
     label: "Données personnelles",
     icone: "shield-check",
+    teinte: "red",
     cles: ["RGPD_INACTIVITE_MOIS", "RGPD_PREAVIS_JOURS", "RGPD_CONSERVATION_ANNEES"],
   },
-  { cle: "sauvegardes", label: "Sauvegardes", icone: "database", cles: ["BACKUP_DB_KEEP"] },
+  {
+    cle: "sauvegardes",
+    label: "Sauvegardes",
+    icone: "database",
+    teinte: "slate",
+    cles: ["BACKUP_DB_KEEP"],
+  },
 ];
 
 export function onglet(cle: string): Onglet | undefined {

@@ -67,6 +67,11 @@ export default async function ParametresPage() {
               role="tab"
               aria-controls={`vol-${o.cle}`}
               aria-selected={i === 0 ? "true" : "false"}
+              style={
+                o.teinte
+                  ? ({ "--ico": `var(--${o.teinte}-text)` } as React.CSSProperties)
+                  : undefined
+              }
             >
               <Icone nom={o.icone} taille={14} /> {o.label}
             </button>

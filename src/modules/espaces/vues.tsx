@@ -104,7 +104,8 @@ export function PileGestionnaires({
 export function Onglets({
   onglets,
 }: {
-  onglets: { id: string; label: string; icone: string; nb?: number | null }[];
+  /** `teinte` : la couleur de l'icône (« amber », « or »…), celle du menu pour le même sujet. */
+  onglets: { id: string; label: string; icone: string; nb?: number | null; teinte?: string }[];
 }) {
   return (
     <div className="nav nav-onglets" data-onglets role="tablist">
@@ -119,6 +120,9 @@ export function Onglets({
           role="tab"
           aria-controls={`vol-${o.id}`}
           aria-selected={i === 0 ? "true" : "false"}
+          style={
+            o.teinte ? ({ "--ico": `var(--${o.teinte}-text)` } as React.CSSProperties) : undefined
+          }
         >
           <Icone nom={o.icone} taille={14} />
           {o.label}

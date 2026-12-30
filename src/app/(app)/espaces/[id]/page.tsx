@@ -170,27 +170,48 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
       />
 
       <Onglets
+        // Les icônes reprennent la couleur du menu pour le même sujet ; l'euro est doré.
         onglets={[
-          { id: "synthese", label: "Synthèse", icone: "door-open" },
-          { id: "photos", label: "Photos", icone: "image", nb: photos.length },
-          { id: "equipements", label: "Équipements", icone: "wifi", nb: e.equipements.length },
-          { id: "tarifs", label: "Tarifs", icone: "euro", nb: e.tarifs.length },
-          { id: "options", label: "Prestations", icone: "sparkles", nb: e.options.length },
+          { id: "synthese", label: "Synthèse", icone: "door-open", teinte: "amber" },
+          { id: "photos", label: "Photos", icone: "image", teinte: "sky", nb: photos.length },
+          {
+            id: "equipements",
+            label: "Équipements",
+            icone: "wifi",
+            teinte: "lime",
+            nb: e.equipements.length,
+          },
+          { id: "tarifs", label: "Tarifs", icone: "euro", teinte: "or", nb: e.tarifs.length },
+          {
+            id: "options",
+            label: "Prestations",
+            icone: "sparkles",
+            teinte: "violet",
+            nb: e.options.length,
+          },
           {
             id: "gestionnaires",
             label: "Gestionnaires",
             icone: "users",
+            teinte: "rose",
             nb: e.gestionnaires.length,
           },
-          { id: "indisponibilites", label: "Blocages", icone: "ban", nb: blocages.length },
+          {
+            id: "indisponibilites",
+            label: "Blocages",
+            icone: "ban",
+            teinte: "red",
+            nb: blocages.length,
+          },
           {
             id: "reservations",
             label: "Réservations",
             icone: "clipboard-list",
+            teinte: "emerald",
             nb: prochains.length,
           },
-          { id: "ics", label: "Flux ICS", icone: "calendar" },
-          { id: "activite", label: "Activité", icone: "activity" },
+          { id: "ics", label: "Flux ICS", icone: "calendar", teinte: "violet" },
+          { id: "activite", label: "Activité", icone: "activity", teinte: "lime" },
         ]}
       />
 

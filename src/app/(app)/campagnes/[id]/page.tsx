@@ -94,6 +94,8 @@ export default async function CampagnePage({ params }: { params: Promise<{ id: s
       id: `e${e.id}`,
       label: e.name,
       icone: "door-open",
+      // L'ambre des espaces, comme dans le menu.
+      teinte: "amber",
       nb: avecVoeux.get(e.id)?.length ?? 0,
     }));
 

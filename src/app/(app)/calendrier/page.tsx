@@ -52,10 +52,20 @@ export default async function CalendrierPage() {
       id: `s${s.id}`,
       label: s.label,
       icone: s.isActive ? "star" : "calendar-range",
+      // L'étoile de la saison en cours est dorée ; les autres saisons ont le violet du planning.
+      teinte: s.isActive ? "or" : "violet",
       nb: dansSaison(s).length,
     })),
     ...(horsSaison.length
-      ? [{ id: "autres", label: "Hors saison", icone: "calendar-x", nb: horsSaison.length }]
+      ? [
+          {
+            id: "autres",
+            label: "Hors saison",
+            icone: "calendar-x",
+            teinte: "red",
+            nb: horsSaison.length,
+          },
+        ]
       : []),
   ];
 

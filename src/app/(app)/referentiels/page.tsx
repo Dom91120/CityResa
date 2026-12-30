@@ -25,6 +25,19 @@ const ICONES_KIND: Record<string, string> = {
   subvention_secteur: "hand-coins",
 };
 
+/** La couleur de l'icône de chaque onglet : celle du menu pour le même sujet. */
+const TEINTES_KIND: Record<string, string> = {
+  espace_nature: "amber",
+  evenement_nature: "violet",
+  equipement: "lime",
+  profil: "rose",
+  materiel_categorie: "lime",
+  doc_categorie: "sky",
+  contrat_type: "amber",
+  absence_motif: "red",
+  subvention_secteur: "amber",
+};
+
 const AIDES: Record<string, string> = {
   espace_nature:
     "La nature d'un espace (salle, gymnase, terrain…) sert aux filtres et au catalogue du portail.",
@@ -71,6 +84,7 @@ export default async function ReferentielsPage() {
           id: k,
           label: REFERENTIAL_KINDS[k],
           icone: ICONES_KIND[k] ?? "list",
+          teinte: TEINTES_KIND[k],
           nb: parKind(k).length,
         }))}
       />
