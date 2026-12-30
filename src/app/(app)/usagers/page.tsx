@@ -171,45 +171,69 @@ export default async function UsagersPage({
       </div>
       <div className="data-card">
         <div className="table-responsive">
-          <table className="table table-hover align-middle mb-0 table-compacte">
+          <table className="table table-hover align-middle mb-0 table-compacte table-usagers">
             <thead>
               <tr>
-                <Th col="nom" label="Organisation" pathname={page.pathname} search={page.search} />
-                <Th col="type" label="Type" pathname={page.pathname} search={page.search} />
-                <Th col="ville" label="Ville" pathname={page.pathname} search={page.search} />
-                <th>Membres</th>
+                <Th
+                  col="nom"
+                  label="Organisation"
+                  pathname={page.pathname}
+                  search={page.search}
+                  classes="col-souple col-usager-nom"
+                />
+                <Th
+                  col="type"
+                  label="Type"
+                  pathname={page.pathname}
+                  search={page.search}
+                  classes="col-juste"
+                />
+                <Th
+                  col="ville"
+                  label="Ville"
+                  pathname={page.pathname}
+                  search={page.search}
+                  classes="col-souple col-usager-ville"
+                />
+                <th className="text-center col-juste">Membres</th>
                 <Th
                   col="reservations"
                   label="Réservations"
                   pathname={page.pathname}
                   search={page.search}
-                  classes="text-end"
+                  classes="text-center col-juste"
                 />
-                <th>Profil tarifaire</th>
-                <th>Statut</th>
-                <Th col="creation" label="Créé le" pathname={page.pathname} search={page.search} />
+                <th className="col-usager-profil">Profil tarifaire</th>
+                <th className="col-juste">Statut</th>
+                <Th
+                  col="creation"
+                  label="Créé le"
+                  pathname={page.pathname}
+                  search={page.search}
+                  classes="col-juste"
+                />
               </tr>
             </thead>
             <tbody>
               {rows.length ? (
                 rows.map((o) => (
                   <tr key={o.id}>
-                    <td>
+                    <td className="col-souple col-usager-nom">
                       <a href={`/usagers/${o.id}`} className="d-flex align-items-center gap-2">
                         <Avatar nom={o.name} taille="sm" />
-                        <span className="cell2" style={{ maxWidth: 280 }}>
+                        <span className="cell2">
                           <strong title={o.name}>{o.name}</strong>
                           <small>{o.representant || o.email || ""}</small>
                         </span>
                       </a>
                     </td>
-                    <td>
+                    <td className="col-juste">
                       <TypeOrganisation type={o.type} />
                     </td>
-                    <td className="text-nowrap">
+                    <td className="col-souple col-usager-ville" title={o.city ?? undefined}>
                       {o.city ?? <span className="text-faint">—</span>}
                     </td>
-                    <td>
+                    <td className="text-center col-juste">
                       {o.users.length ? (
                         <span className="avatar-pile" title={o.membres}>
                           {o.users.slice(0, 4).map((u) => (
@@ -225,11 +249,11 @@ export default async function UsagersPage({
                         <span className="text-faint small">Aucun compte</span>
                       )}
                     </td>
-                    <td className="text-end tabular">{o._count.reservations}</td>
-                    <td className="small" style={{ lineHeight: 1.15, minWidth: 130 }}>
+                    <td className="text-center tabular col-juste">{o._count.reservations}</td>
+                    <td className="small col-usager-profil">
                       {o.profil?.label ?? <span className="text-faint">—</span>}
                     </td>
-                    <td>
+                    <td className="col-juste">
                       <span className="d-flex gap-1 flex-wrap">
                         {!o.isActive ? (
                           <Chip teinte="slate">Inactif</Chip>
@@ -245,7 +269,7 @@ export default async function UsagersPage({
                         ) : null}
                       </span>
                     </td>
-                    <td className="small text-muted">{dateCourte(o.createdAt)}</td>
+                    <td className="small text-muted col-juste">{dateCourte(o.createdAt)}</td>
                   </tr>
                 ))
               ) : (

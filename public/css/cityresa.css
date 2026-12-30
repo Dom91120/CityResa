@@ -598,6 +598,14 @@ textarea.form-control { min-height: 90px; }
 .table-espaces > :not(caption) > * > :last-child { padding-right: 10px; }
 .table-espaces .col-souple { min-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .table-espaces .col-espace-nom { width: 54%; }
+/* Liste des usagers : même principe, l'organisation et la ville se partagent le reste. */
+.table-usagers > :not(caption) > * > * { padding-left: 7px; padding-right: 7px; }
+.table-usagers > :not(caption) > * > :first-child { padding-left: 12px; }
+.table-usagers > :not(caption) > * > :last-child { padding-right: 10px; }
+.table-usagers .col-souple { min-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table-usagers .col-usager-nom { width: 82%; min-width: 170px; }
+.table-usagers .col-usager-ville { width: 18%; }
+.table-usagers .col-usager-profil { width: 1%; min-width: 108px; line-height: 1.15; }
 .table-espaces .col-espace-nature { width: 16%; }
 .table-espaces .col-espace-site { width: 30%; }
 /* Liste du matériel : largeurs fixes, le tableau tient dans sa carte sans défiler ; le nom et sa
