@@ -15,7 +15,7 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 **Ce que l'on voit**
 
 - Le titre avec la semaine affichée, puis le résumé : nombre de vacations, nombre de créneaux réservés et leur état (couverts, partiels, à couvrir).
-- Les boutons **Personnes**, **Plannings types** (les horaires de travail par type de contrat, section 11.6), **Imprimer** (semaine en PDF A4 ou A3, une page par site, créneaux à couvrir hachurés ; le PDF reprend les sites et les personnes retenus dans les filtres) **Affecter** (section 11.8) et **Ajouter une vacation**.
+- Les boutons **Personnels** (la liste du personnel, section 11.3), **Plannings types** (les horaires de travail par type de contrat, section 11.6), **Imprimer** (semaine en PDF A4 ou A3, une page par site, créneaux à couvrir hachurés ; le PDF reprend les sites et les personnes retenus dans les filtres) **Affecter** (section 11.8) et **Ajouter une vacation**.
 - Les onglets **Planning**, **À couvrir** (avec le nombre de créneaux pas entièrement couverts) et **Propositions** (section 11.8), la période, centrée et encadrée de deux flèches, avec l'icône d'agenda pour aller à une date et l'icône du calendrier fléché pour revenir à aujourd'hui, précédée de la bascule **Semaine | Jour**, et à droite les filtres **Sites** et **Personnes** (deux boutons à cases à cocher : un ou plusieurs choix, rien de coché = tous ; un filtre actif se teinte et affiche son choix).
 - La première ligne, **À couvrir**, liste par jour les créneaux réservés (dossiers acceptés, signés ou confirmés) de vos sites, avec l'espace, les heures et une mention colorée :
   - **Couvert** (vert) : une ou plusieurs vacations du site, mises bout à bout, couvrent tout le créneau, ou une personne y est épinglée ;
@@ -79,11 +79,11 @@ Ce chapitre présente le module **Personnel de service** : les gardiens, agents 
 
 **Qui** — Lecture pour tous les agents ; création et modification en écriture ; suppression avec le droit de suppression (gestionnaires par défaut).
 
-![Liste des personnes](captures/personnel-personnes.webp)
+![Liste des personnels](captures/personnel-personnes.webp)
 
 *Figure — les cinq personnes du jeu de démonstration : fonction, contact, vacations à venir, lien d'agenda et état.*
 
-**Ce que l'on voit** — Une recherche (nom, fonction, courriel, téléphone), le filtre **En service / Plus en service / Tous**, et pour chaque personne : sa couleur, son nom et sa fonction en dessous, son **Contact**, ses **Vacations** à venir (« 7 à venir », lien vers son planning), une pastille **ICS** si un lien d'agenda existe, et son **État**.
+**Ce que l'on voit** — La page **Personnels**, ouverte par le bouton du même nom dans le planning de service : une recherche (nom, fonction, courriel, téléphone), le filtre **En service / Plus en service / Tous**, et pour chaque personne : sa couleur, son nom et sa fonction en dessous, son **Contact**, ses **Vacations** à venir (« 7 à venir », lien vers son planning), une pastille **ICS** si un lien d'agenda existe, et son **État**.
 
 **Comment faire — ajouter une personne**
 

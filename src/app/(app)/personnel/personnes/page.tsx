@@ -43,7 +43,7 @@ export default async function PersonnesPage({ searchParams }: { searchParams: Pr
       <div className="page-header">
         <div>
           <h1 className="page-title">
-            Personnes <span className="page-count">{items.length}</span>
+            Personnels <span className="page-count">{items.length}</span>
           </h1>
           <p className="page-subtitle">
             Gardiens, agents d'accueil et vacataires que l'on planifie par vacations : ils n'ont pas

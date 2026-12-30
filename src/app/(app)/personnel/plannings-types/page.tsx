@@ -33,7 +33,7 @@ export default async function PlanningsTypesPage() {
             <Icone nom="calendar-days" taille={14} /> Planning de service
           </a>
           <a href="/personnel/personnes" className="btn btn-outline-secondary btn-sm">
-            <Icone nom="users" taille={14} /> Personnes
+            <Icone nom="personnel-service" taille={14} /> Personnels
           </a>
         </div>
       </div>

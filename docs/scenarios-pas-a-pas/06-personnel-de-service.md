@@ -84,7 +84,7 @@ elle ne travaille pas : à l'étape 5, la vacation est acceptée avec un avertis
 
 10. Le petit bouton au calendrier barré, qui apparaît au survol d'une case du planning, pose une
     absence un jour travaillé. Le mardi de l'étape 5 est un jour de repos d'Hermione Granger :
-    la case ne le propose pas. Passez par sa fiche : cliquez sur le bouton **Personnes**, puis
+    la case ne le propose pas. Passez par sa fiche : cliquez sur le bouton **Personnels**, puis
     sur **Hermione Granger** et, dans la section **Absences**, sur **Ajouter une absence**.
 
     ✔ **Résultat attendu** : la page **Ajouter une absence · Hermione Granger** s'ouvre.
@@ -163,7 +163,7 @@ elle ne travaille pas : à l'étape 5, la vacation est acceptée avec un avertis
 > **Vous êtes** Karim Benali, agent (Service des sports). Fenêtre du back-office.
 
 19. Dans le menu de gauche, cliquez sur **Personnel de service**, puis sur le bouton
-    **Personnes**. Cliquez sur le nom d'une personne qui a une adresse de courriel, par exemple
+    **Personnels**. Cliquez sur le nom d'une personne qui a une adresse de courriel, par exemple
     **Hermione Granger**.
 
     ✔ **Résultat attendu** : sa fiche, avec les sections **Identité**, **Contrat et temps de
@@ -198,7 +198,7 @@ elle ne travaille pas : à l'étape 5, la vacation est acceptée avec un avertis
     service**.
 
     ✔ **Résultat attendu** : elle ne voit que les sites des salles. Le site Maison Blanche est
-    en affectation automatique (« 1 site en affectation automatique ») : les créneaux acceptés
+    en affectation automatique (« 1 site en affectation auto ») : les créneaux acceptés
     y sont affectés d'office.
 
 25. Cliquez sur l'onglet **Propositions**. Sur une ligne dont la colonne **Autres candidats**

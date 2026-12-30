@@ -144,14 +144,14 @@ export default async function PersonnelPage({
               ? ` : ${resume.couvert} couvert${resume.couvert > 1 ? "s" : ""}${resume.partiel ? `, ${resume.partiel} partiel${resume.partiel > 1 ? "s" : ""}` : ""}${resume.non_couvert ? `, ${resume.non_couvert} à couvrir` : ""}`
               : ""}
             {nbAuto
-              ? ` · ${nbAuto} site${nbAuto > 1 ? "s" : ""} en affectation automatique`
+              ? ` · ${nbAuto} site${nbAuto > 1 ? "s" : ""} en affectation auto`
               : " · affectation sur proposition"}
             .
           </p>
         </div>
         <div className="page-actions">
           <a href="/personnel/personnes" className="btn btn-ghost btn-sm">
-            <Icone nom="users" taille={14} /> Personnes
+            <Icone nom="personnel-service" taille={14} /> Personnels
           </a>
           <a
             href="/personnel/plannings-types"
