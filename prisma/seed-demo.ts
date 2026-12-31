@@ -1373,6 +1373,14 @@ const OPTIONS_GLOBALES: OptionSpec[] = [
     montant: 35,
     unite: "heure",
   },
+  // La seule option « par unité » : une prestation qui se compte, sans doubler le matériel.
+  {
+    cle: "*:securite",
+    label: "Agent de sécurité",
+    description: "Agent qualifié présent pendant l'événement : indiquez le nombre d'agents.",
+    montant: 150,
+    unite: "unite",
+  },
 ];
 
 const MATERIELS = [
