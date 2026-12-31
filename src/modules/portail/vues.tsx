@@ -179,17 +179,27 @@ export function CalendrierDispo({
           );
         })}
       </div>
-      <div className="d-flex gap-3 mt-2 text-muted flex-wrap" style={{ fontSize: ".72rem" }}>
+      {/* Une seule rangée, même dans la colonne étroite : les deux libellés longs sur deux lignes. */}
+      <div className="dispo-legende text-muted mt-2">
         <span>
-          <span className="dispo-jour libre d-inline-block py-0 px-2 me-1">&nbsp;</span>Disponible
+          <span className="dispo-jour libre py-0 px-2">&nbsp;</span>
+          <span>Disponible</span>
         </span>
         <span>
-          <span className="dispo-jour partiel d-inline-block py-0 px-2 me-1">&nbsp;</span>
-          Partiellement réservé
+          <span className="dispo-jour partiel py-0 px-2">&nbsp;</span>
+          <span>
+            Partiellement
+            <br />
+            réservé
+          </span>
         </span>
         <span>
-          <span className="dispo-jour occupe d-inline-block py-0 px-2 me-1">&nbsp;</span>Complet ou
-          fermé
+          <span className="dispo-jour occupe py-0 px-2">&nbsp;</span>
+          <span>
+            Complet
+            <br />
+            ou fermé
+          </span>
         </span>
       </div>
     </div>

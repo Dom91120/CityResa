@@ -1245,6 +1245,9 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
 .dispo-jour.libre:hover { border-color: var(--primary); color: var(--primary); }
 .dispo-jour.occupe { background: var(--inset); color: var(--faint); cursor: not-allowed; text-decoration: line-through; }
 .dispo-jour.partiel { background: var(--amber-dim); }
+.dispo-legende { display: flex; flex-wrap: nowrap; gap: 14px; font-size: 0.67rem; line-height: 1; }
+.dispo-legende > span { display: flex; align-items: center; gap: 6px; }
+.dispo-legende .dispo-jour { flex-shrink: 0; cursor: default; height: 18px; display: flex; align-items: center; justify-content: center; line-height: 1; }
 .dispo-jour.choisi { background: var(--primary); color: #fff; border-color: var(--primary); }
 
 /* ============================ CONNEXION ============================ */
