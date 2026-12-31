@@ -192,7 +192,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 - Une frise en quatre étapes : Créneau, Événement, Options et matériel, Récapitulatif.
 - **1. Quand ?** : rappel des règles de l'espace (« Au moins 10 jours à l'avance, par pas de 30 min, durée minimale 2 h »), **Date**, **Heure de début**, **Heure de fin**, et l'interrupteur **Répéter ce créneau (cours hebdomadaire, réunion mensuelle…)**.
 - **2. Votre événement** : **Objet de la réservation**, **Type d'événement**, **Nombre de participants prévus** (avec la capacité maximale), **Précisions utiles**, interrupteur **Événement ouvert au public**.
-- **3. Options et matériel** : options payantes (ménage, vaisselle, montage…), avec leur prix et leur mode de calcul (forfait, par heure, par unité), puis le **Matériel à mobiliser** avec le stock et le prix de chaque article.
+- **3. Options et matériel** : options payantes (ménage, vaisselle, montage…), avec leur prix et leur mode de calcul à la suite (« 80 € · Forfait », « 35 € · /heure »), puis le **Matériel à mobiliser** avec le stock et le prix de chaque article (« 3 € · /unité », « 40 € · /unité /jour », ou « Gratuit »).
 - **4. Récapitulatif** : espace, demandeur, **Devis estimatif**, case d'acceptation du règlement et boutons **Envoyer ma demande**, **Garder en brouillon** et **Annuler**.
 
 **Comment faire**

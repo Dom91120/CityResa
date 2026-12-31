@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
-import { JOURS_ISO, OPTION_UNITES } from "@/lib/constantes";
+import { JOURS_ISO, suiteUnite } from "@/lib/constantes";
 import { manquesDossier, phraseManques } from "@/lib/dossier-usager";
 import { duree, montant, nomCourt } from "@/lib/libelles";
 import {
@@ -11,7 +11,7 @@ import {
   todayParisISO,
 } from "@/lib/paris-time";
 import { lireReglePieces, phrasePiecesBloquantes, piecesBloquent } from "@/lib/pieces";
-import { aPartirDe, tarifMateriel } from "@/lib/tarification";
+import { aPartirDe } from "@/lib/tarification";
 import {
   documentsPublics,
   espacePublic,
@@ -615,8 +615,14 @@ export default async function ReserverPage({
                           </div>
                         )}
                         <div className="text-end text-nowrap small">
-                          {o.montant ? montant(o.montant) : "Inclus"}
-                          <div className="text-muted">{OPTION_UNITES[o.unite] ?? o.unite}</div>
+                          {o.montant ? (
+                            <>
+                              {montant(o.montant)}
+                              <span className="text-muted">{suiteUnite(o.unite)}</span>
+                            </>
+                          ) : (
+                            "Inclus"
+                          )}
                         </div>
                       </div>
                     ))}
@@ -656,7 +662,16 @@ export default async function ReserverPage({
                                 <td className="text-muted small text-nowrap">
                                   stock : {m.stockTotal}
                                 </td>
-                                <td className="text-end small text-nowrap">{tarifMateriel(m)}</td>
+                                <td className="text-end small text-nowrap">
+                                  {m.unite === "gratuit" || !m.montant ? (
+                                    "Gratuit"
+                                  ) : (
+                                    <>
+                                      {montant(m.montant)}
+                                      <span className="text-muted">{suiteUnite(m.unite)}</span>
+                                    </>
+                                  )}
+                                </td>
                                 <td style={{ width: 100 }}>
                                   <input
                                     type="number"
