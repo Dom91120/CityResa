@@ -105,19 +105,20 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 **Qui** — Tout le monde ; le bouton de demande mène à la connexion pour un visiteur.
 
 ![Fiche d'un espace](captures/portail-espace.webp)
-*Figure — la fiche de la Salle Gabriel Péri : photos, conditions de réservation à droite, tarifs, simulateur, horaires et calendrier des disponibilités.*
+*Figure — la fiche de la Salle Gabriel Péri : photos, tarifs et simulateur à gauche ; à droite, les conditions de réservation, les horaires et le calendrier des disponibilités.*
 
 **Ce que l'on voit**
 - Les photos, le nom, des pastilles (type, capacité debout et assise, surface, étage, site) et un descriptif.
 - À droite, l'encadré des conditions : « À demander au moins 10 jours à l'avance », « Durée minimale : 2 h », « Demande validée par la collectivité », « Caution : 400 € », et le bouton **Demander une réservation**.
-- Des rubriques que l'on peut replier :
+- Sous cet encadré, toujours à droite, deux rubriques que l'on peut replier :
+  - **Horaires d'ouverture** jour par jour ;
+  - **Disponibilités** : un calendrier du mois.
+- À gauche, d'autres rubriques que l'on peut replier :
   - **Équipements** (cuisine, sonorisation, accès PMR…) ;
   - **Tarifs** par profil, à l'heure, à la demi-journée et à la journée, avec la caution demandée ;
   - **Simulateur de tarif** ;
-  - **Horaires d'ouverture** jour par jour ;
   - **Règles et consignes** ;
-  - **Le site**, avec l'adresse, l'accès et le lien **Voir sur Google Maps** ;
-  - **Disponibilités** : un calendrier du mois.
+  - **Le site**, avec l'adresse, l'accès et le lien **Voir sur Google Maps**.
 - La légende du calendrier : Disponible, Partiellement réservé (jours en jaune), Complet ou fermé.
 
 **Comment faire**

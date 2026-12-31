@@ -176,7 +176,7 @@ export default async function FicheEspacePage({
           <div className="data-card">
             {espace.equipements.length ? (
               <Section titre="Équipements" icone="sparkles">
-                <ul className="equipements list-unstyled mb-0">
+                <ul className="equipements equipements--trois list-unstyled mb-0">
                   {espace.equipements.map((eq) => (
                     <li key={eq.equipementId}>
                       <Icone nom={eq.equipement.icon || "check"} taille={16} />
@@ -193,7 +193,7 @@ export default async function FicheEspacePage({
               <Section titre="Tarifs" icone="euro">
                 {lignesTarif.length ? (
                   <div className="table-responsive">
-                    <table className="table mb-0">
+                    <table className="table mb-0 table-tarifs-portail">
                       <thead>
                         <tr>
                           <th>Profil</th>
@@ -254,28 +254,6 @@ export default async function FicheEspacePage({
                 params={sp}
               />
             ) : null}
-
-            <Section titre="Horaires d'ouverture" icone="clock">
-              {horaires ? (
-                <ul className="list-unstyled mb-0" style={{ columns: 2 }}>
-                  {JOURS_ISO.map((j) => {
-                    const plages = horaires[String(j.iso)] ?? [];
-                    return (
-                      <li key={j.iso} className="d-flex gap-2">
-                        <span style={{ width: 80 }}>{j.long}</span>
-                        <span className={plages.length ? "" : "text-muted"}>
-                          {plages.length
-                            ? plages.map(([a, b]) => `${a}${ENTRE_HEURES}${b}`).join(", ")
-                            : "Fermé"}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : (
-                <p className="mb-0">Ouvert tous les jours.</p>
-              )}
-            </Section>
 
             {espace.rules || (user && espace.instructions) ? (
               <Section titre="Règles et consignes" icone="scroll-text">
@@ -342,18 +320,11 @@ export default async function FicheEspacePage({
                 </a>
               ) : null}
             </Section>
-
-            <Section titre="Disponibilités" icone="calendar-days" id="disponibilites">
-              <p className="text-muted small">
-                Cliquez sur un jour disponible pour commencer votre demande.
-              </p>
-              <CalendrierDispo mois={mois} slug={espace.slug} baseUrl={base} />
-            </Section>
           </div>
         </div>
 
         <aside>
-          <div className="data-card carte-resa p-4">
+          <div className="data-card carte-resa carte-resa--suivie p-4">
             {cfg.PORTAIL_AFFICHER_TARIFS ? (
               <div className="prix mb-1">{aPartirDe(espace.tarifs, profil?.id ?? null)}</div>
             ) : null}
@@ -412,6 +383,37 @@ export default async function FicheEspacePage({
                 <Icone nom="calendar-plus" taille={14} /> Ajouter au calendrier
               </a>
             ) : null}
+          </div>
+          {/* Sous la carte : ce qui dit quand réserver, à côté du bouton plutôt qu'en bas de page. */}
+          <div className="data-card mt-3">
+            <Section titre="Horaires d'ouverture" icone="clock">
+              {horaires ? (
+                <ul className="horaires-portail list-unstyled mb-0">
+                  {JOURS_ISO.map((j) => {
+                    const plages = horaires[String(j.iso)] ?? [];
+                    return (
+                      <li key={j.iso}>
+                        <span className="jour">{j.long}</span>
+                        <span className={plages.length ? "" : "text-muted"}>
+                          {plages.length
+                            ? plages.map(([a, b]) => `${a}${ENTRE_HEURES}${b}`).join(", ")
+                            : "Fermé"}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p className="mb-0">Ouvert tous les jours.</p>
+              )}
+            </Section>
+
+            <Section titre="Disponibilités" icone="calendar-days" id="disponibilites">
+              <p className="text-muted small">
+                Cliquez sur un jour disponible pour commencer votre demande.
+              </p>
+              <CalendrierDispo mois={mois} slug={espace.slug} baseUrl={base} />
+            </Section>
           </div>
         </aside>
       </div>

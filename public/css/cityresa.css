@@ -1335,9 +1335,33 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
 .fiche-espace { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px; align-items: start; }
 @media (max-width: 991px) { .fiche-espace { grid-template-columns: 1fr; } }
 .carte-resa { position: sticky; top: 84px; }
+/* Page d'un espace : la carte est suivie des horaires et des disponibilités, elle défile avec eux. */
+.carte-resa--suivie { position: static; }
 .carte-resa .prix { font-size: 1.1rem; font-weight: 600; color: var(--strong); }
 .equipements { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 0.84rem; }
 .equipements li { display: flex; align-items: center; gap: 8px; }
+/* Portail, horaires d'un espace : deux colonnes (lundi-jeudi, vendredi-dimanche) à la taille des
+   équipements ; une seule quand la colonne de droite est trop étroite pour deux. */
+.horaires-portail { columns: 162px 2; column-gap: 20px; font-size: 0.84rem; }
+.horaires-portail li { display: flex; gap: 6px; break-inside: avoid; padding: 1px 0; }
+.horaires-portail .jour { flex: 0 0 72px; }
+/* Portail, tarifs d'un espace : lignes moins hautes, le profil sur une seule ligne. */
+.table-tarifs-portail > tbody > tr > * { padding-top: 7px; padding-bottom: 7px; }
+/* Colonnes un peu rapprochées : le profil sur une ligne ne doit pas faire défiler le tableau. */
+.table-tarifs-portail > :not(caption) > * > * { padding-left: 7px; padding-right: 7px; }
+.table-tarifs-portail > :not(caption) > * > :first-child { padding-left: 2px; }
+.table-tarifs-portail > :not(caption) > * > :last-child { padding-right: 2px; }
+@media (max-width: 1099.98px) {
+  .table-tarifs-portail > :not(caption) > * > * { font-size: 0.8rem; }
+  .table-tarifs-portail > :not(caption) > * > :not(:first-child) { padding-left: 4px; }
+  .table-tarifs-portail > :not(caption) > * > :not(:last-child) { padding-right: 4px; }
+}
+.table-tarifs-portail td:first-child, .table-tarifs-portail th:first-child { white-space: nowrap; }
+/* Portail : trois colonnes au plus, d'au moins 190 px — deux puis une seule quand la place manque
+   (tablette, téléphone). Un libellé long se replie dans sa colonne. */
+.equipements--trois { grid-template-columns: repeat(auto-fill, minmax(max(190px, calc(33.333% - 8px)), 1fr)); }
+.equipements--trois li { align-items: flex-start; }
+.equipements--trois .lucide { flex-shrink: 0; margin-top: 2px; }
 .equipements .lucide { color: var(--primary); }
 .etapes { display: flex; align-items: center; gap: 0; margin-bottom: 24px; }
 .etape { flex: 1; text-align: center; position: relative; font-size: 0.76rem; color: var(--faint); }
