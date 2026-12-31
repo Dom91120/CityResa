@@ -271,7 +271,7 @@ export default async function EspacesPage({ searchParams }: { searchParams: Prom
                       </td>
                       <td className="col-souple col-espace-nature" title={e.natureNom ?? undefined}>
                         <span className="cell2">
-                          {e.natureNom || <span className="text-faint">—</span>}
+                          <span>{e.natureNom || <span className="text-faint">—</span>}</span>
                           <small>{e.secteurNom}</small>
                         </span>
                       </td>

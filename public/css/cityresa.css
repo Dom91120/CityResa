@@ -1643,7 +1643,7 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
    absence hachurée) reste visible dessous. */
 .planning-agenda .agenda-jour { position: relative; background-image: repeating-linear-gradient(to bottom, var(--filet-planning) 0, var(--filet-planning) 1px, transparent 1px, transparent var(--agenda-heure, 44px)); }
 .planning-agenda .agenda-plage { position: absolute; left: 0; right: 0; background: var(--primary-soft); mix-blend-mode: multiply; }
-[data-theme="dark"] .planning-agenda .agenda-plage { mix-blend-mode: normal; background: color-mix(in srgb, var(--primary-soft) 85%, transparent); }
+[data-theme="dark"] .planning-agenda .agenda-plage:not(.agenda-plage--ferme) { mix-blend-mode: normal; background: color-mix(in srgb, var(--primary-soft) 85%, transparent); }
 .planning-agenda .agenda-item { position: absolute; min-height: 22px; padding: 1px 3px 1px 2px; box-sizing: border-box; z-index: 1; }
 .planning-agenda .agenda-item:hover { z-index: 2; }
 .planning-agenda .agenda-item > .evt { height: 100%; margin: 0; }

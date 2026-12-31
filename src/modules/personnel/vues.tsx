@@ -1344,7 +1344,11 @@ export function SemaineHoraires({
                   }}
                   title={libellePlages([p])}
                 >
-                  <span className="sh-texte">{libellePlages([p])}</span>
+                  {/* Une plage de moins de trois heures est trop étroite pour ses heures : elles
+                      restent dans l'infobulle (le script, quand il tourne, ajuste au pixel près). */}
+                  <span className="sh-texte">
+                    {p.finMin - p.debutMin >= 180 ? libellePlages([p]) : ""}
+                  </span>
                 </span>
               ))}
             </div>
