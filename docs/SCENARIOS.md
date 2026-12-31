@@ -329,7 +329,7 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 9 | Sophie | **+ Nouvelle réservation** pour **Martine Dupont** (particulier), Salle Gabriel Péri, dans trois semaines ; dans Décision, activez **Mise à disposition gratuite** sans fondement. | Refus : le fondement est obligatoire. |
-| 10 | Sophie | Réactivez **Mise à disposition gratuite** (remise à l'arrêt par le refus), saisissez le fondement (« Intérêt général – fête de quartier »), statut initial « Confirmée ». | Le dossier naît **À traiter**, pas « Confirmée » : son circuit soumet la gratuité accordée à la main au **visa de l'élu**. Carte **Circuit** : « L'acceptation attend : Visa de l'élu sur la gratuité », étape « En attente » ; historique « Dossier retenu par son circuit ». |
+| 10 | Sophie | **Mise à disposition gratuite** est restée activée après le refus : saisissez le **Fondement de la gratuité** (« Intérêt général – fête de quartier »), statut initial « Confirmée ». | Le dossier naît **À traiter**, pas « Confirmée » : son circuit soumet la gratuité accordée à la main au **visa de l'élu**. Carte **Circuit** : « L'acceptation attend : Visa de l'élu sur la gratuité », étape « En attente » ; historique « Dossier retenu par son circuit ». |
 | 10 bis | Pierre | **Mes étapes** (compteur à 2 avec R260008) : ouvrez le dossier, puis **Visa accordé** avec un commentaire. | L'étape passe « Visa accordé » ; Sophie est prévenue par la cloche. |
 | 10 ter | Sophie | Rouvrez le dossier, **Approuver** en laissant la gratuité et son fondement. | **À signer** ; pastille **Gratuité** dans Montants ; redevance et caution à zéro ; aucune facture. Essayez avant le visa : l'approbation est retenue avec un message jaune. |
 

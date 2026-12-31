@@ -113,16 +113,16 @@ sont données en relatif : choisissez un jour hors jours fériés.
     une **Heure de fin**. Dans **Événement**, saisissez un objet, par exemple `Fête de
     quartier`, et un nombre de participants.
 
-14. Dans **Décision**, activez **Mise à disposition gratuite** et laissez vide le champ du
-    fondement. Cliquez sur **Créer la réservation**.
+14. Dans **Décision**, activez **Mise à disposition gratuite** et laissez vide le champ
+    **Fondement de la gratuité**, en face. Cliquez sur **Créer la réservation**.
 
     ✔ **Résultat attendu** : la saisie est refusée, car le fondement est obligatoire :
     « Indiquez le fondement de la gratuité (délibération, convention, intérêt général…). »
 
-15. La page s'est réaffichée avec votre saisie, mais **Mise à disposition gratuite** est
-    revenue à l'arrêt : réactivez-la. Dans le champ du fondement, saisissez `Intérêt général –
-    fête de quartier`. Dans **Statut initial**, choisissez « Confirmée ». Cliquez sur **Créer
-    la réservation**.
+15. La page s'est réaffichée avec votre saisie, **Mise à disposition gratuite** toujours
+    activée. Dans **Fondement de la gratuité**, saisissez `Intérêt général – fête de
+    quartier`. Dans **Statut initial**, choisissez « Confirmée ». Cliquez sur **Créer la
+    réservation**.
 
     ✔ **Résultat attendu** : le dossier naît au statut **À traiter**, et non « Confirmée » :
     son circuit soumet la gratuité accordée à la main au **visa de l'élu**. La carte
