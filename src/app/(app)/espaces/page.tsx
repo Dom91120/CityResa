@@ -115,6 +115,9 @@ export default async function EspacesPage({ searchParams }: { searchParams: Prom
           <a href="/planning" className="btn btn-outline-secondary">
             <Icone nom="calendar-days" taille={14} /> Planning
           </a>
+          <a href="/espaces/prestations" className="btn btn-outline-secondary">
+            <Icone nom="sparkles" taille={14} /> Prestations tous espaces
+          </a>
           {peutEditer ? (
             <a href="/espaces/nouveau" className="btn btn-primary">
               <Icone nom="plus" taille={14} /> Nouvel espace

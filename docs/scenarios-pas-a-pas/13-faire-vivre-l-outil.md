@@ -318,6 +318,50 @@ le compte en place et connectez l'autre.
 38. Déconnectez-vous : cliquez sur **Nadia Lefèvre** en bas à gauche, puis sur
     **Déconnexion**.
 
+## H. Une prestation proposée sur tous les espaces
+
+Le ménage ou le régisseur ne dépendent pas de la salle : ces prestations se saisissent une
+fois, pour tous les espaces (guide 4.8).
+
+> **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
+
+39. Connectez-vous en administrateur. Dans le menu de gauche, cliquez sur **Espaces**, puis,
+    en haut à droite, sur **Prestations tous espaces**.
+
+    ✔ **Résultat attendu** : quatre prestations, « Ménage », « Montage / démontage »,
+    « Régisseur » et « Agent de sécurité », chacune avec son montant et son unité.
+
+40. Cliquez sur **Ajouter une prestation**. Saisissez le libellé `Gardiennage de nuit`, le
+    montant `60`, choisissez l'unité **Par heure** et cliquez sur **Ajouter**.
+
+    ✔ **Résultat attendu** : « Prestation ajoutée. » ; la ligne « Gardiennage de nuit »
+    apparaît en bas du tableau.
+
+> **Vous êtes** Sophie Martin, gestionnaire du secteur Salles. Fenêtre du back-office, compte
+> `sophie.martin@exemple.fr`.
+
+41. Déconnectez l'administrateur et connectez-vous avec le compte de Sophie. Ouvrez
+    **Espaces**, puis **Prestations tous espaces**.
+
+    ✔ **Résultat attendu** : Sophie lit les cinq prestations, sans bouton d'ajout, sans crayon
+    ni corbeille. Une phrase le dit : ces prestations valent pour tous les espaces, seul un
+    agent qui les gère tous peut les modifier.
+
+42. Cliquez sur **+ Nouvelle réservation**, choisissez une salle et descendez au cadre
+    **Options**.
+
+    ✔ **Résultat attendu** : « Gardiennage de nuit » y figure, avec la mention grise **tous
+    espaces** et le prix « 60 € · /heure ».
+
+> **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
+
+43. Déconnectez Sophie et reconnectez-vous en administrateur. Revenez dans **Espaces** ›
+    **Prestations tous espaces**, cliquez sur la corbeille de la ligne « Gardiennage de
+    nuit » et confirmez.
+
+    ✔ **Résultat attendu** : « Prestation « Gardiennage de nuit » supprimée. » Une prestation
+    déjà utilisée par des dossiers, comme « Ménage », serait seulement désactivée.
+
 ## Ce qu'il faut retenir
 
 - Un compte suit son **rôle**, sauf sur les domaines où l'administrateur y déroge, dans un
@@ -328,3 +372,5 @@ le compte en place et connectez l'autre.
   conservées et reviennent quand on le réactive.
 - La suppression d'un dossier est réservée à l'administrateur, pour un brouillon, un refus ou
   une annulation.
+- Une prestation saisie dans **Prestations tous espaces** est proposée sur chaque espace ;
+  elle se gère par un agent dont le périmètre les couvre tous.

@@ -61,7 +61,12 @@ export function ChoixOptions({
                 {o.label}
                 {o.mandatory ? <span className="chip chip-amber ms-2">Obligatoire</span> : null}
                 {o.espaceId === null ? (
-                  <span className="text-faint small ms-2">option commune</span>
+                  <span
+                    className="text-faint small ms-2"
+                    title="Prestation proposée sur tous les espaces, et non propre à celui-ci"
+                  >
+                    tous espaces
+                  </span>
                 ) : null}
               </span>
               {o.description ? <small className="text-muted d-block">{o.description}</small> : null}

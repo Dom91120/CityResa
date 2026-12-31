@@ -667,6 +667,7 @@ convention est obligatoire, au-delà de 153 000 € de subventions en numéraire
 | 8 | Administrateur | **Journal d'audit** (ch. 9.19), filtré sur Réservations. | Les actions des scénarios précédents, avec leur auteur. |
 | 9 | Administrateur | **Sauvegardes** (ch. 9.21) : lancez-en une, téléchargez-la. | Un fichier daté. Si « pg_dump introuvable » s'affiche (base dans Docker), réglez `PG_DUMP_BIN` et `PG_DUMP_URL` dans `.env` (voir `.env.example`) et relancez le serveur. |
 | 10 | Administrateur | Ouvrez un dossier refusé ou annulé : menu « … » › **Supprimer le dossier**. Vérifiez avec Sophie que ce menu ne lui est pas proposé. | La suppression d'un dossier est réservée à l'administrateur, pour un brouillon, un refus ou une annulation. |
+| 11 | Administrateur | **Espaces** › **Prestations tous espaces** (ch. 4.8) : ajoutez « Gardiennage de nuit », 60 €, **Par heure**. Vérifiez avec Sophie : même page, puis **+ Nouvelle réservation** sur une salle. | La prestation est proposée sur tous les espaces, avec la mention **tous espaces** dans le formulaire de Sophie. Sophie lit la page sans bouton : ces prestations engagent tous les secteurs. Supprimez la prestation ensuite (corbeille de sa ligne). |
 
 **Variante — des droits propres à un compte**
 

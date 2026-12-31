@@ -74,7 +74,7 @@ Ce chapitre explique comment décrire les lieux de la Ville (sites), ce qui s'y 
 
 - Les onglets **Tous**, **Actifs**, **En travaux** et **Inactifs**, chacun avec son compteur.
 - Une recherche (nom, site, nature) et trois filtres : **Sites**, **Natures** et **Salles et sports** (le secteur : Salles ou Sports).
-- En haut à droite, **Planning** (ouvre le planning de tous les espaces) et **Nouvel espace**.
+- En haut à droite, **Planning** (ouvre le planning de tous les espaces), **Prestations tous espaces** (les prestations proposées quel que soit l'espace, chapitre 4.8) et **Nouvel espace**.
 - Pour chaque espace :
   - la pastille de couleur (celle du planning), le nom et, dessous, le tarif « à partir de » (par exemple « À partir de 12 €/h ») **Selon le profil** quand tous les tarifs sont propres à un profil d'usager (aucune ligne « tous profils »), ou **Sur demande** si aucun tarif n'est saisi ;
   - la **Capacité** sous la forme « debout / assis » (500 / 300) ; un tiret indique une capacité non renseignée ;
@@ -201,7 +201,7 @@ Le formulaire compte trois parties.
 
 **À quoi ça sert** — Proposer, ou imposer, des services payants avec la location : ménage, montage, sonorisation, régisseur…
 
-**Qui** — Les agents qui ont le droit d'écriture sur les réservations, pour les espaces de leur périmètre : le même droit qu'au planning (chapitre 3.7). Le droit d'écriture sur les espaces n'est pas nécessaire.
+**Qui** — Les agents qui ont le droit d'écriture sur les espaces, pour les espaces de leur périmètre.
 
 **Comment faire**
 
@@ -214,6 +214,26 @@ Le formulaire compte trois parties.
 
 - Un forfait est compté une fois ; une prestation « par heure » est comptée sur la durée totale réservée ; une prestation « par unité » est multipliée par la quantité demandée.
 - Une prestation déjà utilisée par des dossiers n'est pas supprimée : elle est seulement désactivée.
+- Cet onglet ne montre que les prestations propres à l'espace. Sous le tableau, une ligne rappelle celles qui s'y ajoutent parce qu'elles valent pour tous les espaces, avec le lien **Voir ces prestations**.
+
+### Les prestations de tous les espaces
+
+Certaines prestations ne dépendent pas de la salle : ménage, montage, régisseur, agent de sécurité… Plutôt que de les recopier sur chaque fiche, on les saisit une fois ; elles sont alors proposées à la réservation de n'importe quel espace, dans le formulaire des agents (où elles portent la mention grise **tous espaces**) comme sur le portail.
+
+![Prestations de tous les espaces](captures/prestations-tous-espaces.webp)
+
+*Figure — les prestations de tous les espaces, vues par une gestionnaire du secteur Salles : elle les consulte, sans pouvoir les modifier.*
+
+**Où** — Dans la liste des espaces, bouton **Prestations tous espaces** ; ou, depuis l'onglet **Prestations** d'un espace, le lien **Voir ces prestations**.
+
+**Qui** — Tout agent qui consulte les espaces voit cette page. Pour ajouter, modifier ou supprimer, il faut le droit d'écriture sur les espaces **et** un périmètre qui les couvre tous : un administrateur, ou un agent sans secteur ni espaces attitrés. Une prestation de ce type engage en effet tous les secteurs ; un agent d'un seul secteur lit la page, les boutons ne lui sont pas proposés.
+
+**Comment faire** — Comme dans l'onglet d'un espace : **Ajouter une prestation**, puis le crayon ou la corbeille d'une ligne. **Obligatoire** impose ici la prestation à toute réservation, quel que soit l'espace.
+
+**Règles à connaître**
+
+- Les mêmes que pour un espace : forfait, par heure ou par unité ; une prestation déjà utilisée par des dossiers est désactivée plutôt que supprimée.
+- Un changement de prix vaut pour les demandes à venir, sur tous les espaces ; il ne recalcule pas les dossiers déjà enregistrés.
 
 ## 4.9 Les agents responsables d'un espace
 

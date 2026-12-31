@@ -11,13 +11,13 @@ import {
   ModalAction,
   Section,
 } from "@/components/fiche";
-import { Champ, Coches, Grille, Interrupteur, Select, Zone } from "@/components/formulaire";
+import { Champ, Coches, Grille, Select, Zone } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
 import { VideBloc } from "@/components/liste";
-import { Avatar, Chip, OuiNon, PastilleEspace, StatutResa } from "@/components/macros";
+import { Avatar, Chip, PastilleEspace, StatutResa } from "@/components/macros";
 import { CarteStat } from "@/components/stats";
 import { lienApercu } from "@/lib/apercu-pdf";
-import { ESPACE_SECTEURS, OPTION_UNITES, TARIF_UNITES } from "@/lib/constantes";
+import { ESPACE_SECTEURS, TARIF_UNITES } from "@/lib/constantes";
 import { lireHoraires } from "@/lib/creneaux";
 import { dateCourte, montantOuGratuit, periode, plage } from "@/lib/libelles";
 import { aPartirDe, grilleEnVigueur } from "@/lib/tarification";
@@ -32,8 +32,17 @@ import {
   ROLES_GESTIONNAIRE,
   referentielsEspaces,
 } from "@/modules/espaces/server";
-import { Onglets, OuvertA, PastilleVisibilite, StatutEspace, Volet } from "@/modules/espaces/vues";
+import {
+  ModalesPrestations,
+  Onglets,
+  OuvertA,
+  PastilleVisibilite,
+  StatutEspace,
+  TablePrestations,
+  Volet,
+} from "@/modules/espaces/vues";
 import { SemaineHoraires } from "@/modules/personnel/vues";
+import { prisma } from "@/server/db";
 import { forParent } from "@/server/documents";
 import { idDeRoute } from "@/server/guards";
 import { entreesEspace } from "@/server/liste-attente";
@@ -51,12 +60,18 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
   if (!e || !page.user.consulteEspace(id)) notFound();
   const enVigueur = new Set(grilleEnVigueur(e.tarifs, new Date()).map((t) => t.id));
   const attente = await entreesEspace(id);
-  const [photos, refs, prochains, blocages, occupation] = await Promise.all([
+  const [photos, refs, prochains, blocages, occupation, communes] = await Promise.all([
     forParent("espace", id, { kinds: ["photo"] }),
     referentielsEspaces(),
     prochainsCreneaux(id, 10),
     indisponibilitesAVenir(id),
     occupation30Jours(id),
+    // Les prestations sans espace, proposées ici comme partout : rappelées sous celles de l'espace.
+    prisma.option.findMany({
+      where: { espaceId: null, isActive: true },
+      select: { label: true },
+      orderBy: [{ position: "asc" }, { label: "asc" }],
+    }),
   ]);
   // Hors du périmètre de gestion (service qui « voit tous les espaces »), la fiche se lit.
   const peutEditer = page.user.canEdit("espaces") && page.user.voitEspace(id);
@@ -546,67 +561,12 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
               ) : null}
             </div>
             {e.options.length ? (
-              <div className="table-responsive">
-                <table className="table table-hover">
-                  <thead>
-                    <tr>
-                      <th>Prestation</th>
-                      <th className="text-end">Montant</th>
-                      <th>Unité</th>
-                      <th>Obligatoire</th>
-                      <th>Active</th>
-                      <th />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {e.options.map((o) => (
-                      <tr key={o.id} className={o.isActive ? "" : "text-muted"}>
-                        <td>
-                          <span className="cell2">
-                            <span className="fw-medium">{o.label}</span>
-                            {o.description ? <small>{o.description}</small> : null}
-                          </span>
-                        </td>
-                        <td className="text-end tabular">{montantOuGratuit(o.montant)}</td>
-                        <td>{OPTION_UNITES[o.unite] ?? o.unite}</td>
-                        <td>
-                          <OuiNon v={o.mandatory} />
-                        </td>
-                        <td>
-                          <OuiNon v={o.isActive} />
-                        </td>
-                        <td className="actions">
-                          {peutEditer ? (
-                            <div className="row-actions">
-                              <BoutonOuvrir
-                                cible={`modal-option-${o.id}`}
-                                libelle="Modifier"
-                                icone="pencil"
-                                classe="btn-ghost btn-sm"
-                                sansTexte
-                              />
-                              <form method="POST" action={`${fiche}/options`} className="d-inline">
-                                <input type="hidden" name="csrf_token" value={csrf} />
-                                <input type="hidden" name="faire" value="supprimer" />
-                                <input type="hidden" name="option_id" value={o.id} />
-                                <button
-                                  type="submit"
-                                  className="btn btn-ghost btn-ghost-danger btn-icone btn-sm"
-                                  title="Supprimer"
-                                  aria-label="Supprimer"
-                                  data-confirm={`Supprimer la prestation « ${o.label} » ? Si des dossiers l'utilisent, elle sera seulement désactivée.`}
-                                >
-                                  <Icone nom="trash-2" taille={14} />
-                                </button>
-                              </form>
-                            </div>
-                          ) : null}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <TablePrestations
+                options={e.options}
+                action={`${fiche}/options`}
+                csrf={csrf}
+                peutEditer={peutEditer}
+              />
             ) : (
               <VideBloc
                 icone="sparkles"
@@ -624,6 +584,13 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
                 }
               />
             )}
+            {communes.length ? (
+              <p className="text-muted small px-3 py-2 mb-0 border-top">
+                S'y ajoutent les prestations proposées sur tous les espaces :{" "}
+                {communes.map((c) => c.label).join(", ")}.{" "}
+                <a href="/espaces/prestations">Voir ces prestations</a>
+              </p>
+            ) : null}
           </div>
         </Volet>
 
@@ -1114,30 +1081,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
             </Grille>
           </ModalAction>
 
-          <ModalAction
-            id="modal-option"
-            titre="Ajouter une prestation"
-            action={`${fiche}/options`}
-            csrf={csrf}
-            bouton="Ajouter"
-            icone="plus"
-          >
-            <input type="hidden" name="faire" value="ajouter" />
-            <FormOption option={null} suffixe="new" />
-          </ModalAction>
-          {e.options.map((o) => (
-            <ModalAction
-              key={o.id}
-              id={`modal-option-${o.id}`}
-              titre={`Modifier « ${o.label} »`}
-              action={`${fiche}/options`}
-              csrf={csrf}
-            >
-              <input type="hidden" name="faire" value="modifier" />
-              <input type="hidden" name="option_id" value={o.id} />
-              <FormOption option={o} suffixe={String(o.id)} />
-            </ModalAction>
-          ))}
+          <ModalesPrestations options={e.options} action={`${fiche}/options`} csrf={csrf} />
 
           <ModalAction
             id="modal-gestionnaire"
@@ -1238,71 +1182,5 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
         </ModalAction>
       ) : null}
     </>
-  );
-}
-
-/** Les champs d'une prestation ; `suffixe` distingue les identifiants d'une modale à l'autre. */
-function FormOption({
-  option,
-  suffixe,
-}: {
-  option: {
-    label: string;
-    description: string | null;
-    montant: number;
-    unite: string;
-    mandatory: boolean;
-    isActive: boolean;
-  } | null;
-  suffixe: string;
-}) {
-  return (
-    <Grille colonnes={2}>
-      <Champ
-        label="Libellé"
-        name="label"
-        id={`opt-label-${suffixe}`}
-        valeur={option?.label}
-        requis
-        pleine
-      />
-      <Zone
-        label="Description"
-        name="description"
-        id={`opt-desc-${suffixe}`}
-        valeur={option?.description}
-        rows={2}
-        maxLength={300}
-      />
-      <Champ
-        label="Montant (€)"
-        name="montant"
-        id={`opt-montant-${suffixe}`}
-        type="number"
-        min={0}
-        step="0.01"
-        valeur={option?.montant ?? 0}
-      />
-      <Select
-        label="Unité"
-        name="unite"
-        id={`opt-unite-${suffixe}`}
-        options={Object.entries(OPTION_UNITES)}
-        valeur={option?.unite ?? "forfait"}
-      />
-      <Interrupteur
-        label="Obligatoire"
-        name="mandatory"
-        id={`opt-mandatory-${suffixe}`}
-        coche={option?.mandatory ?? false}
-        aide="Imposée à toute réservation de l'espace."
-      />
-      <Interrupteur
-        label="Active"
-        name="is_active"
-        id={`opt-active-${suffixe}`}
-        coche={option?.isActive ?? true}
-      />
-    </Grille>
   );
 }

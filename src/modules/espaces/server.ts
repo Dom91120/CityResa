@@ -459,8 +459,9 @@ export function lireOption(form: FormData): OptionEntree {
   };
 }
 
+/** `espaceId` nul : une prestation proposée sur tous les espaces. */
 export async function enregistrerOption(
-  espaceId: number,
+  espaceId: number | null,
   optionId: number | null,
   data: OptionEntree,
 ): Promise<void> {
@@ -477,7 +478,7 @@ export async function enregistrerOption(
 }
 
 /** Une prestation déjà utilisée par des dossiers est désactivée plutôt que supprimée. */
-export async function supprimerOption(espaceId: number, optionId: number): Promise<string> {
+export async function supprimerOption(espaceId: number | null, optionId: number): Promise<string> {
   const o = await prisma.option.findFirst({
     where: { id: optionId, espaceId },
     include: { _count: { select: { reservations: true } } },

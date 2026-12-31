@@ -422,6 +422,12 @@ const CAPTURES = [
   { nom: "espaces", compte: "gestionnaire", url: "/espaces", hauteur: 1500 },
   { nom: "espace", compte: "gestionnaire", url: "/espaces/5", hauteur: 3600 },
   { nom: "espace-modifier", compte: "gestionnaire", url: "/espaces/5/modifier", hauteur: 3600 },
+  {
+    nom: "prestations-tous-espaces",
+    compte: "gestionnaire",
+    url: "/espaces/prestations",
+    hauteur: 700,
+  },
   { nom: "materiel", compte: "gestionnaire", url: "/materiel", hauteur: 1100 },
   { nom: "materiel-fiche", compte: "gestionnaire", url: "/materiel/1", hauteur: 2000 },
   { nom: "materiel-planning", compte: "gestionnaire", url: "/materiel/planning", hauteur: 1100 },

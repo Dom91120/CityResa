@@ -92,6 +92,51 @@ export async function creer(form: FormData): Promise<Response> {
   }
 }
 
+/**
+ * Une prestation proposée sur tous les espaces engage tous les secteurs : elle se gère avec
+ * le droit d'écriture sur les espaces et un périmètre qui les couvre tous.
+ */
+export function gerePrestationsCommunes(user: CurrentUser): boolean {
+  return user.canEdit("espaces") && !user.secteur && user.espacesGeres.length === 0;
+}
+
+/** POST /espaces/prestations : les prestations de tous les espaces (ajouter · modifier · supprimer). */
+export async function prestationsCommunes(form: FormData): Promise<Response> {
+  const user = await requireEdit("espaces");
+  const page = "/espaces/prestations";
+  try {
+    if (!gerePrestationsCommunes(user))
+      throw new UserFacingError(
+        "Ces prestations valent pour tous les espaces : seul un agent qui les gère tous peut les modifier.",
+      );
+    const faire = champ(form, "faire") || "ajouter";
+    const optionId = idOuNull(form, "option_id");
+    if (faire === "supprimer") {
+      if (!optionId) return pasTrouve();
+      const message = await supprimerOption(null, optionId);
+      await auditRecord("suppression option", "tous espaces", "espaces", user.email);
+      return redirigerAvecMessage(page, message, "success");
+    }
+    if (faire === "modifier" && !optionId) return pasTrouve();
+    const data = lireOption(form);
+    await enregistrerOption(null, faire === "modifier" ? optionId : null, data);
+    await auditRecord(
+      faire === "modifier" ? "modification option" : "ajout option",
+      `${data.label} (tous espaces)`,
+      "espaces",
+      user.email,
+    );
+    return redirigerAvecMessage(
+      page,
+      faire === "modifier" ? "Prestation modifiée." : "Prestation ajoutée.",
+      "success",
+    );
+  } catch (e) {
+    if (e instanceof UserFacingError) return redirigerAvecMessage(page, e.message, "danger");
+    throw e;
+  }
+}
+
 async function modifier(user: CurrentUser, id: number, form: FormData): Promise<Response> {
   const data = lireEspace(form, await codesProfils());
   verifierSecteurSaisi(user, data.secteur);

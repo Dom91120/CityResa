@@ -2,6 +2,8 @@
  * Sous-composants du module Espaces : formulaire complet, pastilles de statut et de
  * visibilité, avatars des gestionnaires, onglets de fiche.
  */
+
+import { BoutonOuvrir, ModalAction } from "@/components/fiche";
 import {
   Champ,
   Coches,
@@ -12,10 +14,17 @@ import {
   Zone,
 } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
-import { Avatar, Chip } from "@/components/macros";
+import { Avatar, Chip, OuiNon } from "@/components/macros";
 import type { Espace, Referential } from "@/generated/prisma/client";
-import { COULEURS_ESPACE, ESPACE_SECTEURS, ESPACE_STATUS, JOURS_ISO } from "@/lib/constantes";
+import {
+  COULEURS_ESPACE,
+  ESPACE_SECTEURS,
+  ESPACE_STATUS,
+  JOURS_ISO,
+  OPTION_UNITES,
+} from "@/lib/constantes";
 import { HORAIRES_DEFAUT, type Horaires, lireHoraires } from "@/lib/creneaux";
+import { montantOuGratuit } from "@/lib/libelles";
 import { MOTS_OUVERTURE, SaisieSemaine } from "@/modules/personnel/vues";
 import type { SaisonHoraires } from "@/server/horaires";
 
@@ -515,5 +524,203 @@ export function FormulaireEspace({
         </Grille>
       </SectionForm>
     </form>
+  );
+}
+
+type Prestation = {
+  id: number;
+  label: string;
+  description: string | null;
+  montant: number;
+  unite: string;
+  mandatory: boolean;
+  isActive: boolean;
+};
+
+/**
+ * Le tableau des prestations, d'un espace ou de tous (`commune`). `action` est l'adresse
+ * POST qui reçoit `faire` (ajouter · modifier · supprimer) ; les modales viennent de
+ * `ModalesPrestations`, à placer hors de tout formulaire.
+ */
+export function TablePrestations({
+  options,
+  action,
+  csrf,
+  peutEditer,
+}: {
+  options: Prestation[];
+  action: string;
+  csrf: string;
+  peutEditer: boolean;
+}) {
+  return (
+    <div className="table-responsive">
+      <table className="table table-hover">
+        <thead>
+          <tr>
+            <th>Prestation</th>
+            <th className="text-end">Montant</th>
+            <th>Unité</th>
+            <th>Obligatoire</th>
+            <th>Active</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {options.map((o) => (
+            <tr key={o.id} className={o.isActive ? "" : "text-muted"}>
+              <td>
+                <span className="cell2">
+                  <span className="fw-medium">{o.label}</span>
+                  {o.description ? <small>{o.description}</small> : null}
+                </span>
+              </td>
+              <td className="text-end tabular">{montantOuGratuit(o.montant)}</td>
+              <td>{OPTION_UNITES[o.unite] ?? o.unite}</td>
+              <td>
+                <OuiNon v={o.mandatory} />
+              </td>
+              <td>
+                <OuiNon v={o.isActive} />
+              </td>
+              <td className="actions">
+                {peutEditer ? (
+                  <div className="row-actions">
+                    <BoutonOuvrir
+                      cible={`modal-option-${o.id}`}
+                      libelle="Modifier"
+                      icone="pencil"
+                      classe="btn-ghost btn-sm"
+                      sansTexte
+                    />
+                    <form method="POST" action={action} className="d-inline">
+                      <input type="hidden" name="csrf_token" value={csrf} />
+                      <input type="hidden" name="faire" value="supprimer" />
+                      <input type="hidden" name="option_id" value={o.id} />
+                      <button
+                        type="submit"
+                        className="btn btn-ghost btn-ghost-danger btn-icone btn-sm"
+                        title="Supprimer"
+                        aria-label="Supprimer"
+                        data-confirm={`Supprimer la prestation « ${o.label} » ? Si des dossiers l'utilisent, elle sera seulement désactivée.`}
+                      >
+                        <Icone nom="trash-2" taille={14} />
+                      </button>
+                    </form>
+                  </div>
+                ) : null}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Les modales d'ajout (`modal-option`) et de modification (`modal-option-<id>`). */
+export function ModalesPrestations({
+  options,
+  action,
+  csrf,
+  commune = false,
+}: {
+  options: Prestation[];
+  action: string;
+  csrf: string;
+  commune?: boolean;
+}) {
+  return (
+    <>
+      <ModalAction
+        id="modal-option"
+        titre="Ajouter une prestation"
+        action={action}
+        csrf={csrf}
+        bouton="Ajouter"
+        icone="plus"
+      >
+        <input type="hidden" name="faire" value="ajouter" />
+        <FormPrestation option={null} suffixe="new" commune={commune} />
+      </ModalAction>
+      {options.map((o) => (
+        <ModalAction
+          key={o.id}
+          id={`modal-option-${o.id}`}
+          titre={`Modifier « ${o.label} »`}
+          action={action}
+          csrf={csrf}
+        >
+          <input type="hidden" name="faire" value="modifier" />
+          <input type="hidden" name="option_id" value={o.id} />
+          <FormPrestation option={o} suffixe={String(o.id)} commune={commune} />
+        </ModalAction>
+      ))}
+    </>
+  );
+}
+
+/** Les champs d'une prestation ; `suffixe` distingue les identifiants d'une modale à l'autre. */
+function FormPrestation({
+  option,
+  suffixe,
+  commune,
+}: {
+  option: Omit<Prestation, "id"> | null;
+  suffixe: string;
+  commune: boolean;
+}) {
+  return (
+    <Grille colonnes={2}>
+      <Champ
+        label="Libellé"
+        name="label"
+        id={`opt-label-${suffixe}`}
+        valeur={option?.label}
+        requis
+        pleine
+      />
+      <Zone
+        label="Description"
+        name="description"
+        id={`opt-desc-${suffixe}`}
+        valeur={option?.description}
+        rows={2}
+        maxLength={300}
+      />
+      <Champ
+        label="Montant (€)"
+        name="montant"
+        id={`opt-montant-${suffixe}`}
+        type="number"
+        min={0}
+        step="0.01"
+        valeur={option?.montant ?? 0}
+      />
+      <Select
+        label="Unité"
+        name="unite"
+        id={`opt-unite-${suffixe}`}
+        options={Object.entries(OPTION_UNITES)}
+        valeur={option?.unite ?? "forfait"}
+      />
+      <Interrupteur
+        label="Obligatoire"
+        name="mandatory"
+        id={`opt-mandatory-${suffixe}`}
+        coche={option?.mandatory ?? false}
+        aide={
+          commune
+            ? "Imposée à toute réservation, quel que soit l'espace."
+            : "Imposée à toute réservation de l'espace."
+        }
+      />
+      <Interrupteur
+        label="Active"
+        name="is_active"
+        id={`opt-active-${suffixe}`}
+        coche={option?.isActive ?? true}
+      />
+    </Grille>
   );
 }
