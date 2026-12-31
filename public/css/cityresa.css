@@ -488,6 +488,9 @@ textarea.form-control { min-height: 90px; }
 .grille { display: grid; gap: 12px 16px; margin-bottom: 12px; }
 .grille-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grille-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Décision d'une réservation : la gratuité sur sa propre ligne, séparée, l'interrupteur à hauteur du champ. */
+.decision-gratuite { border-top: 1px solid var(--line); padding-top: 12px; align-items: center; }
+.decision-gratuite > .form-check { margin-bottom: 0; }
 .grille-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 /* Adresse, code postal et ville sur une ligne (l'adresse prend la plus grande part). */
 .grille-adresse { grid-template-columns: minmax(0, 2fr) minmax(0, 0.9fr) minmax(0, 1.3fr); }
