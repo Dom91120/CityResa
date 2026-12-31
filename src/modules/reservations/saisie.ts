@@ -3,8 +3,10 @@
  * organisations actives, natures d'événement, options et matériel (avec stock
  * disponible) d'un espace.
  */
+
 import type { Materiel, Option, Prisma } from "@/generated/prisma/client";
 import { proposable } from "@/lib/materiel-stock";
+import { ORDRE_PRESTATIONS } from "@/modules/espaces/server";
 import { prisma } from "@/server/db";
 import { enabledIn } from "@/server/features";
 import type { CurrentUser } from "@/server/guards";
@@ -69,7 +71,7 @@ export async function optionsPour(espaceId: number, conserver: number[] = []): P
         ...(conserver.length ? [{ id: { in: conserver } }] : []),
       ],
     },
-    orderBy: [{ espaceId: "desc" }, { position: "asc" }, { label: "asc" }],
+    orderBy: ORDRE_PRESTATIONS,
   });
 }
 

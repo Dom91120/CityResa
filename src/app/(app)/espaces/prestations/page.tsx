@@ -15,7 +15,7 @@ export default async function PrestationsCommunesPage() {
   const page = await contexteModule("espaces");
   const options = await prisma.option.findMany({
     where: { espaceId: null },
-    orderBy: [{ position: "asc" }, { label: "asc" }],
+    orderBy: [{ position: "asc" }, { id: "asc" }],
   });
   const peutEditer = gerePrestationsCommunes(page.user);
   const action = "/espaces/prestations";

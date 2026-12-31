@@ -70,7 +70,7 @@ export default async function EspacePage({ params }: { params: Promise<{ id: str
     prisma.option.findMany({
       where: { espaceId: null, isActive: true },
       select: { label: true },
-      orderBy: [{ position: "asc" }, { label: "asc" }],
+      orderBy: [{ position: "asc" }, { id: "asc" }],
     }),
   ]);
   // Hors du périmètre de gestion (service qui « voit tous les espaces »), la fiche se lit.

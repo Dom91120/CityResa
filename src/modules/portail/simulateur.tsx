@@ -3,6 +3,7 @@
  * profil, options), le devis calculé par les mêmes règles que la demande, le verdict de
  * disponibilité et un lien vers la demande pré-remplie. Règles pures : src/lib/simulateur.ts.
  */
+
 import { Section } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
@@ -10,6 +11,7 @@ import { reglesAuCreneau, verifierRegles } from "@/lib/creneaux";
 import { paieDAvance } from "@/lib/facturation";
 import { montant, plage } from "@/lib/libelles";
 import { lienDemande, lireSimulation, type Params, verdict } from "@/lib/simulateur";
+import { ORDRE_PRESTATIONS } from "@/modules/espaces/server";
 import type { EspacePortail } from "@/modules/portail/catalogue";
 import { prisma } from "@/server/db";
 import { horairesSaisonDe } from "@/server/horaires";
@@ -29,7 +31,7 @@ export async function Simulateur({
 }) {
   const options = await prisma.option.findMany({
     where: { isActive: true, OR: [{ espaceId: espace.id }, { espaceId: null }] },
-    orderBy: [{ position: "asc" }, { label: "asc" }],
+    orderBy: ORDRE_PRESTATIONS,
   });
   const lu = lireSimulation(params);
   const sim = typeof lu === "object" && lu !== null ? lu : null;

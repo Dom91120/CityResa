@@ -539,7 +539,7 @@ type Prestation = {
 
 /**
  * Le tableau des prestations, d'un espace ou de tous (`commune`). `action` est l'adresse
- * POST qui reçoit `faire` (ajouter · modifier · supprimer) ; les modales viennent de
+ * POST qui reçoit `faire` (ajouter · modifier · supprimer · ordonner) ; les modales viennent de
  * `ModalesPrestations`, à placer hors de tout formulaire.
  */
 export function TablePrestations({
@@ -553,11 +553,21 @@ export function TablePrestations({
   csrf: string;
   peutEditer: boolean;
 }) {
+  // Une seule ligne ne se range pas.
+  const triable = peutEditer && options.length > 1;
   return (
     <div className="table-responsive">
+      {triable ? (
+        <form method="POST" action={action} id="form-ordre-prestations" className="d-none">
+          <input type="hidden" name="csrf_token" value={csrf} />
+          <input type="hidden" name="faire" value="ordonner" />
+          <input type="hidden" name="ordre" />
+        </form>
+      ) : null}
       <table className="table table-hover">
         <thead>
           <tr>
+            {triable ? <th className="col-poignee" aria-label="Ordre" /> : null}
             <th>Prestation</th>
             <th className="text-end">Montant</th>
             <th>Unité</th>
@@ -566,9 +576,22 @@ export function TablePrestations({
             <th />
           </tr>
         </thead>
-        <tbody>
+        <tbody data-tri={triable ? "#form-ordre-prestations" : undefined}>
           {options.map((o) => (
-            <tr key={o.id} className={o.isActive ? "" : "text-muted"}>
+            <tr key={o.id} className={o.isActive ? "" : "text-muted"} data-tri-id={o.id}>
+              {triable ? (
+                <td className="col-poignee">
+                  <button
+                    type="button"
+                    className="poignee"
+                    data-tri-poignee
+                    title="Glisser pour déplacer"
+                    aria-label={`Déplacer « ${o.label} » : glissez, ou flèches haut et bas`}
+                  >
+                    <Icone nom="grip-vertical" taille={16} />
+                  </button>
+                </td>
+              ) : null}
               <td>
                 <span className="cell2">
                   <span className="fw-medium">{o.label}</span>

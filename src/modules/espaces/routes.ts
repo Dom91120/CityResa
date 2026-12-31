@@ -1,7 +1,8 @@
 /**
  * Les gestes POST d'un espace : création, modification, suppression et sous-ressources
  * (équipements, tarifs, options, gestionnaires, indisponibilités, flux ICS). Chaque
- * sous-ressource lit le champ `faire` (ajouter par défaut · modifier · supprimer).
+ * sous-ressource lit le champ `faire` (ajouter par défaut · modifier · supprimer ; pour une
+ * prestation, aussi ordonner).
  */
 import { champ, idOuNull, ids } from "@/lib/forms-util";
 import { libelleSecteur } from "@/lib/secteurs";
@@ -15,6 +16,7 @@ import {
   lireHorairesSaisonsForm,
   lireIndisponibilite,
   lireOption,
+  ordonnerOptions,
   retirerGestionnaire,
   supprimerEspace,
   supprimerIndisponibilite,
@@ -92,6 +94,14 @@ export async function creer(form: FormData): Promise<Response> {
   }
 }
 
+/** Le champ `ordre` : les identifiants des prestations, séparés par des virgules. */
+function idsOrdre(form: FormData): number[] {
+  return champ(form, "ordre")
+    .split(",")
+    .map(Number)
+    .filter((n) => Number.isInteger(n) && n > 0);
+}
+
 /**
  * Une prestation proposée sur tous les espaces engage tous les secteurs : elle se gère avec
  * le droit d'écriture sur les espaces et un périmètre qui les couvre tous.
@@ -111,6 +121,10 @@ export async function prestationsCommunes(form: FormData): Promise<Response> {
       );
     const faire = champ(form, "faire") || "ajouter";
     const optionId = idOuNull(form, "option_id");
+    if (faire === "ordonner") {
+      await ordonnerOptions(null, idsOrdre(form));
+      return redirigerAvecMessage(page, "Ordre des prestations enregistré.", "success");
+    }
     if (faire === "supprimer") {
       if (!optionId) return pasTrouve();
       const message = await supprimerOption(null, optionId);
@@ -178,6 +192,14 @@ async function sousRessource(
     }
     case "options": {
       const optionId = idOuNull(form, "option_id");
+      if (faire === "ordonner") {
+        await ordonnerOptions(id, idsOrdre(form));
+        return redirigerAvecMessage(
+          `${fiche}#options`,
+          "Ordre des prestations enregistré.",
+          "success",
+        );
+      }
       if (faire === "supprimer") {
         if (!optionId) return pasTrouve();
         const message = await supprimerOption(id, optionId);

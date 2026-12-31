@@ -209,11 +209,17 @@ Le formulaire compte trois parties.
 2. Saisissez le **Libellé**, une **Description** courte, le **Montant (€)** et l'**Unité** : Forfait, Par heure ou Par unité.
 3. Cochez **Obligatoire** si la prestation doit être imposée à toute réservation de l'espace ; laissez **Active** cochée pour qu'elle soit proposée.
 4. Cliquez sur **Ajouter**. Le crayon d'une ligne permet de la modifier, la corbeille de la supprimer.
+5. Pour changer l'ordre, saisissez la **poignée** à gauche d'une ligne (les six points) et faites glisser la ligne à sa place : l'ordre est enregistré dès que vous la lâchez. Au clavier, placez-vous sur la poignée et utilisez les flèches haut et bas.
+
+![Onglet Prestations d'un espace](captures/espace-prestations.webp)
+
+*Figure — l'onglet Prestations de la Salle Gabriel Péri : une poignée à gauche de chaque ligne pour la déplacer, le crayon et la corbeille à droite ; dessous, le rappel des prestations de tous les espaces.*
 
 **Règles à connaître**
 
 - Un forfait est compté une fois ; une prestation « par heure » est comptée sur la durée totale réservée ; une prestation « par unité » est multipliée par la quantité demandée.
 - Une prestation déjà utilisée par des dossiers n'est pas supprimée : elle est seulement désactivée.
+- L'ordre du tableau est celui du formulaire de réservation, côté agents comme sur le portail. Les prestations de tous les espaces y viennent d'abord, puis celles de l'espace. Une nouvelle prestation se place en dernier.
 - Cet onglet ne montre que les prestations propres à l'espace. Sous le tableau, une ligne rappelle celles qui s'y ajoutent parce qu'elles valent pour tous les espaces, avec le lien **Voir ces prestations**.
 
 ### Les prestations de tous les espaces
@@ -222,13 +228,13 @@ Certaines prestations ne dépendent pas de la salle : ménage, montage, régisse
 
 ![Prestations de tous les espaces](captures/prestations-tous-espaces.webp)
 
-*Figure — les prestations de tous les espaces, vues par une gestionnaire du secteur Salles : elle les consulte, sans pouvoir les modifier.*
+*Figure — les prestations de tous les espaces, vues par l'administrateur : le bouton d'ajout, une poignée à gauche de chaque ligne pour la déplacer, le crayon et la corbeille à droite. Un agent d'un seul secteur voit le même tableau sans ces commandes.*
 
 **Où** — Dans la liste des espaces, bouton **Prestations tous espaces** ; ou, depuis l'onglet **Prestations** d'un espace, le lien **Voir ces prestations**.
 
 **Qui** — Tout agent qui consulte les espaces voit cette page. Pour ajouter, modifier ou supprimer, il faut le droit d'écriture sur les espaces **et** un périmètre qui les couvre tous : un administrateur, ou un agent sans secteur ni espaces attitrés. Une prestation de ce type engage en effet tous les secteurs ; un agent d'un seul secteur lit la page, les boutons ne lui sont pas proposés.
 
-**Comment faire** — Comme dans l'onglet d'un espace : **Ajouter une prestation**, puis le crayon ou la corbeille d'une ligne. **Obligatoire** impose ici la prestation à toute réservation, quel que soit l'espace.
+**Comment faire** — Comme dans l'onglet d'un espace : **Ajouter une prestation**, le crayon ou la corbeille d'une ligne, et la poignée à gauche pour changer l'ordre. **Obligatoire** impose ici la prestation à toute réservation, quel que soit l'espace.
 
 **Règles à connaître**
 

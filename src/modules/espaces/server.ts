@@ -477,6 +477,32 @@ export async function enregistrerOption(
   });
 }
 
+/**
+ * L'ordre des prestations dans un formulaire de réservation : celles de tous les espaces
+ * d'abord (espace nul, en tête d'un tri décroissant), puis celles de l'espace ; chaque groupe
+ * dans l'ordre que l'agent lui a donné.
+ */
+export const ORDRE_PRESTATIONS = [
+  { espaceId: "desc" as const },
+  { position: "asc" as const },
+  { id: "asc" as const },
+];
+
+/** Range les prestations d'un espace (ou de tous) dans l'ordre reçu, qui doit les nommer toutes. */
+export async function ordonnerOptions(espaceId: number | null, ordre: number[]): Promise<void> {
+  const soeurs = await prisma.option.findMany({ where: { espaceId }, select: { id: true } });
+  const connues = new Set(soeurs.map((o) => o.id));
+  if (
+    ordre.length !== connues.size ||
+    new Set(ordre).size !== ordre.length ||
+    ordre.some((id) => !connues.has(id))
+  )
+    throw new UserFacingError("La liste des prestations a changé : rechargez la page.");
+  await prisma.$transaction(
+    ordre.map((id, k) => prisma.option.update({ where: { id }, data: { position: k } })),
+  );
+}
+
 /** Une prestation déjà utilisée par des dossiers est désactivée plutôt que supprimée. */
 export async function supprimerOption(espaceId: number | null, optionId: number): Promise<string> {
   const o = await prisma.option.findFirst({

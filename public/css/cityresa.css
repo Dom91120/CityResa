@@ -1932,3 +1932,10 @@ input[type="time"]::-webkit-datetime-edit-text { padding-top: 0; padding-bottom:
 .astuce-alerte .lucide { color: var(--amber-text); }
 @media (max-width: 640px) { .condition-ligne { grid-template-columns: 1fr; } }
 .circuit-suite { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+
+/* Poignée de rangement d'une ligne (tri-lignes.js) : à gauche, discrète, nette au survol. */
+.table .col-poignee { width: 1%; padding-left: 8px; padding-right: 0; }
+.poignee { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--faint); cursor: grab; touch-action: none; }
+.poignee:hover, .poignee:focus-visible { color: var(--strong); background-color: var(--primary-dim); }
+.tri-geste, .tri-geste .poignee { cursor: grabbing; user-select: none; }
+tr.tri-en-cours > td { background-color: var(--primary-dim); }

@@ -12,6 +12,7 @@ import {
 } from "@/lib/paris-time";
 import { lireReglePieces, phrasePiecesBloquantes, piecesBloquent } from "@/lib/pieces";
 import { aPartirDe } from "@/lib/tarification";
+import { ORDRE_PRESTATIONS } from "@/modules/espaces/server";
 import {
   documentsPublics,
   espacePublic,
@@ -64,7 +65,7 @@ export default async function ReserverPage({
     }),
     prisma.option.findMany({
       where: { isActive: true, OR: [{ espaceId: espace.id }, { espaceId: null }] },
-      orderBy: [{ position: "asc" }, { label: "asc" }],
+      orderBy: ORDRE_PRESTATIONS,
     }),
     features.materiel
       ? prisma.materiel.findMany({

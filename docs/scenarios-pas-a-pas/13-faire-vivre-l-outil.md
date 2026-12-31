@@ -337,6 +337,12 @@ fois, pour tous les espaces (guide 4.8).
     ✔ **Résultat attendu** : « Prestation ajoutée. » ; la ligne « Gardiennage de nuit »
     apparaît en bas du tableau.
 
+    Saisissez ensuite la poignée à gauche de cette ligne (les six points) et faites-la
+    glisser en tête du tableau.
+
+    ✔ **Résultat attendu** : « Ordre des prestations enregistré. » ; « Gardiennage de nuit »
+    est la première ligne.
+
 > **Vous êtes** Sophie Martin, gestionnaire du secteur Salles. Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
@@ -350,8 +356,8 @@ fois, pour tous les espaces (guide 4.8).
 42. Cliquez sur **+ Nouvelle réservation**, choisissez une salle et descendez au cadre
     **Options**.
 
-    ✔ **Résultat attendu** : « Gardiennage de nuit » y figure, avec la mention grise **tous
-    espaces** et le prix « 60 € · /heure ».
+    ✔ **Résultat attendu** : « Gardiennage de nuit » y figure en premier, avec la mention
+    grise **tous espaces** et le prix « 60 € · /heure ».
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
