@@ -1373,13 +1373,6 @@ const OPTIONS_GLOBALES: OptionSpec[] = [
     montant: 35,
     unite: "heure",
   },
-  {
-    cle: "*:tables",
-    label: "Tables et chaises supplémentaires",
-    description: "Par table de 6 avec ses chaises, livrée sur place.",
-    montant: 1.5,
-    unite: "unite",
-  },
 ];
 
 const MATERIELS = [

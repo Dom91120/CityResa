@@ -21,7 +21,7 @@ export function ChoixOptions({
 }) {
   if (!options.length) return <p className="text-muted small mb-0">{vide}</p>;
   return (
-    <div className="d-flex flex-column gap-2">
+    <div className="choix-liste d-flex flex-column gap-2">
       {options.map((o) => {
         const q = choisies.get(o.id) ?? 0;
         const parUnite = o.unite === "unite";
@@ -33,8 +33,7 @@ export function ChoixOptions({
                 type="number"
                 name={`option_${o.id}`}
                 id={ident}
-                className="form-control form-control-sm"
-                style={{ width: 84 }}
+                className="form-control form-control-sm champ-quantite"
                 min={0}
                 step={1}
                 defaultValue={q || (o.mandatory ? 1 : "")}
@@ -53,7 +52,11 @@ export function ChoixOptions({
                 />
               </div>
             )}
-            <label htmlFor={ident} className="flex-grow-1 mb-0" style={{ cursor: "pointer" }}>
+            <label
+              htmlFor={ident}
+              className="choix-nom flex-grow-1 mb-0"
+              style={{ cursor: "pointer" }}
+            >
               <span className="d-block fw-medium" style={{ color: "var(--strong)" }}>
                 {o.label}
                 {o.mandatory ? <span className="chip chip-amber ms-2">Obligatoire</span> : null}
@@ -87,7 +90,7 @@ export function ChoixMateriel({
   if (!materiels.length)
     return <p className="text-muted small mb-0">Aucun matériel mobilisable.</p>;
   return (
-    <div className="d-flex flex-column gap-2">
+    <div className="choix-liste d-flex flex-column gap-2">
       {materiels.map(({ materiel: m, dispo }) => {
         const q = choisis.get(m.id) ?? 0;
         const max = Math.max(dispo + q, 0);
@@ -98,8 +101,7 @@ export function ChoixMateriel({
               type="number"
               name={`materiel_${m.id}`}
               id={ident}
-              className="form-control form-control-sm"
-              style={{ width: 84 }}
+              className="form-control form-control-sm champ-quantite"
               min={0}
               max={max}
               step={1}
@@ -108,7 +110,11 @@ export function ChoixMateriel({
               disabled={max === 0}
               aria-label={`Quantité · ${m.name}`}
             />
-            <label htmlFor={ident} className="flex-grow-1 mb-0" style={{ cursor: "pointer" }}>
+            <label
+              htmlFor={ident}
+              className="choix-nom flex-grow-1 mb-0"
+              style={{ cursor: "pointer" }}
+            >
               <span className="d-block fw-medium" style={{ color: "var(--strong)" }}>
                 {m.name}
               </span>
