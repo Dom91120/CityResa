@@ -187,13 +187,13 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
 
       <div className="data-card">
         <div className="table-responsive">
-          <table className="table table-hover table-compacte">
+          <table className="table table-hover table-compacte table-juste table-paiements">
             <thead>
               <tr>
-                {th("numero", "Numéro")}
-                {th("type", "Type")}
-                {th("dossier", "Dossier")}
-                {th("debiteur", "Débiteur")}
+                {th("numero", "Numéro", "col-juste")}
+                {th("type", "Type", "col-juste")}
+                {th("dossier", "Dossier", "col-souple col-paiement-dossier")}
+                {th("debiteur", "Débiteur", "col-souple col-paiement-debiteur")}
                 {th(
                   "montant",
                   <>
@@ -201,13 +201,13 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                     <br />
                     TTC
                   </>,
-                  "text-end",
+                  "text-end col-juste",
                 )}
-                <th className="text-end">Payé</th>
-                {th("reste", "Reste", "text-end")}
-                {th("echeance", "Échéance")}
-                {th("statut", "Statut")}
-                <th />
+                <th className="text-end col-juste">Payé</th>
+                {th("reste", "Reste", "text-end col-juste")}
+                {th("echeance", "Échéance", "col-juste")}
+                {th("statut", "Statut", "col-juste")}
+                <th className="col-juste" />
               </tr>
             </thead>
             <tbody>
@@ -216,7 +216,7 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                   const reste = resteDe(f);
                   return (
                     <tr key={f.id}>
-                      <td>
+                      <td className="col-juste">
                         <span className="cell2">
                           <a
                             href={`/paiements/${f.id}`}
@@ -228,14 +228,14 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                           <small>émise le {dateCourte(f.createdAt)}</small>
                         </span>
                       </td>
-                      <td>
+                      <td className="col-juste">
                         <TypeFacture type={f.type} />
                       </td>
-                      <td>
+                      <td className="col-souple col-paiement-dossier">
                         {f.reservation ? (
-                          // Largeur bornée : un titre long est tronqué (entier en infobulle) plutôt
+                          // Colonne souple : un titre long est tronqué (entier en infobulle) plutôt
                           // que de pousser les actions hors de l'écran.
-                          <span className="cell2" style={{ maxWidth: 180 }}>
+                          <span className="cell2">
                             <a href={`/reservations/${f.reservation.id}`}>{f.reservation.numero}</a>
                             <small title={f.reservation.title}>{f.reservation.title}</small>
                             {services.length && f.reservation.service ? (
@@ -243,31 +243,33 @@ export default async function PaiementsPage({ searchParams }: { searchParams: Pr
                             ) : null}
                           </span>
                         ) : (
-                          <span className="cell2" style={{ maxWidth: 180 }}>
+                          <span className="cell2">
                             <span className="text-muted">Facture libre</span>
                             <small title={f.libelle ?? undefined}>{f.libelle}</small>
                           </span>
                         )}
                       </td>
-                      <td>
+                      <td className="col-souple col-paiement-debiteur">
                         <Debiteur f={f} />
                       </td>
-                      <td className="text-end tabular fw-medium">{montant(f.montantTtc)}</td>
-                      <td className="text-end tabular">{montant(recuDe(f))}</td>
-                      <td className="text-end tabular">
+                      <td className="text-end tabular fw-medium col-juste">
+                        {montant(f.montantTtc)}
+                      </td>
+                      <td className="text-end tabular col-juste">{montant(recuDe(f))}</td>
+                      <td className="text-end tabular col-juste">
                         {reste > 0 ? (
                           <strong className="text-danger">{montant(reste)}</strong>
                         ) : (
                           <span className="text-faint">—</span>
                         )}
                       </td>
-                      <td>
+                      <td className="col-juste">
                         <Echeance f={f} aujourdhui={auj} />
                       </td>
-                      <td>
+                      <td className="col-juste">
                         <StatutFacture status={f.status} />
                       </td>
-                      <td className="actions">
+                      <td className="actions col-juste">
                         {/* Chaque action garde sa colonne : une action absente laisse sa place vide. */}
                         <span className="row-actions">
                           {/* Une facture s'annule par un avoir, depuis sa fiche (motif demandé). */}

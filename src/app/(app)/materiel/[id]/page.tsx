@@ -169,7 +169,7 @@ export default async function MaterielFichePage({ params }: { params: Promise<{ 
           >
             {aVenir.length ? (
               <div className="table-responsive">
-                <table className="table table-hover table-serree">
+                <table className="table table-hover table-serree table-materiel-resas">
                   <thead>
                     <tr>
                       <th>Dates</th>
@@ -204,12 +204,11 @@ export default async function MaterielFichePage({ params }: { params: Promise<{ 
                           </span>
                         </td>
                         <td>
-                          <span
-                            className="d-flex align-items-center gap-2"
-                            title={l.reservation.espace.name}
-                          >
+                          <span className="espace-ligne" title={l.reservation.espace.name}>
                             <PastilleEspace couleur={l.reservation.espace.color} />
-                            {l.reservation.espace.shortName || l.reservation.espace.name}
+                            <span>
+                              {l.reservation.espace.shortName || l.reservation.espace.name}
+                            </span>
                           </span>
                         </td>
                         <td className="text-end tabular">{l.quantite}</td>

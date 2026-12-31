@@ -598,6 +598,14 @@ textarea.form-control { min-height: 90px; }
 .table-espaces > :not(caption) > * > :last-child { padding-right: 10px; }
 .table-espaces .col-souple { min-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .table-espaces .col-espace-nom { width: 54%; }
+/* Le même principe pour toute liste large (.table-juste) : colonnes courtes en .col-juste, colonnes
+   de texte en .col-souple, dont la part se règle par une largeur en % sur la cellule. */
+.table-juste > :not(caption) > * > * { padding-left: 7px; padding-right: 7px; }
+.table-juste > :not(caption) > * > :first-child { padding-left: 12px; }
+.table-juste > :not(caption) > * > :last-child { padding-right: 10px; }
+.table-juste .col-souple { min-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table-paiements .col-paiement-dossier { width: 46%; min-width: 120px; }
+.table-paiements .col-paiement-debiteur { width: 54%; min-width: 130px; }
 /* Liste des usagers : même principe, l'organisation et la ville se partagent le reste. */
 .table-usagers > :not(caption) > * > * { padding-left: 7px; padding-right: 7px; }
 .table-usagers > :not(caption) > * > :first-child { padding-left: 12px; }
@@ -669,6 +677,14 @@ textarea.form-control { min-height: 90px; }
 .table-serree.table-courte th:not(:last-child), .table-serree.table-courte td:not(:last-child) { width: 1%; padding-right: 20px; }
 /* Espaces d'un site : cinq colonnes courtes dans une demi-page, sans défilement horizontal. */
 .table-serree.table-espaces-site { min-width: 0; }
+/* Fiche d'un matériel, réservations qui le mobilisent : dates, quantité et statut à leur largeur,
+   le dossier et l'espace se partagent le reste (l'espace sur une ligne, coupé par « … »). */
+.table-serree.table-materiel-resas { min-width: 460px; }
+.table-materiel-resas th:nth-child(1) { width: 132px; }
+.table-materiel-resas th:nth-child(4) { width: 46px; }
+.table-materiel-resas th:nth-child(5) { width: 98px; }
+.table-materiel-resas .espace-ligne { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.table-materiel-resas .espace-ligne > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .table-espaces-site th:nth-child(1) { width: 72px; }
 .table-espaces-site th:nth-child(3) { width: 116px; }
 .table-espaces-site td:nth-child(3) { text-overflow: ellipsis; }
