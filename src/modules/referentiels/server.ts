@@ -149,19 +149,19 @@ export function decrireUsage(u: Usage | undefined): string {
   return parts.join(", ");
 }
 
-export async function deplacer(id: number, sens: "haut" | "bas"): Promise<void> {
-  const r = await prisma.referential.findUnique({ where: { id } });
-  if (!r) throw new UserFacingError("Valeur introuvable.");
-  const freres = await prisma.referential.findMany({
-    where: { kind: r.kind },
-    orderBy: [{ position: "asc" }, { label: "asc" }],
-  });
-  const i = freres.findIndex((x) => x.id === id);
-  const j = sens === "haut" ? i - 1 : i + 1;
-  if (i < 0 || j < 0 || j >= freres.length) throw new UserFacingError("Rien à déplacer.");
-  [freres[i], freres[j]] = [freres[j], freres[i]];
+/** Range les valeurs d'un référentiel dans l'ordre reçu, qui doit les nommer toutes. */
+export async function ordonner(kind: string, ordre: number[]): Promise<void> {
+  const soeurs = await prisma.referential.findMany({ where: { kind }, select: { id: true } });
+  const connues = new Set(soeurs.map((r) => r.id));
+  if (
+    !connues.size ||
+    ordre.length !== connues.size ||
+    new Set(ordre).size !== ordre.length ||
+    ordre.some((id) => !connues.has(id))
+  )
+    throw new UserFacingError("La liste a changé : rechargez la page.");
   await prisma.$transaction(
-    freres.map((x, k) => prisma.referential.update({ where: { id: x.id }, data: { position: k } })),
+    ordre.map((id, k) => prisma.referential.update({ where: { id }, data: { position: k } })),
   );
 }
 

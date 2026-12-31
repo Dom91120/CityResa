@@ -195,6 +195,8 @@ function Liste({
   csrf: string;
 }) {
   const action = (id: number, a: string) => `/referentiels/${id}/${a}`;
+  // Une seule valeur ne se range pas.
+  const triable = valeurs.length > 1;
   return (
     <div className="data-card">
       <div className="card-header-custom">
@@ -214,10 +216,22 @@ function Liste({
       </div>
       {valeurs.length ? (
         <div className="table-responsive">
+          {triable ? (
+            <form
+              method="POST"
+              action="/referentiels/ordonner"
+              id={`form-ordre-${kind}`}
+              className="d-none"
+            >
+              <input type="hidden" name="csrf_token" value={csrf} />
+              <input type="hidden" name="kind" value={kind} />
+              <input type="hidden" name="ordre" />
+            </form>
+          ) : null}
           <table className="table table-hover">
             <thead>
               <tr>
-                <th style={{ width: 60 }}>Ordre</th>
+                {triable ? <th className="col-poignee" aria-label="Ordre" /> : null}
                 <th>Libellé</th>
                 <th>Code</th>
                 <th>Icône</th>
@@ -227,40 +241,25 @@ function Liste({
                 <th />
               </tr>
             </thead>
-            <tbody>
-              {valeurs.map((r, i) => {
+            <tbody data-tri={triable ? `#form-ordre-${kind}` : undefined}>
+              {valeurs.map((r) => {
                 const u = usages.get(r.id);
                 const total = totalUsage(u);
                 return (
-                  <tr key={r.id} className={r.isActive ? "" : "text-muted"}>
-                    <td>
-                      <div className="row-actions justify-content-start">
-                        <form method="POST" action={action(r.id, "monter")} className="d-inline">
-                          <input type="hidden" name="csrf_token" value={csrf} />
-                          <button
-                            type="submit"
-                            className="btn btn-ghost btn-icone btn-sm"
-                            title="Monter"
-                            aria-label="Monter"
-                            disabled={i === 0}
-                          >
-                            <Icone nom="chevron-up" taille={14} />
-                          </button>
-                        </form>
-                        <form method="POST" action={action(r.id, "descendre")} className="d-inline">
-                          <input type="hidden" name="csrf_token" value={csrf} />
-                          <button
-                            type="submit"
-                            className="btn btn-ghost btn-icone btn-sm"
-                            title="Descendre"
-                            aria-label="Descendre"
-                            disabled={i === valeurs.length - 1}
-                          >
-                            <Icone nom="chevron-down" taille={14} />
-                          </button>
-                        </form>
-                      </div>
-                    </td>
+                  <tr key={r.id} className={r.isActive ? "" : "text-muted"} data-tri-id={r.id}>
+                    {triable ? (
+                      <td className="col-poignee">
+                        <button
+                          type="button"
+                          className="poignee"
+                          data-tri-poignee
+                          title="Glisser pour déplacer"
+                          aria-label={`Déplacer « ${r.label} » : glissez, ou flèches haut et bas`}
+                        >
+                          <Icone nom="grip-vertical" taille={16} />
+                        </button>
+                      </td>
+                    ) : null}
                     <td
                       className="fw-medium"
                       style={{ color: r.isActive ? "var(--strong)" : undefined }}

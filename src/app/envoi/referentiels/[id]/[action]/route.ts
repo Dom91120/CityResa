@@ -1,19 +1,13 @@
-import {
-  basculer,
-  deplacer,
-  lireReferentiel,
-  modifier,
-  supprimer,
-} from "@/modules/referentiels/server";
+import { basculer, lireReferentiel, modifier, supprimer } from "@/modules/referentiels/server";
 import { auditRecord } from "@/server/audit";
 import { prisma } from "@/server/db";
 import { UserFacingError } from "@/server/errors";
 import { requireAdmin } from "@/server/guards";
 import { idDe, pasTrouve, redirigerAvecMessage, traiterFormulaire } from "@/server/http";
 
-const ACTIONS = ["modifier", "monter", "descendre", "basculer", "supprimer"];
+const ACTIONS = ["modifier", "basculer", "supprimer"];
 
-/** POST /referentiels/[id]/modifier · monter · descendre · basculer · supprimer */
+/** POST /referentiels/[id]/modifier · basculer · supprimer (l'ordre : /referentiels/ordonner) */
 export async function POST(
   req: Request,
   { params }: { params: Promise<{ id: string; action: string }> },
@@ -41,10 +35,6 @@ export async function POST(
             );
             return redirigerAvecMessage(retour, "Valeur modifiée.", "success");
           }
-          case "monter":
-          case "descendre":
-            await deplacer(id, p.action === "monter" ? "haut" : "bas");
-            return redirigerAvecMessage(retour, "Ordre modifié.", "success");
           case "basculer": {
             const actif = await basculer(id);
             await auditRecord(

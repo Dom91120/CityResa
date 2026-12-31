@@ -446,7 +446,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 
 - Neuf onglets avec leur nombre de valeurs : **Natures d'espace**, **Natures d'événement**, **Équipements d'un espace**, **Profils tarifaires**, **Catégories de matériel**, **Catégories de pièces**, **Types de contrat du personnel** (fonctionnaire titulaire ou stagiaire, contractuel CDD ou CDI, vacataire, apprenti, mis à disposition) et **Motifs d'absence du personnel** (congés annuels, RTT, maladie, formation, récupération, autre), ces deux-là pour le module Personnel de service (chapitre 11), et **Secteurs des demandes de subvention** (chapitre 7).
 - Pour l'onglet ouvert : une phrase d'explication (par exemple, la nature d'un espace sert aux filtres et au catalogue du portail) et le bouton **Ajouter une valeur**.
-- Le tableau : **Ordre** (flèches monter / descendre), **Libellé**, **Code**, **Icône**, **Couleur**, **Utilisation** (par exemple « 3 espaces » ou « Non utilisé »), **État** (Actif / Inactif).
+- Le tableau : une **poignée** à gauche de chaque ligne (les six points, pour changer l'ordre), **Libellé**, **Code**, **Icône**, **Couleur**, **Utilisation** (par exemple « 3 espaces » ou « Non utilisé »), **État** (Actif / Inactif).
 - À droite de chaque ligne : le crayon (modifier), l'œil barré (désactiver) et soit une corbeille rouge (supprimer), soit un cadenas quand la valeur est utilisée.
 
 **Comment faire**
@@ -456,7 +456,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 2. Saisissez le **Libellé** ; si besoin un **Code**, une **Icône** et une **Couleur**.
 3. Laissez **Valeur active** cochée et validez.
 
-*Changer l'ordre d'affichage* — Cliquez sur les flèches de la colonne **Ordre**.
+*Changer l'ordre d'affichage* — Saisissez la poignée à gauche d'une ligne et faites glisser la ligne à sa place : l'ordre est enregistré dès que vous la lâchez. Au clavier, placez-vous sur la poignée et utilisez les flèches haut et bas.
 
 *Retirer une valeur*
 - Si elle est marquée « Non utilisé » : cliquez sur la corbeille.
