@@ -363,7 +363,7 @@ export function RappelEspace({ espace }: { espace: EspaceSaisie }) {
         {jours.length ? (
           <>
             <div className="form-label mb-1">Horaires d'ouverture</div>
-            <ul className="list-unstyled text-muted mb-3">
+            <ul className="horaires-resume list-unstyled text-muted mb-3">
               {jours.map((j) => (
                 <li key={j}>{j}</li>
               ))}

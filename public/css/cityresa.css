@@ -1364,6 +1364,9 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
 .horaires-portail { columns: 162px 2; column-gap: 20px; font-size: 0.84rem; }
 .horaires-portail li { display: flex; gap: 6px; break-inside: avoid; padding: 1px 0; }
 .horaires-portail .jour { flex: 0 0 72px; }
+/* Résumé de l'espace d'une réservation : les jours sur deux colonnes, une seule si la place manque. */
+.horaires-resume { columns: 130px 2; column-gap: 20px; }
+.horaires-resume li { break-inside: avoid; }
 /* Portail, tarifs d'un espace : lignes moins hautes, le profil sur une seule ligne. */
 .table-tarifs-portail > tbody > tr > * { padding-top: 7px; padding-bottom: 7px; }
 /* Colonnes un peu rapprochées : le profil sur une ligne ne doit pas faire défiler le tableau. */
