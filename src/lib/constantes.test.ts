@@ -174,3 +174,17 @@ describe("etapeDe", () => {
     expect(etapeDe("archivee", false)).toBeNull();
   });
 });
+
+describe("suiteUnite", () => {
+  it("écrit l'unité à la suite d'un prix, en forme courte", async () => {
+    const { suiteUnite } = await import("./constantes");
+    expect(`35 €${suiteUnite("heure")}`).toBe("35 € · /heure");
+    expect(`3 €${suiteUnite("unite")}`).toBe("3 € · /unité");
+    expect(`40 €${suiteUnite("jour")}`).toBe("40 € · /unité /jour");
+  });
+  it("garde le forfait à part, et une unité inconnue telle quelle", async () => {
+    const { suiteUnite } = await import("./constantes");
+    expect(`80 €${suiteUnite("forfait")}`).toBe("80 € · Forfait");
+    expect(suiteUnite("autre")).toBe(" · autre");
+  });
+});

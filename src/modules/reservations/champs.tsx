@@ -4,7 +4,7 @@
  */
 import { Icone } from "@/components/icones";
 import type { Option } from "@/generated/prisma/client";
-import { JOURS_ISO, MATERIEL_UNITES, OPTION_UNITES, TARIF_UNITES } from "@/lib/constantes";
+import { JOURS_ISO, suiteUnite, TARIF_UNITES } from "@/lib/constantes";
 import { lireHoraires } from "@/lib/creneaux";
 import { montant, montantOuGratuit } from "@/lib/libelles";
 import type { EspaceSaisie, MaterielDispo } from "@/modules/reservations/saisie";
@@ -68,7 +68,7 @@ export function ChoixOptions({
             </label>
             <span className="text-nowrap small" style={{ color: "var(--strong)" }}>
               {montantOuGratuit(o.montant)}
-              <span className="text-muted"> · {OPTION_UNITES[o.unite] ?? o.unite}</span>
+              <span className="text-muted">{suiteUnite(o.unite)}</span>
             </span>
           </div>
         );
@@ -127,7 +127,7 @@ export function ChoixMateriel({
             <span className="text-nowrap small" style={{ color: "var(--strong)" }}>
               {m.unite === "gratuit" ? "Gratuit" : montant(m.montant)}
               {m.unite !== "gratuit" ? (
-                <span className="text-muted"> · {MATERIEL_UNITES[m.unite] ?? m.unite}</span>
+                <span className="text-muted">{suiteUnite(m.unite)}</span>
               ) : null}
             </span>
           </div>

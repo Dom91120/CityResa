@@ -1254,8 +1254,12 @@ a.bande:hover > .bulle-blocage, a.bande:focus-visible > .bulle-blocage, .a-bulle
 /* La liste finit le bloc : le cadre ne garde que 6 px en bas (prévu pour des champs à marge), et les
    prix touchent presque le bord droit — on rend de l'air des deux côtés. */
 .choix-liste { margin-bottom: 12px; padding-right: 6px; }
+/* Le nom prend la place qui reste et se replie ; le prix garde sa largeur, calé à droite. */
+.choix-liste > div > .choix-nom { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.choix-liste > div > .text-nowrap { flex: 0 0 auto; margin-left: auto; text-align: right; }
+@media (max-width: 575.98px) { .choix-liste > div { gap: 10px !important; } }
 .choix-nom { line-height: 1.2; }
-.choix-nom small { line-height: 1.15; margin-top: 1px; }
+.choix-nom small { font-size: 0.72rem; line-height: 1.15; margin-top: 1px; }
 .dispo-legende { display: flex; flex-wrap: nowrap; gap: 14px; font-size: 0.67rem; line-height: 1; }
 .dispo-legende > span { display: flex; align-items: center; gap: 6px; }
 .dispo-legende .dispo-jour { flex-shrink: 0; cursor: default; height: 18px; display: flex; align-items: center; justify-content: center; line-height: 1; }

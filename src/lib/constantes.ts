@@ -390,6 +390,20 @@ export const OPTION_UNITES: Record<string, string> = {
   heure: "Par heure",
   unite: "Par unité",
 };
+/**
+ * L'unité à la suite d'un prix, en forme courte : « 35 € · /heure », « 40 € · /unité /jour ».
+ * Un forfait ne se divise pas : « 80 € · Forfait ».
+ */
+const UNITES_SUITE: Record<string, string> = {
+  forfait: " · Forfait",
+  heure: " · /heure",
+  unite: " · /unité",
+  jour: " · /unité /jour",
+};
+export function suiteUnite(unite: string): string {
+  return UNITES_SUITE[unite] ?? ` · ${unite}`;
+}
+
 export const MATERIEL_UNITES: Record<string, string> = {
   gratuit: "Gratuit",
   forfait: "Forfait",
