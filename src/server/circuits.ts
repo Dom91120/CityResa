@@ -35,7 +35,7 @@ import {
   STATUTS_DU_MOMENT,
 } from "@/lib/circuits";
 import { dateCourte, plage, pluriel } from "@/lib/libelles";
-import { type Parcours, parcoursEffectif } from "@/lib/parcours-circuit";
+import { type Parcours, parcoursEffectif, refusDeBascule } from "@/lib/parcours-circuit";
 import { todayParisISO } from "@/lib/paris-time";
 import { suppleanceEnCours } from "@/lib/services";
 import { auditRecord } from "@/server/audit";
@@ -704,6 +704,11 @@ export async function basculerVersion(
   const cible = await prisma.circuitVersion.findUnique({ where: { id: etat.enService.id } });
   if (!cible) throw new UserFacingError("La version en service est introuvable.");
   const def = lireDefinition(cible.definition);
+  // Une réservation n'entre pas dans un parcours qui ignore son statut : elle y serait sans issue.
+  if (p.objet === "reservation") {
+    const refus = refusDeBascule(parcoursEffectif(def.parcours), p.status);
+    if (refus) throw new UserFacingError(refus.replace("ce circuit", "la version en service"));
+  }
   const rows = await prisma.dossierEtape.findMany({
     where: { objet: p.objet, objetId: p.id, circuitVersionId: p.circuitVersionId },
     select: { id: true, cle: true, status: true },

@@ -12,6 +12,7 @@ import {
   passagePermis,
   passagesDe,
   passagesOuverts,
+  refusDeBascule,
   refusDePassage,
   statutDepart,
   statutEffectif,
@@ -281,5 +282,20 @@ describe("attente de l'acompte sans signature (lot 3c bis)", () => {
   });
   it("n'ouvre pas pour autant le passage vers « Signée »", () => {
     expect(passagesOuverts(COURT, "acceptee", true)).not.toContain("signee");
+  });
+});
+
+describe("refusDeBascule (lot 3d)", () => {
+  it("laisse entrer un dossier dont le statut figure au parcours", () => {
+    for (const s of ["a_traiter", "acceptee", "confirmee", "terminee", "archivee"])
+      expect(refusDeBascule(COURT, s)).toBeNull();
+    expect(refusDeBascule(PARCOURS_ORIGINE, "en_traitement")).toBeNull();
+  });
+  it("refuse un dossier en attente de complément sur un parcours qui n'en prévoit pas", () => {
+    expect(refusDeBascule(COURT, "en_traitement")).toContain("« Complément demandé »");
+    expect(refusDeBascule(COURT, "en_traitement")).toContain("remettez le dossier « À traiter »");
+  });
+  it("laisse entrer un dossier qui attend son paiement, même sans signature au parcours", () => {
+    expect(refusDeBascule(COURT, "signee")).toBeNull();
   });
 });

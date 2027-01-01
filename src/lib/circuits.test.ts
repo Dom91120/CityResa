@@ -33,6 +33,7 @@ import {
   STATUTS_DU_MOMENT,
   type Test,
 } from "@/lib/circuits";
+import { PARCOURS_ORIGINE } from "@/lib/parcours-circuit";
 
 const asso: Faits = {
   secteur: "salle",
@@ -451,6 +452,18 @@ describe("aiguillage", () => {
 });
 
 describe("contrôles avant publication", () => {
+  it("un parcours incohérent empêche la publication, un parcours cohérent non", () => {
+    const erreurs = controler(
+      { name: "A", parDefaut: true },
+      def({ parcours: { passages: { a_traiter: ["acceptee"] } } }),
+      ref,
+    );
+    expect(erreurs.length).toBeGreaterThan(0);
+    expect(erreurs.every((e) => e.startsWith("Parcours : "))).toBe(true);
+    expect(
+      controler({ name: "A", parDefaut: true }, def({ parcours: PARCOURS_ORIGINE }), ref),
+    ).toEqual([]);
+  });
   it("un circuit sans règle ne se publie que s'il est le circuit par défaut", () => {
     expect(controler({ name: "A", parDefaut: false }, def(), ref)).toHaveLength(1);
     expect(controler({ name: "A", parDefaut: true }, def(), ref)).toEqual([]);

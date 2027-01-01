@@ -955,6 +955,17 @@ utilisable entre deux :
   le statut en base (« attente de paiement »), et les mentions « acompte à la signature » du
   devis, qui ne distinguent pas encore ces parcours.
 
+- **Lot 3d, livré le 1er janvier 2027** — Deux garde-fous. **À la publication**, le parcours
+  d'un brouillon passe le contrôle de cohérence (`controlerParcours`) avec les autres
+  contrôles du circuit : un parcours où un dossier ne pourrait pas naître, atteindre un statut
+  ou finir archivé n'est pas mis en service, et le message dit pourquoi (« Parcours : … »).
+  **À la bascule** d'une réservation sur la version en service, son statut doit figurer au
+  parcours d'arrivée : un dossier « Complément demandé » n'entre pas dans un parcours qui
+  l'ignore (« Attendez la réponse de l'usager, ou remettez le dossier « À traiter ». »).
+  L'attente d'un paiement, elle, entre partout. Publier une version ne touche aucun dossier en
+  cours, qui garde le parcours de sa version : il n'y a donc rien à vérifier sur eux à ce
+  moment-là.
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une

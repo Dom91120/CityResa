@@ -9,7 +9,7 @@
  * Tout est en listes fermées (critères, natures, intervenants) : la Ville compose, elle
  * ne programme pas.
  */
-import { lireParcours, type Parcours } from "@/lib/parcours-circuit";
+import { controlerParcours, lireParcours, type Parcours } from "@/lib/parcours-circuit";
 
 // ── Critères ──
 
@@ -726,6 +726,8 @@ export function controler(
   }
   if (def.serviceId && !ref.services.has(def.serviceId))
     erreurs.push("Le service désigné n'existe plus ou n'est plus actif.");
+  // Un parcours incohérent laisserait des dossiers sans issue (§ 9, lot 3d).
+  if (def.parcours) erreurs.push(...controlerParcours(def.parcours).map((e) => `Parcours : ${e}`));
   const dependDuService = def.etapes.some(
     (e) => e.intervenant.type === "service_dossier" || e.intervenant.type === "responsable_dossier",
   );

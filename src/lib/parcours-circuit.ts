@@ -123,6 +123,20 @@ export function refusDePassage(
   return `Passage de « ${RESERVATION_STATUS[de].label} » à « ${RESERVATION_STATUS[vers].label} » impossible.`;
 }
 
+/**
+ * Ce qui empêche de faire passer un dossier sur ce parcours (autre version, autre circuit), ou
+ * `null`. Un dossier n'y entre pas à un statut que le parcours ne traverse pas : il y resterait
+ * sans issue. L'attente d'un paiement (« Signée ») se quitte sur tout parcours.
+ */
+export function refusDeBascule(cible: Parcours, statut: string): string | null {
+  if (!estStatut(statut) || statut === "signee" || statutsDe(cible).includes(statut)) return null;
+  const suite =
+    statut === "en_traitement"
+      ? " Attendez la réponse de l'usager, ou remettez le dossier « À traiter »."
+      : "";
+  return `Ce dossier est au statut « ${RESERVATION_STATUS[statut].label} », que ce circuit ne prévoit pas.${suite}`;
+}
+
 /** Le parcours est-il le cycle d'origine (mêmes statuts, mêmes passages, aucun départ imposé) ? */
 export function estParcoursOrigine(p: Parcours): boolean {
   if (p.depart) return false;
