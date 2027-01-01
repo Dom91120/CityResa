@@ -7,6 +7,7 @@ import { usagerDevis } from "@/lib/acompte";
 import { fraisPrevus, lireBareme } from "@/lib/annulation";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { isoParis, nomCourt, plage } from "@/lib/libelles";
+import { permetComplement } from "@/lib/parcours-circuit";
 import { CarteCircuit } from "@/modules/processus/dossier";
 import {
   CarteDecision,
@@ -33,6 +34,7 @@ import { redirigerAvecFlashDepuisRendu } from "@/server/flash";
 import { idDeRoute } from "@/server/guards";
 import { contexteModule } from "@/server/module";
 import { invalidateNavCounts } from "@/server/nav";
+import { parcoursDuDossier } from "@/server/parcours-circuit";
 import { serviceDossier } from "@/server/personnel";
 import { chargerReservation, deviser } from "@/server/reservations";
 import { retourFiche } from "@/server/retour";
@@ -118,6 +120,8 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
     prisma.mailLog.findMany({ where: { reservationId: id }, orderBy: { sentAt: "desc" } }),
   ]);
   const circuit = features.processus ? await etatCircuit(r) : null;
+  // La fiche ne propose que les gestes que le parcours du dossier permet (§ 9, lot 5a).
+  const complement = permetComplement(await parcoursDuDossier(r));
 
   // Les messages de l'usager sont lus dès que l'agent ouvre le dossier.
   if (messages.some((m) => m.authorKind === "usager" && !m.readAt)) {
@@ -224,6 +228,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
             csrf={csrf}
             peutDecider={peutDecider}
             features={features}
+            complement={complement}
             autreService={
               user.gereEspace(r.espaceId) && !user.agitPour(r.serviceId)
                 ? (circuit?.service?.name ?? "un autre service")
@@ -298,6 +303,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
           r={r}
           csrf={csrf}
           frais={fraisPrevus(r, lireBareme(user.settings.ANNULATION_BAREME))}
+          complement={complement}
         />
       ) : null}
       {peutDecider && aTraiter ? (

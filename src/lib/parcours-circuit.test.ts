@@ -15,6 +15,7 @@ import {
   passagePermis,
   passagesDe,
   passagesOuverts,
+  permetComplement,
   REGLAGES_ORIGINE,
   type ReglagesParcours,
   refusDeBascule,
@@ -428,5 +429,17 @@ describe("traitsParcours", () => {
       traitsParcours(parcoursDeReglages({ signature: false, complement: false, depart: "espace" })),
     ).toBe("sans convention à signer, sans demande de complément");
     expect(traitsParcours({ passages: { a_traiter: ["acceptee"] } })).toBe("parcours personnalisé");
+  });
+});
+
+describe("permetComplement (lot 5a)", () => {
+  it("suit le parcours", () => {
+    expect(permetComplement(PARCOURS_ORIGINE)).toBe(true);
+    expect(permetComplement(COURT)).toBe(false);
+    expect(
+      permetComplement(
+        parcoursDeReglages({ signature: false, complement: true, depart: "espace" }),
+      ),
+    ).toBe(true);
   });
 });

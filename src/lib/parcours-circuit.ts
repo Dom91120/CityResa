@@ -80,6 +80,11 @@ export function passagesOuverts(
   return de.filter((s) => s !== "signee" || signatureSuivie);
 }
 
+/** Le parcours permet-il de demander un complément à l'usager (statut « Complément demandé ») ? */
+export function permetComplement(p: Parcours): boolean {
+  return statutsDe(p).includes("en_traitement");
+}
+
 /** Le parcours fait-il signer une convention (un dossier accepté peut-il y devenir « Signée ») ? */
 export function faitSigner(p: Parcours): boolean {
   return passagePermis(p, "acceptee", "signee");

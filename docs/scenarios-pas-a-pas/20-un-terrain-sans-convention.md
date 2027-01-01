@@ -63,13 +63,14 @@ fenêtre de navigation privée pour le portail. Le jeu de démonstration doit co
    **Circuit** indique « Terrain multisport · réservation simple · v1 », le dossier confié au
    Service des sports, et « Ce circuit n'impose aucune étape à ce dossier. »
 
-6. Dans la carte de décision, cliquez sur le lien **J'ai besoin d'informations avant de
-   décider**. Dans **Message à l'usager**, écrivez une question, puis cliquez sur **Envoyer**.
+6. Dans la carte de décision, sous les boutons **Approuver** et **Décliner**, cherchez le lien
+   **J'ai besoin d'informations**.
 
-   ✔ **Résultat attendu** : la demande est refusée : « Le circuit de ce dossier ne prévoit pas
-   de demande de complément : approuvez ou déclinez la demande, ou écrivez à l'usager par la
-   messagerie. » Le dossier reste **À traiter**. Pour poser une question, on écrit dans le
-   **Fil de discussion**, sans changer le statut.
+   ✔ **Résultat attendu** : le lien n'y est pas. À sa place, la carte indique « Une question
+   avant de décider ? Écrivez à l'usager dans le fil de discussion : ce circuit ne prévoit pas
+   de demande de complément. » Pour poser une question, on écrit dans le **Fil de discussion**,
+   sans changer le statut. Sur un dossier d'un gymnase, qui suit le circuit « Équipements
+   sportifs », le lien est présent.
 
 7. Cliquez sur **Approuver**, puis de nouveau sur **Approuver** dans le panneau qui s'ouvre.
 

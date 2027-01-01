@@ -239,11 +239,14 @@ export function CarteDecision({
   peutDecider,
   features,
   autreService = null,
+  complement = true,
 }: {
   r: ReservationComplete;
   csrf: string;
   peutDecider: boolean;
   features: FeatureFlags;
+  /** Le parcours du dossier permet-il de demander un complément à l'usager ? */
+  complement?: boolean;
   /** Le dossier est confié à un service pour lequel l'agent n'agit pas : son nom. */
   autreService?: string | null;
 }) {
@@ -300,7 +303,15 @@ export function CarteDecision({
           />
         </>
       );
-      aide = (
+      aide = !complement ? (
+        <div className="decision-aide">
+          <Icone nom="message-circle" taille={14} />
+          <span>
+            Une question avant de décider ? Écrivez à l'usager dans le fil de discussion : ce
+            circuit ne prévoit pas de demande de complément.
+          </span>
+        </div>
+      ) : (
         <div className="decision-aide">
           <Icone nom="message-circle" taille={14} />
           <button
@@ -802,9 +813,12 @@ export function ModalesDecision({
   r,
   csrf,
   frais = null,
+  complement = true,
 }: {
   r: ReservationComplete;
   csrf: string;
+  /** Le parcours du dossier permet-il de demander un complément à l'usager ? */
+  complement?: boolean;
   /** Les frais d'annulation qu'entraînerait une annulation maintenant (barème). */
   frais?: FraisPrevus | null;
 }) {
@@ -835,28 +849,30 @@ export function ModalesDecision({
         />
       </ModalAction>
 
-      <ModalAction
-        id="modal-infos"
-        titre="Demander des informations"
-        action={action}
-        csrf={csrf}
-        bouton="Envoyer"
-        icone="send"
-        aide="Le message est envoyé à l'usager ; la demande passe « Complément demandé »."
-      >
-        <input type="hidden" name="statut" value="en_traitement" />
-        <label className="form-label" htmlFor="infos-message">
-          Message à l'usager <span className="req">*</span>
-        </label>
-        <textarea
-          name="message"
-          id="infos-message"
-          className="form-control"
-          rows={4}
-          required
-          placeholder="Pouvez-vous préciser le nombre de participants et joindre votre attestation d'assurance ?"
-        />
-      </ModalAction>
+      {complement ? (
+        <ModalAction
+          id="modal-infos"
+          titre="Demander des informations"
+          action={action}
+          csrf={csrf}
+          bouton="Envoyer"
+          icone="send"
+          aide="Le message est envoyé à l'usager ; la demande passe « Complément demandé »."
+        >
+          <input type="hidden" name="statut" value="en_traitement" />
+          <label className="form-label" htmlFor="infos-message">
+            Message à l'usager <span className="req">*</span>
+          </label>
+          <textarea
+            name="message"
+            id="infos-message"
+            className="form-control"
+            rows={4}
+            required
+            placeholder="Pouvez-vous préciser le nombre de participants et joindre votre attestation d'assurance ?"
+          />
+        </ModalAction>
+      ) : null}
 
       <ModalAction
         id="modal-option"

@@ -1012,6 +1012,19 @@ utilisable entre deux :
   propose encore des gestes que le parcours refuse, et le logigramme de la fiche d'un circuit,
   qui ne montre pas le parcours (lot 5) ; les subventions et les campagnes (lot 6).
 
+- **Lot 5, découpage du 1er janvier 2027** — **5a** la fiche d'un dossier ne propose que les
+  gestes que son parcours permet ; **5b** la mention « dont acompte à la signature » du devis
+  sur un circuit sans signature ; **5c** le logigramme de la fiche d'un circuit montre le
+  parcours ; **5d** guide, scénarios, clôture. Le portail est déjà juste depuis 3c bis.
+
+- **Lot 5a, livré le 1er janvier 2027** — La fiche lit le parcours du dossier
+  (`permetComplement`). Sur un circuit sans « Complément demandé », la carte de décision ne
+  propose plus **J'ai besoin d'informations** : elle invite à écrire dans le fil de discussion,
+  et la fenêtre correspondante n'est plus dans la page. Le refus du serveur (3c) reste en
+  garde-fou. Les autres boutons de statut de la fiche mènent tous à des statuts obligatoires
+  ou à l'attente de paiement, que tout parcours accepte : ils n'ont pas eu à changer. Reste :
+  la section « Convention & signature » s'affiche encore sur ces dossiers.
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une
