@@ -10,8 +10,11 @@
 import { RESERVATION_STATUS, type ReservationStatus, TRANSITIONS } from "@/lib/constantes";
 
 export type Parcours = {
-  /** Le statut où naît le dossier. */
-  depart: ReservationStatus;
+  /**
+   * Le statut où le circuit fait naître le dossier, quand il l'impose. Absent : la règle
+   * habituelle (`statutDepart` : l'espace demande-t-il une validation ?).
+   */
+  depart?: ReservationStatus;
   /** Depuis chaque statut traversé, ceux que l'on peut atteindre. */
   passages: Partial<Record<ReservationStatus, ReservationStatus[]>>;
 };
@@ -27,7 +30,6 @@ export const DEPARTS: readonly ReservationStatus[] = ["a_traiter", "confirmee"];
 
 /** Le cycle d'origine : tous les statuts, tous les passages que l'application sait exécuter. */
 export const PARCOURS_ORIGINE: Parcours = {
-  depart: "a_traiter",
   passages: Object.fromEntries(
     STATUTS_COMMUNS.map((s) => [s, [...TRANSITIONS[s]]]),
   ) as Parcours["passages"],
@@ -39,7 +41,7 @@ function estStatut(v: unknown): v is ReservationStatus {
 
 /** Les statuts que le parcours traverse, dans l'ordre de la liste commune. */
 export function statutsDe(p: Parcours): ReservationStatus[] {
-  const vus = new Set<ReservationStatus>([p.depart]);
+  const vus = new Set<ReservationStatus>(p.depart ? [p.depart] : []);
   for (const [de, vers] of Object.entries(p.passages) as [
     ReservationStatus,
     ReservationStatus[],
@@ -72,9 +74,9 @@ export function passagesOuverts(
   return passagesDe(p, statut).filter((s) => s !== "signee" || signatureSuivie);
 }
 
-/** Le parcours est-il le cycle d'origine (mêmes statuts, mêmes passages, même départ) ? */
+/** Le parcours est-il le cycle d'origine (mêmes statuts, mêmes passages, aucun départ imposé) ? */
 export function estParcoursOrigine(p: Parcours): boolean {
-  if (p.depart !== PARCOURS_ORIGINE.depart) return false;
+  if (p.depart) return false;
   return STATUTS_COMMUNS.every((s) => {
     const a = passagesDe(p, s);
     const b = TRANSITIONS[s];
@@ -98,10 +100,25 @@ export function lireParcours(brut: unknown): Parcours | null {
     const voulus = new Set((source[de] as unknown[]).filter(estStatut));
     passages[de] = TRANSITIONS[de].filter((v) => voulus.has(v));
   }
-  const depart =
-    estStatut(b.depart) && DEPARTS.includes(b.depart) ? b.depart : PARCOURS_ORIGINE.depart;
-  const p: Parcours = { depart, passages };
+  const p: Parcours =
+    estStatut(b.depart) && DEPARTS.includes(b.depart)
+      ? { depart: b.depart, passages }
+      : { passages };
   return estParcoursOrigine(p) ? null : p;
+}
+
+/**
+ * Le statut où naît un dossier. Ce que la personne qui saisit a choisi l'emporte (un agent au
+ * back-office, une attribution de campagne) ; sinon le départ que le parcours impose ; sinon la
+ * règle de l'espace : « À traiter » s'il demande une validation, « Confirmée » autrement. Un
+ * contrôle préalable du circuit peut encore retenir le dossier « À traiter » (création).
+ */
+export function statutDepart(
+  p: Parcours,
+  choisi: ReservationStatus | undefined,
+  espaceAvecValidation: boolean,
+): ReservationStatus {
+  return choisi ?? p.depart ?? (espaceAvecValidation ? "a_traiter" : "confirmee");
 }
 
 /** Le parcours que suit un circuit : le sien, ou le cycle d'origine. */
@@ -132,7 +149,7 @@ function atteignables(p: Parcours, depuis: ReservationStatus): Set<ReservationSt
  */
 export function controlerParcours(p: Parcours): string[] {
   const erreurs: string[] = [];
-  if (!DEPARTS.includes(p.depart))
+  if (p.depart && !DEPARTS.includes(p.depart))
     erreurs.push(`Un dossier ne peut pas naître au statut ${nom(p.depart)}.`);
   for (const [de, vers] of Object.entries(p.passages) as [
     ReservationStatus,
@@ -146,11 +163,16 @@ export function controlerParcours(p: Parcours): string[] {
   for (const s of STATUTS_COMMUNS)
     if (!presents.has(s) && !STATUTS_FACULTATIFS.includes(s))
       erreurs.push(`Le statut ${nom(s)} doit figurer dans tout parcours.`);
-  const depuisDepart = atteignables(p, p.depart);
+  // Sans départ imposé, un dossier peut naître « À traiter », d'où tout se rejoint. Né
+  // « Confirmée » d'office, il ne traverse pas l'instruction : ces statuts restent au parcours
+  // (un contrôle préalable y renvoie le dossier) sans qu'un passage ait à y mener.
+  const origine: ReservationStatus = p.depart === "confirmee" ? "confirmee" : "a_traiter";
+  const depuisDepart = atteignables(p, origine);
   for (const s of presents) {
-    if (!depuisDepart.has(s))
-      erreurs.push(`Aucun passage ne mène au statut ${nom(s)} depuis ${nom(p.depart)}.`);
-    else if (s !== "archivee" && !atteignables(p, s).has("archivee"))
+    if (!depuisDepart.has(s)) {
+      if (origine === "a_traiter")
+        erreurs.push(`Aucun passage ne mène au statut ${nom(s)} depuis ${nom(origine)}.`);
+    } else if (s !== "archivee" && !atteignables(p, s).has("archivee"))
       erreurs.push(`Un dossier au statut ${nom(s)} ne pourrait jamais être archivé.`);
   }
   return erreurs;

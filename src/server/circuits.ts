@@ -35,6 +35,7 @@ import {
   STATUTS_DU_MOMENT,
 } from "@/lib/circuits";
 import { dateCourte, plage, pluriel } from "@/lib/libelles";
+import { type Parcours, parcoursEffectif } from "@/lib/parcours-circuit";
 import { todayParisISO } from "@/lib/paris-time";
 import { suppleanceEnCours } from "@/lib/services";
 import { auditRecord } from "@/server/audit";
@@ -288,6 +289,8 @@ export async function circuitPour(d: DossierFaits): Promise<{
   serviceId: number | null;
   name: string;
   bloquantes: Etape[];
+  /** Le parcours que suivra le dossier : celui du circuit, le cycle d'origine à défaut. */
+  parcours: Parcours;
 } | null> {
   if (!(await processusActif())) return null;
   const faits = faitsReservation(d);
@@ -297,6 +300,7 @@ export async function circuitPour(d: DossierFaits): Promise<{
     versionId: retenu.versionId,
     serviceId: retenu.definition.serviceId,
     name: retenu.name,
+    parcours: parcoursEffectif(retenu.definition.parcours),
     bloquantes: etapesApplicables(retenu.definition, faits, "avant_acceptation").filter(
       (e) => NATURES[e.nature].bloquante,
     ),

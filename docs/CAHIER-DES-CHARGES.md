@@ -923,6 +923,14 @@ utilisable entre deux :
   un parcours plus étroit posé sur une version fait bien refuser le passage retiré. Les
   passages que le système impose ne sont pas concernés.
 
+- **Lot 3b, livré le 1er janvier 2027** — Un parcours peut **imposer le statut où naît le
+  dossier** (« À traiter » ou « Confirmée »). Ordre de décision : ce que la personne qui saisit
+  a choisi (un agent au back-office, une attribution de campagne) ; sinon le départ du
+  parcours ; sinon la règle de l'espace. Un contrôle préalable du circuit retient toujours le
+  dossier « À traiter ». Le départ est donc facultatif dans un parcours : le cycle d'origine
+  n'en impose pas, et un cycle d'origine au départ imposé devient un parcours propre. Un
+  parcours né « Confirmée » garde les statuts d'instruction sans qu'un passage y mène.
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une
@@ -952,7 +960,7 @@ utilisable entre deux :
 | Étape | Contenu | Effet visible |
 | --- | --- | --- |
 | 3a | Le serveur charge le parcours de la version de circuit du dossier et l'interroge à la place de la liste fixe des transitions. | Aucun : tous les circuits ont le parcours d'origine. |
-| 3b | Statut de départ : le parcours peut l'imposer (« À traiter » ou « Confirmée ») ; à défaut, la règle de l'espace. | Aucun tant qu'aucun circuit ne le fixe. |
+| 3b | Statut de départ : le parcours peut l'imposer (« À traiter » ou « Confirmée ») aux demandes dont personne n'a choisi le statut ; à défaut, la règle de l'espace. | Aucun tant qu'aucun circuit ne le fixe. |
 | 3c | Passages automatiques : sans « Signée », une signature mène à « Confirmée » ; sans « Complément demandé », la demande d'informations est refusée. | Sur un circuit au parcours réduit. |
 | 3c bis | Acompte attendu au statut « Acceptée » quand le parcours n'a pas « Signée » : règlement qui confirme, pastille « Paiement attendu », onglet de la liste, jalon « Acompte » de la frise, facture d'acompte et relances. | Sur un circuit au parcours réduit. |
 | 3d | Garde-fous : publication refusée si le parcours est incohérent ; bascule d'un dossier vers une nouvelle version refusée si son statut n'y existe plus. | Messages à la publication. |

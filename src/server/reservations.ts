@@ -38,7 +38,12 @@ import { tauxGeneralAcompte } from "@/lib/facturation";
 import { dateHeure, dateMoyenne, montant, plage } from "@/lib/libelles";
 import { proposable, retenuesDossier, retenuSurCreneaux } from "@/lib/materiel-stock";
 import { STATUTS_OPTION } from "@/lib/options";
-import { PARCOURS_ORIGINE, type Parcours, passagesOuverts } from "@/lib/parcours-circuit";
+import {
+  PARCOURS_ORIGINE,
+  type Parcours,
+  passagesOuverts,
+  statutDepart,
+} from "@/lib/parcours-circuit";
 import { variablesService } from "@/lib/services";
 import { calculerDevis, type Devis } from "@/lib/tarification";
 import { auditRecord } from "@/server/audit";
@@ -553,10 +558,9 @@ export async function creerReservation(
     demandeurId = membre?.id ?? null;
   }
   const cfg = await getSettings();
-  let statut: ReservationStatus =
-    e.statutInitial ?? (espace.requiresValidation ? "a_traiter" : "confirmee");
-  // Processus : le dossier est confié à un circuit et à un service ; si ce circuit lui impose
-  // une étape préalable (relecture, visa), il ne naît pas acquis mais « à traiter ».
+  // Processus : le dossier est confié à un circuit et à un service. Son parcours peut imposer le
+  // statut où il naît ; et si le circuit lui impose une étape préalable (relecture, visa), il
+  // ne naît pas acquis mais « à traiter ».
   const { circuitPour } = await import("@/server/circuits");
   const circuit = await circuitPour({
     espaceId: espace.id,
@@ -572,6 +576,11 @@ export async function creerReservation(
     startAt: creneaux[0].startAt,
     createdAt: now,
   });
+  let statut = statutDepart(
+    circuit?.parcours ?? PARCOURS_ORIGINE,
+    e.statutInitial,
+    espace.requiresValidation,
+  );
   if (
     e.agitPour &&
     circuit?.serviceId &&

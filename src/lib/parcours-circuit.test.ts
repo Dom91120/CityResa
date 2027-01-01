@@ -11,6 +11,7 @@ import {
   passagePermis,
   passagesDe,
   passagesOuverts,
+  statutDepart,
   statutsDe,
 } from "@/lib/parcours-circuit";
 
@@ -83,7 +84,7 @@ describe("lireParcours", () => {
         bidon: ["x"],
       },
     });
-    expect(lu?.depart).toBe("a_traiter");
+    expect(lu?.depart).toBeUndefined();
     expect(lu?.passages.a_traiter).toEqual(["acceptee"]);
     expect(Object.keys(lu?.passages ?? {})).not.toContain("bidon");
   });
@@ -176,5 +177,44 @@ describe("passagesOuverts", () => {
   });
   it("ne rend rien pour un statut inconnu", () => {
     expect(passagesOuverts(PARCOURS_ORIGINE, "inconnu", true)).toEqual([]);
+  });
+});
+
+describe("statutDepart", () => {
+  const impose = (depart: "a_traiter" | "confirmee"): Parcours => ({ ...PARCOURS_ORIGINE, depart });
+  it("suit la règle de l'espace quand le parcours n'impose rien", () => {
+    expect(statutDepart(PARCOURS_ORIGINE, undefined, true)).toBe("a_traiter");
+    expect(statutDepart(PARCOURS_ORIGINE, undefined, false)).toBe("confirmee");
+  });
+  it("prend le départ que le parcours impose, quel que soit l'espace", () => {
+    expect(statutDepart(impose("a_traiter"), undefined, false)).toBe("a_traiter");
+    expect(statutDepart(impose("confirmee"), undefined, true)).toBe("confirmee");
+  });
+  it("laisse le choix de la personne qui saisit l'emporter", () => {
+    expect(statutDepart(impose("confirmee"), "a_traiter", false)).toBe("a_traiter");
+    expect(statutDepart(impose("a_traiter"), "acceptee", true)).toBe("acceptee");
+  });
+});
+
+describe("départ imposé", () => {
+  it("fait d'un cycle d'origine au départ imposé un parcours propre", () => {
+    const lu = lireParcours({
+      ...JSON.parse(JSON.stringify(PARCOURS_ORIGINE)),
+      depart: "confirmee",
+    });
+    expect(lu?.depart).toBe("confirmee");
+  });
+  it("admet qu'un dossier né « Confirmée » ne traverse pas l'instruction", () => {
+    expect(controlerParcours({ ...PARCOURS_ORIGINE, depart: "confirmee" })).toEqual([]);
+    expect(controlerParcours({ ...PARCOURS_ORIGINE, depart: "a_traiter" })).toEqual([]);
+  });
+  it("refuse toujours une impasse sur le chemin d'un dossier né « Confirmée »", () => {
+    const p: Parcours = {
+      depart: "confirmee",
+      passages: { ...PARCOURS_ORIGINE.passages, terminee: [] },
+    };
+    expect(controlerParcours(p)).toContain(
+      "Un dossier au statut « Terminée » ne pourrait jamais être archivé.",
+    );
   });
 });
