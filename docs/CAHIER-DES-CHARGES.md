@@ -966,6 +966,15 @@ utilisable entre deux :
   cours, qui garde le parcours de sa version : il n'y a donc rien à vérifier sur eux à ce
   moment-là.
 
+- **Lot 3e, livré le 1er janvier 2027** — Le jeu de démonstration reçoit un circuit au parcours
+  réduit, « Terrain multisport · réservation simple » : il reçoit les demandes du terrain
+  multisport avant « Équipements sportifs », les confie au Service des sports, sans étape, et
+  son parcours n'a ni « Signée » ni « Complément demandé ». Les trois circuits existants gardent
+  le cycle complet. Le **scénario 20** (« Un terrain sans convention ») le fait jouer dans ses
+  deux versions ; le guide l'explique aux chapitres 2 et 12. Le lot 3 est clos ; le parcours ne
+  se règle pas encore à l'écran (lot 4) et la fiche propose encore des gestes que le parcours
+  refuse (lot 5).
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une

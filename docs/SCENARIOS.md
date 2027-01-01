@@ -79,6 +79,7 @@ l'administrateur est celui affiché par `pnpm db:init`.
 | Jean-Luc Vandamme | `jean-luc.vandamme@exemple.fr` | Usager | Association sportive (TTMC, tennis de table) |
 | Josette Nickels | `josette.nickels@exemple.fr` | Usager | Association extérieure (GAMA), fiche à valider |
 | Léa Fontaine | `lea.fontaine@exemple.fr` | Usager | Service interne (Service Culturel) |
+| Hervé Morat | `herve.morat@exemple.fr` | Usager | Association (ABAC, badminton), tarif payant sur le terrain multisport |
 
 Il n'y a plus de Service des fêtes : la **Communication** l'a absorbé et loue désormais les
 salles aux particuliers et aux entreprises. Sophie Martin est responsable de la Vie associative
@@ -87,7 +88,7 @@ services sans passer par l'administration, prenez Nadia ou Camille (Communicatio
 
 ### Les services et circuits de démonstration
 
-Le jeu de démonstration contient trois services et quatre circuits de réservation (module
+Le jeu de démonstration contient trois services et cinq circuits de réservation (module
 Processus et circuits, guide chapitre 12) :
 
 | Circuit | Reçoit | Service | Étape |
@@ -95,6 +96,7 @@ Processus et circuits, guide chapitre 12) :
 | Équipements sportifs | Tout espace du secteur Sports | Service des sports (Karim) | Visa de l'élu si la gratuité est accordée à la main |
 | Salles · associations | Une salle demandée par une association | Vie associative (Sophie) | Idem, et visa de l'élu **avant une réquisition** |
 | Salles · particuliers et entreprises | Une salle demandée par un particulier ou une entreprise | Communication (Camille, Nadia, Sophie) | Idem, visa du responsable **avant un refus**, visa de l'élu **avant une retenue sur caution** et visa de la régie **avant de facturer** un dossier d'au moins 1 000 € |
+| Terrain multisport · réservation simple | Toute demande du Terrain multisport, avant « Équipements sportifs » | Service des sports (Karim) | Aucune ; son **parcours est réduit** : ni convention à signer, ni demande de complément (scénario 20) |
 | Circuit standard | Tout le reste (services de la Ville…) | — | Aucune |
 
 Camille Roche est responsable de la Communication. La directrice de la communication, Claire
@@ -157,6 +159,7 @@ responsable sur les refus R260037 et R260039, dont un hors délai) : elles alime
 | 17 | Démarrer sans portail, puis l'ouvrir | Administrateur, Vie associative | 35 min | Portail fermé, saisie par les agents, invitations, conditions d'utilisation |
 | 18 | Payer une facture en ligne | Administrateur, Communication | 15 min | PayFiP en mode simulateur, règlement automatique, journal des paiements en ligne |
 | 19 | Une exposition de plusieurs jours | Communication | 15 min | Occupation continue : la salle et le matériel tenus entre les créneaux |
+| 20 | Un terrain sans convention | Service des sports | 15 min | Circuit au parcours réduit : pas de signature, pas de demande de complément, acompte attendu dès l'accord |
 
 ---
 
@@ -700,7 +703,7 @@ le décrit, on le simule, on le publie, on le vérifie.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Administrateur | **Processus et circuits** (ch. 12.6) : lisez les quatre circuits de réservation et leur ordre (la liste en compte sept, avec celui des campagnes de créneaux et les deux des subventions). | Trois circuits à règle, puis le Circuit standard « par défaut ». |
+| 1 | Administrateur | **Processus et circuits** (ch. 12.6) : lisez les cinq circuits de réservation et leur ordre (la liste en compte huit, avec celui des campagnes de créneaux et les deux des subventions). | Quatre circuits à règle, « Terrain multisport · réservation simple » en tête, puis le Circuit standard « par défaut ». |
 | 2 | Administrateur | Onglet **Services** › crayon de **Communication** : vérifiez que le compte de suppléance du scénario 10 est coché ; laissez « Communication Suivi » hors du service. | Quatre membres : Camille, Nadia, Sophie et le compte de suppléance (colonne des membres : « … +1 »). |
 | 3 | Administrateur | Circuit **Salles · associations** › **Étapes** › **Ajouter** : « Relecture par la Communication », nature Relecture, qui répond : le service Communication, délai 3 jours ; critère « Événement ouvert au public » : Oui. | Le circuit passe en **Brouillon v2** ; le bandeau dit « prêt à être publié » et ce qui a changé ; le logigramme montre la nouvelle étape. |
 | 4 | Administrateur | Créez un service d'essai sans membre, tentez la même étape avec lui, puis **Publier**. Supprimez ensuite l'étape d'essai. | Publication refusée : « le service n'a aucun membre ». |
@@ -974,6 +977,37 @@ service restent comptés sur les créneaux.
 
 ---
 
+## Scénario 20 — Service des sports : un terrain sans convention (parcours réduit)
+
+**Situation** — Le terrain multisport se réserve à l'heure, pour une partie ou une initiation.
+La Ville n'y fait pas signer de convention et ne demande pas de complément : le circuit
+« Terrain multisport · réservation simple » a un **parcours réduit**, sans les statuts
+« Signée » et « Complément demandé ». Un dossier gratuit est confirmé dès l'accord ; un dossier
+payant attend son acompte, sans signature.
+
+**Comptes** — Martine (portail, tarif gratuit), Hervé Morat (portail, ABAC : 15 € l'heure),
+Karim (back-office, Service des sports), Hélène (régie).
+
+| # | Qui | Action | Constat |
+| --- | --- | --- | --- |
+| 1 | Martine | **Espaces** › Terrain multisport › **Demander une réservation** : un samedi dans trois semaines, de 10 h à 12 h, objet « Tournoi entre voisins », 20 participants ; **Envoyer ma demande**. | « Demande envoyée… », statut **À l'étude**. La frise n'a que trois étapes : **Demande**, **Confirmée**, **Terminée** ; pas de « Signature ». |
+| 2 | Hervé | Même demande le samedi suivant, de 14 h à 16 h, objet « Initiation au badminton en plein air ». | Le devis annonce 30 € (2 h à 15 €), dont 9 € d'acompte. Frise : **Demande**, **Acompte**, **Confirmée**, **Terminée**. |
+| 3 | Karim | **Réservations** › onglet **À traiter** › **Répondre** sur le dossier de Martine ; lisez la carte **Circuit**. | « Terrain multisport · réservation simple · v1 », dossier confié au Service des sports, « Ce circuit n'impose aucune étape à ce dossier. » |
+| 4 | Karim | **J'ai besoin d'informations** : écrivez une question, **Envoyer**. | Refus : « Le circuit de ce dossier ne prévoit pas de demande de complément : approuvez ou déclinez la demande, ou écrivez à l'usager par la messagerie. » Le dossier reste **À traiter**. |
+| 5 | Karim | **Approuver**, puis **Approuver** dans le panneau. | « Dossier R… : Confirmée. L'espace est réservé ; l'usager est prévenu. » Carte **Réservation confirmée** : aucune signature n'a été demandée. |
+| 6 | Karim | Ouvrez le dossier d'Hervé, **Approuver**. | « Dossier R… : Paiement attendu. Le règlement de l'usager confirmera la réservation. » Carte **En attente de l'acompte** : « Demande acceptée : le circuit de ce dossier ne fait pas signer de convention. Acompte attendu : 9 € · facture F… À payer. » L'historique porte « Acceptée · Sans convention à signer : paiement attendu. » |
+| 7 | Karim | **Réservations** › onglet **Paiement attendu**. | Le dossier d'Hervé y figure, avec la pastille **Paiement attendu** ; au survol : « Demande acceptée : le règlement de l'acompte (ou de la totalité) confirmera le dossier. » |
+| 8 | Hervé | **Mes réservations** › le dossier. | Statut **À régler**. « Prochaine étape. Votre demande est acceptée : votre réservation sera confirmée à réception de l'acompte. » Aucune convention à signer. |
+| 9 | Hélène | **Paiements** › la facture d'acompte du dossier d'Hervé › **Enregistrer un paiement**, un mode, **Enregistrer**. | La facture passe à **Payée** ; le dossier passe à **Confirmée** tout seul. |
+
+**Règles illustrées** — un circuit peut retirer de son parcours les statuts « Signée » et
+« Complément demandé », et eux seuls ; sans signature, l'accord confirme le dossier, sauf si un
+acompte est attendu : le dossier attend alors son règlement (« Paiement attendu »), que l'agent
+peut aussi lever par **Confirmer** ; la frise, les textes et les courriels ne parlent plus de
+signature ; les dossiers des autres circuits gardent le cycle complet.
+
+---
+
 ## Grille de suivi
 
 À remplir au fil de l'eau : **OK**, **KO** (l'application ne fait pas ce qui est écrit) ou
@@ -1001,6 +1035,7 @@ service restent comptés sur les créneaux.
 | 17 | Démarrer sans portail, puis l'ouvrir | | | | |
 | 18 | Payer une facture en ligne | | | | |
 | 19 | Une exposition de plusieurs jours | | | | |
+| 20 | Un terrain sans convention | | | | |
 
 ### Les écarts rencontrés
 

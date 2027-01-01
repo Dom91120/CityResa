@@ -27,11 +27,11 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 1. Ouvrez `http://localhost:3000` et connectez-vous. Dans la rubrique **ADMINISTRATION** du
    menu de gauche, cliquez sur **Processus et circuits**. Sur l'onglet **Circuits**, lisez les
-   quatre circuits de réservation et leur ordre.
+   cinq circuits de réservation et leur ordre.
 
-   ✔ **Résultat attendu** : après le circuit des campagnes de créneaux, trois circuits à règle
-   (« Équipements sportifs », « Salles · associations », « Salles · particuliers et
-   entreprises »), puis le « Circuit standard », qui reçoit par défaut tout le reste ; les deux
+   ✔ **Résultat attendu** : après le circuit des campagnes de créneaux, quatre circuits à règle
+   (« Terrain multisport · réservation simple », « Équipements sportifs », « Salles ·
+   associations », « Salles · particuliers et entreprises »), puis le « Circuit standard », qui reçoit par défaut tout le reste ; les deux
    circuits de subvention suivent. Pour chacun : son ordre, ce qu'il reçoit, son service, ses
    étapes et sa version.
 

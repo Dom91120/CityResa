@@ -20,6 +20,7 @@ import {
   lireDefinition,
   NATURES,
 } from "@/lib/circuits";
+import { controlerParcours, PARCOURS_ORIGINE, type Parcours } from "@/lib/parcours-circuit";
 import { poserMotDePasse, seedCircuitStandard } from "@/server/amorcage";
 import { circuitsEnService, faitsReservation, referentiel } from "@/server/circuits";
 import { faitsSubvention } from "@/server/circuits-subvention";
@@ -359,6 +360,62 @@ async function creerCircuitsSubventionDemo(): Promise<number> {
  * Le circuit des campagnes de créneaux : l'élu de la délégation vise l'attribution avant que
  * les demandeurs soient prévenus. Les campagnes en cours d'arbitrage le rejoignent.
  */
+/**
+ * Un circuit au parcours réduit (cahier des charges § 9, lot 3) : le terrain multisport se
+ * réserve à l'heure, sans convention à signer ni demande de complément. Placé avant
+ * « Équipements sportifs », qui recevrait sinon ses demandes. Créé en dernier, pour laisser
+ * leurs numéros aux autres circuits.
+ */
+async function creerCircuitParcoursReduitDemo(): Promise<number> {
+  const name = "Terrain multisport · réservation simple";
+  if (await prisma.circuit.findFirst({ where: { objet: "reservation", name } })) return 0;
+  const [sports, terrain] = await Promise.all([
+    prisma.service.findUnique({ where: { name: "Service des sports" } }),
+    prisma.espace.findUnique({ where: { slug: "terrain-multisport" } }),
+  ]);
+  if (!sports || !terrain) return 0;
+  const passages = { ...PARCOURS_ORIGINE.passages };
+  // Ni « Complément demandé », ni « Signée » : on retire ces statuts et les passages qui y mènent.
+  for (const s of ["en_traitement", "signee"] as const) delete passages[s];
+  const parcours: Parcours = {
+    passages: Object.fromEntries(
+      Object.entries(passages).map(([de, vers]) => [
+        de,
+        vers.filter((v) => v !== "en_traitement" && v !== "signee"),
+      ]),
+    ),
+  };
+  const erreurs = controlerParcours(parcours);
+  if (erreurs.length)
+    throw new Error(`Parcours de démonstration incohérent : ${erreurs.join(" ")}`);
+  const def: Definition = {
+    condition: regle({ champ: "espace", op: "parmi", valeur: [String(terrain.id)] }),
+    serviceId: sports.id,
+    etapes: [],
+    parcours,
+  };
+  await prisma.circuit.create({
+    data: {
+      objet: "reservation",
+      name,
+      description: "Réservé à l'heure : ni convention à signer, ni demande de complément",
+      position: 5,
+      versions: {
+        create: {
+          numero: 1,
+          status: "publiee",
+          definition: def as unknown as Prisma.InputJsonValue,
+          createdBy: AUTEUR,
+          publiePar: AUTEUR,
+          publieAt: new Date(),
+          note: "Version initiale",
+        },
+      },
+    },
+  });
+  return 1;
+}
+
 async function creerCircuitCampagneDemo(): Promise<number> {
   if ((await prisma.circuit.count({ where: { objet: "campagne" } })) > 0) return 0;
   const delegation = await prisma.delegation.findFirst({ orderBy: { id: "asc" } });
@@ -613,7 +670,10 @@ export async function creerProcessusDemo(motDePasse?: string): Promise<Record<st
     return {
       services: 0,
       comptes: await creerComptesServices(motDePasse),
-      circuits: (await creerCircuitsSubventionDemo()) + (await creerCircuitCampagneDemo()),
+      circuits:
+        (await creerCircuitsSubventionDemo()) +
+        (await creerCircuitCampagneDemo()) +
+        (await creerCircuitParcoursReduitDemo()),
       dossiers: 0,
       etapes: (await creerEtapeDemo()) + (await creerEtapesPasseesDemo()),
     };
@@ -815,7 +875,11 @@ export async function creerProcessusDemo(motDePasse?: string): Promise<Record<st
   return {
     services: 3,
     comptes: await creerComptesServices(motDePasse),
-    circuits: 3 + (await creerCircuitsSubventionDemo()) + (await creerCircuitCampagneDemo()),
+    circuits:
+      3 +
+      (await creerCircuitsSubventionDemo()) +
+      (await creerCircuitCampagneDemo()) +
+      (await creerCircuitParcoursReduitDemo()),
     dossiers: dossiers.length,
     etapes: (await creerEtapeDemo()) + (await creerEtapesPasseesDemo()),
   };

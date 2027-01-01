@@ -91,6 +91,7 @@ l'administrateur est celui affiché par `pnpm db:init`.
 | Jean-Luc Vandamme | `jean-luc.vandamme@exemple.fr` | Usager | Association sportive (TTMC, tennis de table) |
 | Josette Nickels | `josette.nickels@exemple.fr` | Usager | Association extérieure (GAMA), fiche à valider |
 | Léa Fontaine | `lea.fontaine@exemple.fr` | Usager | Service interne (Service Culturel) |
+| Hervé Morat | `herve.morat@exemple.fr` | Usager | Association (ABAC, badminton), tarif payant sur le terrain multisport |
 
 La Ville compte trois services. La **Communication** a absorbé l'ancien Service des fêtes : elle
 loue les salles aux particuliers et aux entreprises, et travaille avec la **Vie associative**,
@@ -135,3 +136,4 @@ qui met les mêmes salles à disposition des associations. Le **Service des spor
 | 17 | Démarrer sans portail, puis l'ouvrir | Administrateur, Vie associative | 35 min |
 | 18 | Payer une facture en ligne | Administrateur, Communication | 15 min |
 | 19 | Une exposition de plusieurs jours | Communication | 15 min |
+| 20 | Un terrain sans convention | Service des sports | 15 min |

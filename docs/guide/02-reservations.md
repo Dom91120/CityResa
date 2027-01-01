@@ -136,6 +136,7 @@ La carte de décision propose, selon le statut :
 - Accepter ou confirmer revérifie la disponibilité : si un autre dossier a pris le créneau entre-temps, l'acceptation est refusée avec le nom du dossier en conflit.
 - Si la signature électronique est désactivée, une demande acceptée passe directement « Confirmée ».
 - Une convention signée sans acompte attendu confirme le dossier d'office ; avec un acompte, le dossier reste « Paiement attendu » jusqu'au règlement de l'acompte, qui le confirme automatiquement.
+- Un **circuit** peut avoir un parcours réduit (chapitre 12.6). S'il ne fait pas signer de convention, l'accord confirme directement le dossier ; avec un acompte, le dossier devient « Paiement attendu » sans signature : la pastille dit alors « Demande acceptée » au survol, la frise n'a pas d'étape « Signature », et l'usager lit « À régler ». S'il ne prévoit pas de demande de complément, **J'ai besoin d'informations** est refusé : on écrit à l'usager dans le fil de discussion.
 - Un refus ou une annulation libère tous les créneaux du dossier ; le motif est repris dans le courriel envoyé à l'usager.
 - Selon le réglage choisi par la Ville, une pièce attendue manquante ou expirée (statuts, assurance) peut bloquer l'acceptation.
 
