@@ -601,9 +601,56 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
     ✔ **Résultat attendu** : le service retrouve ses quatre membres, comme après le
     scénario 10.
 
+## Q. Variante : régler le parcours d'un circuit
+
+Le parcours d'un circuit de réservation dit quels statuts ses dossiers traversent. Il se lit et
+se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des dossiers.
+
+> **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
+
+74. Dans **Processus et circuits**, onglet **Circuits**, ouvrez le circuit **Terrain
+    multisport · réservation simple** et lisez la section **Parcours**.
+
+    ✔ **Résultat attendu** : trois lignes. **Convention** : « Aucune à signer : l'accord
+    confirme le dossier, ou lui fait attendre son acompte. » **Complément** : « Non prévu :
+    l'agent écrit à l'usager par la messagerie. » **Naissance** : « Selon l'espace… ». Dessous,
+    sept pastilles de statut, sans « Complément demandé » ni « Signée », et la mention
+    « Parcours réduit ».
+
+75. Revenez à la liste et ouvrez le circuit **Équipements sportifs**. Dans la section
+    **Parcours**, cliquez sur **Modifier**.
+
+    ✔ **Résultat attendu** : le formulaire s'ouvre avec les deux interrupteurs activés et la
+    naissance « Selon l'espace » : c'est le cycle complet.
+
+76. Désactivez **Faire signer une convention**, puis cliquez sur **Enregistrer**.
+
+    ✔ **Résultat attendu** : « Parcours enregistré dans le brouillon (sans convention à
+    signer). » Le circuit porte **Brouillon v2** à côté de « v1 en service ». Le bandeau indique
+    « Depuis la v1 : Parcours modifié (sans convention à signer). » Dans la section
+    **Parcours**, la ligne Convention dit « Aucune à signer… » et la pastille « Signée » a
+    disparu. Rien n'a changé pour les dossiers : le brouillon n'est pas publié.
+
+77. Cliquez sur **Simuler**, en haut à droite de **Processus et circuits**. Saisissez le numéro
+    `R260007`, cochez **Avec les brouillons (avant publication)** et lancez la simulation.
+    Décochez ensuite la case et relancez.
+
+    ✔ **Résultat attendu** : sous **Circuit retenu** (Équipements sportifs), la ligne
+    **Parcours** indique « Parcours réduit : sans convention à signer » avec les brouillons, et
+    « Cycle complet » sans eux.
+
+78. Revenez sur le circuit **Équipements sportifs**, ouvrez le menu « … » et cliquez sur
+    **Abandonner le brouillon**.
+
+    ✔ **Résultat attendu** : « Brouillon abandonné : le circuit reste sur la version en
+    service. » La section **Parcours** redit « À signer : le dossier accepté est signé avant
+    d'être confirmé. »
+
 ## Ce qu'il faut retenir
 
 - Un circuit se modifie en **brouillon** et ne s'applique qu'une fois **publié**.
+- Le **parcours** d'un circuit de réservation se règle par trois questions (convention,
+  complément, naissance) et fait partie de la version, comme l'aiguillage et les étapes.
 - La publication contrôle que chaque étape a quelqu'un pour y répondre.
 - Une relecture ou un visa **retient** l'acceptation ; un avis ne retient rien.
 - Un dossier garde la **version** de son circuit, sauf si l'agent le fait passer sur la

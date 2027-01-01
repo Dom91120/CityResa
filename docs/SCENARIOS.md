@@ -743,7 +743,17 @@ le décrit, on le simule, on le publie, on le vérifie.
 | e | Sophie | **Décliner** de nouveau. | **Refusée**. |
 | f | Administrateur | Passez la même étape à **La majorité**, publiez ; refaites b avec une autre demande, puis Sophie répond **Visa refusé** avec un motif. | Avec trois membres, il faut deux accords ou deux refus : « Visa refusé · à la majorité : 2 réponses encore attendues ». À deux, un refus suffirait : la majorité ne serait plus atteignable. |
 
+**Variante — régler le parcours d'un circuit** (ch. 12.6 ; le scénario 20 en montre l'effet sur des dossiers)
+
+| # | Qui | Action | Constat |
+| --- | --- | --- | --- |
+| a | Administrateur | Circuit **Terrain multisport · réservation simple** : lisez la section **Parcours**. | Convention : « Aucune à signer… » ; Complément : « Non prévu… » ; Naissance : « Selon l'espace… ». Sept pastilles de statut, sans « Complément demandé » ni « Signée » ; « Parcours réduit ». |
+| b | Administrateur | Circuit **Équipements sportifs** › **Parcours** › **Modifier** : désactivez **Faire signer une convention**, **Enregistrer**. | « Parcours enregistré dans le brouillon (sans convention à signer). » Le circuit passe en **Brouillon v2** ; le bandeau dit « Depuis la v1 : Parcours modifié (sans convention à signer). » ; la pastille « Signée » a quitté la section. |
+| c | Administrateur | **Simuler**, numéro R260007, case **Avec les brouillons**. Puis sans la case. | Sous le circuit retenu, **Parcours** : « Parcours réduit : sans convention à signer » ; sans la case : « Cycle complet ». |
+| d | Administrateur | Sur le circuit, menu « … » › **Abandonner le brouillon**. | « Brouillon abandonné : le circuit reste sur la version en service. » La section Parcours redit « À signer… ». |
+
 **Règles illustrées** — un circuit se modifie en brouillon et ne s'applique qu'une fois publié ;
+le parcours d'un circuit de réservation se règle par trois questions et fait partie de la version ;
 la publication contrôle que chaque étape a quelqu'un pour y répondre ; une relecture ou un visa
 retient l'acceptation, un avis non ; un dossier garde la version de son circuit ; la suppléance
 est datée ; la règle de réunion d'une étape dit combien de réponses la closent (une, toutes, la

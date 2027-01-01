@@ -1005,6 +1005,13 @@ utilisable entre deux :
   simulation indique le parcours du circuit retenu (`resumeParcours`). Réservé aux circuits de
   réservation : la page et l'action sont refusées pour les autres.
 
+- **Lot 4d, livré le 1er janvier 2027** — Le scénario 14 reçoit une variante « régler le
+  parcours d'un circuit » (lire un parcours réduit, retirer la signature dans un brouillon, lire
+  le bandeau et la simulation, abandonner), dans ses deux versions. Le guide et ses captures
+  ont été traités avec 4b et 4c. **Le lot 4 est clos.** Restent : la fiche d'un dossier, qui
+  propose encore des gestes que le parcours refuse, et le logigramme de la fiche d'un circuit,
+  qui ne montre pas le parcours (lot 5) ; les subventions et les campagnes (lot 6).
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une
