@@ -31,6 +31,8 @@
     /* Pastels des pastilles et des vignettes */
     --rose-dim: #fde4ec;   --rose-text: #be185d;
     --amber-dim: #fef3c7;  --amber-text: #b45309;
+    --orange-dim: #fdc88f; --orange-text: #7c2d12;
+    --azur-dim: #a9cdfd;   --azur-text: #1e3a8a;
     --sky-dim: #dbeafe;    --sky-text: #1d4ed8;
     --emerald-dim: #d1fae5;--emerald-text: #047857;
     --violet-dim: #ede9fe; --violet-text: #6d28d9;
@@ -90,6 +92,8 @@
     --primary-text: #9fd4bf;
     --rose-dim: #4a1d2e;   --rose-text: #f9a8c9;
     --amber-dim: #452a06;  --amber-text: #fcd34d;
+    --orange-dim: #8b3012; --orange-text: #ffedd5;
+    --azur-dim: #1e40af;   --azur-text: #dbeafe;
     --sky-dim: #1e3a5f;    --sky-text: #93c5fd;
     --emerald-dim: #064e3b;--emerald-text: #6ee7b7;
     --violet-dim: #3b2470; --violet-text: #c4b5fd;
@@ -384,9 +388,17 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 /* Cellule qui prend la place restante et coupe son texte plutôt que d'élargir le tableau. */
 .table td.cellule-motif { width: 100%; max-width: 0; padding-right: 6px; }
 .table td.cellule-motif .text-truncate { min-width: 0; }
+.pastilles { display: inline-flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
 .chip-rose { background: var(--rose-dim); color: var(--rose-text); }
 .chip-primary { background: var(--primary-soft); color: var(--primary-text); }
-.chip-amber { background: var(--amber-dim); color: var(--amber-text); }
+/* Texte de la pastille jaune : un jaune foncé plutôt que le brun orangé des autres usages de
+   l'ambre, pour ne pas tirer vers l'orange des attentes (contraste 4,7 sur le fond). */
+.chip-amber { background: var(--amber-dim); color: #946200; }
+[data-theme="dark"] .chip-amber { color: var(--amber-text); }
+/* Le contrôle de circuit attendu, à côté du statut : une teinte qu'aucun statut ne porte. */
+.chip-orange { background: var(--orange-dim); color: var(--orange-text); }
+/* Le complément attendu de l'usager : même force que l'orange, en bleu. */
+.chip-azur { background: var(--azur-dim); color: var(--azur-text); }
 .text-ambre { color: var(--amber-text) !important; }
 /* Message flash replacé sous la ligne concernée (flash-sur-place.js). */
 .flash-ligne > td { padding: 0 10px 4px !important; border-bottom: 0; }

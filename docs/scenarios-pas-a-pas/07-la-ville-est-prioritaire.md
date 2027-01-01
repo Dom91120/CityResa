@@ -91,7 +91,7 @@ courriels et les codes de signature y sont simulés.
 
     ✔ **Résultat attendu** : la réquisition est **retenue**, car le circuit des associations
     demande le visa de l'élu. Un message jaune l'annonce. Sur la fiche du dossier, la carte
-    **Circuit** indique « La réquisition attend : Visa de l'élu sur la réquisition ». Rien n'a
+    **Circuit** indique « La réquisition attend : Visa réquisition ». Rien n'a
     bougé : le créneau de l'association est toujours à sa place.
 
 13. En bas à gauche, cliquez sur le nom **Sophie Martin**, puis sur **Déconnexion**.

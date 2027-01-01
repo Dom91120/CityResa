@@ -330,8 +330,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-41. Sur le circuit **Salles · associations**, cliquez sur l'étape « Visa de l'élu sur la
-    gratuité ». Dans **En copie**, choisissez Communication (groupe « Un service »). Cliquez
+41. Sur le circuit **Salles · associations**, cliquez sur l'étape « Visa gratuité ». Dans **En copie**, choisissez Communication (groupe « Un service »). Cliquez
     sur **Enregistrer**, puis sur **Publier** et validez.
 
     ✔ **Résultat attendu** : la nouvelle version est en service.
@@ -406,8 +405,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-49. Ouvrez le circuit **Salles · particuliers et entreprises** et cliquez sur l'étape « Visa de
-    la régie avant de facturer ». Dans **Consigne envoyée avec la demande**, saisissez
+49. Ouvrez le circuit **Salles · particuliers et entreprises** et cliquez sur l'étape « Visa facturation ». Dans **Consigne envoyée avec la demande**, saisissez
     `Vérifier le RIB et le devis signé` ; activez **Joindre le document du dossier**. Cliquez
     sur **Enregistrer**, puis sur **Publier** et validez.
 
@@ -448,7 +446,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
     ✔ **Résultat attendu** : aucune facture n'est émise ; le message dit « La facture n'est
     pas encore émise : son circuit demande une étape préalable. En attente de réponse :
-    « Visa de la régie avant de facturer » (Rôle Financier). Vous serez prévenu de la
+    « Visa facturation » (Rôle Financier). Vous serez prévenu de la
     réponse ; il restera à émettre la facture. »
 
 ## N. Couper le module
@@ -511,8 +509,7 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
     ✔ **Résultat attendu** : la colonne **Membres** n'affiche plus que Nadia Lefèvre, Sophie
     Martin et Camille Roche.
 
-61. Ouvrez le circuit **Salles · particuliers et entreprises** et cliquez sur l'étape « Visa du
-    responsable sur le refus ». Dans **Qui répond**, choisissez le service Communication
+61. Ouvrez le circuit **Salles · particuliers et entreprises** et cliquez sur l'étape « Visa refus ». Dans **Qui répond**, choisissez le service Communication
     (groupe « Un service ») ; dans **Réponses attendues**, choisissez **Tous doivent
     répondre**. Cliquez sur **Enregistrer**, puis sur **Publier** et validez.
 
@@ -570,7 +567,7 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-69. Rouvrez l'étape « Visa du responsable sur le refus » du circuit **Salles · particuliers et
+69. Rouvrez l'étape « Visa refus » du circuit **Salles · particuliers et
     entreprises**. Dans **Réponses attendues**, choisissez **La majorité**. Cliquez sur
     **Enregistrer**, puis sur **Publier** et validez.
 

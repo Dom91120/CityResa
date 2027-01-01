@@ -61,7 +61,8 @@ export default async function ModifierCreneauPage({
       <EnteteForm
         titre={
           <>
-            Modifier un créneau de N°{r.numero} <StatutResa status={r.status} dossier={r} />
+            Modifier un créneau de N°{r.numero}{" "}
+            <StatutResa status={r.status} dossier={r} dossierId={r.id} />
           </>
         }
         retour={fiche}

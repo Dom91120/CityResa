@@ -128,6 +128,7 @@ const ICONES = [
   "percent",
   "timer",
   "hourglass",
+  "message-circle-question",
   "repeat",
   "rotate-ccw",
   "undo-2",

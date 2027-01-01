@@ -331,7 +331,10 @@ export default async function FacturePage({ params }: { params: Promise<{ id: st
                   />
                   <Lu label="Espace" valeur={espaceEtSite(r.espace)} pleine />
                   <Lu label="Dates" valeur={plage(r.startAt, r.endAt)} pleine />
-                  <Lu label="Statut" valeur={<StatutResa status={r.status} dossier={r} />} />
+                  <Lu
+                    label="Statut"
+                    valeur={<StatutResa status={r.status} dossier={r} dossierId={r.id} />}
+                  />
                   <Lu label="Montant" valeur={montant(r.montantTtc)} />
                   <Lu label="Acompte" valeur={r.acompte ? montant(r.acompte) : null} />
                   <Lu label="Caution" valeur={r.caution ? montant(r.caution) : null} />

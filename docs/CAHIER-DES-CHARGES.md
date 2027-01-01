@@ -828,7 +828,115 @@ ses circuits, et les modifie sans intervention technique.
 ## 9. Module « Processus et circuits »
 
 > **Module à revoir** — Décision du 14 décembre 2026 : **tout le module** Processus et circuits
-> est à revoir. Ce qui suit décrit l'existant (vingt-sept lots livrés), tel qu'il sera réexaminé.
+> est à revoir. La cible de cette revue est arrêtée ci-dessous (1er janvier 2027) ; les sections
+> qui suivent, à partir de « Objet », décrivent l'existant (vingt-sept lots livrés).
+
+### Cible de la revue : le circuit conduit le dossier de statut en statut
+
+> **Validée le 1er janvier 2027**, avec les quatre questions tranchées en fin de section.
+
+**Constat.** Le module livré n'insère que des contrôles (relecture, avis, visa) à quelques
+moments d'un cycle de statuts fixe, le même pour tous les dossiers. L'intention d'origine était
+autre, et la section « Ce que le module change » la portait déjà : *la carte de décision, la
+frise et les boutons viennent du circuit, plus d'une liste fixe*. C'est cette intention que la
+revue réalise.
+
+**Principe.** Un circuit décrit le **parcours** d'un type de dossier : les statuts qu'il
+traverse, dans quel ordre, qui fait passer de l'un à l'autre, et sous quels contrôles. Le
+dossier avance de pastille en pastille selon son circuit ; deux circuits peuvent faire suivre
+deux parcours différents.
+
+**Décisions prises**
+
+| Date | Décision |
+| --- | --- |
+| 1er janvier 2027 | Le cycle des statuts devient paramétrable par circuit (et non : des contrôles de plus sur un cycle fixe). |
+| 1er janvier 2027 | Les statuts viennent d'une **liste commune**, tenue par l'application : un circuit choisit parmi eux, il n'en invente pas. |
+| 1er janvier 2027 | Un contrôle en attente ne devient **pas** un statut : une **seconde pastille** le signale (« Visa », en orange) à côté de celle du statut, qui ne change pas ; le nom du contrôle se lit au survol. Vaut pour tout contrôle, présent ou à venir. |
+
+**Ce qu'un circuit décrit**
+
+| Élément | Contenu |
+| --- | --- |
+| **Statuts traversés** | Ceux de la liste commune que ce parcours emploie. Un circuit peut en omettre (pas de « Signée » pour un service de la Ville, par exemple). |
+| **Passages** | D'un statut vers un autre : lesquels sont permis dans ce parcours. Ils se choisissent parmi ceux que l'application sait exécuter. |
+| **Qui fait passer** | L'intervenant habilité à chaque passage (service du dossier, responsable, élu d'une délégation, régie, usager, ou l'application elle-même pour un passage automatique). |
+| **Contrôles** | Les relectures, avis et visas d'aujourd'hui, attachés à un passage : ils le retiennent tant qu'ils ne sont pas rendus. |
+| **Statut de départ** | Celui où naît le dossier (« À traiter », ou « Confirmée » pour un parcours sans validation). |
+
+**Ce qui reste à l'application** — Chaque statut de la liste commune garde un **sens** que le
+circuit ne change pas, parce que le reste de l'application s'y fie :
+
+- s'il occupe le créneau au planning, s'il est ferme pour l'usager, s'il est clos ;
+- ce qu'il déclenche : convention à signer, émission des factures, confirmation au paiement,
+  libération des créneaux au refus et à l'annulation, archivage ;
+- son libellé, sa couleur, son texte sur le portail et dans les courriels.
+
+Restent aussi hors du circuit : la vérification de la disponibilité et des conflits, le calcul
+des montants, la signature électronique et ses preuves, le paiement en ligne, le journal
+d'audit. Un passage que l'application ne sait pas exécuter ne se propose pas.
+
+**Ce que l'on voit**
+
+- **Écran d'un circuit** : le parcours se dessine comme une suite de pastilles reliées, avec
+  sous chaque liaison qui fait passer et quels contrôles s'y appliquent.
+- **Fiche d'un dossier** : la frise est celle de son circuit ; elle montre le statut en cours et,
+  s'il y a lieu, le contrôle qui retient le passage suivant. Les boutons de décision sont les
+  passages que le circuit ouvre à la personne connectée.
+- **Portail** : l'usager voit le parcours de son dossier, dans les libellés qui lui sont destinés.
+
+**Vocabulaire** — trois mots, un seul sens chacun, à l'écran comme dans la documentation :
+
+| Mot | Sens |
+| --- | --- |
+| **Statut** | L'état du dossier, que porte la pastille. |
+| **Passage** | Le changement d'un statut à un autre. |
+| **Contrôle** | Une relecture, un avis ou un visa qui retient un passage (l'actuelle « étape » d'un circuit). |
+
+« Étape » et « jalon » ne désignent plus qu'une position sur la frise.
+
+**Découpage proposé** — chaque lot livré et vérifié séparément, l'application restant
+utilisable entre deux :
+
+1. Valider cette section.
+2. Décrire le cycle actuel comme un **parcours d'origine**, attaché à tous les circuits : aucun
+   changement de comportement, vérifié par les tests existants.
+3. Faire lire les passages permis dans le parcours du dossier, et non plus dans une table fixe.
+4. Écran d'un circuit : dessiner et modifier le parcours ; rattacher les contrôles aux passages.
+5. Fiche d'un dossier et portail : frise et boutons tirés du circuit.
+6. Subventions, puis campagnes de créneaux, qui ont chacune leur cycle.
+7. Guide, scénarios, vocabulaire.
+
+**Avancement**
+
+- **Lot 2, livré le 1er janvier 2027** — Les règles pures du parcours (`src/lib/parcours-circuit.ts`,
+  testées) : le cycle actuel décrit comme parcours d'origine, la lecture d'un parcours propre à
+  un circuit (statuts connus et passages que l'application exécute, seulement) et le contrôle de
+  sa cohérence (statuts indispensables, aucun statut inatteignable, aucun dossier qui ne
+  pourrait finir archivé). La définition d'un circuit peut porter un parcours ; aucun n'en a et
+  le serveur ne le lit pas encore : le comportement est inchangé.
+
+- **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
+  pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
+  retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une
+  bulle à point d'interrogation qui dit « demandé » ; plusieurs contrôles : la nature du premier ouvert et « +n ». L'infobulle
+  dit pour chacun le contrôle, le jour de la demande et la personne attendue. Le portail
+  n'est pas concerné.
+
+- **« Complément demandé » en seconde pastille, livré le 1er janvier 2027** — Même forme pour
+  l'attente de l'usager : l'agent lit « À traiter » puis, en bleu soutenu, « Complément » (au survol : demandé à
+  l'usager, et quand). Affichage
+  seulement : le statut reste le même en base (passages, portail, historique, statistiques).
+
+**Questions tranchées le 1er janvier 2027**
+
+| Question | Réponse |
+| --- | --- |
+| Quels statuts un circuit peut-il omettre ? | « Complément demandé » et « Signée », et eux seuls. « À traiter », « Acceptée », « Confirmée », « Terminée », « Refusée », « Annulée » et « Archivée » figurent dans tout parcours. Confirmé le 1er janvier 2027. |
+| Les visas (gratuité, refus, retenue de caution, facturation…) deviennent-ils des statuts ? | Non : ils restent des **contrôles**, que chaque circuit ajoute, modifie ou supprime dans son écran, sans toucher à l'application. Confirmé le 1er janvier 2027. |
+| Faut-il ajouter des statuts à la liste commune ? | Non : les neuf statuts actuels. |
+| « Qui fait passer » remplace-t-il les droits par rôle et le périmètre d'espaces ? | Non, il s'y **ajoute** : pour décider, il faut le droit, le périmètre **et** être l'intervenant que le circuit désigne. |
+| Un dossier en cours garde-t-il le parcours de sa version de circuit ? | Oui, jusqu'à sa clôture, comme pour les contrôles. |
 
 ### Objet
 

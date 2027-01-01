@@ -56,7 +56,8 @@ export default async function RequisitionPage({
       <EnteteForm
         titre={
           <>
-            Priorité municipale sur N°{r.numero} <StatutResa status={r.status} dossier={r} />
+            Priorité municipale sur N°{r.numero}{" "}
+            <StatutResa status={r.status} dossier={r} dossierId={r.id} />
           </>
         }
         retour={fiche}

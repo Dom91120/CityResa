@@ -6,10 +6,12 @@ import {
   etapesFrise,
   issueDossier,
   paiementAttendu,
+  pastilleControle,
   RESERVATION_STATUS,
   SANS_SUIVI,
   type Suivi,
   statutAgent,
+  statutEtAttente,
   statutPlanning,
   statutUsager,
 } from "@/lib/constantes";
@@ -186,5 +188,52 @@ describe("suiteUnite", () => {
     const { suiteUnite } = await import("./constantes");
     expect(`80 €${suiteUnite("forfait")}`).toBe("80 € · Forfait");
     expect(suiteUnite("autre")).toBe(" · autre");
+  });
+});
+
+describe("statutEtAttente", () => {
+  it("lit un complément demandé en « À traiter » suivi de l'attente, en bleu", () => {
+    expect(statutEtAttente("en_traitement")).toEqual({
+      affiche: "a_traiter",
+      attente: {
+        label: "Complément",
+        aide: "Complément demandé à l'usager.",
+        teinte: "azur",
+      },
+    });
+  });
+  it("date la demande quand le jour est connu", () => {
+    expect(statutEtAttente("en_traitement", "28/12/2026").attente?.aide).toBe(
+      "Complément demandé à l'usager le 28/12/2026.",
+    );
+  });
+  it("laisse les autres statuts tels quels", () => {
+    for (const s of ["a_traiter", "acceptee", "confirmee", "refusee"] as const)
+      expect(statutEtAttente(s)).toEqual({ affiche: s, attente: null });
+  });
+});
+
+describe("pastilleControle", () => {
+  it("ne pose rien sans contrôle en attente", () => {
+    expect(pastilleControle([])).toBeNull();
+  });
+  it("dit la nature du contrôle, son libellé restant à l'infobulle", () => {
+    expect(pastilleControle([{ libelle: "Visa gratuité", nature: "visa" }])).toEqual({
+      label: "Visa",
+      aide: "Visa gratuité demandé.",
+    });
+    expect(
+      pastilleControle([
+        { libelle: "Visa gratuité", nature: "visa", intervenant: "Élu · Sports", le: "30/12/2026" },
+      ])?.aide,
+    ).toBe("Visa gratuité demandé le 30/12/2026 à : Élu · Sports.");
+  });
+  it("accorde une relecture et compte les autres contrôles", () => {
+    const s = pastilleControle([
+      { libelle: "Relecture de la Communication", nature: "relecture" },
+      { libelle: "Avis du service", nature: "avis" },
+    ]);
+    expect(s?.label).toBe("Relecture (+1)");
+    expect(s?.aide).toBe("Relecture de la Communication demandée. Avis du service demandé.");
   });
 });

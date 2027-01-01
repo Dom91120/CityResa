@@ -133,7 +133,7 @@ export function Evt({
           {deplacable ? " · glisser pour déplacer" : ""}
         </span>
         <span className="evt-bulle-ligne">
-          <StatutResa status={e.status} dossier={e} />
+          <StatutResa status={e.status} dossier={e} dossierId={e.reservationId} />
           {caution ? <span className="chip chip-amber ms-1">Caution à encaisser</span> : null}
         </span>
         {e.continu ? (

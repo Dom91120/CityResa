@@ -30,7 +30,7 @@ const AUTEUR = "Jeu de démonstration";
 /** Le visa de l'élu quand un agent accorde la gratuité hors grille. */
 const visaGratuite = (delegationId: number): Etape => ({
   cle: "visa-gratuite",
-  libelle: "Visa de l'élu sur la gratuité",
+  libelle: "Visa gratuité",
   libelleUsager: "Votre demande est en cours de validation",
   nature: "visa",
   moment: "avant_acceptation",
@@ -258,7 +258,7 @@ async function creerCircuitsSubventionDemo(): Promise<number> {
   // Avant de verser, la régie vise : le rôle Financier (Hélène Petit dans le jeu).
   const visaVersement: Etape = {
     cle: "visa-versement",
-    libelle: "Visa de la régie avant le versement",
+    libelle: "Visa versement",
     libelleUsager: "",
     nature: "visa",
     moment: "avant_versement",
@@ -369,7 +369,7 @@ async function creerCircuitCampagneDemo(): Promise<number> {
     etapes: [
       {
         cle: "visa-attribution",
-        libelle: "Visa de l'élu sur l'attribution",
+        libelle: "Visa attribution",
         libelleUsager: "",
         nature: "visa",
         moment: "avant_notification",
@@ -708,7 +708,7 @@ export async function creerProcessusDemo(motDePasse?: string): Promise<Record<st
   // Réquisitionner le créneau d'une association pour la Ville demande le visa de l'élu.
   const visaRequisition: Etape = {
     cle: "visa-requisition",
-    libelle: "Visa de l'élu sur la réquisition",
+    libelle: "Visa réquisition",
     libelleUsager: "",
     nature: "visa",
     moment: "avant_requisition",
@@ -721,7 +721,7 @@ export async function creerProcessusDemo(motDePasse?: string): Promise<Record<st
   // Refuser une location passe par le responsable du service.
   const visaRefus: Etape = {
     cle: "visa-refus",
-    libelle: "Visa du responsable sur le refus",
+    libelle: "Visa refus",
     libelleUsager: "",
     nature: "visa",
     moment: "avant_refus",
@@ -770,7 +770,7 @@ export async function creerProcessusDemo(motDePasse?: string): Promise<Record<st
         // Retenir la caution d'un particulier ou d'une entreprise demande le visa de l'élu.
         {
           cle: "visa-retenue",
-          libelle: "Visa de l'élu sur la retenue de caution",
+          libelle: "Visa retenue caution",
           libelleUsager: "",
           nature: "visa",
           moment: "avant_retenue",
@@ -783,7 +783,7 @@ export async function creerProcessusDemo(motDePasse?: string): Promise<Record<st
         // Au-delà de 1 000 €, la régie vise avant qu'une facture parte à l'usager.
         {
           cle: "visa-facture",
-          libelle: "Visa de la régie avant de facturer",
+          libelle: "Visa facturation",
           libelleUsager: "",
           nature: "visa",
           moment: "avant_facture",

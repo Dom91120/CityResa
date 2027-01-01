@@ -72,7 +72,7 @@ export function exemplesVariables(baseUrl: string, collectivite: string): Record
     modalites: "Virement ou paiement en régie à l'accueil de la mairie.",
     objet: "Tournoi inter-quartiers",
     nature: "Visa",
-    etape: "Visa de l'élu sur la gratuité",
+    etape: "Visa gratuité",
     detail: "Salle des fêtes · Sam. 14 mars 2026 · 18h00 - 23h00",
     demande_par: "Sophie Martin",
     contexte: "Gratuité demandée : manifestation caritative.",

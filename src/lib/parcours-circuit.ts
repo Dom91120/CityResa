@@ -1,0 +1,144 @@
+/**
+ * Le parcours d'un circuit : les statuts qu'un dossier de réservation traverse et les passages
+ * permis de l'un à l'autre (cahier des charges § 9, « Cible de la revue »). Règles pures.
+ *
+ * Les statuts viennent de la liste commune de l'application (`ReservationStatus`) et un passage
+ * ne se choisit que parmi ceux qu'elle sait exécuter (`TRANSITIONS`) : un parcours restreint le
+ * cycle d'origine, il ne l'étend pas. Chaque statut garde son sens (occupe le créneau, ferme,
+ * clos, ce qu'il déclenche), que le parcours ne change pas.
+ */
+import { RESERVATION_STATUS, type ReservationStatus, TRANSITIONS } from "@/lib/constantes";
+
+export type Parcours = {
+  /** Le statut où naît le dossier. */
+  depart: ReservationStatus;
+  /** Depuis chaque statut traversé, ceux que l'on peut atteindre. */
+  passages: Partial<Record<ReservationStatus, ReservationStatus[]>>;
+};
+
+/** L'ordre d'affichage des statuts : celui de la liste commune. */
+export const STATUTS_COMMUNS = Object.keys(RESERVATION_STATUS) as ReservationStatus[];
+
+/** Les seuls statuts qu'un parcours peut omettre ; les autres figurent dans tout parcours. */
+export const STATUTS_FACULTATIFS: readonly ReservationStatus[] = ["en_traitement", "signee"];
+
+/** Les statuts où un dossier peut naître. */
+export const DEPARTS: readonly ReservationStatus[] = ["a_traiter", "confirmee"];
+
+/** Le cycle d'origine : tous les statuts, tous les passages que l'application sait exécuter. */
+export const PARCOURS_ORIGINE: Parcours = {
+  depart: "a_traiter",
+  passages: Object.fromEntries(
+    STATUTS_COMMUNS.map((s) => [s, [...TRANSITIONS[s]]]),
+  ) as Parcours["passages"],
+};
+
+function estStatut(v: unknown): v is ReservationStatus {
+  return typeof v === "string" && v in RESERVATION_STATUS;
+}
+
+/** Les statuts que le parcours traverse, dans l'ordre de la liste commune. */
+export function statutsDe(p: Parcours): ReservationStatus[] {
+  const vus = new Set<ReservationStatus>([p.depart]);
+  for (const [de, vers] of Object.entries(p.passages) as [
+    ReservationStatus,
+    ReservationStatus[],
+  ][]) {
+    vus.add(de);
+    for (const v of vers) vus.add(v);
+  }
+  return STATUTS_COMMUNS.filter((s) => vus.has(s));
+}
+
+/** Les statuts atteignables depuis `statut` dans ce parcours. */
+export function passagesDe(p: Parcours, statut: string): ReservationStatus[] {
+  return estStatut(statut) ? (p.passages[statut] ?? []) : [];
+}
+
+export function passagePermis(p: Parcours, de: string, vers: string): boolean {
+  return passagesDe(p, de).includes(vers as ReservationStatus);
+}
+
+/** Le parcours est-il le cycle d'origine (mêmes statuts, mêmes passages, même départ) ? */
+export function estParcoursOrigine(p: Parcours): boolean {
+  if (p.depart !== PARCOURS_ORIGINE.depart) return false;
+  return STATUTS_COMMUNS.every((s) => {
+    const a = passagesDe(p, s);
+    const b = TRANSITIONS[s];
+    return a.length === b.length && b.every((v) => a.includes(v));
+  });
+}
+
+/**
+ * Lit un parcours enregistré. Ne garde que les statuts connus et les passages que l'application
+ * sait exécuter, dans leur ordre d'origine ; rend `null` quand rien n'est décrit ou que le
+ * résultat est le cycle d'origine (un circuit sans parcours propre suit ce cycle).
+ */
+export function lireParcours(brut: unknown): Parcours | null {
+  if (!brut || typeof brut !== "object") return null;
+  const b = brut as { depart?: unknown; passages?: unknown };
+  if (!b.passages || typeof b.passages !== "object") return null;
+  const source = b.passages as Record<string, unknown>;
+  const passages: Parcours["passages"] = {};
+  for (const de of STATUTS_COMMUNS) {
+    if (!Array.isArray(source[de])) continue;
+    const voulus = new Set((source[de] as unknown[]).filter(estStatut));
+    passages[de] = TRANSITIONS[de].filter((v) => voulus.has(v));
+  }
+  const depart =
+    estStatut(b.depart) && DEPARTS.includes(b.depart) ? b.depart : PARCOURS_ORIGINE.depart;
+  const p: Parcours = { depart, passages };
+  return estParcoursOrigine(p) ? null : p;
+}
+
+/** Le parcours que suit un circuit : le sien, ou le cycle d'origine. */
+export function parcoursEffectif(p: Parcours | null | undefined): Parcours {
+  return p ?? PARCOURS_ORIGINE;
+}
+
+const nom = (s: ReservationStatus) => `« ${RESERVATION_STATUS[s].label} »`;
+
+/** Les statuts que l'on peut atteindre depuis `depuis`, lui compris. */
+function atteignables(p: Parcours, depuis: ReservationStatus): Set<ReservationStatus> {
+  const vus = new Set<ReservationStatus>([depuis]);
+  const file = [depuis];
+  while (file.length) {
+    for (const v of passagesDe(p, file.pop() as ReservationStatus)) {
+      if (!vus.has(v)) {
+        vus.add(v);
+        file.push(v);
+      }
+    }
+  }
+  return vus;
+}
+
+/**
+ * Ce qui empêche de mettre un parcours en service (liste vide : il est cohérent). Un dossier
+ * doit pouvoir naître, atteindre chaque statut du parcours, et toujours finir archivé.
+ */
+export function controlerParcours(p: Parcours): string[] {
+  const erreurs: string[] = [];
+  if (!DEPARTS.includes(p.depart))
+    erreurs.push(`Un dossier ne peut pas naître au statut ${nom(p.depart)}.`);
+  for (const [de, vers] of Object.entries(p.passages) as [
+    ReservationStatus,
+    ReservationStatus[],
+  ][]) {
+    for (const v of vers)
+      if (!TRANSITIONS[de]?.includes(v))
+        erreurs.push(`Le passage de ${nom(de)} à ${nom(v)} n'existe pas dans l'application.`);
+  }
+  const presents = new Set(statutsDe(p));
+  for (const s of STATUTS_COMMUNS)
+    if (!presents.has(s) && !STATUTS_FACULTATIFS.includes(s))
+      erreurs.push(`Le statut ${nom(s)} doit figurer dans tout parcours.`);
+  const depuisDepart = atteignables(p, p.depart);
+  for (const s of presents) {
+    if (!depuisDepart.has(s))
+      erreurs.push(`Aucun passage ne mène au statut ${nom(s)} depuis ${nom(p.depart)}.`);
+    else if (s !== "archivee" && !atteignables(p, s).has("archivee"))
+      erreurs.push(`Un dossier au statut ${nom(s)} ne pourrait jamais être archivé.`);
+  }
+  return erreurs;
+}

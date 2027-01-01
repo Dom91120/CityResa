@@ -142,8 +142,7 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
 21. Cliquez sur **Prévenir les demandeurs (3)** (le bouton porte le nombre de décisions à
     annoncer), puis sur **Confirmer**.
 
-    ✔ **Résultat attendu** : l'envoi est **retenu**. Un message jaune l'annonce : le « Visa de
-    l'élu sur l'attribution » est demandé d'office, avec le bilan de l'arbitrage. La carte
+    ✔ **Résultat attendu** : l'envoi est **retenu**. Un message jaune l'annonce : le « Visa attribution » est demandé d'office, avec le bilan de l'arbitrage. La carte
     **Circuit**, en haut de la fiche de la campagne, le montre. Aucun courriel aux associations
     n'est encore parti.
 

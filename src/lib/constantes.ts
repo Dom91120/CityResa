@@ -236,6 +236,74 @@ export function statutUsager(
   return RESERVATION_STATUS[status];
 }
 
+/** Un contrôle de circuit (relecture, avis, visa) ouvert sur un dossier, qui attend sa réponse. */
+export type ControleAttendu = {
+  libelle: string;
+  nature: string;
+  /** À qui la réponse est demandée, tel que le circuit le nomme (« Élu · Sports »). */
+  intervenant?: string;
+  /** Le jour de la demande, déjà mis en forme (« 30/12/2026 »). */
+  le?: string;
+};
+
+/**
+ * Un dossier « Complément demandé » reste à traiter : l'agent le lit en DEUX pastilles, « À
+ * traiter » puis « Complément » (l'icône dit « demandé »), comme un dossier qui attend un visa. La première garde
+ * le statut de fond, la seconde dit ce qui est attendu, ici de l'usager. Le statut, lui, ne
+ * change pas (passages, portail, historique). Rend le statut affiché et, s'il y a lieu, l'attente.
+ */
+export function statutEtAttente(
+  status: ReservationStatus,
+  /** Le jour où le complément a été demandé, déjà mis en forme (« 28/12/2026 »). */
+  le?: string,
+): {
+  affiche: ReservationStatus;
+  attente: { label: string; aide: string; teinte: string } | null;
+} {
+  if (status !== "en_traitement") return { affiche: status, attente: null };
+  const s = RESERVATION_STATUS.en_traitement;
+  return {
+    affiche: "a_traiter",
+    attente: {
+      label: "Complément",
+      aide: `${s.label} à l'usager${le ? ` le ${le}` : ""}.`,
+      teinte: "azur",
+    },
+  };
+}
+
+const NATURE_DEMANDEE: Record<string, string> = {
+  visa: "Visa",
+  avis: "Avis",
+  relecture: "Relecture",
+};
+
+/**
+ * La seconde pastille d'un dossier qu'un contrôle retient, posée à côté de celle du statut, qui
+ * ne change pas : la nature du contrôle (« Visa »), l'icône disant qu'il est demandé. Son infobulle
+ * nomme chaque contrôle attendu (« Visa gratuité »). Avec plusieurs contrôles, elle dit la nature
+ * du premier ouvert et compte les autres (« +1 »). Rien sans contrôle en attente.
+ */
+export function pastilleControle(
+  controles: ControleAttendu[],
+): { label: string; aide: string } | null {
+  const [premier, ...autres] = controles;
+  if (!premier) return null;
+  return {
+    label:
+      (NATURE_DEMANDEE[premier.nature] ?? "Contrôle") +
+      (autres.length ? ` (+${autres.length})` : ""),
+    // Au survol, ce que l'icône résume : quoi, quand, à qui. Une phrase par contrôle.
+    aide: controles
+      .map(
+        (x) =>
+          `${x.libelle} ${x.nature === "relecture" ? "demandée" : "demandé"}` +
+          `${x.le ? ` le ${x.le}` : ""}${x.intervenant ? ` à : ${x.intervenant}` : ""}.`,
+      )
+      .join(" "),
+  };
+}
+
 /**
  * Le statut tel que l'AGENT le lit (back-office). « Acceptée » dit la décision prise ; quand la
  * signature de la convention est suivie (`signature`), la pastille dit plutôt ce que le dossier

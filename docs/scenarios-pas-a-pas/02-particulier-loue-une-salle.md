@@ -101,7 +101,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 12. Dans la carte de décision, cliquez sur le lien **J'ai besoin d'informations**. Dans
     **Message à l'usager**, demandez l'attestation d'assurance, puis cliquez sur **Envoyer**.
 
-    ✔ **Résultat attendu** : le statut passe à **Complément demandé** (la pastille l'écrit « Compl. demandé »). Le message figure dans le
+    ✔ **Résultat attendu** : le statut passe à **Complément demandé** (la pastille « À traiter » est alors suivie d'une seconde, bleue : « Complément »). Le message figure dans le
     **Fil de discussion**.
 
 > **Vous êtes** Martine Dupont, usager (particulier de la commune). Fenêtre de navigation
@@ -303,7 +303,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
     **Motif**, puis cliquez sur **Retenir**.
 
     ✔ **Résultat attendu** : la retenue est **suspendue**. Un message jaune l'indique : le
-    « Visa de l'élu sur la retenue de caution » est demandé d'office, avec le montant et le
+    « Visa retenue caution » est demandé d'office, avec le montant et le
     motif. Martine n'est pas encore prévenue.
 
 45. Déconnectez-vous : en bas à gauche, cliquez sur le nom **Sophie Martin**, puis sur

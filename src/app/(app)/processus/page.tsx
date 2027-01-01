@@ -463,9 +463,10 @@ export default async function ProcessusPage({
           <div className="astuce mb-3">
             <Icone nom="info" taille={16} />
             <span>
-              À la création d'une demande, les circuits sont examinés dans l'ordre : le premier dont
-              la règle s'applique la reçoit, le circuit par défaut prend le reste. Un dossier garde
-              la version de son circuit jusqu'à sa clôture.
+              À la création d'un dossier, les circuits de son type (réservations, subventions,
+              campagnes de créneaux) sont examinés dans l'ordre : le premier dont la règle
+              s'applique le reçoit, le circuit par défaut de ce type prend le reste. Un dossier
+              garde la version de son circuit jusqu'à sa clôture.
             </span>
           </div>
           <div className="data-card">

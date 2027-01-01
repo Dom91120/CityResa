@@ -114,7 +114,7 @@ choisissez un jour ouvré, hors jours fériés.
 
     ✔ **Résultat attendu** : le statut passe à **À régler**. L'option tombe : son échéance n'est
     plus affichée. La section **Factures & caution** reste vide : le dossier dépassant 1 000 €,
-    son circuit retient l'émission derrière le « Visa de la régie avant de facturer ».
+    son circuit retient l'émission derrière le « Visa facturation ».
 
 > **Vous êtes** Hélène Petit, agent (rôle Financier). Fenêtre du back-office, compte
 > `helene.petit@exemple.fr`.

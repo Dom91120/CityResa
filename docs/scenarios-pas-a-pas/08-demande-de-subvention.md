@@ -237,7 +237,7 @@ des comptes de démonstration est dans le `README.md`.
     du jour, puis cliquez sur **Marquer versée**.
 
     ✔ **Résultat attendu** : le versement est **retenu**. Un message jaune l'annonce et la carte
-    **Circuit** montre que le « Visa de la régie avant le versement » a été demandé d'office,
+    **Circuit** montre que le « Visa versement » a été demandé d'office,
     avec le montant accordé. Le dossier reste **Votée**.
 
 31. Déconnectez-vous.

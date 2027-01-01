@@ -125,7 +125,7 @@ export default async function MessagesPage({
                             </small>
                           </span>
                           <span className="statut-deux-lignes">
-                            <StatutResa status={r.status} dossier={r} />
+                            <StatutResa status={r.status} dossier={r} dossierId={r.id} />
                           </span>
                         </span>
                       </td>

@@ -91,7 +91,7 @@ export function CarteResa({ r }: { r: ReservationListe }) {
         <a href={`/reservations/${r.id}`} className="titre" title={r.title}>
           {r.title}
         </a>
-        <StatutResa status={r.status} dossier={r} />
+        <StatutResa status={r.status} dossier={r} dossierId={r.id} />
         <PastilleCaution r={r} />
         <span className="numero">
           <NumeroEtDate r={r} />
@@ -212,7 +212,7 @@ export function TableResa({
               </td>
               <td>
                 <span className="d-flex flex-column align-items-start gap-1">
-                  <StatutResa status={r.status} dossier={r} />
+                  <StatutResa status={r.status} dossier={r} dossierId={r.id} />
                   <DateEtat r={r} />
                   <PastilleCaution r={r} />
                 </span>

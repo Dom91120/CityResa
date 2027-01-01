@@ -126,8 +126,10 @@ sont données en relatif : choisissez un jour hors jours fériés.
 
     ✔ **Résultat attendu** : le dossier naît au statut **À traiter**, et non « Confirmée » :
     son circuit soumet la gratuité accordée à la main au **visa de l'élu**. La carte
-    **Circuit** indique « L'acceptation attend : Visa de l'élu sur la gratuité », avec l'étape
-    « En attente ». La section **Historique** porte « Dossier retenu par son circuit ».
+    **Circuit** indique « L'acceptation attend : Visa gratuité », avec l'étape
+    « En attente ». La section **Historique** porte « Dossier retenu par son circuit ». En
+    tête de fiche, la pastille « À traiter » est suivie d'une seconde, orange, « Visa » ; au
+    survol, elle précise « Visa gratuité demandé le … à : Élu · Sports, vie associative et fêtes. ».
 
 16. Sans attendre le visa, cliquez sur **Approuver**, laissez la gratuité et son fondement, puis
     cliquez sur **Approuver**.

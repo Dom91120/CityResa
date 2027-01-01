@@ -46,7 +46,8 @@ export default async function ModifierReservationPage({
       <EnteteForm
         titre={
           <>
-            Modifier la réservation N°{r.numero} <StatutResa status={r.status} dossier={r} />
+            Modifier la réservation N°{r.numero}{" "}
+            <StatutResa status={r.status} dossier={r} dossierId={r.id} />
           </>
         }
         retour={fiche}

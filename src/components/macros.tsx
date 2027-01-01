@@ -12,14 +12,17 @@ import {
   issueDossier,
   ORGANISATION_TYPE_TEINTES,
   ORGANISATION_TYPES,
+  pastilleControle,
   RESERVATION_STATUS,
   type ReservationStatus,
   SUBVENTION_STATUS,
   type Suivi,
   statutAgent,
+  statutEtAttente,
   statutUsager,
 } from "@/lib/constantes";
 import { initiales } from "@/lib/libelles";
+import { complementDemandeLe, controlesAttendus } from "@/server/controles";
 import { paiementsSuivis, suiviStatuts } from "@/server/features";
 
 /** Une pastille colorée : `<Chip teinte="rose">À traiter</Chip>`. */
@@ -58,27 +61,41 @@ export function Chip({
 export async function StatutResa({
   status,
   dossier,
+  dossierId,
   lg = false,
   usager,
 }: {
   status: string;
+  /**
+   * L'identifiant de la réservation : une seconde pastille dit alors à l'agent qu'un contrôle de
+   * circuit la retient (« Visa demandé », son libellé à l'infobulle). Sans lui, le statut seul.
+   */
+  dossierId?: number;
   /** Le montant et l'acompte du dossier : un dossier signé attend-il un règlement ? */
   dossier: DossierPaye;
   lg?: boolean;
   usager?: Suivi;
 }) {
-  const s = RESERVATION_STATUS[status as ReservationStatus];
-  if (!s) return <Chip lg={lg}>{status}</Chip>;
-  const st = status as ReservationStatus;
+  if (!RESERVATION_STATUS[status as ReservationStatus]) return <Chip lg={lg}>{status}</Chip>;
   const suivi = usager ?? (await suiviStatuts());
+  // L'agent lit un complément demandé en deux pastilles : « À traiter », puis ce qui est attendu.
+  const { affiche: st, attente } = usager
+    ? { affiche: status as ReservationStatus, attente: null }
+    : statutEtAttente(
+        status as ReservationStatus,
+        status === "en_traitement" && dossierId ? await complementDemandeLe(dossierId) : undefined,
+      );
+  const s = RESERVATION_STATUS[st];
   const mot = usager ? statutUsager(st, suivi, dossier) : statutAgent(st, suivi, dossier);
+  const controle =
+    !usager && dossierId ? pastilleControle(await controlesAttendus(dossierId)) : null;
   const etape = etapeDe(st, acompteAttendu(dossier, suivi.paiements));
-  // Un mot long s'écrit en abrégé sur la pastille (« Compl. demandé ») ; l'infobulle le dit en entier.
+  // Un mot long s'écrit en abrégé sur la pastille (« Compl. à fournir ») ; l'infobulle le dit en entier.
   const titre = [etape ? `Étape ${etape}` : null, mot.court ? mot.label : null]
     .filter(Boolean)
     .map((x) => `${x}. `)
     .join("");
-  return (
+  const statut = (
     <Chip
       teinte={s.teinte}
       lg={lg}
@@ -88,6 +105,24 @@ export async function StatutResa({
     >
       {mot.court ?? mot.label}
     </Chip>
+  );
+  if (!attente && !controle) return statut;
+  return (
+    <span className="pastilles">
+      {statut}
+      {attente && (
+        <Chip teinte={attente.teinte} lg={lg} titre={attente.aide} classes="chip-long">
+          {attente.label}
+          <Icone nom="message-circle-question" taille={12} />
+        </Chip>
+      )}
+      {controle && (
+        <Chip teinte="orange" lg={lg} titre={controle.aide} classes="chip-long">
+          {controle.label}
+          <Icone nom="message-circle-question" taille={12} />
+        </Chip>
+      )}
+    </span>
   );
 }
 

@@ -213,7 +213,11 @@ export default async function MaterielFichePage({ params }: { params: Promise<{ 
                         </td>
                         <td className="text-end tabular">{l.quantite}</td>
                         <td>
-                          <StatutResa status={l.reservation.status} dossier={l.reservation} />
+                          <StatutResa
+                            status={l.reservation.status}
+                            dossier={l.reservation}
+                            dossierId={l.reservation.id}
+                          />
                         </td>
                       </tr>
                     ))}

@@ -92,7 +92,7 @@ Une étape précède l'un de six gestes sur une réservation :
 
 *Figure — un dossier « À traiter » dont l'acceptation attend le visa de l'élu.*
 
-**Ce que l'on voit** — Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand une étape retient l'acceptation, puis chaque étape applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire). La personne attendue y trouve, sous l'étape, les deux boutons de sa réponse, en toutes lettres (**Visa accordé** et **Visa refusé**, par exemple).
+**Ce que l'on voit** — En tête de fiche et dans les listes, une seconde pastille, orange, suit celle du statut tant que le dossier attend un contrôle : « Visa » (« Avis », « Relecture ») suivi d'une bulle à point d'interrogation, dont l'infobulle dit le contrôle, le jour de la demande et la personne attendue (« Visa gratuité demandé le 30/12/2026 à : Élu · Sports, vie associative et fêtes. »). Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand une étape retient l'acceptation, puis chaque étape applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire). La personne attendue y trouve, sous l'étape, les deux boutons de sa réponse, en toutes lettres (**Visa accordé** et **Visa refusé**, par exemple).
 
 **Comment faire**
 
@@ -223,7 +223,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 ![Une étape](captures/processus-etape.webp)
 
-*Figure — l'étape « Visa de l'élu sur la gratuité » : un visa demandé à la délégation, seulement si la gratuité est accordée à la main.*
+*Figure — l'étape « Visa gratuité » : un visa demandé à la délégation, seulement si la gratuité est accordée à la main.*
 
 **Les critères disponibles**
 
@@ -237,7 +237,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 **Règles à connaître**
 
-- À la création d'une demande, les circuits sont examinés dans l'**ordre** : le premier dont la règle est vraie la reçoit ; le **circuit par défaut** prend le reste. Il y en a un par type de dossier (réservations, campagnes de créneaux, subventions), sans règle.
+- À la création d'un dossier, les circuits de son type (réservations, campagnes de créneaux, subventions) sont examinés dans l'**ordre** : le premier dont la règle est vraie le reçoit ; le **circuit par défaut** de ce type prend le reste. Il y en a un par type de dossier, sans règle. Un circuit n'est donc jamais en concurrence avec celui d'un autre type.
 - La publication est refusée tant qu'il reste une incohérence (étape sans libellé, service sans membre, délégation sans élu, circuit sans règle) : la fiche les liste.
 - Les dossiers en cours **gardent la version** de leur circuit ; la nouvelle version s'applique aux demandes créées ensuite.
 - Un dossier en cours peut **rejoindre la version en service** : quand il en suit une autre, sa carte Circuit l'indique et l'agent qui l'instruit dispose du bouton **Passer à la version N** (réservation, subvention ou campagne). Les étapes déjà demandées qui existent encore dans la nouvelle version sont conservées avec leur réponse ; celles en attente qui n'existent plus sont annulées ; le dossier prend le service que désigne la nouvelle version (une campagne garde le sien). Le passage est inscrit à l'historique et ne se défait pas.

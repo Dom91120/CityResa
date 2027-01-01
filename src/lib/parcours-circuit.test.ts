@@ -1,0 +1,157 @@
+import { describe, expect, it } from "vitest";
+import { lireDefinition } from "@/lib/circuits";
+import { TRANSITIONS } from "@/lib/constantes";
+import {
+  controlerParcours,
+  estParcoursOrigine,
+  lireParcours,
+  PARCOURS_ORIGINE,
+  type Parcours,
+  parcoursEffectif,
+  passagePermis,
+  passagesDe,
+  statutsDe,
+} from "@/lib/parcours-circuit";
+
+/** Un parcours sans complément ni signature : la demande s'accepte, se confirme, se clôt. */
+const COURT: Parcours = {
+  depart: "a_traiter",
+  passages: {
+    a_traiter: ["acceptee", "refusee", "annulee"],
+    acceptee: ["confirmee", "annulee"],
+    confirmee: ["terminee", "annulee"],
+    terminee: ["archivee"],
+    refusee: ["archivee", "a_traiter"],
+    annulee: ["archivee"],
+    archivee: [],
+  },
+};
+
+describe("parcours d'origine", () => {
+  it("reprend tous les passages que l'application sait exécuter", () => {
+    for (const [de, vers] of Object.entries(TRANSITIONS))
+      expect(passagesDe(PARCOURS_ORIGINE, de)).toEqual(vers);
+    expect(statutsDe(PARCOURS_ORIGINE)).toHaveLength(9);
+    expect(estParcoursOrigine(PARCOURS_ORIGINE)).toBe(true);
+  });
+  it("est cohérent", () => {
+    expect(controlerParcours(PARCOURS_ORIGINE)).toEqual([]);
+  });
+  it("ne partage pas ses listes avec la table des transitions", () => {
+    expect(PARCOURS_ORIGINE.passages.a_traiter).not.toBe(TRANSITIONS.a_traiter);
+  });
+});
+
+describe("passages d'un parcours", () => {
+  it("ne permet que ceux qu'il décrit", () => {
+    expect(passagePermis(COURT, "a_traiter", "acceptee")).toBe(true);
+    expect(passagePermis(COURT, "a_traiter", "confirmee")).toBe(false);
+    expect(passagePermis(COURT, "a_traiter", "en_traitement")).toBe(false);
+    expect(passagesDe(COURT, "signee")).toEqual([]);
+    expect(passagesDe(COURT, "inconnu")).toEqual([]);
+  });
+  it("liste les statuts traversés dans l'ordre commun", () => {
+    expect(statutsDe(COURT)).toEqual([
+      "a_traiter",
+      "acceptee",
+      "confirmee",
+      "terminee",
+      "refusee",
+      "annulee",
+      "archivee",
+    ]);
+  });
+});
+
+describe("lireParcours", () => {
+  it("rend null sans parcours, ou pour le cycle d'origine", () => {
+    expect(lireParcours(null)).toBeNull();
+    expect(lireParcours({})).toBeNull();
+    expect(lireParcours("x")).toBeNull();
+    expect(lireParcours(JSON.parse(JSON.stringify(PARCOURS_ORIGINE)))).toBeNull();
+  });
+  it("relit un parcours propre à l'identique", () => {
+    expect(lireParcours(JSON.parse(JSON.stringify(COURT)))).toEqual(COURT);
+  });
+  it("écarte les statuts inconnus et les passages que l'application n'exécute pas", () => {
+    const lu = lireParcours({
+      depart: "terminee",
+      passages: {
+        ...COURT.passages,
+        a_traiter: ["acceptee", "terminee", "nimporte"],
+        bidon: ["x"],
+      },
+    });
+    expect(lu?.depart).toBe("a_traiter");
+    expect(lu?.passages.a_traiter).toEqual(["acceptee"]);
+    expect(Object.keys(lu?.passages ?? {})).not.toContain("bidon");
+  });
+  it("garde l'ordre d'origine des passages", () => {
+    const lu = lireParcours({
+      ...COURT,
+      passages: { ...COURT.passages, a_traiter: ["annulee", "acceptee"] },
+    });
+    expect(lu?.passages.a_traiter).toEqual(["acceptee", "annulee"]);
+  });
+});
+
+describe("parcoursEffectif", () => {
+  it("retombe sur le cycle d'origine", () => {
+    expect(parcoursEffectif(null)).toBe(PARCOURS_ORIGINE);
+    expect(parcoursEffectif(undefined)).toBe(PARCOURS_ORIGINE);
+    expect(parcoursEffectif(COURT)).toBe(COURT);
+  });
+});
+
+describe("controlerParcours", () => {
+  it("accepte un parcours sans complément ni signature", () => {
+    expect(controlerParcours(COURT)).toEqual([]);
+  });
+  it("refuse l'omission d'un statut indispensable", () => {
+    const p: Parcours = {
+      depart: "a_traiter",
+      passages: { ...COURT.passages, a_traiter: ["acceptee", "annulee"], refusee: undefined },
+    };
+    delete p.passages.refusee;
+    expect(controlerParcours(p)).toContain(
+      "Le statut « Refusée » doit figurer dans tout parcours.",
+    );
+  });
+  it("refuse un statut que rien n'atteint", () => {
+    const p: Parcours = {
+      depart: "a_traiter",
+      passages: { ...COURT.passages, signee: ["confirmee"] },
+    };
+    expect(controlerParcours(p)).toContain(
+      "Aucun passage ne mène au statut « Signée » depuis « À traiter ».",
+    );
+  });
+  it("refuse une impasse", () => {
+    const p: Parcours = { depart: "a_traiter", passages: { ...COURT.passages, terminee: [] } };
+    const e = controlerParcours(p);
+    expect(e).toContain("Un dossier au statut « Terminée » ne pourrait jamais être archivé.");
+  });
+  it("refuse un passage inconnu de l'application et un départ impossible", () => {
+    const p: Parcours = {
+      depart: "terminee",
+      passages: { ...COURT.passages, a_traiter: ["acceptee", "refusee", "annulee", "terminee"] },
+    };
+    const e = controlerParcours(p);
+    expect(e).toContain("Un dossier ne peut pas naître au statut « Terminée ».");
+    expect(e).toContain(
+      "Le passage de « À traiter » à « Terminée » n'existe pas dans l'application.",
+    );
+  });
+});
+
+describe("définition d'un circuit", () => {
+  it("ne porte pas de parcours quand le circuit suit le cycle d'origine", () => {
+    expect(lireDefinition({ etapes: [] })).not.toHaveProperty("parcours");
+    expect(lireDefinition({ etapes: [], parcours: PARCOURS_ORIGINE })).not.toHaveProperty(
+      "parcours",
+    );
+  });
+  it("garde le parcours propre à un circuit", () => {
+    expect(lireDefinition({ etapes: [], parcours: COURT }).parcours).toEqual(COURT);
+  });
+});

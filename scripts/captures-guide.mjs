@@ -23,6 +23,7 @@
 import { execSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import "dotenv/config";
@@ -789,9 +790,18 @@ try {
           });
           return img;
         })();
-    await sharp(png)
-      .webp({ quality: 82 })
-      .toFile(path.join(SORTIE, `${c.nom}.webp`));
+    // Sous Windows, un fichier qu'un autre programme lit à cet instant (aperçu, antivirus) refuse
+    // l'écriture : on réessaie quelques fois plutôt que d'abandonner toute la série.
+    const webp = await sharp(png).webp({ quality: 82 }).toBuffer();
+    for (let essai = 1; ; essai++) {
+      try {
+        await writeFile(path.join(SORTIE, `${c.nom}.webp`), webp);
+        break;
+      } catch (e) {
+        if (essai === 5) throw e;
+        await new Promise((r) => setTimeout(r, 800));
+      }
+    }
     console.log(
       `capturé : ${c.nom} (${c.compte ?? "visiteur"} ${url}) ${page.url() !== `${BASE}${url}` ? `→ ${page.url()}` : ""}`,
     );

@@ -159,7 +159,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     section **Factures & caution**, cliquez sur **Facturer l'acompte**.
 
     ✔ **Résultat attendu** : l'émission est **retenue**. La carte **Circuit** indique
-    « L'émission de la facture attend : Visa de la régie avant de facturer. » : le visa est
+    « L'émission de la facture attend : Visa facturation. » : le visa est
     demandé d'office (il l'est déjà si vous avez joué le scénario 14) et porte « attendu le … ».
 
 > **Vous êtes** Hélène Petit, agent (rôle Financier, sans service). Fenêtre du back-office,
@@ -319,13 +319,12 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
 36. Cliquez sur la cloche.
 
-    ✔ **Résultat attendu** : une notification « En retard · Visa de l'élu… ».
+    ✔ **Résultat attendu** : une notification « En retard · Visa gratuité ».
 
 37. Dans le menu de gauche, cliquez sur **Mes étapes**.
 
     ✔ **Résultat attendu** : l'échéance de l'étape est en rouge. Dans la console du serveur, à
-    la suite de la commande de l'étape 33, le courriel « En retard : Visa de l'élu sur la
-    gratuité · R260008 » est adressé à Pierre.
+    la suite de la commande de l'étape 33, le courriel « En retard : Visa gratuité · R260008 » est adressé à Pierre.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
@@ -345,8 +344,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
 40. Déconnectez Sophie et connectez-vous avec le compte administrateur. Dans la rubrique
     **ADMINISTRATION**, cliquez sur **Processus et circuits** et ouvrez le circuit **Salles ·
-    associations**. Dans la section **Étapes du circuit**, cliquez sur l'étape « Visa de l'élu
-    sur la gratuité » (son nom, suivi d'un crayon).
+    associations**. Dans la section **Étapes du circuit**, cliquez sur l'étape « Visa gratuité » (son nom, suivi d'un crayon).
 
 41. Dans **À l'échéance, sans réponse**, choisissez **Tenir l'étape pour accordée**, puis
     cliquez sur **Enregistrer**.

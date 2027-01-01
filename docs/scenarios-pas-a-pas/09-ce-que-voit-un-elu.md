@@ -92,8 +92,7 @@ associative) attend déjà le visa de Pierre. Le mot de passe commun des comptes
     **Approuver** au bas du panneau.
 
     ✔ **Résultat attendu** : la carte **Circuit** montre le visa refusé et le motif de Pierre.
-    L'approbation reste retenue : le message « Acceptation impossible : « Visa de l'élu sur la
-    gratuité » a été refusé. » s'affiche et le dossier reste **À traiter**. L'étape se
+    L'approbation reste retenue : le message « Acceptation impossible : « Visa gratuité » a été refusé. » s'affiche et le dossier reste **À traiter**. L'étape se
     redemande avec le bouton **Redemander**, une fois le dossier corrigé.
 
 13. Déconnectez-vous.

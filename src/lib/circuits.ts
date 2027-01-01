@@ -9,6 +9,7 @@
  * Tout est en listes fermées (critères, natures, intervenants) : la Ville compose, elle
  * ne programme pas.
  */
+import { lireParcours, type Parcours } from "@/lib/parcours-circuit";
 
 // ── Critères ──
 
@@ -516,6 +517,11 @@ export type Definition = {
   /** Service auquel le dossier est confié. */
   serviceId: number | null;
   etapes: Etape[];
+  /**
+   * Les statuts et les passages propres à ce circuit de réservation. Absent : le dossier suit
+   * le cycle d'origine (`parcoursEffectif`). Pas encore lu par le serveur (§ 9, lot 3).
+   */
+  parcours?: Parcours;
 };
 
 export const DEFINITION_VIDE: Definition = { condition: null, serviceId: null, etapes: [] };
@@ -589,10 +595,12 @@ export function lireDefinition(brut: unknown): Definition {
     });
   }
   const serviceId = Number(b.serviceId);
+  const parcours = lireParcours((brut as { parcours?: unknown } | null)?.parcours);
   return {
     condition: lireCondition(b.condition),
     serviceId: Number.isInteger(serviceId) && serviceId > 0 ? serviceId : null,
     etapes,
+    ...(parcours ? { parcours } : {}),
   };
 }
 
@@ -1010,5 +1018,13 @@ export function lireImportCircuit(
       `${brutes - lue.etapes.length} étape(s) illisible(s) du fichier ont été écartées.`,
     );
   if (erreurs.length) return { erreurs: [...new Set(erreurs)] };
-  return { definition: { condition: lue.condition, serviceId, etapes }, avertissements };
+  return {
+    definition: {
+      condition: lue.condition,
+      serviceId,
+      etapes,
+      ...(lue.parcours ? { parcours: lue.parcours } : {}),
+    },
+    avertissements,
+  };
 }

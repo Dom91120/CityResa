@@ -124,7 +124,7 @@ function Ligne({
       <td className="small">{l.qui || <span className="text-faint">—</span>}</td>
       <td>
         {l.status ? (
-          <StatutResa status={l.status} dossier={l} />
+          <StatutResa status={l.status} dossier={l} dossierId={l.reservationId ?? undefined} />
         ) : (
           <Chip teinte="slate">Bloqué</Chip>
         )}

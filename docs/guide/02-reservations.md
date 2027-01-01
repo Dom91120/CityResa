@@ -47,7 +47,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 **Ce que l'on voit**
 
-- Les dossiers « À traiter » (demande reçue, aucune décision) et « Complément demandé » (des précisions ont été demandées à l'usager) ; sur la pastille, ce statut s'écrit partout en abrégé, « Compl. demandé », et en entier au survol.
+- Les dossiers « À traiter » (demande reçue, aucune décision) et « Complément demandé » (des précisions ont été demandées à l'usager) ; ce dernier se lit en deux pastilles, « À traiter » puis, en bleu, « Complément » (voir plus bas).
 - Le tri par défaut « Dépôt : le plus ancien d'abord ».
 - Pour chaque demande, l'ancienneté de sa réception (« demande reçue il y a 5 j ») ou du complément demandé (« complément demandé le … »), et le bouton **Répondre**.
 
@@ -111,6 +111,13 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 | Archivée | Dossier clos, non modifiable. Sa frise garde l'issue du dossier : complète après l'événement, « Refusée » ou « Annulée » sinon | — |
 
 « À signer » est le mot affiché pour une demande acceptée, le même que sur le portail : la collectivité s'est engagée en acceptant, il ne manque que la signature de l'usager. La décision, elle, garde son mot : le bouton **Approuver**, le statut initial « Acceptée » d'une saisie directe et la ligne « acceptée » de l'historique.
+
+Un dossier qui attend une réponse porte une seconde pastille à côté de celle du statut. Elle se termine par une bulle à point d'interrogation, qui se lit « demandé », et sa couleur dit de qui la réponse est attendue :
+
+- **En bleu, « Complément »** : des précisions ont été demandées à l'usager. Le dossier est au statut « Complément demandé », que la première pastille écrit « À traiter » : il reste à traiter, et reprend son cours dès que l'usager a répondu. Au survol : « Complément demandé à l'usager le 13/12/2026. »
+- **En orange, « Visa »** (ou « Avis », « Relecture ») : un contrôle de son circuit retient le dossier (chapitre 12). Le statut ne change pas. Passez la souris sur la pastille pour lire de quel contrôle il s'agit, quand il a été demandé et à qui (« Visa gratuité demandé le 30/12/2026 à : Élu · Sports, vie associative et fêtes. »). S'il y en a plusieurs, elle dit la nature du premier demandé et compte les autres (« +1 »), l'infobulle les détaillant tous.
+
+Sur le portail, l'usager ne voit que le statut de sa demande (« Complément à fournir », « À l'étude »).
 
 De même, « Paiement attendu » est le mot d'un dossier signé qui attend son acompte ou la totalité (« À régler » sur le portail) ; « Signée » reste le mot de l'historique et celui du dossier signé dont rien n'est attendu. Chaque pastille dit ainsi ce que le dossier attend, et son infobulle le situe sur la frise : « Étape Demande », « Étape Signature », « Étape Acompte »…
 
