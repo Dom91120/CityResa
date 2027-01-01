@@ -8,11 +8,12 @@ import { Section } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
 import { reglesAuCreneau, verifierRegles } from "@/lib/creneaux";
-import { paieDAvance } from "@/lib/facturation";
+import { momentAcompte, paieDAvance } from "@/lib/facturation";
 import { montant, plage } from "@/lib/libelles";
 import { lienDemande, lireSimulation, type Params, verdict } from "@/lib/simulateur";
 import { ORDRE_PRESTATIONS } from "@/modules/espaces/server";
 import type { EspacePortail } from "@/modules/portail/catalogue";
+import { faitsAvantDepot, signaturePrevuePour } from "@/server/circuits";
 import { prisma } from "@/server/db";
 import { horairesSaisonDe } from "@/server/horaires";
 import { deviser, verifierDisponibilite } from "@/server/reservations";
@@ -21,8 +22,11 @@ export async function Simulateur({
   espace,
   profils,
   profilConnecte,
+  organisation,
   params,
 }: {
+  /** L'organisation de l'usager connecté (null s'il n'en a pas) ; undefined pour un visiteur. */
+  organisation: Parameters<typeof faitsAvantDepot>[1];
   espace: EspacePortail;
   profils: { id: number; label: string }[];
   /** Le profil de l'usager connecté (imposé) ; null pour un visiteur, qui choisit. */
@@ -58,6 +62,9 @@ export async function Simulateur({
     );
     resultat = { devis, verdict: verdict(erreurs, conflits.length) };
   }
+  // Quand l'acompte est dû : on ne l'affirme que si tous les circuits que la demande pourrait
+  // recevoir s'accordent. Ici on ne connaît que l'espace, l'origine et, connecté, l'usager.
+  const moment = momentAcompte(await signaturePrevuePour(faitsAvantDepot(espace, organisation)));
   const pas = (espace.slotStepMin || 30) * 60;
   const lignes = resultat?.devis.lignes.filter((l) => l.type !== "caution") ?? [];
   return (
@@ -197,8 +204,8 @@ export async function Simulateur({
           <p className="small text-muted mb-2">
             {resultat.devis.acompte
               ? paieDAvance({ montantTtc: resultat.devis.ttc, acompte: resultat.devis.acompte })
-                ? "Payable d'avance, à la signature. "
-                : `Acompte à la signature : ${montant(resultat.devis.acompte)}. `
+                ? `Payable d'avance${moment ? `, ${moment}` : ""}. `
+                : `Acompte${moment ? ` ${moment}` : ""} : ${montant(resultat.devis.acompte)}. `
               : ""}
             {resultat.devis.caution
               ? `Caution : ${montant(resultat.devis.caution)}, restituée après l'événement. `

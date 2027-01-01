@@ -55,8 +55,9 @@
                     if (!d.devis.lignes.length) html += '<tr><td class="text-muted">Aucune redevance</td><td></td></tr>';
                     if (d.devis.tva) html += '<tr><td>TVA</td><td class="text-end">' + euros(d.devis.tva) + '</td></tr>';
                     html += '<tr class="total"><td>Total' + (d.devis.tva ? ' TTC' : '') + '</td><td class="text-end">' + (d.devis.gratuit || d.devis.exonere ? 'Gratuit' : euros(d.devis.ttc)) + '</td></tr>';
-                    // Comme sur la fiche du dossier : l'acompte demandé à la signature, sous le total.
-                    if (d.devis.acompte && !d.devis.gratuit) html += '<tr><td class="text-muted">dont acompte à la signature</td><td class="text-end text-muted">' + euros(d.devis.acompte) + '</td></tr>';
+                    // Comme sur la fiche du dossier : l'acompte sous le total. Le serveur dit quand il est dû
+                    // (à la signature, ou à l'acceptation si le circuit de la demande ne fait pas signer).
+                    if (d.devis.acompte && !d.devis.gratuit) html += '<tr><td class="text-muted">' + (d.mentionAcompte || 'dont acompte') + '</td><td class="text-end text-muted">' + euros(d.devis.acompte) + '</td></tr>';
                     if (d.devis.caution) html += '<tr><td class="text-muted">Caution</td><td class="text-end text-muted">' + euros(d.devis.caution) + '</td></tr>';
                     if (d.nbCreneaux > 1) html += '<tr><td class="text-muted" colspan="2">' + d.nbCreneaux + ' créneaux' + (d.recurrence ? ' · ' + d.recurrence : '') + '</td></tr>';
                     html += '</tbody></table>';

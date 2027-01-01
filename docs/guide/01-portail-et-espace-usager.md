@@ -130,6 +130,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 
 **Règles à connaître**
 - Le simulateur applique les mêmes règles que la demande, mais le résultat reste indicatif : le devis définitif est établi avec la demande.
+- Sous le total, le simulateur dit quand l'acompte est dû : « à la signature » de la convention, ou « à l'acceptation » pour un espace dont les demandes n'ont pas de convention à signer. Quand cela dépend de ce que la demande précisera, il indique seulement « Acompte : … ». Le devis du formulaire de demande, qui connaît toute la demande, porte toujours la mention exacte.
 - Connecté, l'usager voit le tarif de son propre profil (« Connectez-vous pour voir le tarif de votre profil »).
 - Selon les espaces, un lien **Ajouter au calendrier** permet d'afficher les occupations de l'espace dans un agenda.
 

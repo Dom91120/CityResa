@@ -637,6 +637,72 @@ export type Aiguillage = {
   examen: { circuit: CircuitPublie; retenu: boolean; raison: string }[];
 };
 
+/** L'ordre d'examen : les circuits à règle par position, le circuit par défaut en dernier. */
+function ordreAiguillage(circuits: readonly CircuitPublie[]): CircuitPublie[] {
+  return [...circuits].sort(
+    (a, b) => Number(a.parDefaut) - Number(b.parDefaut) || a.position - b.position || a.id - b.id,
+  );
+}
+
+// ── Avant que le dossier existe : ce qu'on peut affirmer avec une partie des faits ──
+
+/** Vrai, faux, ou suspendu à un fait qu'on ne connaît pas encore. */
+export type Verdict = "vrai" | "faux" | "incertain";
+
+/**
+ * Évalue une règle avec une partie des faits : un critère absent de `connus` est inconnu (à ne
+ * pas confondre avec un fait connu et vide, `null`, qui rend le test faux).
+ */
+export function conditionPossible(c: Condition | null | undefined, connus: Faits): Verdict {
+  if (!c?.tests.length) return "vrai";
+  const verdicts = c.tests.map(
+    (t): Verdict =>
+      Object.hasOwn(connus, t.champ) ? (testVrai(t, connus) ? "vrai" : "faux") : "incertain",
+  );
+  const decisif: Verdict = c.mode === "un" ? "vrai" : "faux";
+  if (verdicts.includes(decisif)) return decisif;
+  if (verdicts.includes("incertain")) return "incertain";
+  return c.mode === "un" ? "faux" : "vrai";
+}
+
+/**
+ * Les circuits qu'une demande pourrait se voir attribuer quand on n'en connaît qu'une partie :
+ * tous ceux dont la règle n'est pas écartée, jusqu'au premier dont elle est acquise.
+ */
+export function circuitsPossibles(
+  circuits: readonly CircuitPublie[],
+  connus: Faits,
+): CircuitPublie[] {
+  const possibles: CircuitPublie[] = [];
+  for (const c of ordreAiguillage(circuits)) {
+    if (c.parDefaut) {
+      possibles.push(c);
+      break;
+    }
+    if (!c.definition.condition?.tests.length) continue;
+    const v = conditionPossible(c.definition.condition, connus);
+    if (v === "faux") continue;
+    possibles.push(c);
+    if (v === "vrai") break;
+  }
+  return possibles;
+}
+
+/**
+ * La demande fera-t-elle signer une convention ? Oui ou non quand tous les circuits possibles
+ * s'accordent ; `null` quand ils divergent : on ne l'affirme pas. Sans circuit possible, le
+ * dossier suit le cycle d'origine, qui fait signer.
+ */
+export function signaturePrevue(circuits: readonly CircuitPublie[], connus: Faits): boolean | null {
+  const avis = new Set(
+    circuitsPossibles(circuits, connus).map((c) =>
+      faitSigner(parcoursEffectif(c.definition.parcours)),
+    ),
+  );
+  if (!avis.size) return true;
+  return avis.size === 1 ? [...avis][0] : null;
+}
+
 /**
  * Choisit le circuit d'un dossier : les circuits à règle dans l'ordre de leur position, le
  * premier dont la règle est vraie l'emporte ; à défaut, le circuit par défaut.
@@ -646,9 +712,7 @@ export function aiguiller(
   faits: Faits,
   libelles: Libelles = {},
 ): Aiguillage {
-  const ordonnes = [...circuits].sort(
-    (a, b) => Number(a.parDefaut) - Number(b.parDefaut) || a.position - b.position || a.id - b.id,
-  );
+  const ordonnes = ordreAiguillage(circuits);
   const examen: Aiguillage["examen"] = [];
   let retenu: CircuitPublie | null = null;
   for (const c of ordonnes) {

@@ -251,6 +251,7 @@ export default async function FicheEspacePage({
                 espace={espace}
                 profils={profils.map((p) => ({ id: p.id, label: p.label }))}
                 profilConnecte={profil ? { id: profil.id, label: profil.label } : null}
+                organisation={user ? organisation : undefined}
                 params={sp}
               />
             ) : null}

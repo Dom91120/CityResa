@@ -1030,8 +1030,7 @@ utilisable entre deux :
   l'acceptation ») : fiche, portail, convention éditée (`mentionAcompte`). La section
   « Convention & signature » de la fiche s'intitule « Convention » et sa ligne Signature dit
   « Non prévue ». Le message d'accord dit « Paiement attendu » que l'agent ait approuvé ou
-  demandé la confirmation. Non traité : le simulateur de tarif du portail, où le circuit n'est
-  pas connu avant la demande, garde « à la signature » ; les avenants d'un tel dossier restent
+  demandé la confirmation. Le simulateur de tarif est traité en 5d. Non traité : les avenants d'un tel dossier restent
   « à signer ».
 
 - **Lot 5c, livré le 1er janvier 2027** — Le logigramme d'un circuit de réservation suit son
@@ -1040,6 +1039,16 @@ utilisable entre deux :
   Sur la fiche du circuit (brouillon compris) et dans « Circuits en service » de Mes étapes.
   La mention « cycle de fond, non paramétrable » quitte le cycle des réservations ; elle reste
   sur les subventions et les campagnes jusqu'au lot 6.
+
+- **Lot 5d, livré le 1er janvier 2027 (décision du même jour : « précise si certaine »)** — La
+  mention d'acompte avant le dépôt. Le devis en direct du formulaire de demande (`/api/devis`)
+  passe par le même aiguillage que la création et porte toujours la mention exacte. Le
+  simulateur de tarif ne connaît que l'espace, l'origine et, connecté, l'organisation : une
+  évaluation à trois réponses (`conditionPossible`, `circuitsPossibles`, `signaturePrevue`)
+  réunit les circuits que la demande pourrait recevoir ; la mention dit « à la signature » ou
+  « à l'acceptation » s'ils s'accordent, « Acompte : … » sans moment s'ils divergent. Montant,
+  matériel, date, public et participants y sont tenus pour inconnus. La relecture de clôture du
+  lot devient 5e.
 
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la

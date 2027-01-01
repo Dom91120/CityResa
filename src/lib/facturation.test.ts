@@ -41,6 +41,10 @@ describe("paiement d'avance", () => {
     expect(mentionAcompte(400, 120, false)).toBe("dont acompte à l'acceptation");
     expect(mentionAcompte(400, 400, false)).toBe("payable d'avance, à l'acceptation");
   });
+  it("ne dit pas le moment quand on ne peut pas l'affirmer", () => {
+    expect(mentionAcompte(400, 120, null)).toBe("dont acompte");
+    expect(mentionAcompte(400, 400, null)).toBe("payable d'avance");
+  });
 });
 
 describe("piecesDeDepart", () => {

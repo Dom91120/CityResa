@@ -43,11 +43,19 @@ fenêtre de navigation privée pour le portail. Le jeu de démonstration doit co
 > **Vous êtes** Hervé Morat, usager (Association de Badminton Châtillonnais, ABAC). Fenêtre de
 > navigation privée, compte `herve.morat@exemple.fr`.
 
-4. Déconnectez Martine et connectez-vous avec le compte d'Hervé. Refaites les étapes 1 à 3 avec
-   le samedi **suivant**, de `14:00` à `16:00`, et l'objet `Initiation au badminton en plein
-   air`.
+4. Déconnectez Martine et connectez-vous avec le compte d'Hervé. Sur la fiche du **Terrain
+   multisport**, dans **Simulateur de tarif**, saisissez la **Date** du samedi **suivant**, le
+   **Début** `14:00` et la **Fin** `16:00`, puis cliquez sur **Calculer**.
 
-   ✔ **Résultat attendu** : le devis annonce 30 € (deux heures à 15 €), dont 9 € d'acompte.
+   ✔ **Résultat attendu** : 30 €, et sous le total « Acompte à l'acceptation : 9 €. » Le
+   simulateur sait déjà que les demandes de cet espace n'ont pas de convention à signer. Sur la
+   fiche d'un gymnase, la même estimation dirait « Acompte à la signature ».
+
+   Refaites ensuite les étapes 1 à 3 avec ce même samedi, de `14:00` à `16:00`, et l'objet
+   `Initiation au badminton en plein air`.
+
+   ✔ **Résultat attendu** : le devis annonce 30 € (deux heures à 15 €), « dont acompte à
+   l'acceptation » 9 €.
    Une fois la demande envoyée, la frise compte quatre étapes : **Demande**, **Acompte**,
    **Confirmée**, **Terminée**. Toujours pas de « Signature ». Dans **Montants**, sous le
    total, la mention est « dont acompte à l'acceptation ».

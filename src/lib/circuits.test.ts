@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   aiguiller,
   type CircuitPublie,
+  type Condition,
   CYCLES,
+  circuitsPossibles,
   cleEtape,
   comparer,
+  conditionPossible,
   conditionVraie,
   controler,
   criteresDe,
@@ -32,6 +35,7 @@ import {
   repartirEtapes,
   restantARepondre,
   STATUTS_DU_MOMENT,
+  signaturePrevue,
   type Test,
 } from "@/lib/circuits";
 import { PARCOURS_ORIGINE, parcoursDeReglages } from "@/lib/parcours-circuit";
@@ -751,5 +755,79 @@ describe("cycleDe (lot 5c)", () => {
         .depart.titre;
     expect(de("a_traiter")).toBe("Demande reçue · toujours À traiter");
     expect(de("confirmee")).toBe("Demande reçue · Confirmée d'emblée");
+  });
+});
+
+describe("avant que le dossier existe (lot 5d)", () => {
+  const regle = (mode: "tous" | "un", ...tests: Condition["tests"]): Condition => ({ mode, tests });
+  const espace = (v: string): Condition["tests"][number] => ({
+    champ: "espace",
+    op: "parmi",
+    valeur: [v],
+  });
+  const publicOui: Condition["tests"][number] = { champ: "public", op: "est", valeur: true };
+  const sans = parcoursDeReglages({ signature: false, complement: true, depart: "espace" });
+  const circuit = (
+    id: number,
+    condition: Condition | null,
+    parcours?: typeof sans,
+    parDefaut = false,
+  ): CircuitPublie => ({
+    id,
+    versionId: id,
+    name: `C${id}`,
+    position: id,
+    parDefaut,
+    definition: def({ condition, parcours }),
+  });
+
+  it("un critère absent est inconnu ; un fait connu et vide rend le test faux", () => {
+    expect(conditionPossible(regle("tous", espace("9")), {})).toBe("incertain");
+    expect(conditionPossible(regle("tous", espace("9")), { espace: null })).toBe("faux");
+    expect(conditionPossible(regle("tous", espace("9")), { espace: "9" })).toBe("vrai");
+    expect(conditionPossible(null, {})).toBe("vrai");
+  });
+  it("« tous » : un test faux suffit à écarter, même avec un inconnu", () => {
+    expect(conditionPossible(regle("tous", espace("9"), publicOui), { espace: "3" })).toBe("faux");
+    expect(conditionPossible(regle("tous", espace("9"), publicOui), { espace: "9" })).toBe(
+      "incertain",
+    );
+  });
+  it("« un » : un test vrai suffit à retenir, même avec un inconnu", () => {
+    expect(conditionPossible(regle("un", espace("9"), publicOui), { espace: "9" })).toBe("vrai");
+    expect(conditionPossible(regle("un", espace("9"), publicOui), { espace: "3" })).toBe(
+      "incertain",
+    );
+    expect(
+      conditionPossible(regle("un", espace("9"), publicOui), { espace: "3", public: false }),
+    ).toBe("faux");
+  });
+
+  const circuits = [
+    circuit(1, null, undefined, true),
+    circuit(2, regle("tous", espace("9")), sans),
+    circuit(3, regle("tous", publicOui)),
+  ];
+  it("s'arrête au premier circuit acquis", () => {
+    expect(circuitsPossibles(circuits, { espace: "9" }).map((c) => c.id)).toEqual([2]);
+    expect(signaturePrevue(circuits, { espace: "9" })).toBe(false);
+  });
+  it("garde les circuits suspendus à un inconnu, et le circuit par défaut", () => {
+    expect(circuitsPossibles(circuits, { espace: "3" }).map((c) => c.id)).toEqual([3, 1]);
+    expect(signaturePrevue(circuits, { espace: "3" })).toBe(true);
+  });
+  it("ne tranche pas quand les circuits possibles divergent", () => {
+    expect(circuitsPossibles(circuits, {}).map((c) => c.id)).toEqual([2, 3, 1]);
+    expect(signaturePrevue(circuits, {})).toBeNull();
+  });
+  it("donne la même réponse que l'aiguillage quand tous les faits sont connus", () => {
+    const faits = { espace: "9", public: true };
+    expect(circuitsPossibles(circuits, faits)).toEqual([aiguiller(circuits, faits).retenu]);
+  });
+  it("sans circuit possible, le cycle d'origine fait signer", () => {
+    expect(signaturePrevue([], {})).toBe(true);
+    expect(signaturePrevue([circuit(2, regle("tous", espace("9")), sans)], { espace: "3" })).toBe(
+      true,
+    );
   });
 });

@@ -33,6 +33,7 @@ import {
   repartirEtapes,
   restantARepondre,
   STATUTS_DU_MOMENT,
+  signaturePrevue,
 } from "@/lib/circuits";
 import { dateCourte, plage, pluriel } from "@/lib/libelles";
 import { type Parcours, parcoursEffectif, refusDeBascule } from "@/lib/parcours-circuit";
@@ -305,6 +306,42 @@ export async function circuitPour(d: DossierFaits): Promise<{
       (e) => NATURES[e.nature].bloquante,
     ),
   };
+}
+
+/**
+ * Ce qu'on sait d'une demande avant sa saisie (simulateur de tarif) : l'espace, l'origine et,
+ * pour un usager connecté, son organisation (`undefined` : visiteur, rien n'en est connu). Le
+ * reste (montant, matériel, public, participants, date…) peut encore changer : inconnu.
+ */
+export function faitsAvantDepot(
+  espace: { id: number; secteur: string; siteId: number },
+  organisation: DossierFaits["organisation"] | undefined,
+): Faits {
+  const o = organisation;
+  return {
+    secteur: espace.secteur,
+    site: String(espace.siteId),
+    espace: String(espace.id),
+    origine: "portail",
+    ...(o === undefined
+      ? {}
+      : {
+          type_demandeur: o?.type ?? null,
+          profil: o?.profilId ? String(o.profilId) : null,
+          sportive: o ? o.sportive : null,
+          conventionnee: o ? o.conventionnee : null,
+          fiche_validee: o ? Boolean(o.validatedAt) : null,
+        }),
+  };
+}
+
+/**
+ * Avant le dépôt : la demande fera-t-elle signer une convention ? `connus` porte les seuls faits
+ * dont on dispose (un critère absent est inconnu). `null` : les circuits possibles divergent.
+ */
+export async function signaturePrevuePour(connus: Faits): Promise<boolean | null> {
+  if (!(await processusActif())) return true;
+  return signaturePrevue(await circuitsEnService("reservation"), connus);
 }
 
 /** Ce que les règles peuvent lire d'un dossier de réservation. */

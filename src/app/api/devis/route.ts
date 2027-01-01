@@ -6,9 +6,12 @@ import {
   reglesAuCreneau,
   verifierRegles,
 } from "@/lib/creneaux";
+import { mentionAcompte } from "@/lib/facturation";
 import { plage } from "@/lib/libelles";
+import { faitSigner, PARCOURS_ORIGINE } from "@/lib/parcours-circuit";
 import { lireDemande } from "@/modules/reservations/formulaire";
 import { joursExclus } from "@/server/calendrier";
+import { circuitPour } from "@/server/circuits";
 import { prisma } from "@/server/db";
 import { UserFacingError } from "@/server/errors";
 import { getCurrentUser } from "@/server/guards";
@@ -56,7 +59,14 @@ export async function POST(req: Request) {
     const org = d.organisationId
       ? await prisma.organisation.findUnique({
           where: { id: d.organisationId },
-          select: { profilId: true, type: true, paiementHorsAppli: true },
+          select: {
+            profilId: true,
+            type: true,
+            paiementHorsAppli: true,
+            sportive: true,
+            conventionnee: true,
+            validatedAt: true,
+          },
         })
       : null;
     const devis = await deviser(
@@ -67,8 +77,33 @@ export async function POST(req: Request) {
       d.materiels,
       d.gratuit ?? false,
     );
+    // La mention sous le total suit le circuit que la demande recevra : même aiguillage qu'à la
+    // création, avec les mêmes faits.
+    const circuit = creneaux.length
+      ? await circuitPour({
+          espaceId: espace.id,
+          espace,
+          organisation: org,
+          gratuit: devis.gratuit,
+          isPublicEvent: d.isPublicEvent,
+          recurrence: d.recurrence,
+          materiels: d.materiels,
+          source: d.source,
+          montantTtc: devis.ttc,
+          participants: d.participants,
+          startAt: creneaux[0].startAt,
+          createdAt: new Date(),
+        })
+      : null;
     return json({
       devis,
+      mentionAcompte: devis.acompte
+        ? mentionAcompte(
+            devis.ttc,
+            devis.acompte,
+            faitSigner(circuit?.parcours ?? PARCOURS_ORIGINE),
+          )
+        : null,
       erreurs: [...erreurs],
       conflits,
       nbCreneaux: creneaux.length,
