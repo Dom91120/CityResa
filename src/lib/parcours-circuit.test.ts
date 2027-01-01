@@ -3,6 +3,7 @@ import { lireDefinition } from "@/lib/circuits";
 import { TRANSITIONS } from "@/lib/constantes";
 import {
   controlerParcours,
+  decrireReglages,
   estParcoursOrigine,
   faitSigner,
   lireParcours,
@@ -365,5 +366,21 @@ describe("réglages d'un parcours (lot 4a)", () => {
     };
     expect(memeParcours(p, inverse)).toBe(true);
     expect(memeParcours(p, { ...p, depart: "confirmee" })).toBe(false);
+  });
+});
+
+describe("decrireReglages (lot 4b)", () => {
+  it("dit en clair les trois réglages du cycle d'origine", () => {
+    const d = decrireReglages(REGLAGES_ORIGINE);
+    expect(d.map((x) => x.label)).toEqual(["Convention", "Complément", "Naissance"]);
+    expect(d[0].valeur).toMatch(/^À signer/);
+    expect(d[1].valeur).toMatch(/^Peut être demandé/);
+    expect(d[2].valeur).toMatch(/^Selon l'espace/);
+  });
+  it("dit ce que retire un parcours réduit", () => {
+    const d = decrireReglages({ signature: false, complement: false, depart: "confirmee" });
+    expect(d[0].valeur).toMatch(/^Aucune à signer/);
+    expect(d[1].valeur).toMatch(/^Non prévu/);
+    expect(d[2].valeur).toContain("ne sont pas instruites");
   });
 });

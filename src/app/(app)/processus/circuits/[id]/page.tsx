@@ -22,7 +22,15 @@ import {
   MOMENTS,
   OBJETS,
 } from "@/lib/circuits";
+import { RESERVATION_STATUS } from "@/lib/constantes";
 import { dateHeure } from "@/lib/libelles";
+import {
+  decrireReglages,
+  estParcoursOrigine,
+  parcoursEffectif,
+  reglagesDeParcours,
+  statutsDe,
+} from "@/lib/parcours-circuit";
 import { chargerCircuit } from "@/modules/processus/server";
 import { Logigramme, PastilleNature } from "@/modules/processus/vues";
 import { libellesDe, optionsCriteres, referentiel } from "@/server/circuits";
@@ -60,6 +68,8 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
   ]);
   const libelles = libellesDe(options);
   const def = c.definition;
+  const parcours = parcoursEffectif(def.parcours);
+  const reglages = reglagesDeParcours(parcours);
   const ici = `/processus/circuits/${c.id}`;
   const erreurs = controler(c, def, ref, autres);
   const changements =
@@ -233,6 +243,35 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
               <Lu label="Dossiers" valeur={`${nbDossiers} dossier(s) ont suivi ce circuit`} />
             </Lus>
           </Section>
+
+          {c.objet === "reservation" ? (
+            <Section titre="Parcours" icone="route">
+              {reglages ? (
+                <Lus colonnes={1} intitule="110px">
+                  {decrireReglages(reglages).map((l) => (
+                    <Lu key={l.label} label={l.label} valeur={l.valeur} />
+                  ))}
+                </Lus>
+              ) : (
+                <p className="small mb-2">
+                  Parcours <strong>personnalisé</strong>, venu d'un import : il ne correspond à
+                  aucun réglage de cet écran.
+                </p>
+              )}
+              <div className="pastilles mt-2">
+                {statutsDe(parcours).map((s) => (
+                  <Chip key={s} teinte={RESERVATION_STATUS[s].teinte}>
+                    {RESERVATION_STATUS[s].label}
+                  </Chip>
+                ))}
+              </div>
+              <p className="text-muted small mb-0 mt-2">
+                {estParcoursOrigine(parcours)
+                  ? "Cycle complet : les statuts qu'un dossier de ce circuit peut prendre."
+                  : "Parcours réduit : les statuts qu'un dossier de ce circuit peut prendre."}
+              </p>
+            </Section>
+          ) : null}
 
           <Section
             titre={INSERTION[c.objet].titre}

@@ -202,6 +202,33 @@ export function reglagesDeParcours(p: Parcours): ReglagesParcours | null {
   return memeParcours(p, parcoursDeReglages(r)) ? r : null;
 }
 
+/** Ce que chaque réglage veut dire, en clair, pour la fiche d'un circuit. */
+export function decrireReglages(r: ReglagesParcours): { label: string; valeur: string }[] {
+  return [
+    {
+      label: "Convention",
+      valeur: r.signature
+        ? "À signer : le dossier accepté est signé avant d'être confirmé."
+        : "Aucune à signer : l'accord confirme le dossier, ou lui fait attendre son acompte.",
+    },
+    {
+      label: "Complément",
+      valeur: r.complement
+        ? "Peut être demandé à l'usager avant de décider."
+        : "Non prévu : l'agent écrit à l'usager par la messagerie.",
+    },
+    {
+      label: "Naissance",
+      valeur:
+        r.depart === "a_traiter"
+          ? "Toujours « À traiter » : chaque demande est instruite."
+          : r.depart === "confirmee"
+            ? "Toujours « Confirmée » : les demandes ne sont pas instruites."
+            : "Selon l'espace : « À traiter » s'il demande une validation, « Confirmée » sinon.",
+    },
+  ];
+}
+
 /**
  * Lit un parcours enregistré. Ne garde que les statuts connus et les passages que l'application
  * sait exécuter, dans leur ordre d'origine ; rend `null` quand rien n'est décrit ou que le

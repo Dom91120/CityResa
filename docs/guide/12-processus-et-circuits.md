@@ -207,7 +207,9 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 ![Fiche d'un circuit](captures/processus-circuit.webp)
 
-*Figure — la fiche d'un circuit : aiguillage, étapes, versions, et le logigramme à droite.*
+*Figure — la fiche d'un circuit : aiguillage, parcours, étapes, versions, et le logigramme à droite.*
+
+**Ce que l'on voit — la section Parcours** (circuits de réservation) — Trois lignes disent le parcours des dossiers du circuit : **Convention** (à signer, ou aucune), **Complément** (peut être demandé à l'usager, ou non prévu) et **Naissance** (le statut où naît une demande). Dessous, les pastilles des statuts qu'un dossier de ce circuit peut prendre, et la mention « Cycle complet » ou « Parcours réduit ». Un parcours venu d'un import et qui ne correspond à aucun de ces réglages est dit « personnalisé ».
 
 **Comment faire — créer ou modifier un circuit**
 

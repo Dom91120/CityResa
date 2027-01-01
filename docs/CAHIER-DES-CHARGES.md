@@ -990,6 +990,13 @@ utilisable entre deux :
   deux parcours. Le circuit de démonstration du terrain multisport est désormais écrit par ces
   réglages, sans changement de son contenu. Rien de visible.
 
+- **Lot 4b, livré le 1er janvier 2027** — La fiche d'un circuit de réservation porte une
+  section **Parcours**, en lecture : les trois réglages dits en clair (`decrireReglages` :
+  Convention, Complément, Naissance), les pastilles des statuts traversés, et « Cycle complet »
+  ou « Parcours réduit » ; un parcours importé hors combinaison y est dit « personnalisé ».
+  Rien sur les circuits de subvention et de campagne (lot 6). Le logigramme de la fiche ne suit
+  pas encore le parcours.
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une

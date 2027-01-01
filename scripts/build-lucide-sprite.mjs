@@ -131,6 +131,7 @@ const ICONES = [
   "message-circle-question",
   "repeat",
   "rotate-ccw",
+  "route",
   "undo-2",
   "qr-code",
   "smartphone",
