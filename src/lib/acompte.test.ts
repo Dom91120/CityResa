@@ -7,6 +7,7 @@ import {
   ecrireAcomptes,
   exonerationDe,
   lireAcomptes,
+  reglageDesAssociations,
   tauxAcompte,
   tauxAcompteDe,
   typesAvecAcompte,
@@ -121,6 +122,27 @@ describe("exonerationDe", () => {
   });
 });
 
+describe("reglageDesAssociations", () => {
+  const reglages = {
+    commune: { salle: false, sport: true },
+    exterieure: { salle: true, sport: true },
+  };
+
+  it("prend le réglage des associations extérieures pour leur profil, celui de la commune sinon", () => {
+    expect(reglageDesAssociations(reglages, "association_exterieure")).toBe(reglages.exterieure);
+    expect(reglageDesAssociations(reglages, "association_commune")).toBe(reglages.commune);
+    expect(reglageDesAssociations(reglages, "autre_profil")).toBe(reglages.commune);
+    expect(reglageDesAssociations(reglages, null)).toBe(reglages.commune);
+  });
+
+  it("fait payer l'association extérieure là où celle de la commune ne paie pas", () => {
+    const de = (code: string) =>
+      exonerationDe(reglageDesAssociations(reglages, code), "salle", "association");
+    expect(de("association_commune")).toBe("association");
+    expect(de("association_exterieure")).toBeNull();
+  });
+});
+
 describe("associationExoneree", () => {
   const paient = { salle: false, sport: true };
 
@@ -134,6 +156,19 @@ describe("associationExoneree", () => {
     expect(associationExoneree(paient, "salle", "particulier")).toBe(false);
     expect(associationExoneree(paient, "salle", null)).toBe(false);
     expect(associationExoneree({}, "salle", "association")).toBe(false);
+  });
+});
+
+describe("caution des associations extérieures", () => {
+  it("se règle à part de celle des associations de la commune", () => {
+    const reglages = {
+      commune: { salle: false, sport: true },
+      exterieure: { salle: true, sport: true },
+    };
+    const dispensee = (code: string) =>
+      dispenseDeCaution(reglageDesAssociations(reglages, code), "salle", "association");
+    expect(dispensee("association_commune")).toBe(true);
+    expect(dispensee("association_exterieure")).toBe(false);
   });
 });
 

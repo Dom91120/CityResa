@@ -435,10 +435,22 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
         />
         <fieldset className="mb-1">
           <legend className="form-label">Associations, par secteur</legend>
-          <table className="table table-sm align-middle mb-1" style={{ maxWidth: 460 }}>
+          <table className="table table-sm align-middle mb-1" style={{ maxWidth: 620 }}>
             <thead>
               <tr>
-                <th scope="col">Secteur</th>
+                <th scope="col" rowSpan={2}>
+                  Secteur
+                </th>
+                <th scope="colgroup" colSpan={2}>
+                  Associations de la commune
+                </th>
+                <th scope="colgroup" colSpan={2}>
+                  Associations extérieures
+                </th>
+              </tr>
+              <tr>
+                <th scope="col">Paient la redevance</th>
+                <th scope="col">Versent la caution</th>
                 <th scope="col">Paient la redevance</th>
                 <th scope="col">Versent la caution</th>
               </tr>
@@ -451,15 +463,19 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
                     "SALLE",
                     cfg.ASSOCIATIONS_PAIENT_SALLE,
                     cfg.ASSOCIATIONS_CAUTION_SALLE,
+                    cfg.ASSOCIATIONS_EXT_PAIENT_SALLE,
+                    cfg.ASSOCIATIONS_EXT_CAUTION_SALLE,
                   ],
                   [
                     "Sports",
                     "SPORT",
                     cfg.ASSOCIATIONS_PAIENT_SPORT,
                     cfg.ASSOCIATIONS_CAUTION_SPORT,
+                    cfg.ASSOCIATIONS_EXT_PAIENT_SPORT,
+                    cfg.ASSOCIATIONS_EXT_CAUTION_SPORT,
                   ],
                 ] as const
-              ).map(([secteur, cle, paient, caution]) => (
+              ).map(([secteur, cle, paient, caution, paientExt, cautionExt]) => (
                 <tr key={cle}>
                   <th scope="row" className="fw-normal">
                     {secteur}
@@ -472,7 +488,7 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
                         role="switch"
                         name={`ASSOCIATIONS_PAIENT_${cle}`}
                         defaultChecked={paient}
-                        aria-label={`Les associations paient la redevance sur le secteur ${secteur}`}
+                        aria-label={`Les associations de la commune paient la redevance sur le secteur ${secteur}`}
                       />
                     </div>
                   </td>
@@ -484,7 +500,31 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
                         role="switch"
                         name={`ASSOCIATIONS_CAUTION_${cle}`}
                         defaultChecked={caution}
-                        aria-label={`Les associations versent la caution sur le secteur ${secteur}`}
+                        aria-label={`Les associations de la commune versent la caution sur le secteur ${secteur}`}
+                      />
+                    </div>
+                  </td>
+                  <td>
+                    <div className="form-check form-switch mb-0">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        name={`ASSOCIATIONS_EXT_PAIENT_${cle}`}
+                        defaultChecked={paientExt}
+                        aria-label={`Les associations extérieures paient la redevance sur le secteur ${secteur}`}
+                      />
+                    </div>
+                  </td>
+                  <td>
+                    <div className="form-check form-switch mb-0">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        name={`ASSOCIATIONS_EXT_CAUTION_${cle}`}
+                        defaultChecked={cautionExt}
+                        aria-label={`Les associations extérieures versent la caution sur le secteur ${secteur}`}
                       />
                     </div>
                   </td>
@@ -495,8 +535,10 @@ export function VoletReservations({ cfg }: { cfg: AppSettings }) {
           <div className="form-text">
             Redevance désactivée : toute réservation d'une association sur le secteur est gratuite
             d'office (ni redevance, ni acompte), quelle que soit la grille tarifaire. Caution
-            désactivée : la caution des espaces du secteur ne lui est pas demandée. Les deux
-            réglages sont indépendants et valent pour les devis à venir.
+            désactivée : la caution des espaces du secteur ne lui est pas demandée. Est dite
+            extérieure l'association dont la fiche porte le profil tarifaire « Association
+            extérieure » ; toute autre suit les réglages de la commune. Ces réglages sont
+            indépendants et valent pour les devis à venir.
           </div>
         </fieldset>
         <Interrupteur

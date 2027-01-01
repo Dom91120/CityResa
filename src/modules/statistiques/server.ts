@@ -33,7 +33,6 @@ import {
 } from "@/server/dashboard";
 import { prisma } from "@/server/db";
 import { type Params, param } from "@/server/paging";
-import { deviser } from "@/server/reservations";
 
 /** Statuts comptés comme « réservation effective » (l'espace a été ou sera occupé). */
 export const STATUTS_EFFECTIFS: string[] = [...STATUTS_FERMES, "terminee"];
@@ -127,59 +126,10 @@ export async function chargerStatistiques(p: Periode, now = new Date()) {
       },
     }),
   ]);
-  const gracieux = await valeurGracieuse(reservations);
-  return { p, prec, kpi, occupation, usagers, mois, reservations, paiements, gracieux };
+  return { p, prec, kpi, occupation, usagers, mois, reservations, paiements };
 }
 
 export type Stats = Awaited<ReturnType<typeof chargerStatistiques>>;
-
-/**
- * La valeur des mises à disposition gracieuses : ce qu'auraient coûté, au tarif de
- * l'usager, les réservations accordées gratuitement (indicateur « aide en nature aux
- * associations » du cahier des charges).
- */
-export async function valeurGracieuse(rows: ResaStat[]): Promise<{
-  total: number;
-  nb: number;
-  parOrganisation: { nom: string; id: number | null; valeur: number }[];
-}> {
-  const gratuites = rows.filter((r) => r.gratuit && STATUTS_EFFECTIFS.includes(r.status));
-  let total = 0;
-  const parOrg = new Map<string, { nom: string; id: number | null; valeur: number }>();
-  for (const r of gratuites) {
-    const creneaux = r.creneaux.filter((c) => c.status === "prevu");
-    if (!creneaux.length) continue;
-    try {
-      const d = await deviser(
-        r.espaceId,
-        // La valeur de référence : au tarif du profil, sans l'exonération du secteur.
-        { profilId: r.organisation?.profilId ?? null, type: null },
-        creneaux,
-        r.options.map((o) => ({ optionId: o.optionId, quantite: o.quantite })),
-        r.materiels.map((m) => ({ materielId: m.materielId, quantite: m.quantite })),
-        false,
-      );
-      total += d.ttc;
-      const cle = r.organisation ? `o${r.organisation.id}` : "particuliers";
-      const e = parOrg.get(cle) ?? {
-        nom: r.organisation?.name ?? "Particuliers",
-        id: r.organisation?.id ?? null,
-        valeur: 0,
-      };
-      e.valeur += d.ttc;
-      parOrg.set(cle, e);
-    } catch (e) {
-      console.error("[statistiques] devis théorique impossible :", r.numero, e);
-    }
-  }
-  return {
-    total: Math.round(total * 100) / 100,
-    nb: gratuites.length,
-    parOrganisation: [...parOrg.values()]
-      .map((x) => ({ ...x, valeur: Math.round(x.valeur * 100) / 100 }))
-      .sort((a, b) => b.valeur - a.valeur),
-  };
-}
 
 // ── Calculs purs ──
 
@@ -300,7 +250,6 @@ export type TopOrganisation = {
   nb: number;
   heures: number;
   montant: number;
-  gratuites: number;
 };
 
 export function topOrganisations(rows: ResaStat[], p: Periode, n = 10): TopOrganisation[] {
@@ -315,12 +264,10 @@ export function topOrganisations(rows: ResaStat[], p: Periode, n = 10): TopOrgan
       nb: 0,
       heures: 0,
       montant: 0,
-      gratuites: 0,
     };
     e.nb += 1;
     e.heures += heuresDossier(r, p);
     e.montant += r.montantTtc;
-    if (r.gratuit) e.gratuites += 1;
     m.set(cle, e);
   }
   return [...m.values()]
@@ -426,7 +373,7 @@ export function ligneExport(
     participants: r.participants ?? "",
     montantHt: r.montantHt,
     montantTtc: r.montantTtc,
-    gratuit: r.gratuit ? "oui" : "non",
+    gratuit: r.gratuit || r.montantTtc <= 0 ? "oui" : "non",
     source: RESERVATION_SOURCES[r.source] ?? r.source,
     creeeLe: dateCourte(r.createdAt),
     decisionLe: r.decisionAt ? dateCourte(r.decisionAt) : "",

@@ -10,6 +10,7 @@ import {
   dispenseDeCaution,
   exonerationDe,
   lireAcomptes,
+  reglageDesAssociations,
   tauxAcompteDe,
   type UsagerDevis,
   usagerDevis,
@@ -274,7 +275,10 @@ export type DemandeEntree = {
   userId: string | null;
   source: "portail" | "backoffice";
   gratuit?: boolean;
-  /** Fondement de la gratuité, obligatoire quand elle est accordée. */
+  /**
+   * Gratuité et fondement d'un dossier repris tel quel (jeu de démonstration, dossiers anciens) :
+   * aucun écran ne les saisit plus, la gratuité ne tient qu'aux règles de la collectivité.
+   */
   gratuitMotif?: string | null;
   /** Un agent peut passer outre délai et horizon. */
   ignorerDelai?: boolean;
@@ -304,7 +308,7 @@ export async function deviser(
   deCampagne = false,
 ): Promise<Devis> {
   const cfg = await getSettings();
-  const [espace, tarifs, opts, mats] = await Promise.all([
+  const [espace, tarifs, opts, mats, profil] = await Promise.all([
     prisma.espace.findUniqueOrThrow({ where: { id: espaceId } }),
     prisma.tarif.findMany({ where: { espaceId } }),
     options.length
@@ -313,12 +317,25 @@ export async function deviser(
     materiels.length
       ? prisma.materiel.findMany({ where: { id: { in: materiels.map((m) => m.materielId) } } })
       : [],
+    usager.profilId
+      ? prisma.referential.findUnique({ where: { id: usager.profilId }, select: { code: true } })
+      : null,
   ]);
   // Un service de la collectivité ne paie jamais, une association ne paie pas sur un secteur qui
-  // ne fait pas payer les associations : tout est à zéro, sans que ce soit une gratuité accordée
+  // ne fait pas payer les siennes (celles de la commune et les extérieures se règlent à part,
+  // d'après le profil tarifaire de l'organisation) : tout est à zéro, sans que ce soit une gratuité accordée
   // par un agent (`gratuit` reste tel que demandé).
   const exonereMotif = exonerationDe(
-    { salle: cfg.ASSOCIATIONS_PAIENT_SALLE, sport: cfg.ASSOCIATIONS_PAIENT_SPORT },
+    reglageDesAssociations(
+      {
+        commune: { salle: cfg.ASSOCIATIONS_PAIENT_SALLE, sport: cfg.ASSOCIATIONS_PAIENT_SPORT },
+        exterieure: {
+          salle: cfg.ASSOCIATIONS_EXT_PAIENT_SALLE,
+          sport: cfg.ASSOCIATIONS_EXT_PAIENT_SPORT,
+        },
+      },
+      profil?.code,
+    ),
     espace.secteur,
     usager.type,
   );
@@ -327,7 +344,16 @@ export async function deviser(
   // Un créneau de saison attribué par une campagne n'en porte une que si la Ville l'a réglé ainsi.
   const cautionEspace = cautionDemandee(
     dispenseDeCaution(
-      { salle: cfg.ASSOCIATIONS_CAUTION_SALLE, sport: cfg.ASSOCIATIONS_CAUTION_SPORT },
+      reglageDesAssociations(
+        {
+          commune: { salle: cfg.ASSOCIATIONS_CAUTION_SALLE, sport: cfg.ASSOCIATIONS_CAUTION_SPORT },
+          exterieure: {
+            salle: cfg.ASSOCIATIONS_EXT_CAUTION_SALLE,
+            sport: cfg.ASSOCIATIONS_EXT_CAUTION_SPORT,
+          },
+        },
+        profil?.code,
+      ),
       espace.secteur,
       usager.type,
     ),
@@ -454,10 +480,6 @@ export async function creerReservation(
   });
   if (!espace?.isActive) throw new UserFacingError("Cet espace n'est pas disponible.");
   if (!e.title.trim()) throw new UserFacingError("Indiquez l'objet de la réservation.");
-  if (e.gratuit && !e.gratuitMotif?.trim())
-    throw new UserFacingError(
-      "Indiquez le fondement de la gratuité (délibération, convention, intérêt général…).",
-    );
   const now = new Date();
   const creneaux = developperRecurrence(
     e.premier,

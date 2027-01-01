@@ -40,9 +40,9 @@ Une étape précède l'un de six gestes sur une réservation :
 
 **Qui** — Tous les agents, élus compris. Répondre à une étape ne demande aucun droit sur les réservations : il suffit d'être la personne attendue (membre du service, élu de la délégation, compte du rôle).
 
-![Mes étapes](captures/etapes-elu.webp)
+![Mes étapes](captures/etapes-attente.webp)
 
-*Figure — « Mes étapes » de l'élu Pierre Durand : la gestionnaire veut accorder la gratuité à une association, le circuit demande son visa.*
+*Figure — « Mes étapes », onglet « Toutes les étapes en attente » : la gestionnaire veut refuser une location, le circuit demande le visa de la responsable du service.*
 
 **Ce que l'on voit**
 
@@ -90,9 +90,9 @@ Une étape précède l'un de six gestes sur une réservation :
 
 ![Carte Circuit d'un dossier](captures/reservation-circuit.webp)
 
-*Figure — un dossier « À traiter » dont l'acceptation attend le visa de l'élu.*
+*Figure — un dossier « À traiter » dont le refus attend le visa de la responsable du service.*
 
-**Ce que l'on voit** — En tête de fiche et dans les listes, une seconde pastille, orange, suit celle du statut tant que le dossier attend un contrôle : « Visa » (« Avis », « Relecture ») suivi d'une bulle à point d'interrogation, dont l'infobulle dit le contrôle, le jour de la demande et la personne attendue (« Visa gratuité demandé le 30/12/2026 à : Élu · Sports, vie associative et fêtes. »). Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand une étape retient l'acceptation, puis chaque étape applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire). La personne attendue y trouve, sous l'étape, les deux boutons de sa réponse, en toutes lettres (**Visa accordé** et **Visa refusé**, par exemple).
+**Ce que l'on voit** — En tête de fiche et dans les listes, une seconde pastille, orange, suit celle du statut tant que le dossier attend un contrôle : « Visa » (« Avis », « Relecture ») suivi d'une bulle à point d'interrogation, dont l'infobulle dit le contrôle, le jour de la demande et la personne attendue (« Visa refus demandé le 31/12/2026 à : Responsable du service du dossier. »). Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand une étape retient une décision (l'acceptation, le refus…), puis chaque étape applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire). La personne attendue y trouve, sous l'étape, les deux boutons de sa réponse, en toutes lettres (**Visa accordé** et **Visa refusé**, par exemple).
 
 **Comment faire**
 
@@ -103,7 +103,7 @@ Une étape précède l'un de six gestes sur une réservation :
 
 **Règles à connaître**
 
-- Une étape ne s'applique que si sa condition est vraie. Exemple du jeu de démonstration : le visa de l'élu n'est demandé que si l'agent accorde la gratuité ; approuver sans gratuité ne déclenche rien.
+- Une étape ne s'applique que si sa condition est vraie. Exemple du jeu de démonstration : le visa de la régie n'est demandé que pour une facture d'au moins 1 000 € ; facturer un dossier plus modeste ne déclenche rien.
 - Un avis part avec la première approbation mais ne la retient pas.
 - Il en va de même des autres gestes : **Décliner**, **Annuler** ou **Réquisitionner** est retenu si le circuit prévoit une relecture ou un visa à ce moment-là. L'étape est demandée d'office, avec le motif que vous avez saisi, et le geste se refait une fois l'accord donné. Le jeu de démonstration en a deux exemples : le visa du responsable avant le refus d'une location, et le visa de l'élu avant la réquisition du créneau d'une association.
 - La carte n'affiche que les étapes du moment présent : un visa de refus ne s'attend plus sur un dossier accepté, un visa de réquisition n'apparaît que sur un dossier acquis.
@@ -230,7 +230,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 ![Une étape](captures/processus-etape.webp)
 
-*Figure — l'étape « Visa gratuité » : un visa demandé à la délégation, seulement si la gratuité est accordée à la main.*
+*Figure — l'étape « Visa facturation » : un visa demandé à la régie avant l'émission d'une facture, seulement si le montant atteint 1 000 €.*
 
 **Les critères disponibles**
 
@@ -238,7 +238,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 | --- | --- |
 | Espace | Secteur, site, espace |
 | Demandeur | Type de demandeur, profil tarifaire, association sportive, association conventionnée, fiche validée |
-| Dossier | Gratuité accordée à la main, demande hors du délai de l'espace, événement ouvert au public, réservation récurrente, matériel demandé, origine (portail ou back-office), montant, participants, jours avant l'événement |
+| Dossier | Demande hors du délai de l'espace, événement ouvert au public, réservation récurrente, matériel demandé, origine (portail ou back-office), montant, participants, jours avant l'événement |
 
 **Qui peut répondre à une étape** — un service ; le service du dossier ; le responsable du service du dossier ; l'élu d'une délégation ; les comptes d'un rôle.
 
@@ -339,12 +339,12 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 ![Simulation](captures/processus-simulation.webp)
 
-*Figure — la simulation sur un dossier, comme si la gratuité était accordée : le circuit retenu, les circuits écartés et pourquoi, l'étape qui s'ouvrirait et la personne sollicitée.*
+*Figure — la simulation sur un dossier de location : le circuit retenu, les circuits écartés et pourquoi, l'étape qui s'ouvrirait et la personne sollicitée.*
 
 **Comment faire**
 
 1. Cliquez sur **Simuler** et saisissez le numéro d'un dossier existant : une réservation (R…) ou une demande de subvention (S…). Pour une campagne de créneaux, laissez le numéro vide et choisissez-la dans la liste **ou une campagne de créneaux**.
-2. Cochez **Avec les brouillons** pour tester ce que vous n'avez pas encore publié, et **Comme si la gratuité était accordée** pour éprouver une étape qui en dépend.
+2. Cochez **Avec les brouillons** pour tester ce que vous n'avez pas encore publié.
 3. Lisez le résultat : le circuit retenu, son parcours pour une réservation (« Cycle complet », ou ce qu'il retire) et le service, chaque circuit examiné avec la raison de son sort, les étapes qui s'ouvriraient et les personnes sollicitées, et à droite tout ce que les règles lisent du dossier.
 
 **Règles à connaître** — La simulation n'enregistre rien et n'envoie rien. Pour une subvention, elle distingue l'avis des élus des étapes avant le vote et avant le versement. Pour une campagne, le service affiché est celui qui la conduit, et le seul fait lu est le secteur de ses espaces.

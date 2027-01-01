@@ -447,7 +447,7 @@ export function lignesCsv(
       r.montantTtc,
       r.acompte,
       r.caution,
-      r.gratuit ? "oui" : "non",
+      r.gratuit || r.montantTtc <= 0 ? "oui" : "non",
       RESERVATION_SOURCES[r.source] ?? r.source,
       r.agent ? `${r.agent.firstName} ${r.agent.lastName}`.trim() : "",
       dateHeure(r.createdAt),

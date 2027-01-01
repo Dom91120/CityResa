@@ -28,34 +28,17 @@ import { prisma } from "@/server/db";
 
 const AUTEUR = "Jeu de démonstration";
 
-/** Le visa de l'élu quand un agent accorde la gratuité hors grille. */
-const visaGratuite = (delegationId: number): Etape => ({
-  cle: "visa-gratuite",
-  libelle: "Visa gratuité",
-  libelleUsager: "Votre demande est en cours de validation",
-  nature: "visa",
-  moment: "avant_acceptation",
-  intervenant: { type: "delegation", id: delegationId },
-  condition: { mode: "tous", tests: [{ champ: "gratuite_accordee", op: "est", valeur: true }] },
-  delaiJours: 10,
-  reunion: "un",
-  aEcheance: "relance",
-});
-
 const regle = (...tests: Condition["tests"]): Condition => ({ mode: "tous", tests });
 
 /**
- * Le dossier de démonstration sur lequel un visa attend l'élu : la demande de salle d'une
- * association extérieure (GAMA), confiée à la Vie associative. Repéré par son objet et non par
- * son numéro, qui glisse dès qu'une réservation s'ajoute au jeu de démonstration.
+ * Le dossier de démonstration sur lequel un visa attend : la location qu'une gestionnaire de la
+ * Communication veut décliner, ce que son circuit soumet à la responsable du service. Repéré par
+ * son objet et non par son numéro, qui glisse dès qu'une réservation s'ajoute au jeu.
  */
-const DOSSIER_VISA = "Démonstration et initiation à l'aïkido";
-const FONDEMENT = "Manifestation caritative ouverte aux Châtillonnais";
+const DOSSIER_VISA = "Anniversaire 50 ans";
+const RESPONSABLE = "camille.roche@exemple.fr";
 
-/**
- * Une étape en attente, pour que « Mes étapes » ne soit pas vide : la gestionnaire a voulu
- * accorder la gratuité à une association extérieure, son circuit a demandé le visa de l'élu.
- */
+/** Une étape en attente, pour que « Mes étapes » ne soit pas vide. */
 async function creerEtapeDemo(): Promise<number> {
   if ((await prisma.dossierEtape.count()) > 0) return 0;
   const r = await prisma.reservation.findFirst({
@@ -65,26 +48,14 @@ async function creerEtapeDemo(): Promise<number> {
   });
   if (!r?.circuitVersion || r.status !== "a_traiter") return 0;
   const etape = lireDefinition(r.circuitVersion.definition).etapes.find(
-    (e) => e.cle === "visa-gratuite",
+    (e) => e.cle === "visa-refus",
   );
-  const delegation =
-    etape?.intervenant.type === "delegation"
-      ? await prisma.delegation.findUnique({ where: { id: etape.intervenant.id } })
-      : null;
-  if (!etape || !delegation) return 0;
-  const quand = new Date(Date.now() - 2 * 86_400_000);
-  const contexte = `Gratuité demandée : ${FONDEMENT}`;
-  await prisma.reservation.update({
-    where: { id: r.id },
-    data: {
-      gratuit: true,
-      gratuitMotif: FONDEMENT,
-      montantHt: 0,
-      montantTtc: 0,
-      acompte: 0,
-      caution: 0,
-    },
-  });
+  if (!etape) return 0;
+  const qui = libelleIntervenant(etape.intervenant, await referentiel());
+  const responsable = await prisma.user.findUnique({ where: { email: RESPONSABLE } });
+  // La veille : le visa d'un refus est attendu sous deux jours, il n'est donc pas encore en retard.
+  const quand = new Date(Date.now() - 86_400_000);
+  const contexte = "Refus envisagé : la salle est réservée ce jour-là pour un bureau de vote";
   await prisma.dossierEtape.create({
     data: {
       objet: "reservation",
@@ -93,7 +64,7 @@ async function creerEtapeDemo(): Promise<number> {
       cle: etape.cle,
       libelle: etape.libelle,
       nature: etape.nature,
-      intervenant: { libelle: `Élu · ${delegation.label}` },
+      intervenant: { libelle: qui },
       contexte,
       ouvertAt: quand,
       ouvertPar: "Sophie Martin",
@@ -104,15 +75,15 @@ async function creerEtapeDemo(): Promise<number> {
     data: {
       reservationId: r.id,
       action: "Visa demandé",
-      comment: `${etape.libelle} · Élu · ${delegation.label} · ${contexte}`,
+      comment: `${etape.libelle} · ${qui} · ${contexte}`,
       performedBy: "Sophie Martin",
       performedAt: quand,
     },
   });
-  if (delegation.userId)
+  if (responsable)
     await prisma.notification.create({
       data: {
-        userId: delegation.userId,
+        userId: responsable.id,
         type: "reservation",
         title: `Visa attendu · ${r.numero}`,
         body: `${etape.libelle} · ${r.title}`,
@@ -124,20 +95,11 @@ async function creerEtapeDemo(): Promise<number> {
 }
 
 /**
- * Des étapes déjà répondues, pour l'onglet « Délais » : un visa de gratuité sur un créneau
- * sportif, deux visas du responsable sur des refus de location (dont un hors délai). Chacune
+ * Des étapes déjà répondues, pour l'onglet « Délais » : deux visas du responsable sur des refus
+ * de location (dont un hors délai). Chacune
  * se loge entre le dépôt du dossier et sa décision, déjà inscrits à l'historique.
  */
 const ETAPES_PASSEES = [
-  {
-    titre: "Entraînement physique sur terrain",
-    cle: "visa-gratuite",
-    decision: "Acceptée",
-    debut: 0.25,
-    par: "Karim Benali",
-    repond: "pierre.durand@exemple.fr",
-    contexte: "Gratuité demandée : créneau d'entraînement d'une association de la commune",
-  },
   {
     titre: "Soirée dansante privée",
     cle: "visa-refus",
@@ -755,7 +717,6 @@ export async function creerProcessusDemo(motDePasse?: string): Promise<Record<st
         },
       },
     });
-  const etapes = [visaGratuite(delegation.id)];
   // Réquisitionner le créneau d'une association pour la Ville demande le visa de l'élu.
   const visaRequisition: Etape = {
     cle: "visa-requisition",
@@ -789,7 +750,7 @@ export async function creerProcessusDemo(motDePasse?: string): Promise<Record<st
     {
       condition: regle({ champ: "secteur", op: "parmi", valeur: ["sport"] }),
       serviceId: sports.id,
-      etapes,
+      etapes: [],
     },
   );
   await circuit(
@@ -802,7 +763,7 @@ export async function creerProcessusDemo(motDePasse?: string): Promise<Record<st
         { champ: "type_demandeur", op: "parmi", valeur: ["association"] },
       ),
       serviceId: vieAsso.id,
-      etapes: [...etapes, visaRequisition],
+      etapes: [visaRequisition],
     },
   );
   await circuit(
@@ -816,7 +777,6 @@ export async function creerProcessusDemo(motDePasse?: string): Promise<Record<st
       ),
       serviceId: communication.id,
       etapes: [
-        ...etapes,
         visaRefus,
         // Retenir la caution d'un particulier ou d'une entreprise demande le visa de l'élu.
         {

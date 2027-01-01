@@ -44,7 +44,6 @@ const asso: Faits = {
   secteur: "salle",
   type_demandeur: "association",
   sportive: false,
-  gratuite_accordee: false,
   public: true,
   montant: 0,
   participants: 80,
@@ -206,14 +205,14 @@ describe("définition", () => {
           cle: "visa",
           condition: {
             mode: "tous",
-            tests: [{ champ: "gratuite_accordee", op: "est", valeur: true }],
+            tests: [{ champ: "derogation_delai", op: "est", valeur: true }],
           },
         }),
         etape({ cle: "relecture", nature: "relecture" }),
       ],
     });
     expect(etapesApplicables(d, asso).map((e) => e.cle)).toEqual(["relecture"]);
-    expect(etapesApplicables(d, { ...asso, gratuite_accordee: true }).map((e) => e.cle)).toEqual([
+    expect(etapesApplicables(d, { ...asso, derogation_delai: true }).map((e) => e.cle)).toEqual([
       "visa",
       "relecture",
     ]);

@@ -57,7 +57,6 @@ export async function construireClasseur(
     { header: "Réservations", key: "nb", width: 13 },
     { header: "Heures", key: "heures", width: 10 },
     { header: "Montant TTC", key: "montant", width: 14 },
-    { header: "Dont gratuites", key: "gratuites", width: 14 },
   ];
   for (const o of topOrganisations(stats.reservations, p, Number.POSITIVE_INFINITY))
     u.addRow({
@@ -66,7 +65,6 @@ export async function construireClasseur(
       nb: o.nb,
       heures: o.heures,
       montant: o.montant,
-      gratuites: o.gratuites,
     });
   u.getColumn("montant").numFmt = FORMAT_EURO;
   entete(u);
@@ -82,8 +80,6 @@ export async function construireClasseur(
     { k: "Réservations confirmées", v: stats.kpi.confirmees.valeur },
     { k: "Annulées ou refusées", v: stats.kpi.annulees.valeur },
     { k: "Revenus encaissés (€)", v: stats.kpi.revenus.valeur },
-    { k: "Valeur des mises à disposition gracieuses (€)", v: stats.gracieux.total },
-    { k: "Réservations à titre gracieux", v: stats.gracieux.nb },
   ]);
   entete(s);
 

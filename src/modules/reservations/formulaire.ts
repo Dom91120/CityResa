@@ -8,7 +8,7 @@
  *   · except (YYYY-MM-DD, multiple) · hors_vacances · hors_feries
  *   title · nature_id · description · participants · is_public_event
  *   option_<id> = quantité (vide / 0 = non retenue) · materiel_<id> = quantité
- *   organisation_id · gratuit · ignorer_delai · statut_initial  (back-office seulement)
+ *   organisation_id · ignorer_delai · statut_initial  (back-office seulement)
  */
 import type { Intervalle, Recurrence } from "@/lib/creneaux";
 import { champ, champOuNull, coche, idOuNull, parseInt_ } from "@/lib/forms-util";
@@ -86,7 +86,7 @@ export type LectureDemande = {
   organisationId: number | null;
   userId: string | null;
   source: "portail" | "backoffice";
-  /** Un agent peut passer outre les délais et accorder la gratuité. */
+  /** Un agent peut passer outre les délais. */
   agent: boolean;
 };
 
@@ -113,8 +113,6 @@ export function lireDemande(form: FormData, ctx: LectureDemande): DemandeEntree 
       : ctx.organisationId,
     userId: ctx.userId,
     source: ctx.source,
-    gratuit: ctx.agent ? coche(form, "gratuit") : false,
-    gratuitMotif: ctx.agent ? champOuNull(form, "gratuit_motif") : null,
     optionExpiresAt: ctx.agent ? lireEcheanceOption(form) : null,
     ignorerDelai: ctx.agent ? coche(form, "ignorer_delai") : false,
     statutInitial:

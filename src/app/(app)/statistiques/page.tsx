@@ -68,7 +68,7 @@ export default async function StatistiquesPage({
   const params = await searchParams;
   const p = periodeDepuisParams(params);
   const stats = await chargerStatistiques(p);
-  const { kpi, occupation, usagers, mois, reservations, paiements, gracieux } = stats;
+  const { kpi, occupation, usagers, mois, reservations, paiements } = stats;
   const taux = tauxAcceptation(reservations);
   const delai = delaiMoyen(reservations);
   const heures = heuresReservees(reservations, p);
@@ -139,15 +139,6 @@ export default async function StatistiquesPage({
       valeur: montant(encaisse),
       detail: `${pluriel(paiements.length, "règlement")} (hors cautions)`,
       delta: kpi.revenus.delta,
-    },
-    {
-      icone: "hand-coins",
-      teinte: "lime",
-      label: "Mises à disposition gracieuses",
-      valeur: montant(gracieux.total),
-      detail: gracieux.nb
-        ? `valeur de ${pluriel(gracieux.nb, "réservation gratuite", "réservations gratuites")}`
-        : "aucune gratuité accordée",
     },
     {
       icone: "calendar-x",
@@ -689,7 +680,6 @@ export default async function StatistiquesPage({
                               )}
                               <small>
                                 <TypeOrganisation type={o.type} />
-                                {o.gratuites ? ` · ${pluriel(o.gratuites, "gratuité")}` : ""}
                               </small>
                             </span>
                           </span>
@@ -710,28 +700,6 @@ export default async function StatistiquesPage({
           </div>
         </div>
       </div>
-
-      {gracieux.parOrganisation.length ? (
-        <div className="data-card">
-          <div className="card-header-custom">
-            <h6>
-              <Icone nom="hand-coins" taille={16} classes="text-primary" /> Mises à disposition
-              gracieuses par bénéficiaire
-            </h6>
-            <span className="text-muted small">
-              valeur théorique au tarif de l'usager · total {montant(gracieux.total)}
-            </span>
-          </div>
-          <ul className="liste-simple">
-            {gracieux.parOrganisation.slice(0, 10).map((o) => (
-              <li key={o.id ?? "particuliers"}>
-                {o.id ? <a href={`/usagers/${o.id}`}>{o.nom}</a> : <span>{o.nom}</span>}
-                <strong className="ms-auto tabular">{montant(o.valeur)}</strong>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
 
       <ScriptDiffere src="/vendor/chart.umd.min.js" nonce={page.nonce} />
       <ScriptDiffere src="/js/graphiques.js" nonce={page.nonce} />

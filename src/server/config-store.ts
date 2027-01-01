@@ -29,8 +29,12 @@ export const BOOL_KEYS = new Set([
   "RAPPEL_J7",
   "ASSOCIATIONS_PAIENT_SALLE",
   "ASSOCIATIONS_PAIENT_SPORT",
+  "ASSOCIATIONS_EXT_PAIENT_SALLE",
+  "ASSOCIATIONS_EXT_PAIENT_SPORT",
   "ASSOCIATIONS_CAUTION_SALLE",
   "ASSOCIATIONS_CAUTION_SPORT",
+  "ASSOCIATIONS_EXT_CAUTION_SALLE",
+  "ASSOCIATIONS_EXT_CAUTION_SPORT",
   "CAMPAGNES_CAUTION",
   "PAIEMENT_AVANCE",
   "RAPPEL_J1",
@@ -174,13 +178,22 @@ export type AppSettings = EnvOnly & {
   ACOMPTE_PCT: number;
   /** Taux d'acompte propres à certains types d'usager : « association:0;entreprise:50 ». */
   ACOMPTE_PAR_TYPE: string;
-  /** Les associations paient-elles sur les espaces du secteur Salles ? Sinon gratuit d'office. */
+  /**
+   * Les associations de la commune paient-elles sur les espaces du secteur Salles ? Sinon gratuit
+   * d'office. Les associations extérieures (profil « Association extérieure ») ont leur réglage.
+   */
   ASSOCIATIONS_PAIENT_SALLE: boolean;
   /** Même réglage pour le secteur Sports. */
   ASSOCIATIONS_PAIENT_SPORT: boolean;
+  /** Les associations extérieures à la commune paient-elles sur le secteur Salles ? Sports ? */
+  ASSOCIATIONS_EXT_PAIENT_SALLE: boolean;
+  ASSOCIATIONS_EXT_PAIENT_SPORT: boolean;
   /** Les associations versent-elles la caution de l'espace sur le secteur Salles ? Sports ? */
   ASSOCIATIONS_CAUTION_SALLE: boolean;
   ASSOCIATIONS_CAUTION_SPORT: boolean;
+  /** Même réglage de caution pour les associations extérieures à la commune. */
+  ASSOCIATIONS_EXT_CAUTION_SALLE: boolean;
+  ASSOCIATIONS_EXT_CAUTION_SPORT: boolean;
   /** Un créneau de saison attribué par une campagne porte-t-il la caution de l'espace ? */
   CAMPAGNES_CAUTION: boolean;
   /** Les usagers paient d'avance : le taux général d'acompte vaut 100 % (un taux par type prime). */
@@ -338,8 +351,12 @@ export function envDefaults(): AppSettings {
     ACOMPTE_PAR_TYPE: envStr("ACOMPTE_PAR_TYPE", ""),
     ASSOCIATIONS_PAIENT_SALLE: envBool("ASSOCIATIONS_PAIENT_SALLE", true),
     ASSOCIATIONS_PAIENT_SPORT: envBool("ASSOCIATIONS_PAIENT_SPORT", true),
+    ASSOCIATIONS_EXT_PAIENT_SALLE: envBool("ASSOCIATIONS_EXT_PAIENT_SALLE", true),
+    ASSOCIATIONS_EXT_PAIENT_SPORT: envBool("ASSOCIATIONS_EXT_PAIENT_SPORT", true),
     ASSOCIATIONS_CAUTION_SALLE: envBool("ASSOCIATIONS_CAUTION_SALLE", false),
     ASSOCIATIONS_CAUTION_SPORT: envBool("ASSOCIATIONS_CAUTION_SPORT", true),
+    ASSOCIATIONS_EXT_CAUTION_SALLE: envBool("ASSOCIATIONS_EXT_CAUTION_SALLE", true),
+    ASSOCIATIONS_EXT_CAUTION_SPORT: envBool("ASSOCIATIONS_EXT_CAUTION_SPORT", true),
     CAMPAGNES_CAUTION: envBool("CAMPAGNES_CAUTION", false),
     PAIEMENT_AVANCE: envBool("PAIEMENT_AVANCE", false),
     SOLDE_MOMENT: envStr("SOLDE_MOMENT", "avant"),

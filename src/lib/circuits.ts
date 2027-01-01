@@ -151,13 +151,6 @@ export const CRITERES: readonly Critere[] = [
     groupe: "Demandeur",
   },
   {
-    cle: "gratuite_accordee",
-    label: "Gratuité accordée à la main",
-    type: "bool",
-    groupe: "Dossier",
-    aide: "La gratuité décidée par un agent, avec son fondement ; pas le tarif nul de la grille.",
-  },
-  {
     cle: "derogation_delai",
     label: "Demande hors du délai de l'espace",
     type: "bool",

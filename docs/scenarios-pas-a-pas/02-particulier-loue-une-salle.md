@@ -145,7 +145,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 
 20. Revenez dans la fenêtre du back-office, sur le dossier. Cliquez sur **Approuver** : un
     panneau s'ouvre sur la droite. Vérifiez le récapitulatif (espace, dates, demandeur et
-    profil). Dans **Tarification**, laissez **Mise à disposition gratuite** désactivée. Dans
+    profil). Lisez le montant sous **Tarification**. Dans
     **Message à l'usager**, saisissez des consignes, puis cliquez sur **Approuver**.
 
     ✔ **Résultat attendu** : le statut passe à **À signer**. Dans la section **Caution & états

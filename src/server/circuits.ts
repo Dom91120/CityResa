@@ -356,7 +356,6 @@ export function faitsReservation(r: DossierFaits, now = new Date()): Faits {
     sportive: o ? o.sportive : null,
     conventionnee: o ? o.conventionnee : null,
     fiche_validee: o ? Boolean(o.validatedAt) : null,
-    gratuite_accordee: r.gratuit,
     derogation_delai: r.startAt.getTime() - r.createdAt.getTime() < r.espace.delayMinDays * JOUR,
     public: r.isPublicEvent,
     recurrent: Boolean(r.recurrence),

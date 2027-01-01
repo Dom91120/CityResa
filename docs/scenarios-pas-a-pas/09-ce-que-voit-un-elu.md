@@ -6,11 +6,9 @@ l'application avec son compte pour voir ce qu'un élu lit, les deux seules chose
 
 **Durée** — 10 minutes.
 
-**Comptes** — Pierre Durand ; Sophie Martin pour la dernière vérification.
+**Comptes** — Pierre Durand.
 
-**Avant de commencer** — Une seule fenêtre suffit, celle du back-office. Le dossier R260008 du
-jeu de démonstration (la demande de salle d'une association extérieure, confiée à la Vie
-associative) attend déjà le visa de Pierre. Le mot de passe commun des comptes de démonstration est dans le `README.md`.
+**Avant de commencer** — Une seule fenêtre suffit, celle du back-office. Le mot de passe commun des comptes de démonstration est dans le `README.md`.
 
 ## A. Lire : tableau de bord, statistiques, listes
 
@@ -63,39 +61,20 @@ associative) attend déjà le visa de Pierre. Le mot de passe commun des comptes
 
 7. Dans le menu de gauche, cliquez sur **Mes étapes**.
 
-   ✔ **Résultat attendu** : dans l'onglet **Pour moi**, le dossier R260008 attend son visa.
+   ✔ **Résultat attendu** : l'onglet **Pour moi** indique « Rien ne vous attend ». Sur le jeu de
+   démonstration, aucun circuit ne demande le visa de l'élu avant une acceptation. Un visa lui
+   parvient quand un circuit le prévoit : la réquisition du créneau d'une association
+   (scénario 7), l'attribution des créneaux d'une campagne (scénario 5). Il répond alors par
+   **Visa accordé** ou **Visa refusé**, que cette page présente sous forme de coche et de
+   croix ; le refus exige un motif.
 
-8. Cliquez sur le dossier R260008 pour l'ouvrir.
+8. Cliquez sur l'onglet **Toutes les étapes en attente**, puis sur le dossier R260006.
 
-   ✔ **Résultat attendu** : Pierre lit tout le dossier, sans bouton de décision : ni
-   **Approuver**, ni **Décliner**. La carte **Circuit** lui propose seulement **Visa accordé**
-   et **Visa refusé**, que la page **Mes étapes** présente sous forme de coche et de croix.
+   ✔ **Résultat attendu** : Pierre voit le visa attendu d'une autre personne (un refus de
+   location soumis à la responsable de la Communication) et lit tout le dossier, sans aucun
+   bouton : ni **Approuver**, ni **Décliner**, ni réponse au visa.
 
-9. Revenez à **Mes étapes**. Sur la ligne du dossier, cliquez sur la croix **Visa refusé**. Dans la
-   fenêtre qui s'ouvre, laissez le champ **Motif** vide et cliquez sur **Visa refusé**.
-
-   ✔ **Résultat attendu** : le refus exige un motif : le navigateur réclame le champ et rien
-   n'est enregistré.
-
-10. Saisissez un **Motif**, puis validez avec **Visa refusé**.
-
-    ✔ **Résultat attendu** : le message « Visa refusé · dossier R260008. » s'affiche et l'étape
-    quitte la liste de Pierre.
-
-11. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.
-
-> **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, Vie associative). Fenêtre du
-> back-office, compte `sophie.martin@exemple.fr`.
-
-12. Connectez-vous avec le compte de Sophie, qui avait demandé le visa. Dans **Réservations**,
-    ouvrez le dossier R260008 et lisez la carte **Circuit**. Cliquez sur **Approuver**, puis validez avec
-    **Approuver** au bas du panneau.
-
-    ✔ **Résultat attendu** : la carte **Circuit** montre le visa refusé et le motif de Pierre.
-    L'approbation reste retenue : le message « Acceptation impossible : « Visa gratuité » a été refusé. » s'affiche et le dossier reste **À traiter**. L'étape se
-    redemande avec le bouton **Redemander**, une fois le dossier corrigé.
-
-13. Déconnectez-vous.
+9. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.
 
 ## Ce qu'il faut retenir
 
@@ -104,7 +83,7 @@ associative) attend déjà le visa de Pierre. Le mot de passe commun des comptes
   circuit.
 - **Écart E3, traité en partie** : le module Processus et circuits permet de soumettre une
   acceptation, un refus, une annulation ou une réquisition à un avis ou à un visa d'élu. Le jeu
-  de démonstration le fait pour la gratuité accordée à la main (scénario 4) et pour la
+  de démonstration le fait pour la
   réquisition du créneau d'une association (scénario 7). L'attribution des créneaux d'une
   campagne est visée par l'élu au scénario 5.
 - Notez les autres décisions où vous attendriez un élu : dérogation au délai, refus,

@@ -330,7 +330,8 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-41. Sur le circuit **Salles · associations**, cliquez sur l'étape « Visa gratuité ». Dans **En copie**, choisissez Communication (groupe « Un service »). Cliquez
+41. Sur le circuit **Salles · particuliers et entreprises**, cliquez sur l'étape « Visa refus ».
+    Dans **En copie**, choisissez Vie associative (groupe « Un service »). Cliquez
     sur **Enregistrer**, puis sur **Publier** et validez.
 
     ✔ **Résultat attendu** : la nouvelle version est en service.
@@ -338,30 +339,29 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
-42. Ouvrez le dossier R260008, qui attend déjà son visa. Sur la carte **Circuit**, cliquez sur
+42. Ouvrez le dossier R260006, qui attend déjà ce visa. Sur la carte **Circuit**, cliquez sur
     le bouton **Passer à la version…** (il porte le numéro de la version en service) et
     confirmez.
 
     ✔ **Résultat attendu** : sur la carte **Circuit**, l'étape du visa nomme, après « en
-    copie : », les membres de la Communication (Nadia Lefèvre, Sophie Martin, Camille Roche et
-    le compte de suppléance).
+    copie : », les membres de la Vie associative.
 
-> **Vous êtes** Pierre Durand, élu (rôle Élu). Fenêtre du back-office, compte
-> `pierre.durand@exemple.fr`.
+> **Vous êtes** Camille Roche, agent (rôle Agent, responsable de la Communication). Fenêtre du
+> back-office, compte `camille.roche@exemple.fr`.
 
-43. Déconnectez Sophie et connectez-vous avec le compte de Pierre. Dans **Mes étapes**,
-    répondez au visa du dossier R260008 par la coche **Visa accordé**, et validez dans la fenêtre.
+43. Déconnectez Sophie et connectez-vous avec le compte de Camille. Dans **Mes étapes**,
+    répondez au visa du dossier R260006 par la coche **Visa accordé**, et validez dans la fenêtre.
 
-    ✔ **Résultat attendu** : l'étape quitte les **Mes étapes** de Pierre.
+    ✔ **Résultat attendu** : l'étape quitte les **Mes étapes** de Camille.
 
-> **Vous êtes** Camille Roche, agent (rôle Agent). Fenêtre du back-office, compte
-> `camille.roche@exemple.fr`.
+> **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, membre de la Vie associative). Fenêtre
+> du back-office, compte `sophie.martin@exemple.fr`.
 
-44. Déconnectez Pierre et connectez-vous avec le compte de Camille. Ouvrez la cloche des
+44. Déconnectez Camille et connectez-vous avec le compte de Sophie. Ouvrez la cloche des
     notifications, puis **Mes étapes**.
 
-    ✔ **Résultat attendu** : Camille a reçu la réponse de Pierre par la cloche (« Visa
-    accordé · R260008 »). Quand une étape en copie est demandée ou redemandée, elle reçoit
+    ✔ **Résultat attendu** : Sophie a reçu la réponse de Camille par la cloche (« Visa
+    accordé · R260006 »). Quand une étape en copie est demandée ou redemandée, elle reçoit
     « Pour information ». Ce visa n'apparaît pas dans ses **Mes étapes** : être en copie
     n'oblige pas à répondre.
 
@@ -479,10 +479,9 @@ Cette variante se lit dans le guide au chapitre 12.2.
 
 57. Dans le menu de gauche, cliquez sur **Mes étapes**, puis sur l'onglet **Délais**.
 
-    ✔ **Résultat attendu** : sur le jeu de démonstration seul, trois réponses reçues, un délai
+    ✔ **Résultat attendu** : sur le jeu de démonstration seul, deux réponses reçues, un délai
     médian, une réponse hors délai, une étape en attente. Le tableau **Par étape** cite le
-    visa de gratuité et le visa sur le refus ; le tableau **Par service du dossier** cite la
-    Communication, le Service des sports et la Vie associative. Les scénarios déjà joués y
+    visa sur le refus ; le tableau **Par service du dossier** cite la Communication. Les scénarios déjà joués y
     ajoutent leurs propres étapes.
 
 58. Si vous avez joué les étapes 20 à 26 ci-dessus, relisez les deux tableaux.

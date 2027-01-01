@@ -115,7 +115,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 Un dossier qui attend une réponse porte une seconde pastille à côté de celle du statut. Elle se termine par une bulle à point d'interrogation, qui se lit « demandé », et sa couleur dit de qui la réponse est attendue :
 
 - **En bleu, « Complément »** : des précisions ont été demandées à l'usager. Le dossier est au statut « Complément demandé », que la première pastille écrit « À traiter » : il reste à traiter, et reprend son cours dès que l'usager a répondu. Au survol : « Complément demandé à l'usager le 13/12/2026. »
-- **En orange, « Visa »** (ou « Avis », « Relecture ») : un contrôle de son circuit retient le dossier (chapitre 12). Le statut ne change pas. Passez la souris sur la pastille pour lire de quel contrôle il s'agit, quand il a été demandé et à qui (« Visa gratuité demandé le 30/12/2026 à : Élu · Sports, vie associative et fêtes. »). S'il y en a plusieurs, elle dit la nature du premier demandé et compte les autres (« +1 »), l'infobulle les détaillant tous.
+- **En orange, « Visa »** (ou « Avis », « Relecture ») : un contrôle de son circuit retient le dossier (chapitre 12). Le statut ne change pas. Passez la souris sur la pastille pour lire de quel contrôle il s'agit, quand il a été demandé et à qui (« Visa refus demandé le 31/12/2026 à : Responsable du service du dossier. »). S'il y en a plusieurs, elle dit la nature du premier demandé et compte les autres (« +1 »), l'infobulle les détaillant tous.
 
 Sur le portail, l'usager ne voit que le statut de sa demande (« Complément à fournir », « À l'étude »).
 
@@ -161,7 +161,7 @@ La carte de décision propose, selon le statut :
 1. Cliquez sur **Approuver**. Un panneau s'ouvre sur la droite.
 2. Vérifiez le récapitulatif (espace, dates, demandeur et profil).
 3. Ajustez si besoin les **Options** et le **Matériel** (le stock disponible est vérifié).
-4. Dans **Tarification**, activez **Mise à disposition gratuite** si la gratuité est accordée et indiquez son fondement (voir 2.9). Le montant se recalcule en direct.
+4. Lisez le montant sous **Tarification** : il se recalcule en direct avec vos choix. La gratuité ne se décide pas ici : elle tient aux règles de la collectivité (voir 2.9).
 5. Ajoutez un **Message à l'usager** facultatif (consignes d'accès, personne à contacter…).
 6. Cliquez sur **Approuver**. L'usager reçoit l'acceptation, la convention à signer et votre message.
 
@@ -278,17 +278,19 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 
 ## 2.9 Gratuité et recalcul des montants
 
-**À quoi ça sert** — Accorder une mise à disposition gratuite et remettre les montants d'un dossier à jour.
+**À quoi ça sert** — Savoir d'où vient la gratuité d'un dossier et remettre ses montants à jour.
 
 **Qui** — Les agents qui ont la main sur l'espace.
 
-**Ce que l'on voit** — Quand la gratuité est accordée, l'en-tête de la section **Montants** porte la pastille « Gratuité » et son fondement ; les lignes du devis restent affichées pour mémoire, à zéro.
+**Ce que l'on voit** — Un dossier gratuit porte, dans l'en-tête de la section **Montants**, la pastille **Gratuit pour les associations** ou **Gratuit pour les services de la Ville** ; sinon le devis affiche « Gratuit » quand le tarif du profil est nul.
 
-**Comment faire — accorder la gratuité**
+**D'où vient la gratuité** — Jamais d'une décision au cas par cas : aucun agent ne peut accorder la gratuité à la main. Elle tient aux règles que la collectivité a fixées, les mêmes pour tous les demandeurs d'une même catégorie :
 
-1. À l'approbation (panneau **Approuver**) ou à la saisie d'une réservation (section **Décision**), activez **Mise à disposition gratuite**.
-2. Saisissez le fondement : délibération, convention, intérêt général…
-3. Terminez l'approbation ou la saisie.
+- le tableau **Associations, par secteur** des paramètres (chapitre 9) : associations de la commune et associations extérieures, sur les salles et sur les équipements sportifs ;
+- la **grille tarifaire** de l'espace : un tarif nul pour un profil ;
+- les **services de la collectivité**, qui ne paient jamais.
+
+Une entreprise ou un particulier doit toujours la redevance : la loi l'impose pour toute occupation du domaine public et n'ouvre la gratuité qu'aux associations. Les dossiers rendus gratuits à la main avant la suppression de ce geste gardent leur pastille **Gratuité** et leur fondement.
 
 **Comment faire — recalculer**
 
@@ -297,8 +299,7 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 
 **Règles à connaître**
 
-- Le fondement de la gratuité est obligatoire ; il figure sur la convention et sur l'attestation de valorisation de l'association.
-- La gratuité met à zéro la redevance et la caution ; aucune facture n'est émise.
+- Un dossier gratuit n'a ni redevance ni acompte ; aucune facture n'est émise. La caution suit son propre réglage.
 - Une modification de la grille tarifaire ne change jamais un dossier existant : seul un clic sur **Recalculer** (ou une modification du dossier) le met à jour. Chaque créneau est tarifé selon la grille en vigueur à sa date.
 - Changer l'organisation d'un dossier, ajouter, annuler ou déplacer un créneau recalcule aussi les montants.
 
@@ -353,7 +354,7 @@ Vous pouvez aussi poser l'option dès la saisie d'une réservation, avec le cham
 - **Événement** : objet, nature, participants attendus (avec le rappel de la capacité de la salle), description, interrupteur **Événement ouvert au public**.
 - **Options** : chaque prestation avec sa description et son prix, le mode de calcul à la suite (« 80 € · Forfait », « 35 € · /heure », « 150 € · /unité »). Une prestation à l'unité se demande par une quantité, les autres par une case à cocher. La mention grise **tous espaces**, à côté d'un nom, signale une prestation proposée sur tous les espaces et non propre à celui-ci : elle ne se gère pas dans l'onglet **Prestations** de la fiche de l'espace mais dans **Espaces › Prestations tous espaces** (chapitre 4.8).
 - **Matériel** : chaque article avec son stock et son tarif. Tant que la date et les heures ne sont pas saisies, c'est le stock total qui s'affiche.
-- **Décision** : **Statut initial** et **Option jusqu'au** côte à côte ; dessous, **Mise à disposition gratuite** et, en face, le champ **Fondement de la gratuité**.
+- **Décision** : **Statut initial** et **Option jusqu'au** côte à côte.
 - À droite : le **Devis en direct**, qui demande d'abord la date et les heures, puis le résumé de l'espace. On y trouve le pas de réservation, la durée minimale, le délai, l'horizon, le montage, le démontage, la capacité et la caution, puis les horaires d'ouverture et les tarifs par profil, avec un lien **Fiche**.
 
 **Comment faire**

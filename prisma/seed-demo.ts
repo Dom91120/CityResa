@@ -2165,7 +2165,6 @@ function reservations(): ResaSpec[] {
       participants: 20,
       depuis: 9,
       source: "portail",
-      gratuit: true,
     },
     // ── Terminées (passées) ──
     {
@@ -2525,25 +2524,6 @@ function reservations(): ResaSpec[] {
           lu: true,
         },
       ],
-    },
-    // Une mise à disposition gracieuse dans le mois en cours : sans elle, le bloc des gratuités
-    // des statistiques reste vide. En fin de liste, comme la série ci-dessus.
-    {
-      espace: "chalet",
-      org: "mederic",
-      titre: "Forum des métiers du numérique",
-      nature: "Formation",
-      jour: js(3, -14),
-      de: "14:00",
-      a: "18:00",
-      statut: "terminee",
-      participants: 60,
-      public: true,
-      gratuit: true,
-      description: "Forum ouvert aux jeunes de la commune, organisé avec la Mission locale.",
-      depuis: 40,
-      source: "backoffice",
-      horsSuite: true,
     },
   ];
 }
@@ -4846,8 +4826,12 @@ async function main(): Promise<void> {
   await saveSettings({
     ASSOCIATIONS_PAIENT_SALLE: "false",
     ASSOCIATIONS_PAIENT_SPORT: "true",
+    ASSOCIATIONS_EXT_PAIENT_SALLE: "false",
+    ASSOCIATIONS_EXT_PAIENT_SPORT: "true",
     ASSOCIATIONS_CAUTION_SALLE: "false",
     ASSOCIATIONS_CAUTION_SPORT: "true",
+    ASSOCIATIONS_EXT_CAUTION_SALLE: "false",
+    ASSOCIATIONS_EXT_CAUTION_SPORT: "true",
   });
   console.log(
     "→ Associations : ni redevance ni caution sur le secteur Salles (Paramètres › Réservations)…",

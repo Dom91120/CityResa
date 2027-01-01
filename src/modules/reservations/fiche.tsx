@@ -745,32 +745,6 @@ export function PanneauApprobation({
           ) : null}
 
           <div className="intertitre">Tarification</div>
-          <div className="form-check form-switch mb-2">
-            <input
-              className="form-check-input"
-              type="checkbox"
-              role="switch"
-              name="gratuit"
-              id="approuver-gratuit"
-              defaultChecked={r.gratuit}
-            />
-            <label className="form-check-label" htmlFor="approuver-gratuit">
-              Mise à disposition gratuite (aucune redevance ni caution)
-            </label>
-          </div>
-          <input
-            type="text"
-            name="gratuit_motif"
-            className="form-control form-control-sm mb-2"
-            placeholder="Fondement de la gratuité : délibération, convention, intérêt général…"
-            aria-label="Fondement de la gratuité"
-            defaultValue={r.gratuitMotif ?? ""}
-            maxLength={300}
-          />
-          <div className="form-text mb-2">
-            Obligatoire si la gratuité est accordée ; figure sur la convention et l'attestation de
-            valorisation.
-          </div>
           <div id="approuver-devis" className="small">
             <p className="text-muted mb-0">Calcul du montant…</p>
           </div>
@@ -1617,7 +1591,7 @@ export function SectionMontants({
             titre={
               devis.exonereMotif === "service"
                 ? "Un service de la collectivité ne paie pas : ni redevance, ni acompte, ni caution, ni facture."
-                : "Les associations ne paient pas sur ce secteur (Paramètres › Réservations)."
+                : "Cette association ne paie pas sur ce secteur : réglage « Associations, par secteur » (Paramètres › Réservations)."
             }
           >
             {devis.exonereMotif === "service"

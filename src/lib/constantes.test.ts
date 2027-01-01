@@ -218,15 +218,20 @@ describe("pastilleControle", () => {
     expect(pastilleControle([])).toBeNull();
   });
   it("dit la nature du contrôle, son libellé restant à l'infobulle", () => {
-    expect(pastilleControle([{ libelle: "Visa gratuité", nature: "visa" }])).toEqual({
+    expect(pastilleControle([{ libelle: "Visa refus", nature: "visa" }])).toEqual({
       label: "Visa",
-      aide: "Visa gratuité demandé.",
+      aide: "Visa refus demandé.",
     });
     expect(
       pastilleControle([
-        { libelle: "Visa gratuité", nature: "visa", intervenant: "Élu · Sports", le: "30/12/2026" },
+        {
+          libelle: "Visa refus",
+          nature: "visa",
+          intervenant: "Élu · Sports",
+          le: "30/12/2026",
+        },
       ])?.aide,
-    ).toBe("Visa gratuité demandé le 30/12/2026 à : Élu · Sports.");
+    ).toBe("Visa refus demandé le 30/12/2026 à : Élu · Sports.");
   });
   it("accorde une relecture et compte les autres contrôles", () => {
     const s = pastilleControle([

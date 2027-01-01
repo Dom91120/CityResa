@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Section } from "@/components/fiche";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
-import { dispenseDeCaution } from "@/lib/acompte";
+import { dispenseDeCaution, reglageDesAssociations } from "@/lib/acompte";
 import { JOURS_ISO, TARIF_UNITES } from "@/lib/constantes";
 import { lireHoraires } from "@/lib/creneaux";
 import { duree, montant } from "@/lib/libelles";
@@ -64,7 +64,16 @@ export default async function FicheEspacePage({
   // dispensé, une association aussi sur les secteurs où « Versent la caution » est désactivé.
   const organisation = await organisationDe(user);
   const cautionAnnoncee = dispenseDeCaution(
-    { salle: cfg.ASSOCIATIONS_CAUTION_SALLE, sport: cfg.ASSOCIATIONS_CAUTION_SPORT },
+    reglageDesAssociations(
+      {
+        commune: { salle: cfg.ASSOCIATIONS_CAUTION_SALLE, sport: cfg.ASSOCIATIONS_CAUTION_SPORT },
+        exterieure: {
+          salle: cfg.ASSOCIATIONS_EXT_CAUTION_SALLE,
+          sport: cfg.ASSOCIATIONS_EXT_CAUTION_SPORT,
+        },
+      },
+      profil?.code,
+    ),
     espace.secteur,
     organisation?.type ?? null,
   )

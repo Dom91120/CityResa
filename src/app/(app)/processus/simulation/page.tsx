@@ -74,7 +74,7 @@ async function trouverCampagne(id: number): Promise<Dossier | null> {
 }
 
 /** Le dossier à simuler : une réservation (R…) ou une demande de subvention (S…, P…). */
-async function trouver(numero: string, gratuit: boolean): Promise<Dossier | null> {
+async function trouver(numero: string): Promise<Dossier | null> {
   if (/^[SP]/.test(numero)) {
     const s = await prisma.subvention.findUnique({
       where: { numero },
@@ -100,7 +100,7 @@ async function trouver(numero: string, gratuit: boolean): Promise<Dossier | null
         lien: `/reservations/${r.id}`,
         titre: `${r.numero} · ${r.title}`,
         detail: `${r.espace.name} · ${plage(r.startAt, r.endAt)}`,
-        faits: faitsReservation({ ...r, gratuit: gratuit || r.gratuit }),
+        faits: faitsReservation(r),
       }
     : null;
 }
@@ -112,7 +112,6 @@ export default async function SimulationPage({
     numero?: string;
     campagne?: string;
     brouillons?: string;
-    gratuit?: string;
   }>;
 }) {
   const page = await contexteModule("processus", "processus");
@@ -120,10 +119,9 @@ export default async function SimulationPage({
   const sp = await searchParams;
   const numero = (sp.numero ?? "").trim().toUpperCase();
   const brouillons = sp.brouillons === "1";
-  const gratuit = sp.gratuit === "1";
   const campagneId = Number.parseInt(sp.campagne ?? "", 10) || 0;
   const [d, recents, subventions, campagnes, options, ref] = await Promise.all([
-    numero ? trouver(numero, gratuit) : campagneId ? trouverCampagne(campagneId) : null,
+    numero ? trouver(numero) : campagneId ? trouverCampagne(campagneId) : null,
     prisma.reservation.findMany({
       orderBy: { createdAt: "desc" },
       take: 6,
@@ -233,16 +231,6 @@ export default async function SimulationPage({
               defaultChecked={brouillons}
             />{" "}
             Avec les brouillons (avant publication)
-          </label>
-          <label className="form-check mb-2">
-            <input
-              type="checkbox"
-              className="form-check-input"
-              name="gratuit"
-              value="1"
-              defaultChecked={gratuit}
-            />{" "}
-            Réservation : comme si la gratuité était accordée
           </label>
           <button type="submit" className="btn btn-primary">
             <Icone nom="flask-conical" taille={14} /> Simuler

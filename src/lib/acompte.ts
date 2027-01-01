@@ -74,6 +74,23 @@ export function tauxAcompteDe(
   return usager.horsAppli ? 0 : tauxAcompte(general, parType, usager.type);
 }
 
+/** Le code du profil tarifaire qui dit une association extérieure à la commune. */
+export const PROFIL_ASSOCIATION_EXTERIEURE = "association_exterieure";
+
+/**
+ * Le réglage (« paient la redevance », « versent la caution ») qui vaut pour une association,
+ * selon son profil tarifaire :
+ * celui des associations extérieures pour le profil « Association extérieure », celui des
+ * associations de la commune pour tout autre profil (ou sans profil). La collectivité règle les
+ * deux séparément, secteur par secteur.
+ */
+export function reglageDesAssociations(
+  reglages: { commune: Record<string, boolean>; exterieure: Record<string, boolean> },
+  profilCode: string | null | undefined,
+): Record<string, boolean> {
+  return profilCode === PROFIL_ASSOCIATION_EXTERIEURE ? reglages.exterieure : reglages.commune;
+}
+
 /**
  * Les associations sont-elles dispensées de payer sur ce secteur ? `paient` : le réglage par
  * secteur (« Les associations paient ») ; un secteur absent paie.

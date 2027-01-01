@@ -93,9 +93,9 @@ Processus et circuits, guide chapitre 12) :
 
 | Circuit | Reçoit | Service | Étape |
 | --- | --- | --- | --- |
-| Équipements sportifs | Tout espace du secteur Sports | Service des sports (Karim) | Visa de l'élu si la gratuité est accordée à la main |
-| Salles · associations | Une salle demandée par une association | Vie associative (Sophie) | Idem, et visa de l'élu **avant une réquisition** |
-| Salles · particuliers et entreprises | Une salle demandée par un particulier ou une entreprise | Communication (Camille, Nadia, Sophie) | Idem, visa du responsable **avant un refus**, visa de l'élu **avant une retenue sur caution** et visa de la régie **avant de facturer** un dossier d'au moins 1 000 € |
+| Équipements sportifs | Tout espace du secteur Sports | Service des sports (Karim) | Aucune |
+| Salles · associations | Une salle demandée par une association | Vie associative (Sophie) | Visa de l'élu **avant une réquisition** |
+| Salles · particuliers et entreprises | Une salle demandée par un particulier ou une entreprise | Communication (Camille, Nadia, Sophie) | Visa du responsable **avant un refus**, visa de l'élu **avant une retenue sur caution** et visa de la régie **avant de facturer** un dossier d'au moins 1 000 € |
 | Terrain multisport · réservation simple | Toute demande du Terrain multisport, avant « Équipements sportifs » | Service des sports (Karim) | Aucune ; son **parcours est réduit** : ni convention à signer, ni demande de complément (scénario 20) |
 | Circuit standard | Tout le reste (services de la Ville…) | — | Aucune |
 
@@ -103,7 +103,8 @@ Camille Roche est responsable de la Communication. La directrice de la communica
 Vasseur (personnage fictif, sans compte), signe les conventions de la Communication et celles de
 la Vie associative ; le Service des sports n'a pas de signataire, celui de la collectivité signe
 pour lui. La délégation « Sports, vie associative et fêtes » est confiée à Pierre Durand. Le
-dossier R260008 attend déjà son visa.
+dossier R260006 (un anniversaire, Salle Gabriel Péri) attend déjà le visa de Camille : Sophie
+envisage de le refuser.
 
 Deux circuits de subvention complètent le jeu : les demandes des **associations sportives** sont
 instruites par le Service des sports (Karim), les **autres** par la Vie associative (Sophie) ;
@@ -115,8 +116,8 @@ Un circuit « Campagnes de créneaux » demande le visa de l'élu avant que les 
 campagne soient prévenus (scénario 5). Toutes les étapes du jeu se closent à la première
 réponse ; le scénario 14 montre les règles « tous » et « majorité ».
 
-Trois étapes ont déjà reçu leur réponse (un visa de gratuité sur R260027, deux visas du
-responsable sur les refus R260037 et R260039, dont un hors délai) : elles alimentent l'onglet
+Deux étapes ont déjà reçu leur réponse (deux visas du responsable sur les refus R260037 et
+R260039, dont un hors délai) : elles alimentent l'onglet
 **Délais** de « Mes étapes ».
 
 ### Comment lire un scénario
@@ -327,32 +328,25 @@ s'inscrire : sa fiche est à valider et elle, elle paiera.
 | 7 | Sophie | Section **Factures & caution** du dossier. | Section vide : ni acompte ni solde (mise à disposition gratuite), ni caution (secteur Salles). |
 | 8 | Sophie | **Valorisation** (ch. 7.5), exercice de l'année du gala (2027 s'il tombe en janvier), ligne Around dance, dépliez « N dossiers ». | Le dossier compte dans les heures mises à disposition et dans l'**avantage en nature** (valeur de référence moins redevance nulle). |
 
-### B. La gratuité accordée à la main
-
-| # | Qui | Action | Constat |
-| --- | --- | --- | --- |
-| 9 | Sophie | **+ Nouvelle réservation** pour **Martine Dupont** (particulier), Salle Gabriel Péri, dans trois semaines ; dans Décision, activez **Mise à disposition gratuite** sans fondement. | Refus : le fondement est obligatoire. |
-| 10 | Sophie | **Mise à disposition gratuite** est restée activée après le refus : saisissez le **Fondement de la gratuité** (« Intérêt général – fête de quartier »), statut initial « Confirmée ». | Le dossier naît **À traiter**, pas « Confirmée » : son circuit soumet la gratuité accordée à la main au **visa de l'élu**. Carte **Circuit** : « L'acceptation attend : Visa gratuité », étape « En attente » ; historique « Dossier retenu par son circuit ». La pastille « À traiter » est suivie d'une seconde, orange, « Visa » (au survol : « Visa gratuité demandé le … à : Élu · Sports, vie associative et fêtes. »). |
-| 10 bis | Pierre | **Mes étapes** (compteur à 2 avec R260008) : ouvrez le dossier, puis **Visa accordé** avec un commentaire. | L'étape passe « Visa accordé » ; Sophie est prévenue par la cloche. |
-| 10 ter | Sophie | Rouvrez le dossier, **Approuver** en laissant la gratuité et son fondement. | **À signer** ; pastille **Gratuité** dans Montants ; redevance et caution à zéro ; aucune facture. Essayez avant le visa : l'approbation est retenue avec un message jaune. |
-
-### C. L'association extérieure à valider
+### B. L'association extérieure à valider
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 11 | Josette | Portail › **Mon organisation**. | « En attente de validation » ; profil « Association extérieure » déduit du code postal. |
 | 12 | Sophie | **Usagers** › onglet **À valider**, puis cherchez GAMA dans **Tous**. | L'onglet est vide pour elle : GAMA est une association sportive, son service de référence est le Service des sports. Sur la fiche : « Service de référence : Service des sports », pas de bouton **Valider**. |
 | 13 | Karim | **Usagers** › onglet **À valider** › GAMA (ch. 5.3), puis **Valider**. | Pastille « À valider », pièces attendues manquantes ; la fiche est validée ; courriel aux membres dans la console. |
-| 14 | Josette | Demandez la Salle Gabriel Péri, une journée dans trois semaines. | Le devis est **gratuit** malgré le tarif « Association extérieure » (150 € la journée) : le jeu de démonstration ne fait pas payer les associations sur le secteur Salles (Paramètres › Réservations, tableau « Associations, par secteur »). Aucune caution ne lui est demandée non plus. Sur un équipement sportif, la grille s'applique. |
+| 14 | Josette | Demandez la Salle Gabriel Péri, une journée dans trois semaines. | Le devis est **gratuit** malgré le tarif « Association extérieure » (150 € la journée) : le jeu de démonstration ne fait payer sur le secteur Salles ni les associations de la commune ni les associations extérieures (Paramètres › Réservations, tableau « Associations, par secteur » : les deux se règlent à part ; « Paient la redevance » activé pour les extérieures, Josette paierait 150 €). Aucune caution ne lui est demandée non plus. Sur un équipement sportif, la grille s'applique. |
 | 15 | Sophie | **Usagers** › onglet **Pièces à vérifier** (ch. 5.5). | Les organisations dont une pièce datée a expiré ou expire bientôt (une pièce manquante n'y figure pas : onglet vide sur le jeu de démonstration). |
 
 **Règles illustrées** — la gratuité d'une association châtillonnaise vient de la **grille**
-(tarif nul de son profil), pas d'une décision au cas par cas ; la gratuité **accordée** exige un
-fondement, qui figure sur la convention ; sans acompte, la signature confirme ; ce qui est
+(tarif nul de son profil), ou du réglage « Associations, par secteur », jamais d'une décision au cas par cas : aucun agent
+n'accorde la gratuité à la main (la saisie d'une réservation et le panneau Approuver n'ont pas
+d'interrupteur de gratuité) ; sans acompte, la signature confirme ; ce qui est
 gratuit est quand même **valorisé** en fin d'année.
 
-> **Écart E8** — À confirmer avec la Ville : la gratuité vaut-elle pour toutes les associations
-> ou pour les seules associations châtillonnaises ? Est-elle plafonnée dans l'année ?
+> **Écart E8** — La règle se paramètre (tableau « Associations, par secteur » : associations de
+> la commune, associations extérieures). Reste à connaître les valeurs de la Ville, et si la
+> gratuité est plafonnée dans l'année.
 >
 > **Écart E1, traité** — À l'étape 4, la carte **Circuit** indique « Dossier confié à Vie
 > associative » ; les dossiers du scénario 2 le sont à la Communication (scénario 15).
@@ -566,11 +560,11 @@ budget.
 | 3 | Pierre | **Planning**, **Réservations**, **Usagers**, **Paiements**. | Tout se lit ; aucun bouton de création, de décision ou de modification. |
 | 4 | Pierre | **Valorisation**. | Le total des aides par association. Il a aussi le bouton **Figer l'exercice et déposer les attestations**, parce que le rôle Élu a l'écriture sur les subventions : à noter « À revoir », ce geste revient au service. |
 | 5 | Pierre | **Subventions** : donnez un avis (scénario 8). | Avec le visa, la seule autre action de l'élu. |
-| 6 | Pierre | **Mes étapes** : le dossier R260008 attend son visa. Ouvrez-le, puis **Visa refusé** avec un motif. | Il lit tout le dossier sans bouton de décision ; le refus exige un motif ; côté Sophie (le dossier, à la Salle Henri Matisse, relève de la Vie associative), l'approbation reste retenue et l'étape se **redemande**. |
+| 6 | Pierre | **Mes étapes**. | « Rien ne vous attend » sur le jeu de démonstration : aucun circuit ne lui demande de visa avant une acceptation. Un visa lui parvient quand un circuit le prévoit : la réquisition du créneau d'une association (scénario 7), l'attribution d'une campagne (scénario 5). Il lit alors tout le dossier sans bouton de décision et répond **Visa accordé** ou **Visa refusé** (le refus exige un motif). L'onglet **Toutes les étapes en attente** lui montre le visa attendu d'une autre personne (R260006), sans bouton. |
 
 > **Écart E3, traité en partie** — Le module Processus et circuits permet de soumettre une
 > acceptation, un refus, une annulation ou une réquisition à un avis ou à un visa d'élu. Le jeu
-> de démonstration le fait pour la gratuité accordée à la main (scénario 4) et pour la
+> de démonstration le fait pour la
 > réquisition du créneau d'une association (scénario 7). Notez les autres décisions où vous
 > attendriez un élu : dérogation au délai, refus, annulation (ajoutez l'étape vous-même au
 > scénario 14). L'attribution des créneaux d'une campagne est visée par l'élu au scénario 5.
@@ -719,7 +713,7 @@ le décrit, on le simule, on le publie, on le vérifie.
 | 11a | Sophie | Sur ce dossier : **Passer à la version 2**, confirmez. | La carte affiche **v2** ; une étape déjà demandée y figure toujours avec sa réponse ; l'historique porte « Circuit : passage à la version 2 ». La relecture ajoutée à l'étape 3 s'applique désormais à ce dossier s'il est ouvert au public. |
 | 12 | Administrateur | Service **Vie associative** : **Suppléé par** Communication, du jour à dans une semaine. Ajoutez au circuit « Salles · associations » une étape adressée au « service du dossier », publiez, provoquez-la. | Les comptes de la Communication reçoivent l'étape de la Vie associative pendant la période, plus après. |
 | 13 | Administrateur | Ajoutez une étape « Visa de l'élu » sur le critère « Demande hors du délai de l'espace », publiez ; avec Sophie, saisissez une réservation en **passant outre le délai**, statut initial « Acceptée ». | Le dossier naît « À traiter » et attend le visa. |
-| 13a | Administrateur | Sur l'étape « Visa gratuité » du circuit **Salles · associations** : **En copie** : Communication. **Publier** ; Sophie fait passer R260008, qui attend déjà son visa, sur la nouvelle version. | La carte Circuit du dossier nomme, après « en copie : », les membres de la Communication. Quand Pierre répond, Camille reçoit la réponse par la cloche ; quand une étape en copie est demandée ou redemandée, elle reçoit « Pour information ». Ce visa n'apparaît pas dans ses **Mes étapes**. |
+| 13a | Administrateur | Sur l'étape « Visa refus » du circuit **Salles · particuliers et entreprises** : **En copie** : Vie associative. **Publier** ; Sophie fait passer R260006, qui attend déjà ce visa, sur la nouvelle version. | La carte Circuit du dossier nomme, après « en copie : », les membres de la Vie associative. Quand Camille répond, ils reçoivent la réponse par la cloche ; quand une étape en copie est demandée ou redemandée, ils reçoivent « Pour information ». Ce visa n'apparaît pas dans ses **Mes étapes**. |
 | 13b | Administrateur, puis Sophie | Circuit **Salles · associations** : étape « Visa de l'élu avant d'annuler », moment **Avant une annulation par la collectivité**, **Publier** ; R260003 (twirling du jeudi soir) passe sur la nouvelle version. Sophie bloque la **Salle de la Folie Desmares** (onglet **Blocages**) le mercredi du prochain Conseil municipal (R260022) et le lendemain, motif « Dégât des eaux ». | L'aperçu indique pour R260003 « Avant l'annulation : Visa de l'élu avant d'annuler ». Après **Fermer l'espace** : le créneau du Conseil municipal (R260022), s'il tombe sur ces deux jours, est annulé, celui de R260003 reste en place, et Pierre reçoit le visa avec la période et le motif. |
 | 13c | Administrateur, puis Sophie | Circuit **Salles · particuliers et entreprises**, étape « Visa facturation » : une **Consigne** (« Vérifier le RIB et le devis signé ») et **Joindre le document du dossier**. **Publier** ; R260015 (accepté, plus de 1 000 €) passe sur la nouvelle version. Sophie régénère sa convention (section **Documents** ; facultatif, elle est sinon éditée d'office à la signature), la marque signée (**Marquer signée (papier)**), puis tente **Facturer l'acompte** (section **Factures & caution**). | Le logigramme porte « avec consigne · document joint » sur l'étape. L'acompte ne part pas d'office à la signature : le visa de la régie est demandé, l'historique porte « Facture en attente », et l'émission reste retenue (« La facture n'est pas encore émise : son circuit demande une étape préalable… »). Dans la console, le courriel à Hélène porte la consigne et « [pièce jointe] convention-R260015-signee.pdf ». |
 | 14 | Administrateur | **Paramètres › Modules** : désactivez **Processus et circuits**. | « Mes étapes » et la carte Circuit disparaissent ; une demande s'accepte sans étape. Réactivez. |
@@ -728,7 +722,7 @@ le décrit, on le simule, on le publie, on le vérifie.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| a | Sophie | **Mes étapes** › onglet **Délais**. | Trois réponses reçues, un délai médian, une réponse hors délai, une étape en attente. Par étape : le visa de gratuité et le visa sur le refus ; par service : Communication, sports, Vie associative. |
+| a | Sophie | **Mes étapes** › onglet **Délais**. | Deux réponses reçues, un délai médian, une réponse hors délai, une étape en attente. Par étape : le visa sur le refus ; par service : la Communication. |
 | b | Sophie | Après les étapes 8 à 10 ci-dessus, revenez sur l'onglet. | La relecture de la Communication y figure, avec son délai de quelques minutes. |
 | c | Sophie | Boutons **3 mois**, **6 mois**. | La période se resserre sur les étapes demandées depuis cette date. |
 
@@ -815,7 +809,7 @@ mêmes droits pendant sa période ; un service peut voir tous les espaces sans r
 **Situation** — Sans rien régler : on prend tour à tour les comptes de Nadia, de Camille et
 d'Hélène pour voir ce que chaque service peut faire, et ce que l'usager en perçoit. Si la
 suppléance de la Vie associative posée aux scénarios 14 ou 15 court encore, retirez-la d'abord :
-sinon Nadia et Camille décident aussi pour la Vie associative. Les étapes sur le visa de R260008
+sinon Nadia et Camille décident aussi pour la Vie associative. Les étapes sur le visa de R260006
 (échéance, retard, silence qui vaut accord) supposent qu'il attend encore et que son circuit est
 en version 1 : après le scénario 14, rechargez le jeu de démonstration avant de les jouer.
 
@@ -835,19 +829,19 @@ en version 1 : après le scénario 14, rechargez le jeu de démonstration avant 
 | 6b | Sophie | **Subventions** › onglet **Toutes** › filtre **Service des sports**, puis **Sans service**. | Les dossiers des associations sportives ; puis le seul brouillon, qui n'a pas encore de service. |
 | 6d | Sophie, puis Karim | Sophie : Administration › **Processus et circuits**, ouvrez un circuit, puis **Simuler**. Karim : cherchez la même entrée. | Sophie consulte tout (logigramme, versions, simulation, export) sans aucun bouton de modification : le rôle Gestionnaire a la lecture. Karim n'a pas l'entrée de menu. Un administrateur donne l'écriture à un rôle dans **Rôles & permissions**, colonne **Processus et circuits**. |
 | 6c | Karim, puis Jean-Luc | Karim : sur S270002, **Renvoyer comme incomplet** avec un motif. Jean-Luc : portail › **Mes subventions** › le dossier. | Dans la console, le courriel est signé « Service des sports, Ville de Châtillon » avec le courriel du service. Sur le portail, le bandeau indique « Votre interlocuteur : Service des sports ». |
-| 7 | Sophie | Sur R260008 : la carte **Circuit** indique l'échéance du visa attendu de l'élu. | — |
+| 7 | Sophie | Sur R260006 : la carte **Circuit** indique « Le refus attend : Visa refus » et l'échéance du visa attendu de la responsable, Camille. | — |
 | 8 | Vous | Laissez passer l'échéance, ou avancez-la en base, puis lancez `pnpm tsx scripts/executer-tache.ts relances_etapes`. | « 1 étape(s) en retard relancée(s) » ; relancée une seconde fois : 0. |
-| 9 | Pierre | Tableau de bord, cloche, **Mes étapes**. | Alerte « 1 étape de circuit en retard », notification « En retard · Visa gratuité », échéance en rouge. Dans la console de l'étape 8, le courriel « En retard : Visa gratuité · R260008 » lui est adressé. |
-| 10 | Sophie | Cloche, puis historique de R260008. | « Étape en retard · R260008 » (elle est responsable du service) ; l'historique porte « Étape en retard relancée ». |
+| 9 | Camille | Tableau de bord, cloche, **Mes étapes**. | Alerte « 1 étape de circuit en retard », notification « En retard · Visa refus · R260006 », échéance en rouge. Dans la console de l'étape 8, le courriel « En retard : Visa refus · R260006 » lui est adressé. |
+| 10 | Sophie | Historique de R260006. | « Étape en retard relancée ». La responsable du service est aussi prévenue du retard : ici c'est Camille, déjà relancée comme intervenante. |
 
-**Variante — le silence vaut accord** (dossier R260008)
+**Variante — le silence vaut accord** (dossier R260006)
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| a | Administrateur | Circuit **Salles · associations** › étape « Visa gratuité » : **À l'échéance, sans réponse** : **Tenir l'étape pour accordée**. **Publier**. | Le logigramme porte « accord d'office à l'échéance ». Sans délai sur l'étape, la publication serait refusée. |
-| b | Sophie | Sur R260008 : **Passer à la version 2**. | Le visa en attente suit le dossier. |
+| a | Administrateur | Circuit **Salles · particuliers et entreprises** › étape « Visa refus » : **À l'échéance, sans réponse** : **Tenir l'étape pour accordée**. **Publier**. | Le logigramme porte « accord d'office à l'échéance ». Sans délai sur l'étape, la publication serait refusée. |
+| b | Sophie | Sur R260006 : **Passer à la version 2**. | Le visa en attente suit le dossier. |
 | c | Vous | Laissez passer l'échéance, ou avancez-la en base, puis lancez `pnpm tsx scripts/executer-tache.ts relances_etapes`. | « 1 tenue(s) pour accordée(s) ». |
-| d | Sophie | Cloche, puis R260008. | « Visa accordé d'office · R260008 » ; la carte Circuit indique « Visa accordé … d'office : sans réponse à l'échéance » ; **Approuver** aboutit. |
+| d | Sophie | Cloche, puis R260006. | « Visa accordé d'office · R260006 » ; la carte Circuit indique « Visa accordé … d'office : sans réponse à l'échéance » ; **Décliner** aboutit. |
 
 **Variante — un avis de subvention en retard** (dossier S270002 du TTMC)
 

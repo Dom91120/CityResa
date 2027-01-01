@@ -1,8 +1,7 @@
 # Scénario 4 — Vie associative : une association réserve une salle
 
 **Ce que l'on va faire** — Around dance, association châtillonnaise, demande la Salle de la Folie
-Desmares pour son gala : la mise à disposition est gratuite. On accorde ensuite une gratuité à la
-main, soumise au visa de l'élu. Enfin, une association de Fontenay vient de s'inscrire : sa fiche
+Desmares pour son gala : la mise à disposition est gratuite. Ensuite, une association de Fontenay vient de s'inscrire : sa fiche
 est à valider et elle, elle paiera.
 
 **Durée** — 25 minutes.
@@ -100,86 +99,12 @@ sont données en relatif : choisissez un jour hors jours fériés.
     **Heures** mises à disposition et dans l'**Avantage en nature** : la valeur de référence
     moins une redevance nulle.
 
-## B. La gratuité accordée à la main
-
-> **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, membre de la Communication). Fenêtre du
-> back-office, compte `sophie.martin@exemple.fr`.
-
-12. Dans la barre du haut, cliquez sur **+ Nouvelle réservation**. Dans **Espace à réserver**,
-    choisissez **Salle Gabriel Péri**, puis cliquez sur **Appliquer**. Dans **Demandeur**,
-    choisissez **Martine Dupont** (particulier).
-
-13. Dans **Créneau**, saisissez une **Date** dans **trois semaines**, une **Heure de début** et
-    une **Heure de fin**. Dans **Événement**, saisissez un objet, par exemple `Fête de
-    quartier`, et un nombre de participants.
-
-14. Dans **Décision**, activez **Mise à disposition gratuite** et laissez vide le champ
-    **Fondement de la gratuité**, en face. Cliquez sur **Créer la réservation**.
-
-    ✔ **Résultat attendu** : la saisie est refusée, car le fondement est obligatoire :
-    « Indiquez le fondement de la gratuité (délibération, convention, intérêt général…). »
-
-15. La page s'est réaffichée avec votre saisie, **Mise à disposition gratuite** toujours
-    activée. Dans **Fondement de la gratuité**, saisissez `Intérêt général – fête de
-    quartier`. Dans **Statut initial**, choisissez « Confirmée ». Cliquez sur **Créer la
-    réservation**.
-
-    ✔ **Résultat attendu** : le dossier naît au statut **À traiter**, et non « Confirmée » :
-    son circuit soumet la gratuité accordée à la main au **visa de l'élu**. La carte
-    **Circuit** indique « L'acceptation attend : Visa gratuité », avec l'étape
-    « En attente ». La section **Historique** porte « Dossier retenu par son circuit ». En
-    tête de fiche, la pastille « À traiter » est suivie d'une seconde, orange, « Visa » ; au
-    survol, elle précise « Visa gratuité demandé le … à : Élu · Sports, vie associative et fêtes. ».
-
-16. Sans attendre le visa, cliquez sur **Approuver**, laissez la gratuité et son fondement, puis
-    cliquez sur **Approuver**.
-
-    ✔ **Résultat attendu** : l'approbation est retenue, avec un message jaune. Le dossier reste
-    **À traiter**.
-
-17. Déconnectez-vous : en bas à gauche, cliquez sur le nom **Sophie Martin**, puis sur
-    **Déconnexion**.
-
-> **Vous êtes** Pierre Durand, élu (rôle Élu). Fenêtre du back-office, compte
-> `pierre.durand@exemple.fr`.
-
-18. Connectez-vous avec le compte de Pierre. Regardez l'entrée **Mes étapes** du menu de gauche,
-    puis cliquez dessus.
-
-    ✔ **Résultat attendu** : le compteur de **Mes étapes** est à 2 : le dossier de Martine et
-    le dossier R260008, qui attendait déjà son visa.
-
-19. Cliquez sur le dossier de Martine pour le lire, puis revenez à **Mes étapes**. Sur sa ligne,
-    cliquez sur la coche **Visa accordé** ; dans la fenêtre qui s'ouvre, saisissez un **Commentaire
-    (facultatif)**, puis cliquez sur **Visa accordé**.
-
-    ✔ **Résultat attendu** : l'étape passe « Visa accordé » et quitte la liste de Pierre.
-    Sophie est prévenue par la cloche (vous le vérifierez à l'étape 21).
-
-20. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.
-
-> **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, membre de la Communication). Fenêtre du
-> back-office, compte `sophie.martin@exemple.fr`.
-
-21. Reconnectez-vous avec le compte de Sophie. Regardez la cloche des notifications, dans la
-    barre du haut.
-
-    ✔ **Résultat attendu** : une notification annonce la réponse de Pierre.
-
-22. Rouvrez le dossier de Martine (dans **Réservations**, onglet **À traiter**). Cliquez sur
-    **Approuver**, laissez **Mise à disposition gratuite** activée avec son fondement, puis
-    cliquez sur **Approuver**.
-
-    ✔ **Résultat attendu** : le statut passe à **À signer**. L'en-tête de la section
-    **Montants** porte la pastille **Gratuité**. La redevance et la caution sont à zéro. Aucune
-    facture n'est émise.
-
-## C. L'association extérieure à valider
+## B. L'association extérieure à valider
 
 > **Vous êtes** Josette Nickels, usager (association extérieure GAMA). Fenêtre de navigation
 > privée, compte `josette.nickels@exemple.fr`.
 
-23. Dans la fenêtre privée, déconnectez Sandra (clic sur le prénom **Sandra** en haut à droite,
+12. Dans la fenêtre privée, déconnectez Sandra (clic sur le prénom **Sandra** en haut à droite,
     puis **Déconnexion**) et connectez-vous avec le compte de Josette. En haut à droite, cliquez
     sur le prénom **Josette**, puis sur **Mon organisation**.
 
@@ -189,53 +114,55 @@ sont données en relatif : choisissez un jour hors jours fériés.
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, responsable de la Vie associative).
 > Fenêtre du back-office, compte `sophie.martin@exemple.fr`.
 
-24. Dans la fenêtre du back-office, cliquez sur **Usagers** dans le menu de gauche, puis sur
+13. Dans la fenêtre du back-office, cliquez sur **Usagers** dans le menu de gauche, puis sur
     l'onglet **À valider**.
 
     ✔ **Résultat attendu** : l'onglet est vide pour Sophie. GAMA est une association sportive :
     son service de référence est le Service des sports.
 
-25. Cliquez sur l'onglet **Tous**, saisissez `GAMA` dans la recherche, puis ouvrez la fiche de
+14. Cliquez sur l'onglet **Tous**, saisissez `GAMA` dans la recherche, puis ouvrez la fiche de
     l'association.
 
     ✔ **Résultat attendu** : la fiche indique **Service de référence** : Service des sports.
     Aucun bouton **Valider** n'est proposé.
 
-26. Déconnectez-vous : cliquez sur **Sophie Martin** en bas à gauche, puis sur **Déconnexion**.
+15. Déconnectez-vous : cliquez sur **Sophie Martin** en bas à gauche, puis sur **Déconnexion**.
 
 > **Vous êtes** Karim Benali, agent (rôle Agent instructeur, Service des sports). Fenêtre du
 > back-office, compte `karim.benali@exemple.fr`.
 
-27. Connectez-vous avec le compte de Karim. Dans le menu de gauche, cliquez sur **Usagers**,
+16. Connectez-vous avec le compte de Karim. Dans le menu de gauche, cliquez sur **Usagers**,
     puis sur l'onglet **À valider**, puis ouvrez la fiche de GAMA.
 
     ✔ **Résultat attendu** : le titre porte la pastille **À valider**. Dans le bloc **Documents**,
     les **Pièces attendues** (statuts, attestation d'assurance) sont marquées **Manquante**.
 
-28. Cliquez sur **Valider**, en haut à droite.
+17. Cliquez sur **Valider**, en haut à droite.
 
     ✔ **Résultat attendu** : la fiche est validée. Dans la console du serveur, un courriel
     simulé prévient les membres de l'association.
 
-29. Déconnectez-vous : cliquez sur **Karim Benali** en bas à gauche, puis sur **Déconnexion**.
+18. Déconnectez-vous : cliquez sur **Karim Benali** en bas à gauche, puis sur **Déconnexion**.
 
 > **Vous êtes** Josette Nickels, usager (association extérieure GAMA). Fenêtre de navigation
 > privée, compte `josette.nickels@exemple.fr`.
 
-30. Dans la fenêtre privée, cliquez sur **Espaces**, puis sur la **Salle Gabriel Péri**, puis
+19. Dans la fenêtre privée, cliquez sur **Espaces**, puis sur la **Salle Gabriel Péri**, puis
     sur **Demander une réservation**. Saisissez une **Date** dans **trois semaines** et des
     heures qui couvrent la journée.
 
     ✔ **Résultat attendu** : le devis est **gratuit**, malgré le tarif « Association
-    extérieure » de 150 € la journée : le jeu de démonstration ne fait pas payer les
-    associations sur le secteur Salles (Paramètres › Réservations, tableau « Associations, par secteur »). Aucune caution ne
+    extérieure » de 150 € la journée : le jeu de démonstration ne fait payer sur le secteur Salles
+    ni les associations de la commune ni les associations extérieures (Paramètres › Réservations,
+    tableau « Associations, par secteur » : les deux se règlent à part ; « Paient la redevance »
+    activé pour les extérieures, Josette paierait 150 €). Aucune caution ne
     lui est demandée non plus ; sur un équipement sportif, la grille s'applique. Vous pouvez quitter le formulaire avec **Annuler**,
     sans envoyer la demande.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, responsable de la Vie associative).
 > Fenêtre du back-office, compte `sophie.martin@exemple.fr`.
 
-31. Reconnectez-vous avec le compte de Sophie. Dans le menu de gauche, cliquez sur **Usagers**,
+20. Reconnectez-vous avec le compte de Sophie. Dans le menu de gauche, cliquez sur **Usagers**,
     puis sur l'onglet **Pièces à vérifier**.
 
     ✔ **Résultat attendu** : la liste des organisations dont une pièce datée a expiré ou expire
@@ -246,12 +173,15 @@ sont données en relatif : choisissez un jour hors jours fériés.
 
 - La gratuité d'une association châtillonnaise vient de la **grille** (tarif nul de son profil),
   pas d'une décision au cas par cas.
-- La gratuité **accordée** à la main exige un fondement, qui figure sur la convention.
+- Aucun agent n'accorde la gratuité à la main : elle tient aux règles de la collectivité, les
+  mêmes pour toutes les associations d'une même catégorie. Ni la saisie d'une réservation ni le
+  panneau **Approuver** n'ont d'interrupteur de gratuité.
 - Sans acompte, la signature confirme le dossier.
 - Ce qui est gratuit est quand même **valorisé** en fin d'année.
 
-> **Écart E8** — À confirmer avec la Ville : la gratuité vaut-elle pour toutes les associations
-> ou pour les seules associations châtillonnaises ? Est-elle plafonnée dans l'année ?
+> **Écart E8** — La règle se paramètre (tableau « Associations, par secteur » : associations de
+> la commune, associations extérieures). Reste à connaître les valeurs de la Ville, et si la
+> gratuité est plafonnée dans l'année.
 >
 > **Écart E1, traité** — À l'étape 6, la carte **Circuit** indique « Dossier confié à Vie
 > associative » ; les dossiers du scénario 2 le sont à la Communication (scénario 15).

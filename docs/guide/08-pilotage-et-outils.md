@@ -142,7 +142,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 
 - Les mêmes indicateurs, graphiques, alertes et le bloc **À traiter** (ici les huit premières de treize demandes, toutes les salles confondues, puisque l'élu n'est pas limité à certains espaces).
 - Dans la barre du haut, seuls **Rechercher partout**, **Portail**, **Astuces** et la cloche apparaissent : le lien **+ Nouvelle réservation** est absent, faute de droit d'écriture sur les réservations.
-- Le bloc **Notifications** liste ce qui lui est adressé (sur la figure, un visa attendu sur le dossier R260008) ; il indique « Aucune notification. » quand l'élu n'a rien reçu.
+- Le bloc **Notifications** liste ce qui lui est adressé ; il indique « Aucune notification. » quand l'élu n'a rien reçu.
 
 **Comment faire**
 
@@ -151,36 +151,34 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 
 ## 8.5 Statistiques et export Excel
 
-**À quoi ça sert** — La page **Statistiques** détaille l'activité sur une période libre : demandes, taux d'acceptation, occupation, revenus, gratuités, classements. Elle permet d'exporter les chiffres dans un tableur.
+**À quoi ça sert** — La page **Statistiques** détaille l'activité sur une période libre : demandes, taux d'acceptation, occupation, revenus, classements. Elle permet d'exporter les chiffres dans un tableur.
 
 **Qui** — Tous les agents (l'entrée **Statistiques** est visible par tous les rôles du back-office).
 
 ![Page Statistiques](captures/statistiques.webp)
-*Figure — Les statistiques de décembre 2026 : huit indicateurs, occupation des espaces, nature des événements, demandes et revenus, répartition des usagers, statuts, carte des créneaux par jour et tranche horaire, classements et mises à disposition gracieuses.*
+*Figure — Les statistiques de décembre 2026 : sept indicateurs, occupation des espaces, nature des événements, demandes et revenus, répartition des usagers, statuts, carte des créneaux par jour et tranche horaire et classements.*
 
 **Ce que l'on voit**
 
 - **En-tête** : le rappel de la période et du nombre de réservations dont l'événement tombe dedans. À droite, les boutons **CSV** et **Classeur Excel**.
 - **Barre de période** : une liste **Période**, deux dates **Du** et **Au**, le bouton **Appliquer** et le rappel « Comparaison avec la période précédente de même durée ».
-- **Huit indicateurs** :
+- **Sept indicateurs** :
   - **Demandes reçues** (déposées sur la période) ;
   - **Réservations confirmées** (dont l'événement a lieu sur la période) ;
   - **Taux d'acceptation** (acceptées rapportées aux acceptées plus refusées) ;
   - **Délai moyen de traitement** (entre la demande et la décision) ;
   - **Heures réservées** ;
   - **Revenus encaissés** (hors cautions) ;
-  - **Mises à disposition gracieuses** (valeur théorique des réservations gratuites) ;
   - **Annulées ou refusées**.
 - **Graphiques** : **Occupation des espaces** (barres horizontales en pourcentage), **Nature des événements** (anneau), **Demandes et revenus sur 12 mois**, **Répartition des usagers** (nombre et pourcentage), **Réservations par statut** (barres colorées).
 - **Créneaux par jour et tranche horaire** : un tableau croisé des jours de la semaine (lundi à dimanche) et des tranches de deux heures ; plus la case est foncée, plus il y a d'heures réservées. Utile pour repérer les heures creuses.
-- **Top 10 des espaces** (heures, nombre de réservations et revenus) et **Top 10 des usagers** (type, réservations, heures, montant, gratuités). Les liens **Espaces** et **Usagers** ouvrent les listes complètes.
-- **Mises à disposition gracieuses par bénéficiaire** : la valeur théorique, au tarif de l'usager, de ce qui a été accordé gratuitement (le bloc n'apparaît que si une gratuité a été accordée sur la période ; sur la figure, une ligne : Médéric Formation, 240 €).
+- **Top 10 des espaces** (heures, nombre de réservations et revenus) et **Top 10 des usagers** (type, réservations, heures, montant). Les liens **Espaces** et **Usagers** ouvrent les listes complètes.
 
 **Comment faire**
 
 1. Choisissez une période toute faite dans la liste **Période**, ou saisissez une date de début dans **Du** et une date de fin dans **Au**.
 2. Cliquez sur **Appliquer**.
-3. Pour obtenir un fichier Excel, cliquez sur **Classeur Excel**. Le classeur contient quatre onglets : **Réservations** (une ligne par dossier), **Espaces** (heures réservées, taux d'occupation, nombre de créneaux), **Usagers** (réservations, heures, montant, gratuités) et **Synthèse** (les indicateurs).
+3. Pour obtenir un fichier Excel, cliquez sur **Classeur Excel**. Le classeur contient quatre onglets : **Réservations** (une ligne par dossier), **Espaces** (heures réservées, taux d'occupation, nombre de créneaux), **Usagers** (réservations, heures, montant) et **Synthèse** (les indicateurs).
 4. Pour une simple liste des réservations de la période, cliquez sur **CSV**.
 
 **Règles à connaître**

@@ -77,8 +77,6 @@ function retourSaisie(form: FormData): string {
     // La décision de l'agent : sans elle, un refus (délai, conflit) rendrait le formulaire sur
     // « À traiter » et le dossier se créerait dans un autre statut que celui choisi.
     "statut_initial",
-    "gratuit",
-    "gratuit_motif",
   ]) {
     const v = champ(form, k);
     if (v) p.set(k === "espace_id" ? "espace" : k, v);
@@ -134,13 +132,7 @@ async function appliquerChoix(
   r: ReservationComplete,
   options: { id: number; quantite: number }[],
   materiels: { id: number; quantite: number }[],
-  gratuit: boolean,
-  gratuitMotif: string | null = null,
 ): Promise<void> {
-  if (gratuit && !gratuitMotif?.trim())
-    throw new UserFacingError(
-      "Indiquez le fondement de la gratuité (délibération, convention, intérêt général…).",
-    );
   const [opts, mats] = await Promise.all([
     options.length
       ? prisma.option.findMany({ where: { id: { in: options.map((o) => o.id) } } })
@@ -187,7 +179,7 @@ async function appliquerChoix(
         }),
       ),
   ]);
-  const devis = await recalculerMontants(r.id, gratuit, gratuitMotif);
+  const devis = await recalculerMontants(r.id);
   await Promise.all([
     ...opts.map((o) =>
       prisma.reservationOption.updateMany({
@@ -259,13 +251,7 @@ async function statut({ user, r, fiche }: Contexte, form: FormData): Promise<Res
     }
   }
   if (nouveau === "acceptee" || (nouveau === "confirmee" && coche(form, "appliquer_choix"))) {
-    await appliquerChoix(
-      r,
-      lireChoix(form, "option"),
-      lireChoix(form, "materiel"),
-      coche(form, "gratuit"),
-      champOuNull(form, "gratuit_motif"),
-    );
+    await appliquerChoix(r, lireChoix(form, "option"), lireChoix(form, "materiel"));
   }
   // Processus : une étape préalable du circuit (relecture, visa) retient l'acceptation.
   if (

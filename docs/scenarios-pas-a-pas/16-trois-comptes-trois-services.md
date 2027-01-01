@@ -23,7 +23,7 @@ encore (Administration › **Processus et circuits** › **Services** › crayon
 associative** › **Suppléé par** : « — personne — ») : tant qu'elle dure, Nadia et Camille
 décident aussi pour la Vie associative, et les constats des parties A, D et E ne tiennent plus.
 
-Les parties J et K supposent que le dossier R260008 attend encore son visa et que son circuit
+Les parties J et K supposent que le dossier R260006 attend encore son visa et que son circuit
 est en version 1. Le scénario 14 accorde ce visa et republie le circuit : si vous l'avez joué,
 rechargez le jeu de démonstration (`pnpm db:demo --reset`) avant ces deux parties.
 
@@ -288,11 +288,11 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
-32. Déconnectez Karim et connectez-vous avec le compte de Sophie. Ouvrez le dossier R260008 et
+32. Déconnectez Karim et connectez-vous avec le compte de Sophie. Ouvrez le dossier R260006 et
     lisez la carte **Circuit**.
 
-    ✔ **Résultat attendu** : la carte indique l'échéance du visa attendu de l'élu (« attendu
-    le … », dix jours après la demande).
+    ✔ **Résultat attendu** : la carte indique « Le refus attend : Visa refus » et l'échéance du
+    visa attendu de la responsable (« attendu le … », deux jours après la demande).
 
 > **Vous êtes** vous-même, devant un terminal ouvert dans le dossier du projet. Aucun compte.
 
@@ -310,41 +310,42 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     ✔ **Résultat attendu** : « 0 étape(s) en retard relancée(s) ». Une étape en retard n'est
     relancée qu'une fois.
 
-> **Vous êtes** Pierre Durand, élu (rôle Élu). Fenêtre du back-office, compte
-> `pierre.durand@exemple.fr`.
+> **Vous êtes** Camille Roche, agent (rôle Agent, responsable de la Communication). Fenêtre du
+> back-office, compte `camille.roche@exemple.fr`.
 
-35. Déconnectez Sophie et connectez-vous avec le compte de Pierre. Lisez le **Tableau de bord**.
+35. Déconnectez Sophie et connectez-vous avec le compte de Camille. Lisez le **Tableau de bord**.
 
     ✔ **Résultat attendu** : une alerte « 1 étape de circuit en retard ».
 
 36. Cliquez sur la cloche.
 
-    ✔ **Résultat attendu** : une notification « En retard · Visa gratuité ».
+    ✔ **Résultat attendu** : une notification « En retard · Visa refus · R260006 ».
 
 37. Dans le menu de gauche, cliquez sur **Mes étapes**.
 
     ✔ **Résultat attendu** : l'échéance de l'étape est en rouge. Dans la console du serveur, à
-    la suite de la commande de l'étape 33, le courriel « En retard : Visa gratuité · R260008 » est adressé à Pierre.
+    la suite de la commande de l'étape 33, le courriel « En retard : Visa refus · R260006 » est adressé à Camille.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
-38. Déconnectez Pierre et connectez-vous avec le compte de Sophie. Cliquez sur la cloche.
+38. Déconnectez Camille et connectez-vous avec le compte de Sophie.
 
-    ✔ **Résultat attendu** : une notification « Étape en retard · R260008 ». Sophie la reçoit
-    parce qu'elle est responsable du service.
+    ✔ **Résultat attendu** : la responsable du service du dossier est prévenue du retard, elle
+    aussi ; ici c'est Camille, déjà relancée comme intervenante : Sophie ne reçoit rien.
 
-39. Ouvrez le dossier R260008 et dépliez la section **Historique**.
+39. Ouvrez le dossier R260006 et dépliez la section **Historique**.
 
     ✔ **Résultat attendu** : l'historique porte « Étape en retard relancée ».
 
-## K. Variante : le silence vaut accord (dossier R260008)
+## K. Variante : le silence vaut accord (dossier R260006)
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
 40. Déconnectez Sophie et connectez-vous avec le compte administrateur. Dans la rubrique
     **ADMINISTRATION**, cliquez sur **Processus et circuits** et ouvrez le circuit **Salles ·
-    associations**. Dans la section **Étapes du circuit**, cliquez sur l'étape « Visa gratuité » (son nom, suivi d'un crayon).
+    particuliers et entreprises**. Dans la section **Étapes du circuit**, cliquez sur l'étape
+    « Visa refus » (son nom, suivi d'un crayon).
 
 41. Dans **À l'échéance, sans réponse**, choisissez **Tenir l'étape pour accordée**, puis
     cliquez sur **Enregistrer**.
@@ -361,7 +362,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > `sophie.martin@exemple.fr`.
 
 43. Déconnectez l'administrateur et connectez-vous avec le compte de Sophie. Ouvrez le dossier
-    R260008. Dans la carte **Circuit**, cliquez sur le bouton **Passer à la version…** (il
+    R260006. Dans la carte **Circuit**, cliquez sur le bouton **Passer à la version…** (il
     porte le numéro de la version en service : 2 sur une base fraîche), puis sur
     **Confirmer**.
 
@@ -385,16 +386,16 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
 45. Dans la fenêtre du back-office, rechargez la page et cliquez sur la cloche.
 
-    ✔ **Résultat attendu** : une notification « Visa accordé d'office · R260008 ».
+    ✔ **Résultat attendu** : une notification « Visa accordé d'office · R260006 ».
 
-46. Ouvrez le dossier R260008 et lisez la carte **Circuit**.
+46. Ouvrez le dossier R260006 et lisez la carte **Circuit**.
 
     ✔ **Résultat attendu** : la carte indique « Visa accordé … d'office : sans réponse à
     l'échéance ».
 
-47. Cliquez sur **Approuver**, puis de nouveau sur **Approuver** dans le panneau qui s'ouvre.
+47. Cliquez sur **Décliner**, saisissez un motif et validez.
 
-    ✔ **Résultat attendu** : l'approbation aboutit, le visa ne la retient plus.
+    ✔ **Résultat attendu** : le refus aboutit, le visa ne le retient plus.
 
 ## L. Variante : un avis de subvention en retard (dossier S270002 du TTMC)
 

@@ -69,8 +69,6 @@ export default async function NouvelleReservationPage({
   const statutInitial = (["a_traiter", "acceptee", "confirmee"] as const).find(
     (s) => s === param(params, "statut_initial"),
   );
-  const gratuit = Boolean(param(params, "gratuit"));
-  const gratuitMotif = (param(params, "gratuit_motif") ?? "").slice(0, 300);
 
   const [espaces, organisations, natures, saison] = await Promise.all([
     espacesSaisie(page.user),
@@ -351,7 +349,6 @@ export default async function NouvelleReservationPage({
                 icone="check-check"
                 aide="Un agent peut créer un dossier déjà accepté ou confirmé."
               >
-                {/* Deux champs datés-décidés côte à côte ; la gratuité à part, son fondement en face. */}
                 <Grille colonnes={2}>
                   <Select
                     label="Statut initial"
@@ -370,28 +367,6 @@ export default async function NouvelleReservationPage({
                     aide="Facultatif : le créneau est bloqué jusqu'à cette date (18 h) ; sans confirmation, le dossier est libéré d'office."
                   />
                 </Grille>
-                <div className="grille grille-2 decision-gratuite">
-                  <Interrupteur
-                    label="Mise à disposition gratuite"
-                    name="gratuit"
-                    coche={gratuit}
-                    aide="Aucune redevance ni caution ; le fondement est alors obligatoire."
-                  />
-                  <div>
-                    <label className="form-label" htmlFor="f-gratuit_motif">
-                      Fondement de la gratuité
-                    </label>
-                    <input
-                      type="text"
-                      id="f-gratuit_motif"
-                      name="gratuit_motif"
-                      className="form-control"
-                      placeholder="Délibération, convention…"
-                      defaultValue={gratuitMotif}
-                      maxLength={300}
-                    />
-                  </div>
-                </div>
               </SectionForm>
 
               <div className="form-pied">

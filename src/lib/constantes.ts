@@ -295,7 +295,7 @@ const NATURE_DEMANDEE: Record<string, string> = {
 /**
  * La seconde pastille d'un dossier qu'un contrôle retient, posée à côté de celle du statut, qui
  * ne change pas : la nature du contrôle (« Visa »), l'icône disant qu'il est demandé. Son infobulle
- * nomme chaque contrôle attendu (« Visa gratuité »). Avec plusieurs contrôles, elle dit la nature
+ * nomme chaque contrôle attendu (« Visa refus »). Avec plusieurs contrôles, elle dit la nature
  * du premier ouvert et compte les autres (« +1 »). Rien sans contrôle en attente.
  */
 export function pastilleControle(
