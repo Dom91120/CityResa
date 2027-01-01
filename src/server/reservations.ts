@@ -16,6 +16,7 @@ import {
 } from "@/lib/acompte";
 import { fraisPrevus, lireBareme } from "@/lib/annulation";
 import {
+  acompteAttendu,
   RESERVATION_STATUS,
   type ReservationStatus,
   STATUTS_FERMES,
@@ -34,7 +35,7 @@ import {
   verifierRegles,
 } from "@/lib/creneaux";
 import { manquesDossier, nomRepresentant, phraseManques } from "@/lib/dossier-usager";
-import { tauxGeneralAcompte } from "@/lib/facturation";
+import { paieDAvance, tauxGeneralAcompte } from "@/lib/facturation";
 import { dateHeure, dateMoyenne, montant, plage } from "@/lib/libelles";
 import { proposable, retenuesDossier, retenuSurCreneaux } from "@/lib/materiel-stock";
 import { STATUTS_OPTION } from "@/lib/options";
@@ -1028,10 +1029,21 @@ export async function changerStatut(
   }
   // Là où la signature n'est pas suivie (module éteint, parcours sans « Signée »), une
   // acceptation confirme d'emblée ; et « Signée » ne se pose pas sur un parcours qui l'ignore.
-  const effectif = statutEffectif(parcours, nouveau, enabledIn(cfg, "signature"));
+  // Sur un parcours sans signature, un acompte attendu retient le dossier jusqu'à son règlement.
+  const effectif = statutEffectif(
+    parcours,
+    nouveau,
+    enabledIn(cfg, "signature"),
+    acompteAttendu(r, enabledIn(cfg, "paiements")),
+  );
+  /** Acceptée sans convention à signer, paiement attendu : « Signée » en base, sans signature. */
+  const accepteeARegler = effectif === "signee" && nouveau === "acceptee";
   const data: Prisma.ReservationUpdateInput = { status: effectif };
   // La décision : l'acceptation (ou la confirmation directe), ou le refus, qui la remplace.
-  if (effectif === "refusee" || (["acceptee", "confirmee"].includes(effectif) && !r.decisionAt)) {
+  if (
+    effectif === "refusee" ||
+    ((["acceptee", "confirmee"].includes(effectif) || accepteeARegler) && !r.decisionAt)
+  ) {
     data.decisionAt = now;
     data.decisionBy = acteur.name;
   }
@@ -1066,8 +1078,15 @@ export async function changerStatut(
       ? fraisPrevus(r, lireBareme(cfg.ANNULATION_BAREME), now)
       : null;
   await prisma.reservation.update({ where: { id }, data });
-  const libelle = RESERVATION_STATUS[effectif].label;
-  await historiser(id, libelle, opts.motif ?? opts.message ?? null, acteur.name);
+  const libelle = RESERVATION_STATUS[accepteeARegler ? "acceptee" : effectif].label;
+  await historiser(
+    id,
+    libelle,
+    opts.motif ??
+      opts.message ??
+      (accepteeARegler ? "Sans convention à signer : paiement attendu." : null),
+    acteur.name,
+  );
   // Les créneaux libérés intéressent la liste d'attente de l'espace.
   if (effectif === "annulee" || effectif === "refusee") {
     const { cloreEtapesOuvertes } = await import("@/server/circuits");
@@ -1119,9 +1138,22 @@ export async function changerStatut(
     return (await chargerReservation(id)) as ReservationComplete;
   }
   if (effectif === "signee") {
-    // Convention signée, acompte (ou totalité) attendu : il part tout de suite, avec la caution.
+    let dossier = maj;
+    if (accepteeARegler) {
+      // Pas de signature sur ce parcours : la convention se range au dossier, et l'usager
+      // apprend que son règlement confirmera la réservation.
+      const { genererConvention } = await import("@/server/convention");
+      await genererConvention(maj, acteur.name).catch((e) => console.error("[convention]", e));
+      dossier = (await chargerReservation(id)) as ReservationComplete;
+      await courrielUsager(dossier, "reservation_acceptee", {
+        suite: paieDAvance(dossier)
+          ? "Votre réservation sera confirmée à réception de votre paiement : la facture vous parvient par un second message."
+          : "Votre réservation sera confirmée à réception de l'acompte : la facture vous parvient par un second message.",
+      });
+    }
+    // Acompte (ou totalité) attendu : il part tout de suite, avec la caution.
     const { demarrerFacturation } = await import("@/server/facturation");
-    if (await sansEchec(demarrerFacturation(maj, acteur.name)))
+    if ((await sansEchec(demarrerFacturation(dossier, acteur.name))) || accepteeARegler)
       return (await chargerReservation(id)) as ReservationComplete;
   }
   if (effectif === "terminee") {

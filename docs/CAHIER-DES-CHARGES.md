@@ -938,8 +938,22 @@ utilisable entre deux :
   message en clair (« Le circuit de ce dossier ne prévoit pas de demande de complément… »), et
   tout statut que le parcours ne traverse pas se dit de même. Les passages que le système
   impose (clôture, réquisition, option échue, acompte réglé) mènent à des statuts obligatoires
-  et n'ont pas eu à changer. Tant que 3c bis n'est pas livré, un dossier payant d'un parcours
-  sans « Signée » est confirmé sans attendre son acompte.
+  et n'ont pas eu à changer.
+
+- **Lot 3c bis, livré le 1er janvier 2027** — Sur un parcours qui ne fait pas signer, un dossier
+  dont l'acompte (ou la totalité, pour qui paie d'avance) est attendu **n'est confirmé qu'à son
+  règlement**. Décision du 1er janvier 2027, qui remplace « l'acompte attendu au statut
+  Acceptée » : plutôt que de donner deux sens à « Acceptée », l'approbation place le dossier dans
+  l'attente de paiement qui existe déjà. En base, c'est le statut `signee`, **sans convention
+  signée** (`signedAt` vide) ; à l'écran, rien ne parle de signature : pastille « Paiement
+  attendu » (« À régler » au portail), onglet « Paiement attendu », frise sans étape
+  « Signature », historique « Acceptée · Sans convention à signer : paiement attendu », courriel
+  d'acceptation annonçant la facture. La facture d'acompte et la caution partent à l'approbation ;
+  le règlement confirme, l'agent peut aussi confirmer sans attendre ou annuler. Dans un parcours,
+  « sans Signée » veut donc dire **sans étape de signature**, non sans attente de paiement. La
+  convention est tout de même éditée et rangée au dossier. Restent pour plus tard : renommer
+  le statut en base (« attente de paiement »), et les mentions « acompte à la signature » du
+  devis, qui ne distinguent pas encore ces parcours.
 
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
@@ -962,7 +976,7 @@ utilisable entre deux :
 | Faut-il ajouter des statuts à la liste commune ? | Non : les neuf statuts actuels. |
 | « Qui fait passer » remplace-t-il les droits par rôle et le périmètre d'espaces ? | Non, il s'y **ajoute** : pour décider, il faut le droit, le périmètre **et** être l'intervenant que le circuit désigne. |
 | Un dossier en cours garde-t-il le parcours de sa version de circuit ? | Oui, jusqu'à sa clôture, comme pour les contrôles. |
-| Sans « Signée » dans le parcours, où un dossier payant attend-il son acompte ? | Au statut **« Acceptée »**, qui se lit alors « Paiement attendu » : le règlement de l'acompte le confirme. Pas de nouveau statut. |
+| Sans « Signée » dans le parcours, où un dossier payant attend-il son acompte ? | Dans l'**attente de paiement** qui existe déjà, affichée « Paiement attendu » : l'approbation l'y place sans signature, le règlement de l'acompte le confirme. En base, c'est le statut `signee` sans convention signée. Décision du 1er janvier 2027 (voie B), qui remplace l'attente au statut « Acceptée », envisagée d'abord et écartée pour ne pas donner deux sens à ce statut. |
 | Le départ imposé par un parcours s'impose-t-il à l'agent qui saisit ? | Non : le statut initial que choisit un agent l'emporte, comme celui d'une attribution de campagne. Le départ du parcours ne vaut que pour les demandes dont personne n'a choisi le statut (portail). Confirmé le 1er janvier 2027. |
 
 **Découpage du lot 3** (le serveur lit les passages dans le parcours du dossier), arrêté le
@@ -973,7 +987,7 @@ utilisable entre deux :
 | 3a | Le serveur charge le parcours de la version de circuit du dossier et l'interroge à la place de la liste fixe des transitions. | Aucun : tous les circuits ont le parcours d'origine. |
 | 3b | Statut de départ : le parcours peut l'imposer (« À traiter » ou « Confirmée ») aux demandes dont personne n'a choisi le statut ; à défaut, la règle de l'espace. | Aucun tant qu'aucun circuit ne le fixe. |
 | 3c | Passages automatiques : sans « Signée », une signature mène à « Confirmée » ; sans « Complément demandé », la demande d'informations est refusée. | Sur un circuit au parcours réduit. |
-| 3c bis | Acompte attendu au statut « Acceptée » quand le parcours n'a pas « Signée » : règlement qui confirme, pastille « Paiement attendu », onglet de la liste, jalon « Acompte » de la frise, facture d'acompte et relances. | Sur un circuit au parcours réduit. |
+| 3c bis | Acompte attendu sans signature : l'approbation place le dossier dans l'attente de paiement existante (statut `signee` sans convention signée), le règlement confirme ; pastille « Paiement attendu », onglet, frise sans « Signature », facture d'acompte, textes. | Sur un circuit au parcours réduit. |
 | 3d | Garde-fous : publication refusée si le parcours est incohérent ; bascule d'un dossier vers une nouvelle version refusée si son statut n'y existe plus. | Messages à la publication. |
 | 3e | Un circuit de démonstration au parcours réduit, un scénario qui le déroule. | Scénario jouable. |
 

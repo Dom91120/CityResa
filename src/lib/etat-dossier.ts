@@ -47,7 +47,11 @@ export function etatDate(r: DossierDate): { verbe: string; date: Date } | null {
     case "acceptee":
       return ou("acceptée", r.decisionAt);
     case "signee":
-      return ou("signée", r.signedAt ?? entreeHistorisee(r));
+      // Sans convention signée (parcours sans signature), le dossier attend son paiement
+      // depuis son acceptation.
+      return r.signedAt || !r.decisionAt
+        ? ou("signée", r.signedAt ?? entreeHistorisee(r))
+        : ou("acceptée", r.decisionAt);
     case "confirmee":
       return ou("confirmée", entreeHistorisee(r) ?? r.decisionAt);
     case "refusee":

@@ -91,3 +91,14 @@ describe("ACTIONS_ETAT_HISTORISEES", () => {
     expect(ACTIONS_ETAT_HISTORISEES).toEqual(["Complément demandé", "Signée", "Confirmée"]);
   });
 });
+
+describe("attente du paiement sans signature (lot 3c bis)", () => {
+  it("date de son acceptation un dossier qui attend son paiement sans convention signée", () => {
+    expect(
+      etatDepuis(
+        dossier({ status: "signee", decisionAt: t("2026-12-10"), signedAt: null }),
+        maintenant,
+      ),
+    ).toBe("acceptée il y a 2 j");
+  });
+});

@@ -309,9 +309,13 @@ async function statut({ user, r, fiche }: Contexte, form: FormData): Promise<Res
     sansFrais: coche(form, "sans_frais"),
   });
   if (nouveau === "acceptee" && message) await ajouterMessage(r.id, user, message, false);
-  const label = RESERVATION_STATUS[maj.status as ReservationStatus].label;
-  const suite =
-    maj.status === "acceptee"
+  const aRegler = nouveau === "acceptee" && maj.status === "signee";
+  const label = aRegler
+    ? "Paiement attendu"
+    : RESERVATION_STATUS[maj.status as ReservationStatus].label;
+  const suite = aRegler
+    ? " Le règlement de l'usager confirmera la réservation."
+    : maj.status === "acceptee"
       ? " La convention a été générée et l'usager invité à la signer."
       : maj.status === "confirmee"
         ? " L'espace est réservé ; l'usager est prévenu."

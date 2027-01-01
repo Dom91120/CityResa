@@ -367,11 +367,19 @@ export function CarteDecision({
         ? avance
           ? "En attente du paiement"
           : "En attente de l'acompte"
-        : "Convention signée";
+        : r.signedAt || !r.decisionAt
+          ? "Convention signée"
+          : "Demande acceptée";
       texte = (
         <>
-          Convention signée{r.signerName ? ` par ${r.signerName}` : ""}
-          {r.signedAt ? ` le ${dateHeure(r.signedAt)}` : ""}.
+          {r.signedAt || !r.decisionAt ? (
+            <>
+              Convention signée{r.signerName ? ` par ${r.signerName}` : ""}
+              {r.signedAt ? ` le ${dateHeure(r.signedAt)}` : ""}.
+            </>
+          ) : (
+            "Demande acceptée : le circuit de ce dossier ne fait pas signer de convention."
+          )}
           {acompteAttendu ? (
             <span className="d-block mt-1">
               {avance ? "Paiement attendu" : "Acompte attendu"} :{" "}

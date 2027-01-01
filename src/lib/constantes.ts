@@ -184,7 +184,17 @@ export type Suivi = { signature: boolean; paiements: boolean };
 /** Aucun module suivi : chaque statut garde son mot. */
 export const SANS_SUIVI: Suivi = { signature: false, paiements: false };
 /** Ce qu'il faut d'un dossier pour savoir si un règlement y est attendu. */
-export type DossierPaye = { montantTtc: number; acompte: number };
+export type DossierPaye = {
+  montantTtc: number;
+  acompte: number;
+  /** `null` : le dossier attend son paiement sans qu'une convention ait été signée. */
+  signedAt?: Date | null;
+};
+
+/** Le dossier attend-il son paiement sans convention signée (parcours sans signature) ? */
+function sansConvention(dossier?: DossierPaye): boolean {
+  return dossier?.signedAt === null;
+}
 
 /**
  * Un dossier signé attend-il un règlement (acompte, ou totalité pour qui paie d'avance) ? Sans
@@ -231,7 +241,9 @@ export function statutUsager(
   if (status === "signee" && paiementAttendu(suivi, dossier))
     return {
       label: "À régler",
-      aide: "Convention signée : votre réservation sera confirmée à réception de votre règlement.",
+      aide: sansConvention(dossier)
+        ? "Demande acceptée : votre réservation sera confirmée à réception de votre règlement."
+        : "Convention signée : votre réservation sera confirmée à réception de votre règlement.",
     };
   return RESERVATION_STATUS[status];
 }
@@ -328,7 +340,7 @@ export function statutAgent(
     return {
       ...RESERVATION_STATUS.signee,
       label: "Paiement attendu",
-      aide: "Convention signée : le règlement de l'acompte (ou de la totalité) confirmera le dossier.",
+      aide: `${sansConvention(dossier) ? "Demande acceptée" : "Convention signée"} : le règlement de l'acompte (ou de la totalité) confirmera le dossier.`,
     };
   return RESERVATION_STATUS[status];
 }
@@ -400,10 +412,12 @@ export const ETAPES: { cle: string; label: string; statuts: ReservationStatus[] 
 /**
  * Les étapes de la frise d'un dossier. Quand un acompte est attendu, une étape « Acompte »
  * s'intercale entre la signature et la confirmation : un dossier signé y attend son règlement.
+ * Sur un parcours qui ne fait pas signer (`sansSignature`), l'étape « Signature » disparaît.
  */
-export function etapesFrise(acompte: boolean): typeof ETAPES {
-  if (!acompte) return ETAPES;
-  return ETAPES.flatMap((e) =>
+export function etapesFrise(acompte: boolean, sansSignature = false): typeof ETAPES {
+  const base = sansSignature ? ETAPES.filter((e) => e.cle !== "signature") : ETAPES;
+  if (!acompte) return base;
+  return base.flatMap((e) =>
     e.cle === "confirmation"
       ? [
           { cle: "acompte", label: "Acompte", statuts: ["signee"] as ReservationStatus[] },

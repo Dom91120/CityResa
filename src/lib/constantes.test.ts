@@ -237,3 +237,35 @@ describe("pastilleControle", () => {
     expect(s?.aide).toBe("Relecture de la Communication demandée. Avis du service demandé.");
   });
 });
+
+describe("dossier qui attend son paiement sans convention signée (lot 3c bis)", () => {
+  const suivi = { signature: true, paiements: true };
+  const paye = { montantTtc: 100, acompte: 30 };
+  it("retire l'étape « Signature » d'un parcours qui ne fait pas signer", () => {
+    expect(etapesFrise(true, true).map((e) => e.label)).toEqual([
+      "Demande",
+      "Acompte",
+      "Confirmée",
+      "Terminée",
+    ]);
+    expect(etapesFrise(false, true).map((e) => e.label)).toEqual([
+      "Demande",
+      "Confirmée",
+      "Terminée",
+    ]);
+  });
+  it("ne parle pas de convention signée à l'agent", () => {
+    const s = statutAgent("signee", suivi, { ...paye, signedAt: null });
+    expect(s.label).toBe("Paiement attendu");
+    expect(s.aide).toMatch(/^Demande acceptée/);
+    expect(statutAgent("signee", suivi, { ...paye, signedAt: new Date() }).aide).toMatch(
+      /^Convention signée/,
+    );
+    expect(statutAgent("signee", suivi, paye).aide).toMatch(/^Convention signée/);
+  });
+  it("ni à l'usager", () => {
+    const s = statutUsager("signee", suivi, { ...paye, signedAt: null });
+    expect(s.label).toBe("À régler");
+    expect(s.aide).toMatch(/^Demande acceptée/);
+  });
+});

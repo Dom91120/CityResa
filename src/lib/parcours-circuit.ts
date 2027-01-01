@@ -71,7 +71,13 @@ export function passagesOuverts(
   statut: string,
   signatureSuivie: boolean,
 ): ReservationStatus[] {
-  return passagesDe(p, statut).filter((s) => s !== "signee" || signatureSuivie);
+  // L'attente d'un paiement (statut « Signée ») se quitte toujours : par le règlement, qui
+  // confirme, ou par une annulation, même sur un parcours sans signature (`statutEffectif`).
+  const de =
+    statut === "signee" && !passagesDe(p, "signee").length
+      ? TRANSITIONS.signee
+      : passagesDe(p, statut);
+  return de.filter((s) => s !== "signee" || signatureSuivie);
 }
 
 /** Le parcours fait-il signer une convention (un dossier accepté peut-il y devenir « Signée ») ? */
@@ -82,17 +88,21 @@ export function faitSigner(p: Parcours): boolean {
 /**
  * Le statut que prend réellement le dossier quand on lui demande `voulu`. Là où la signature
  * n'est pas suivie (module éteint, ou parcours sans « Signée »), une acceptation confirme
- * d'emblée ; et une signature reçue malgré tout sur un parcours qui n'en prévoit pas confirme
- * elle aussi, au lieu de poser un statut que le parcours ignore.
+ * d'emblée, et une signature reçue malgré tout sur un parcours qui n'en prévoit pas aussi.
+ *
+ * Exception, sur un parcours sans signature : un dossier dont l'acompte est attendu
+ * (`attendAcompte`) ne se confirme qu'à son règlement. Il prend le statut « Signée », qui est en
+ * base l'attente du paiement (affiché « Paiement attendu ») : aucune convention n'y est signée.
  */
 export function statutEffectif(
   p: Parcours,
   voulu: ReservationStatus,
   signatureSuivie: boolean,
+  attendAcompte = false,
 ): ReservationStatus {
-  const signe = signatureSuivie && faitSigner(p);
-  if (voulu === "acceptee" && !signe) return "confirmee";
-  if (voulu === "signee" && !faitSigner(p)) return "confirmee";
+  if (!faitSigner(p) && (voulu === "acceptee" || voulu === "signee"))
+    return attendAcompte ? "signee" : "confirmee";
+  if (voulu === "acceptee" && !signatureSuivie) return "confirmee";
   return voulu;
 }
 

@@ -261,3 +261,25 @@ describe("refusDePassage", () => {
     );
   });
 });
+
+describe("attente de l'acompte sans signature (lot 3c bis)", () => {
+  it("fait attendre le paiement dès l'acceptation sur un parcours sans « Signée »", () => {
+    expect(statutEffectif(COURT, "acceptee", true, true)).toBe("signee");
+    expect(statutEffectif(COURT, "acceptee", false, true)).toBe("signee");
+    expect(statutEffectif(COURT, "signee", true, true)).toBe("signee");
+  });
+  it("confirme toujours d'emblée quand aucun acompte n'est attendu", () => {
+    expect(statutEffectif(COURT, "acceptee", true, false)).toBe("confirmee");
+  });
+  it("ne change rien au cycle d'origine, avec ou sans module de signature", () => {
+    expect(statutEffectif(PARCOURS_ORIGINE, "acceptee", true, true)).toBe("acceptee");
+    expect(statutEffectif(PARCOURS_ORIGINE, "acceptee", false, true)).toBe("confirmee");
+  });
+  it("laisse confirmer ou annuler un dossier qui attend son paiement", () => {
+    expect(passagesOuverts(COURT, "signee", true)).toEqual(["confirmee", "annulee"]);
+    expect(passagesOuverts(COURT, "signee", false)).toEqual(["confirmee", "annulee"]);
+  });
+  it("n'ouvre pas pour autant le passage vers « Signée »", () => {
+    expect(passagesOuverts(COURT, "acceptee", true)).not.toContain("signee");
+  });
+});

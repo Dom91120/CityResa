@@ -78,7 +78,10 @@ export type Etape = {
 
 /** La phrase « prochaine étape » d'un dossier, pour l'usager. */
 export function prochaineEtape(
-  r: Pick<ReservationComplete, "status" | "startAt" | "acompte" | "montantTtc" | "factures">,
+  r: Pick<
+    ReservationComplete,
+    "status" | "startAt" | "acompte" | "montantTtc" | "factures" | "signedAt"
+  >,
   cfg: AppSettings,
 ): Etape {
   const s = r.status as ReservationStatus;
@@ -120,16 +123,16 @@ export function prochaineEtape(
     case "signee":
       return facturesDues.length
         ? {
-            texte: paieDAvance(r)
-              ? "Convention signée : votre réservation sera confirmée à réception de votre paiement."
-              : "Convention signée : votre réservation sera confirmée à réception de l'acompte.",
+            texte: `${r.signedAt ? "Convention signée" : "Votre demande est acceptée"} : votre réservation sera confirmée à réception de ${paieDAvance(r) ? "votre paiement" : "l'acompte"}.`,
             icone: "credit-card",
             teinte: "violet",
             action: "factures",
             bouton: "Voir la facture",
           }
         : {
-            texte: "Convention signée : la confirmation est en cours.",
+            texte: r.signedAt
+              ? "Convention signée : la confirmation est en cours."
+              : "Votre demande est acceptée : la confirmation est en cours.",
             icone: "file-check",
             teinte: "violet",
           };
