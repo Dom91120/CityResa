@@ -74,6 +74,45 @@ export function passagesOuverts(
   return passagesDe(p, statut).filter((s) => s !== "signee" || signatureSuivie);
 }
 
+/** Le parcours fait-il signer une convention (un dossier accepté peut-il y devenir « Signée ») ? */
+export function faitSigner(p: Parcours): boolean {
+  return passagePermis(p, "acceptee", "signee");
+}
+
+/**
+ * Le statut que prend réellement le dossier quand on lui demande `voulu`. Là où la signature
+ * n'est pas suivie (module éteint, ou parcours sans « Signée »), une acceptation confirme
+ * d'emblée ; et une signature reçue malgré tout sur un parcours qui n'en prévoit pas confirme
+ * elle aussi, au lieu de poser un statut que le parcours ignore.
+ */
+export function statutEffectif(
+  p: Parcours,
+  voulu: ReservationStatus,
+  signatureSuivie: boolean,
+): ReservationStatus {
+  const signe = signatureSuivie && faitSigner(p);
+  if (voulu === "acceptee" && !signe) return "confirmee";
+  if (voulu === "signee" && !faitSigner(p)) return "confirmee";
+  return voulu;
+}
+
+/**
+ * Pourquoi un passage est refusé, en clair. Un statut que le parcours du circuit ne traverse pas
+ * se dit comme tel : l'agent sait que ce n'est pas une erreur de sa part.
+ */
+export function refusDePassage(
+  p: Parcours,
+  de: ReservationStatus,
+  vers: ReservationStatus,
+): string {
+  if (!statutsDe(p).includes(vers)) {
+    if (vers === "en_traitement")
+      return "Le circuit de ce dossier ne prévoit pas de demande de complément : approuvez ou déclinez la demande, ou écrivez à l'usager par la messagerie.";
+    return `Le circuit de ce dossier ne prévoit pas le statut « ${RESERVATION_STATUS[vers].label} ».`;
+  }
+  return `Passage de « ${RESERVATION_STATUS[de].label} » à « ${RESERVATION_STATUS[vers].label} » impossible.`;
+}
+
 /** Le parcours est-il le cycle d'origine (mêmes statuts, mêmes passages, aucun départ imposé) ? */
 export function estParcoursOrigine(p: Parcours): boolean {
   if (p.depart) return false;

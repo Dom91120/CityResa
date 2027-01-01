@@ -42,7 +42,9 @@ import {
   PARCOURS_ORIGINE,
   type Parcours,
   passagesOuverts,
+  refusDePassage,
   statutDepart,
+  statutEffectif,
 } from "@/lib/parcours-circuit";
 import { variablesService } from "@/lib/services";
 import { calculerDevis, type Devis } from "@/lib/tarification";
@@ -997,13 +999,12 @@ export async function changerStatut(
   const r = await chargerReservation(id);
   if (!r) throw new UserFacingError("Réservation introuvable.");
   const cfg = await getSettings();
+  const parcours = await parcoursDuDossier(r);
   const admis = opts.parSysteme
     ? Object.keys(RESERVATION_STATUS)
-    : transitionsPossibles(r, cfg, await parcoursDuDossier(r));
+    : transitionsPossibles(r, cfg, parcours);
   if (!admis.includes(nouveau))
-    throw new UserFacingError(
-      `Passage de « ${RESERVATION_STATUS[r.status as ReservationStatus].label} » à « ${RESERVATION_STATUS[nouveau].label} » impossible.`,
-    );
+    throw new UserFacingError(refusDePassage(parcours, r.status as ReservationStatus, nouveau));
   const now = new Date();
   // Une acceptation (re)vérifie la disponibilité : un autre dossier a pu être confirmé entre-temps.
   if (
@@ -1025,9 +1026,9 @@ export async function changerStatut(
     if (r.organisation && !opts.parSysteme)
       await verifierPieces(r.organisation, "acceptation", cfg);
   }
-  // Acceptée sans signature électronique ni paiement attendu → directement confirmée.
-  let effectif = nouveau;
-  if (nouveau === "acceptee" && !enabledIn(cfg, "signature")) effectif = "confirmee";
+  // Là où la signature n'est pas suivie (module éteint, parcours sans « Signée »), une
+  // acceptation confirme d'emblée ; et « Signée » ne se pose pas sur un parcours qui l'ignore.
+  const effectif = statutEffectif(parcours, nouveau, enabledIn(cfg, "signature"));
   const data: Prisma.ReservationUpdateInput = { status: effectif };
   // La décision : l'acceptation (ou la confirmation directe), ou le refus, qui la remplace.
   if (effectif === "refusee" || (["acceptee", "confirmee"].includes(effectif) && !r.decisionAt)) {

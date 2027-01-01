@@ -4,6 +4,7 @@ import { TRANSITIONS } from "@/lib/constantes";
 import {
   controlerParcours,
   estParcoursOrigine,
+  faitSigner,
   lireParcours,
   PARCOURS_ORIGINE,
   type Parcours,
@@ -11,7 +12,9 @@ import {
   passagePermis,
   passagesDe,
   passagesOuverts,
+  refusDePassage,
   statutDepart,
+  statutEffectif,
   statutsDe,
 } from "@/lib/parcours-circuit";
 
@@ -215,6 +218,46 @@ describe("départ imposé", () => {
     };
     expect(controlerParcours(p)).toContain(
       "Un dossier au statut « Terminée » ne pourrait jamais être archivé.",
+    );
+  });
+});
+
+describe("statutEffectif", () => {
+  it("garde le cycle d'origine quand la signature est suivie", () => {
+    expect(faitSigner(PARCOURS_ORIGINE)).toBe(true);
+    expect(statutEffectif(PARCOURS_ORIGINE, "acceptee", true)).toBe("acceptee");
+    expect(statutEffectif(PARCOURS_ORIGINE, "signee", true)).toBe("signee");
+  });
+  it("confirme d'emblée une acceptation quand le module de signature est éteint", () => {
+    expect(statutEffectif(PARCOURS_ORIGINE, "acceptee", false)).toBe("confirmee");
+  });
+  it("confirme d'emblée une acceptation sur un parcours sans « Signée »", () => {
+    expect(faitSigner(COURT)).toBe(false);
+    expect(statutEffectif(COURT, "acceptee", true)).toBe("confirmee");
+  });
+  it("ne pose jamais « Signée » sur un parcours qui ne le traverse pas", () => {
+    expect(statutEffectif(COURT, "signee", true)).toBe("confirmee");
+  });
+  it("laisse les autres statuts tels quels", () => {
+    for (const s of ["a_traiter", "refusee", "annulee", "terminee", "confirmee"] as const)
+      expect(statutEffectif(COURT, s, true)).toBe(s);
+  });
+});
+
+describe("refusDePassage", () => {
+  it("explique qu'un circuit ne prévoit pas de demande de complément", () => {
+    expect(refusDePassage(COURT, "a_traiter", "en_traitement")).toContain(
+      "ne prévoit pas de demande de complément",
+    );
+  });
+  it("nomme le statut que le parcours ne traverse pas", () => {
+    expect(refusDePassage(COURT, "acceptee", "signee")).toBe(
+      "Le circuit de ce dossier ne prévoit pas le statut « Signée ».",
+    );
+  });
+  it("garde le message habituel pour un passage simplement interdit", () => {
+    expect(refusDePassage(PARCOURS_ORIGINE, "confirmee", "a_traiter")).toBe(
+      "Passage de « Confirmée » à « À traiter » impossible.",
     );
   });
 });

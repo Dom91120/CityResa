@@ -931,6 +931,16 @@ utilisable entre deux :
   n'en impose pas, et un cycle d'origine au départ imposé devient un parcours propre. Un
   parcours né « Confirmée » garde les statuts d'instruction sans qu'un passage y mène.
 
+- **Lot 3c, livré le 1er janvier 2027** — Un parcours **sans « Signée »** se conduit, pour ses
+  dossiers, comme si la signature n'était pas suivie : une acceptation confirme d'emblée, et une
+  signature reçue malgré tout confirme elle aussi, sans jamais poser un statut que le parcours
+  ignore. Un parcours **sans « Complément demandé »** refuse la demande d'informations par un
+  message en clair (« Le circuit de ce dossier ne prévoit pas de demande de complément… »), et
+  tout statut que le parcours ne traverse pas se dit de même. Les passages que le système
+  impose (clôture, réquisition, option échue, acompte réglé) mènent à des statuts obligatoires
+  et n'ont pas eu à changer. Tant que 3c bis n'est pas livré, un dossier payant d'un parcours
+  sans « Signée » est confirmé sans attendre son acompte.
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une
@@ -953,6 +963,7 @@ utilisable entre deux :
 | « Qui fait passer » remplace-t-il les droits par rôle et le périmètre d'espaces ? | Non, il s'y **ajoute** : pour décider, il faut le droit, le périmètre **et** être l'intervenant que le circuit désigne. |
 | Un dossier en cours garde-t-il le parcours de sa version de circuit ? | Oui, jusqu'à sa clôture, comme pour les contrôles. |
 | Sans « Signée » dans le parcours, où un dossier payant attend-il son acompte ? | Au statut **« Acceptée »**, qui se lit alors « Paiement attendu » : le règlement de l'acompte le confirme. Pas de nouveau statut. |
+| Le départ imposé par un parcours s'impose-t-il à l'agent qui saisit ? | Non : le statut initial que choisit un agent l'emporte, comme celui d'une attribution de campagne. Le départ du parcours ne vaut que pour les demandes dont personne n'a choisi le statut (portail). Confirmé le 1er janvier 2027. |
 
 **Découpage du lot 3** (le serveur lit les passages dans le parcours du dossier), arrêté le
 1er janvier 2027 ; un commit par étape :
