@@ -615,7 +615,9 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
     confirme le dossier, ou lui fait attendre son acompte. » **Complément** : « Non prévu :
     l'agent écrit à l'usager par la messagerie. » **Naissance** : « Selon l'espace… ». Dessous,
     sept pastilles de statut, sans « Complément demandé » ni « Signée », et la mention
-    « Parcours réduit ».
+    « Parcours réduit ». À droite, le **Logigramme** suit ce parcours : sa première case
+    précise « sans demande de complément », la case « Acceptée » dit « convention éditée sans
+    signature », et la dernière s'intitule « Confirmée · Terminée ».
 
 75. Revenez à la liste et ouvrez le circuit **Équipements sportifs**. Dans la section
     **Parcours**, cliquez sur **Modifier**.
@@ -629,7 +631,9 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
     signer). » Le circuit porte **Brouillon v2** à côté de « v1 en service ». Le bandeau indique
     « Depuis la v1 : Parcours modifié (sans convention à signer). » Dans la section
     **Parcours**, la ligne Convention dit « Aucune à signer… » et la pastille « Signée » a
-    disparu. Rien n'a changé pour les dossiers : le brouillon n'est pas publié.
+    disparu. Le logigramme, intitulé « Logigramme · brouillon v2 », se termine par
+    « Confirmée · Terminée ». Rien n'a changé pour les dossiers : le brouillon n'est pas
+    publié.
 
 77. Cliquez sur **Simuler**, en haut à droite de **Processus et circuits**. Saisissez le numéro
     `R260007`, cochez **Avec les brouillons (avant publication)** et lancez la simulation.

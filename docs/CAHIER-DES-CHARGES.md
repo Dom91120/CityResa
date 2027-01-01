@@ -1034,6 +1034,13 @@ utilisable entre deux :
   pas connu avant la demande, garde « à la signature » ; les avenants d'un tel dossier restent
   « à signer ».
 
+- **Lot 5c, livré le 1er janvier 2027** — Le logigramme d'un circuit de réservation suit son
+  parcours (`cycleDe`) : naissance imposée dans la première case, « sans demande de
+  complément », « convention éditée sans signature », dernière case « Confirmée · Terminée ».
+  Sur la fiche du circuit (brouillon compris) et dans « Circuits en service » de Mes étapes.
+  La mention « cycle de fond, non paramétrable » quitte le cycle des réservations ; elle reste
+  sur les subventions et les campagnes jusqu'au lot 6.
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une

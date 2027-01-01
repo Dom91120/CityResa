@@ -11,10 +11,12 @@
  */
 import {
   controlerParcours,
+  faitSigner,
   lireParcours,
   memeParcours,
   type Parcours,
   parcoursEffectif,
+  permetComplement,
   traitsParcours,
 } from "@/lib/parcours-circuit";
 
@@ -875,7 +877,7 @@ export const CYCLES: Record<
     },
     fin: {
       titre: "Signée · Confirmée · Terminée",
-      texte: "Signature, acompte, événement, clôture : cycle de fond, non paramétrable",
+      texte: "Signature, acompte, événement, clôture",
     },
   },
   subvention: {
@@ -908,6 +910,46 @@ export const CYCLES: Record<
     fin: { titre: "Clôturée", texte: "Cycle de fond, non paramétrable" },
   },
 };
+
+/**
+ * Le cycle que dessine le logigramme d'un circuit. Pour une réservation il suit le parcours du
+ * circuit : statut de naissance imposé, demande de complément, convention à signer.
+ */
+export function cycleDe(
+  objet: Objet,
+  parcours?: Parcours | null,
+): Pick<(typeof CYCLES)[Objet], "depart" | "decision" | "fin"> {
+  const fond = CYCLES[objet];
+  if (objet !== "reservation") return fond;
+  const p = parcoursEffectif(parcours);
+  const signe = faitSigner(p);
+  const complement = permetComplement(p);
+  return {
+    depart: {
+      titre:
+        p.depart === "confirmee"
+          ? "Demande reçue · Confirmée d'emblée"
+          : p.depart === "a_traiter"
+            ? "Demande reçue · toujours À traiter"
+            : fond.depart.titre,
+      texte: complement
+        ? fond.depart.texte
+        : "échanges avec l'usager par la messagerie, sans demande de complément",
+    },
+    decision: signe
+      ? fond.decision
+      : {
+          titre: "Acceptée",
+          texte: "Disponibilité revérifiée, convention éditée sans signature, usager prévenu",
+        },
+    fin: signe
+      ? fond.fin
+      : {
+          titre: "Confirmée · Terminée",
+          texte: "Acompte s'il y en a un, événement, clôture : pas de convention à signer",
+        },
+  };
+}
 
 // ── Export et import d'un circuit en fichier ──
 

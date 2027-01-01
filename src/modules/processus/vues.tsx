@@ -10,6 +10,7 @@ import {
   type Critere,
   CYCLES,
   criteresDe,
+  cycleDe,
   type Definition,
   decrireCondition,
   type Etape,
@@ -179,7 +180,7 @@ export function PastilleEtat({ etat, nature }: { etat: EtatEtape; nature: Nature
   );
 }
 
-/** Le logigramme d'un circuit : le cycle de fond, et les étapes que le circuit y insère. */
+/** Le logigramme d'un circuit : son cycle (celui de son parcours), et les étapes qu'il y insère. */
 export function Logigramme({
   definition,
   referentiel,
@@ -194,7 +195,7 @@ export function Logigramme({
   objet?: Objet;
 }) {
   const service = definition.serviceId ? referentiel.services.get(definition.serviceId) : null;
-  const cycle = CYCLES[objet];
+  const cycle = { ...CYCLES[objet], ...cycleDe(objet, definition.parcours) };
   // Les étapes d'une annulation ou d'une réquisition viennent après l'acceptation.
   const tardifs: readonly Moment[] = [
     "avant_annulation",

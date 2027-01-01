@@ -747,8 +747,8 @@ le décrit, on le simule, on le publie, on le vérifie.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| a | Administrateur | Circuit **Terrain multisport · réservation simple** : lisez la section **Parcours**. | Convention : « Aucune à signer… » ; Complément : « Non prévu… » ; Naissance : « Selon l'espace… ». Sept pastilles de statut, sans « Complément demandé » ni « Signée » ; « Parcours réduit ». |
-| b | Administrateur | Circuit **Équipements sportifs** › **Parcours** › **Modifier** : désactivez **Faire signer une convention**, **Enregistrer**. | « Parcours enregistré dans le brouillon (sans convention à signer). » Le circuit passe en **Brouillon v2** ; le bandeau dit « Depuis la v1 : Parcours modifié (sans convention à signer). » ; la pastille « Signée » a quitté la section. |
+| a | Administrateur | Circuit **Terrain multisport · réservation simple** : lisez la section **Parcours**. | Convention : « Aucune à signer… » ; Complément : « Non prévu… » ; Naissance : « Selon l'espace… ». Sept pastilles de statut, sans « Complément demandé » ni « Signée » ; « Parcours réduit ». Le **logigramme** se termine par « Confirmée · Terminée » et sa première case précise « sans demande de complément ». |
+| b | Administrateur | Circuit **Équipements sportifs** › **Parcours** › **Modifier** : désactivez **Faire signer une convention**, **Enregistrer**. | « Parcours enregistré dans le brouillon (sans convention à signer). » Le circuit passe en **Brouillon v2** ; le bandeau dit « Depuis la v1 : Parcours modifié (sans convention à signer). » ; la pastille « Signée » a quitté la section ; le logigramme du brouillon se termine par « Confirmée · Terminée ». |
 | c | Administrateur | **Simuler**, numéro R260007, case **Avec les brouillons**. Puis sans la case. | Sous le circuit retenu, **Parcours** : « Parcours réduit : sans convention à signer » ; sans la case : « Cycle complet ». |
 | d | Administrateur | Sur le circuit, menu « … » › **Abandonner le brouillon**. | « Brouillon abandonné : le circuit reste sur la version en service. » La section Parcours redit « À signer… ». |
 

@@ -8,6 +8,7 @@ import {
   conditionVraie,
   controler,
   criteresDe,
+  cycleDe,
   type Definition,
   decrireCondition,
   type Etape,
@@ -725,5 +726,30 @@ describe("export et import d'un circuit", () => {
     if ("erreurs" in r) throw new Error(r.erreurs.join(" "));
     expect(r.definition.etapes.map((e) => e.cle)).toEqual(["v"]);
     expect(r.avertissements).toHaveLength(1);
+  });
+});
+
+describe("cycleDe (lot 5c)", () => {
+  it("rend le cycle de fond d'un circuit au cycle complet, ou d'un autre type de dossier", () => {
+    expect(cycleDe("reservation", null).fin).toEqual(CYCLES.reservation.fin);
+    expect(cycleDe("reservation", PARCOURS_ORIGINE).depart).toEqual(CYCLES.reservation.depart);
+    expect(cycleDe("subvention", null).fin).toEqual(CYCLES.subvention.fin);
+  });
+  it("suit le parcours réduit d'un circuit de réservation", () => {
+    const c = cycleDe(
+      "reservation",
+      parcoursDeReglages({ signature: false, complement: false, depart: "espace" }),
+    );
+    expect(c.depart.titre).toBe("Demande reçue · À traiter");
+    expect(c.depart.texte).toMatch(/sans demande de complément/);
+    expect(c.decision.texte).toMatch(/sans signature/);
+    expect(c.fin.titre).toBe("Confirmée · Terminée");
+  });
+  it("nomme la naissance imposée", () => {
+    const de = (depart: "a_traiter" | "confirmee") =>
+      cycleDe("reservation", parcoursDeReglages({ signature: true, complement: true, depart }))
+        .depart.titre;
+    expect(de("a_traiter")).toBe("Demande reçue · toujours À traiter");
+    expect(de("confirmee")).toBe("Demande reçue · Confirmée d'emblée");
   });
 });
