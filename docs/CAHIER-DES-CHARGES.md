@@ -1030,8 +1030,8 @@ utilisable entre deux :
   l'acceptation ») : fiche, portail, convention éditée (`mentionAcompte`). La section
   « Convention & signature » de la fiche s'intitule « Convention » et sa ligne Signature dit
   « Non prévue ». Le message d'accord dit « Paiement attendu » que l'agent ait approuvé ou
-  demandé la confirmation. Le simulateur de tarif est traité en 5d. Non traité : les avenants d'un tel dossier restent
-  « à signer ».
+  demandé la confirmation. Le simulateur de tarif est traité en 5d. Les avenants ne
+  concernent pas ces dossiers (voir 5e).
 
 - **Lot 5c, livré le 1er janvier 2027** — Le logigramme d'un circuit de réservation suit son
   parcours (`cycleDe`) : naissance imposée dans la première case, « sans demande de
@@ -1049,6 +1049,15 @@ utilisable entre deux :
   « à l'acceptation » s'ils s'accordent, « Acompte : … » sans moment s'ils divergent. Montant,
   matériel, date, public et participants y sont tenus pour inconnus. La relecture de clôture du
   lot devient 5e.
+
+- **Lot 5e, clôture du 1er janvier 2027** — Scénario 20 rejoué de bout en bout (neuf étapes,
+  quatre comptes) : conforme. Avenants : un avenant n'est créé que pour une convention signée ;
+  un dossier sans convention à signer n'en reçoit donc jamais. Vérifié à l'écran : créneau
+  déplacé sur un dossier confirmé du terrain multisport, « La convention a été régénérée »,
+  aucun avenant. Guide relu sur le parcours : cohérent. **Le lot 5 est clos.** Points ouverts
+  reportés : le statut d'attente de paiement porte en base le nom `signee` ; la page Astuces
+  décrit le seul cycle complet ; le courriel d'acceptation et le paiement en ligne n'ont pas
+  été relus sur un parcours réduit ; subventions et campagnes (lot 6).
 
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
