@@ -6,14 +6,19 @@ import {
   estParcoursOrigine,
   faitSigner,
   lireParcours,
+  memeParcours,
   PARCOURS_ORIGINE,
   type Parcours,
+  parcoursDeReglages,
   parcoursEffectif,
   passagePermis,
   passagesDe,
   passagesOuverts,
+  REGLAGES_ORIGINE,
+  type ReglagesParcours,
   refusDeBascule,
   refusDePassage,
+  reglagesDeParcours,
   statutDepart,
   statutEffectif,
   statutsDe,
@@ -297,5 +302,68 @@ describe("refusDeBascule (lot 3d)", () => {
   });
   it("laisse entrer un dossier qui attend son paiement, même sans signature au parcours", () => {
     expect(refusDeBascule(COURT, "signee")).toBeNull();
+  });
+});
+
+describe("réglages d'un parcours (lot 4a)", () => {
+  const TOUS: ReglagesParcours[] = [true, false].flatMap((signature) =>
+    [true, false].flatMap((complement) =>
+      (["espace", "a_traiter", "confirmee"] as const).map((depart) => ({
+        signature,
+        complement,
+        depart,
+      })),
+    ),
+  );
+  it("les réglages d'origine donnent le cycle d'origine", () => {
+    expect(estParcoursOrigine(parcoursDeReglages(REGLAGES_ORIGINE))).toBe(true);
+    expect(reglagesDeParcours(PARCOURS_ORIGINE)).toEqual(REGLAGES_ORIGINE);
+  });
+  it("toute combinaison donne un parcours cohérent, que l'on relit à l'identique", () => {
+    expect(TOUS).toHaveLength(12);
+    for (const r of TOUS) {
+      const p = parcoursDeReglages(r);
+      expect(controlerParcours(p)).toEqual([]);
+      expect(reglagesDeParcours(p)).toEqual(r);
+    }
+  });
+  it("retire le statut et tous les passages qui y mènent", () => {
+    const p = parcoursDeReglages({ signature: false, complement: false, depart: "espace" });
+    expect(statutsDe(p)).not.toContain("signee");
+    expect(statutsDe(p)).not.toContain("en_traitement");
+    expect(faitSigner(p)).toBe(false);
+    expect(passagesDe(p, "acceptee")).toEqual(["confirmee", "annulee"]);
+    expect(p.depart).toBeUndefined();
+  });
+  it("impose le départ demandé", () => {
+    expect(parcoursDeReglages({ ...REGLAGES_ORIGINE, depart: "confirmee" }).depart).toBe(
+      "confirmee",
+    );
+  });
+  it("survit à un enregistrement puis une relecture", () => {
+    for (const r of TOUS) {
+      const lu = lireParcours(JSON.parse(JSON.stringify(parcoursDeReglages(r))));
+      expect(reglagesDeParcours(parcoursEffectif(lu))).toEqual(r);
+    }
+  });
+  it("signale un parcours qui ne correspond à aucune combinaison", () => {
+    const p = parcoursDeReglages(REGLAGES_ORIGINE);
+    const sansRefus = {
+      passages: {
+        ...p.passages,
+        a_traiter: p.passages.a_traiter?.filter((s) => s !== "confirmee"),
+      },
+    };
+    expect(reglagesDeParcours(sansRefus)).toBeNull();
+  });
+  it("compare deux parcours sans tenir compte de l'ordre des passages", () => {
+    const p = parcoursDeReglages(REGLAGES_ORIGINE);
+    const inverse = {
+      passages: Object.fromEntries(
+        Object.entries(p.passages).map(([k, v]) => [k, [...v].reverse()]),
+      ),
+    };
+    expect(memeParcours(p, inverse)).toBe(true);
+    expect(memeParcours(p, { ...p, depart: "confirmee" })).toBe(false);
   });
 });

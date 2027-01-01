@@ -20,7 +20,7 @@ import {
   lireDefinition,
   NATURES,
 } from "@/lib/circuits";
-import { controlerParcours, PARCOURS_ORIGINE, type Parcours } from "@/lib/parcours-circuit";
+import { controlerParcours, parcoursDeReglages } from "@/lib/parcours-circuit";
 import { poserMotDePasse, seedCircuitStandard } from "@/server/amorcage";
 import { circuitsEnService, faitsReservation, referentiel } from "@/server/circuits";
 import { faitsSubvention } from "@/server/circuits-subvention";
@@ -374,17 +374,8 @@ async function creerCircuitParcoursReduitDemo(): Promise<number> {
     prisma.espace.findUnique({ where: { slug: "terrain-multisport" } }),
   ]);
   if (!sports || !terrain) return 0;
-  const passages = { ...PARCOURS_ORIGINE.passages };
-  // Ni « Complément demandé », ni « Signée » : on retire ces statuts et les passages qui y mènent.
-  for (const s of ["en_traitement", "signee"] as const) delete passages[s];
-  const parcours: Parcours = {
-    passages: Object.fromEntries(
-      Object.entries(passages).map(([de, vers]) => [
-        de,
-        vers.filter((v) => v !== "en_traitement" && v !== "signee"),
-      ]),
-    ),
-  };
+  // Ni « Complément demandé », ni « Signée » ; la naissance suit la règle de l'espace.
+  const parcours = parcoursDeReglages({ signature: false, complement: false, depart: "espace" });
   const erreurs = controlerParcours(parcours);
   if (erreurs.length)
     throw new Error(`Parcours de démonstration incohérent : ${erreurs.join(" ")}`);

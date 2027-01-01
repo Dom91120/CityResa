@@ -975,6 +975,21 @@ utilisable entre deux :
   se règle pas encore à l'écran (lot 4) et la fiche propose encore des gestes que le parcours
   refuse (lot 5).
 
+- **Lot 4, découpage et décision du 1er janvier 2027** — L'écran règle un parcours par **trois
+  questions** plutôt que par une grille des passages : le circuit fait-il signer une
+  convention ; permet-il de demander un complément ; où naît une demande (règle de l'espace,
+  « À traiter », « Confirmée »). Les douze combinaisons couvrent les parcours utiles et sont
+  toutes cohérentes ; le format enregistré ne change pas, une grille reste possible plus tard.
+  Étapes : **4a** règles pures ; **4b** carte « Parcours » en lecture sur la fiche du circuit ;
+  **4c** modification dans le brouillon, avertissement sur « naît Confirmée », parcours indiqué
+  par le simulateur ; **4d** guide, scénario 14, captures.
+
+- **Lot 4a, livré le 1er janvier 2027** — `parcoursDeReglages` traduit les trois réponses en
+  parcours, `reglagesDeParcours` relit un parcours en réponses et rend `null` pour un parcours
+  « personnalisé » (venu d'un import, sans combinaison correspondante), `memeParcours` compare
+  deux parcours. Le circuit de démonstration du terrain multisport est désormais écrit par ces
+  réglages, sans changement de son contenu. Rien de visible.
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une

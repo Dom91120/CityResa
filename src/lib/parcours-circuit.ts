@@ -147,6 +147,61 @@ export function estParcoursOrigine(p: Parcours): boolean {
   });
 }
 
+/** Deux parcours décrivent-ils le même cycle (même départ, mêmes passages) ? */
+export function memeParcours(a: Parcours, b: Parcours): boolean {
+  if ((a.depart ?? null) !== (b.depart ?? null)) return false;
+  return STATUTS_COMMUNS.every((s) => {
+    const x = passagesDe(a, s);
+    const y = passagesDe(b, s);
+    return x.length === y.length && y.every((v) => x.includes(v));
+  });
+}
+
+/**
+ * Les réglages d'un parcours tels qu'un administrateur les choisit (§ 9, lot 4) : trois
+ * questions, qui couvrent tous les parcours utiles sans permettre d'en bâtir un incohérent.
+ */
+export type ReglagesParcours = {
+  /** Le circuit fait-il signer une convention (statut « Signée ») ? */
+  signature: boolean;
+  /** Permet-il de demander un complément à l'usager (statut « Complément demandé ») ? */
+  complement: boolean;
+  /** Où naît une demande : selon la règle de l'espace, ou à un statut imposé. */
+  depart: "espace" | "a_traiter" | "confirmee";
+};
+
+/** Les réglages du cycle d'origine. */
+export const REGLAGES_ORIGINE: ReglagesParcours = {
+  signature: true,
+  complement: true,
+  depart: "espace",
+};
+
+/** Le parcours que décrivent des réglages : le cycle d'origine, moins ce qu'ils retirent. */
+export function parcoursDeReglages(r: ReglagesParcours): Parcours {
+  const retires = new Set<ReservationStatus>();
+  if (!r.signature) retires.add("signee");
+  if (!r.complement) retires.add("en_traitement");
+  const passages: Parcours["passages"] = {};
+  for (const s of STATUTS_COMMUNS)
+    if (!retires.has(s)) passages[s] = TRANSITIONS[s].filter((v) => !retires.has(v));
+  return r.depart === "espace" ? { passages } : { depart: r.depart, passages };
+}
+
+/**
+ * Les réglages auxquels un parcours correspond, ou `null` s'il ne correspond à aucune
+ * combinaison (parcours « personnalisé », venu d'un import) : l'écran le montre alors tel quel.
+ */
+export function reglagesDeParcours(p: Parcours): ReglagesParcours | null {
+  const statuts = statutsDe(p);
+  const r: ReglagesParcours = {
+    signature: statuts.includes("signee"),
+    complement: statuts.includes("en_traitement"),
+    depart: p.depart === "a_traiter" || p.depart === "confirmee" ? p.depart : "espace",
+  };
+  return memeParcours(p, parcoursDeReglages(r)) ? r : null;
+}
+
 /**
  * Lit un parcours enregistré. Ne garde que les statuts connus et les passages que l'application
  * sait exécuter, dans leur ordre d'origine ; rend `null` quand rien n'est décrit ou que le
