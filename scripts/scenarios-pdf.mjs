@@ -7,6 +7,10 @@
  *                                                un fichier par scénario, README en tête) :
  *                                                docs/CityResa-scenarios-pas-a-pas.pdf
  *
+ *   node scripts/scenarios-pdf.mjs --fichier docs/X.md   un autre document de docs/, mis en page
+ *                                                de la même façon dans docs/X.pdf (titre : son
+ *                                                premier titre)
+ *
  * Conversion Markdown sans dépendance, comme scripts/guide-pdf.mjs, qui gère en plus les blocs
  * de code et les paragraphes placés sous un élément de liste (indentés).
  * Variables facultatives : CHROME_PATH, SCENARIOS_GARDER_HTML (garde le HTML intermédiaire).
@@ -18,16 +22,22 @@ import puppeteer from "puppeteer";
 
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PAS_A_PAS = process.argv.includes("--pas-a-pas");
-const SOURCE = path.join(racine, "docs", "SCENARIOS.md");
+const iFichier = process.argv.indexOf("--fichier");
+const FICHIER = iFichier > 0 ? path.resolve(racine, process.argv[iFichier + 1] ?? "") : null;
+if (FICHIER && !existsSync(FICHIER)) throw new Error(`Fichier introuvable : ${FICHIER}`);
+const SOURCE = FICHIER ?? path.join(racine, "docs", "SCENARIOS.md");
 const DOSSIER_PAS_A_PAS = path.join(racine, "docs", "scenarios-pas-a-pas");
-const SORTIE = path.join(
+const SORTIE_SCENARIOS = path.join(
   racine,
   "docs",
   PAS_A_PAS ? "CityResa-scenarios-pas-a-pas.pdf" : "CityResa-scenarios.pdf",
 );
-const TITRE = PAS_A_PAS
-  ? "CityRésa — scénarios pas à pas"
-  : "CityRésa — scénarios de test et de prise en main";
+const SORTIE = FICHIER ? FICHIER.replace(/\.md$/, ".pdf") : SORTIE_SCENARIOS;
+const TITRE = FICHIER
+  ? (readFileSync(FICHIER, "utf8").match(/^# (.+)$/m)?.[1] ?? path.basename(FICHIER, ".md"))
+  : PAS_A_PAS
+    ? "CityRésa — scénarios pas à pas"
+    : "CityRésa — scénarios de test et de prise en main";
 
 /** La version pas à pas : l'introduction (README), puis un fichier par scénario, dans l'ordre. */
 function lirePasAPas() {
@@ -155,7 +165,7 @@ const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>
   h1 { font-size: 20pt; color: #0f6b46; margin: 0 0 4pt; border-bottom: 2pt solid #0f6b46; padding-bottom: 4pt; }
   .date { color: #5b6b63; margin-bottom: 12pt; }
   h2 { font-size: 14pt; color: #0f6b46; margin: 18pt 0 6pt; break-after: avoid; }
-  ${PAS_A_PAS ? "h1:not(:first-of-type) { break-before: page; }" : "h2:not(:first-of-type) { break-before: page; }"}
+  ${FICHIER ? "table { table-layout: fixed; } th:first-child { width: 5%; } th:last-child { width: 30%; }" : PAS_A_PAS ? "h1:not(:first-of-type) { break-before: page; }" : "h2:not(:first-of-type) { break-before: page; }"}
   h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
   p, li { orphans: 3; widows: 3; }
   li { margin: 2pt 0; }

@@ -33,6 +33,7 @@ node scripts/captures-guide.mjs [nom…]   # captures du guide (serveur dev + d�
 node scripts/guide-pdf.mjs   # rassemble docs/guide en CityResa-guide-utilisateur.pdf
 node scripts/scenarios-pdf.mjs   # met docs/SCENARIOS.md en page dans docs/CityResa-scenarios.pdf
 node scripts/scenarios-pdf.mjs --pas-a-pas   # la version guidée (docs/scenarios-pas-a-pas/) dans docs/CityResa-scenarios-pas-a-pas.pdf
+node scripts/scenarios-pdf.mjs --fichier docs/QUESTIONS-AUX-SERVICES.md   # un autre document de docs/ mis en page de même (ici les questions à poser aux services, à tenir à jour avec leurs réponses)
 pnpm tsx scripts/audit-accessibilite.ts [pages…]   # audit d'accessibilité (règles RGAA maison, Chromium) ; AUDIT_EMAIL / AUDIT_MDP pour les pages connectées
 ```
 

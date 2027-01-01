@@ -1077,6 +1077,19 @@ utilisable entre deux :
   `signedAt`, le nom du PDF « …-signee.pdf ». Les mentions `signee` des entrées antérieures de
   ce chapitre désignent ce statut sous son ancien nom.
 
+- **Lot 6, cadrage du 1er janvier 2027** — Le lot ne porte que sur les **subventions**.
+  **Campagnes de créneaux (décision du même jour) : elles restent dans « Processus et
+  circuits »** pour leurs étapes (le visa avant de prévenir les demandeurs, écart E3), mais
+  n'ont pas de parcours à régler : leurs quatre statuts sont tous nécessaires. Subventions,
+  constat : le passage par « Avis des élus » est aujourd'hui obligatoire (« En instruction »
+  ne mène qu'à « Avis des élus » ou « Refusée ») ; la table des passages vit dans
+  `src/modules/subventions/server.ts`, à ramener dans `src/lib`. En attente de décision :
+  quels statuts d'une subvention un circuit peut retirer (proposition : « Avis des élus »
+  seul). Indication du même jour, donnée sans certitude : les élus **décident et signent**
+  pour les subventions, ce qui rend douteux un circuit sans avis. Le lot 6 attend les réponses
+  des services : les questions en suspens, celles-ci comprises, sont réunies dans
+  `docs/QUESTIONS-AUX-SERVICES.md` (et son PDF).
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une
