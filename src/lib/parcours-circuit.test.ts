@@ -20,9 +20,12 @@ import {
   refusDeBascule,
   refusDePassage,
   reglagesDeParcours,
+  reglagesDuFormulaire,
+  resumeParcours,
   statutDepart,
   statutEffectif,
   statutsDe,
+  traitsParcours,
 } from "@/lib/parcours-circuit";
 
 /** Un parcours sans complément ni signature : la demande s'accepte, se confirme, se clôt. */
@@ -382,5 +385,48 @@ describe("decrireReglages (lot 4b)", () => {
     expect(d[0].valeur).toMatch(/^Aucune à signer/);
     expect(d[1].valeur).toMatch(/^Non prévu/);
     expect(d[2].valeur).toContain("ne sont pas instruites");
+  });
+});
+
+describe("formulaire et résumé du parcours (lot 4c)", () => {
+  it("lit les trois réponses du formulaire", () => {
+    expect(
+      reglagesDuFormulaire({ signature: true, complement: false, depart: "confirmee" }),
+    ).toEqual({
+      signature: true,
+      complement: false,
+      depart: "confirmee",
+    });
+  });
+  it("retombe sur la règle de l'espace pour une naissance inconnue ou absente", () => {
+    for (const depart of [null, undefined, "", "terminee", "espace"])
+      expect(reglagesDuFormulaire({ signature: true, complement: true, depart }).depart).toBe(
+        "espace",
+      );
+  });
+  it("résume un parcours en une ligne", () => {
+    expect(resumeParcours(PARCOURS_ORIGINE)).toBe("Cycle complet");
+    expect(
+      resumeParcours(parcoursDeReglages({ signature: false, complement: false, depart: "espace" })),
+    ).toBe("Parcours réduit : sans convention à signer, sans demande de complément");
+    expect(
+      resumeParcours(
+        parcoursDeReglages({ signature: false, complement: true, depart: "a_traiter" }),
+      ),
+    ).toBe("Parcours réduit : sans convention à signer, naissance « À traiter »");
+    expect(resumeParcours(parcoursDeReglages({ ...REGLAGES_ORIGINE, depart: "confirmee" }))).toBe(
+      "Cycle complet, naissance « Confirmée »",
+    );
+    expect(resumeParcours({ passages: { a_traiter: ["acceptee"] } })).toBe("Parcours personnalisé");
+  });
+});
+
+describe("traitsParcours", () => {
+  it("se glisse dans une phrase", () => {
+    expect(traitsParcours(PARCOURS_ORIGINE)).toBe("cycle complet");
+    expect(
+      traitsParcours(parcoursDeReglages({ signature: false, complement: false, depart: "espace" })),
+    ).toBe("sans convention à signer, sans demande de complément");
+    expect(traitsParcours({ passages: { a_traiter: ["acceptee"] } })).toBe("parcours personnalisé");
   });
 });

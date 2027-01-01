@@ -9,7 +9,14 @@
  * Tout est en listes fermées (critères, natures, intervenants) : la Ville compose, elle
  * ne programme pas.
  */
-import { controlerParcours, lireParcours, type Parcours } from "@/lib/parcours-circuit";
+import {
+  controlerParcours,
+  lireParcours,
+  memeParcours,
+  type Parcours,
+  parcoursEffectif,
+  traitsParcours,
+} from "@/lib/parcours-circuit";
 
 // ── Critères ──
 
@@ -812,6 +819,9 @@ export function comparer(avant: Definition, apres: Definition, ref: Referentiel)
   if (decrireCondition(avant.condition) !== decrireCondition(apres.condition))
     out.push("Règle d'aiguillage modifiée.");
   if (avant.serviceId !== apres.serviceId) out.push("Service du circuit modifié.");
+  const parcours = parcoursEffectif(apres.parcours);
+  if (!memeParcours(parcoursEffectif(avant.parcours), parcours))
+    out.push(`Parcours modifié (${traitsParcours(parcours)}).`);
   const cles = (d: Definition) => d.etapes.map((e) => e.cle);
   for (const e of apres.etapes) {
     const a = avant.etapes.find((x) => x.cle === e.cle);

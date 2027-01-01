@@ -92,6 +92,13 @@ const CAPTURES = [
     url: "/processus/circuits/3/aiguillage",
     hauteur: 1700,
   },
+  // Le circuit au parcours réduit du jeu de démonstration (terrain multisport).
+  {
+    nom: "processus-parcours",
+    compte: "admin",
+    url: "/processus/circuits/8/parcours",
+    hauteur: 1100,
+  },
   {
     nom: "processus-etape",
     compte: "admin",

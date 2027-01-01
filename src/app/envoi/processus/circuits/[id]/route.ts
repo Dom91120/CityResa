@@ -2,6 +2,12 @@ import type { Prisma } from "@/generated/prisma/client";
 import { controler, lireDefinition, lireImportCircuit } from "@/lib/circuits";
 import { champ, champOuNull, coche, idOuNull, parseInt_ } from "@/lib/forms-util";
 import {
+  estParcoursOrigine,
+  parcoursDeReglages,
+  reglagesDuFormulaire,
+  traitsParcours,
+} from "@/lib/parcours-circuit";
+import {
   chargerCircuit,
   conditionDuFormulaire,
   etapeDuFormulaire,
@@ -71,6 +77,22 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             const serviceId = idOuNull(form, "service_id");
             await enregistrerBrouillon(id, admin.name, (d) => ({ ...d, condition, serviceId }));
             return ok("Aiguillage enregistré dans le brouillon.");
+          }
+          case "parcours": {
+            if (c.objet !== "reservation")
+              throw new UserFacingError("Seul un circuit de réservation a un parcours.");
+            const parcours = parcoursDeReglages(
+              reglagesDuFormulaire({
+                signature: coche(form, "signature"),
+                complement: coche(form, "complement"),
+                depart: champ(form, "depart"),
+              }),
+            );
+            // Le cycle d'origine ne s'enregistre pas : un circuit sans parcours propre le suit.
+            await enregistrerBrouillon(id, admin.name, ({ parcours: _ancien, ...d }) =>
+              estParcoursOrigine(parcours) ? d : { ...d, parcours },
+            );
+            return ok(`Parcours enregistré dans le brouillon (${traitsParcours(parcours)}).`);
           }
           case "etape": {
             const b = await brouillonDe(id, admin.name);

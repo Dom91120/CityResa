@@ -18,6 +18,7 @@ import {
   RETENU,
 } from "@/lib/circuits";
 import { montant, plage } from "@/lib/libelles";
+import { parcoursEffectif, resumeParcours } from "@/lib/parcours-circuit";
 import { PastilleNature } from "@/modules/processus/vues";
 import {
   circuitsEnService,
@@ -282,6 +283,12 @@ export default async function SimulationPage({
                     )
                   }
                 />
+                {retenu && d.objet === "reservation" ? (
+                  <Lu
+                    label="Parcours"
+                    valeur={resumeParcours(parcoursEffectif(retenu.definition.parcours))}
+                  />
+                ) : null}
                 <Lu
                   label={subvention ? "Instruit par" : campagne ? "Conduite par" : "Confié à"}
                   valeur={

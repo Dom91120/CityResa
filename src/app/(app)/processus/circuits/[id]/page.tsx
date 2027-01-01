@@ -245,7 +245,17 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
           </Section>
 
           {c.objet === "reservation" ? (
-            <Section titre="Parcours" icone="route">
+            <Section
+              titre="Parcours"
+              icone="route"
+              droite={
+                ecrit ? (
+                  <a href={`${ici}/parcours`} className="btn btn-sm btn-outline-secondary">
+                    <Icone nom="pencil" taille={13} /> Modifier
+                  </a>
+                ) : undefined
+              }
+            >
               {reglages ? (
                 <Lus colonnes={1} intitule="110px">
                   {decrireReglages(reglages).map((l) => (

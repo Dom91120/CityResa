@@ -33,7 +33,7 @@ import {
   STATUTS_DU_MOMENT,
   type Test,
 } from "@/lib/circuits";
-import { PARCOURS_ORIGINE } from "@/lib/parcours-circuit";
+import { PARCOURS_ORIGINE, parcoursDeReglages } from "@/lib/parcours-circuit";
 
 const asso: Faits = {
   secteur: "salle",
@@ -584,6 +584,17 @@ describe("comparaison de versions", () => {
     ]);
   });
 
+  it("signale un parcours modifié, et seulement lui", () => {
+    const reduit = parcoursDeReglages({ signature: false, complement: true, depart: "espace" });
+    expect(comparer(def(), def({ parcours: reduit }), ref)).toEqual([
+      "Parcours modifié (sans convention à signer).",
+    ]);
+    expect(comparer(def({ parcours: reduit }), def(), ref)).toEqual([
+      "Parcours modifié (cycle complet).",
+    ]);
+    expect(comparer(def({ parcours: reduit }), def({ parcours: reduit }), ref)).toEqual([]);
+    expect(comparer(def(), def({ parcours: PARCOURS_ORIGINE }), ref)).toEqual([]);
+  });
   it("signale un simple changement d'ordre", () => {
     const a = etape({ cle: "a" });
     const b = etape({ cle: "b" });

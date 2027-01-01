@@ -217,7 +217,12 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 2. Section **Aiguillage** › **Modifier** : choisissez le **service** et réglez la **règle**. Chaque critère est « Indifférent » par défaut ; ne renseignez que ceux qui comptent, et choisissez s'ils doivent tous être vrais ou si un seul suffit.
 3. Section **Étapes du circuit** › **Ajouter** : le **Libellé**, la **Nature**, **Qui répond**, les **Réponses attendues** (une suffit, tous, la majorité), le **Moment** (avant l'acceptation, le refus, une annulation ou une réquisition), un **Délai indicatif**, qui est mis **En copie** (facultatif), une **Consigne envoyée avec la demande** et l'option **Joindre le document du dossier** (facultatives), ce qui se passe **À l'échéance, sans réponse** (relancer, ou tenir l'étape pour accordée), ce que lit l'usager, et les critères de **Quand l'étape s'applique**.
 4. Ordonnez les étapes avec les flèches ; la corbeille en retire une.
-5. Vérifiez le **logigramme**, puis cliquez sur **Publier** et saisissez une note de version.
+5. Pour un circuit de réservation, section **Parcours** › **Modifier** : dites si le circuit **fait signer une convention**, s'il **permet de demander un complément à l'usager**, et à quel statut **naît une demande** (selon l'espace, toujours « À traiter », toujours « Confirmée »). **Enregistrer** écrit dans le brouillon.
+6. Vérifiez le **logigramme**, puis cliquez sur **Publier** et saisissez une note de version.
+
+![Parcours d'un circuit](captures/processus-parcours.webp)
+
+*Figure — le parcours du circuit « Terrain multisport · réservation simple » : ni convention à signer, ni demande de complément.*
 
 ![Règle d'aiguillage](captures/processus-aiguillage.webp)
 
@@ -243,7 +248,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 - La publication est refusée tant qu'il reste une incohérence (étape sans libellé, service sans membre, délégation sans élu, circuit sans règle) : la fiche les liste.
 - Les dossiers en cours **gardent la version** de leur circuit ; la nouvelle version s'applique aux demandes créées ensuite.
 - Un dossier en cours peut **rejoindre la version en service** : quand il en suit une autre, sa carte Circuit l'indique et l'agent qui l'instruit dispose du bouton **Passer à la version N** (réservation, subvention ou campagne). Les étapes déjà demandées qui existent encore dans la nouvelle version sont conservées avec leur réponse ; celles en attente qui n'existent plus sont annulées ; le dossier prend le service que désigne la nouvelle version (une campagne garde le sien). Le passage est inscrit à l'historique et ne se défait pas.
-- Un circuit de réservation peut avoir un **parcours réduit** : il retire du cycle les statuts « Signée » (pas de convention à signer) ou « Complément demandé », et eux seuls. Sans signature, l'accord confirme le dossier, ou le place en « Paiement attendu » si un acompte est dû (chapitre 2). Le parcours fait partie de la version : il s'exporte et s'importe avec elle ; il ne se règle pas encore depuis la fiche du circuit. Dans le jeu de démonstration, « Terrain multisport · réservation simple » en est un exemple.
+- Un circuit de réservation peut avoir un **parcours réduit** : il retire du cycle les statuts « Signée » (pas de convention à signer) ou « Complément demandé », et eux seuls. Sans signature, l'accord confirme le dossier, ou le place en « Paiement attendu » si un acompte est dû (chapitre 2). Le parcours fait partie de la version : il se règle dans le brouillon, s'exporte et s'importe avec elle, et le bandeau du brouillon signale « Parcours modifié ». Avec « Toujours Confirmée », les demandes du circuit ne sont plus instruites par un agent, même sur un espace qui demande une validation ; un agent qui saisit une réservation choisit toujours son statut. Enregistrer les réglages remplace un parcours « personnalisé » venu d'un import. Dans le jeu de démonstration, « Terrain multisport · réservation simple » en est un exemple.
 - Un parcours incohérent (un dossier ne pourrait pas y naître, atteindre un statut ou finir archivé) empêche la publication : le message commence par « Parcours : ».
 - Une réservation ne rejoint pas une version dont le parcours ignore son statut : un dossier « Complément demandé » attend la réponse de l'usager, ou repasse « À traiter », avant de basculer.
 - **Abandonner le brouillon** revient à la version en service ; une version archivée se **reprend en brouillon**.
@@ -340,6 +345,6 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 1. Cliquez sur **Simuler** et saisissez le numéro d'un dossier existant : une réservation (R…) ou une demande de subvention (S…). Pour une campagne de créneaux, laissez le numéro vide et choisissez-la dans la liste **ou une campagne de créneaux**.
 2. Cochez **Avec les brouillons** pour tester ce que vous n'avez pas encore publié, et **Comme si la gratuité était accordée** pour éprouver une étape qui en dépend.
-3. Lisez le résultat : le circuit retenu et le service, chaque circuit examiné avec la raison de son sort, les étapes qui s'ouvriraient et les personnes sollicitées, et à droite tout ce que les règles lisent du dossier.
+3. Lisez le résultat : le circuit retenu, son parcours pour une réservation (« Cycle complet », ou ce qu'il retire) et le service, chaque circuit examiné avec la raison de son sort, les étapes qui s'ouvriraient et les personnes sollicitées, et à droite tout ce que les règles lisent du dossier.
 
 **Règles à connaître** — La simulation n'enregistre rien et n'envoie rien. Pour une subvention, elle distingue l'avis des élus des étapes avant le vote et avant le versement. Pour une campagne, le service affiché est celui qui la conduit, et le seul fait lu est le secteur de ses espaces.

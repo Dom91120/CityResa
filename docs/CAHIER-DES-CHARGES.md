@@ -997,6 +997,14 @@ utilisable entre deux :
   Rien sur les circuits de subvention et de campagne (lot 6). Le logigramme de la fiche ne suit
   pas encore le parcours.
 
+- **Lot 4c, livré le 1er janvier 2027** — La section Parcours a son bouton **Modifier** : une
+  page de formulaire (deux interrupteurs, un choix de naissance, un avertissement sur « Toujours
+  Confirmée ») enregistre dans le brouillon, comme l'aiguillage. Le cycle d'origine ne
+  s'enregistre pas (un circuit sans parcours propre le suit) ; un parcours « personnalisé » est
+  remplacé, après mise en garde. Le bandeau du brouillon signale « Parcours modifié (…) » et la
+  simulation indique le parcours du circuit retenu (`resumeParcours`). Réservé aux circuits de
+  réservation : la page et l'action sont refusées pour les autres.
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une

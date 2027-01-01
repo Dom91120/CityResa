@@ -229,6 +229,41 @@ export function decrireReglages(r: ReglagesParcours): { label: string; valeur: s
   ];
 }
 
+/** Les réglages lus d'un formulaire : deux interrupteurs et un choix de naissance. */
+export function reglagesDuFormulaire(v: {
+  signature: boolean;
+  complement: boolean;
+  depart: string | null | undefined;
+}): ReglagesParcours {
+  return {
+    signature: v.signature,
+    complement: v.complement,
+    depart: v.depart === "a_traiter" || v.depart === "confirmee" ? v.depart : "espace",
+  };
+}
+
+/** Un parcours en une ligne : « Cycle complet », ou ce qu'il retire et impose. */
+export function resumeParcours(p: Parcours): string {
+  if (estParcoursOrigine(p)) return "Cycle complet";
+  const r = reglagesDeParcours(p);
+  if (!r) return "Parcours personnalisé";
+  const traits: string[] = [];
+  if (!r.signature) traits.push("sans convention à signer");
+  if (!r.complement) traits.push("sans demande de complément");
+  if (r.depart !== "espace") traits.push(`naissance ${nom(r.depart)}`);
+  return `Parcours réduit : ${traits.join(", ")}`.replace(
+    /^Parcours réduit : (naissance [^,]+)$/,
+    "Cycle complet, $1",
+  );
+}
+
+/** Le résumé d'un parcours à glisser dans une phrase : « sans convention à signer », « cycle complet ». */
+export function traitsParcours(p: Parcours): string {
+  return resumeParcours(p)
+    .replace(/^Parcours réduit : /, "")
+    .replace(/^./, (c) => c.toLowerCase());
+}
+
 /**
  * Lit un parcours enregistré. Ne garde que les statuts connus et les passages que l'application
  * sait exécuter, dans leur ordre d'origine ; rend `null` quand rien n'est décrit ou que le
