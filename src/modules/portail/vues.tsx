@@ -556,7 +556,16 @@ export function FilMessages({
 }
 
 /** Le tableau des montants d'un dossier. */
-export function Montants({ devis, gratuit }: { devis: Devis; gratuit: boolean }) {
+export function Montants({
+  devis,
+  gratuit,
+  signe = true,
+}: {
+  devis: Devis;
+  gratuit: boolean;
+  /** Le parcours du dossier fait-il signer une convention ? Sinon l'acompte est dû à l'acceptation. */
+  signe?: boolean;
+}) {
   return (
     <table className="montants w-100">
       <tbody>
@@ -585,9 +594,7 @@ export function Montants({ devis, gratuit }: { devis: Devis; gratuit: boolean })
         </tr>
         {devis.acompte && !gratuit ? (
           <tr>
-            <td className="text-muted">
-              {mentionAcompte(devis.ttc, devis.acompte, "dont acompte à la signature")}
-            </td>
+            <td className="text-muted">{mentionAcompte(devis.ttc, devis.acompte, signe)}</td>
             <td className="text-end text-muted">{montant(devis.acompte)}</td>
           </tr>
         ) : null}

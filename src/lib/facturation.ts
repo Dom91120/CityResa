@@ -129,9 +129,16 @@ export function ecartFacturation(r: DossierFacture): number {
   return 0;
 }
 
-/** La mention du devis sous le total : celle de l'acompte, ou « payable d'avance… ». */
-export function mentionAcompte(ttc: number, acompte: number, sinon: string): string {
-  return paieDAvance({ montantTtc: ttc, acompte }) ? "payable d'avance, à la signature" : sinon;
+/**
+ * La mention du devis sous le total : celle de l'acompte, ou « payable d'avance… ». L'acompte
+ * est dû à la signature de la convention ; à l'acceptation quand le parcours du dossier n'en
+ * fait pas signer (`signe` faux).
+ */
+export function mentionAcompte(ttc: number, acompte: number, signe = true): string {
+  const moment = signe ? "à la signature" : "à l'acceptation";
+  return paieDAvance({ montantTtc: ttc, acompte })
+    ? `payable d'avance, ${moment}`
+    : `dont acompte ${moment}`;
 }
 
 /**

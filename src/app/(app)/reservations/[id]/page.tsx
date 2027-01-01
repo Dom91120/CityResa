@@ -7,7 +7,7 @@ import { usagerDevis } from "@/lib/acompte";
 import { fraisPrevus, lireBareme } from "@/lib/annulation";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { isoParis, nomCourt, plage } from "@/lib/libelles";
-import { permetComplement } from "@/lib/parcours-circuit";
+import { faitSigner, permetComplement } from "@/lib/parcours-circuit";
 import { CarteCircuit } from "@/modules/processus/dossier";
 import {
   CarteDecision,
@@ -121,7 +121,9 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
   ]);
   const circuit = features.processus ? await etatCircuit(r) : null;
   // La fiche ne propose que les gestes que le parcours du dossier permet (§ 9, lot 5a).
-  const complement = permetComplement(await parcoursDuDossier(r));
+  const parcours = await parcoursDuDossier(r);
+  const complement = permetComplement(parcours);
+  const signe = faitSigner(parcours);
 
   // Les messages de l'usager sont lus dès que l'agent ouvre le dossier.
   if (messages.some((m) => m.authorKind === "usager" && !m.readAt)) {
@@ -266,6 +268,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
             csrf={csrf}
             peutEditer={peutDecider}
             tvaTaux={user.settings.TVA_TAUX}
+            signe={signe}
           />
           {features.documents ? (
             <SectionDocuments
@@ -278,7 +281,13 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
               peutSupprimer={user.canDelete("reservations")}
             />
           ) : null}
-          <SectionConvention r={r} features={features} csrf={csrf} peutDecider={peutDecider} />
+          <SectionConvention
+            r={r}
+            features={features}
+            csrf={csrf}
+            peutDecider={peutDecider}
+            signe={signe}
+          />
           <SectionCaution
             r={r}
             csrf={csrf}

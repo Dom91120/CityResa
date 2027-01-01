@@ -1533,12 +1533,15 @@ export function SectionMontants({
   csrf,
   peutEditer,
   tvaTaux,
+  signe = true,
 }: {
   r: ReservationComplete;
   devis: Devis;
   csrf: string;
   peutEditer: boolean;
   tvaTaux: number;
+  /** Le parcours du dossier fait-il signer une convention ? Sinon l'acompte est dû à l'acceptation. */
+  signe?: boolean;
 }) {
   const fige = montantsFiges(r.status);
   const ecart =
@@ -1578,9 +1581,7 @@ export function SectionMontants({
             </tr>
             {r.acompte && !r.gratuit ? (
               <tr>
-                <td className="text-muted">
-                  {mentionAcompte(r.montantTtc, r.acompte, "dont acompte à la signature")}
-                </td>
+                <td className="text-muted">{mentionAcompte(r.montantTtc, r.acompte, signe)}</td>
                 <td className="text-end text-muted">{montant(r.acompte)}</td>
               </tr>
             ) : null}
@@ -1667,9 +1668,7 @@ export function SectionMontants({
           </tr>
           {devis.acompte ? (
             <tr>
-              <td className="text-muted">
-                {mentionAcompte(devis.ttc, devis.acompte, "dont acompte à la signature")}
-              </td>
+              <td className="text-muted">{mentionAcompte(devis.ttc, devis.acompte, signe)}</td>
               <td className="text-end text-muted">{montant(devis.acompte)}</td>
             </tr>
           ) : null}
@@ -2103,16 +2102,23 @@ export function SectionConvention({
   features,
   csrf,
   peutDecider,
+  signe = true,
 }: {
   r: ReservationComplete;
   features: FeatureFlags;
   csrf: string;
   peutDecider: boolean;
+  /** Le parcours du dossier fait-il signer une convention ? */
+  signe?: boolean;
 }) {
   const sansObjet = ["a_traiter", "en_traitement"].includes(r.status);
   const aSigner = r.avenants.filter((a) => !a.signedAt);
   return (
-    <Section titre="Convention & signature" icone="file-signature" ouverte={!sansObjet}>
+    <Section
+      titre={signe ? "Convention & signature" : "Convention"}
+      icone="file-signature"
+      ouverte={!sansObjet}
+    >
       {sansObjet && !r.conventionDocumentId ? (
         <p className="text-muted small mb-0">
           La convention est générée à l'acceptation de la demande.
@@ -2162,6 +2168,8 @@ export function SectionConvention({
             valeur={
               r.signedAt ? (
                 <Chip teinte="emerald">Signée le {dateHeure(r.signedAt)}</Chip>
+              ) : !signe ? (
+                "Non prévue : le circuit de ce dossier ne fait pas signer de convention."
               ) : r.status === "acceptee" ? (
                 <Chip teinte="amber">En attente</Chip>
               ) : (
@@ -2196,7 +2204,7 @@ export function SectionConvention({
             label="Essais"
             valeur={r.signatureSentAt && !r.signedAt ? String(r.signatureAttempts) : null}
           />
-          {!features.signature ? (
+          {!features.signature && signe ? (
             <Lu
               label="Module"
               valeur="Signature électronique désactivée : signature sur papier."

@@ -49,7 +49,8 @@ fenêtre de navigation privée pour le portail. Le jeu de démonstration doit co
 
    ✔ **Résultat attendu** : le devis annonce 30 € (deux heures à 15 €), dont 9 € d'acompte.
    Une fois la demande envoyée, la frise compte quatre étapes : **Demande**, **Acompte**,
-   **Confirmée**, **Terminée**. Toujours pas de « Signature ».
+   **Confirmée**, **Terminée**. Toujours pas de « Signature ». Dans **Montants**, sous le
+   total, la mention est « dont acompte à l'acceptation ».
 
 ## B. L'accord, sans signature
 
@@ -85,7 +86,10 @@ fenêtre de navigation privée pour le portail. Le jeu de démonstration doit co
    la réservation. » La carte s'intitule **En attente de l'acompte** et indique « Demande
    acceptée : le circuit de ce dossier ne fait pas signer de convention. Acompte attendu : 9 € ·
    facture F… À payer. » Dans l'**Historique**, la ligne « Acceptée » précise « Sans convention à
-   signer : paiement attendu. »
+   signer : paiement attendu. » La section **Montants** indique « dont acompte à
+   l'acceptation ». La section du bas s'intitule **Convention** : la convention éditée s'y lit,
+   et la ligne **Signature** indique « Non prévue : le circuit de ce dossier ne fait pas signer
+   de convention. »
 
 9. Dans le menu de gauche, cliquez sur **Réservations**, puis sur l'onglet **Paiement attendu**.
    Survolez la pastille du dossier d'Hervé.

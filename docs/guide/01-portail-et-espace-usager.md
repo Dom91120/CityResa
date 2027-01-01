@@ -257,7 +257,7 @@ Les agents municipaux y trouveront aussi de quoi accompagner un usager au télé
 
 **Ce que l'on voit**
 - **Événement** : la ligne **Signature** indique « Convention signée le 28/11/2026 à 16h04 par Martine Dupont ».
-- **Montants** : le créneau (« journée »), les options et le matériel ligne par ligne, le **Total**, la part d'acompte à la signature et la **Caution** restituée après l'événement.
+- **Montants** : le créneau (« journée »), les options et le matériel ligne par ligne, le **Total**, la part d'acompte à la signature (« à l'acceptation » quand le dossier n'a pas de convention à signer) et la **Caution** restituée après l'événement.
 - L'encadré **Consignes pour l'espace** (remise du badge d'accès, par exemple).
 - La rubrique **Caution & états des lieux**, repliée.
 - **Factures** : numéro, type (Acompte, Solde, Caution), montant, statut (**Payée**, **À payer**), échéance, et un bouton **PDF** par facture. En dessous, les modes de règlement acceptés. Si la Ville a ouvert le paiement en ligne, chaque facture « À payer » porte aussi un bouton **Payer en ligne** (pas la caution, qui se règle en régie).

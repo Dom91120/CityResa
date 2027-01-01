@@ -37,6 +37,7 @@ import { forParent } from "@/server/documents";
 import { payfipPourService } from "@/server/features";
 import { idDeRoute } from "@/server/guards";
 import { contexteUsager } from "@/server/page";
+import { versionFaitSigner } from "@/server/parcours-circuit";
 import { verrousDePaiement } from "@/server/payfip";
 import { deviser } from "@/server/reservations";
 import { numcliPayfipDe } from "@/server/services";
@@ -289,7 +290,11 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
         </Section>
 
         <Section titre="Montants" icone="euro" ouverte={!aSigner}>
-          <Montants devis={devis} gratuit={r.gratuit} />
+          <Montants
+            devis={devis}
+            gratuit={r.gratuit}
+            signe={await versionFaitSigner(r.circuitVersionId)}
+          />
           {r.espace.instructions && vivant ? (
             <div className="astuce mt-3">
               <Icone nom="info" taille={16} />

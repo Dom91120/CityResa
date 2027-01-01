@@ -1025,6 +1025,15 @@ utilisable entre deux :
   ou à l'attente de paiement, que tout parcours accepte : ils n'ont pas eu à changer. Reste :
   la section « Convention & signature » s'affiche encore sur ces dossiers.
 
+- **Lot 5b, livré le 1er janvier 2027** — Sur un dossier dont le parcours ne fait pas signer,
+  la mention sous le total devient « dont acompte à l'acceptation » (ou « payable d'avance, à
+  l'acceptation ») : fiche, portail, convention éditée (`mentionAcompte`). La section
+  « Convention & signature » de la fiche s'intitule « Convention » et sa ligne Signature dit
+  « Non prévue ». Le message d'accord dit « Paiement attendu » que l'agent ait approuvé ou
+  demandé la confirmation. Non traité : le simulateur de tarif du portail, où le circuit n'est
+  pas connu avant la demande, garde « à la signature » ; les avenants d'un tel dossier restent
+  « à signer ».
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une

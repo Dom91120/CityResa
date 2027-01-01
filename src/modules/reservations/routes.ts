@@ -309,7 +309,9 @@ async function statut({ user, r, fiche }: Contexte, form: FormData): Promise<Res
     sansFrais: coche(form, "sans_frais"),
   });
   if (nouveau === "acceptee" && message) await ajouterMessage(r.id, user, message, false);
-  const aRegler = nouveau === "acceptee" && maj.status === "signee";
+  // Sans convention à signer, l'accord (« Approuver », ou « Confirmer » demandé d'emblée) mène à
+  // l'attente du paiement : le statut en base est « signee », le message ne parle pas de signature.
+  const aRegler = (nouveau === "acceptee" || nouveau === "confirmee") && maj.status === "signee";
   const label = aRegler
     ? "Paiement attendu"
     : RESERVATION_STATUS[maj.status as ReservationStatus].label;

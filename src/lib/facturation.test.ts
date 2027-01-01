@@ -34,8 +34,12 @@ describe("paiement d'avance", () => {
     expect(paieDAvance({ montantTtc: 400, acompte: 400 })).toBe(true);
     expect(paieDAvance({ montantTtc: 400, acompte: 120 })).toBe(false);
     expect(paieDAvance({ montantTtc: 0, acompte: 0 })).toBe(false);
-    expect(mentionAcompte(400, 400, "dont acompte")).toMatch(/d'avance/);
-    expect(mentionAcompte(400, 120, "dont acompte")).toMatch(/acompte/);
+    expect(mentionAcompte(400, 400)).toBe("payable d'avance, à la signature");
+    expect(mentionAcompte(400, 120)).toBe("dont acompte à la signature");
+  });
+  it("sans convention à signer, l'acompte est dû à l'acceptation", () => {
+    expect(mentionAcompte(400, 120, false)).toBe("dont acompte à l'acceptation");
+    expect(mentionAcompte(400, 400, false)).toBe("payable d'avance, à l'acceptation");
   });
 });
 
