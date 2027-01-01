@@ -732,7 +732,7 @@ model Reservation {
   /// (exposition de plusieurs jours) ; les créneaux en sont les tranches d'ouverture.
   continu       Boolean      @default(false)
 
-  /// brouillon | a_traiter | en_traitement | acceptee | signee | confirmee | terminee |
+  /// brouillon | a_traiter | en_traitement | acceptee | a_regler | confirmee | terminee |
   /// refusee | annulee | archivee
   status      String   @default("a_traiter") @db.VarChar(16)
   /// Bornes du dossier (premier début, dernière fin des créneaux), dénormalisées.

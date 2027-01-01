@@ -79,7 +79,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
     : new Map<number, Date>();
   // Un avenant ne se signe que sur un dossier vivant : annulé, refusé ou clos, il n'attend plus rien.
   const avenantASigner =
-    features.signature && ["signee", "confirmee"].includes(r.status)
+    features.signature && ["a_regler", "confirmee"].includes(r.status)
       ? (r.avenants.find((a) => !a.signedAt) ?? null)
       : null;
   const etape: Etape = avenantASigner
@@ -110,7 +110,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
     : null;
   const documentsUsager = pieces.filter((d) => !DOCUMENTS_OFFICIELS.includes(d.kind));
   const recurrence = lireRecurrence(r.recurrence);
-  const vivant = ["a_traiter", "en_traitement", "acceptee", "signee", "confirmee"].includes(
+  const vivant = ["a_traiter", "en_traitement", "acceptee", "a_regler", "confirmee"].includes(
     r.status,
   );
 

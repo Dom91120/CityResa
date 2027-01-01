@@ -310,8 +310,8 @@ async function statut({ user, r, fiche }: Contexte, form: FormData): Promise<Res
   });
   if (nouveau === "acceptee" && message) await ajouterMessage(r.id, user, message, false);
   // Sans convention à signer, l'accord (« Approuver », ou « Confirmer » demandé d'emblée) mène à
-  // l'attente du paiement : le statut en base est « signee », le message ne parle pas de signature.
-  const aRegler = (nouveau === "acceptee" || nouveau === "confirmee") && maj.status === "signee";
+  // l'attente du paiement : le statut « a_regler », dont le message ne parle pas de signature.
+  const aRegler = (nouveau === "acceptee" || nouveau === "confirmee") && maj.status === "a_regler";
   const label = aRegler
     ? "Paiement attendu"
     : RESERVATION_STATUS[maj.status as ReservationStatus].label;
@@ -642,7 +642,7 @@ async function signatureManuelle({ user, r, fiche }: Contexte, form: FormData): 
     user.email,
   );
   const attendAcompte = enabledIn(user.settings, "paiements") && r.montantTtc > 0 && r.acompte > 0;
-  const maj = await changerStatut(r.id, attendAcompte ? "signee" : "confirmee", user, {
+  const maj = await changerStatut(r.id, attendAcompte ? "a_regler" : "confirmee", user, {
     parSysteme: true,
   });
   return redirigerAvecMessage(

@@ -64,7 +64,7 @@ describe("passages d'un parcours", () => {
     expect(passagePermis(COURT, "a_traiter", "acceptee")).toBe(true);
     expect(passagePermis(COURT, "a_traiter", "confirmee")).toBe(false);
     expect(passagePermis(COURT, "a_traiter", "en_traitement")).toBe(false);
-    expect(passagesDe(COURT, "signee")).toEqual([]);
+    expect(passagesDe(COURT, "a_regler")).toEqual([]);
     expect(passagesDe(COURT, "inconnu")).toEqual([]);
   });
   it("liste les statuts traversés dans l'ordre commun", () => {
@@ -137,7 +137,7 @@ describe("controlerParcours", () => {
   it("refuse un statut que rien n'atteint", () => {
     const p: Parcours = {
       depart: "a_traiter",
-      passages: { ...COURT.passages, signee: ["confirmee"] },
+      passages: { ...COURT.passages, a_regler: ["confirmee"] },
     };
     expect(controlerParcours(p)).toContain(
       "Aucun passage ne mène au statut « Signée » depuis « À traiter ».",
@@ -179,8 +179,8 @@ describe("passagesOuverts", () => {
       expect(passagesOuverts(PARCOURS_ORIGINE, s, true)).toEqual(TRANSITIONS[s]);
   });
   it("retire « Signée » quand la signature n'est pas suivie", () => {
-    expect(passagesOuverts(PARCOURS_ORIGINE, "acceptee", true)).toContain("signee");
-    expect(passagesOuverts(PARCOURS_ORIGINE, "acceptee", false)).not.toContain("signee");
+    expect(passagesOuverts(PARCOURS_ORIGINE, "acceptee", true)).toContain("a_regler");
+    expect(passagesOuverts(PARCOURS_ORIGINE, "acceptee", false)).not.toContain("a_regler");
     expect(passagesOuverts(PARCOURS_ORIGINE, "acceptee", false)).toContain("confirmee");
   });
   it("suit le parcours du circuit quand il est plus étroit", () => {
@@ -238,7 +238,7 @@ describe("statutEffectif", () => {
   it("garde le cycle d'origine quand la signature est suivie", () => {
     expect(faitSigner(PARCOURS_ORIGINE)).toBe(true);
     expect(statutEffectif(PARCOURS_ORIGINE, "acceptee", true)).toBe("acceptee");
-    expect(statutEffectif(PARCOURS_ORIGINE, "signee", true)).toBe("signee");
+    expect(statutEffectif(PARCOURS_ORIGINE, "a_regler", true)).toBe("a_regler");
   });
   it("confirme d'emblée une acceptation quand le module de signature est éteint", () => {
     expect(statutEffectif(PARCOURS_ORIGINE, "acceptee", false)).toBe("confirmee");
@@ -248,7 +248,7 @@ describe("statutEffectif", () => {
     expect(statutEffectif(COURT, "acceptee", true)).toBe("confirmee");
   });
   it("ne pose jamais « Signée » sur un parcours qui ne le traverse pas", () => {
-    expect(statutEffectif(COURT, "signee", true)).toBe("confirmee");
+    expect(statutEffectif(COURT, "a_regler", true)).toBe("confirmee");
   });
   it("laisse les autres statuts tels quels", () => {
     for (const s of ["a_traiter", "refusee", "annulee", "terminee", "confirmee"] as const)
@@ -263,7 +263,7 @@ describe("refusDePassage", () => {
     );
   });
   it("nomme le statut que le parcours ne traverse pas", () => {
-    expect(refusDePassage(COURT, "acceptee", "signee")).toBe(
+    expect(refusDePassage(COURT, "acceptee", "a_regler")).toBe(
       "Le circuit de ce dossier ne prévoit pas le statut « Signée ».",
     );
   });
@@ -276,9 +276,9 @@ describe("refusDePassage", () => {
 
 describe("attente de l'acompte sans signature (lot 3c bis)", () => {
   it("fait attendre le paiement dès l'acceptation sur un parcours sans « Signée »", () => {
-    expect(statutEffectif(COURT, "acceptee", true, true)).toBe("signee");
-    expect(statutEffectif(COURT, "acceptee", false, true)).toBe("signee");
-    expect(statutEffectif(COURT, "signee", true, true)).toBe("signee");
+    expect(statutEffectif(COURT, "acceptee", true, true)).toBe("a_regler");
+    expect(statutEffectif(COURT, "acceptee", false, true)).toBe("a_regler");
+    expect(statutEffectif(COURT, "a_regler", true, true)).toBe("a_regler");
   });
   it("confirme toujours d'emblée quand aucun acompte n'est attendu", () => {
     expect(statutEffectif(COURT, "acceptee", true, false)).toBe("confirmee");
@@ -288,11 +288,11 @@ describe("attente de l'acompte sans signature (lot 3c bis)", () => {
     expect(statutEffectif(PARCOURS_ORIGINE, "acceptee", false, true)).toBe("confirmee");
   });
   it("laisse confirmer ou annuler un dossier qui attend son paiement", () => {
-    expect(passagesOuverts(COURT, "signee", true)).toEqual(["confirmee", "annulee"]);
-    expect(passagesOuverts(COURT, "signee", false)).toEqual(["confirmee", "annulee"]);
+    expect(passagesOuverts(COURT, "a_regler", true)).toEqual(["confirmee", "annulee"]);
+    expect(passagesOuverts(COURT, "a_regler", false)).toEqual(["confirmee", "annulee"]);
   });
   it("n'ouvre pas pour autant le passage vers « Signée »", () => {
-    expect(passagesOuverts(COURT, "acceptee", true)).not.toContain("signee");
+    expect(passagesOuverts(COURT, "acceptee", true)).not.toContain("a_regler");
   });
 });
 
@@ -307,7 +307,7 @@ describe("refusDeBascule (lot 3d)", () => {
     expect(refusDeBascule(COURT, "en_traitement")).toContain("remettez le dossier « À traiter »");
   });
   it("laisse entrer un dossier qui attend son paiement, même sans signature au parcours", () => {
-    expect(refusDeBascule(COURT, "signee")).toBeNull();
+    expect(refusDeBascule(COURT, "a_regler")).toBeNull();
   });
 });
 
@@ -335,7 +335,7 @@ describe("réglages d'un parcours (lot 4a)", () => {
   });
   it("retire le statut et tous les passages qui y mènent", () => {
     const p = parcoursDeReglages({ signature: false, complement: false, depart: "espace" });
-    expect(statutsDe(p)).not.toContain("signee");
+    expect(statutsDe(p)).not.toContain("a_regler");
     expect(statutsDe(p)).not.toContain("en_traitement");
     expect(faitSigner(p)).toBe(false);
     expect(passagesDe(p, "acceptee")).toEqual(["confirmee", "annulee"]);
@@ -450,5 +450,19 @@ describe("intituleConvention", () => {
     expect(intituleConvention(false, true)).toBe("Convention à signer");
     expect(intituleConvention(false, false)).toBe("Convention");
     expect(intituleConvention(true, true)).toBe("Convention signée");
+  });
+});
+
+describe("lireParcours et l'ancien nom du statut d'attente de paiement", () => {
+  it("lit « signee » comme « a_regler » dans un fichier exporté avant le renommage", () => {
+    const ancien = JSON.parse(
+      JSON.stringify(
+        parcoursDeReglages({ signature: true, complement: false, depart: "espace" }),
+      ).replaceAll('"a_regler"', '"signee"'),
+    );
+    expect(JSON.stringify(ancien)).toContain('"signee"');
+    expect(lireParcours(ancien)).toEqual(
+      parcoursDeReglages({ signature: true, complement: false, depart: "espace" }),
+    );
   });
 });

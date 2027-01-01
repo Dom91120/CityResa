@@ -354,12 +354,12 @@ export const RETENU: Record<Moment, string> = {
 export const STATUTS_DU_MOMENT: Record<Moment, readonly string[]> = {
   avant_acceptation: ["a_traiter", "en_traitement"],
   avant_refus: ["a_traiter", "en_traitement"],
-  avant_annulation: ["a_traiter", "en_traitement", "acceptee", "signee", "confirmee"],
-  avant_requisition: ["acceptee", "signee", "confirmee"],
+  avant_annulation: ["a_traiter", "en_traitement", "acceptee", "a_regler", "confirmee"],
+  avant_requisition: ["acceptee", "a_regler", "confirmee"],
   // La caution se retient après l'événement, tant que le dossier n'est pas archivé.
   avant_retenue: ["confirmee", "terminee"],
   // Une facture s'émet d'un dossier accepté jusqu'à sa clôture.
-  avant_facture: ["acceptee", "signee", "confirmee", "terminee"],
+  avant_facture: ["acceptee", "a_regler", "confirmee", "terminee"],
   avis_elus: [],
   avant_vote: ["deposee", "instruction", "avis"],
   avant_versement: ["votee"],

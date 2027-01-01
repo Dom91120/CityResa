@@ -111,7 +111,7 @@ export function phraseObstacles(obstacles: string[]): string {
 
 /** Un dossier « en cours » retient le compte : il occupe ou va occuper un espace. */
 export function dossierEnCours(r: { status: string; endAt: Date }, now = new Date()): boolean {
-  if (["a_traiter", "en_traitement", "acceptee", "signee"].includes(r.status)) return true;
+  if (["a_traiter", "en_traitement", "acceptee", "a_regler"].includes(r.status)) return true;
   return (STATUTS_OCCUPANTS as string[]).includes(r.status) && r.endAt > now;
 }
 

@@ -23,7 +23,7 @@ export type Parcours = {
 export const STATUTS_COMMUNS = Object.keys(RESERVATION_STATUS) as ReservationStatus[];
 
 /** Les seuls statuts qu'un parcours peut omettre ; les autres figurent dans tout parcours. */
-export const STATUTS_FACULTATIFS: readonly ReservationStatus[] = ["en_traitement", "signee"];
+export const STATUTS_FACULTATIFS: readonly ReservationStatus[] = ["en_traitement", "a_regler"];
 
 /** Les statuts où un dossier peut naître. */
 export const DEPARTS: readonly ReservationStatus[] = ["a_traiter", "confirmee"];
@@ -74,10 +74,10 @@ export function passagesOuverts(
   // L'attente d'un paiement (statut « Signée ») se quitte toujours : par le règlement, qui
   // confirme, ou par une annulation, même sur un parcours sans signature (`statutEffectif`).
   const de =
-    statut === "signee" && !passagesDe(p, "signee").length
-      ? TRANSITIONS.signee
+    statut === "a_regler" && !passagesDe(p, "a_regler").length
+      ? TRANSITIONS.a_regler
       : passagesDe(p, statut);
-  return de.filter((s) => s !== "signee" || signatureSuivie);
+  return de.filter((s) => s !== "a_regler" || signatureSuivie);
 }
 
 /** Le parcours permet-il de demander un complément à l'usager (statut « Complément demandé ») ? */
@@ -95,7 +95,7 @@ export function intituleConvention(signee: boolean, parcoursSigne: boolean): str
 
 /** Le parcours fait-il signer une convention (un dossier accepté peut-il y devenir « Signée ») ? */
 export function faitSigner(p: Parcours): boolean {
-  return passagePermis(p, "acceptee", "signee");
+  return passagePermis(p, "acceptee", "a_regler");
 }
 
 /**
@@ -113,8 +113,8 @@ export function statutEffectif(
   signatureSuivie: boolean,
   attendAcompte = false,
 ): ReservationStatus {
-  if (!faitSigner(p) && (voulu === "acceptee" || voulu === "signee"))
-    return attendAcompte ? "signee" : "confirmee";
+  if (!faitSigner(p) && (voulu === "acceptee" || voulu === "a_regler"))
+    return attendAcompte ? "a_regler" : "confirmee";
   if (voulu === "acceptee" && !signatureSuivie) return "confirmee";
   return voulu;
 }
@@ -142,7 +142,7 @@ export function refusDePassage(
  * sans issue. L'attente d'un paiement (« Signée ») se quitte sur tout parcours.
  */
 export function refusDeBascule(cible: Parcours, statut: string): string | null {
-  if (!estStatut(statut) || statut === "signee" || statutsDe(cible).includes(statut)) return null;
+  if (!estStatut(statut) || statut === "a_regler" || statutsDe(cible).includes(statut)) return null;
   const suite =
     statut === "en_traitement"
       ? " Attendez la réponse de l'usager, ou remettez le dossier « À traiter »."
@@ -193,7 +193,7 @@ export const REGLAGES_ORIGINE: ReglagesParcours = {
 /** Le parcours que décrivent des réglages : le cycle d'origine, moins ce qu'ils retirent. */
 export function parcoursDeReglages(r: ReglagesParcours): Parcours {
   const retires = new Set<ReservationStatus>();
-  if (!r.signature) retires.add("signee");
+  if (!r.signature) retires.add("a_regler");
   if (!r.complement) retires.add("en_traitement");
   const passages: Parcours["passages"] = {};
   for (const s of STATUTS_COMMUNS)
@@ -208,7 +208,7 @@ export function parcoursDeReglages(r: ReglagesParcours): Parcours {
 export function reglagesDeParcours(p: Parcours): ReglagesParcours | null {
   const statuts = statutsDe(p);
   const r: ReglagesParcours = {
-    signature: statuts.includes("signee"),
+    signature: statuts.includes("a_regler"),
     complement: statuts.includes("en_traitement"),
     depart: p.depart === "a_traiter" || p.depart === "confirmee" ? p.depart : "espace",
   };
@@ -282,15 +282,21 @@ export function traitsParcours(p: Parcours): string {
  * sait exécuter, dans leur ordre d'origine ; rend `null` quand rien n'est décrit ou que le
  * résultat est le cycle d'origine (un circuit sans parcours propre suit ce cycle).
  */
+const ANCIEN_A_REGLER = "signee";
+
 export function lireParcours(brut: unknown): Parcours | null {
   if (!brut || typeof brut !== "object") return null;
   const b = brut as { depart?: unknown; passages?: unknown };
   if (!b.passages || typeof b.passages !== "object") return null;
-  const source = b.passages as Record<string, unknown>;
+  const brutes = b.passages as Record<string, unknown>;
+  // Un fichier exporté avant janvier 2027 nomme « signee » le statut « a_regler ».
+  const actuel = (s: unknown) => (s === ANCIEN_A_REGLER ? "a_regler" : s);
+  const source: Record<string, unknown> = {};
+  for (const [de, vers] of Object.entries(brutes)) source[String(actuel(de))] = vers;
   const passages: Parcours["passages"] = {};
   for (const de of STATUTS_COMMUNS) {
     if (!Array.isArray(source[de])) continue;
-    const voulus = new Set((source[de] as unknown[]).filter(estStatut));
+    const voulus = new Set((source[de] as unknown[]).map(actuel).filter(estStatut));
     passages[de] = TRANSITIONS[de].filter((v) => voulus.has(v));
   }
   const p: Parcours =

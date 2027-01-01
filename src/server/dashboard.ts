@@ -38,7 +38,7 @@ export async function indicateurs(
       prisma.reservation.count({ where: { createdAt: { gte: q.de, lt: q.a } } }),
       prisma.reservation.count({
         where: {
-          status: { in: ["confirmee", "terminee", "signee"] },
+          status: { in: ["confirmee", "terminee", "a_regler"] },
           startAt: { gte: q.de, lt: q.a },
         },
       }),

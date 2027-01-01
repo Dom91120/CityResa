@@ -121,7 +121,7 @@ export type ReservationStatus =
   | "a_traiter"
   | "en_traitement"
   | "acceptee"
-  | "signee"
+  | "a_regler"
   | "confirmee"
   | "terminee"
   | "refusee"
@@ -156,7 +156,9 @@ export const RESERVATION_STATUS: Record<
     aide: "Demande approuvée : convention à signer.",
     actif: true,
   },
-  signee: {
+  // Accord acquis, règlement attendu : après la signature de la convention, ou dès l'accord
+  // quand le parcours du dossier n'en fait pas signer. S'appelait « signee » jusqu'en janvier 2027.
+  a_regler: {
     label: "Signée",
     teinte: "violet",
     aide: "Convention signée : paiement ou confirmation en attente.",
@@ -238,7 +240,7 @@ export function statutUsager(
     };
   if (status === "acceptee" && suivi.signature)
     return { label: "À signer", aide: "Demande acceptée : il vous reste à signer la convention." };
-  if (status === "signee" && paiementAttendu(suivi, dossier))
+  if (status === "a_regler" && paiementAttendu(suivi, dossier))
     return {
       label: "À régler",
       aide: sansConvention(dossier)
@@ -336,9 +338,9 @@ export function statutAgent(
       label: "À signer",
       aide: "Demande acceptée : la signature de la convention est attendue.",
     };
-  if (status === "signee" && paiementAttendu(suivi, dossier))
+  if (status === "a_regler" && paiementAttendu(suivi, dossier))
     return {
-      ...RESERVATION_STATUS.signee,
+      ...RESERVATION_STATUS.a_regler,
       label: "Paiement attendu",
       aide: `${sansConvention(dossier) ? "Demande acceptée" : "Convention signée"} : le règlement de l'acompte (ou de la totalité) confirmera le dossier.`,
     };
@@ -365,7 +367,7 @@ export const STATUTS_OCCUPANTS: ReservationStatus[] = [
   "a_traiter",
   "en_traitement",
   "acceptee",
-  "signee",
+  "a_regler",
   "confirmee",
 ];
 /**
@@ -386,14 +388,14 @@ export function statutPlanning(status: string): ReservationStatus | null {
     : null;
 }
 /** Statuts fermement acquis (l'usager peut compter dessus). */
-export const STATUTS_FERMES: ReservationStatus[] = ["acceptee", "signee", "confirmee"];
+export const STATUTS_FERMES: ReservationStatus[] = ["acceptee", "a_regler", "confirmee"];
 
 /** Transitions admises depuis chaque statut (le reste est refusé par le serveur). */
 export const TRANSITIONS: Record<ReservationStatus, ReservationStatus[]> = {
   a_traiter: ["en_traitement", "acceptee", "confirmee", "refusee", "annulee"],
   en_traitement: ["a_traiter", "acceptee", "confirmee", "refusee", "annulee"],
-  acceptee: ["signee", "confirmee", "annulee", "en_traitement"],
-  signee: ["confirmee", "annulee"],
+  acceptee: ["a_regler", "confirmee", "annulee", "en_traitement"],
+  a_regler: ["confirmee", "annulee"],
   confirmee: ["terminee", "annulee"],
   terminee: ["archivee"],
   refusee: ["archivee", "a_traiter"],
@@ -405,7 +407,7 @@ export const TRANSITIONS: Record<ReservationStatus, ReservationStatus[]> = {
 export const ETAPES: { cle: string; label: string; statuts: ReservationStatus[] }[] = [
   { cle: "demande", label: "Demande", statuts: ["a_traiter", "en_traitement"] },
   { cle: "signature", label: "Signature", statuts: ["acceptee"] },
-  { cle: "confirmation", label: "Confirmée", statuts: ["signee", "confirmee"] },
+  { cle: "confirmation", label: "Confirmée", statuts: ["a_regler", "confirmee"] },
   { cle: "terminee", label: "Terminée", statuts: ["terminee", "archivee"] },
 ];
 
@@ -420,7 +422,7 @@ export function etapesFrise(acompte: boolean, sansSignature = false): typeof ETA
   return base.flatMap((e) =>
     e.cle === "confirmation"
       ? [
-          { cle: "acompte", label: "Acompte", statuts: ["signee"] as ReservationStatus[] },
+          { cle: "acompte", label: "Acompte", statuts: ["a_regler"] as ReservationStatus[] },
           { ...e, statuts: ["confirmee"] as ReservationStatus[] },
         ]
       : [e],

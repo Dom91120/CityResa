@@ -855,7 +855,7 @@ export function VueSemaine({
 const JOURNEE: PlageMinutes = { debutMin: 0, finMin: 1440 };
 
 /** Les dossiers dont un créneau se déplace par glisser-déposer (règle du serveur : dossier occupant). */
-const STATUTS_DEPLACABLES = ["a_traiter", "en_traitement", "acceptee", "signee", "confirmee"];
+const STATUTS_DEPLACABLES = ["a_traiter", "en_traitement", "acceptee", "a_regler", "confirmee"];
 
 /** Le détail d'un blocage en une ligne : « Travaux · 9h00 - 12h00 · Salle Gabriel Péri ». */
 function libelleBlocage(b: Blocage, jour: string, parEspace: Map<number, EspacePlanning>): string {

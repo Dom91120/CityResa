@@ -122,7 +122,7 @@ export function soldeAEmettre(
  * un montant en hausse n'est pas un écart : le solde l'absorbera.
  */
 export function ecartFacturation(r: DossierFacture): number {
-  if (!["signee", "confirmee", "terminee"].includes(r.status)) return 0;
+  if (!["a_regler", "confirmee", "terminee"].includes(r.status)) return 0;
   const reste = resteAFacturer(r);
   if (reste < -0.005) return reste;
   if (reste > 0.005 && !soldeNonFacture(r)) return reste;

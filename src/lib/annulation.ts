@@ -60,7 +60,7 @@ export function fraisPrevus(
   now = new Date(),
 ): FraisPrevus | null {
   if (!bareme.length || r.gratuit || r.montantTtc <= 0) return null;
-  if (!["acceptee", "signee", "confirmee"].includes(r.status)) return null;
+  if (!["acceptee", "a_regler", "confirmee"].includes(r.status)) return null;
   const jours = joursAvant(r.startAt, now);
   const taux = tauxAnnulation(bareme, jours);
   if (taux <= 0) return null;

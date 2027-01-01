@@ -149,7 +149,7 @@ export async function signer(
   const attendAcompte = enabledIn(cfg, "paiements") && r.montantTtc > 0 && r.acompte > 0;
   await changerStatut(
     r.id,
-    attendAcompte ? "signee" : "confirmee",
+    attendAcompte ? "a_regler" : "confirmee",
     { name: nom, isAgent: false },
     { parSysteme: true },
   );

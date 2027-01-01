@@ -8,7 +8,7 @@ import { depuis } from "@/lib/libelles";
 /** Les états dont la date ne se lit que dans l'historique (le dossier n'en garde pas le champ). */
 export const ACTIONS_ETAT_HISTORISEES = [
   RESERVATION_STATUS.en_traitement.label,
-  RESERVATION_STATUS.signee.label,
+  RESERVATION_STATUS.a_regler.label,
   RESERVATION_STATUS.confirmee.label,
 ];
 
@@ -46,7 +46,7 @@ export function etatDate(r: DossierDate): { verbe: string; date: Date } | null {
       return ou("complément demandé", entreeHistorisee(r));
     case "acceptee":
       return ou("acceptée", r.decisionAt);
-    case "signee":
+    case "a_regler":
       // Sans convention signée (parcours sans signature), le dossier attend son paiement
       // depuis son acceptation.
       return r.signedAt || !r.decisionAt

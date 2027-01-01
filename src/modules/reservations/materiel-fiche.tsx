@@ -25,7 +25,7 @@ export function SectionMateriel({
 }) {
   if (!r.materiels.length) return null;
   const fiche = `/reservations/${r.id}`;
-  const acquis = ["acceptee", "signee", "confirmee", "terminee"].includes(r.status);
+  const acquis = ["acceptee", "a_regler", "confirmee", "terminee"].includes(r.status);
   return (
     <Section titre="Matériel" icone="package" nb={r.materiels.length}>
       <div className="table-responsive">

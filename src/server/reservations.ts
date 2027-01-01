@@ -636,7 +636,7 @@ export async function creerReservation(
       acompte: devis.acompte,
       caution: devis.caution,
       // Un dossier créé d'emblée acquis attend sa caution, comme après une acceptation.
-      ...(devis.caution > 0 && ["acceptee", "signee", "confirmee"].includes(statut)
+      ...(devis.caution > 0 && ["acceptee", "a_regler", "confirmee"].includes(statut)
         ? { cautionStatus: "attendue" }
         : {}),
       gratuit: devis.gratuit,
@@ -717,7 +717,7 @@ export async function creerReservation(
   // Un dossier créé d'emblée signé ou confirmé (saisie d'un agent) entre dans la même séquence
   // de facturation qu'après une signature : acompte (ou totalité) et caution, puis le solde si
   // son moment est déjà venu.
-  if (statut === "signee" || statut === "confirmee") {
+  if (statut === "a_regler" || statut === "confirmee") {
     const { demarrerFacturation, emettreSoldeSiDu } = await import("@/server/facturation");
     await demarrerFacturation(r, acteur).catch((err) => console.error("[facture]", err));
     if (statut === "confirmee") {
@@ -1009,8 +1009,8 @@ export async function changerStatut(
   const now = new Date();
   // Une acceptation (re)vérifie la disponibilité : un autre dossier a pu être confirmé entre-temps.
   if (
-    ["acceptee", "confirmee", "signee"].includes(nouveau) &&
-    !["acceptee", "confirmee", "signee"].includes(r.status)
+    ["acceptee", "confirmee", "a_regler"].includes(nouveau) &&
+    !["acceptee", "confirmee", "a_regler"].includes(r.status)
   ) {
     const c = await verifierDisponibilite(
       r.espace,
@@ -1037,7 +1037,7 @@ export async function changerStatut(
     acompteAttendu(r, enabledIn(cfg, "paiements")),
   );
   /** Acceptée sans convention à signer, paiement attendu : « Signée » en base, sans signature. */
-  const accepteeARegler = effectif === "signee" && nouveau === "acceptee";
+  const accepteeARegler = effectif === "a_regler" && nouveau === "acceptee";
   const data: Prisma.ReservationUpdateInput = { status: effectif };
   // La décision : l'acceptation (ou la confirmation directe), ou le refus, qui la remplace.
   if (
@@ -1064,10 +1064,11 @@ export async function changerStatut(
   if (effectif === "annulee" || effectif === "refusee")
     data.creneaux = { updateMany: { where: {}, data: { status: "annule" } } };
   // Un dossier acquis n'est plus une option.
-  if (["signee", "confirmee"].includes(effectif) && r.optionExpiresAt) data.optionExpiresAt = null;
+  if (["a_regler", "confirmee"].includes(effectif) && r.optionExpiresAt)
+    data.optionExpiresAt = null;
   // Une caution demandée entre dans son cycle dès que le dossier est acquis.
   if (
-    ["acceptee", "signee", "confirmee"].includes(effectif) &&
+    ["acceptee", "a_regler", "confirmee"].includes(effectif) &&
     r.caution > 0 &&
     r.cautionStatus === "aucune"
   )
@@ -1137,7 +1138,7 @@ export async function changerStatut(
     await courrielUsager(apres, "reservation_confirmee");
     return (await chargerReservation(id)) as ReservationComplete;
   }
-  if (effectif === "signee") {
+  if (effectif === "a_regler") {
     let dossier = maj;
     if (accepteeARegler) {
       // Pas de signature sur ce parcours : la convention se range au dossier, et l'usager

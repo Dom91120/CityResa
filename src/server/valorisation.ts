@@ -28,7 +28,7 @@ import { escapeHtml } from "@/server/email-templates";
 import { htmlVersPdf } from "@/server/pdf";
 import { deviser } from "@/server/reservations";
 
-const STATUTS_VALORISES = ["acceptee", "signee", "confirmee", "terminee", "archivee"];
+const STATUTS_VALORISES = ["acceptee", "a_regler", "confirmee", "terminee", "archivee"];
 const arrondi = (n: number) => Math.round(n * 100) / 100;
 const p = (s: string | null | undefined) => escapeHtml(s ?? "");
 

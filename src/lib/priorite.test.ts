@@ -25,12 +25,12 @@ describe("obstacleRequisition", () => {
     expect(obstacleRequisition({ status: "a_traiter" }, { status: "prevu", ...c }, now)).toContain(
       "accepté, signé ou confirmé",
     );
-    expect(obstacleRequisition({ status: "signee" }, { status: "annule", ...c }, now)).toContain(
+    expect(obstacleRequisition({ status: "a_regler" }, { status: "annule", ...c }, now)).toContain(
       "déjà annulé",
     );
     expect(
       obstacleRequisition(
-        { status: "signee" },
+        { status: "a_regler" },
         { status: "prevu", ...cr("2026-11-01", "10:00", "12:00") },
         now,
       ),

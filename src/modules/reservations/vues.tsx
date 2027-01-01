@@ -26,7 +26,7 @@ import { demandeurDe, type ReservationListe } from "@/modules/reservations/reque
 export function libelleBouton(status: string): string {
   const s = status as ReservationStatus;
   if (s === "a_traiter" || s === "en_traitement") return "Répondre";
-  if (s === "acceptee" || s === "signee" || s === "confirmee") return "Suivre";
+  if (s === "acceptee" || s === "a_regler" || s === "confirmee") return "Suivre";
   return "Voir";
 }
 

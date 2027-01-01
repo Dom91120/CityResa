@@ -224,7 +224,7 @@ export async function enregistrerPaiement(
           `/portail/mes-reservations/${r.id}`,
         );
       // L'acompte réglé — ou la totalité, pour qui paie d'avance — confirme un dossier signé.
-      if (soldee && (f.type === "acompte" || f.type === "totale") && r.status === "signee") {
+      if (soldee && (f.type === "acompte" || f.type === "totale") && r.status === "a_regler") {
         const { changerStatut } = await import("@/server/reservations");
         await changerStatut(
           r.id,

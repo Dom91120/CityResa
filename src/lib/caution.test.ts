@@ -117,7 +117,7 @@ describe("cautionAttendue", () => {
   it("rien sans caution, une fois reçue, ou hors dossier confirmé", () => {
     expect(cautionAttendue({ ...base, caution: 0 })).toBe(false);
     expect(cautionAttendue({ ...base, cautionStatus: "encaissee" })).toBe(false);
-    expect(cautionAttendue({ ...base, status: "signee" })).toBe(false);
+    expect(cautionAttendue({ ...base, status: "a_regler" })).toBe(false);
     expect(cautionAttendue({ ...base, status: "terminee" })).toBe(false);
   });
 });

@@ -47,9 +47,9 @@ describe("etatDepuis", () => {
   it("date un dossier signé de la signature, à défaut de l'historique", () => {
     const histories = [{ action: "Signée", performedAt: t("2026-11-18") }];
     expect(
-      etatDepuis(dossier({ status: "signee", signedAt: t("2026-11-16"), histories }), maintenant),
+      etatDepuis(dossier({ status: "a_regler", signedAt: t("2026-11-16"), histories }), maintenant),
     ).toBe("signée le 16/11/2026");
-    expect(etatDepuis(dossier({ status: "signee", histories }), maintenant)).toBe(
+    expect(etatDepuis(dossier({ status: "a_regler", histories }), maintenant)).toBe(
       "signée le 18/11/2026",
     );
   });
@@ -96,7 +96,7 @@ describe("attente du paiement sans signature (lot 3c bis)", () => {
   it("date de son acceptation un dossier qui attend son paiement sans convention signée", () => {
     expect(
       etatDepuis(
-        dossier({ status: "signee", decisionAt: t("2026-12-10"), signedAt: null }),
+        dossier({ status: "a_regler", decisionAt: t("2026-12-10"), signedAt: null }),
         maintenant,
       ),
     ).toBe("acceptée il y a 2 j");

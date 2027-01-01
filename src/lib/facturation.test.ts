@@ -14,7 +14,7 @@ import {
 } from "@/lib/facturation";
 
 const dossier = (d: Partial<DossierFacture> = {}): DossierFacture => ({
-  status: "signee",
+  status: "a_regler",
   montantTtc: 400,
   acompte: 120,
   caution: 300,
@@ -122,7 +122,7 @@ describe("soldeAEmettre", () => {
     );
     expect(soldeAEmettre(r({ factures: [f("totale", 400)] }), avant, now)).toBe(false);
     expect(soldeAEmettre(r({ gratuit: true }), avant, now)).toBe(false);
-    expect(soldeAEmettre(r({ status: "signee" }), avant, now)).toBe(false);
+    expect(soldeAEmettre(r({ status: "a_regler" }), avant, now)).toBe(false);
   });
   it("soldeNonFacture retient l'archivage", () => {
     expect(soldeNonFacture(dossier({ factures: [f("acompte", 120)] }))).toBe(true);

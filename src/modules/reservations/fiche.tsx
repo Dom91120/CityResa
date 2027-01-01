@@ -373,7 +373,7 @@ export function CarteDecision({
       );
       break;
     }
-    case "signee":
+    case "a_regler":
       titre = acompteAttendu
         ? avance
           ? "En attente du paiement"
@@ -1152,7 +1152,7 @@ export function SectionEvenement({
 }) {
   const rec = lireRecurrence(r.recurrence);
   const prevus = r.creneaux.filter((c) => c.status === "prevu");
-  const vivant = ["a_traiter", "en_traitement", "acceptee", "signee", "confirmee"].includes(
+  const vivant = ["a_traiter", "en_traitement", "acceptee", "a_regler", "confirmee"].includes(
     r.status,
   );
   const arrivee = new Date(r.startAt.getTime() - r.setupMin * 60_000);
@@ -1719,7 +1719,7 @@ export function SectionDocuments({
   peutSupprimer: boolean;
 }) {
   const next = `/reservations/${r.id}`;
-  const avecConvention = ["acceptee", "signee", "confirmee", "terminee"].includes(r.status);
+  const avecConvention = ["acceptee", "a_regler", "confirmee", "terminee"].includes(r.status);
   return (
     <Section
       titre="Documents"
@@ -1878,7 +1878,7 @@ export function SectionCaution({
   const s = CAUTION_STATUS[statut];
   const entree = r.etatsDesLieux.find((e) => e.kind === "entree");
   const sortie = r.etatsDesLieux.find((e) => e.kind === "sortie");
-  const acquis = ["acceptee", "signee", "confirmee", "terminee"].includes(r.status);
+  const acquis = ["acceptee", "a_regler", "confirmee", "terminee"].includes(r.status);
   const factureCaution = r.factures.find((f) => f.type === "caution" && f.status !== "annulee");
   const peutCloturer = statut === "encaissee" && Boolean(sortie);
   const ouverte = r.caution > 0 && statut !== "restituee" && statut !== "retenue";
@@ -2326,7 +2326,7 @@ export function SectionFactures({
   const avance = paieDAvance(r);
   const ecart = ecartFacturation(r);
   const aCaution = vivantes.some((f) => f.type === "caution");
-  const facturable = ["signee", "confirmee", "terminee"].includes(r.status) && !r.gratuit;
+  const facturable = ["a_regler", "confirmee", "terminee"].includes(r.status) && !r.gratuit;
   return (
     <Section
       titre="Factures & caution"

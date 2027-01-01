@@ -83,7 +83,7 @@ export default async function StatistiquesPage({
   const totalUsagers = Object.values(usagers).reduce((s, n) => s + n, 0);
   const query = p.cle === "libre" ? `de=${bornes.de}&a=${bornes.a}` : `periode=${p.cle}`;
   const effectives = reservations.filter((r) =>
-    ["acceptee", "signee", "confirmee", "terminee"].includes(r.status),
+    ["acceptee", "a_regler", "confirmee", "terminee"].includes(r.status),
   ).length;
 
   const cartes: {

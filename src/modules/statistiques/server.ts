@@ -38,7 +38,7 @@ import { deviser } from "@/server/reservations";
 /** Statuts comptés comme « réservation effective » (l'espace a été ou sera occupé). */
 export const STATUTS_EFFECTIFS: string[] = [...STATUTS_FERMES, "terminee"];
 /** Statuts d'une demande acceptée (pour le taux d'acceptation). */
-const STATUTS_ACCEPTES: string[] = ["acceptee", "signee", "confirmee", "terminee", "archivee"];
+const STATUTS_ACCEPTES: string[] = ["acceptee", "a_regler", "confirmee", "terminee", "archivee"];
 
 // ── Période ──
 

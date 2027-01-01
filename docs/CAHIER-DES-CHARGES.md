@@ -1064,9 +1064,18 @@ utilisable entre deux :
   simulateur PayFiP (la facture d'acompte réglée confirme le dossier, le verrou retient bien
   une seconde tentative). Corrigé : la pièce s'intitulait « Convention à signer »
   (`intituleConvention`). La page Astuces dit que le cycle affiché est le cycle complet, qu'un
-  circuit peut raccourcir. Reste ouvert, par choix : le nom en base `signee` du statut
-  d'attente de paiement (renommer demanderait une migration et toucherait tout le code des
-  statuts, pour un nom que l'utilisateur ne voit jamais).
+  circuit peut raccourcir. Le nom en base du statut d'attente de paiement
+  est traité à part (ci-dessous).
+
+- **Statut « a_regler », livré le 1er janvier 2027 (demande du même jour)** — Le statut
+  d'attente de paiement s'appelait `signee` en base. Depuis le lot 3c bis un dossier y entre
+  aussi sans avoir rien signé : il devient `a_regler` (migration
+  `20270101180000_statut_a_regler` : dossiers, et parcours enregistrés dans les versions de
+  circuit). Rien ne change à l'écran : « Paiement attendu », « À régler », « Signée » restent
+  les libellés. Un fichier de circuit exporté avant le renommage se relit (`lireParcours`
+  traduit l'ancien nom). Ne changent pas : le modèle de courriel `reservation_signee`, la date
+  `signedAt`, le nom du PDF « …-signee.pdf ». Les mentions `signee` des entrées antérieures de
+  ce chapitre désignent ce statut sous son ancien nom.
 
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la

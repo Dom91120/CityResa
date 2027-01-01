@@ -120,7 +120,7 @@ export function prochaineEtape(
             icone: "file-signature",
             teinte: "rose",
           };
-    case "signee":
+    case "a_regler":
       return facturesDues.length
         ? {
             texte: `${r.signedAt ? "Convention signée" : "Votre demande est acceptée"} : votre réservation sera confirmée à réception de ${paieDAvance(r) ? "votre paiement" : "l'acompte"}.`,

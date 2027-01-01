@@ -51,7 +51,7 @@ export async function enregistrerEtatDesLieux(
   photos: FichierLu[],
   acteur: { name: string; email: string; id: string },
 ): Promise<EtatDesLieuxComplet> {
-  if (!["acceptee", "signee", "confirmee", "terminee"].includes(r.status))
+  if (!["acceptee", "a_regler", "confirmee", "terminee"].includes(r.status))
     throw new UserFacingError("Un état des lieux se fait sur un dossier acquis ou terminé.");
   const edl = await prisma.etatDesLieux.upsert({
     where: { reservationId_kind: { reservationId: r.id, kind } },

@@ -39,9 +39,9 @@ describe("statutUsager", () => {
   });
 
   it("dit « À régler » pour un dossier signé qui attend un règlement", () => {
-    expect(statutUsager("signee", TOUT, PAYANT).label).toBe("À régler");
-    expect(statutUsager("signee", TOUT, GRATUIT)).toBe(RESERVATION_STATUS.signee);
-    expect(statutUsager("signee", SIGN, PAYANT)).toBe(RESERVATION_STATUS.signee);
+    expect(statutUsager("a_regler", TOUT, PAYANT).label).toBe("À régler");
+    expect(statutUsager("a_regler", TOUT, GRATUIT)).toBe(RESERVATION_STATUS.a_regler);
+    expect(statutUsager("a_regler", SIGN, PAYANT)).toBe(RESERVATION_STATUS.a_regler);
   });
 
   it("garde le mot du statut pour les autres", () => {
@@ -65,25 +65,25 @@ describe("statutAgent", () => {
   });
 
   it("dit « Paiement attendu » pour un dossier signé qui attend son acompte ou la totalité", () => {
-    const s = statutAgent("signee", TOUT, PAYANT);
+    const s = statutAgent("a_regler", TOUT, PAYANT);
     expect(s.label).toBe("Paiement attendu");
-    expect(s.teinte).toBe(RESERVATION_STATUS.signee.teinte);
-    expect(statutAgent("signee", TOUT, { montantTtc: 300, acompte: 300 }).label).toBe(
+    expect(s.teinte).toBe(RESERVATION_STATUS.a_regler.teinte);
+    expect(statutAgent("a_regler", TOUT, { montantTtc: 300, acompte: 300 }).label).toBe(
       "Paiement attendu",
     );
   });
 
   it("garde « Signée » quand rien n'est attendu : dossier gratuit, sans acompte, paiements non suivis", () => {
-    expect(statutAgent("signee", TOUT, GRATUIT)).toBe(RESERVATION_STATUS.signee);
-    expect(statutAgent("signee", TOUT, { montantTtc: 300, acompte: 0 })).toBe(
-      RESERVATION_STATUS.signee,
+    expect(statutAgent("a_regler", TOUT, GRATUIT)).toBe(RESERVATION_STATUS.a_regler);
+    expect(statutAgent("a_regler", TOUT, { montantTtc: 300, acompte: 0 })).toBe(
+      RESERVATION_STATUS.a_regler,
     );
-    expect(statutAgent("signee", SIGN, PAYANT)).toBe(RESERVATION_STATUS.signee);
+    expect(statutAgent("a_regler", SIGN, PAYANT)).toBe(RESERVATION_STATUS.a_regler);
   });
 
   it("sans dossier sous la main (filtre, légende), s'en remet au module Paiements", () => {
-    expect(statutAgent("signee", TOUT).label).toBe("Paiement attendu");
-    expect(statutAgent("signee", SIGN).label).toBe("Signée");
+    expect(statutAgent("a_regler", TOUT).label).toBe("Paiement attendu");
+    expect(statutAgent("a_regler", SIGN).label).toBe("Signée");
     expect(paiementAttendu(TOUT)).toBe(true);
     expect(paiementAttendu(TOUT, GRATUIT)).toBe(false);
   });
@@ -107,7 +107,7 @@ describe("etapesFrise", () => {
       "Confirmée",
       "Terminée",
     ]);
-    expect(e.find((x) => x.statuts.includes("signee"))?.cle).toBe("acompte");
+    expect(e.find((x) => x.statuts.includes("a_regler"))?.cle).toBe("acompte");
     expect(e.find((x) => x.statuts.includes("confirmee"))?.cle).toBe("confirmation");
   });
 
@@ -115,7 +115,7 @@ describe("etapesFrise", () => {
     for (const acompte of [false, true]) {
       const statuts = etapesFrise(acompte).flatMap((x) => x.statuts);
       expect(new Set(statuts).size).toBe(statuts.length);
-      expect(statuts).toContain("signee");
+      expect(statuts).toContain("a_regler");
     }
   });
 });
@@ -166,8 +166,8 @@ describe("etapeDe", () => {
   });
 
   it("met un dossier signé à l'étape Acompte s'il en attend un, sinon à Confirmée", () => {
-    expect(etapeDe("signee", true)).toBe("Acompte");
-    expect(etapeDe("signee", false)).toBe("Confirmée");
+    expect(etapeDe("a_regler", true)).toBe("Acompte");
+    expect(etapeDe("a_regler", false)).toBe("Confirmée");
   });
 
   it("ne dit rien hors parcours ni pour un dossier archivé", () => {
@@ -255,16 +255,16 @@ describe("dossier qui attend son paiement sans convention signée (lot 3c bis)",
     ]);
   });
   it("ne parle pas de convention signée à l'agent", () => {
-    const s = statutAgent("signee", suivi, { ...paye, signedAt: null });
+    const s = statutAgent("a_regler", suivi, { ...paye, signedAt: null });
     expect(s.label).toBe("Paiement attendu");
     expect(s.aide).toMatch(/^Demande acceptée/);
-    expect(statutAgent("signee", suivi, { ...paye, signedAt: new Date() }).aide).toMatch(
+    expect(statutAgent("a_regler", suivi, { ...paye, signedAt: new Date() }).aide).toMatch(
       /^Convention signée/,
     );
-    expect(statutAgent("signee", suivi, paye).aide).toMatch(/^Convention signée/);
+    expect(statutAgent("a_regler", suivi, paye).aide).toMatch(/^Convention signée/);
   });
   it("ni à l'usager", () => {
-    const s = statutUsager("signee", suivi, { ...paye, signedAt: null });
+    const s = statutUsager("a_regler", suivi, { ...paye, signedAt: null });
     expect(s.label).toBe("À régler");
     expect(s.aide).toMatch(/^Demande acceptée/);
   });

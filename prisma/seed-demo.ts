@@ -1999,7 +1999,7 @@ function reservations(): ResaSpec[] {
       jour: js(5, 19),
       de: "08:30",
       a: "18:00",
-      statut: "signee",
+      statut: "a_regler",
       participants: 200,
       depuis: 35,
       source: "portail",
@@ -2018,7 +2018,7 @@ function reservations(): ResaSpec[] {
       jour: js(7, 23),
       de: "14:00",
       a: "19:00",
-      statut: "signee",
+      statut: "a_regler",
       participants: 35,
       depuis: 22,
       source: "portail",
@@ -2032,7 +2032,7 @@ function reservations(): ResaSpec[] {
       jour: js(5, 60),
       de: "10:00",
       a: "19:00",
-      statut: "signee",
+      statut: "a_regler",
       participants: 200,
       depuis: 40,
       source: "portail",
@@ -3096,7 +3096,7 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
         performedBy: agent.nom,
         performedAt: etape(entre(20, 50)),
       });
-    if (["acceptee", "signee", "confirmee", "terminee", "archivee"].includes(s.statut)) {
+    if (["acceptee", "a_regler", "confirmee", "terminee", "archivee"].includes(s.statut)) {
       decisionAt = etape(entre(24, 72));
       histo.push({
         action: RESERVATION_STATUS.acceptee.label,
@@ -3114,10 +3114,10 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
         });
       }
     }
-    if (["signee", "confirmee", "terminee", "archivee"].includes(s.statut)) {
+    if (["a_regler", "confirmee", "terminee", "archivee"].includes(s.statut)) {
       signedAt = etape(entre(2, 40));
       histo.push({
-        action: RESERVATION_STATUS.signee.label,
+        action: RESERVATION_STATUS.a_regler.label,
         comment: `par ${org.user.nom}`,
         performedBy: org.user.nom,
         performedAt: signedAt,
@@ -3276,9 +3276,9 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
 
     // Factures et paiements des dossiers signés, confirmés, terminés ou archivés.
     // Un dossier gratuit en cours n'a qu'une pièce, sa caution, émise comme les autres au début.
-    const enCours = s.statut === "signee" || s.statut === "confirmee";
+    const enCours = s.statut === "a_regler" || s.statut === "confirmee";
     if (
-      (devis.ttc > 0 && ["signee", "confirmee", "terminee", "archivee"].includes(s.statut)) ||
+      (devis.ttc > 0 && ["a_regler", "confirmee", "terminee", "archivee"].includes(s.statut)) ||
       (devis.caution > 0 && enCours)
     ) {
       const passe = s.statut === "terminee" || s.statut === "archivee";
@@ -3359,7 +3359,7 @@ async function creerReservations(ctx: Contexte): Promise<Map<ReservationStatus, 
       const acompte = devis.acompte;
       const solde = Math.round((devis.ttc - acompte) * 100) / 100;
       const modeOrg = s.org === "culture" ? "mandat" : choix(["virement", "cheque", "regie"]);
-      if (s.statut === "signee") {
+      if (s.statut === "a_regler") {
         await facture("acompte", acompte, "a_payer", emission, null, modeOrg);
         // La caution part avec l'acompte, à la signature.
         if (devis.caution > 0)
@@ -3423,7 +3423,7 @@ async function cyclerCautions(): Promise<void> {
     where: {
       caution: { gt: 0 },
       cautionStatus: "aucune",
-      status: { in: ["acceptee", "signee", "confirmee"] },
+      status: { in: ["acceptee", "a_regler", "confirmee"] },
     },
     data: { cautionStatus: "attendue" },
   });
@@ -4471,7 +4471,7 @@ async function creerPersonnel(): Promise<void> {
     where: {
       status: "prevu",
       startAt: { gte: now },
-      reservation: { status: { in: ["acceptee", "signee", "confirmee"] } },
+      reservation: { status: { in: ["acceptee", "a_regler", "confirmee"] } },
     },
     include: { espace: { select: { siteId: true } } },
     orderBy: { startAt: "asc" },
@@ -4551,7 +4551,7 @@ async function creerNotificationsEtJournal(
     }
   }
   const signees = await prisma.reservation.findMany({
-    where: { id: { in: parStatut.get("signee") ?? [] } },
+    where: { id: { in: parStatut.get("a_regler") ?? [] } },
   });
   for (const r of signees) {
     for (const d of destinataires.slice(0, 2)) {
@@ -4793,14 +4793,14 @@ async function creerJournauxDemo(): Promise<void> {
 
   // Les courriels : ceux qu'auraient produits les derniers dossiers, du plus ancien au plus récent.
   const dossiers = await prisma.reservation.findMany({
-    where: { status: { in: ["acceptee", "signee", "confirmee", "refusee"] } },
+    where: { status: { in: ["acceptee", "a_regler", "confirmee", "refusee"] } },
     include: { user: { select: { email: true } } },
     orderBy: { createdAt: "desc" },
     take: 6,
   });
   const MODELES: Record<string, [string, string][]> = {
     acceptee: [["reservation_acceptee", "Votre demande est acceptée"]],
-    signee: [["reservation_signee", "Votre convention est signée"]],
+    a_regler: [["reservation_signee", "Votre convention est signée"]],
     confirmee: [
       ["reservation_confirmee", "Votre réservation est confirmée"],
       ["facture_emise", "Une facture est à votre disposition"],

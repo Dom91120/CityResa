@@ -277,7 +277,7 @@ describe("types de dossier", () => {
 
   it("un visa de refus ne s'attend plus sur un dossier accepté", () => {
     expect(STATUTS_DU_MOMENT.avant_refus).not.toContain("acceptee");
-    expect(STATUTS_DU_MOMENT.avant_requisition).toEqual(["acceptee", "signee", "confirmee"]);
+    expect(STATUTS_DU_MOMENT.avant_requisition).toEqual(["acceptee", "a_regler", "confirmee"]);
     expect(STATUTS_DU_MOMENT.avant_annulation).toContain("a_traiter");
   });
 

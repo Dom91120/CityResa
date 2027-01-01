@@ -224,7 +224,7 @@ describe("filtres des créneaux", () => {
 
   it("compte les filtres actifs", () => {
     expect(nbFiltresEvts(tout)).toBe(0);
-    expect(nbFiltresEvts({ statuts: ["confirmee", "signee"], types: ["autre"], q: "a" })).toBe(3);
+    expect(nbFiltresEvts({ statuts: ["confirmee", "a_regler"], types: ["autre"], q: "a" })).toBe(3);
   });
 
   it("retient par statut, par type d'usager et par recherche", () => {

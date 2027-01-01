@@ -24,7 +24,7 @@ const ETAPES_DEMANDE: { statut: keyof typeof RESERVATION_STATUS; qui: string; qu
     quoi: "accepte : la convention est générée et envoyée pour signature électronique (code par SMS ou courriel).",
   },
   {
-    statut: "signee",
+    statut: "a_regler",
     qui: "L'usager",
     quoi: "signe la convention ; l'acompte éventuel est facturé.",
   },
@@ -128,7 +128,7 @@ export default async function AidePage() {
 
       <Section titre="Le parcours d'une demande" icone="clipboard-list">
         <div className="mb-3">
-          <Frise status="signee" acompte={acompte} grande />
+          <Frise status="a_regler" acompte={acompte} grande />
         </div>
         <div className="table-responsive">
           <table className="table align-middle mb-0">
