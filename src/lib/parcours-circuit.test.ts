@@ -6,6 +6,7 @@ import {
   decrireReglages,
   estParcoursOrigine,
   faitSigner,
+  intituleConvention,
   lireParcours,
   memeParcours,
   PARCOURS_ORIGINE,
@@ -441,5 +442,13 @@ describe("permetComplement (lot 5a)", () => {
         parcoursDeReglages({ signature: false, complement: true, depart: "espace" }),
       ),
     ).toBe(true);
+  });
+});
+
+describe("intituleConvention", () => {
+  it("ne dit « à signer » que si le parcours fait signer", () => {
+    expect(intituleConvention(false, true)).toBe("Convention à signer");
+    expect(intituleConvention(false, false)).toBe("Convention");
+    expect(intituleConvention(true, true)).toBe("Convention signée");
   });
 });

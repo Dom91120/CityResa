@@ -1059,6 +1059,15 @@ utilisable entre deux :
   décrit le seul cycle complet ; le courriel d'acceptation et le paiement en ligne n'ont pas
   été relus sur un parcours réduit ; subventions et campagnes (lot 6).
 
+- **Lot 5, points reportés traités le 1er janvier 2027** — Sur un parcours réduit : le courriel
+  d'acceptation relu (il annonce l'acompte, sans signature) ; le paiement en ligne essayé au
+  simulateur PayFiP (la facture d'acompte réglée confirme le dossier, le verrou retient bien
+  une seconde tentative). Corrigé : la pièce s'intitulait « Convention à signer »
+  (`intituleConvention`). La page Astuces dit que le cycle affiché est le cycle complet, qu'un
+  circuit peut raccourcir. Reste ouvert, par choix : le nom en base `signee` du statut
+  d'attente de paiement (renommer demanderait une migration et toucherait tout le code des
+  statuts, pour un nom que l'utilisateur ne voit jamais).
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une

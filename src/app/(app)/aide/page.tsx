@@ -53,7 +53,7 @@ const FAQ: { q: string; r: React.ReactNode; lien?: [string, string] }[] = [
   },
   {
     q: "Quand les factures sont-elles émises ?",
-    r: "L'acompte à la signature, le solde à la clôture, la caution à la demande. Depuis Paiements, enregistrez un règlement (régie, virement, chèque, mandat) : l'usager reçoit un accusé. Une facture réglée se corrige par un avoir, qui reste « À rembourser » jusqu'au remboursement.",
+    r: "L'acompte à la signature (à l'acceptation quand le circuit du dossier ne fait pas signer de convention), le solde à la clôture, la caution à la demande. Depuis Paiements, enregistrez un règlement (régie, virement, chèque, mandat) : l'usager reçoit un accusé. Une facture réglée se corrige par un avoir, qui reste « À rembourser » jusqu'au remboursement.",
     lien: ["/paiements", "Paiements"],
   },
   {
@@ -159,6 +159,14 @@ export default async function AidePage() {
           <Chip teinte="red">Annulée</Chip> à tout moment avant l'événement ; l'usager est prévenu
           avec le motif.
         </p>
+        {page.features.processus ? (
+          <p className="small text-muted mt-2 mb-0">
+            C'est le cycle complet. Le circuit d'un dossier peut le raccourcir : sans convention à
+            signer, un dossier accepté est aussitôt confirmé, ou attend son acompte ; sans demande
+            de complément, on écrit à l'usager dans le fil de discussion. La fiche de chaque dossier
+            montre le parcours qui est le sien.
+          </p>
+        ) : null}
       </Section>
 
       <Section titre="Qui fait quoi" icone="contact-round">

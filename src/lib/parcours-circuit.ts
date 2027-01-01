@@ -85,6 +85,14 @@ export function permetComplement(p: Parcours): boolean {
   return statutsDe(p).includes("en_traitement");
 }
 
+/**
+ * L'intitulé de la convention dans les pièces du dossier : « à signer » seulement quand le
+ * parcours du dossier fait signer.
+ */
+export function intituleConvention(signee: boolean, parcoursSigne: boolean): string {
+  return signee ? "Convention signée" : parcoursSigne ? "Convention à signer" : "Convention";
+}
+
 /** Le parcours fait-il signer une convention (un dossier accepté peut-il y devenir « Signée ») ? */
 export function faitSigner(p: Parcours): boolean {
   return passagePermis(p, "acceptee", "signee");

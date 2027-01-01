@@ -9,6 +9,7 @@ import { ORGANISATION_TYPES, TARIF_UNITES } from "@/lib/constantes";
 import { nomRepresentant, qualiteRepresentant } from "@/lib/dossier-usager";
 import { mentionAcompte } from "@/lib/facturation";
 import { dateCourte, dateHeure, montant, plage } from "@/lib/libelles";
+import { intituleConvention } from "@/lib/parcours-circuit";
 import { lignesSignataire, signataireEnLigne } from "@/lib/services";
 import {
   bandeauActe,
@@ -144,7 +145,7 @@ export async function genererConvention(r: ReservationComplete, acteur: string):
     `convention-${r.numero}${r.signedAt ? "-signee" : ""}.pdf`,
     pdf,
     "convention",
-    r.signedAt ? "Convention signée" : "Convention à signer",
+    intituleConvention(Boolean(r.signedAt), await versionFaitSigner(r.circuitVersionId)),
   );
   await prisma.reservation.update({ where: { id: r.id }, data: { conventionDocumentId: doc.id } });
   await prisma.reservationHistory.create({
