@@ -916,6 +916,13 @@ utilisable entre deux :
   pourrait finir archivé). La définition d'un circuit peut porter un parcours ; aucun n'en a et
   le serveur ne le lit pas encore : le comportement est inchangé.
 
+- **Lot 3a, livré le 1er janvier 2027** — Le changement de statut d'une réservation ne lit plus
+  la liste fixe des transitions mais le **parcours de son dossier** : celui de sa version de
+  circuit, le cycle d'origine à défaut (pas de circuit, module Processus éteint, circuit sans
+  parcours propre). Aucun circuit n'ayant encore de parcours propre, rien ne change à l'écran ;
+  un parcours plus étroit posé sur une version fait bien refuser le passage retiré. Les
+  passages que le système impose ne sont pas concernés.
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une
@@ -937,6 +944,26 @@ utilisable entre deux :
 | Faut-il ajouter des statuts à la liste commune ? | Non : les neuf statuts actuels. |
 | « Qui fait passer » remplace-t-il les droits par rôle et le périmètre d'espaces ? | Non, il s'y **ajoute** : pour décider, il faut le droit, le périmètre **et** être l'intervenant que le circuit désigne. |
 | Un dossier en cours garde-t-il le parcours de sa version de circuit ? | Oui, jusqu'à sa clôture, comme pour les contrôles. |
+| Sans « Signée » dans le parcours, où un dossier payant attend-il son acompte ? | Au statut **« Acceptée »**, qui se lit alors « Paiement attendu » : le règlement de l'acompte le confirme. Pas de nouveau statut. |
+
+**Découpage du lot 3** (le serveur lit les passages dans le parcours du dossier), arrêté le
+1er janvier 2027 ; un commit par étape :
+
+| Étape | Contenu | Effet visible |
+| --- | --- | --- |
+| 3a | Le serveur charge le parcours de la version de circuit du dossier et l'interroge à la place de la liste fixe des transitions. | Aucun : tous les circuits ont le parcours d'origine. |
+| 3b | Statut de départ : le parcours peut l'imposer (« À traiter » ou « Confirmée ») ; à défaut, la règle de l'espace. | Aucun tant qu'aucun circuit ne le fixe. |
+| 3c | Passages automatiques : sans « Signée », une signature mène à « Confirmée » ; sans « Complément demandé », la demande d'informations est refusée. | Sur un circuit au parcours réduit. |
+| 3c bis | Acompte attendu au statut « Acceptée » quand le parcours n'a pas « Signée » : règlement qui confirme, pastille « Paiement attendu », onglet de la liste, jalon « Acompte » de la frise, facture d'acompte et relances. | Sur un circuit au parcours réduit. |
+| 3d | Garde-fous : publication refusée si le parcours est incohérent ; bascule d'un dossier vers une nouvelle version refusée si son statut n'y existe plus. | Messages à la publication. |
+| 3e | Un circuit de démonstration au parcours réduit, un scénario qui le déroule. | Scénario jouable. |
+
+Restent acquis pendant le lot 3 : le statut « Signée » n'existe que si le module de signature
+est actif **et** si le parcours le contient ; les passages que le système impose (clôture après
+l'événement, réquisition, libération d'une option) mènent à des statuts obligatoires et
+s'imposent donc à tout parcours. L'écran qui dessine un parcours (lot 4) et les boutons de la
+fiche (lot 5) ne sont pas de ce lot : d'ici là, un parcours réduit ne se crée que par import ou
+par le jeu de démonstration, et la fiche peut proposer un geste que le serveur refuse.
 
 ### Objet
 

@@ -519,7 +519,7 @@ export type Definition = {
   etapes: Etape[];
   /**
    * Les statuts et les passages propres à ce circuit de réservation. Absent : le dossier suit
-   * le cycle d'origine (`parcoursEffectif`). Pas encore lu par le serveur (§ 9, lot 3).
+   * le cycle d'origine (`parcoursEffectif`). Lu par le serveur pour décider des passages (§ 9, lot 3a).
    */
   parcours?: Parcours;
 };

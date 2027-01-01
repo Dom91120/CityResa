@@ -59,6 +59,19 @@ export function passagePermis(p: Parcours, de: string, vers: string): boolean {
   return passagesDe(p, de).includes(vers as ReservationStatus);
 }
 
+/**
+ * Les passages ouverts à un dossier : ceux de son parcours depuis son statut. « Signée » demande
+ * en plus que la signature des conventions soit suivie (module actif) : sans elle, ce statut
+ * n'existe pour aucun circuit.
+ */
+export function passagesOuverts(
+  p: Parcours,
+  statut: string,
+  signatureSuivie: boolean,
+): ReservationStatus[] {
+  return passagesDe(p, statut).filter((s) => s !== "signee" || signatureSuivie);
+}
+
 /** Le parcours est-il le cycle d'origine (mêmes statuts, mêmes passages, même départ) ? */
 export function estParcoursOrigine(p: Parcours): boolean {
   if (p.depart !== PARCOURS_ORIGINE.depart) return false;

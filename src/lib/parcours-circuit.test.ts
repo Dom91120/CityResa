@@ -10,6 +10,7 @@ import {
   parcoursEffectif,
   passagePermis,
   passagesDe,
+  passagesOuverts,
   statutsDe,
 } from "@/lib/parcours-circuit";
 
@@ -153,5 +154,27 @@ describe("définition d'un circuit", () => {
   });
   it("garde le parcours propre à un circuit", () => {
     expect(lireDefinition({ etapes: [], parcours: COURT }).parcours).toEqual(COURT);
+  });
+});
+
+describe("passagesOuverts", () => {
+  it("rend, pour le parcours d'origine, les transitions de toujours", () => {
+    for (const s of Object.keys(TRANSITIONS) as (keyof typeof TRANSITIONS)[])
+      expect(passagesOuverts(PARCOURS_ORIGINE, s, true)).toEqual(TRANSITIONS[s]);
+  });
+  it("retire « Signée » quand la signature n'est pas suivie", () => {
+    expect(passagesOuverts(PARCOURS_ORIGINE, "acceptee", true)).toContain("signee");
+    expect(passagesOuverts(PARCOURS_ORIGINE, "acceptee", false)).not.toContain("signee");
+    expect(passagesOuverts(PARCOURS_ORIGINE, "acceptee", false)).toContain("confirmee");
+  });
+  it("suit le parcours du circuit quand il est plus étroit", () => {
+    const sansSignature: Parcours = {
+      depart: "a_traiter",
+      passages: { ...PARCOURS_ORIGINE.passages, acceptee: ["confirmee", "annulee"] },
+    };
+    expect(passagesOuverts(sansSignature, "acceptee", true)).toEqual(["confirmee", "annulee"]);
+  });
+  it("ne rend rien pour un statut inconnu", () => {
+    expect(passagesOuverts(PARCOURS_ORIGINE, "inconnu", true)).toEqual([]);
   });
 });

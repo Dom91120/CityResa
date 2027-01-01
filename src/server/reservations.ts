@@ -20,7 +20,6 @@ import {
   type ReservationStatus,
   STATUTS_FERMES,
   STATUTS_OCCUPANTS,
-  TRANSITIONS,
 } from "@/lib/constantes";
 import {
   bornes,
@@ -39,6 +38,7 @@ import { tauxGeneralAcompte } from "@/lib/facturation";
 import { dateHeure, dateMoyenne, montant, plage } from "@/lib/libelles";
 import { proposable, retenuesDossier, retenuSurCreneaux } from "@/lib/materiel-stock";
 import { STATUTS_OPTION } from "@/lib/options";
+import { PARCOURS_ORIGINE, type Parcours, passagesOuverts } from "@/lib/parcours-circuit";
 import { variablesService } from "@/lib/services";
 import { calculerDevis, type Devis } from "@/lib/tarification";
 import { auditRecord } from "@/server/audit";
@@ -54,6 +54,7 @@ import { type Attachment, envoyerDepuisModele } from "@/server/mailer";
 import { invalidateNavCounts } from "@/server/nav";
 import { notifier, notifierAgents } from "@/server/notifications";
 import { prochainNumero } from "@/server/numerotation";
+import { parcoursDuDossier } from "@/server/parcours-circuit";
 import { verifierPieces } from "@/server/pieces";
 
 export const INCLUDE_RESERVATION = {
@@ -954,13 +955,16 @@ export async function historiser(
   });
 }
 
-/** Les statuts atteignables depuis l'actuel, avec les modules actifs. */
+/**
+ * Les statuts atteignables depuis l'actuel : les passages du parcours du dossier (celui de sa
+ * version de circuit, le cycle d'origine à défaut), avec les modules actifs.
+ */
 export function transitionsPossibles(
   r: { status: string },
   settings: { SIGNATURE_ENABLED: boolean },
+  parcours: Parcours = PARCOURS_ORIGINE,
 ): ReservationStatus[] {
-  const t = TRANSITIONS[r.status as ReservationStatus] ?? [];
-  return t.filter((s) => s !== "signee" || settings.SIGNATURE_ENABLED);
+  return passagesOuverts(parcours, r.status, settings.SIGNATURE_ENABLED);
 }
 
 /**
@@ -984,7 +988,9 @@ export async function changerStatut(
   const r = await chargerReservation(id);
   if (!r) throw new UserFacingError("Réservation introuvable.");
   const cfg = await getSettings();
-  const admis = opts.parSysteme ? Object.keys(RESERVATION_STATUS) : transitionsPossibles(r, cfg);
+  const admis = opts.parSysteme
+    ? Object.keys(RESERVATION_STATUS)
+    : transitionsPossibles(r, cfg, await parcoursDuDossier(r));
   if (!admis.includes(nouveau))
     throw new UserFacingError(
       `Passage de « ${RESERVATION_STATUS[r.status as ReservationStatus].label} » à « ${RESERVATION_STATUS[nouveau].label} » impossible.`,
