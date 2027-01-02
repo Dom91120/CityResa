@@ -27,7 +27,7 @@ async function calculer(): Promise<Record<string, number>> {
     subventions_a_traiter,
     paiements_en_ligne,
   ] = await Promise.all([
-    prisma.reservation.count({ where: { status: { in: ["a_traiter", "en_traitement"] } } }),
+    prisma.reservation.count({ where: { famille: "a_traiter" } }),
     compterARepondre(),
     prisma.organisation.count({ where: { validatedAt: null, isActive: true } }),
     prisma.facture.count({ where: { status: "a_payer" } }),
@@ -120,7 +120,7 @@ export async function navCounts(user: CurrentUser): Promise<Record<string, numbe
         ? await prisma.reservation
             .count({
               where: {
-                status: { in: ["a_traiter", "en_traitement"] },
+                famille: "a_traiter",
                 ...(user.espacesGeres.length ? { espaceId: { in: user.espacesGeres } } : {}),
                 ...clauseServices(user.fileDeTravail),
               },

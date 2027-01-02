@@ -18,10 +18,12 @@ import {
 import { fraisPrevus, lireBareme } from "@/lib/annulation";
 import {
   acompteAttendu,
+  FAMILLES_OCCUPANTES,
   RESERVATION_STATUS,
   type ReservationStatus,
   STATUTS_FERMES,
   STATUTS_OCCUPANTS,
+  statutSocle,
 } from "@/lib/constantes";
 import {
   bornes,
@@ -141,7 +143,7 @@ export async function occupants(
 ): Promise<Occupant[]> {
   const ids = await familleEspace(espaceId);
   const vivant = {
-    status: { in: STATUTS_OCCUPANTS },
+    famille: { in: FAMILLES_OCCUPANTES },
     ...(excludeReservationId ? { id: { not: excludeReservationId } } : {}),
   };
   const [creneaux, continus, blocages] = await Promise.all([
@@ -446,7 +448,7 @@ export async function stockDisponibleSur(
     where: {
       materielId,
       reservation: {
-        status: { in: STATUTS_OCCUPANTS },
+        famille: { in: FAMILLES_OCCUPANTES },
         startAt: { lt: b.endAt },
         endAt: { gt: b.startAt },
         ...(excludeReservationId ? { id: { not: excludeReservationId } } : {}),
@@ -911,7 +913,7 @@ export async function poserOption(
   expiresAt: Date,
   acteur: string,
 ): Promise<void> {
-  if (!(STATUTS_OPTION as readonly string[]).includes(r.status))
+  if (!(STATUTS_OPTION as readonly string[]).includes(statutSocle(r)))
     throw new UserFacingError(
       "Une option se pose sur un dossier à traiter, en attente d'un complément ou accepté.",
     );
@@ -1032,7 +1034,8 @@ export async function changerStatut(
   /** Acceptée sans convention à signer, paiement attendu : « Signée » en base, sans signature. */
   const fam = familleDe(workflow, effectif);
   const accepteeARegler = fam === "a_regler" && famVoulu === "acceptee";
-  const data: Prisma.ReservationUpdateInput = { status: effectif };
+  // La famille accompagne le statut : c'est elle que lit le reste de l'application.
+  const data: Prisma.ReservationUpdateInput = { status: effectif, famille: fam ?? undefined };
   // La décision : l'acceptation (ou la confirmation directe), ou le refus, qui la remplace.
   if (
     fam === "refusee" ||
@@ -1318,6 +1321,6 @@ export function annulableParUsager(
   delaiJours: number,
   now = new Date(),
 ): boolean {
-  if (!STATUTS_OCCUPANTS.includes(r.status as ReservationStatus)) return false;
+  if (!STATUTS_OCCUPANTS.includes(statutSocle(r) as ReservationStatus)) return false;
   return r.startAt.getTime() - now.getTime() >= delaiJours * 86_400_000;
 }

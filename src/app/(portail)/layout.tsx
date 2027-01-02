@@ -42,7 +42,7 @@ export default async function PortailLayout({ children }: { children: React.Reac
         // Les conventions à signer ; aucune si la collectivité ne suit pas leur signature.
         features.signature
           ? prisma.reservation.count({
-              where: { AND: [whereUsager(usager), { status: "acceptee" }] },
+              where: { AND: [whereUsager(usager), { famille: "acceptee" }] },
             })
           : 0,
       ])

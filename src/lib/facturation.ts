@@ -6,6 +6,7 @@
  * avoir. Logique PURE : testée dans facturation.test.ts.
  */
 import { CAUTIONS_NON_RECUES, lireStatutCaution } from "@/lib/caution";
+import { statutSocle } from "@/lib/constantes";
 
 /** Les pièces qui facturent la redevance du dossier (ni la caution, ni les frais d'annulation). */
 export const TYPES_REDEVANCE = ["acompte", "totale", "solde", "complement"];
@@ -111,8 +112,8 @@ export function soldeAEmettre(
   now: Date,
 ): boolean {
   if (!soldeNonFacture(r)) return false;
-  if (r.status === "terminee") return true;
-  if (r.status !== "confirmee" || regle.moment !== "avant") return false;
+  if (statutSocle(r) === "terminee") return true;
+  if (statutSocle(r) !== "confirmee" || regle.moment !== "avant") return false;
   return now.getTime() >= r.startAt.getTime() - regle.jours * 86_400_000;
 }
 
@@ -122,7 +123,7 @@ export function soldeAEmettre(
  * un montant en hausse n'est pas un écart : le solde l'absorbera.
  */
 export function ecartFacturation(r: DossierFacture): number {
-  if (!["a_regler", "confirmee", "terminee"].includes(r.status)) return 0;
+  if (!["a_regler", "confirmee", "terminee"].includes(statutSocle(r))) return 0;
   const reste = resteAFacturer(r);
   if (reste < -0.005) return reste;
   if (reste > 0.005 && !soldeNonFacture(r)) return reste;

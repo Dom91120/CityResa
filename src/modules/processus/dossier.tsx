@@ -2,10 +2,12 @@
  * La carte « Circuit » de la fiche d'un dossier : le service auquel il est confié, les
  * contrôles que son circuit lui impose, où ils en sont, et les boutons de qui doit agir.
  */
+
 import { ModalAction } from "@/components/fiche";
 import { Zone } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
 import { MOMENTS, type Moment, NATURES, RETENU, REUNIONS, STATUTS_DU_MOMENT } from "@/lib/circuits";
+import { statutSocle } from "@/lib/constantes";
 import { dateCourte, dateHeure } from "@/lib/libelles";
 import { PastilleEtat, PastilleNature } from "@/modules/processus/vues";
 import type { EtatCircuit } from "@/server/circuits";
@@ -33,7 +35,8 @@ export function CarteCircuit({
   const fiche = base ?? `/reservations/${dossier.id}`;
   const maintenant = Date.now();
   /** Le contrôle a-t-il encore un sens au statut actuel du dossier ? */
-  const vivante = (e: { moment: Moment }) => STATUTS_DU_MOMENT[e.moment].includes(dossier.status);
+  const vivante = (e: { moment: Moment }) =>
+    STATUTS_DU_MOMENT[e.moment].includes(statutSocle(dossier));
   // On montre les contrôles du moment présent, et ceux qui ont déjà été demandés.
   const etapes = etat.etapes.filter((e) => vivante(e) || e.etat !== "a_demander");
   // Le bandeau annonce ce qui retient l'acceptation, et tout autre geste déjà tenté : un visa

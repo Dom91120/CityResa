@@ -78,7 +78,7 @@ export async function flusEspace(icsToken: string, baseUrl: string): Promise<str
       espaceId: espace.id,
       status: "prevu",
       startAt: { gte: depuis },
-      reservation: { status: { in: STATUTS_FERMES } },
+      reservation: { famille: { in: STATUTS_FERMES } },
     },
     include: { reservation: { include: { organisation: true } } },
     orderBy: { startAt: "asc" },
@@ -103,9 +103,9 @@ export async function fluxUsager(icsToken: string, baseUrl: string): Promise<str
   if (!user) return null;
   const where =
     user.kind === "agent"
-      ? { status: { in: STATUTS_FERMES } }
+      ? { famille: { in: STATUTS_FERMES } }
       : {
-          status: { in: STATUTS_FERMES },
+          famille: { in: STATUTS_FERMES },
           OR: [
             { userId: user.id },
             ...(user.organisationId ? [{ organisationId: user.organisationId }] : []),

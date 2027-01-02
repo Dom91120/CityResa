@@ -2,11 +2,11 @@
  * Les tâches planifiées, et leur exécution tracée (scheduler_run).
  */
 import { CAUTIONS_DETENUES, FACTURES_EN_ATTENTE } from "@/lib/caution";
-import { DOCUMENT_KINDS, STATUTS_FERMES } from "@/lib/constantes";
+import { DOCUMENT_KINDS, STATUTS_FERMES, statutSocle } from "@/lib/constantes";
 import { lireNiveaux, niveauEffectif } from "@/lib/droits";
 import { soldeNonFacture } from "@/lib/facturation";
 import { dateCourte, dateHeure, montant } from "@/lib/libelles";
-import { STATUTS_OPTION, trierOptions } from "@/lib/options";
+import { FAMILLES_OPTION, trierOptions } from "@/lib/options";
 import { addParisDays, parisMidnight, todayParisISO } from "@/lib/paris-time";
 import { joursRestants } from "@/lib/pieces";
 import { affecterProchainsJours } from "@/server/affectation";
@@ -46,7 +46,7 @@ async function rappels(): Promise<Resultat> {
       where: {
         status: "prevu",
         startAt: { gte: debut, lt: fin },
-        reservation: { status: { in: STATUTS_FERMES } },
+        reservation: { famille: { in: STATUTS_FERMES } },
       },
       select: { reservationId: true },
       distinct: ["reservationId"],
@@ -70,7 +70,7 @@ async function relancesSignature(): Promise<Resultat> {
   const seuil = new Date(Date.now() - (cfg.RELANCE_SIGNATURE_JOURS || 3) * 86_400_000);
   const en_attente = await prisma.reservation.findMany({
     where: {
-      status: "acceptee",
+      famille: "acceptee",
       signedAt: null,
       decisionAt: { lt: seuil },
       startAt: { gt: new Date() },
@@ -150,7 +150,7 @@ async function relancesPaiement(): Promise<Resultat> {
 
 async function terminer(): Promise<Resultat> {
   const passees = await prisma.reservation.findMany({
-    where: { status: "confirmee", endAt: { lt: new Date() } },
+    where: { famille: "confirmee", endAt: { lt: new Date() } },
     select: { id: true },
   });
   for (const r of passees)
@@ -184,7 +184,7 @@ async function archiver(): Promise<Resultat> {
   // en requête, les candidats sont donc relus un à un.
   const candidats = await prisma.reservation.findMany({
     where: {
-      status: { in: ["terminee", "refusee", "annulee"] },
+      famille: { in: ["terminee", "refusee", "annulee"] },
       updatedAt: { lt: seuil },
       archivedAt: null,
       ...SOLDE,
@@ -192,6 +192,7 @@ async function archiver(): Promise<Resultat> {
     select: {
       id: true,
       status: true,
+      famille: true,
       montantTtc: true,
       acompte: true,
       caution: true,
@@ -202,7 +203,7 @@ async function archiver(): Promise<Resultat> {
   });
   const paiements = cfg.PAIEMENTS_ENABLED;
   const sansSolde = candidats.filter(
-    (c) => paiements && c.status === "terminee" && soldeNonFacture(c),
+    (c) => paiements && statutSocle(c) === "terminee" && soldeNonFacture(c),
   );
   const exclus = new Set(sansSolde.map((c) => c.id));
   const r = await prisma.reservation.updateMany({
@@ -212,7 +213,7 @@ async function archiver(): Promise<Resultat> {
   // Les dossiers que seul un reste à solder retient : dits dans le compte rendu de la tâche.
   const retenus = await prisma.reservation.count({
     where: {
-      status: { in: ["terminee", "refusee", "annulee"] },
+      famille: { in: ["terminee", "refusee", "annulee"] },
       updatedAt: { lt: seuil },
       archivedAt: null,
       NOT: SOLDE,
@@ -240,15 +241,15 @@ async function digest(): Promise<Resultat> {
   const debut = parisMidnight(today);
   const fin = addParisDays(debut, 1);
   const [a_traiter, messages, signatures, factures, aujourdhui] = await Promise.all([
-    prisma.reservation.count({ where: { status: { in: ["a_traiter", "en_traitement"] } } }),
+    prisma.reservation.count({ where: { famille: "a_traiter" } }),
     compterARepondre(),
-    prisma.reservation.count({ where: { status: "acceptee", signedAt: null } }),
+    prisma.reservation.count({ where: { famille: "acceptee", signedAt: null } }),
     prisma.facture.count({ where: { status: "a_payer" } }),
     prisma.creneau.count({
       where: {
         status: "prevu",
         startAt: { gte: debut, lt: fin },
-        reservation: { status: { in: STATUTS_FERMES } },
+        reservation: { famille: { in: STATUTS_FERMES } },
       },
     }),
   ]);
@@ -371,8 +372,8 @@ async function options(): Promise<Resultat> {
   const cfg = await getSettings();
   const now = new Date();
   const dossiers = await prisma.reservation.findMany({
-    where: { optionExpiresAt: { not: null }, status: { in: [...STATUTS_OPTION] } },
-    select: { id: true, status: true, optionExpiresAt: true, optionRelanceAt: true },
+    where: { optionExpiresAt: { not: null }, famille: { in: [...FAMILLES_OPTION] } },
+    select: { id: true, status: true, famille: true, optionExpiresAt: true, optionRelanceAt: true },
   });
   const { aRelancer, expirees } = trierOptions(dossiers, now, cfg.OPTION_RELANCE_JOURS || 3);
   for (const id of aRelancer) {
@@ -381,7 +382,7 @@ async function options(): Promise<Resultat> {
     await courrielUsager(r, "option_relance", {
       echeance: dateHeure(r.optionExpiresAt),
       suite:
-        r.status === "acceptee"
+        statutSocle(r) === "acceptee"
           ? cfg.PORTAIL_ENABLED
             ? "Il vous reste à signer la convention depuis votre espace pour confirmer la réservation."
             : "Il vous reste à nous retourner la convention signée pour confirmer la réservation."

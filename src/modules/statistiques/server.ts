@@ -15,6 +15,7 @@ import {
   STATUTS_FERMES,
   type Suivi,
   statutAgent,
+  statutSocle,
 } from "@/lib/constantes";
 import { dateCourte, dateHeure, NOMS_JOURS_COURTS } from "@/lib/libelles";
 import {
@@ -146,8 +147,8 @@ export function heuresDossier(r: ResaStat, p: Periode): number {
 
 /** Taux d'acceptation : acceptées / (acceptées + refusées), en %. null si rien à décider. */
 export function tauxAcceptation(rows: { status: string }[]): number | null {
-  const acc = rows.filter((r) => STATUTS_ACCEPTES.includes(r.status)).length;
-  const ref = rows.filter((r) => r.status === "refusee").length;
+  const acc = rows.filter((r) => STATUTS_ACCEPTES.includes(statutSocle(r))).length;
+  const ref = rows.filter((r) => statutSocle(r) === "refusee").length;
   return acc + ref ? Math.round((acc / (acc + ref)) * 1000) / 10 : null;
 }
 
@@ -166,7 +167,7 @@ export function delaiMoyen(
 
 export function heuresReservees(rows: ResaStat[], p: Periode): number {
   const h = rows
-    .filter((r) => STATUTS_EFFECTIFS.includes(r.status))
+    .filter((r) => STATUTS_EFFECTIFS.includes(statutSocle(r)))
     .reduce((s, r) => s + heuresDossier(r, p), 0);
   return Math.round(h * 10) / 10;
 }
@@ -179,7 +180,7 @@ export function revenusEncaisses(paiements: { montant: number }[]): number {
 export function parNature(rows: ResaStat[]): { label: string; nb: number }[] {
   const m = new Map<string, number>();
   for (const r of rows) {
-    if (!STATUTS_EFFECTIFS.includes(r.status)) continue;
+    if (!STATUTS_EFFECTIFS.includes(statutSocle(r))) continue;
     const k = r.nature?.label ?? "Non précisée";
     m.set(k, (m.get(k) ?? 0) + 1);
   }
@@ -195,7 +196,7 @@ export function parStatut(
     .map((cle) => ({
       cle,
       label: statutAgent(cle, suivi).label,
-      nb: rows.filter((r) => r.status === cle).length,
+      nb: rows.filter((r) => statutSocle(r) === cle).length,
     }))
     .filter((x) => x.nb > 0);
 }
@@ -213,7 +214,7 @@ export type TopEspace = {
 export function topEspaces(rows: ResaStat[], paiements: PaiementStat[], p: Periode, n = 10) {
   const m = new Map<number, TopEspace>();
   for (const r of rows) {
-    if (!STATUTS_EFFECTIFS.includes(r.status)) continue;
+    if (!STATUTS_EFFECTIFS.includes(statutSocle(r))) continue;
     const e = m.get(r.espaceId) ?? {
       id: r.espaceId,
       nom: r.espace.name,
@@ -255,7 +256,7 @@ export type TopOrganisation = {
 export function topOrganisations(rows: ResaStat[], p: Periode, n = 10): TopOrganisation[] {
   const m = new Map<string, TopOrganisation>();
   for (const r of rows) {
-    if (!STATUTS_EFFECTIFS.includes(r.status)) continue;
+    if (!STATUTS_EFFECTIFS.includes(statutSocle(r))) continue;
     const cle = r.organisation ? `o${r.organisation.id}` : "particuliers";
     const e = m.get(cle) ?? {
       id: r.organisation?.id ?? null,
@@ -299,7 +300,7 @@ export type Heatmap = { jours: string[]; tranches: string[]; valeurs: number[][]
 export function heatmap(rows: ResaStat[], p: Periode): Heatmap {
   const valeurs = TRANCHES.map(() => Array(7).fill(0) as number[]);
   for (const r of rows) {
-    if (!STATUTS_EFFECTIFS.includes(r.status)) continue;
+    if (!STATUTS_EFFECTIFS.includes(statutSocle(r))) continue;
     for (const c of r.creneaux) {
       if (c.status !== "prevu") continue;
       const debut = Math.max(c.startAt.getTime(), p.de.getTime());

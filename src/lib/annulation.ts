@@ -6,6 +6,8 @@
  * Logique PURE : testée dans annulation.test.ts.
  */
 
+import { statutSocle } from "@/lib/constantes";
+
 /** « À moins de `jours` jours du début, `taux` % du montant TTC. » */
 export type TrancheAnnulation = { jours: number; taux: number };
 
@@ -60,7 +62,7 @@ export function fraisPrevus(
   now = new Date(),
 ): FraisPrevus | null {
   if (!bareme.length || r.gratuit || r.montantTtc <= 0) return null;
-  if (!["acceptee", "a_regler", "confirmee"].includes(r.status)) return null;
+  if (!["acceptee", "a_regler", "confirmee"].includes(statutSocle(r))) return null;
   const jours = joursAvant(r.startAt, now);
   const taux = tauxAnnulation(bareme, jours);
   if (taux <= 0) return null;

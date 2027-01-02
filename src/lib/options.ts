@@ -4,11 +4,15 @@
  * libéré d'office passée l'échéance. La liste d'attente retient qui veut être prévenu quand un
  * créneau occupé se libère. Logique PURE : testée dans options.test.ts.
  */
+
+import { statutSocle } from "@/lib/constantes";
 import { chevauche, type Intervalle } from "@/lib/creneaux";
 import { dateHeure } from "@/lib/libelles";
 
 /** Les statuts où une option a un sens : le dossier n'est pas encore acquis. */
 export const STATUTS_OPTION = ["a_traiter", "en_traitement", "acceptee"] as const;
+/** Les mêmes, en familles de statuts (colonne `famille` du dossier). */
+export const FAMILLES_OPTION = ["a_traiter", "acceptee"] as const;
 
 export type DossierOption = {
   id: number;
@@ -18,7 +22,9 @@ export type DossierOption = {
 };
 
 export function estOption(r: { status: string; optionExpiresAt: Date | null }): boolean {
-  return Boolean(r.optionExpiresAt) && (STATUTS_OPTION as readonly string[]).includes(r.status);
+  return (
+    Boolean(r.optionExpiresAt) && (STATUTS_OPTION as readonly string[]).includes(statutSocle(r))
+  );
 }
 
 /** Les options à relancer (échéance dans moins de `joursAvant` jours, pas encore relancées) et celles à libérer. */

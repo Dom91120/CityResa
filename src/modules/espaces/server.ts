@@ -14,9 +14,9 @@ import {
   COULEURS_ESPACE,
   ESPACE_SECTEURS,
   ESPACE_STATUS,
+  FAMILLES_OCCUPANTES,
   JOURS_ISO,
   OPTION_UNITES,
-  STATUTS_OCCUPANTS,
   TARIF_UNITES,
 } from "@/lib/constantes";
 import type { Horaires } from "@/lib/creneaux";
@@ -338,7 +338,7 @@ export async function prochainsCreneaux(espaceId: number, limite = 10) {
       espaceId,
       status: "prevu",
       endAt: { gte: new Date() },
-      reservation: { status: { in: STATUTS_OCCUPANTS } },
+      reservation: { famille: { in: FAMILLES_OCCUPANTES } },
     },
     include: {
       reservation: {

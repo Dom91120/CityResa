@@ -139,7 +139,7 @@ async function creneauxCibles(
       personnelId: null,
       endAt: { gt: now },
       reservation: {
-        status: { in: STATUTS_FERMES },
+        famille: { in: STATUTS_FERMES },
         ...("ids" in selection ? {} : dansLaFile(selection.services)),
       },
       ...("ids" in selection
@@ -362,7 +362,7 @@ export async function propositionsEnAttente(
       proposeAt: { not: null },
       endAt: { gt: fenetre?.startAt ?? new Date() },
       ...(fenetre ? { startAt: { lt: fenetre.endAt } } : {}),
-      reservation: { status: { in: STATUTS_FERMES }, ...dansLaFile(user.fileDeTravail) },
+      reservation: { famille: { in: STATUTS_FERMES }, ...dansLaFile(user.fileDeTravail) },
       ...(user.espacesGeres.length ? { espaceId: { in: user.espacesGeres } } : {}),
     },
     include: INCLUDE_PROPOSITION,
@@ -377,7 +377,7 @@ export async function nbPropositions(user: CurrentUser): Promise<number> {
       personnelId: null,
       proposeAt: { not: null },
       endAt: { gt: new Date() },
-      reservation: { status: { in: STATUTS_FERMES }, ...dansLaFile(user.fileDeTravail) },
+      reservation: { famille: { in: STATUTS_FERMES }, ...dansLaFile(user.fileDeTravail) },
       ...(user.espacesGeres.length ? { espaceId: { in: user.espacesGeres } } : {}),
     },
   });

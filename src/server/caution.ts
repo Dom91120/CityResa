@@ -10,6 +10,7 @@ import {
   statutPieceCaution,
   verifierRetenue,
 } from "@/lib/caution";
+import { statutSocle } from "@/lib/constantes";
 import { dateHeure, montant } from "@/lib/libelles";
 import { auditRecord } from "@/server/audit";
 import type { AppSettings } from "@/server/config-store";
@@ -51,7 +52,7 @@ export async function enregistrerEtatDesLieux(
   photos: FichierLu[],
   acteur: { name: string; email: string; id: string },
 ): Promise<EtatDesLieuxComplet> {
-  if (!["acceptee", "a_regler", "confirmee", "terminee"].includes(r.status))
+  if (!["acceptee", "a_regler", "confirmee", "terminee"].includes(statutSocle(r)))
     throw new UserFacingError("Un état des lieux se fait sur un dossier acquis ou terminé.");
   const edl = await prisma.etatDesLieux.upsert({
     where: { reservationId_kind: { reservationId: r.id, kind } },

@@ -3,7 +3,7 @@
  * périmètre, créneaux vivants et blocages sur la fenêtre, répartition par jour.
  */
 import type { Prisma } from "@/generated/prisma/client";
-import { STATUTS_PLANNING, statutPlanning } from "@/lib/constantes";
+import { FAMILLES_PLANNING, statutPlanning, statutSocle } from "@/lib/constantes";
 import { chevauche } from "@/lib/creneaux";
 import { parseInt_ } from "@/lib/forms-util";
 import { dateJourEntier, dateJourMois, dateLongue, moisAnnee } from "@/lib/libelles";
@@ -372,9 +372,9 @@ export async function occupationsPlanning(
         endAt: { gt: fen.de },
         // Un dossier terminé puis archivé reste au planning (statutPlanning) le temps réglé.
         OR: [
-          { reservation: { status: { in: STATUTS_PLANNING } } },
+          { reservation: { famille: { in: FAMILLES_PLANNING } } },
           ...(archives
-            ? [{ reservation: { status: "archivee" }, startAt: { gte: archives } }]
+            ? [{ reservation: { famille: "archivee" }, startAt: { gte: archives } }]
             : []),
         ],
       },
@@ -385,6 +385,7 @@ export async function occupationsPlanning(
             numero: true,
             title: true,
             status: true,
+            famille: true,
             continu: true,
             startAt: true,
             endAt: true,
@@ -411,7 +412,7 @@ export async function occupationsPlanning(
       reservationId: c.reservation.id,
       numero: c.reservation.numero,
       titre: c.reservation.title,
-      status: statutPlanning(c.reservation.status) ?? c.reservation.status,
+      status: statutPlanning(statutSocle(c.reservation)) ?? c.reservation.status,
       montantTtc: c.reservation.montantTtc,
       acompte: c.reservation.acompte,
       caution: c.reservation.caution,

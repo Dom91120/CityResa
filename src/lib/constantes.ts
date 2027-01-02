@@ -384,6 +384,22 @@ export const STATUTS_OCCUPANTS: ReservationStatus[] = [
  */
 export const STATUTS_PLANNING: ReservationStatus[] = [...STATUTS_OCCUPANTS, "terminee"];
 /**
+ * Les mêmes ensembles en FAMILLES de statuts : ce que lisent les requêtes (colonne `famille`
+ * du dossier). Un circuit peut créer ses propres statuts ; chacun se range dans la famille d'un
+ * statut principal, et « Complément demandé » dans celle d'« À traiter ».
+ */
+export const FAMILLES_OCCUPANTES: ReservationStatus[] = STATUTS_OCCUPANTS.filter(
+  (s) => s !== "en_traitement",
+);
+export const FAMILLES_PLANNING: ReservationStatus[] = [...FAMILLES_OCCUPANTES, "terminee"];
+/**
+ * Le statut du socle sous lequel le reste de l'application lit un dossier : son statut s'il est
+ * du socle, sinon sa famille (un statut créé par un circuit se lit comme ceux de sa famille).
+ */
+export function statutSocle(r: { status: string; famille?: string | null }): string {
+  return r.status in RESERVATION_STATUS || !r.famille ? r.status : r.famille;
+}
+/**
  * Le statut sous lequel un dossier se lit au planning, ou null s'il n'y figure pas. Un dossier
  * archivé y reste « terminée » : ses créneaux encore prévus ont eu lieu (un dossier refusé ou
  * annulé voit les siens annulés avant d'être archivé), et une semaine ancienne ne se vide pas.

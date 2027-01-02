@@ -6,6 +6,7 @@ import { ScriptDiffere } from "@/components/scripts";
 import { usagerDevis } from "@/lib/acompte";
 import { fraisPrevus, lireBareme } from "@/lib/annulation";
 import { lienApercu } from "@/lib/apercu-pdf";
+import { statutSocle } from "@/lib/constantes";
 import { isoParis, nomCourt, plage } from "@/lib/libelles";
 import { faitSigner, permetComplement } from "@/lib/parcours-circuit";
 import { CarteCircuit } from "@/modules/processus/dossier";
@@ -64,7 +65,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
   // Le fil s'écrit aussi avec le seul droit d'écriture sur les messages (rôle de suivi).
   const peutEcrire = (user.canEdit("reservations") || user.canEdit("messages")) && !enConsultation;
   const peutDecider = user.gereDossier(r);
-  const aTraiter = r.status === "a_traiter" || r.status === "en_traitement";
+  const aTraiter = statutSocle(r) === "a_traiter" || statutSocle(r) === "en_traitement";
 
   const [
     messages,
@@ -136,7 +137,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
   }
 
   const nb = r.creneaux.filter((c) => c.status === "prevu").length;
-  const supprimable = user.isAdmin && ["annulee", "refusee"].includes(r.status);
+  const supprimable = user.isAdmin && ["annulee", "refusee"].includes(statutSocle(r));
   const datePlanning = isoParis(r.startAt).date;
 
   return (

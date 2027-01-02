@@ -4,7 +4,7 @@
  * créneau libre (avec l'accord présumé de l'usager, qui est prévenu) ou annulé sans frais.
  * Logique PURE : testée dans priorite.test.ts.
  */
-import { type ReservationStatus, STATUTS_FERMES } from "@/lib/constantes";
+import { type ReservationStatus, STATUTS_FERMES, statutSocle } from "@/lib/constantes";
 import type { Intervalle } from "@/lib/creneaux";
 import { isoParis, plage } from "@/lib/libelles";
 import { parisDateTimeToInstant } from "@/lib/paris-time";
@@ -17,7 +17,7 @@ export function obstacleRequisition(
   c: { status: string; startAt: Date },
   now = new Date(),
 ): string | null {
-  if (!STATUTS_FERMES.includes(r.status as ReservationStatus))
+  if (!STATUTS_FERMES.includes(statutSocle(r) as ReservationStatus))
     return "Seul un dossier accepté, signé ou confirmé se réquisitionne ; refusez ou annulez les autres.";
   if (c.status !== "prevu") return "Ce créneau est déjà annulé.";
   if (c.startAt <= now) return "Ce créneau est passé.";

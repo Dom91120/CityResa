@@ -283,7 +283,7 @@ export async function creneauxACouvrir(
       status: "prevu",
       startAt: { lt: a },
       endAt: { gt: de },
-      reservation: { status: { in: STATUTS_FERMES } },
+      reservation: { famille: { in: STATUTS_FERMES } },
       espace: {
         ...(user.espacesGeres.length ? { id: { in: user.espacesGeres } } : {}),
         ...(siteIds ? { siteId: { in: siteIds } } : {}),

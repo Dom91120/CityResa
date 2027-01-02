@@ -10,7 +10,7 @@ import {
   Zone,
 } from "@/components/formulaire";
 import { StatutResa } from "@/components/macros";
-import { ORGANISATION_TYPES } from "@/lib/constantes";
+import { ORGANISATION_TYPES, statutSocle } from "@/lib/constantes";
 import { plage } from "@/lib/libelles";
 import { voitEspace } from "@/modules/reservations/requetes";
 import { agentsActifs, naturesEvenement, organisationsSaisie } from "@/modules/reservations/saisie";
@@ -33,7 +33,7 @@ export default async function ModifierReservationPage({
   const fiche = `/reservations/${r.id}`;
   if (!voitEspace(page.user, r.espaceId) || !page.user.canEdit("reservations"))
     redirigerAvecFlashDepuisRendu(fiche, "Vous ne pouvez pas modifier ce dossier.", "danger");
-  if (r.status === "archivee")
+  if (statutSocle(r) === "archivee")
     redirigerAvecFlashDepuisRendu(fiche, "Un dossier archivé ne se modifie plus.", "warning");
   const [organisations, natures, agents] = await Promise.all([
     organisationsSaisie(),

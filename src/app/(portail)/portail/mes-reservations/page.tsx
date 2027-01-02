@@ -1,6 +1,7 @@
 import { Icone } from "@/components/icones";
 import { SegTabs } from "@/components/liste";
 import { Chip } from "@/components/macros";
+import { statutSocle } from "@/lib/constantes";
 import { dateCourte, nomCourt, plage } from "@/lib/libelles";
 import { ListeBrouillons } from "@/modules/portail/brouillons";
 import { enCours, reservationsUsager } from "@/modules/portail/suivi";
@@ -28,13 +29,15 @@ export default async function MesReservationsPage({
   const passees = sp.onglet === "passees";
   const ongletBrouillons = sp.onglet === "brouillons";
   const ongletASigner = sp.onglet === "a-signer";
-  const actives = toutes.filter((r) => enCours(r.status));
+  const actives = toutes.filter((r) => enCours(statutSocle(r)));
   // Même décompte que la pastille « Mes réservations » du menu (layout du portail) : les
   // dossiers acceptés, dont la convention attend la signature de l'usager.
   // Rien à signer si la collectivité ne suit pas la signature des conventions.
-  const aSigner = page.features.signature ? actives.filter((r) => r.status === "acceptee") : [];
+  const aSigner = page.features.signature
+    ? actives.filter((r) => statutSocle(r) === "acceptee")
+    : [];
   const closes = toutes
-    .filter((r) => !enCours(r.status))
+    .filter((r) => !enCours(statutSocle(r)))
     .sort((a, b) => b.startAt.getTime() - a.startAt.getTime());
   const liste = passees ? closes : ongletASigner ? aSigner : actives;
   return (

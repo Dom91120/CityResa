@@ -1,4 +1,5 @@
 import { extraireBrouillon } from "@/lib/brouillons";
+import { statutSocle } from "@/lib/constantes";
 import { manquesDossier, phraseManques } from "@/lib/dossier-usager";
 import { champ, coche, idOuNull } from "@/lib/forms-util";
 import { espacePublic, organisationDe, profilAutorise } from "@/modules/portail/catalogue";
@@ -116,7 +117,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         );
         return redirigerAvecMessage(
           `/portail/mes-reservations/${r.id}`,
-          r.status === "confirmee"
+          statutSocle(r) === "confirmee"
             ? "Votre réservation est confirmée !"
             : "Demande envoyée : vous recevrez une réponse par courriel.",
           "success",

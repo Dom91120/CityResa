@@ -3,6 +3,8 @@
  * par courriel à défaut), saisi par l'usager depuis son espace. Le code n'est stocké
  * qu'en empreinte ; cinq essais, validité SIGNATURE_VALIDITE_HEURES.
  */
+
+import { statutSocle } from "@/lib/constantes";
 import { paieDAvance } from "@/lib/facturation";
 import { auditRecord } from "@/server/audit";
 import { messageCodeIncorrect } from "@/server/code-signature";
@@ -37,7 +39,7 @@ export async function demanderCode(
     throw new UserFacingError("La signature électronique est désactivée.");
   const r = await chargerReservation(reservationId);
   if (!r) throw new UserFacingError("Réservation introuvable.");
-  if (r.status !== "acceptee")
+  if (statutSocle(r) !== "acceptee")
     throw new UserFacingError("Cette convention n'est pas en attente de signature.");
   const code = codeNumerique(6);
   const validite = cfg.SIGNATURE_VALIDITE_HEURES || 72;
@@ -93,7 +95,7 @@ export async function signer(
 ): Promise<void> {
   const r = await chargerReservation(reservationId);
   if (!r) throw new UserFacingError("Réservation introuvable.");
-  if (r.status !== "acceptee" || !r.signatureCodeHash)
+  if (statutSocle(r) !== "acceptee" || !r.signatureCodeHash)
     throw new UserFacingError("Aucune signature en attente sur ce dossier.");
   if (r.signatureExpiresAt && r.signatureExpiresAt < new Date())
     throw new UserFacingError("Le code a expiré : demandez-en un nouveau.");

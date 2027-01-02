@@ -5,7 +5,7 @@
  *   name · categorie_id · site_id · espace_id · description · stock_total · montant · unite · is_active
  */
 import type { Prisma } from "@/generated/prisma/client";
-import { MATERIEL_UNITES, STATUTS_OCCUPANTS } from "@/lib/constantes";
+import { FAMILLES_OCCUPANTES, MATERIEL_UNITES, RESERVATION_STATUS } from "@/lib/constantes";
 import { champ, champOuNull, coche, idOuNull, parseFloat_, parseInt_ } from "@/lib/forms-util";
 import { type Mobilisation, picMobilisation, retenuesDossier } from "@/lib/materiel-stock";
 import { prisma } from "@/server/db";
@@ -55,7 +55,7 @@ export async function stockMobilise(materielIds: number[]): Promise<Map<number, 
   const lignes = await prisma.reservationMateriel.findMany({
     where: {
       materielId: { in: materielIds },
-      reservation: { status: { in: STATUTS_OCCUPANTS }, endAt: { gte: new Date() } },
+      reservation: { famille: { in: FAMILLES_OCCUPANTES }, endAt: { gte: new Date() } },
     },
     select: {
       materielId: true,
@@ -141,7 +141,7 @@ export async function reservationsAVenir(materielId: number, limite = 20) {
   return prisma.reservationMateriel.findMany({
     where: {
       materielId,
-      reservation: { status: { in: STATUTS_OCCUPANTS }, endAt: { gte: new Date() } },
+      reservation: { famille: { in: FAMILLES_OCCUPANTES }, endAt: { gte: new Date() } },
     },
     include: {
       reservation: {
@@ -226,7 +226,15 @@ export async function mobilisationsPeriode(
   const lignes = await prisma.reservationMateriel.findMany({
     where: {
       quantite: { gt: 0 },
-      reservation: { status: { in: [...statuts] }, startAt: { lt: a }, endAt: { gt: de } },
+      // Le statut choisi au filtre, ou un statut créé par un circuit dans la même famille.
+      reservation: {
+        OR: [
+          { status: { in: [...statuts] } },
+          { famille: { in: [...statuts] }, status: { notIn: Object.keys(RESERVATION_STATUS) } },
+        ],
+        startAt: { lt: a },
+        endAt: { gt: de },
+      },
     },
     select: {
       materielId: true,

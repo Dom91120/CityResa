@@ -83,7 +83,7 @@ export async function seriesSemaineType(
   const dossiers = await prisma.reservation.findMany({
     where: {
       espaceId: { in: espaceIds },
-      status: { in: STATUTS_FERMES },
+      famille: { in: STATUTS_FERMES },
       recurrence: { not: Prisma.DbNull },
       creneaux: { some: { status: "prevu", startAt: { gte: de, lt: a } } },
     },

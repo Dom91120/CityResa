@@ -60,6 +60,8 @@ Base locale : conteneur Docker `cityresa-pg` (PostgreSQL 18, port 5435) ; voir `
   par statut principal du socle) ou est une **attente** rattachée à un statut principal. Tant
   que les lots 2 et 3 ne sont pas finis, le workflow du dossier est celui que décrit son
   `Parcours` ; `changerStatut` décide déjà par la famille du statut d'arrivée.
+  Hors de la fiche, rien ne cite un statut par son nom : une requête filtre sur la colonne
+  `famille` du dossier, une règle lit `statutSocle(r)` (`src/lib/constantes.ts`).
 - Vocabulaire, à l'écran comme dans la documentation : **statut** (la pastille), **passage**
   (d'un statut à un autre), **contrôle** (relecture, avis ou visa d'un circuit : « Mes
   contrôles »), **étape** ou jalon (une position sur la frise, rien d'autre). Le code, les

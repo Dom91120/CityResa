@@ -4,6 +4,8 @@
  * attend une seconde validation ; une caution encaissée trop longtemps après l'événement est en
  * alerte. Logique PURE : testée dans caution.test.ts.
  */
+
+import { statutSocle } from "@/lib/constantes";
 import { montant } from "@/lib/libelles";
 
 export type CautionStatus =
@@ -63,7 +65,7 @@ export function cautionAttendue(r: {
   cautionStatus: string;
 }): boolean {
   return (
-    r.status === "confirmee" &&
+    statutSocle(r) === "confirmee" &&
     r.caution > 0 &&
     CAUTIONS_NON_RECUES.includes(lireStatutCaution(r.cautionStatus))
   );

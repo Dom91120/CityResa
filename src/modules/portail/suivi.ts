@@ -4,7 +4,7 @@
  * internes), l'historique sans notes internes.
  */
 import type { Prisma } from "@/generated/prisma/client";
-import { RESERVATION_STATUS, type ReservationStatus } from "@/lib/constantes";
+import { RESERVATION_STATUS, type ReservationStatus, statutSocle } from "@/lib/constantes";
 import { paieDAvance } from "@/lib/facturation";
 import type { AppSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
@@ -84,7 +84,7 @@ export function prochaineEtape(
   >,
   cfg: AppSettings,
 ): Etape {
-  const s = r.status as ReservationStatus;
+  const s = statutSocle(r) as ReservationStatus;
   const facturesDues = r.factures.filter((f) => f.status === "a_payer");
   // Une caution n'est pas une facture : le portail la nomme quand elle seule reste à régler.
   const seuleCaution = facturesDues.length > 0 && facturesDues.every((f) => f.type === "caution");

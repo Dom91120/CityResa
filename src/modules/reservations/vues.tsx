@@ -8,6 +8,7 @@ import { Th } from "@/components/liste";
 import { Frise, PastilleEspace, StatutResa, TypeOrganisation } from "@/components/macros";
 import { cautionAttendue } from "@/lib/caution";
 import type { ReservationStatus } from "@/lib/constantes";
+import { statutSocle } from "@/lib/constantes";
 import { type DossierDate, etatDate, etatDepuis } from "@/lib/etat-dossier";
 import {
   dateCourte,
@@ -67,7 +68,7 @@ export function NumeroEtDate({ r }: { r: { numero: string; createdAt: Date } }) 
 }
 
 export function CarteResa({ r }: { r: ReservationListe }) {
-  const libelle = libelleBouton(r.status);
+  const libelle = libelleBouton(statutSocle(r));
   const nb = r._count.creneaux;
   const etat = etatDepuis(r);
   const quoi = [r.nature?.label, r.participants ? pluriel(r.participants, "participant") : null]
@@ -128,7 +129,7 @@ export function CarteResa({ r }: { r: ReservationListe }) {
           {etat ? <span className="text-faint small">{etat}</span> : null}
           <a
             href={`/reservations/${r.id}`}
-            className={`btn btn-sm btn-dossier ${classeBouton(r.status)}`}
+            className={`btn btn-sm btn-dossier ${classeBouton(statutSocle(r))}`}
           >
             {libelle}
           </a>
@@ -230,9 +231,9 @@ export function TableResa({
               <td className="actions">
                 <a
                   href={`/reservations/${r.id}`}
-                  className={`btn btn-sm btn-dossier ${classeBouton(r.status)}`}
+                  className={`btn btn-sm btn-dossier ${classeBouton(statutSocle(r))}`}
                 >
-                  {libelleBouton(r.status)}
+                  {libelleBouton(statutSocle(r))}
                 </a>
               </td>
             </tr>

@@ -27,6 +27,7 @@ import {
   RESERVATION_SOURCES,
   type ReservationStatus,
   STATUTS_FERMES,
+  statutSocle,
 } from "@/lib/constantes";
 import { canalEnvoi, nomModele, statutEnvoi } from "@/lib/courriels";
 import { decrireRecurrence, lireRecurrence } from "@/lib/creneaux";
@@ -267,7 +268,7 @@ export function CarteDecision({
   /** Le dossier est confié à un service pour lequel l'agent n'agit pas : son nom. */
   autreService?: string | null;
 }) {
-  const st = r.status as ReservationStatus;
+  const st = statutSocle(r) as ReservationStatus;
   // Un refus est une décision ; une annulation a sa propre date et son propre auteur.
   const clotureLe = st === "refusee" ? r.decisionAt : r.cancelledAt;
   const cloturePar = st === "refusee" ? r.decisionBy : r.cancelledBy;
@@ -1175,7 +1176,7 @@ export function SectionEvenement({
   const rec = lireRecurrence(r.recurrence);
   const prevus = r.creneaux.filter((c) => c.status === "prevu");
   const vivant = ["a_traiter", "en_traitement", "acceptee", "a_regler", "confirmee"].includes(
-    r.status,
+    statutSocle(r),
   );
   const arrivee = new Date(r.startAt.getTime() - r.setupMin * 60_000);
   const depart = new Date(r.endAt.getTime() + r.teardownMin * 60_000);
@@ -1206,7 +1207,8 @@ export function SectionEvenement({
             valeur={`Continue : l'espace et le matériel restent réservés ${periode(r.startAt, r.endAt)}, entre les créneaux aussi.`}
           />
         ) : null}
-        {estOption(r) || (peutDecider && vivant && STATUTS_OPTION.includes(r.status as never)) ? (
+        {estOption(r) ||
+        (peutDecider && vivant && STATUTS_OPTION.includes(statutSocle(r) as never)) ? (
           <Lu
             label="Option"
             valeur={
@@ -1372,7 +1374,7 @@ export function SectionEvenement({
                   {peutDecider &&
                   c.status === "prevu" &&
                   c.startAt > new Date() &&
-                  STATUTS_FERMES.includes(r.status as ReservationStatus) ? (
+                  STATUTS_FERMES.includes(statutSocle(r) as ReservationStatus) ? (
                     <a
                       href={`/reservations/${r.id}/creneaux/${c.id}/requisition`}
                       className="btn btn-ghost btn-icone btn-sm"
@@ -1565,7 +1567,7 @@ export function SectionMontants({
   /** Le parcours du dossier fait-il signer une convention ? Sinon l'acompte est dû à l'acceptation. */
   signe?: boolean;
 }) {
-  const fige = montantsFiges(r.status);
+  const fige = montantsFiges(statutSocle(r));
   const ecart =
     !fige && (Math.abs(devis.ttc - r.montantTtc) > 0.005 || devis.gratuit !== r.gratuit);
   // Dossier clos : plus aucun créneau à tarifer, on montre les montants arrêtés à la clôture.
@@ -1741,7 +1743,7 @@ export function SectionDocuments({
   peutSupprimer: boolean;
 }) {
   const next = `/reservations/${r.id}`;
-  const avecConvention = ["acceptee", "a_regler", "confirmee", "terminee"].includes(r.status);
+  const avecConvention = ["acceptee", "a_regler", "confirmee", "terminee"].includes(statutSocle(r));
   return (
     <Section
       titre="Documents"
@@ -1900,7 +1902,7 @@ export function SectionCaution({
   const s = CAUTION_STATUS[statut];
   const entree = r.etatsDesLieux.find((e) => e.kind === "entree");
   const sortie = r.etatsDesLieux.find((e) => e.kind === "sortie");
-  const acquis = ["acceptee", "a_regler", "confirmee", "terminee"].includes(r.status);
+  const acquis = ["acceptee", "a_regler", "confirmee", "terminee"].includes(statutSocle(r));
   const factureCaution = r.factures.find((f) => f.type === "caution" && f.status !== "annulee");
   const peutCloturer = statut === "encaissee" && Boolean(sortie);
   const ouverte = r.caution > 0 && statut !== "restituee" && statut !== "retenue";
@@ -2133,7 +2135,7 @@ export function SectionConvention({
   /** Le parcours du dossier fait-il signer une convention ? */
   signe?: boolean;
 }) {
-  const sansObjet = ["a_traiter", "en_traitement"].includes(r.status);
+  const sansObjet = ["a_traiter", "en_traitement"].includes(statutSocle(r));
   const aSigner = r.avenants.filter((a) => !a.signedAt);
   return (
     <Section
@@ -2192,7 +2194,7 @@ export function SectionConvention({
                 <Chip teinte="emerald">Signée le {dateHeure(r.signedAt)}</Chip>
               ) : !signe ? (
                 "Non prévue : le circuit de ce dossier ne fait pas signer de convention."
-              ) : r.status === "acceptee" ? (
+              ) : statutSocle(r) === "acceptee" ? (
                 <Chip teinte="amber">En attente</Chip>
               ) : (
                 <Chip teinte="slate">Non signée</Chip>
@@ -2348,7 +2350,7 @@ export function SectionFactures({
   const avance = paieDAvance(r);
   const ecart = ecartFacturation(r);
   const aCaution = vivantes.some((f) => f.type === "caution");
-  const facturable = ["a_regler", "confirmee", "terminee"].includes(r.status) && !r.gratuit;
+  const facturable = ["a_regler", "confirmee", "terminee"].includes(statutSocle(r)) && !r.gratuit;
   return (
     <Section
       titre="Factures & caution"

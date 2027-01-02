@@ -4,7 +4,7 @@
  * archivés au-delà de la durée de conservation, et export des données d'un usager.
  * Logique PURE : testée dans rgpd.test.ts.
  */
-import { STATUTS_OCCUPANTS } from "@/lib/constantes";
+import { STATUTS_OCCUPANTS, statutSocle } from "@/lib/constantes";
 import { dateCourte } from "@/lib/libelles";
 
 export const JOUR_MS = 86_400_000;
@@ -111,8 +111,8 @@ export function phraseObstacles(obstacles: string[]): string {
 
 /** Un dossier « en cours » retient le compte : il occupe ou va occuper un espace. */
 export function dossierEnCours(r: { status: string; endAt: Date }, now = new Date()): boolean {
-  if (["a_traiter", "en_traitement", "acceptee", "a_regler"].includes(r.status)) return true;
-  return (STATUTS_OCCUPANTS as string[]).includes(r.status) && r.endAt > now;
+  if (["a_traiter", "en_traitement", "acceptee", "a_regler"].includes(statutSocle(r))) return true;
+  return (STATUTS_OCCUPANTS as string[]).includes(statutSocle(r)) && r.endAt > now;
 }
 
 /** Les valeurs qui remplacent l'identité d'un compte anonymisé (l'identifiant reste unique). */
@@ -166,7 +166,7 @@ export function dossierAPurger(
   now = new Date(),
 ): boolean {
   if (r.purgeAt || !regles.conservationAnnees) return false;
-  if (!["archivee", "terminee", "refusee", "annulee"].includes(r.status)) return false;
+  if (!["archivee", "terminee", "refusee", "annulee"].includes(statutSocle(r))) return false;
   const limite = new Date(now);
   limite.setFullYear(limite.getFullYear() - regles.conservationAnnees);
   return r.endAt < limite;

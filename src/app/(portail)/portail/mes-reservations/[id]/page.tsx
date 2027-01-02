@@ -7,7 +7,12 @@ import { usagerDevis } from "@/lib/acompte";
 import { fraisPrevus, lireBareme } from "@/lib/annulation";
 import { lienApercu } from "@/lib/apercu-pdf";
 import { decrireCaution } from "@/lib/caution";
-import { DOCUMENTS_OFFICIELS, FACTURE_TYPES, RESERVATION_SOURCES } from "@/lib/constantes";
+import {
+  DOCUMENTS_OFFICIELS,
+  FACTURE_TYPES,
+  RESERVATION_SOURCES,
+  statutSocle,
+} from "@/lib/constantes";
 import { decrireRecurrence, lireRecurrence } from "@/lib/creneaux";
 import {
   dateCourte,
@@ -79,7 +84,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
     : new Map<number, Date>();
   // Un avenant ne se signe que sur un dossier vivant : annulé, refusé ou clos, il n'attend plus rien.
   const avenantASigner =
-    features.signature && ["a_regler", "confirmee"].includes(r.status)
+    features.signature && ["a_regler", "confirmee"].includes(statutSocle(r))
       ? (r.avenants.find((a) => !a.signedAt) ?? null)
       : null;
   const etape: Etape = avenantASigner
@@ -92,7 +97,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
       }
     : prochaineEtape(r, cfg);
   // Une étape du circuit en cours (visa, relecture) peut dire à l'usager où en est sa demande.
-  if (r.status === "a_traiter" && features.processus) {
+  if (statutSocle(r) === "a_traiter" && features.processus) {
     const { libelleUsagerEnCours } = await import("@/server/circuits");
     const libelle = await libelleUsagerEnCours(r.id);
     if (libelle) etape.texte = `${libelle.replace(/[.\s]+$/, "")}.`;
@@ -101,7 +106,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
   if (unePayable && etape.action === "factures") etape.bouton = "Payer en ligne";
   const annulable = peutAnnuler(r, cfg);
   const frais = fraisPrevus(r, lireBareme(cfg.ANNULATION_BAREME));
-  const aSigner = r.status === "acceptee" && features.signature;
+  const aSigner = statutSocle(r) === "acceptee" && features.signature;
   const codeEnCours = Boolean(
     r.signatureCodeHash && r.signatureExpiresAt && r.signatureExpiresAt > new Date(),
   );
@@ -111,7 +116,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
   const documentsUsager = pieces.filter((d) => !DOCUMENTS_OFFICIELS.includes(d.kind));
   const recurrence = lireRecurrence(r.recurrence);
   const vivant = ["a_traiter", "en_traitement", "acceptee", "a_regler", "confirmee"].includes(
-    r.status,
+    statutSocle(r),
   );
 
   return (
@@ -233,7 +238,7 @@ export default async function DossierPage({ params }: { params: Promise<{ id: st
                   <>
                     <Chip teinte="amber">{decrireOption(r)}</Chip>{" "}
                     <span className="text-muted small">
-                      {r.status === "acceptee"
+                      {statutSocle(r) === "acceptee"
                         ? "Signez la convention avant cette date, sinon le créneau est libéré."
                         : "Sans confirmation à cette date, le créneau est libéré pour d'autres demandeurs."}
                     </span>

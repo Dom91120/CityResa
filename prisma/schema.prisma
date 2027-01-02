@@ -734,6 +734,11 @@ model Reservation {
   /// brouillon | a_traiter | en_traitement | acceptee | a_regler | confirmee | terminee |
   /// refusee | annulee | archivee
   status      String   @default("a_traiter") @db.VarChar(16)
+  /// La famille du statut : l'un des statuts principaux du socle (a_traiter, acceptee, a_regler,
+  /// confirmee, terminee, refusee, annulee, archivee). Un circuit peut créer ses propres statuts ;
+  /// tout ce qui n'est pas la fiche raisonne par famille. Tenue par un déclencheur pour un statut
+  /// du socle, par le moteur (changerStatut) pour un statut créé.
+  famille     String   @default("a_traiter") @db.VarChar(16)
   /// Bornes du dossier (premier début, dernière fin des créneaux), dénormalisées.
   startAt     DateTime @map("start_at") @db.Timestamptz
   endAt       DateTime @map("end_at") @db.Timestamptz
@@ -824,6 +829,7 @@ model Reservation {
   @@index([organisationId])
   @@index([userId])
   @@index([status])
+  @@index([famille])
   @@index([startAt])
   @@index([serviceId])
   @@map("reservation")

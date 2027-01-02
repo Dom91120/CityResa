@@ -2,7 +2,7 @@
  * Facturation : factures d'acompte, de solde, de caution ; paiements ; PDF.
  */
 
-import { FACTURE_TYPES, PAIEMENT_MODES } from "@/lib/constantes";
+import { FACTURE_TYPES, PAIEMENT_MODES, statutSocle } from "@/lib/constantes";
 import { resteAFacturer } from "@/lib/facturation";
 import {
   annulableParAvoir,
@@ -224,7 +224,11 @@ export async function enregistrerPaiement(
           `/portail/mes-reservations/${r.id}`,
         );
       // L'acompte réglé — ou la totalité, pour qui paie d'avance — confirme un dossier signé.
-      if (soldee && (f.type === "acompte" || f.type === "totale") && r.status === "a_regler") {
+      if (
+        soldee &&
+        (f.type === "acompte" || f.type === "totale") &&
+        statutSocle(r) === "a_regler"
+      ) {
         const { changerStatut } = await import("@/server/reservations");
         await changerStatut(
           r.id,

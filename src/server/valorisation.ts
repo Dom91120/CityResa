@@ -72,7 +72,7 @@ export async function calculerValorisation(exercice: number): Promise<LigneValor
   const dossiers = await prisma.reservation.findMany({
     where: {
       organisationId: { not: null },
-      status: { in: STATUTS_VALORISES },
+      famille: { in: STATUTS_VALORISES },
       creneaux: { some: { status: "prevu", startAt: { gte: de, lt: a } } },
     },
     include: {
@@ -151,7 +151,7 @@ export async function espacesSansReference(exercice: number): Promise<string[]> 
       reservations: {
         some: {
           organisationId: { not: null },
-          status: { in: STATUTS_VALORISES },
+          famille: { in: STATUTS_VALORISES },
           creneaux: { some: { status: "prevu", startAt: { gte: de, lt: a } } },
         },
       },
@@ -357,7 +357,7 @@ export async function locauxMisADisposition(
   const dossiers = await prisma.reservation.findMany({
     where: {
       organisationId,
-      status: { in: STATUTS_VALORISES },
+      famille: { in: STATUTS_VALORISES },
       creneaux: { some: { status: "prevu", startAt: { gte: de, lt: a } } },
     },
     select: {

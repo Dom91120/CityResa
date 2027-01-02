@@ -1234,7 +1234,27 @@ essayer à l'écran : les cartes des statuts du socle montrent encore leurs bout
 regarder si le circuit a retiré le passage (le moteur le refuse alors avec un message clair) ;
 depuis un statut créé, refuser, annuler ou demander un complément n'ont pas encore de bouton
 dans la carte ; la pastille d'un statut créé s'écrit sans couleur ni infobulle (lot 5). Le
-workflow du dossier est encore celui que décrit son parcours : il se lira tel qu'enregistré à la fin du lot 3.
+workflow du dossier est encore celui que décrit son parcours : il se lira tel qu'enregistré quand l'éditeur (lot 4) permettra de l'essayer.
+
+**Lot 3, livré le 2 janvier 2027** — Le reste de l'application raisonne par **famille**.
+Le dossier porte une colonne `famille` (migration `20270102210000_famille_reservation`),
+l'un des huit statuts principaux du socle ; « Complément demandé » s'y range avec « À traiter ».
+Un déclencheur de la base la tient pour tout statut du socle, quelle que soit l'écriture
+(moteur, tâche d'archivage, chargement de démonstration) ; pour un statut créé par un circuit,
+`changerStatut` la donne. Les requêtes filtrent sur elle : disponibilité et conflits de
+créneaux, planning, planning du matériel, occupation d'un espace, onglets et compteurs de la
+liste, tableau de bord, alertes, compteurs du menu, tâches planifiées (clôture, archivage,
+options, relances, récapitulatifs), agenda ICS, éditions, personnel et affectation,
+valorisation, facturation du solde, RGPD. Les règles qui lisent un dossier chargé passent par
+`statutSocle` (`src/lib/constantes.ts`) : le statut s'il est du socle, sinon sa famille ;
+ainsi la caution, les frais d'annulation, les options, la facturation, la signature, les
+statistiques, la fiche, les listes et le portail traitent un statut créé comme ceux de sa
+famille. Ensembles ajoutés : `FAMILLES_OCCUPANTES`, `FAMILLES_PLANNING`, `FAMILLES_OPTION`.
+
+Restent au nom du statut, à dessein : le libellé et la pastille (lot 5), les textes du suivi de
+l'usager sur le portail (lot 5), le compteur des compléments en attente (`en_traitement`),
+les subventions et les campagnes (lot 6). Un circuit ne peut toujours pas enregistrer de statut
+créé : l'éditeur (lot 4) lèvera ce verrou.
 
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la

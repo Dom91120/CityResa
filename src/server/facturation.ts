@@ -103,7 +103,7 @@ export async function emettreSoldesDus(): Promise<{ emis: number; vus: number }>
   const horizon = new Date(Date.now() + cfg.SOLDE_JOURS_AVANT * 86_400_000);
   const candidats = await prisma.reservation.findMany({
     where: {
-      status: "confirmee",
+      famille: "confirmee",
       gratuit: false,
       montantTtc: { gt: 0 },
       startAt: { lte: horizon },

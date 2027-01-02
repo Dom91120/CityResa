@@ -4,7 +4,7 @@
  * chevauchements internes et de la disponibilité. Règles pures dans src/lib/serie.ts.
  */
 import { after } from "next/server";
-import { type ReservationStatus, STATUTS_OCCUPANTS } from "@/lib/constantes";
+import { type ReservationStatus, STATUTS_OCCUPANTS, statutSocle } from "@/lib/constantes";
 import {
   type Intervalle,
   lireRecurrence,
@@ -47,7 +47,7 @@ export type BilanSerie = {
 
 /** Les créneaux d'un dossier se modifient-ils encore ? */
 export function serieModifiable(r: { status: string }): boolean {
-  return STATUTS_OCCUPANTS.includes(r.status as ReservationStatus);
+  return STATUTS_OCCUPANTS.includes(statutSocle(r) as ReservationStatus);
 }
 
 /**

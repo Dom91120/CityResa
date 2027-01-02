@@ -125,8 +125,8 @@ export async function obstaclesDe(userId: string, now = new Date()): Promise<str
       ? { OR: [{ userId }, { organisationId: user.organisationId }] }
       : { userId };
   const dossiers = await prisma.reservation.findMany({
-    where: { ...where, status: { notIn: ["archivee", "terminee", "refusee", "annulee"] } },
-    select: { status: true, endAt: true },
+    where: { ...where, famille: { notIn: ["archivee", "terminee", "refusee", "annulee"] } },
+    select: { status: true, famille: true, endAt: true },
   });
   const facturesImpayees =
     dernierMembre && user.organisationId
@@ -253,9 +253,9 @@ export async function executerRgpd(now = new Date()): Promise<BilanRgpd> {
     const dossiers = await prisma.reservation.findMany({
       where: {
         purgeAt: null,
-        status: { in: ["archivee", "terminee", "refusee", "annulee"] },
+        famille: { in: ["archivee", "terminee", "refusee", "annulee"] },
       },
-      select: { id: true, numero: true, status: true, endAt: true, purgeAt: true },
+      select: { id: true, numero: true, status: true, famille: true, endAt: true, purgeAt: true },
     });
     for (const r of dossiers) {
       if (!dossierAPurger(r, regles, now)) continue;

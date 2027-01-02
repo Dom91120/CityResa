@@ -1,8 +1,10 @@
 /** Le matériel d'un dossier sur sa fiche : quantités, sortie, retour avec manquants. */
+
 import { ModalAction, Section } from "@/components/fiche";
 import { Champ, Grille } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
+import { statutSocle } from "@/lib/constantes";
 import { dateHeure } from "@/lib/libelles";
 import { ETATS_LIGNE, etatLigne } from "@/lib/materiel-stock";
 import type { ReservationComplete } from "@/server/reservations";
@@ -25,7 +27,7 @@ export function SectionMateriel({
 }) {
   if (!r.materiels.length) return null;
   const fiche = `/reservations/${r.id}`;
-  const acquis = ["acceptee", "a_regler", "confirmee", "terminee"].includes(r.status);
+  const acquis = ["acceptee", "a_regler", "confirmee", "terminee"].includes(statutSocle(r));
   return (
     <Section titre="Matériel" icone="package" nb={r.materiels.length}>
       <div className="table-responsive">

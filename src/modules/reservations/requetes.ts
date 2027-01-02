@@ -125,7 +125,7 @@ export const FILTRES_CAUTION: [string, string][] = [
 
 /** Les dossiers confirmés dont la caution n'est pas encore reçue (cf. cautionAttendue). */
 export const WHERE_CAUTION_ATTENDUE = {
-  status: "confirmee",
+  famille: "confirmee",
   caution: { gt: 0 },
   cautionStatus: { in: CAUTIONS_NON_RECUES as string[] },
 } satisfies Prisma.ReservationWhereInput;
@@ -278,13 +278,13 @@ export async function chargerListe(
   const { onglet, statuts } = ongletDe(f.statut);
   const [rows, groupes] = await Promise.all([
     prisma.reservation.findMany({
-      where: { AND: [base, { status: { in: statuts } }] },
+      where: { AND: [base, { famille: { in: statuts } }] },
       include: INCLUDE_LISTE,
     }),
-    prisma.reservation.groupBy({ by: ["status"], where: base, _count: { _all: true } }),
+    prisma.reservation.groupBy({ by: ["famille"], where: base, _count: { _all: true } }),
   ]);
   const parStatut: Record<string, number> = {};
-  for (const g of groupes) parStatut[g.status] = g._count._all;
+  for (const g of groupes) parStatut[g.famille] = g._count._all;
   const compteurs: Record<string, number> = {};
   for (const o of ONGLETS)
     compteurs[o.cle] = o.statuts.reduce((s, st) => s + (parStatut[st] ?? 0), 0);

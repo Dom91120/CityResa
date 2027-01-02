@@ -6,7 +6,7 @@
 import { adresseSiteAVerifier } from "@/lib/adresse-site";
 import { parseYmdUtc } from "@/lib/date-utc";
 import { libelleARepondre } from "@/lib/messages";
-import { STATUTS_OPTION } from "@/lib/options";
+import { FAMILLES_OPTION } from "@/lib/options";
 import { addParisDays, parisMidnight, todayParisISO } from "@/lib/paris-time";
 import { etatValidite, type PieceJugee } from "@/lib/pieces";
 import { WHERE_CAUTION_ATTENDUE } from "@/modules/reservations/requetes";
@@ -259,7 +259,7 @@ export async function alertes(
   if (features.signature && user.canView("reservations")) {
     const limite = addParisDays(minuit, -(cfg.RELANCE_SIGNATURE_JOURS || 3));
     const n = await prisma.reservation.count({
-      where: { status: "acceptee", signedAt: null, signatureSentAt: { lt: limite } },
+      where: { famille: "acceptee", signedAt: null, signatureSentAt: { lt: limite } },
     });
     if (n)
       out.push({
@@ -278,7 +278,7 @@ export async function alertes(
     const options = await prisma.reservation.count({
       where: {
         optionExpiresAt: { lte: horizon },
-        status: { in: [...STATUTS_OPTION] },
+        famille: { in: [...FAMILLES_OPTION] },
         ...(user.espacesGeres.length ? { espaceId: { in: user.espacesGeres } } : {}),
       },
     });
@@ -350,7 +350,7 @@ export async function alertes(
   if (user.canView("reservations")) {
     const n = await prisma.reservation.count({
       where: {
-        status: { in: ["a_traiter", "en_traitement"] },
+        famille: "a_traiter",
         createdAt: { lt: addParisDays(minuit, -7) },
         ...(user.espacesGeres.length ? { espaceId: { in: user.espacesGeres } } : {}),
       },

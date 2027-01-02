@@ -2,7 +2,7 @@
  * Depuis quand un dossier est dans son état : ce que la carte de la liste écrit sous la frise
  * (« signée le 14/11/2026 », « demande reçue il y a 2 j »). Logique PURE : etat-dossier.test.ts.
  */
-import { RESERVATION_STATUS, type ReservationStatus } from "@/lib/constantes";
+import { RESERVATION_STATUS, type ReservationStatus, statutSocle } from "@/lib/constantes";
 import { depuis } from "@/lib/libelles";
 
 /** Les états dont la date ne se lit que dans l'historique (le dossier n'en garde pas le champ). */
@@ -39,7 +39,7 @@ function entreeHistorisee(r: DossierDate): Date | null {
 export function etatDate(r: DossierDate): { verbe: string; date: Date } | null {
   const recue = { verbe: "demande reçue", date: r.createdAt };
   const ou = (verbe: string, date: Date | null) => (date ? { verbe, date } : recue);
-  switch (r.status as ReservationStatus) {
+  switch (statutSocle(r) as ReservationStatus) {
     case "a_traiter":
       return recue;
     case "en_traitement":

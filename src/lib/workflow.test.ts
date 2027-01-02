@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ecrireDefinition, lireDefinition, lireImportCircuit } from "@/lib/circuits";
-import { etapesFrise, TRANSITIONS } from "@/lib/constantes";
+import { etapesFrise, FAMILLES_PLANNING, statutSocle, TRANSITIONS } from "@/lib/constantes";
 import * as ancien from "@/lib/parcours-circuit";
 import {
   controlerParcours,
@@ -425,5 +425,15 @@ describe("boutons de la fiche", () => {
     expect(wf.passagesCrees(w, "securite", true).map((s) => s.cle)).toEqual(["attente_tech"]);
     expect(wf.estDuSocle("a_regler")).toBe(true);
     expect(wf.estDuSocle("securite")).toBe(false);
+  });
+});
+
+describe("statut du socle sous lequel l'application lit un dossier", () => {
+  it("garde un statut du socle, et lit un statut créé par sa famille", () => {
+    expect(statutSocle({ status: "en_traitement", famille: "a_traiter" })).toBe("en_traitement");
+    expect(statutSocle({ status: "confirmee", famille: "confirmee" })).toBe("confirmee");
+    expect(statutSocle({ status: "securite", famille: "a_traiter" })).toBe("a_traiter");
+    expect(statutSocle({ status: "securite" })).toBe("securite");
+    expect(FAMILLES_PLANNING).not.toContain("en_traitement");
   });
 });

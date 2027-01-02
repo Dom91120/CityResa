@@ -2,7 +2,7 @@
  * Les chiffres du tableau de bord et des statistiques : indicateurs sur une période,
  * occupation par espace, répartition des usagers, revenus par mois, à traiter.
  */
-import { STATUTS_FERMES, STATUTS_OCCUPANTS } from "@/lib/constantes";
+import { FAMILLES_PLANNING, STATUTS_FERMES } from "@/lib/constantes";
 import { type Horaires, lireHoraires } from "@/lib/creneaux";
 import { ACTIONS_ETAT_HISTORISEES } from "@/lib/etat-dossier";
 import { minutesDe, parisParts } from "@/lib/paris-time";
@@ -38,12 +38,12 @@ export async function indicateurs(
       prisma.reservation.count({ where: { createdAt: { gte: q.de, lt: q.a } } }),
       prisma.reservation.count({
         where: {
-          status: { in: ["confirmee", "terminee", "a_regler"] },
+          famille: { in: ["confirmee", "terminee", "a_regler"] },
           startAt: { gte: q.de, lt: q.a },
         },
       }),
       prisma.reservation.count({
-        where: { status: { in: ["annulee", "refusee"] }, updatedAt: { gte: q.de, lt: q.a } },
+        where: { famille: { in: ["annulee", "refusee"] }, updatedAt: { gte: q.de, lt: q.a } },
       }),
       prisma.facture.aggregate({
         where: { status: "payee", paidAt: { gte: q.de, lt: q.a }, type: { not: "caution" } },
@@ -59,12 +59,12 @@ export async function indicateurs(
       prisma.espace.count({ where: { isActive: true, isPublic: true, status: "actif" } }),
       prisma.reservation.count({
         where: {
-          status: { in: ["a_traiter", "en_traitement"] },
+          famille: "a_traiter",
           ...(espacesGeres.length ? { espaceId: { in: espacesGeres } } : {}),
           ...clauseServices(file),
         },
       }),
-      prisma.reservation.count({ where: { status: "acceptee", signedAt: null } }),
+      prisma.reservation.count({ where: { famille: "acceptee", signedAt: null } }),
       prisma.facture.count({ where: { status: "a_payer" } }),
       compterARepondre(),
     ],
@@ -98,7 +98,7 @@ export async function occupationParEspace(p: Periode) {
       status: "prevu",
       startAt: { lt: p.a },
       endAt: { gt: p.de },
-      reservation: { status: { in: STATUTS_FERMES } },
+      reservation: { famille: { in: STATUTS_FERMES } },
     },
     select: { espaceId: true, reservationId: true, startAt: true, endAt: true },
   });
@@ -136,7 +136,7 @@ export async function repartitionUsagers(p: Periode) {
   const rows = await prisma.reservation.findMany({
     where: {
       startAt: { gte: p.de, lt: p.a },
-      status: { in: STATUTS_OCCUPANTS.concat(["terminee"]) },
+      famille: { in: FAMILLES_PLANNING },
     },
     select: { organisation: { select: { type: true } } },
   });
@@ -194,7 +194,7 @@ export async function revenusParMois(a: Date) {
 export async function aTraiterPour(user: CurrentUser, limite = 8) {
   return prisma.reservation.findMany({
     where: {
-      status: { in: ["a_traiter", "en_traitement"] },
+      famille: "a_traiter",
       ...(user.espacesGeres.length ? { espaceId: { in: user.espacesGeres } } : {}),
       ...clauseServices(user.fileDeTravail),
     },
@@ -221,7 +221,7 @@ export async function prochainement(de: Date, jours: number, limite = 10) {
     where: {
       status: "prevu",
       startAt: { gte: de, lt: a },
-      reservation: { status: { in: STATUTS_FERMES } },
+      reservation: { famille: { in: STATUTS_FERMES } },
     },
     include: {
       espace: { select: { name: true, shortName: true, color: true } },
