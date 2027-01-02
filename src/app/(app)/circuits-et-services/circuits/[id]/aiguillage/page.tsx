@@ -15,8 +15,8 @@ export default async function AiguillagePage({ params }: { params: Promise<{ id:
   const page = await contexteModule("processus", "processus");
   if (!page.user.canEdit("processus"))
     redirigerAvecFlashDepuisRendu(
-      "/processus",
-      "Vous consultez les circuits : les modifier demande l'écriture sur « Processus et circuits ».",
+      "/circuits-et-services",
+      "Vous consultez les circuits : les modifier demande l'écriture sur « Circuits et services ».",
       "danger",
     );
   if (!page.features.processus) notFound();
@@ -29,7 +29,7 @@ export default async function AiguillagePage({ params }: { params: Promise<{ id:
       orderBy: [{ position: "asc" }, { name: "asc" }],
     }),
   ]);
-  const retour = `/processus/circuits/${c.id}`;
+  const retour = `/circuits-et-services/circuits/${c.id}`;
   return (
     <>
       <EnteteForm

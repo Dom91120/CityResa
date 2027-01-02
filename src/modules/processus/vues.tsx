@@ -1,8 +1,8 @@
 /**
- * Processus et circuits : éléments d'écran partagés (saisie d'une condition, logigramme,
+ * Circuits et services : éléments d'écran partagés (saisie d'une condition, logigramme,
  * pastilles de contrôle).
  */
-import { Fragment } from "react";
+import { useId } from "react";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
 import {
@@ -10,27 +10,23 @@ import {
   type Condition,
   type Critere,
   CYCLES,
-  casesDe,
   criteresDe,
   type Definition,
   decrireCondition,
-  type Emplacement,
   type Etape,
   type EtatEtape,
-  emplacementDe,
   type Libelles,
   libelleIntervenant,
   MOMENTS,
   type Moment,
-  momentsDe,
   NATURES,
   type Nature,
   type Objet,
-  passeEnCommission,
   RETENU,
   REUNIONS,
   type Referentiel,
 } from "@/lib/circuits";
+import { type CleReglage, DEMANDEURS, diagrammeDe, type Noeud } from "@/lib/diagramme-circuit";
 
 const GROUPES: Critere["groupe"][] = ["Espace", "Demandeur", "Dossier"];
 
@@ -191,19 +187,170 @@ export type ReglageLogigramme = {
   entree?: string[];
   /** Le bouton de la case d'aiguillage. */
   actionsEntree?: React.ReactNode;
-  /** Réglages de parcours, dits dans la case qu'ils touchent (par clé de case). */
-  notes?: Record<string, string[] | undefined>;
+  /** L'adresse de « Modifier le parcours » : un crayon sur chaque réglage lu dans le dessin. */
+  lienParcours?: string;
   /** Les boutons d'un contrôle. */
   actionsEtape?: (e: Etape) => React.ReactNode;
   /** L'adresse du formulaire d'un contrôle. */
   lienEtape?: (e: Etape) => string;
-  /** L'adresse d'un nouveau contrôle à ce moment : un bouton d'ajout par emplacement. */
+  /** Le bouton qui retire ou remet un réglage du parcours, là où il se lit. */
+  bascule?: (cle: Exclude<CleReglage, "naissance">, actif: boolean) => React.ReactNode;
+  /** L'adresse d'un nouveau contrôle à ce moment : un « + » à chaque endroit du dessin. */
   ajout?: (moment: Moment) => string;
 };
 
+/** Une forme du logigramme : borne, losange, action ou contrôle. */
+function Case({
+  n,
+  acteurs,
+  referentiel,
+  libelles,
+  reglage,
+}: {
+  n: Noeud;
+  /** Le nom du demandeur et celui du service, écrits en tête de leurs actions. */
+  acteurs: Record<"demandeur" | "service", string>;
+  referentiel: Referentiel;
+  libelles: Libelles;
+  reglage?: ReglageLogigramme;
+}) {
+  const place = { left: n.x, top: n.y, width: n.l, height: n.h };
+  if (n.genre === "jonction") return null;
+  if (n.genre === "ajout")
+    return reglage?.ajout && n.moment ? (
+      <a
+        href={reglage.ajout(n.moment)}
+        className="diag-ajout"
+        style={place}
+        title={`Ajouter un contrôle ici (${MOMENTS[n.moment].toLowerCase()})`}
+        aria-label={`Ajouter un contrôle ici (${MOMENTS[n.moment].toLowerCase()})`}
+      >
+        <Icone nom="plus" taille={14} />
+      </a>
+    ) : null;
+  const r = n.reglage;
+  const crayon =
+    r && reglage?.lienParcours ? (
+      <>
+        <a
+          href={reglage.lienParcours}
+          className="btn btn-ghost btn-icone btn-sm"
+          title="Modifier ce réglage du parcours"
+          aria-label={`Modifier le parcours : ${n.titre ?? n.texte}`}
+        >
+          <Icone nom="pencil" taille={14} />
+        </a>
+        {r.cle !== "naissance" ? reglage.bascule?.(r.cle, r.actif) : null}
+      </>
+    ) : null;
+  if (n.genre === "note")
+    return (
+      <div className="diag-note" style={{ left: n.x, top: n.y, maxWidth: n.l, height: n.h }}>
+        <Icone nom="sliders-horizontal" taille={12} />
+        <span title={n.texte}>{n.texte}</span>
+        {crayon ? <span className="diag-actions">{crayon}</span> : null}
+      </div>
+    );
+  if (n.genre === "debut" || n.genre === "fin")
+    return (
+      <div className="diag-borne" style={place}>
+        {n.titre}
+      </div>
+    );
+  if (n.genre === "decision")
+    return (
+      <div className="diag-question" style={place}>
+        <span>{n.titre}</span>
+        {crayon ? <span className="diag-actions">{crayon}</span> : null}
+      </div>
+    );
+  if (n.genre === "action")
+    return (
+      <div className="diag-case diag-action" style={place}>
+        {n.acteur ? (
+          <span className="diag-tete">
+            <span className="diag-acteur" title={acteurs[n.acteur]}>
+              <Icone nom={n.acteur === "demandeur" ? "user-round" : "building-2"} taille={12} />
+              <span>{acteurs[n.acteur]}</span>
+            </span>
+            {crayon ? <span className="diag-actions">{crayon}</span> : null}
+          </span>
+        ) : null}
+        <strong title={n.titre}>{n.titre}</strong>
+        {n.statuts?.length ? (
+          <span className="diag-ligne">
+            {n.statuts.map((s) => (
+              <Chip key={s.label} teinte={s.teinte}>
+                {s.label}
+              </Chip>
+            ))}
+          </span>
+        ) : n.texte ? (
+          <span className="diag-ligne" title={n.texte}>
+            {n.texte}
+          </span>
+        ) : null}
+      </div>
+    );
+  const e = n.etape;
+  if (!e) return null;
+  const nature = NATURES[e.nature];
+  const qui = libelleIntervenant(e.intervenant, referentiel);
+  const details = [
+    nature.bloquante ? `retient ${RETENU[e.moment]}` : "ne retient rien",
+    e.reunion !== "un" ? REUNIONS[e.reunion].court : "",
+    e.delaiJours ? `sous ${e.delaiJours} j` : "",
+    e.aEcheance === "accord" ? A_ECHEANCE.accord.court : "",
+    e.copie ? `en copie : ${libelleIntervenant(e.copie, referentiel)}` : "",
+    e.consigne ? "avec consigne" : "",
+    e.joindre ? "document joint" : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const moment = MOMENTS[e.moment];
+  const condition =
+    (e.condition?.tests.length ?? 0) > 0 ? decrireCondition(e.condition, libelles) : "";
+  return (
+    <div
+      className={`diag-case diag-controle${nature.bloquante ? " diag-bloque" : ""}`}
+      style={place}
+    >
+      <span className="diag-tete">
+        <span className="diag-acteur" title={qui}>
+          <Icone nom="user-round" taille={12} />
+          <span>{qui}</span>
+        </span>
+        {reglage?.actionsEtape ? (
+          <span className="diag-actions">{reglage.actionsEtape(e)}</span>
+        ) : null}
+      </span>
+      <strong title={e.libelle}>
+        {reglage?.lienEtape ? <a href={reglage.lienEtape(e)}>{e.libelle}</a> : e.libelle}
+        <PastilleNature nature={e.nature} />
+      </strong>
+      <span className="diag-ligne" title={moment}>
+        {moment}
+      </span>
+      {details ? (
+        <span className="diag-ligne" title={details}>
+          {details}
+        </span>
+      ) : null}
+      {condition ? (
+        <span className="diag-condition" title={condition}>
+          <Icone nom="filter" taille={12} />
+          <span>Seulement si : {condition}</span>
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
 /**
- * Le logigramme d'un circuit : son cycle (celui de son parcours), et les contrôles qu'il y
- * insère. Avec `reglage`, chaque case porte ses boutons : c'est la fiche du circuit.
+ * Le logigramme d'un circuit (`diagrammeDe`) : une colonne du « Début » à la « Fin », un
+ * rectangle par action, un losange par question, les contrôles à leur place.
+ * Avec `reglage`, c'est la fiche du circuit : l'aiguillage et chaque contrôle portent leurs
+ * boutons, et l'on ajoute un contrôle avant ou après la décision.
  */
 export function Logigramme({
   definition,
@@ -220,82 +367,17 @@ export function Logigramme({
   objet?: Objet;
   reglage?: ReglageLogigramme;
 }) {
+  const pointe = useId();
   const service = definition.serviceId ? referentiel.services.get(definition.serviceId) : null;
-  const cases = casesDe(objet, definition.parcours, passeEnCommission(definition));
-  // Les contrôles d'une annulation ou d'une réquisition viennent après l'acceptation.
-  const avant = definition.etapes.filter((e) => emplacementDe(e.moment) === "avant");
-  const apres = definition.etapes.filter((e) => emplacementDe(e.moment) === "apres");
-  const notes = (l?: string[]) => l?.map((n) => <span key={n}>{n}</span>);
-  const ajout = (ou: Emplacement) => {
-    const moments = momentsDe(objet, ou);
-    if (!reglage?.ajout || !moments.length) return null;
-    const quand =
-      moments.length === 1
-        ? MOMENTS[moments[0]].toLowerCase()
-        : ou === "avant"
-          ? "avant la décision"
-          : "après la décision";
-    return (
-      <li key={`ajout-${ou}`} className="logi-noeud logi-etape logi-ajout">
-        <a href={reglage.ajout(moments[0])}>
-          <Icone nom="plus" taille={14} /> Ajouter un contrôle {quand}
-        </a>
-      </li>
-    );
+  const sans = CYCLES[objet].sansService;
+  const acteurs = {
+    demandeur: DEMANDEURS[objet],
+    service: service ? service.name : `${sans.charAt(0).toUpperCase()}${sans.slice(1)}`,
   };
-  const noeud = (e: Etape) => {
-    const n = NATURES[e.nature];
-    // Un contrôle sous condition est un détour : les autres dossiers passent tout droit.
-    const detour = (e.condition?.tests.length ?? 0) > 0;
-    const details = [
-      e.reunion !== "un" ? REUNIONS[e.reunion].court : "",
-      e.delaiJours ? `sous ${e.delaiJours} j` : "",
-      e.aEcheance === "accord" ? A_ECHEANCE.accord.court : "",
-      e.copie ? `en copie : ${libelleIntervenant(e.copie, referentiel)}` : "",
-      e.consigne ? "avec consigne" : "",
-      e.joindre ? "document joint" : "",
-    ]
-      .filter(Boolean)
-      .join(" · ");
-    return (
-      <li
-        key={e.cle}
-        className={`logi-noeud logi-etape logi-${n.bloquante ? "bloque" : "libre"}${detour ? " logi-detour" : ""}`}
-      >
-        <Icone nom={n.icone} taille={15} />
-        <div>
-          <span className="logi-tete">
-            <span className="logi-acteur">
-              <Icone nom="user-round" taille={12} />
-              {libelleIntervenant(e.intervenant, referentiel)}
-            </span>
-            {detour ? (
-              <span className="logi-garde">
-                <Icone nom="filter" taille={12} />
-                Seulement si : {decrireCondition(e.condition, libelles)}
-              </span>
-            ) : null}
-          </span>
-          <strong>
-            {reglage?.lienEtape ? <a href={reglage.lienEtape(e)}>{e.libelle}</a> : e.libelle}{" "}
-            <PastilleNature nature={e.nature} />
-          </strong>
-          <span>
-            {MOMENTS[e.moment]}
-            {detour ? "" : " · pour tous les dossiers"}
-            {n.bloquante ? ` · retient ${RETENU[e.moment]}` : " · ne retient rien"}
-          </span>
-          {details ? <span>{details}</span> : null}
-        </div>
-        {reglage?.actionsEtape ? (
-          <div className="logi-actions">{reglage.actionsEtape(e)}</div>
-        ) : null}
-      </li>
-    );
-  };
+  const d = diagrammeDe(objet, definition, { ajouts: Boolean(reglage?.ajout) });
   return (
-    <ol className="logigramme">
-      <li className="logi-noeud logi-entree">
+    <div className="diag">
+      <div className="logi-noeud logi-entree">
         <Icone nom="git-fork" taille={15} />
         <div>
           <strong>Aiguillage</strong>
@@ -304,47 +386,76 @@ export function Logigramme({
               ? "Tout dossier qu'aucun autre circuit ne prend"
               : decrireCondition(definition.condition, libelles, "Aucune règle : aucun dossier")}
           </span>
-          {notes(reglage?.entree)}
+          {reglage?.entree?.map((l) => (
+            <span key={l}>{l}</span>
+          ))}
         </div>
         {reglage?.actionsEntree ? (
           <div className="logi-actions">{reglage.actionsEntree}</div>
         ) : null}
-      </li>
-      {cases.map((k) => (
-        <Fragment key={k.cle}>
-          <li className="logi-noeud logi-socle">
-            <Icone nom={k.icone} taille={15} />
-            <div>
-              <strong>
-                {k.titre}
-                {k.statuts.map((s) => (
-                  <Chip key={s.label} teinte={s.teinte}>
-                    {s.label}
-                  </Chip>
-                ))}
-              </strong>
-              <span>
-                {k.instruit
-                  ? `Instruction par ${service ? service.name : CYCLES[objet].sansService} : ${k.texte}`
-                  : k.texte}
+      </div>
+      <div className="diag-cadre">
+        <div className="diag-plan" style={{ width: d.largeur, height: d.hauteur }}>
+          <svg
+            className="diag-fleches"
+            width={d.largeur}
+            height={d.hauteur}
+            viewBox={`0 0 ${d.largeur} ${d.hauteur}`}
+            aria-hidden="true"
+          >
+            <defs>
+              <marker
+                id={pointe}
+                viewBox="0 0 8 8"
+                refX="7"
+                refY="4"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0 L8 4 L0 8 z" />
+              </marker>
+            </defs>
+            {d.fleches.map((f) => (
+              <polyline
+                key={f.points.map((p) => p.join(",")).join(" ")}
+                points={f.points.map((p) => p.join(",")).join(" ")}
+                markerEnd={f.sansPointe ? undefined : `url(#${pointe})`}
+              />
+            ))}
+            {d.noeuds
+              .filter((n) => n.genre === "decision")
+              .map((n) => (
+                <polygon
+                  key={n.id}
+                  points={`${n.x + n.l / 2},${n.y} ${n.x + n.l},${n.y + n.h / 2} ${n.x + n.l / 2},${n.y + n.h} ${n.x},${n.y + n.h / 2}`}
+                />
+              ))}
+          </svg>
+          {d.fleches.map((f) =>
+            f.garde ? (
+              <span
+                key={`${f.garde.texte}-${f.garde.x}-${f.garde.y}`}
+                className={`diag-garde diag-garde-${f.garde.ancre} diag-${f.garde.texte}`}
+                style={{ left: f.garde.x, top: f.garde.y }}
+              >
+                {f.garde.texte}
               </span>
-              {notes(reglage?.notes?.[k.cle])}
-              {k.sorties.length ? (
-                <span className="logi-sorties">
-                  Peut aussi finir :
-                  {k.sorties.map((s) => (
-                    <Chip key={s.label} teinte={s.teinte}>
-                      {s.label}
-                    </Chip>
-                  ))}
-                </span>
-              ) : null}
-            </div>
-          </li>
-          {k.suivi === "avant" ? [...avant.map(noeud), ajout("avant")] : null}
-          {k.suivi === "apres" ? [...apres.map(noeud), ajout("apres")] : null}
-        </Fragment>
-      ))}
-    </ol>
+            ) : null,
+          )}
+          {d.noeuds.map((n) => (
+            <Case
+              key={n.id}
+              n={n}
+              acteurs={acteurs}
+              referentiel={referentiel}
+              libelles={libelles}
+              reglage={reglage}
+            />
+          ))}
+        </div>
+      </div>
+      <p className="text-muted small mb-0 mt-2">{d.note}</p>
+    </div>
   );
 }

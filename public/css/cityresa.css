@@ -1926,28 +1926,57 @@ input[type="time"]::-webkit-datetime-edit-text { padding-top: 0; padding-bottom:
 .logi-noeud strong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .logi-entree { background: var(--primary-soft); border-color: transparent; }
 .logi-entree > .lucide { color: var(--primary); }
-/* Un contrôle pour tous les dossiers reste dans l'axe ; un contrôle sous condition est en
-   retrait, et l'axe continue à sa gauche : les dossiers qu'il ne concerne pas passent tout droit. */
-.logi-etape { border-style: dashed; }
-.logi-detour { margin-left: 44px; }
-.logi-detour:not(:last-child)::after { left: -22px; top: 0; bottom: -22px; height: auto; }
-.logi-detour::before { content: ""; position: absolute; left: -22px; top: 22px; width: 22px; border-top: 2px dashed var(--line); }
-.logi-tete { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
-.logi-noeud .logi-acteur, .logi-noeud .logi-garde { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 500; }
-.logi-noeud .logi-acteur { background: var(--inset); color: var(--strong); }
-.logi-noeud .logi-garde { background: var(--amber-dim); color: var(--amber-text); }
-.logi-bloque { border-color: var(--amber-text); }
-.logi-condition { display: inline-flex; align-items: center; gap: 4px; }
 .logi-noeud .chip { font-size: 0.68rem; padding: 2px 8px; }
-.logi-sorties { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+/* Le logigramme d'un circuit : bornes, rectangles et losanges placés par diagrammeDe
+   (src/lib/diagramme-circuit.ts), flèches et losanges tracés dessous. */
+.diag .logi-noeud { margin-bottom: 12px; }
+.diag .logi-noeud::after { content: none; }
+.diag-cadre { overflow-x: auto; }
+.diag-plan { position: relative; margin: 0 auto; }
+.diag-fleches { position: absolute; left: 0; top: 0; overflow: visible; }
+.diag-fleches polyline { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
+.diag-fleches polygon { fill: var(--inset); stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
+.diag-fleches marker path { fill: var(--muted); }
+.diag-garde { position: absolute; font-size: 0.72rem; font-weight: 600; color: var(--muted); white-space: nowrap; line-height: 1.2; padding: 0 3px; }
+.diag-garde-debut { transform: translateY(-50%); }
+.diag-garde-milieu { transform: translate(-50%, -100%); }
+.diag-borne, .diag-question, .diag-case { position: absolute; box-sizing: border-box; }
+.diag-borne { display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--muted); border-radius: 999px; background: var(--surface); font-size: 0.8rem; font-weight: 600; color: var(--strong); }
+.diag-question { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 58px; font-size: 0.78rem; font-weight: 600; line-height: 1.25; color: var(--strong); }
+.diag-case { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 6px 12px; border: 1px solid var(--muted); border-radius: 4px; background: var(--surface); font-size: 0.84rem; }
+.diag-case > strong { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.diag-case > strong > a { color: inherit; overflow: hidden; text-overflow: ellipsis; }
+.diag-case > strong > a:hover { color: var(--primary); }
+.diag-case .chip { font-size: 0.68rem; padding: 2px 8px; flex: none; }
+.diag-ligne { display: flex; flex-wrap: nowrap; gap: 5px; min-width: 0; font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+span.diag-ligne:not(:has(.chip)) { display: block; }
+.diag-action > strong { display: block; text-overflow: ellipsis; }
+.diag-action .diag-acteur { padding: 0; background: none; color: var(--muted); }
+.diag-action > .diag-tete { min-height: 0; height: 18px; }
+.diag-question:has(.diag-actions) { padding: 0 74px 0 46px; }
+.diag-question .diag-actions { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); margin: 0; }
+.diag-question .btn-icone, .diag-note .btn-icone { width: 24px; height: 24px; padding: 0; }
+.diag-oui { color: var(--emerald-text); }
+.diag-non { color: var(--red-text); }
+.diag-ajout { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1.5px dashed var(--muted); border-radius: 50%; background: var(--surface); color: var(--muted); }
+.diag-ajout:hover { border-style: solid; border-color: var(--primary); color: var(--primary); }
+.diag-note { position: absolute; display: inline-flex; align-items: center; gap: 5px; box-sizing: border-box; padding-left: 10px; border-left: 2px dotted var(--muted); font-size: 0.76rem; font-style: italic; color: var(--muted); }
+.diag-note > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diag-note .btn-icone { width: 24px; height: 24px; padding: 0; flex: none; font-style: normal; }
+.diag-controle { border-style: dashed; justify-content: flex-start; }
+.diag-bloque { border-color: var(--amber-text); }
+.diag-tete { display: flex; align-items: center; gap: 6px; min-height: 26px; }
+.diag-acteur, .diag-condition { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; padding: 1px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 500; }
+.diag-acteur > span, .diag-condition > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diag-acteur { background: var(--inset); color: var(--strong); }
+.diag-condition { align-self: flex-start; background: var(--amber-dim); color: var(--amber-text); }
+.diag-actions { display: inline-flex; align-items: center; gap: 0; margin-left: auto; flex: none; }
+.diag-actions .btn-icone { width: 26px; height: 26px; padding: 0; }
 /* Fiche d'un circuit : chaque case porte ses boutons, et un contrôle s'ajoute là où il s'insère. */
 .logi-noeud > div:not(.logi-actions) { flex: 1; }
 .logi-noeud > .logi-actions { flex-direction: row; align-items: center; gap: 2px; flex: none; margin-left: auto; }
 .logi-noeud strong a { color: inherit; }
 .logi-noeud strong a:hover { color: var(--primary); }
-.logi-ajout { padding: 0; border-color: var(--line); background: transparent; }
-.logi-ajout a { display: flex; align-items: center; gap: 6px; flex: 1; padding: 7px 14px; border-radius: 12px; color: var(--muted); font-size: 0.8rem; font-weight: 500; }
-.logi-ajout a:hover { color: var(--primary); background: var(--primary-soft); }
 
 .condition-mode { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.84rem; margin-bottom: 12px; }
 .condition-groupe { border: 0; padding: 0; margin: 0 0 14px; }

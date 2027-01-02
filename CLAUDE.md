@@ -47,7 +47,7 @@ Base locale : conteneur Docker `cityresa-pg` (PostgreSQL 18, port 5435) ; voir `
   puis `requireEdit` / `requireDelete` / `requireAdmin` / `requireUsager`.
 - Toute règle métier (créneaux, récurrences, tarifs, transitions de statut) vit dans `src/lib`
   (pure, testée) ou `src/server/reservations.ts` ; les pages n'en réimplémentent aucune.
-- Processus et circuits : règles pures dans `src/lib/circuits.ts` (critères, conditions,
+- Circuits et services : règles pures dans `src/lib/circuits.ts` (critères, conditions,
   aiguillage, contrôles), base dans `src/server/circuits.ts` ; un circuit place des
   contrôles (relecture, avis, visa) avant les passages du cycle de statuts, et règle le parcours
   de ses dossiers (`src/lib/parcours-circuit.ts` : convention à signer, demande de complément,

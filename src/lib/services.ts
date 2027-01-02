@@ -4,7 +4,7 @@
  * Une personne agit pour un service si elle en est membre ou responsable, ou si elle est
  * membre ou responsable du service qui le supplée pendant la période de suppléance.
  *
- * Deux règles en découlent (module Processus et circuits) :
+ * Deux règles en découlent (module Circuits et services) :
  * - DÉCIDER sur un dossier confié à un service revient aux seules personnes qui agissent
  *   pour lui (et aux administrateurs) ;
  * - la FILE DE TRAVAIL d'un agent qui appartient à des services (demandes à traiter,
@@ -83,7 +83,7 @@ export function rattachements(
 }
 
 export type Acteur = {
-  /** Le module Processus et circuits est en service. */
+  /** Le module Circuits et services est en service. */
   actif: boolean;
   isAdmin: boolean;
   /** Les services pour lesquels la personne agit. */

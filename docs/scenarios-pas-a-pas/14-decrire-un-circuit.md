@@ -2,7 +2,7 @@
 
 **Ce que l'on va faire** — La Ville décide que la Communication relit l'acceptation de tout
 événement ouvert au public dans une salle, et qu'elle supplée la Vie associative pendant ses
-congés. On le décrit dans le module Processus et circuits, on le simule, on le publie, puis on
+congés. On le décrit dans le module Circuits et services, on le simule, on le publie, puis on
 le vérifie sur de vrais dossiers. On ajoute ensuite d'autres contrôles (visa de l'élu, mise en
 copie, consigne), on mesure les délais de réponse et l'on essaie un contrôle à plusieurs voix.
 
@@ -26,7 +26,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
 1. Ouvrez `http://localhost:3000` et connectez-vous. Dans la rubrique **ADMINISTRATION** du
-   menu de gauche, cliquez sur **Processus et circuits**. Sur l'onglet **Circuits**, lisez les
+   menu de gauche, cliquez sur **Circuits et services**. Sur l'onglet **Circuits**, lisez les
    cinq circuits de réservation et leur ordre.
 
    ✔ **Résultat attendu** : après le circuit des campagnes de créneaux, quatre circuits à règle
@@ -53,12 +53,13 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 4. Cliquez sur l'onglet **Circuits**, puis sur le circuit **Salles · associations**.
 
    ✔ **Résultat attendu** : la fiche du circuit, avec le **Parcours du dossier** (la case
-   **Aiguillage**, une case par étape de la frise, de « Demande » à « Terminée », avec ses
-   statuts en pastilles, et le contrôle « Visa réquisition » en pointillé) et la
+   **Aiguillage**, puis le logigramme, du « Début » à la « Fin », avec ses losanges à question, les statuts en
+   pastilles et, à droite du losange « Réquisition ? », le
+   contrôle « Visa réquisition » en pointillé) et la
    section **Versions**. L'en-tête porte « v1 en service ».
 
-5. Sous la case « Demande », cliquez sur **Ajouter un contrôle avant
-   la décision**.
+5. Sur le logigramme, cliquez sur le rond **+** placé entre les losanges « Demande
+   complète ? » et « Demande acceptée ? » (au survol : « Ajouter un contrôle ici »).
 
    ✔ **Résultat attendu** : la page **Nouveau contrôle** s'ouvre.
 
@@ -75,11 +76,11 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
    ✔ **Résultat attendu** : de retour sur la fiche, le circuit porte la pastille **Brouillon
    v2**. Le bandeau dit « Brouillon prêt à être publié. » et, sur la ligne « Depuis la v1 »,
-   ce qui a changé. Le nouveau contrôle est dessiné sur le parcours, sous la case « Demande ».
+   ce qui a changé. Le nouveau contrôle est dessiné sur le parcours, dans la colonne, après « Instruire la demande ».
 
 ## C. Un contrôle sans personne pour y répondre
 
-7. Revenez à **Processus et circuits**, onglet **Services**, et cliquez sur **Nouveau
+7. Revenez à **Circuits et services**, onglet **Services**, et cliquez sur **Nouveau
    service**. Saisissez le **Nom** `Service d'essai`, ne cochez aucun membre, puis cliquez sur
    **Créer le service**.
 
@@ -110,7 +111,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     le jeu de démonstration, R260014 (« Spectacle de fin d'année des enfants », Around dance,
     Salle de la Folie Desmares).
 
-12. Revenez à **Processus et circuits** et cliquez sur **Simuler**, en haut à droite.
+12. Revenez à **Circuits et services** et cliquez sur **Simuler**, en haut à droite.
 
     ✔ **Résultat attendu** : la page **Simulation** s'ouvre. Rien de ce que l'on y fait n'est
     enregistré.
@@ -224,7 +225,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     ✔ **Résultat attendu** : un fichier `circuit-salles-associations.json` est téléchargé ; il
     contient la définition du circuit.
 
-28. Revenez à **Processus et circuits**, onglet **Circuits**, et cliquez sur **Nouveau
+28. Revenez à **Circuits et services**, onglet **Circuits**, et cliquez sur **Nouveau
     circuit**. Dans **Type de dossier**, gardez les réservations ; dans **Nom**, saisissez
     `Salles · essai` ; cliquez sur **Créer le circuit**.
 
@@ -269,15 +270,15 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-34. Dans **Processus et circuits**, onglet **Services**, cliquez sur le crayon de la ligne
+34. Dans **Circuits et services**, onglet **Services**, cliquez sur le crayon de la ligne
     **Vie associative**. Dans **Suppléé par**, choisissez Communication ; dans **Du**, la date
     du jour ; dans **Au**, la date dans une semaine. Cliquez sur **Enregistrer**.
 
     ✔ **Résultat attendu** : la colonne **Suppléance** de la Vie associative indique la
     Communication et la période.
 
-35. Ouvrez le circuit **Salles · associations** et cliquez sur **Ajouter un contrôle avant la
-    décision**.
+35. Ouvrez le circuit **Salles · associations** et cliquez sur le rond **+** placé avant le
+    losange « Demande acceptée ? ».
     Saisissez un **Libellé** (par exemple `Relecture par le service`), la **Nature**
     Relecture et, dans **Qui répond**, groupe « D'après le dossier », **Le service du
     dossier**. Cliquez sur **Ajouter le contrôle**, puis sur **Publier** et validez.
@@ -459,17 +460,17 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
 54. Dans la rubrique **ADMINISTRATION**, cliquez sur **Paramètres**, puis sur l'onglet
-    **Modules**. Désactivez **Processus et circuits** et cliquez sur **Enregistrer**.
+    **Modules**. Désactivez **Circuits et services** et cliquez sur **Enregistrer**.
 
-    ✔ **Résultat attendu** : **Mes contrôles** disparaît du menu, ainsi que **Processus et
-    circuits**.
+    ✔ **Résultat attendu** : **Mes contrôles** disparaît du menu, ainsi que **Circuits et
+    services**.
 
 55. Ouvrez un dossier de réservation « À traiter ».
 
     ✔ **Résultat attendu** : la carte **Circuit** a disparu ; une demande s'accepte sans
     contrôle.
 
-56. Revenez dans **Paramètres**, onglet **Modules**, réactivez **Processus et circuits** et
+56. Revenez dans **Paramètres**, onglet **Modules**, réactivez **Circuits et services** et
     cliquez sur **Enregistrer**.
 
     ✔ **Résultat attendu** : les menus et la carte **Circuit** reviennent ; services et
@@ -507,7 +508,7 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-60. Dans **Processus et circuits**, onglet **Services**, cliquez sur le crayon de la ligne
+60. Dans **Circuits et services**, onglet **Services**, cliquez sur le crayon de la ligne
     **Communication**, décochez **Communication Suppléance** et cliquez sur **Enregistrer**.
 
     ✔ **Résultat attendu** : la colonne **Membres** n'affiche plus que Nadia Lefèvre, Sophie
@@ -599,7 +600,7 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-73. Dans **Processus et circuits**, onglet **Services**, rouvrez **Communication**, recochez
+73. Dans **Circuits et services**, onglet **Services**, rouvrez **Communication**, recochez
     **Communication Suppléance** et cliquez sur **Enregistrer**.
 
     ✔ **Résultat attendu** : le service retrouve ses quatre membres, comme après le
@@ -612,32 +613,32 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-74. Dans **Processus et circuits**, onglet **Circuits**, ouvrez le circuit **Terrain
+74. Dans **Circuits et services**, onglet **Circuits**, ouvrez le circuit **Terrain
     multisport · réservation simple** et lisez le **Parcours du dossier**.
 
-    ✔ **Résultat attendu** : la case « Demande » n'a qu'une pastille, « À traiter », précise
-    « sans demande de complément » et porte deux lignes : « Naissance : selon l'espace… » et
-    « Complément : non prévu : l'agent écrit à l'usager par la messagerie. » Il n'y a pas de
-    case « Signature » : une case « Acceptation », sans pastille, dit « convention éditée sans
-    signature » et porte « Convention : aucune à signer : l'accord confirme le dossier, ou lui
-    fait attendre son acompte. » La case « Acompte » porte la pastille « Paiement attendu ».
+    ✔ **Résultat attendu** : sur le logigramme, le losange « L'espace demande une
+    validation ? » porte un crayon. La boucle « Demande complète ? » est là,
+    comme sur tout circuit, sans crayon. Il n'y a pas
+    de case « Signer la convention » : la case « Accepter la demande », sans pastille, dit
+    « Convention éditée sans signature ». La case « Régler l'acompte », à droite du losange
+    « Acompte dû ? », porte la pastille « Paiement attendu ».
 
 75. Revenez à la liste et ouvrez le circuit **Équipements sportifs**. Cliquez sur **Modifier
     le parcours**.
 
-    ✔ **Résultat attendu** : le formulaire s'ouvre avec les deux interrupteurs activés et la
-    naissance « Selon l'espace » : c'est le cycle complet.
+    ✔ **Résultat attendu** : le formulaire s'ouvre avec l'interrupteur **Faire signer une
+    convention** activé et la naissance « Selon l'espace » : c'est le cycle complet.
 
 76. Désactivez **Faire signer une convention**, puis cliquez sur **Enregistrer**.
 
     ✔ **Résultat attendu** : « Parcours enregistré dans le brouillon (sans convention à
     signer). » Le circuit porte **Brouillon v2** à côté de « v1 en service ». Le bandeau indique
     « Depuis la v1 : Parcours modifié (sans convention à signer). » Le parcours, intitulé
-    « Parcours du dossier · brouillon v2 », n'a plus de case « Signature » : la case
-    « Acceptation » la remplace et porte « Convention : aucune à signer… ». Rien n'a changé pour les dossiers : le brouillon n'est pas
+    « Parcours du dossier · brouillon v2 », n'a plus de case « Signer la convention », et la
+    case « Accepter la demande » dit « Convention éditée sans signature ». Rien n'a changé pour les dossiers : le brouillon n'est pas
     publié.
 
-77. Cliquez sur **Simuler**, en haut à droite de **Processus et circuits**. Saisissez le numéro
+77. Cliquez sur **Simuler**, en haut à droite de **Circuits et services**. Saisissez le numéro
     `R260007`, cochez **Avec les brouillons (avant publication)** et lancez la simulation.
     Décochez ensuite la case et relancez.
 
@@ -649,8 +650,8 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
     **Abandonner le brouillon**.
 
     ✔ **Résultat attendu** : « Brouillon abandonné : le circuit reste sur la version en
-    service. » La case « Signature » est revenue et redit « Convention : à signer : le dossier
-    accepté est signé avant d'être confirmé. »
+    service. » La case « Signer la convention » est revenue sur le logigramme, avec son
+    crayon.
 
 ## Ce qu'il faut retenir
 

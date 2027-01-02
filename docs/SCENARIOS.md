@@ -89,7 +89,7 @@ services sans passer par l'administration, prenez Nadia ou Camille (Communicatio
 ### Les services et circuits de démonstration
 
 Le jeu de démonstration contient trois services et cinq circuits de réservation (module
-Processus et circuits, guide chapitre 12) :
+Circuits et services, guide chapitre 12) :
 
 | Circuit | Reçoit | Service | Contrôle |
 | --- | --- | --- | --- |
@@ -171,7 +171,7 @@ chacun. Les mêmes données ne donnent pas les mêmes écrans.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Sophie | Connectez-vous au back-office ; lisez le tableau de bord (ch. 8). | Demandes à traiter : uniquement des **salles** (l'occupation et les sept prochains jours restent ceux de toute la Ville). Le menu de gauche est complet (Réservations … Statistiques) ; la rubrique Administration se réduit à **Processus et circuits**. |
+| 1 | Sophie | Connectez-vous au back-office ; lisez le tableau de bord (ch. 8). | Demandes à traiter : uniquement des **salles** (l'occupation et les sept prochains jours restent ceux de toute la Ville). Le menu de gauche est complet (Réservations … Statistiques) ; la rubrique Administration se réduit à **Circuits et services**. |
 | 2 | Sophie | Ouvrez **Espaces**. | Les huit salles ; aucun gymnase. Le filtre « Secteur » ne propose rien d'utile : elle n'a qu'un secteur. |
 | 3 | Sophie | Ouvrez **Mon équipe** (ch. 5). | Les agents du secteur Salles (elle-même, Nadia, Camille) et les agents transversaux (Pierre, Hélène). La colonne **Service** nomme le ou les services de chacun (Sophie : Vie associative et Communication ; un tiret pour Pierre et Hélène). Karim, du secteur Sports, n'y est pas. |
 | 4 | Karim | Connectez-vous ; lisez le tableau de bord. | Demandes à traiter : uniquement des **équipements sportifs**. Pas d'entrée **Mon équipe** ni de rubrique Administration dans son menu. |
@@ -555,7 +555,7 @@ budget.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| a | Administrateur | **Processus et circuits** › **Subventions · associations sportives** › **Modifier le parcours** : désactivez **Passer par la commission**, enregistrez, **Publier** (ch. 12.7). | Le parcours du circuit n'a plus de case « Commission » : il va d'« Instruction » à « Voté ». |
+| a | Administrateur | **Circuits et services** › **Subventions · associations sportives** › **Modifier le parcours** : désactivez **Passer par la commission**, enregistrez, **Publier** (ch. 12.7). | Le parcours du circuit n'a plus de case « Commission » : il va d'« Instruction » à « Voté ». |
 | b | Karim | Sur S270002 encore **Déposé** (rechargez le jeu si vous avez joué la variante précédente) : enregistrez le **Secteur d'instruction** « Sport », puis **Prendre en instruction**. | Le secteur enregistré fait aiguiller le dossier de nouveau : il prend la version publiée à l'instant (un dossier garde sinon celle de son dépôt). La frise n'a pas de jalon « Commission » ; le bouton est **Enregistrer le vote**, pas **Soumettre à la commission**. |
 | c | Karim | **Enregistrer le vote** avec la date de la séance. | Votée, sans passage par la commission ; la fiche n'affiche pas le bloc « Avis de la commission ». Réactivez ensuite la commission sur le circuit et publiez. |
 
@@ -574,7 +574,7 @@ budget.
 | 5 | Pierre | **Subventions** : ouvrez un dossier voté, puis S270001. | Il lit tout : fiches, pièces, avis de la commission, délibération. Aucun formulaire : « Vous consultez ce dossier en lecture seule. » |
 | 6 | Pierre | **Mes contrôles**. | « Rien ne vous attend » sur le jeu de démonstration : aucun circuit ne lui demande de visa avant une acceptation. Un visa lui parvient quand un circuit le prévoit : la réquisition du créneau d'une association (scénario 7), l'attribution d'une campagne (scénario 5). Il lit alors tout le dossier sans bouton de décision et répond **Visa accordé** ou **Visa refusé** (le refus exige un motif). L'onglet **Tous les contrôles en attente** lui montre le visa attendu d'une autre personne (R260006), sans bouton. |
 
-> **Écart E3, traité en partie** — Le module Processus et circuits permet de soumettre une
+> **Écart E3, traité en partie** — Le module Circuits et services permet de soumettre une
 > acceptation, un refus, une annulation ou une réquisition à un avis ou à un visa d'élu. Le jeu
 > de démonstration le fait pour la
 > réquisition du créneau d'une association (scénario 7). Notez les autres décisions où vous
@@ -595,7 +595,7 @@ plus, ce qui fait découvrir l'administration des comptes.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 1 | Administrateur | **Administration › Comptes** › **Nouveau compte** (ch. 9.12) : un compte « Communication – suivi », rôle **Lecteur**, secteur **Salles**. | Un mot de passe provisoire s'affiche **une seule fois** : notez-le. À la première connexion du compte (étapes 3 et 5), l'écran **Choisir votre mot de passe** s'impose avant toute autre page. |
-| 2 | Administrateur | Second compte « Communication – suppléance », rôle **Agent**, secteur **Salles**. Rattachez-le au service Communication : **Processus et circuits** › **Services** › crayon du service › **Membres**. | Idem. Sans service, ce compte lirait les dossiers sans pouvoir décider. |
+| 2 | Administrateur | Second compte « Communication – suppléance », rôle **Agent**, secteur **Salles**. Rattachez-le au service Communication : **Circuits et services** › **Services** › crayon du service › **Membres**. | Idem. Sans service, ce compte lirait les dossiers sans pouvoir décider. |
 | 3 | Communication (suivi) | Connectez-vous ; parcourez Réservations, Planning, Messages. | Toutes les salles, aucun gymnase ; tout en lecture. |
 | 4 | Communication (suivi) | Dans **Réservations** et dans le **Planning**, filtrez sur les événements des associations, puis enregistrez une vue du planning (**Mes vues**, le marque-page à droite des filtres, ch. 3.5). | La vue se retrouve d'un clic. Il n'existe pas de filtre « événement ouvert au public ». |
 | 5 | Communication (suppléance) | Connectez-vous ; traitez une demande « À traiter » d'un particulier ou d'une entreprise sur une salle (approuver ou demander des informations). | Mêmes boutons que Sophie sur les réservations ; pas de suppression ; **Subventions** en lecture ; pas de **Mon équipe**. |
@@ -604,7 +604,7 @@ plus, ce qui fait découvrir l'administration des comptes.
 | 8 | Administrateur | **Rôles & permissions** › **Nouveau rôle** « communication » : lecture partout, écriture sur Messages (ch. 9.14). Attribuez-le au compte de suivi. | Le compte peut répondre aux usagers sans décider. |
 
 > **Écart E2, traité en partie** — La relecture et la suppléance datée se décrivent
-> maintenant dans le module Processus et circuits : le scénario 14 les met en place. Deux
+> maintenant dans le module Circuits et services : le scénario 14 les met en place. Deux
 > limites demeurent :
 >
 > - la relecture se place avant l'acceptation, le refus, une annulation, une réquisition, une
@@ -709,9 +709,9 @@ le décrit, on le simule, on le publie, on le vérifie.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 1 | Administrateur | **Processus et circuits** (ch. 12.6) : lisez les cinq circuits de réservation et leur ordre (la liste en compte huit, avec celui des campagnes de créneaux et les deux des subventions). | Quatre circuits à règle, « Terrain multisport · réservation simple » en tête, puis le Circuit standard « par défaut ». |
+| 1 | Administrateur | **Circuits et services** (ch. 12.6) : lisez les cinq circuits de réservation et leur ordre (la liste en compte huit, avec celui des campagnes de créneaux et les deux des subventions). | Quatre circuits à règle, « Terrain multisport · réservation simple » en tête, puis le Circuit standard « par défaut ». |
 | 2 | Administrateur | Onglet **Services** › crayon de **Communication** : vérifiez que le compte de suppléance du scénario 10 est coché ; laissez « Communication Suivi » hors du service. | Quatre membres : Camille, Nadia, Sophie et le compte de suppléance (colonne des membres : « … +1 »). |
-| 3 | Administrateur | Circuit **Salles · associations** › **Ajouter un contrôle avant la décision** : « Relecture par la Communication », nature Relecture, qui répond : le service Communication, délai 3 jours ; critère « Événement ouvert au public » : Oui. | Le circuit passe en **Brouillon v2** ; le bandeau dit « prêt à être publié » et ce qui a changé ; le nouveau contrôle est dessiné sur le parcours, sous la case « Demande ». |
+| 3 | Administrateur | Circuit **Salles · associations** › le rond **+** entre « Demande complète ? » et « Demande acceptée ? » (ajouter un contrôle avant la décision) : « Relecture par la Communication », nature Relecture, qui répond : le service Communication, délai 3 jours ; critère « Événement ouvert au public » : Oui. | Le circuit passe en **Brouillon v2** ; le bandeau dit « prêt à être publié » et ce qui a changé ; le nouveau contrôle est dessiné sur le parcours, dans la colonne, après « Instruire la demande ». |
 | 4 | Administrateur | Créez un service d'essai sans membre, tentez le même contrôle avec lui, puis **Publier**. Supprimez ensuite le contrôle d'essai. | Publication refusée : « le service n'a aucun membre ». |
 | 5 | Administrateur | **Simuler**, numéro d'un dossier d'association ouvert au public, case **Avec les brouillons**. | Circuit retenu, raison de l'écart des autres, contrôle « Relecture » qui s'ouvrirait et personnes sollicitées. Sans la case : le contrôle n'apparaît pas. |
 | 5a | Administrateur | Toujours dans **Simuler** : videz le numéro et choisissez la campagne « Créneaux annuels 2026-2027 ». | Circuit « Campagnes de créneaux », conduite par la Vie associative, visa de l'élu avant de prévenir les demandeurs. |
@@ -728,7 +728,7 @@ le décrit, on le simule, on le publie, on le vérifie.
 | 13a | Administrateur | Sur le contrôle « Visa refus » du circuit **Salles · particuliers et entreprises** : **En copie** : Vie associative. **Publier** ; Sophie fait passer R260006, qui attend déjà ce visa, sur la nouvelle version. | La carte Circuit du dossier nomme, après « en copie : », les membres de la Vie associative. Quand Camille répond, ils reçoivent la réponse par la cloche ; quand un contrôle en copie est demandé ou redemandé, ils reçoivent « Pour information ». Ce visa n'apparaît pas dans ses **Mes contrôles**. |
 | 13b | Administrateur, puis Sophie | Circuit **Salles · associations** : contrôle « Visa de l'élu avant d'annuler », moment **Avant une annulation par la collectivité**, **Publier** ; R260003 (twirling du jeudi soir) passe sur la nouvelle version. Sophie bloque la **Salle de la Folie Desmares** (onglet **Blocages**) le mercredi du prochain Conseil municipal (R260022) et le lendemain, motif « Dégât des eaux ». | L'aperçu indique pour R260003 « Avant l'annulation : Visa de l'élu avant d'annuler ». Après **Fermer l'espace** : le créneau du Conseil municipal (R260022), s'il tombe sur ces deux jours, est annulé, celui de R260003 reste en place, et Pierre reçoit le visa avec la période et le motif. |
 | 13c | Administrateur, puis Sophie | Circuit **Salles · particuliers et entreprises**, contrôle « Visa facturation » : une **Consigne** (« Vérifier le RIB et le devis signé ») et **Joindre le document du dossier**. **Publier** ; R260015 (accepté, plus de 1 000 €) passe sur la nouvelle version. Sophie régénère sa convention (section **Documents** ; facultatif, elle est sinon éditée d'office à la signature), la marque signée (**Marquer signée (papier)**), puis tente **Facturer l'acompte** (section **Factures & caution**). | Le logigramme porte « avec consigne · document joint » sur le contrôle. L'acompte ne part pas d'office à la signature : le visa de la régie est demandé, l'historique porte « Facture en attente », et l'émission reste retenue (« La facture n'est pas encore émise : son circuit demande un contrôle préalable… »). Dans la console, le courriel à Hélène porte la consigne et « [pièce jointe] convention-R260015-signee.pdf ». |
-| 14 | Administrateur | **Paramètres › Modules** : désactivez **Processus et circuits**. | « Mes contrôles » et la carte Circuit disparaissent ; une demande s'accepte sans contrôle. Réactivez. |
+| 14 | Administrateur | **Paramètres › Modules** : désactivez **Circuits et services**. | « Mes contrôles » et la carte Circuit disparaissent ; une demande s'accepte sans contrôle. Réactivez. |
 
 **Variante — mesurer les délais** (ch. 12.2)
 
@@ -753,10 +753,10 @@ le décrit, on le simule, on le publie, on le vérifie.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| a | Administrateur | Circuit **Terrain multisport · réservation simple** : lisez le **Parcours du dossier**. | Case « Demande » : une seule pastille « À traiter », « sans demande de complément », « Naissance : selon l'espace… », « Complément : non prévu… ». Pas de case « Signature » mais « Acceptation », sans pastille : « convention éditée sans signature », « Convention : aucune à signer… ». Case « Acompte » : « Paiement attendu ». |
-| b | Administrateur | Circuit **Équipements sportifs** › **Modifier le parcours** : désactivez **Faire signer une convention**, **Enregistrer**. | « Parcours enregistré dans le brouillon (sans convention à signer). » Le circuit passe en **Brouillon v2** ; le bandeau dit « Depuis la v1 : Parcours modifié (sans convention à signer). » ; sur le parcours, intitulé « Parcours du dossier · brouillon v2 », la case « Signature » a laissé place à « Acceptation ». |
+| a | Administrateur | Circuit **Terrain multisport · réservation simple** : lisez le **Parcours du dossier**. | Sur le logigramme : le premier losange, « L'espace demande une validation ? », porte un crayon ; la boucle « Demande complète ? » est là, comme sur tout circuit, sans crayon ; la case « Accepter la demande », sans pastille, dit « Convention éditée sans signature » ; aucune case « Signer la convention » ; la case « Régler l'acompte », à droite du losange « Acompte dû ? », porte « Paiement attendu ». |
+| b | Administrateur | Circuit **Équipements sportifs** › **Modifier le parcours** : désactivez **Faire signer une convention**, **Enregistrer**. | « Parcours enregistré dans le brouillon (sans convention à signer). » Le circuit passe en **Brouillon v2** ; le bandeau dit « Depuis la v1 : Parcours modifié (sans convention à signer). » ; sur le parcours, intitulé « Parcours du dossier · brouillon v2 », la case « Signer la convention » a disparu du logigramme. |
 | c | Administrateur | **Simuler**, numéro R260007, case **Avec les brouillons**. Puis sans la case. | Sous le circuit retenu, **Parcours** : « Parcours réduit : sans convention à signer » ; sans la case : « Cycle complet ». |
-| d | Administrateur | Sur le circuit, menu « … » › **Abandonner le brouillon**. | « Brouillon abandonné : le circuit reste sur la version en service. » La case « Signature » est revenue et redit « Convention : à signer… ». |
+| d | Administrateur | Sur le circuit, menu « … » › **Abandonner le brouillon**. | « Brouillon abandonné : le circuit reste sur la version en service. » La case « Signer la convention » est revenue sur le logigramme, avec son crayon. |
 
 **Règles illustrées** — un circuit se modifie en brouillon et ne s'applique qu'une fois publié ;
 le parcours d'un circuit de réservation se règle par trois questions et fait partie de la version ;
@@ -779,7 +779,7 @@ associative pendant ses congés.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 1 | Sophie | Notez le compteur **Réservations** du menu ; ouvrez **Réservations** › **À traiter**. | Le filtre des services affiche **Mes services** : elle est des deux services des salles. |
-| 2 | Administrateur | **Processus et circuits** › **Services** › **Communication** : décochez Sophie. | Sophie n'agit plus que pour la Vie associative ; Camille et Nadia restent à la Communication. |
+| 2 | Administrateur | **Circuits et services** › **Services** › **Communication** : décochez Sophie. | Sophie n'agit plus que pour la Vie associative ; Camille et Nadia restent à la Communication. |
 | 3 | Sophie | Rechargez le tableau de bord. | Le compteur **Réservations** et le bloc « À traiter » ont baissé : seules restent les demandes des associations et celles sans service. |
 | 4 | Sophie | **Réservations** › **À traiter**, puis filtre des services › **Tous les services**. | Par défaut, ses dossiers ; avec « Tous les services », ceux de la Communication réapparaissent. |
 | 5 | Sophie | Ouvrez une demande d'un **particulier**. | Elle la lit en entier ; la carte de décision n'a plus de bouton et indique « Ce dossier est confié à Communication : la décision lui revient ». |
@@ -801,7 +801,7 @@ sans y décider.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | a | Sophie | **Espaces**, puis **Planning**. | Les huit salles seulement ; aucun gymnase. |
-| b | Administrateur | **Processus et circuits** › **Services** › **Vie associative** : cochez **Consulte tous les espaces, tous secteurs confondus**, enregistrez. | La liste des services rappelle « Consulte tous les espaces » sous le nom du service. |
+| b | Administrateur | **Circuits et services** › **Services** › **Vie associative** : cochez **Consulte tous les espaces, tous secteurs confondus**, enregistrez. | La liste des services rappelle « Consulte tous les espaces » sous le nom du service. |
 | c | Sophie | Rechargez **Espaces**, **Sites** et **Planning**. | Les gymnases et leurs sites apparaissent. Sur le planning, les cases des gymnases ne proposent pas de réserver et leurs créneaux ne se déplacent pas ; celles des salles restent comme avant. |
 | d | Sophie | Ouvrez la fiche d'un gymnase. | Elle se lit ; ni **Modifier**, ni ajout d'indisponibilité. |
 | e | Sophie | Tableau de bord, compteur **Réservations**, **Messages**. | Inchangés : la file de travail reste celle des salles. |
@@ -831,7 +831,7 @@ en version 1 : après le scénario 14, rechargez le jeu de démonstration avant 
 | 2 | Nadia | Ouvrez R260008 (association), via **Tous les services**. | Elle le lit ; la décision revient à la Vie associative. |
 | 3 | Nadia | Ouvrez une demande d'un particulier, **Approuver**. | À signer. Dans la console, le courriel à l'usager est signé « Communication, Ville de Châtillon », avec le courriel du service. |
 | 4 | Usager du dossier | Portail : le dossier, puis **Lire la convention (PDF)**. | « Votre interlocuteur : Communication » sur le dossier ; « Dossier suivi par : Communication » sur la convention. |
-| 4b | Sophie, puis Karim | Sophie : ouvrez R260002 (Around dance, Vie associative, confirmé) › section **Documents** › **Régénérer la convention**, puis l'**Aperçu PDF**. Karim : faites de même sur R260018 (Gymnase les Sablons). | La convention de la Vie associative est « représentée par Claire Vasseur, Directrice de la communication », qui figure aussi dans le bloc « Pour la collectivité » : c'est le signataire saisi sur ce service et sur la Communication (Administration › Processus et circuits › Services). Celle du Service des sports, qui n'en a pas, porte le signataire de la collectivité (« La Maire »). |
+| 4b | Sophie, puis Karim | Sophie : ouvrez R260002 (Around dance, Vie associative, confirmé) › section **Documents** › **Régénérer la convention**, puis l'**Aperçu PDF**. Karim : faites de même sur R260018 (Gymnase les Sablons). | La convention de la Vie associative est « représentée par Claire Vasseur, Directrice de la communication », qui figure aussi dans le bloc « Pour la collectivité » : c'est le signataire saisi sur ce service et sur la Communication (Administration › Circuits et services › Services). Celle du Service des sports, qui n'en a pas, porte le signataire de la collectivité (« La Maire »). |
 | 4a | Nadia | Depuis la fiche de la **Salle de la Folie Desmares** (onglet **Blocages** › **Bloquer un créneau**), bloquez-la du mercredi d'un Conseil municipal à venir (R260022), 17 h, au lendemain jeudi, 23 h. | L'aperçu de fermeture marque R260003 « Vie associative · décide de l'annulation » ; après **Fermer l'espace**, seul le créneau sans service (le Conseil municipal, R260022) est annulé et Sophie reçoit « Fermeture exceptionnelle · R260003 ». |
 | 5 | Camille | **Réservations**. | Par défaut, les dossiers de la Communication (particuliers, entreprises). Avec **Tous les services**, elle consulte aussi ceux des associations, sans y décider, et peut écrire dans leur fil. |
 | 5b | Sophie, puis Hélène | Sophie : sur R260015 (1 141 €, signé au scénario 14), section Factures & caution › **Facturer l'acompte**. Hélène : **Mes contrôles** › **Visa accordé**. Sophie : **Facturer l'acompte** de nouveau. | Émission **retenue**, le « Visa facturation » est demandé d'office ; après l'accord, la facture d'acompte et la caution partent ensemble, dans un seul courriel. Sur R260020 (285 €, déjà signé, acompte encore à payer), **Facturer le solde** puis **Confirmer** : la facture de solde (199,50 €) part sans visa. |
@@ -839,7 +839,7 @@ en version 1 : après le scénario 14, rechargez le jeu de démonstration avant 
 | 6 | Hélène | **Paiements** : enregistrez un règlement. Puis ouvrez le dossier correspondant. | Elle encaisse pour tous les services (elle n'en a aucun) ; sur le dossier, aucun bouton de décision. |
 | 6a | Sophie | **Planning** › bouton des filtres › **Service du dossier** : cochez **Vie associative**. | Seuls restent les créneaux des dossiers de ce service ; le résumé « Service : Vie associative » s'affiche sous la barre, et le PDF de la semaine le reprend. |
 | 6b | Sophie | **Subventions** › onglet **Toutes** › filtre **Service des sports**, puis **Sans service**. | Les dossiers des associations sportives ; puis le seul brouillon, qui n'a pas encore de service. |
-| 6d | Sophie, puis Karim | Sophie : Administration › **Processus et circuits**, ouvrez un circuit, puis **Simuler**. Karim : cherchez la même entrée. | Sophie consulte tout (logigramme, versions, simulation, export) sans aucun bouton de modification : le rôle Gestionnaire a la lecture. Karim n'a pas l'entrée de menu. Un administrateur donne l'écriture à un rôle dans **Rôles & permissions**, colonne **Processus et circuits**. |
+| 6d | Sophie, puis Karim | Sophie : Administration › **Circuits et services**, ouvrez un circuit, puis **Simuler**. Karim : cherchez la même entrée. | Sophie consulte tout (logigramme, versions, simulation, export) sans aucun bouton de modification : le rôle Gestionnaire a la lecture. Karim n'a pas l'entrée de menu. Un administrateur donne l'écriture à un rôle dans **Rôles & permissions**, colonne **Circuits et services**. |
 | 6c | Karim, puis Jean-Luc | Karim : sur S270002, **Renvoyer comme incomplet** avec un motif. Jean-Luc : portail › **Mes subventions** › le dossier. | Dans la console, le courriel est signé « Service des sports, Ville de Châtillon » avec le courriel du service. Sur le portail, le bandeau indique « Votre interlocuteur : Service des sports ». |
 | 7 | Sophie | Sur R260006 : la carte **Circuit** indique « Le refus attend : Visa refus » et l'échéance du visa attendu de la responsable, Camille. | — |
 | 8 | Vous | Laissez passer l'échéance, ou avancez-la en base, puis lancez `pnpm tsx scripts/executer-tache.ts relances_etapes`. | « 1 contrôle(s) en retard relancé(s) » ; relancée une seconde fois : 0. |
@@ -987,9 +987,9 @@ service restent comptés sur les créneaux.
 ## Scénario 20 — Service des sports : un terrain sans convention (parcours réduit)
 
 **Situation** — Le terrain multisport se réserve à l'heure, pour une partie ou une initiation.
-La Ville n'y fait pas signer de convention et ne demande pas de complément : le circuit
-« Terrain multisport · réservation simple » a un **parcours réduit**, sans les statuts
-« Signée » et « Complément demandé ». Un dossier gratuit est confirmé dès l'accord ; un dossier
+La Ville n'y fait pas signer de convention : le circuit
+« Terrain multisport · réservation simple » a un **parcours réduit**, sans le statut
+« Signée ». Un dossier gratuit est confirmé dès l'accord ; un dossier
 payant attend son acompte, sans signature.
 
 **Comptes** — Martine (portail, tarif gratuit), Hervé Morat (portail, ABAC : 15 € l'heure),
@@ -1000,15 +1000,15 @@ Karim (back-office, Service des sports), Hélène (régie).
 | 1 | Martine | **Espaces** › Terrain multisport › **Demander une réservation** : un samedi dans trois semaines, de 10 h à 12 h, objet « Tournoi entre voisins », 20 participants ; **Envoyer ma demande**. | « Demande envoyée… », statut **À l'étude**. La frise n'a que trois étapes : **Demande**, **Confirmée**, **Terminée** ; pas de « Signature ». |
 | 2 | Hervé | Sur la fiche du **Terrain multisport**, **Simulateur de tarif** : le samedi suivant, de 14 h à 16 h, **Calculer**. Puis la même demande, objet « Initiation au badminton en plein air ». | Simulateur : « Acompte à l'acceptation : 9 €. » (sur un gymnase : « Acompte à la signature »). Le devis du formulaire annonce 30 € (2 h à 15 €), « dont acompte à l'acceptation » 9 €. Frise : **Demande**, **Acompte**, **Confirmée**, **Terminée**. Sous le total des **Montants** : « dont acompte à l'acceptation ». |
 | 3 | Karim | **Réservations** › onglet **À traiter** › **Répondre** sur le dossier de Martine ; lisez la carte **Circuit**. | « Terrain multisport · réservation simple · v1 », dossier confié au Service des sports, « Ce circuit n'impose aucun contrôle à ce dossier. » |
-| 4 | Karim | Sous les boutons de la carte de décision, cherchez **J'ai besoin d'informations**. | Le lien n'y est pas. À sa place : « Une question avant de décider ? Écrivez à l'usager dans le fil de discussion : ce circuit ne prévoit pas de demande de complément. » Sur un dossier d'un gymnase (circuit « Équipements sportifs »), le lien est là. |
+| 4 | Karim | Sous les boutons de la carte de décision, cherchez **J'ai besoin d'informations**. | Le lien est là, comme sur tout dossier : un complément peut toujours être demandé, même sur un parcours réduit. Ne cliquez pas. |
 | 5 | Karim | **Approuver**, puis **Approuver** dans le panneau. | « Dossier R… : Confirmée. L'espace est réservé ; l'usager est prévenu. » Carte **Réservation confirmée** : aucune signature n'a été demandée. |
 | 6 | Karim | Ouvrez le dossier d'Hervé, **Approuver**. | « Dossier R… : Paiement attendu. Le règlement de l'usager confirmera la réservation. » Carte **En attente de l'acompte** : « Demande acceptée : le circuit de ce dossier ne fait pas signer de convention. Acompte attendu : 9 € · facture F… À payer. » L'historique porte « Acceptée · Sans convention à signer : paiement attendu. » Section **Montants** : « dont acompte à l'acceptation » ; section **Convention** (et non « Convention & signature ») : la convention éditée, et « Signature : Non prévue… ». |
 | 7 | Karim | **Réservations** › onglet **Paiement attendu**. | Le dossier d'Hervé y figure, avec la pastille **Paiement attendu** ; au survol : « Demande acceptée : le règlement de l'acompte (ou de la totalité) confirmera le dossier. » |
 | 8 | Hervé | **Mes réservations** › le dossier. | Statut **À régler**. « Prochaine étape. Votre demande est acceptée : votre réservation sera confirmée à réception de l'acompte. » Aucune convention à signer. |
 | 9 | Hélène | **Paiements** › la facture d'acompte du dossier d'Hervé › **Enregistrer un paiement**, un mode, **Enregistrer**. | La facture passe à **Payée** ; le dossier passe à **Confirmée** tout seul. |
 
-**Règles illustrées** — un circuit peut retirer de son parcours les statuts « Signée » et
-« Complément demandé », et eux seuls ; sans signature, l'accord confirme le dossier, sauf si un
+**Règles illustrées** — un circuit peut retirer de son parcours le statut « Signée », et lui
+seul (un complément peut toujours être demandé) ; sans signature, l'accord confirme le dossier, sauf si un
 acompte est attendu : le dossier attend alors son règlement (« Paiement attendu »), que l'agent
 peut aussi lever par **Confirmer** ; la frise, les textes et les courriels ne parlent plus de
 signature ; les dossiers des autres circuits gardent le cycle complet.

@@ -40,7 +40,7 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
    **Service** : Aucun.
 
 4. Rattachez ce compte à un service, sans quoi il ne décidera sur aucun dossier confié à un
-   service. Dans la rubrique **ADMINISTRATION**, cliquez sur **Processus et circuits**, puis sur
+   service. Dans la rubrique **ADMINISTRATION**, cliquez sur **Circuits et services**, puis sur
    l'onglet **Services**. Au bout de la ligne **Communication**, cliquez sur le crayon
    (**Modifier Communication**). Sous **Membres (comptes du back-office)**, cochez
    **Communication Suppléance**, puis cliquez sur **Enregistrer**.
@@ -191,9 +191,9 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
 - Le **rôle** fixe ce que le compte peut faire, le **secteur** et les **espaces gérés** fixent
   sur quoi. Un rôle sur mesure se crée dans **Rôles & permissions**.
 - Pour décider sur un dossier confié à un service, le compte doit en être **membre**
-  (**Processus et circuits** › **Services**) : un compte sans service lit, mais ne décide pas.
+  (**Circuits et services** › **Services**) : un compte sans service lit, mais ne décide pas.
 - **Écart E2, traité en partie** : la relecture et la suppléance datée se décrivent maintenant
-  dans le module Processus et circuits ; le scénario 14 les met en place. Deux limites
+  dans le module Circuits et services ; le scénario 14 les met en place. Deux limites
   demeurent.
 - Première limite : la relecture se place avant l'acceptation, le refus, une annulation, une
   réquisition, une retenue sur caution ou l'émission d'une facture, mais pas encore sur une

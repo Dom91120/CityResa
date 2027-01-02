@@ -18,7 +18,7 @@ développement : les courriels y sont simulés et s'y lisent. Ayez un terminal o
 dossier du projet pour les commandes. Le mot de passe commun des comptes de démonstration est
 dans le `README.md`. Si vous venez de jouer le scénario 15, vérifiez que Sophie Martin a bien
 été remise dans la Communication, et retirez la suppléance de la Vie associative si elle court
-encore (Administration › **Processus et circuits** › **Services** › crayon de **Vie
+encore (Administration › **Circuits et services** › **Services** › crayon de **Vie
 associative** › **Suppléé par** : « — personne — ») : tant qu'elle dure, Nadia et Camille
 décident aussi pour la Vie associative, et les constats des parties A, D et E ne tiennent plus.
 
@@ -92,7 +92,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
    ✔ **Résultat attendu** : la convention de la Vie associative est « représentée par Claire
    Vasseur, Directrice de la communication », qui figure aussi dans le bloc « Pour la
    collectivité ». C'est le signataire saisi sur ce service et sur la Communication
-   (Administration › Processus et circuits › Services).
+   (Administration › Circuits et services › Services).
 
 > **Vous êtes** Karim Benali, agent (rôle Agent instructeur). Fenêtre du back-office, compte
 > `karim.benali@exemple.fr`.
@@ -246,7 +246,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
     ✔ **Résultat attendu** : un seul dossier, le brouillon, qui n'a pas encore de service.
 
-27. Dans la rubrique **ADMINISTRATION**, cliquez sur **Processus et circuits**. Ouvrez un
+27. Dans la rubrique **ADMINISTRATION**, cliquez sur **Circuits et services**. Ouvrez un
     circuit, lisez sa fiche, puis revenez à la liste et cliquez sur **Simuler**.
 
     ✔ **Résultat attendu** : Sophie consulte tout (logigramme, versions, simulation, export)
@@ -255,11 +255,11 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > **Vous êtes** Karim Benali, agent (rôle Agent instructeur). Fenêtre du back-office, compte
 > `karim.benali@exemple.fr`.
 
-28. Déconnectez Sophie et connectez-vous avec le compte de Karim. Cherchez **Processus et
-    circuits** dans le menu de gauche.
+28. Déconnectez Sophie et connectez-vous avec le compte de Karim. Cherchez **Circuits et
+    services** dans le menu de gauche.
 
     ✔ **Résultat attendu** : Karim n'a pas cette entrée de menu. Un administrateur donne
-    l'écriture à un rôle dans **Rôles & permissions**, colonne **Processus et circuits**.
+    l'écriture à un rôle dans **Rôles & permissions**, colonne **Circuits et services**.
 
 ## I. Le Service des sports renvoie un dossier de subvention
 
@@ -342,7 +342,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
 40. Déconnectez Sophie et connectez-vous avec le compte administrateur. Dans la rubrique
-    **ADMINISTRATION**, cliquez sur **Processus et circuits** et ouvrez le circuit **Salles ·
+    **ADMINISTRATION**, cliquez sur **Circuits et services** et ouvrez le circuit **Salles ·
     particuliers et entreprises**. Sur le parcours, cliquez sur le contrôle « Visa refus » (son
     nom, ou le crayon à droite de sa case).
 

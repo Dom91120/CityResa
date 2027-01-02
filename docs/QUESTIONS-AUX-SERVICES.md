@@ -83,15 +83,15 @@ l'usager) sont déjà rédigées dans `docs/PAYFIP-COURRIELS.md` ; elles ne sont
 
 ## Ce qui attend ces réponses dans l'application
 
-- **B4 et B5** ont reçu leur principe le 1er janvier 2027 et le lot 6 de la refonte « Processus
-  et circuits » (subventions) est livré : avis de la commission, facultatif par circuit, puis
+- **B4 et B5** ont reçu leur principe le 1er janvier 2027 et le lot 6 de la refonte « Circuits
+  et services » (subventions) est livré : avis de la commission, facultatif par circuit, puis
   délibération du conseil municipal. Les réponses qui restent (quelles commissions, ce que dit
   le règlement intérieur) ne retiennent aucun développement : elles se règlent dans les
   circuits. La **convention d'objectifs** au-delà de 23 000 € est un besoin nouveau, à cadrer
   avec la réponse à B5.
 - **C2 et C3** disent si le circuit « Terrain multisport · réservation simple » de la
   démonstration correspond à un usage réel, ou s'il doit être remplacé par un autre exemple.
-- **A1, A2 et C1** se règlent sans développement, dans « Processus et circuits », onglet
+- **A1, A2 et C1** se règlent sans développement, dans « Circuits et services », onglet
   Services.
 - **D2** lève un point ouvert de la conformité PayFiP (`docs/PAYFIP-CONFORMITE.md`, § 3).
 - **B1 et B2** ne retiennent plus aucun développement : les réponses se saisissent dans

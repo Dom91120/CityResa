@@ -34,7 +34,7 @@ export const CATEGORY_LABELS: Record<PermissionCategory, string> = {
   subventions: "Subventions",
   equipe: "Mon équipe",
   personnel: "Personnel de service",
-  processus: "Processus et circuits",
+  processus: "Circuits et services",
 };
 /** Niveaux : 0 aucun, 1 lecture, 2 écriture, 3 suppression (cumulatifs). */
 export const PERMISSION_LEVELS: Record<number, string> = {
@@ -291,19 +291,26 @@ const NATURE_DEMANDEE: Record<string, string> = {
   avis: "Avis",
   relecture: "Relecture",
 };
+/** L'icône de chaque nature de contrôle : celle de sa pastille dans un circuit (`NATURES`). */
+const ICONE_NATURE: Record<string, string> = {
+  visa: "stamp",
+  avis: "message-circle",
+  relecture: "eye",
+};
 
 /**
  * La seconde pastille d'un dossier qu'un contrôle retient, posée à côté de celle du statut, qui
- * ne change pas : la nature du contrôle (« Visa »), l'icône disant qu'il est demandé. Son infobulle
+ * ne change pas : réduite à l'icône de la nature du contrôle (le tampon d'un visa). Son infobulle
  * nomme chaque contrôle attendu (« Visa refus »). Avec plusieurs contrôles, elle dit la nature
  * du premier ouvert et compte les autres (« +1 »). Rien sans contrôle en attente.
  */
 export function pastilleControle(
   controles: ControleAttendu[],
-): { label: string; aide: string } | null {
+): { label: string; icone: string; aide: string } | null {
   const [premier, ...autres] = controles;
   if (!premier) return null;
   return {
+    icone: ICONE_NATURE[premier.nature] ?? "message-circle-question",
     label:
       (NATURE_DEMANDEE[premier.nature] ?? "Contrôle") +
       (autres.length ? ` (+${autres.length})` : ""),

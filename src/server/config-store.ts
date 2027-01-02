@@ -165,7 +165,7 @@ export type AppSettings = EnvOnly & {
   DOCUMENTS_ENABLED: boolean;
   CAMPAGNES_ENABLED: boolean;
   PERSONNEL_ENABLED: boolean;
-  /** Module Processus et circuits : services, aiguillage et étapes de contrôle. */
+  /** Module Circuits et services : services, aiguillage et étapes de contrôle. */
   PROCESSUS_ENABLED: boolean;
   /** Paiement en ligne des factures sur le portail, par PayFiP (DGFiP), mode web service. */
   PAYFIP_ENABLED: boolean;

@@ -165,7 +165,7 @@ export default async function SimulationPage({
     <>
       <div className="page-header">
         <div>
-          <FilRetour retour="/processus" />
+          <FilRetour retour="/circuits-et-services" />
           <h1 className="page-title">Simulation</h1>
           <p className="page-subtitle">
             Ce qui arriverait à un dossier s'il était créé maintenant : le circuit retenu, le
@@ -174,7 +174,7 @@ export default async function SimulationPage({
         </div>
       </div>
 
-      <form method="GET" action="/processus/simulation" className="data-card p-3 mb-3">
+      <form method="GET" action="/circuits-et-services/simulation" className="data-card p-3 mb-3">
         <div className="d-flex flex-wrap align-items-end gap-3">
           <div>
             <label className="form-label" htmlFor="sim-numero">
@@ -259,7 +259,7 @@ export default async function SimulationPage({
                   label="Circuit retenu"
                   valeur={
                     retenu ? (
-                      <a href={`/processus/circuits/${retenu.id}`}>{retenu.name}</a>
+                      <a href={`/circuits-et-services/circuits/${retenu.id}`}>{retenu.name}</a>
                     ) : subvention ? (
                       <Chip teinte="slate">Aucun circuit : le dossier s'instruit comme avant</Chip>
                     ) : campagne ? (

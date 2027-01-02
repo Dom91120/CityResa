@@ -6,7 +6,7 @@ import { requireView } from "@/server/guards";
 import { idDe, pasTrouve } from "@/server/http";
 
 /**
- * GET /processus/circuits/<id>/export.json : le circuit tel qu'il s'affiche (le brouillon
+ * GET /circuits-et-services/circuits/<id>/export.json : le circuit tel qu'il s'affiche (le brouillon
  * s'il y en a un, sinon la version en service), en fichier à conserver ou à réimporter.
  */
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {

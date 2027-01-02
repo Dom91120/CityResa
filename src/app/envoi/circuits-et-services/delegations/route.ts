@@ -5,9 +5,9 @@ import * as features from "@/server/features";
 import { requireEdit } from "@/server/guards";
 import { redirigerAvecMessage, traiterFormulaire } from "@/server/http";
 
-const RETOUR = "/processus?onglet=delegations";
+const RETOUR = "/circuits-et-services?onglet=delegations";
 
-/** POST /processus/delegations : création ou modification d'une délégation d'élu. */
+/** POST /circuits-et-services/delegations : création ou modification d'une délégation d'élu. */
 export async function POST(req: Request) {
   return traiterFormulaire(
     req,

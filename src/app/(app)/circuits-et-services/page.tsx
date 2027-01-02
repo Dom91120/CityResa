@@ -12,7 +12,7 @@ import { libellesDe, optionsCriteres, referentiel } from "@/server/circuits";
 import { prisma } from "@/server/db";
 import { contexteModule } from "@/server/module";
 
-export const metadata = { title: "Processus et circuits - CityRésa" };
+export const metadata = { title: "Circuits et services - CityRésa" };
 
 const nom = (u: { firstName: string; lastName: string } | null | undefined) =>
   u ? `${u.firstName} ${u.lastName}`.trim() : "";
@@ -24,7 +24,7 @@ export default async function ProcessusPage({
 }) {
   const page = await contexteModule("processus", "processus");
   if (!page.features.processus) notFound();
-  /** L'écriture sur « Processus et circuits » : sans elle, la page se consulte. */
+  /** L'écriture sur « Circuits et services » : sans elle, la page se consulte. */
   const ecrit = page.user.canEdit("processus");
   const onglet = (await searchParams).onglet ?? "circuits";
   const [circuits, services, delegations, agents, ref, options] = await Promise.all([
@@ -68,14 +68,14 @@ export default async function ProcessusPage({
     <>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Processus et circuits</h1>
+          <h1 className="page-title">Circuits et services</h1>
           <p className="page-subtitle">
             Les services de la collectivité, à qui chaque demande est confiée, et les contrôles de
             relecture, d'avis ou de visa qui s'ajoutent avant une acceptation.
           </p>
         </div>
         <div className="page-actions">
-          <a href="/processus/simulation" className="btn btn-outline-secondary">
+          <a href="/circuits-et-services/simulation" className="btn btn-outline-secondary">
             <Icone nom="flask-conical" taille={14} /> Simuler
           </a>
           {!ecrit ? null : onglet === "services" ? (
@@ -91,19 +91,19 @@ export default async function ProcessusPage({
       <SegTabs
         tabs={[
           {
-            href: "/processus",
+            href: "/circuits-et-services",
             label: "Circuits",
             count: circuits.length,
             active: onglet === "circuits",
           },
           {
-            href: "/processus?onglet=services",
+            href: "/circuits-et-services?onglet=services",
             label: "Services",
             count: services.length,
             active: onglet === "services",
           },
           {
-            href: "/processus?onglet=delegations",
+            href: "/circuits-et-services?onglet=delegations",
             label: "Délégations des élus",
             count: delegations.length,
             active: onglet === "delegations",
@@ -217,7 +217,7 @@ export default async function ProcessusPage({
               key={s?.id ?? 0}
               id={`modal-service-${s?.id ?? 0}`}
               titre={s ? `Modifier ${s.name}` : "Nouveau service"}
-              action="/processus/services"
+              action="/circuits-et-services/services"
               csrf={page.csrf}
               taille="lg"
               bouton={s ? "Enregistrer" : "Créer le service"}
@@ -417,7 +417,7 @@ export default async function ProcessusPage({
               key={d?.id ?? 0}
               id={`modal-delegation-${d?.id ?? 0}`}
               titre={d ? `Modifier ${d.label}` : "Nouvelle délégation"}
-              action="/processus/delegations"
+              action="/circuits-et-services/delegations"
               csrf={page.csrf}
               bouton={d ? "Enregistrer" : "Créer la délégation"}
             >
@@ -494,7 +494,10 @@ export default async function ProcessusPage({
                         <td className="tabular">{c.parDefaut ? "—" : c.position}</td>
                         <td className="col-souple col-souple--large">
                           <span className="cell2" style={{ whiteSpace: "normal" }}>
-                            <a href={`/processus/circuits/${c.id}`} className="fw-semibold">
+                            <a
+                              href={`/circuits-et-services/circuits/${c.id}`}
+                              className="fw-semibold"
+                            >
                               {c.name}
                             </a>
                             <small>
@@ -534,7 +537,7 @@ export default async function ProcessusPage({
                         </td>
                         <td className="text-end">
                           <a
-                            href={`/processus/circuits/${c.id}`}
+                            href={`/circuits-et-services/circuits/${c.id}`}
                             className="btn btn-sm btn-outline-secondary"
                           >
                             Ouvrir
@@ -551,7 +554,7 @@ export default async function ProcessusPage({
             <ModalAction
               id="modal-circuit"
               titre="Nouveau circuit"
-              action="/processus/circuits"
+              action="/circuits-et-services/circuits"
               csrf={page.csrf}
               bouton="Créer le circuit"
               icone="plus"

@@ -1,5 +1,5 @@
 /**
- * Processus et circuits, côté campagnes de créneaux.
+ * Circuits et services, côté campagnes de créneaux.
  *
  * Une campagne suit un circuit à partir de la clôture du dépôt : ses contrôles (visa d'un élu,
  * relecture) précèdent l'envoi des décisions aux demandeurs. Les dossiers des créneaux

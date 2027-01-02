@@ -7,7 +7,7 @@ import * as features from "@/server/features";
 import { requireEdit } from "@/server/guards";
 import { redirigerAvecMessage, traiterFormulaire } from "@/server/http";
 
-/** POST /processus/circuits : création d'un circuit, en brouillon. */
+/** POST /circuits-et-services/circuits : création d'un circuit, en brouillon. */
 export async function POST(req: Request) {
   return traiterFormulaire(
     req,
@@ -15,7 +15,12 @@ export async function POST(req: Request) {
       const admin = await requireEdit("processus");
       await features.require("processus");
       const name = champ(form, "name").slice(0, 120);
-      if (!name) return redirigerAvecMessage("/processus", "Indiquez le nom du circuit.", "danger");
+      if (!name)
+        return redirigerAvecMessage(
+          "/circuits-et-services",
+          "Indiquez le nom du circuit.",
+          "danger",
+        );
       const objet = lireObjet(champ(form, "objet"));
       const dernier = await prisma.circuit.aggregate({
         where: { objet },
@@ -39,11 +44,11 @@ export async function POST(req: Request) {
       });
       await auditRecord("creation circuit", name, "processus", admin.email);
       return redirigerAvecMessage(
-        `/processus/circuits/${c.id}`,
+        `/circuits-et-services/circuits/${c.id}`,
         `Circuit « ${name} » créé en brouillon : réglez son aiguillage et ses contrôles, puis publiez-le.`,
         "success",
       );
     },
-    "/processus",
+    "/circuits-et-services",
   );
 }

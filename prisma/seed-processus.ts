@@ -1,5 +1,5 @@
 /**
- * Jeu de démonstration du module Processus et circuits : les services de la Ville, une
+ * Jeu de démonstration du module Circuits et services : les services de la Ville, une
  * délégation d'élu et un circuit par service, puis l'aiguillage des dossiers déjà créés.
  *
  * Appelé en fin de `prisma/seed-demo.ts` ; se lance aussi seul sur une base de démonstration
@@ -322,8 +322,8 @@ async function creerCircuitParcoursReduitDemo(): Promise<number> {
     prisma.espace.findUnique({ where: { slug: "terrain-multisport" } }),
   ]);
   if (!sports || !terrain) return 0;
-  // Ni « Complément demandé », ni « Signée » ; la naissance suit la règle de l'espace.
-  const parcours = parcoursDeReglages({ signature: false, complement: false, depart: "espace" });
+  // Pas de « Signée » ; la naissance suit la règle de l'espace.
+  const parcours = parcoursDeReglages({ signature: false, depart: "espace" });
   const erreurs = controlerParcours(parcours);
   if (erreurs.length)
     throw new Error(`Parcours de démonstration incohérent : ${erreurs.join(" ")}`);

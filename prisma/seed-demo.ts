@@ -4910,7 +4910,7 @@ async function main(): Promise<void> {
   await creerNotificationsEtJournal(ctx, parStatut);
   await creerJournauxDemo();
   // En dernier : services, circuits et aiguillage des dossiers (aucun tirage aléatoire).
-  console.log("→ Processus et circuits…");
+  console.log("→ Circuits et services…");
   const processus = await creerProcessusDemo(MOT_DE_PASSE);
   compteurs.services = processus.services;
   compteurs.circuits = processus.circuits;

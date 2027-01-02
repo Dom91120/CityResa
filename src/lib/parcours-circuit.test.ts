@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { lireDefinition } from "@/lib/circuits";
 import { TRANSITIONS } from "@/lib/constantes";
 import {
+  avecComplement,
+  basculerReglage,
   controlerParcours,
   decrireReglages,
   estParcoursOrigine,
@@ -87,8 +89,11 @@ describe("lireParcours", () => {
     expect(lireParcours("x")).toBeNull();
     expect(lireParcours(JSON.parse(JSON.stringify(PARCOURS_ORIGINE)))).toBeNull();
   });
-  it("relit un parcours propre à l'identique", () => {
-    expect(lireParcours(JSON.parse(JSON.stringify(COURT)))).toEqual(COURT);
+  it("relit un parcours propre, le complément rendu s'il manquait", () => {
+    const lu = lireParcours(JSON.parse(JSON.stringify(COURT)));
+    expect(lu).toEqual(avecComplement(COURT));
+    expect(lu?.depart).toBe("a_traiter");
+    expect(lu?.passages.confirmee).toEqual(COURT.passages.confirmee);
   });
   it("écarte les statuts inconnus et les passages que l'application n'exécute pas", () => {
     const lu = lireParcours({
@@ -100,7 +105,7 @@ describe("lireParcours", () => {
       },
     });
     expect(lu?.depart).toBeUndefined();
-    expect(lu?.passages.a_traiter).toEqual(["acceptee"]);
+    expect(lu?.passages.a_traiter).toEqual(["en_traitement", "acceptee"]);
     expect(Object.keys(lu?.passages ?? {})).not.toContain("bidon");
   });
   it("garde l'ordre d'origine des passages", () => {
@@ -108,7 +113,7 @@ describe("lireParcours", () => {
       ...COURT,
       passages: { ...COURT.passages, a_traiter: ["annulee", "acceptee"] },
     });
-    expect(lu?.passages.a_traiter).toEqual(["acceptee", "annulee"]);
+    expect(lu?.passages.a_traiter).toEqual(["en_traitement", "acceptee", "annulee"]);
   });
 });
 
@@ -116,13 +121,35 @@ describe("parcoursEffectif", () => {
   it("retombe sur le cycle d'origine", () => {
     expect(parcoursEffectif(null)).toBe(PARCOURS_ORIGINE);
     expect(parcoursEffectif(undefined)).toBe(PARCOURS_ORIGINE);
-    expect(parcoursEffectif(COURT)).toBe(COURT);
+    expect(parcoursEffectif(COURT)).toEqual(avecComplement(COURT));
+  });
+});
+
+describe("avecComplement", () => {
+  it("rend « Complément demandé » à un parcours qui l'omettait, sans rien d'autre", () => {
+    const p = avecComplement(COURT);
+    expect(permetComplement(p)).toBe(true);
+    expect(p.passages.a_traiter).toEqual(["en_traitement", "acceptee", "refusee", "annulee"]);
+    // Depuis le complément : les passages d'origine, moins le statut que le parcours retire.
+    expect(p.passages.en_traitement).toEqual(
+      TRANSITIONS.en_traitement.filter((s) => s !== "a_regler"),
+    );
+    expect(statutsDe(p)).not.toContain("a_regler");
+    expect(controlerParcours(p)).toEqual([]);
+  });
+  it("ne change rien à un parcours qui l'a déjà", () => {
+    expect(avecComplement(PARCOURS_ORIGINE)).toEqual(PARCOURS_ORIGINE);
+    const sansSignature = parcoursDeReglages({ signature: false, depart: "confirmee" });
+    expect(avecComplement(sansSignature)).toEqual(sansSignature);
   });
 });
 
 describe("controlerParcours", () => {
-  it("accepte un parcours sans complément ni signature", () => {
-    expect(controlerParcours(COURT)).toEqual([]);
+  it("accepte un parcours sans signature, mais plus sans complément", () => {
+    expect(controlerParcours(avecComplement(COURT))).toEqual([]);
+    expect(controlerParcours(COURT)).toEqual([
+      "Le statut « Complément demandé » doit figurer dans tout parcours.",
+    ]);
   });
   it("refuse l'omission d'un statut indispensable", () => {
     const p: Parcours = {
@@ -169,7 +196,7 @@ describe("définition d'un circuit", () => {
     );
   });
   it("garde le parcours propre à un circuit", () => {
-    expect(lireDefinition({ etapes: [], parcours: COURT }).parcours).toEqual(COURT);
+    expect(lireDefinition({ etapes: [], parcours: COURT }).parcours).toEqual(avecComplement(COURT));
   });
 });
 
@@ -313,20 +340,14 @@ describe("refusDeBascule (lot 3d)", () => {
 
 describe("réglages d'un parcours (lot 4a)", () => {
   const TOUS: ReglagesParcours[] = [true, false].flatMap((signature) =>
-    [true, false].flatMap((complement) =>
-      (["espace", "a_traiter", "confirmee"] as const).map((depart) => ({
-        signature,
-        complement,
-        depart,
-      })),
-    ),
+    (["espace", "a_traiter", "confirmee"] as const).map((depart) => ({ signature, depart })),
   );
   it("les réglages d'origine donnent le cycle d'origine", () => {
     expect(estParcoursOrigine(parcoursDeReglages(REGLAGES_ORIGINE))).toBe(true);
     expect(reglagesDeParcours(PARCOURS_ORIGINE)).toEqual(REGLAGES_ORIGINE);
   });
   it("toute combinaison donne un parcours cohérent, que l'on relit à l'identique", () => {
-    expect(TOUS).toHaveLength(12);
+    expect(TOUS).toHaveLength(6);
     for (const r of TOUS) {
       const p = parcoursDeReglages(r);
       expect(controlerParcours(p)).toEqual([]);
@@ -334,11 +355,11 @@ describe("réglages d'un parcours (lot 4a)", () => {
     }
   });
   it("retire le statut et tous les passages qui y mènent", () => {
-    const p = parcoursDeReglages({ signature: false, complement: false, depart: "espace" });
+    const p = parcoursDeReglages({ signature: false, depart: "espace" });
     expect(statutsDe(p)).not.toContain("a_regler");
-    expect(statutsDe(p)).not.toContain("en_traitement");
+    expect(statutsDe(p)).toContain("en_traitement");
     expect(faitSigner(p)).toBe(false);
-    expect(passagesDe(p, "acceptee")).toEqual(["confirmee", "annulee"]);
+    expect(passagesDe(p, "acceptee")).toEqual(TRANSITIONS.acceptee.filter((s) => s !== "a_regler"));
     expect(p.depart).toBeUndefined();
   });
   it("impose le départ demandé", () => {
@@ -375,47 +396,39 @@ describe("réglages d'un parcours (lot 4a)", () => {
 });
 
 describe("decrireReglages (lot 4b)", () => {
-  it("dit en clair les trois réglages du cycle d'origine", () => {
+  it("dit en clair les deux réglages du cycle d'origine", () => {
     const d = decrireReglages(REGLAGES_ORIGINE);
-    expect(d.map((x) => x.label)).toEqual(["Convention", "Complément", "Naissance"]);
+    expect(d.map((x) => x.label)).toEqual(["Convention", "Naissance"]);
     expect(d[0].valeur).toMatch(/^À signer/);
-    expect(d[1].valeur).toMatch(/^Peut être demandé/);
-    expect(d[2].valeur).toMatch(/^Selon l'espace/);
+    expect(d[1].valeur).toMatch(/^Selon l'espace/);
   });
   it("dit ce que retire un parcours réduit", () => {
-    const d = decrireReglages({ signature: false, complement: false, depart: "confirmee" });
+    const d = decrireReglages({ signature: false, depart: "confirmee" });
     expect(d[0].valeur).toMatch(/^Aucune à signer/);
-    expect(d[1].valeur).toMatch(/^Non prévu/);
-    expect(d[2].valeur).toContain("ne sont pas instruites");
+    expect(d[1].valeur).toContain("ne sont pas instruites");
   });
 });
 
 describe("formulaire et résumé du parcours (lot 4c)", () => {
   it("lit les trois réponses du formulaire", () => {
-    expect(
-      reglagesDuFormulaire({ signature: true, complement: false, depart: "confirmee" }),
-    ).toEqual({
+    expect(reglagesDuFormulaire({ signature: true, depart: "confirmee" })).toEqual({
       signature: true,
-      complement: false,
+
       depart: "confirmee",
     });
   });
   it("retombe sur la règle de l'espace pour une naissance inconnue ou absente", () => {
     for (const depart of [null, undefined, "", "terminee", "espace"])
-      expect(reglagesDuFormulaire({ signature: true, complement: true, depart }).depart).toBe(
-        "espace",
-      );
+      expect(reglagesDuFormulaire({ signature: true, depart }).depart).toBe("espace");
   });
   it("résume un parcours en une ligne", () => {
     expect(resumeParcours(PARCOURS_ORIGINE)).toBe("Cycle complet");
-    expect(
-      resumeParcours(parcoursDeReglages({ signature: false, complement: false, depart: "espace" })),
-    ).toBe("Parcours réduit : sans convention à signer, sans demande de complément");
-    expect(
-      resumeParcours(
-        parcoursDeReglages({ signature: false, complement: true, depart: "a_traiter" }),
-      ),
-    ).toBe("Parcours réduit : sans convention à signer, naissance « À traiter »");
+    expect(resumeParcours(parcoursDeReglages({ signature: false, depart: "espace" }))).toBe(
+      "Parcours réduit : sans convention à signer",
+    );
+    expect(resumeParcours(parcoursDeReglages({ signature: false, depart: "a_traiter" }))).toBe(
+      "Parcours réduit : sans convention à signer, naissance « À traiter »",
+    );
     expect(resumeParcours(parcoursDeReglages({ ...REGLAGES_ORIGINE, depart: "confirmee" }))).toBe(
       "Cycle complet, naissance « Confirmée »",
     );
@@ -426,9 +439,9 @@ describe("formulaire et résumé du parcours (lot 4c)", () => {
 describe("traitsParcours", () => {
   it("se glisse dans une phrase", () => {
     expect(traitsParcours(PARCOURS_ORIGINE)).toBe("cycle complet");
-    expect(
-      traitsParcours(parcoursDeReglages({ signature: false, complement: false, depart: "espace" })),
-    ).toBe("sans convention à signer, sans demande de complément");
+    expect(traitsParcours(parcoursDeReglages({ signature: false, depart: "espace" }))).toBe(
+      "sans convention à signer",
+    );
     expect(traitsParcours({ passages: { a_traiter: ["acceptee"] } })).toBe("parcours personnalisé");
   });
 });
@@ -437,11 +450,7 @@ describe("permetComplement (lot 5a)", () => {
   it("suit le parcours", () => {
     expect(permetComplement(PARCOURS_ORIGINE)).toBe(true);
     expect(permetComplement(COURT)).toBe(false);
-    expect(
-      permetComplement(
-        parcoursDeReglages({ signature: false, complement: true, depart: "espace" }),
-      ),
-    ).toBe(true);
+    expect(permetComplement(parcoursDeReglages({ signature: false, depart: "espace" }))).toBe(true);
   });
 });
 
@@ -456,13 +465,25 @@ describe("intituleConvention", () => {
 describe("lireParcours et l'ancien nom du statut d'attente de paiement", () => {
   it("lit « signee » comme « a_regler » dans un fichier exporté avant le renommage", () => {
     const ancien = JSON.parse(
-      JSON.stringify(
-        parcoursDeReglages({ signature: true, complement: false, depart: "espace" }),
-      ).replaceAll('"a_regler"', '"signee"'),
+      JSON.stringify(parcoursDeReglages({ signature: true, depart: "a_traiter" })).replaceAll(
+        '"a_regler"',
+        '"signee"',
+      ),
     );
     expect(JSON.stringify(ancien)).toContain('"signee"');
     expect(lireParcours(ancien)).toEqual(
-      parcoursDeReglages({ signature: true, complement: false, depart: "espace" }),
+      parcoursDeReglages({ signature: true, depart: "a_traiter" }),
+    );
+  });
+});
+
+describe("basculerReglage", () => {
+  it("inverse le réglage demandé et lui seul", () => {
+    const sans = basculerReglage(REGLAGES_ORIGINE, "signature");
+    expect(sans).toEqual({ ...REGLAGES_ORIGINE, signature: false });
+    expect(basculerReglage(sans, "signature")).toEqual(REGLAGES_ORIGINE);
+    expect(basculerReglage({ ...REGLAGES_ORIGINE, depart: "a_traiter" }, "signature").depart).toBe(
+      "a_traiter",
     );
   });
 });

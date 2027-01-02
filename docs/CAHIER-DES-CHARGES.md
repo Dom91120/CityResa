@@ -89,7 +89,7 @@ modifie et ne supprime que les espaces de son périmètre, ne crée que des espa
 secteur, et ne voit que les sites qui portent au moins un de ses espaces (ou aucun espace).
 
 **Voir n'est pas décider.** Un service peut « consulter tous les espaces, tous secteurs
-confondus » (réglage du service, module Processus et circuits) : ses agents ont alors un
+confondus » (réglage du service, module Circuits et services) : ses agents ont alors un
 périmètre de **consultation** plus large que leur périmètre de **gestion**. Ils lisent le
 planning, les fiches d'espace et de site et, par le filtre « Tous les services », les dossiers de
 tous les espaces ; ils ne réservent, ne modifient et ne décident toujours que sur les espaces
@@ -132,7 +132,7 @@ leur avis sur les demandes de subvention avant le vote, et sont associés aux d�
 engagent la Ville au-delà de la gestion courante (attribution des créneaux de la saison, gratuité
 accordée hors grille, dérogation, refus ou réquisition sensibles). Le détail de ces interventions,
 circuit par circuit, n'est pas arrêté et pourra changer : il ne sera pas figé dans le code mais
-décrit par la Ville dans le module Processus et circuits (§ 8 et § 9).
+décrit par la Ville dans le module Circuits et services (§ 8 et § 9).
 
 **Les usagers** se répartissent en trois populations (associations, entreprises, particuliers),
 les associations sportives formant un cas à part ; chacune a son service de référence :
@@ -737,7 +737,7 @@ autres réglages). Fermé, l'application reste un outil de back-office complet :
 - **États des lieux** dématérialisés (entrée / sortie, photos, restitution de caution) : non
   couverts, la caution est suivie comme une facture.
 - **Logigrammes libres** : le circuit de statuts est aujourd'hui fixe ; ses étapes sont
-  débrayables par module et par espace. Le module **Processus et circuits** (§ 9) permet à
+  débrayables par module et par espace. Le module **Circuits et services** (§ 9) permet à
   la Ville d'y insérer ses propres étapes ; son premier lot porte sur les réservations.
 - **Application mobile élus** : le rôle Élu utilise l'application web responsive.
 - **Emailing de masse**, **éditeur de mise en page** des PDF : hors périmètre.
@@ -812,7 +812,7 @@ La colonne « Évolution à étudier » donne des pistes, pas des décisions : l
 toutes les réponses (qui relit quoi, quel élu vise quelle décision, quel service instruit quel
 dossier), et ces réponses changeront avec l'organisation. Les écarts ne seront donc **pas
 traités un par un par du code propre à chaque règle**. Ils le seront par un module unique,
-**Processus et circuits** (§ 9), dans lequel la Ville décrit ses services, ses intervenants et
+**Circuits et services** (§ 9), dans lequel la Ville décrit ses services, ses intervenants et
 ses circuits, et les modifie sans intervention technique.
 
 | Écart | Ce que le module apporte |
@@ -827,9 +827,9 @@ ses circuits, et les modifie sans intervention technique.
 
 ---
 
-## 9. Module « Processus et circuits »
+## 9. Module « Circuits et services »
 
-> **Module à revoir** — Décision du 14 décembre 2026 : **tout le module** Processus et circuits
+> **Module à revoir** — Décision du 14 décembre 2026 : **tout le module** Circuits et services
 > est à revoir. La cible de cette revue est arrêtée ci-dessous (1er janvier 2027) ; les sections
 > qui suivent, à partir de « Objet », décrivent l'existant (vingt-sept lots livrés).
 
@@ -920,7 +920,7 @@ utilisable entre deux :
 
 - **Lot 3a, livré le 1er janvier 2027** — Le changement de statut d'une réservation ne lit plus
   la liste fixe des transitions mais le **parcours de son dossier** : celui de sa version de
-  circuit, le cycle d'origine à défaut (pas de circuit, module Processus éteint, circuit sans
+  circuit, le cycle d'origine à défaut (pas de circuit, module Circuits et services éteint, circuit sans
   parcours propre). Aucun circuit n'ayant encore de parcours propre, rien ne change à l'écran ;
   un parcours plus étroit posé sur une version fait bien refuser le passage retiré. Les
   passages que le système impose ne sont pas concernés.
@@ -1080,8 +1080,8 @@ utilisable entre deux :
   ce chapitre désignent ce statut sous son ancien nom.
 
 - **Lot 6, cadrage du 1er janvier 2027** — Le lot ne porte que sur les **subventions**.
-  **Campagnes de créneaux (décision du même jour) : elles restent dans « Processus et
-  circuits »** pour leurs étapes (le visa avant de prévenir les demandeurs, écart E3), mais
+  **Campagnes de créneaux (décision du même jour) : elles restent dans « Circuits et
+  services »** pour leurs étapes (le visa avant de prévenir les demandeurs, écart E3), mais
   n'ont pas de parcours à régler : leurs quatre statuts sont tous nécessaires. Subventions,
   constat : le passage par « Avis des élus » est aujourd'hui obligatoire (« En instruction »
   ne mène qu'à « Avis des élus » ou « Refusée ») ; la table des passages vit dans
@@ -1124,19 +1124,26 @@ utilisable entre deux :
   un **contrôle** : « Mes contrôles », « Contrôles du circuit », « Ajouter le contrôle »,
   « Contrôle en retard relancé », modèles « Contrôle de circuit demandé » et « … en retard ».
   **Étape** ne désigne plus qu'une position sur la frise (et, dans les scénarios, une action
-  numérotée). Ne changent pas : les adresses (`/etapes`, `/processus/circuits/…/etape`), les
+  numérotée). Ne changent pas : les adresses (`/etapes`, `/circuits-et-services/circuits/…/etape`), les
   clés des modèles de courriel (`etape_demandee`, `etape_relance`) et leur variable
   `{{etape}}`, la tâche `relances_etapes`, les tables et les identifiants du code. Une
   migration reprend les textes déjà enregistrés. Les sections antérieures de ce chapitre
   (« Objet » et lots livrés) gardent le mot « étape » de leur époque : lire « contrôle ».
 
 - **Seconde pastille réduite à son icône, le 2 janvier 2027** — La pastille qui suit celle du
+  statut (complément demandé, en bleu ; contrôle attendu, en orange) ne porte plus de texte :
+  la bulle à point d'interrogation seule pour un complément, l'icône de la nature du contrôle
+  (tampon d'un visa, bulle d'un avis, œil d'une relecture) pour un contrôle attendu. Le mot
+  (« Complément », « Visa ») reste lu par les lecteurs d'écran, le détail à l'infobulle.
 - **Fiche d'un circuit fusionnée, le 2 janvier 2027** — La fiche montrait les mêmes réglages deux fois : en sections (aiguillage, parcours, contrôles) et en logigramme. Elle n'a plus qu'un dessin, le parcours du dossier, qui se règle sur place : bouton de l'aiguillage dans sa case, réglages du parcours dits dans la case de statut qu'ils touchent, flèches, crayon et corbeille sur chaque contrôle, et un bouton d'ajout avant et après la décision, qui ouvre le formulaire avec le moment déjà choisi. Les flèches déplacent un contrôle parmi ceux du même endroit du parcours (`deplacerEtape`, `src/lib/circuits.ts`). L'onglet « Circuits en service » garde le même dessin, sans boutons.
 - **Parcours déplié, le 2 janvier 2027** — Le logigramme résumait le cycle en trois cases. Il dessine désormais une case par étape de la frise d'un dossier (`casesDe`, `src/lib/circuits.ts`, d'après `etapesFrise` et `jalonsSubvention`), chacune avec ses statuts en pastilles et les sorties possibles (Refusée, Annulée) ; il suit le parcours du circuit (sans convention à signer, « Signature » laisse place à « Acceptation » ; sans commission, pas de case « Commission »). Vaut pour la fiche d'un circuit et pour l'onglet « Circuits en service ».
 - **Acteur et détour, le 2 janvier 2027** — Deux emprunts au diagramme d'activité UML, sans adopter la norme (ni BPMN : l'écran sert à régler, et les circuits suivent tous la même frise). La case d'un contrôle porte en tête une étiquette qui dit qui répond ; un contrôle sous condition est dessiné en retrait, sa condition en garde (« Seulement si : … »), l'axe du parcours continuant à sa gauche, alors qu'un contrôle demandé pour tous les dossiers reste dans l'axe.
-  statut (complément demandé, en bleu ; contrôle attendu, en orange) ne porte plus de texte :
-  la bulle à point d'interrogation seule, partout où elle apparaît. Le mot (« Complément »,
-  « Visa ») reste lu par les lecteurs d'écran, le détail à l'infobulle.
+- **Diagramme d'activité à la place de la liste, le 2 janvier 2027** — Sur demande, la fiche d'un circuit et l'onglet « Circuits en service » dessinent le parcours en diagramme d'activité UML, et non plus en liste de cases : trois couloirs (le demandeur, le service du circuit, les contrôles), un nœud de départ, des actions portant les statuts du dossier, des losanges de décision aux sorties gardées (« [refus] », « [acompte dû] », « [sans validation] », « [sinon] »), des nœuds de fin. Les contrôles sont dans le couloir de droite : sur le chemin s'ils valent pour tous les dossiers, en sortie de losange sinon (annulation, réquisition, retenue, facture, ou condition). Le dessin est calculé à partir de la définition (`src/lib/diagramme-circuit.ts`, règle pure testée : aucune case n'en recouvre une autre) : il suit la naissance, le complément, la convention à signer et le passage en commission du circuit. Les boutons de réglage restent sur le dessin (aiguillage, crayon, flèches et corbeille de chaque contrôle) ; les deux boutons d'ajout d'un contrôle passent au-dessus. La règle `casesDe` de la liste est retirée. Le même jour, le couloir de droite, d'abord intitulé « Qui contrôle », devient « Contrôles » et ne se dessine que si le circuit a au moins un contrôle : vide, il ne disait rien ; la fin « Refusée » se pose alors dans le couloir du service.
+- **Logigramme classique, le 2 janvier 2027** — Le diagramme d'activité, essayé le jour même, est abandonné sur demande au profit du logigramme classique (ISO 5807), plus lisible sans connaître UML : une seule colonne entre deux bornes « Début » et « Fin », un rectangle par action (qui la fait en tête, les statuts du dossier en pastilles), un losange par question dont on sort par « oui » ou « non » (« L'espace demande une validation ? », « Demande acceptée ? », « Acompte dû ? », « Subvention votée ? »). Plus de couloirs ni de gardes entre crochets. Ce qui ne vaut que dans un cas se dessine à droite du losange et rejoint la colonne : l'acompte, la fin « Refusée » et les contrôles qui la précèdent, et tout contrôle déclenché par un acte (« Retenue sur caution ? », « Facture à émettre ? », « Réquisition ? », « Annulation par la Ville ? ») ou réservé par une condition (« Condition remplie ? ») ; un contrôle pour tous les dossiers est dans la colonne. Le calcul reste dans `src/lib/diagramme-circuit.ts`.
+- **Réglages du parcours dans le logigramme, le 2 janvier 2027** — Sur demande, Naissance, Complément et Convention ne sont plus des lignes de la case Aiguillage (qui garde la règle, l'ordre d'examen et le service) : ils se lisent dans le dessin, là où ils agissent. Naissance : le losange « L'espace demande une validation ? », qui porte lui-même le crayon (la note « Selon le réglage de chaque espace », d'abord posée à sa droite, est retirée sur demande) ou, naissance imposée, une note à côté du dépôt. Complément : une boucle « Demande complète ? » dont le « non » mène à « Compléter la demande » (usager, statut « Complément demandé ») et revient à l'instruction ; sans complément, une note. Convention : la case « Signer la convention », ou le texte « Convention éditée sans signature » sur l'acceptation. Subvention : la case de l'avis de la commission, ou une note. Sur la fiche, chacun porte un crayon vers « Modifier le parcours ».
+- **Ajouter et retirer sur le logigramme, le 2 janvier 2027** — Sur demande de pouvoir modifier, supprimer ou ajouter chaque élément du dessin. Retenu : (1) à côté du crayon d'un réglage du parcours, une corbeille le retire d'un clic (boucle du complément, signature de la convention, avis de la commission) et, là où il est retiré, un « + » le remet (action `parcours-bascule` de la route du circuit, règle `basculerReglage`) ; la naissance, à trois valeurs, reste au crayon ; (2) les deux boutons « Ajouter un contrôle » du haut laissent place à des ronds « + » posés sur les flèches, un par endroit où un contrôle s'insère (avant la décision, avant un refus, après la décision), le moment déjà choisi ; (3) « oui » en vert, « non » en rouge. Écarté : supprimer ou insérer librement les actions du cycle (déposer, instruire, accepter, confirmer, clôturer), dont dépendent planning, factures, courriels et portail ; ce serait un moteur de workflow libre, à ouvrir à part s'il est voulu.
+- **Le module s'appelle « Circuits et services », le 2 janvier 2027** — « Processus et circuits » disait deux fois la même chose et ne nommait rien de ce que l'écran contient ; « Workflows », envisagé, est un anglicisme. Le nouveau titre reprend les onglets de la page (Circuits, Services, Délégations des élus). Sont renommés : l'entrée du menu Administration, le titre et le fil d'Ariane des pages, la catégorie de permission et celle du journal d'audit, la tâche planifiée de relance, les aides des modèles de courriel, et les adresses, de `/processus` à `/circuits-et-services` (les anciennes ne répondent plus). Restent inchangés, comme identifiants : la clé de module `processus`, le dossier `src/modules/processus`, le script `prisma/seed-processus.ts` et le nom des captures du guide (`processus-*.webp`). Ce document dit désormais « Circuits et services » partout, y compris dans ses entrées antérieures à cette date.
+- **Un complément peut toujours être demandé, le 2 janvier 2027** — Sur décision : aucun cas ne justifie d'empêcher un agent de demander un complément à l'usager. Le réglage « Permettre de demander un complément à l'usager » (lot 4, parcours réduit) est retiré : « Signée » reste le seul statut qu'un circuit peut omettre. L'interrupteur quitte « Modifier le parcours » ; sur le logigramme, la boucle « Demande complète ? » est de tout circuit, sans crayon ni corbeille. Un parcours enregistré ou importé sans « Complément demandé » le retrouve à la lecture (`avecComplement`, appliqué par `lireParcours` et `parcoursEffectif`), sans migration : les versions publiées et archivées ne sont pas réécrites. Un parcours qui l'omettrait est désormais refusé à la publication. Le lien « J'ai besoin d'informations » figure donc sur tous les dossiers ; les messages de refus propres à un parcours sans complément restent dans le code mais ne peuvent plus se produire.
 
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
@@ -1279,7 +1286,7 @@ la Ville pourra vouloir.
   modèle de courriel existant pour chaque envoi.
 - **Traçabilité** : auteur et date de chaque modification (journal d'audit), comparaison de deux
   versions, export et import d'un circuit (fichier), retour à une version antérieure.
-- **Droits** : une catégorie de permission « Processus » (lecture pour consulter les logigrammes,
+- **Droits** : une catégorie de permission « Circuits et services » (lecture pour consulter les logigrammes,
   écriture pour modifier, réservée par défaut à l'administrateur).
 
 ### Ce que le module change dans le reste de l'application
@@ -1558,7 +1565,7 @@ L'écart **E7** est ainsi traité pour les subventions.
   étapes en attente disparues sont annulées, le dossier prend le service de la nouvelle
   version ; le passage est inscrit à l'historique.
 
-**Lot 20, livré** — permission « Processus et circuits » :
+**Lot 20, livré** — permission « Circuits et services » :
 
 - nouveau domaine de permission : **lecture** (consulter services, délégations, circuits,
   simulation ; exporter), **écriture** (créer, modifier, publier, importer), **suppression**

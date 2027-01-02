@@ -456,7 +456,7 @@ démonstration.
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-59. Dans la rubrique **ADMINISTRATION**, cliquez sur **Processus et circuits**, puis ouvrez le
+59. Dans la rubrique **ADMINISTRATION**, cliquez sur **Circuits et services**, puis ouvrez le
     circuit **Subventions · associations sportives**. Cliquez sur **Modifier le parcours**,
     désactivez **Passer par la commission**, enregistrez, puis cliquez sur
     **Publier**.

@@ -1,5 +1,5 @@
 /**
- * Processus et circuits : lecture des formulaires d'administration et chargement des écrans.
+ * Circuits et services : lecture des formulaires d'administration et chargement des écrans.
  */
 import {
   CONSIGNE_MAX,

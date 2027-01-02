@@ -121,7 +121,7 @@ export async function StatutResa({
       )}
       {controle && (
         <Chip teinte="orange" lg={lg} titre={controle.aide} classes="chip-icone">
-          <Icone nom="message-circle-question" taille={12} />
+          <Icone nom={controle.icone} taille={12} />
           <span className="visually-hidden">{controle.label}</span>
         </Chip>
       )}

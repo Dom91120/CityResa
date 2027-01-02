@@ -22,8 +22,12 @@ export type Parcours = {
 /** L'ordre d'affichage des statuts : celui de la liste commune. */
 export const STATUTS_COMMUNS = Object.keys(RESERVATION_STATUS) as ReservationStatus[];
 
-/** Les seuls statuts qu'un parcours peut omettre ; les autres figurent dans tout parcours. */
-export const STATUTS_FACULTATIFS: readonly ReservationStatus[] = ["en_traitement", "a_regler"];
+/**
+ * Le seul statut qu'un parcours peut omettre ; les autres figurent dans tout parcours. Jusqu'en
+ * janvier 2027, « Complément demandé » pouvait l'être aussi : un agent peut désormais toujours
+ * demander un complément (`avecComplement` le rend aux parcours enregistrés sans lui).
+ */
+export const STATUTS_FACULTATIFS: readonly ReservationStatus[] = ["a_regler"];
 
 /** Les statuts où un dossier peut naître. */
 export const DEPARTS: readonly ReservationStatus[] = ["a_traiter", "confirmee"];
@@ -50,6 +54,23 @@ export function statutsDe(p: Parcours): ReservationStatus[] {
     for (const v of vers) vus.add(v);
   }
   return STATUTS_COMMUNS.filter((s) => vus.has(s));
+}
+
+/**
+ * Le même parcours, « Complément demandé » compris : ses passages d'origine vers les statuts que
+ * le parcours garde. Sans effet sur un parcours qui l'a déjà.
+ */
+export function avecComplement(p: Parcours): Parcours {
+  const gardes = new Set<ReservationStatus>([...statutsDe(p), "en_traitement"]);
+  const passages: Parcours["passages"] = {};
+  for (const de of STATUTS_COMMUNS) {
+    if (!gardes.has(de)) continue;
+    const voulus = new Set<ReservationStatus>(p.passages[de] ?? []);
+    passages[de] = TRANSITIONS[de].filter(
+      (v) => voulus.has(v) || (gardes.has(v) && (v === "en_traitement" || de === "en_traitement")),
+    );
+  }
+  return p.depart ? { depart: p.depart, passages } : { passages };
 }
 
 /** Les statuts atteignables depuis `statut` dans ce parcours. */
@@ -80,7 +101,10 @@ export function passagesOuverts(
   return de.filter((s) => s !== "a_regler" || signatureSuivie);
 }
 
-/** Le parcours permet-il de demander un complément à l'usager (statut « Complément demandé ») ? */
+/**
+ * Le parcours permet-il de demander un complément à l'usager (statut « Complément demandé ») ?
+ * Toujours, pour un parcours lu par `lireParcours` ou `parcoursEffectif`.
+ */
 export function permetComplement(p: Parcours): boolean {
   return statutsDe(p).includes("en_traitement");
 }
@@ -177,8 +201,6 @@ export function memeParcours(a: Parcours, b: Parcours): boolean {
 export type ReglagesParcours = {
   /** Le circuit fait-il signer une convention (statut « Signée ») ? */
   signature: boolean;
-  /** Permet-il de demander un complément à l'usager (statut « Complément demandé ») ? */
-  complement: boolean;
   /** Où naît une demande : selon la règle de l'espace, ou à un statut imposé. */
   depart: "espace" | "a_traiter" | "confirmee";
 };
@@ -186,7 +208,6 @@ export type ReglagesParcours = {
 /** Les réglages du cycle d'origine. */
 export const REGLAGES_ORIGINE: ReglagesParcours = {
   signature: true,
-  complement: true,
   depart: "espace",
 };
 
@@ -194,7 +215,6 @@ export const REGLAGES_ORIGINE: ReglagesParcours = {
 export function parcoursDeReglages(r: ReglagesParcours): Parcours {
   const retires = new Set<ReservationStatus>();
   if (!r.signature) retires.add("a_regler");
-  if (!r.complement) retires.add("en_traitement");
   const passages: Parcours["passages"] = {};
   for (const s of STATUTS_COMMUNS)
     if (!retires.has(s)) passages[s] = TRANSITIONS[s].filter((v) => !retires.has(v));
@@ -209,7 +229,6 @@ export function reglagesDeParcours(p: Parcours): ReglagesParcours | null {
   const statuts = statutsDe(p);
   const r: ReglagesParcours = {
     signature: statuts.includes("a_regler"),
-    complement: statuts.includes("en_traitement"),
     depart: p.depart === "a_traiter" || p.depart === "confirmee" ? p.depart : "espace",
   };
   return memeParcours(p, parcoursDeReglages(r)) ? r : null;
@@ -225,12 +244,6 @@ export function decrireReglages(r: ReglagesParcours): { label: string; valeur: s
         : "Aucune à signer : l'accord confirme le dossier, ou lui fait attendre son acompte.",
     },
     {
-      label: "Complément",
-      valeur: r.complement
-        ? "Peut être demandé à l'usager avant de décider."
-        : "Non prévu : l'agent écrit à l'usager par la messagerie.",
-    },
-    {
       label: "Naissance",
       valeur:
         r.depart === "a_traiter"
@@ -242,15 +255,18 @@ export function decrireReglages(r: ReglagesParcours): { label: string; valeur: s
   ];
 }
 
-/** Les réglages lus d'un formulaire : deux interrupteurs et un choix de naissance. */
+/** Les réglages, l'interrupteur inversé : ce que fait un bouton du logigramme. */
+export function basculerReglage(r: ReglagesParcours, cle: "signature"): ReglagesParcours {
+  return { ...r, [cle]: !r[cle] };
+}
+
+/** Les réglages lus d'un formulaire : un interrupteur et un choix de naissance. */
 export function reglagesDuFormulaire(v: {
   signature: boolean;
-  complement: boolean;
   depart: string | null | undefined;
 }): ReglagesParcours {
   return {
     signature: v.signature,
-    complement: v.complement,
     depart: v.depart === "a_traiter" || v.depart === "confirmee" ? v.depart : "espace",
   };
 }
@@ -262,7 +278,6 @@ export function resumeParcours(p: Parcours): string {
   if (!r) return "Parcours personnalisé";
   const traits: string[] = [];
   if (!r.signature) traits.push("sans convention à signer");
-  if (!r.complement) traits.push("sans demande de complément");
   if (r.depart !== "espace") traits.push(`naissance ${nom(r.depart)}`);
   return `Parcours réduit : ${traits.join(", ")}`.replace(
     /^Parcours réduit : (naissance [^,]+)$/,
@@ -303,7 +318,9 @@ export function lireParcours(brut: unknown): Parcours | null {
     estStatut(b.depart) && DEPARTS.includes(b.depart)
       ? { depart: b.depart, passages }
       : { passages };
-  return estParcoursOrigine(p) ? null : p;
+  // Un parcours enregistré avant janvier 2027 pouvait omettre « Complément demandé ».
+  const complet = avecComplement(p);
+  return estParcoursOrigine(complet) ? null : complet;
 }
 
 /**
@@ -322,7 +339,7 @@ export function statutDepart(
 
 /** Le parcours que suit un circuit : le sien, ou le cycle d'origine. */
 export function parcoursEffectif(p: Parcours | null | undefined): Parcours {
-  return p ?? PARCOURS_ORIGINE;
+  return p ? avecComplement(p) : PARCOURS_ORIGINE;
 }
 
 const nom = (s: ReservationStatus) => `« ${RESERVATION_STATUS[s].label} »`;

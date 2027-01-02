@@ -69,7 +69,7 @@ export async function ListeComptes({
       ],
     }),
   ]);
-  // Le service de chacun n'a de sens qu'avec le module Processus et circuits.
+  // Le service de chacun n'a de sens qu'avec le module Circuits et services.
   const avecServices = page.features.processus;
   const servicesPar = avecServices
     ? await rattachementsParAgent(agents.map((a) => a.id))

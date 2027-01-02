@@ -13,7 +13,7 @@ export type ModeleSeed = {
 
 /**
  * La signature des courriels. `{{{signature}}}` vaut le nom de la collectivité, précédé du
- * service auquel le dossier est confié quand il y en a un (module Processus et circuits).
+ * service auquel le dossier est confié quand il y en a un (module Circuits et services).
  */
 export const SIGNATURE = "<p>Cordialement,<br>{{{signature}}}</p>";
 /** La signature d'avant les services : un modèle qui la porte encore intacte est mis à jour. */
@@ -376,7 +376,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     body:
       '<p>Bonjour {{prenom}},</p><p>{{demande_par}} vous demande : <strong>{{etape}}</strong> ({{nature}}) sur le dossier <strong>{{numero}}</strong>.</p>{{{consigne}}}<p>{{titre}}<br>{{detail}}</p><p><em>{{contexte}}</em></p><p>{{echeance}}</p><p><a href="{{lien}}">Ouvrir le dossier et répondre</a></p>' +
       SIGNATURE,
-    aide: "Module Processus : envoyé, en plus de la cloche, à chaque personne attendue quand une relecture, un avis ou un visa lui est demandé. {{contexte}} reprend ce que l'agent soumet, {{echeance}} la date attendue, {{{consigne}}} la consigne propre au contrôle (vide sans consigne). Le circuit peut y joindre le document du dossier. Désactivez le modèle pour ne garder que la cloche.",
+    aide: "Module Circuits et services : envoyé, en plus de la cloche, à chaque personne attendue quand une relecture, un avis ou un visa lui est demandé. {{contexte}} reprend ce que l'agent soumet, {{echeance}} la date attendue, {{{consigne}}} la consigne propre au contrôle (vide sans consigne). Le circuit peut y joindre le document du dossier. Désactivez le modèle pour ne garder que la cloche.",
   },
   {
     key: "etape_relance",
@@ -385,7 +385,7 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
     body:
       '<p>Bonjour {{prenom}},</p><p>Votre réponse au contrôle <strong>{{etape}}</strong> ({{nature}}) du dossier <strong>{{numero}}</strong> était attendue le {{echeance}}.</p><p>{{titre}}<br>{{detail}}</p><p><a href="{{lien}}">Ouvrir le dossier et répondre</a></p>' +
       SIGNATURE,
-    aide: "Module Processus : envoyé une fois, en plus de la cloche, aux personnes qui n'ont pas encore répondu quand l'échéance indicative d'un contrôle est dépassée.",
+    aide: "Module Circuits et services : envoyé une fois, en plus de la cloche, aux personnes qui n'ont pas encore répondu quand l'échéance indicative d'un contrôle est dépassée.",
   },
   {
     key: "paiement_en_ligne_alerte",

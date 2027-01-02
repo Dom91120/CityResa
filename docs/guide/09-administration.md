@@ -6,9 +6,9 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 
 **À quoi ça sert** — Toutes les fonctions d'administration sont regroupées dans la rubrique **ADMINISTRATION** de la barre latérale.
 
-**Qui** — Uniquement les comptes au rôle **Administrateur**. Les autres agents ne peuvent pas ouvrir ces pages ; seul **Processus et circuits** se consulte aussi avec un rôle qui en a la lecture, comme Gestionnaire (chapitre 12). Les figures de ce chapitre ont été prises avec le compte « Admin CityRésa », administrateur.
+**Qui** — Uniquement les comptes au rôle **Administrateur**. Les autres agents ne peuvent pas ouvrir ces pages ; seul **Circuits et services** se consulte aussi avec un rôle qui en a la lecture, comme Gestionnaire (chapitre 12). Les figures de ce chapitre ont été prises avec le compte « Admin CityRésa », administrateur.
 
-**Ce que l'on voit** — Sous la rubrique GÉNÉRAL, la rubrique **ADMINISTRATION** contient : **Paramètres**, **Comptes**, **Rôles & permissions**, **Processus et circuits** (chapitre 12), **Référentiels**, **Calendrier des saisons**, **Modèles de courriel**, **Courriels envoyés** (9.22), **Journal d'audit**, **Tâches planifiées**, **Sauvegardes**.
+**Ce que l'on voit** — Sous la rubrique GÉNÉRAL, la rubrique **ADMINISTRATION** contient : **Paramètres**, **Comptes**, **Rôles & permissions**, **Circuits et services** (chapitre 12), **Référentiels**, **Calendrier des saisons**, **Modèles de courriel**, **Courriels envoyés** (9.22), **Journal d'audit**, **Tâches planifiées**, **Sauvegardes**.
 
 **Comment faire**
 
@@ -222,7 +222,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 - **Demandes de subvention (module ASSO)** : les associations déposent leurs demandes ; les élus donnent un avis.
 - **Campagnes annuelles de créneaux** : les usagers déposent leurs vœux de créneaux hebdomadaires sur une saison ; la Ville arbitre et attribue en lot.
 - **Planning du personnel de service** : gardiens, agents d'accueil et vacataires planifiés par vacations sur les sites ; créneaux réservés sans personne de service signalés (chapitre 11). Coupé, le menu **Personnel de service** disparaît et la colonne **Service** des fiches de réservation avec lui ; les personnes et vacations déjà saisies restent en base.
-- **Processus et circuits** : services, aiguillage des demandes et contrôles (relecture, avis, visa) décrits par la collectivité (chapitre 12). Coupé, les menus **Mes contrôles** et **Processus et circuits** disparaissent, la carte **Circuit** des dossiers aussi, et plus aucun contrôle ne retient une acceptation ; services et circuits restent en base.
+- **Circuits et services** : services, aiguillage des demandes et contrôles (relecture, avis, visa) décrits par la collectivité (chapitre 12). Coupé, les menus **Mes contrôles** et **Circuits et services** disparaissent, la carte **Circuit** des dossiers aussi, et plus aucun contrôle ne retient une acceptation ; services et circuits restent en base.
 
 **Comment faire**
 
@@ -300,7 +300,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 
 - Les boutons **Rôles** (vers 9.14) et **Nouveau compte**.
 - Un champ de recherche (nom, courriel, rôle, secteur, service) et, dès qu'un compte est désactivé, les onglets **Actifs** et **Inactifs**.
-- Le tableau : **Nom** (et fonction), **Rôle**, **Secteur** (Salles, Sports ou Transversal), **Service** (une pastille par service de l'agent, quand le module Processus et circuits est en service ; survolez-la pour lire à quel titre il agit ; un tiret s'il n'en a aucun), **Espaces gérés**, **Contact**, **Sécurité** (pastille **2FA** si la double authentification est activée), **Connexion** (date de la dernière connexion). Les colonnes portant deux flèches se trient d'un clic.
+- Le tableau : **Nom** (et fonction), **Rôle**, **Secteur** (Salles, Sports ou Transversal), **Service** (une pastille par service de l'agent, quand le module Circuits et services est en service ; survolez-la pour lire à quel titre il agit ; un tiret s'il n'en a aucun), **Espaces gérés**, **Contact**, **Sécurité** (pastille **2FA** si la double authentification est activée), **Connexion** (date de la dernière connexion). Les colonnes portant deux flèches se trient d'un clic.
 - En bout de ligne, l'icône de porte (**Espaces gérés**) pour répartir les espaces, comme dans Mon équipe (chapitre 5).
 - En bas : la pagination et le nombre de lignes par page.
 
@@ -342,7 +342,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 **Ce que l'on voit**
 
 - **En-tête** : le nom, l'étiquette du rôle, le courriel et la fonction ; les boutons **Modifier** et **…** (autres actions).
-- **Compte** : nature (agent de la collectivité ou usager), rôle, secteur d'un agent (Salles, Sports ou Transversal), ses **services** quand le module Processus et circuits est en service (une pastille par service, avec le titre auquel il agit : responsable, membre ou suppléance en cours ; « Aucun » sinon), courriel, téléphone, fonction, compte actif ou non, date de création, dernière connexion, sessions ouvertes. Le secteur se change par **Modifier** ; le changement est refusé tant que l'agent est rattaché à des espaces d'un autre secteur, et le message les nomme.
+- **Compte** : nature (agent de la collectivité ou usager), rôle, secteur d'un agent (Salles, Sports ou Transversal), ses **services** quand le module Circuits et services est en service (une pastille par service, avec le titre auquel il agit : responsable, membre ou suppléance en cours ; « Aucun » sinon), courriel, téléphone, fonction, compte actif ou non, date de création, dernière connexion, sessions ouvertes. Le secteur se change par **Modifier** ; le changement est refusé tant que l'agent est rattaché à des espaces d'un autre secteur, et le message les nomme.
 - **Sécurité** : double authentification, notifications par courriel, lien d'agenda personnel (Oui / Non).
 - **Droits** (agents) : pour chaque domaine, le niveau donné par le **rôle** et celui de **ce compte**. Tout est sur « Comme le rôle » tant que le compte n'a pas de droits personnalisés ; un domaine dérogé a son menu cerclé d'orange, et l'en-tête porte alors la pastille **Droits personnalisés**. Un administrateur a tous les droits : rien n'y est proposé.
 - **Espaces en charge** : les espaces confiés à l'agent et son rôle sur chacun (ici « gestionnaire »). Si la liste est vide, l'agent intervient sur tous les espaces selon son rôle.
@@ -373,7 +373,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 - Vous ne pouvez ni changer votre propre rôle, ni désactiver votre propre compte.
 - Un compte lié à des réservations ou à d'autres données ne se supprime pas : désactivez-le.
 - Les espaces confiés à un agent se règlent depuis **Comptes** ou **Mon équipe** (icône de porte), pas depuis cette fiche.
-- Les services d'un agent se règlent dans **Processus et circuits** (chapitre 12) : la pastille de la fiche y mène.
+- Les services d'un agent se règlent dans **Circuits et services** (chapitre 12) : la pastille de la fiche y mène.
 - Les droits personnalisés disent ce qu'un agent peut **faire** dans un domaine ; son secteur, ses espaces en charge et ses services continuent de dire **sur quoi**. Donner l'écriture sur les réservations à un compte ne lui ouvre pas les espaces d'un autre secteur.
 - Préférez un **rôle** dès que plusieurs agents doivent avoir les mêmes droits (9.14) : les droits personnalisés sont faits pour l'exception. Dans la liste des comptes, une petite clé orange à côté du rôle signale les comptes qui en ont ; survolez-la pour lire ce qui diffère.
 - Chaque changement de droits est inscrit au journal d'audit, avec le détail des domaines.
@@ -392,7 +392,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 - Le bouton **Nouveau rôle**.
 - Un encadré : les rôles **Administrateur** (accès total, Paramètres et Comptes compris) et **Usager** (portail) sont fixes ; un agent perd un domaine entier quand le module correspondant est désactivé.
 - Ce tableau règle les droits de tous les comptes d'un rôle. Pour un seul agent, la section **Droits** de la fiche de son compte (9.13) permet d'y déroger sans créer de rôle.
-- Une ligne par rôle (nom, puis nombre de comptes ayant ce rôle et description ; survolez la description pour la lire en entier) et une colonne par domaine : **Réservations**, **Planning**, **Sites et espaces**, **Matériel**, **Usagers**, **Messages**, **Paiements**, **Subventions**, **Mon équipe**, **Personnel de service**, **Processus et circuits**. Pour gagner de la place, le niveau **Suppression** y est abrégé « Suppr. » (le mot entier s'affiche au survol). Sur un écran étroit, faites défiler le tableau vers la droite pour voir les derniers domaines.
+- Une ligne par rôle (nom, puis nombre de comptes ayant ce rôle et description ; survolez la description pour la lire en entier) et une colonne par domaine : **Réservations**, **Planning**, **Sites et espaces**, **Matériel**, **Usagers**, **Messages**, **Paiements**, **Subventions**, **Mon équipe**, **Personnel de service**, **Circuits et services**. Pour gagner de la place, le niveau **Suppression** y est abrégé « Suppr. » (le mot entier s'affiche au survol). Sur un écran étroit, faites défiler le tableau vers la droite pour voir les derniers domaines.
 - Pour les rôles figés, le niveau est une étiquette ; pour les autres, une liste déroulante.
 
 **Les quatre niveaux** (cumulatifs : chaque niveau comprend les précédents)
@@ -409,11 +409,11 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 | Rôle | Réglage de départ |
 |---|---|
 | Administrateur | Accès total, y compris l'administration. |
-| Gestionnaire | Suppression partout, sauf Processus et circuits en lecture. |
-| Agent | Écriture partout, sauf Subventions en lecture, Mon équipe et Processus et circuits sans accès. |
-| Financier | Suppression sur Paiements, lecture ailleurs, sauf Mon équipe et Processus et circuits sans accès. |
-| Élu | Lecture partout, sauf Mon équipe et Processus et circuits sans accès. Il répond aux visas que les circuits lui adressent (chapitre 12), ce qui ne demande aucun droit d'écriture. |
-| Lecteur | Lecture partout, sauf Mon équipe et Processus et circuits sans accès. |
+| Gestionnaire | Suppression partout, sauf Circuits et services en lecture. |
+| Agent | Écriture partout, sauf Subventions en lecture, Mon équipe et Circuits et services sans accès. |
+| Financier | Suppression sur Paiements, lecture ailleurs, sauf Mon équipe et Circuits et services sans accès. |
+| Élu | Lecture partout, sauf Mon équipe et Circuits et services sans accès. Il répond aux visas que les circuits lui adressent (chapitre 12), ce qui ne demande aucun droit d'écriture. |
+| Lecteur | Lecture partout, sauf Mon équipe et Circuits et services sans accès. |
 | Usager | Aucun accès au back-office (portail seulement). |
 
 Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agent, avec l'écriture sur Subventions, pour l'agent qui instruit les demandes de son service (chapitre 12.7).
@@ -613,7 +613,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 | Planning de service envoyé au personnel | 6 h 45, le jour choisi | Envoie à chaque personne de service ayant une adresse ses vacations de la semaine en PDF | module Personnel de service et planning de service par courriel activés |
 | Personnel de service : affectation ou proposition | 6 h 50 | Sur les créneaux réservés des 30 prochains jours sans personne de service, affecte d'office (sites en affectation automatique) ou propose au gestionnaire une personne disponible | module Personnel de service activé |
 | Alertes d'expiration des pièces justificatives | 7 h 50 | Prévient les usagers dont une pièce expire bientôt ou aujourd'hui | module Pièces jointes activé |
-| Processus : relance des contrôles de circuit en retard | 8 h | Relance une fois les personnes attendues sur un contrôle dont le délai est dépassé, et prévient le responsable du service ; valide d'office un contrôle réglé pour être tenu pour accordé à l'échéance | module Processus et circuits activé |
+| Circuits et services : relance des contrôles de circuit en retard | 8 h | Relance une fois les personnes attendues sur un contrôle dont le délai est dépassé, et prévient le responsable du service ; valide d'office un contrôle réglé pour être tenu pour accordé à l'échéance | module Circuits et services activé |
 
 **Comment faire**
 
@@ -694,7 +694,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
   - **Test PayFiP** (saisie T) : paiements fictifs sur la plateforme de la DGFiP, avec ses cartes de test.
   - **Activation PayFiP** (saisie X) : le paiement de validation que la DGFiP demande avant d'ouvrir le service.
   - **Production** (saisie W) : paiements réels.
-- **Régies** : la liste des services et, pour chacun, le numéro client PayFiP de sa régie ou « pas de régie raccordée ». Le numéro ne se saisit pas ici mais sur la fiche du service (**Processus**, onglet **Services**, voir ch. 12) : la Ville a une régie par service qui encaisse, et chaque paiement en ligne est adressé à la régie du service du dossier. Sans objet pour le simulateur.
+- **Régies** : la liste des services et, pour chacun, le numéro client PayFiP de sa régie ou « pas de régie raccordée ». Le numéro ne se saisit pas ici mais sur la fiche du service (**Circuits et services**, onglet **Services**, voir ch. 12) : la Ville a une régie par service qui encaisse, et chaque paiement en ligne est adressé à la régie du service du dossier. Sans objet pour le simulateur.
 - En bas, les deux adresses que PayFiP appelle (notification et retour de l'usager) : elles doivent être joignables depuis Internet.
 - Hors simulateur, et dès qu'un service a son numéro client, un bouton **Enregistrer et tester la connexion** : il demande à PayFiP s'il reconnaît le numéro client de chaque régie et affiche, pour chacune, ses libellés (régie, client, budget) ou l'erreur rendue. Aucun paiement n'est créé.
 - Un bandeau orange quand le service est activé mais pas proposé aux usagers (portail fermé, facturation coupée, aucun service avec un numéro client), et un autre tant que le mode n'est pas « Production ».

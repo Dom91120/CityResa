@@ -37,8 +37,8 @@ export default async function EtapePage({
   const page = await contexteModule("processus", "processus");
   if (!page.user.canEdit("processus"))
     redirigerAvecFlashDepuisRendu(
-      "/processus",
-      "Vous consultez les circuits : les modifier demande l'écriture sur « Processus et circuits ».",
+      "/circuits-et-services",
+      "Vous consultez les circuits : les modifier demande l'écriture sur « Circuits et services ».",
       "danger",
     );
   if (!page.features.processus) notFound();
@@ -48,7 +48,7 @@ export default async function EtapePage({
   const e = c.definition.etapes.find((x) => x.cle === cle) ?? null;
   if (cle && !e) notFound();
   const [options, intervenants] = await Promise.all([optionsCriteres(), choixIntervenants()]);
-  const retour = `/processus/circuits/${c.id}`;
+  const retour = `/circuits-et-services/circuits/${c.id}`;
   const actuel = e ? valeurIntervenant(e.intervenant) : "";
   return (
     <>

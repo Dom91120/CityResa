@@ -4,8 +4,9 @@ import { Champ, Grille, Interrupteur } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
 import { CYCLES, comparer, controler, OBJETS, voisinDe } from "@/lib/circuits";
+import { BASCULES } from "@/lib/diagramme-circuit";
 import { dateHeure } from "@/lib/libelles";
-import { decrireReglages, parcoursEffectif, reglagesDeParcours } from "@/lib/parcours-circuit";
+import { parcoursEffectif, reglagesDeParcours } from "@/lib/parcours-circuit";
 import { chargerCircuit } from "@/modules/processus/server";
 import { Logigramme } from "@/modules/processus/vues";
 import { libellesDe, optionsCriteres, referentiel } from "@/server/circuits";
@@ -45,30 +46,13 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
   const def = c.definition;
   const parcours = parcoursEffectif(def.parcours);
   const reglages = reglagesDeParcours(parcours);
-  const ici = `/processus/circuits/${c.id}`;
+  const ici = `/circuits-et-services/circuits/${c.id}`;
   const erreurs = controler(c, def, ref, autres);
   const changements =
     c.brouillon && c.definitionPubliee ? comparer(c.definitionPubliee, def, ref) : [];
   const service = def.serviceId ? ref.services.get(def.serviceId) : null;
-  // Les réglages du parcours se lisent dans la case du logigramme qu'ils touchent.
-  const dit = (label: string) => {
-    const l = reglages ? decrireReglages(reglages).find((x) => x.label === label) : null;
-    return l ? [`${l.label} : ${l.valeur.charAt(0).toLowerCase()}${l.valeur.slice(1)}`] : [];
-  };
-  const notes =
-    c.objet === "reservation"
-      ? reglages
-        ? {
-            demande: [...dit("Naissance"), ...dit("Complément")],
-            signature: dit("Convention"),
-            acceptation: dit("Convention"),
-          }
-        : {
-            demande: [
-              "Parcours personnalisé, venu d'un import : il ne correspond à aucun réglage de l'écran « Modifier le parcours ».",
-            ],
-          }
-      : undefined;
+  // Un parcours venu d'un import peut ne correspondre à aucun réglage de l'écran.
+  const personnalise = c.objet === "reservation" && !reglages;
   const bouton = (action: string, cle: string, icone: string, titre: string, danger = false) =>
     !ecrit ? null : (
       <form method="POST" action={ici} className="d-inline">
@@ -90,7 +74,7 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
   return (
     <>
       <Entete
-        retour="/processus"
+        retour="/circuits-et-services"
         titre={c.name}
         badges={
           <>
@@ -147,7 +131,7 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
           ),
           <MenuLien
             key="sim"
-            url={`/processus/simulation?brouillons=1`}
+            url={`/circuits-et-services/simulation?brouillons=1`}
             libelle="Simuler avec les brouillons"
             icone="flask-conical"
           />,
@@ -235,13 +219,18 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
                 service
                   ? `Confié à : ${service.name}`
                   : `Aucun service : ${CYCLES[c.objet].sansService}`,
+                ...(personnalise
+                  ? [
+                      "Parcours personnalisé, venu d'un import : il ne correspond à aucun réglage de l'écran « Modifier le parcours ».",
+                    ]
+                  : []),
               ],
               actionsEntree: ecrit ? (
                 <a href={`${ici}/aiguillage`} className="btn btn-sm btn-outline-secondary">
                   <Icone nom="pencil" taille={13} /> Modifier
                 </a>
               ) : null,
-              notes,
+              lienParcours: ecrit && c.objet !== "campagne" ? `${ici}/parcours` : undefined,
               lienEtape: ecrit ? (e) => `${ici}/etape?cle=${e.cle}` : undefined,
               actionsEtape: ecrit
                 ? (e) => (
@@ -270,6 +259,17 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
                     </>
                   )
                 : undefined,
+              bascule:
+                ecrit && !personnalise
+                  ? (cle, actif) =>
+                      bouton(
+                        "parcours-bascule",
+                        cle,
+                        actif ? "trash-2" : "plus",
+                        actif ? BASCULES[cle].retirer : BASCULES[cle].remettre,
+                        actif,
+                      )
+                  : undefined,
               ajout: ecrit ? (m) => `${ici}/etape?moment=${m}` : undefined,
             }}
           />

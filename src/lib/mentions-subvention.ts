@@ -31,7 +31,7 @@ export type ContactService = { nom: string; email: string; telephone: string };
  */
 export function contactService(
   cfg: ReglagesService,
-  /** Le service instructeur du dossier (module Processus), quand il en a un. */
+  /** Le service instructeur du dossier (module Circuits et services), quand il en a un. */
   instructeur?: { name: string; email: string | null; phone: string | null } | null,
 ): ContactService {
   const general = {

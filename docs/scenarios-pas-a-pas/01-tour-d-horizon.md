@@ -22,7 +22,7 @@ le back-office, une fenêtre de navigation privée pour le portail.
 
    ✔ **Résultat attendu** : vous arrivez sur le **Tableau de bord**. Le menu de gauche va de
    **Tableau de bord** à **Statistiques** ; la rubrique **ADMINISTRATION** ne contient que ce que
-   son rôle peut lire, c'est-à-dire la seule entrée **Processus et circuits**, sans
+   son rôle peut lire, c'est-à-dire la seule entrée **Circuits et services**, sans
    **Paramètres** ni **Comptes**.
 
 2. Lisez le tableau de bord : le bloc **À traiter**, le bloc **Alertes**, le bloc **Les 7

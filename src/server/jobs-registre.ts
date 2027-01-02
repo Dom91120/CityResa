@@ -104,7 +104,7 @@ export const TACHES: Tache[] = [
   },
   {
     id: "relances_etapes",
-    label: "Processus : relance des contrôles de circuit en retard",
+    label: "Circuits et services : relance des contrôles de circuit en retard",
     heure: 8,
     minute: 0,
     actif: (c) => Boolean(c.PROCESSUS_ENABLED),

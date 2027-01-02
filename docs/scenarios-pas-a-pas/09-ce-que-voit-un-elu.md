@@ -78,7 +78,7 @@ l'application avec son compte pour voir ce qu'un élu lit, la seule chose qu'il 
 - Un élu lit tout, partout ; il ne crée, ne décide et ne modifie rien.
 - Sa seule action est le **visa** qu'un circuit lui demande. Sur une subvention, il lit
   l'avis de la commission et la délibération, reportés par le service ; il n'y saisit rien.
-- **Écart E3, traité en partie** : le module Processus et circuits permet de soumettre une
+- **Écart E3, traité en partie** : le module Circuits et services permet de soumettre une
   acceptation, un refus, une annulation ou une réquisition à un avis ou à un visa d'élu. Le jeu
   de démonstration le fait pour la
   réquisition du créneau d'une association (scénario 7). L'attribution des créneaux d'une

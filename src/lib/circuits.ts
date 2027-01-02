@@ -1,5 +1,5 @@
 /**
- * Processus et circuits : la partie PURE.
+ * Circuits et services : la partie PURE.
  *
  * Un circuit décrit, pour un type de dossier, à quel service il revient (règle
  * d'aiguillage) et quels contrôles s'ajoutent au cycle de fond (relecture,
@@ -10,12 +10,6 @@
  * ne programme pas.
  */
 import {
-  etapesFrise,
-  RESERVATION_STATUS,
-  type ReservationStatus,
-  SUBVENTION_STATUS,
-} from "@/lib/constantes";
-import {
   controlerParcours,
   faitSigner,
   lireParcours,
@@ -25,7 +19,6 @@ import {
   permetComplement,
   traitsParcours,
 } from "@/lib/parcours-circuit";
-import { jalonsSubvention } from "@/lib/subventions";
 
 // ── Critères ──
 
@@ -1219,156 +1212,5 @@ export function lireImportCircuit(
   };
 }
 
-// ── Le parcours déplié : une case par étape de la frise ──
-
-/** Une pastille de statut dans une case du parcours. */
+/** Une pastille de statut dans une case du diagramme d'un circuit. */
 export type PastilleCase = { label: string; teinte: string };
-
-/** Une case du parcours d'un circuit : une étape de la frise d'un dossier, et ses statuts. */
-export type CaseParcours = {
-  cle: string;
-  titre: string;
-  icone: string;
-  /** Les statuts que porte un dossier à cette étape. */
-  statuts: PastilleCase[];
-  texte: string;
-  /** Le service du circuit y instruit : la vue le nomme devant le texte. */
-  instruit?: boolean;
-  /** Par où un dossier peut quitter le parcours depuis cette étape. */
-  sorties: PastilleCase[];
-  /** Les contrôles de cet emplacement se dessinent sous cette case. */
-  suivi?: Emplacement;
-};
-
-/**
- * Le parcours que dessine la fiche d'un circuit, étape par étape. Pour une réservation ce sont
- * les étapes de la frise d'un dossier (`etapesFrise`), réduites comme le parcours du circuit :
- * pas de « Signature » sans convention à signer, pas de « Complément demandé » sans complément.
- * « Acompte » y figure toujours : un dossier ne s'y arrête que si un acompte lui est dû.
- */
-export function casesDe(
-  objet: Objet,
-  parcours?: Parcours | null,
-  commission = true,
-): CaseParcours[] {
-  if (objet === "campagne") {
-    const c = CYCLES.campagne;
-    return [
-      {
-        cle: "depart",
-        icone: "inbox",
-        ...c.depart,
-        statuts: [],
-        sorties: [],
-        instruit: true,
-        suivi: "avant",
-      },
-      { cle: "decision", icone: "send", ...c.decision, statuts: [], sorties: [] },
-      { cle: "fin", icone: "lock", ...c.fin, statuts: [], sorties: [] },
-    ];
-  }
-  if (objet === "subvention") {
-    const p = (cle: string): PastilleCase => SUBVENTION_STATUS[cle];
-    const textes: Record<string, [string, string]> = {
-      deposee: [
-        "inbox",
-        "Dossier reçu de l'association ; il peut lui être renvoyé comme incomplet",
-      ],
-      instruction: ["search", "pièces, montant proposé"],
-      avis: ["users", "Avis de la commission, reporté par le service"],
-      votee: [
-        "landmark",
-        "Délibération du conseil municipal enregistrée par le service, association prévenue",
-      ],
-      versee: ["hand-coins", "Versement daté"],
-    };
-    const avantVote = commission ? "avis" : "instruction";
-    return jalonsSubvention(commission)
-      .filter((j) => j.cle !== "brouillon")
-      .map((j) => ({
-        cle: j.cle,
-        titre: j.label,
-        icone: textes[j.cle][0],
-        statuts: [p(j.cle)],
-        texte: textes[j.cle][1],
-        instruit: j.cle === "instruction" || undefined,
-        sorties: j.cle === "votee" ? [p("refusee")] : [],
-        suivi: j.cle === avantVote ? "avant" : j.cle === "votee" ? "apres" : undefined,
-      }));
-  }
-  const p = parcoursEffectif(parcours);
-  const signe = faitSigner(p);
-  const cycle = cycleDe("reservation", p);
-  const s = (cle: ReservationStatus): PastilleCase => RESERVATION_STATUS[cle];
-  const annulee = [s("annulee")];
-  const naissance =
-    p.depart === "confirmee"
-      ? " ; les demandes naissent confirmées, sans instruction"
-      : p.depart === "a_traiter"
-        ? " ; toute demande naît « À traiter »"
-        : "";
-  const cases: CaseParcours[] = [];
-  for (const e of etapesFrise(true, !signe)) {
-    if (e.cle === "demande") {
-      cases.push({
-        cle: e.cle,
-        titre: e.label,
-        icone: "inbox",
-        statuts: [s("a_traiter"), ...(permetComplement(p) ? [s("en_traitement")] : [])],
-        texte: `${cycle.depart.texte}${naissance}`,
-        instruit: true,
-        sorties: [s("refusee"), ...annulee],
-        suivi: "avant",
-      });
-      // Sans convention à signer, l'accord n'est pas une étape de la frise : il reste le moment
-      // où la décision se prend, et où s'accrochent les contrôles qui la suivent.
-      if (!signe)
-        cases.push({
-          cle: "acceptation",
-          titre: "Acceptation",
-          icone: "circle-check",
-          statuts: [],
-          texte: cycle.decision.texte,
-          sorties: [],
-          suivi: "apres",
-        });
-    } else if (e.cle === "signature")
-      cases.push({
-        cle: e.cle,
-        titre: e.label,
-        icone: "pen-line",
-        statuts: [s("acceptee")],
-        texte: `${cycle.decision.texte} ; la convention attend la signature de l'usager`,
-        sorties: annulee,
-        suivi: "apres",
-      });
-    else if (e.cle === "acompte")
-      cases.push({
-        cle: e.cle,
-        titre: e.label,
-        icone: "banknote",
-        statuts: [signe ? s("a_regler") : { ...s("a_regler"), label: "Paiement attendu" }],
-        texte: "Seulement si un acompte est dû : son règlement confirme le dossier",
-        sorties: annulee,
-      });
-    else if (e.cle === "confirmation")
-      cases.push({
-        cle: e.cle,
-        titre: e.label,
-        icone: "calendar-check",
-        statuts: [s("confirmee")],
-        texte: "L'espace est réservé : l'événement peut avoir lieu",
-        sorties: annulee,
-      });
-    else
-      cases.push({
-        cle: e.cle,
-        titre: e.label,
-        icone: "archive",
-        statuts: [s("terminee"), s("archivee")],
-        texte: "Événement passé, caution et factures soldées, puis dossier archivé",
-        sorties: [],
-      });
-  }
-  return cases;
-}

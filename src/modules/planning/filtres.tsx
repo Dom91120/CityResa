@@ -291,7 +291,7 @@ export function FiltreCreneaux({
   secteur: string;
   /** Les secteurs présents dans le périmètre ; le choix n'est proposé que s'il y en a plusieurs. */
   secteurs: string[];
-  /** Les services (module Processus) ; le choix n'est proposé que s'il y en a. */
+  /** Les services (module Circuits et services) ; le choix n'est proposé que s'il y en a. */
   services?: [string, string][];
   /** Le lien qui efface ces filtres. */
   hrefAucun: string;

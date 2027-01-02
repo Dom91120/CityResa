@@ -4,7 +4,6 @@ import {
   type CircuitPublie,
   type Condition,
   CYCLES,
-  casesDe,
   circuitsPossibles,
   cleEtape,
   comparer,
@@ -35,6 +34,7 @@ import {
   lireObjet,
   lireReunion,
   momentsDe,
+  NATURES,
   passeEnCommission,
   type Referentiel,
   repartirEtapes,
@@ -44,6 +44,7 @@ import {
   type Test,
   voisinDe,
 } from "@/lib/circuits";
+import { pastilleControle } from "@/lib/constantes";
 import { PARCOURS_ORIGINE, parcoursDeReglages } from "@/lib/parcours-circuit";
 
 const asso: Faits = {
@@ -599,7 +600,7 @@ describe("comparaison de versions", () => {
   });
 
   it("signale un parcours modifié, et seulement lui", () => {
-    const reduit = parcoursDeReglages({ signature: false, complement: true, depart: "espace" });
+    const reduit = parcoursDeReglages({ signature: false, depart: "espace" });
     expect(comparer(def(), def({ parcours: reduit }), ref)).toEqual([
       "Parcours modifié (sans convention à signer).",
     ]);
@@ -749,89 +750,23 @@ describe("cycleDe (lot 5c)", () => {
     expect(cycleDe("subvention", null).fin).toEqual(CYCLES.subvention.fin);
   });
   it("suit le parcours réduit d'un circuit de réservation", () => {
-    const c = cycleDe(
-      "reservation",
-      parcoursDeReglages({ signature: false, complement: false, depart: "espace" }),
-    );
+    const c = cycleDe("reservation", parcoursDeReglages({ signature: false, depart: "espace" }));
     expect(c.depart.titre).toBe("Demande reçue · À traiter");
-    expect(c.depart.texte).toMatch(/sans demande de complément/);
     expect(c.decision.texte).toMatch(/sans signature/);
     expect(c.fin.titre).toBe("Confirmée · Terminée");
   });
   it("nomme la naissance imposée", () => {
     const de = (depart: "a_traiter" | "confirmee") =>
-      cycleDe("reservation", parcoursDeReglages({ signature: true, complement: true, depart }))
-        .depart.titre;
+      cycleDe("reservation", parcoursDeReglages({ signature: true, depart })).depart.titre;
     expect(de("a_traiter")).toBe("Demande reçue · toujours À traiter");
     expect(de("confirmee")).toBe("Demande reçue · Confirmée d'emblée");
   });
 });
 
-describe("casesDe : le parcours déplié", () => {
-  const cles = (l: ReturnType<typeof casesDe>) => l.map((c) => c.cle).join(" ");
-  const mots = (c: { statuts: { label: string }[] } | undefined) =>
-    c?.statuts.map((s) => s.label).join(", ");
-
-  it("déplie le cycle complet d'une réservation, étape par étape", () => {
-    const l = casesDe("reservation", null);
-    expect(cles(l)).toBe("demande signature acompte confirmation terminee");
-    expect(mots(l[0])).toBe("À traiter, Complément demandé");
-    expect(l[0].sorties.map((s) => s.label)).toEqual(["Refusée", "Annulée"]);
-    expect(mots(l[1])).toBe("Acceptée");
-    expect(mots(l[2])).toBe("Signée");
-    expect(mots(l[4])).toBe("Terminée, Archivée");
-    expect(l[4].sorties).toEqual([]);
-  });
-
-  it("accroche les contrôles sous la demande et sous la décision", () => {
-    const l = casesDe("reservation", null);
-    expect(l.filter((c) => c.suivi).map((c) => [c.cle, c.suivi])).toEqual([
-      ["demande", "avant"],
-      ["signature", "apres"],
-    ]);
-  });
-
-  it("suit un parcours réduit : ni signature, ni complément", () => {
-    const l = casesDe(
-      "reservation",
-      parcoursDeReglages({ signature: false, complement: false, depart: "espace" }),
-    );
-    expect(cles(l)).toBe("demande acceptation acompte confirmation terminee");
-    expect(mots(l[0])).toBe("À traiter");
-    expect(l[0].texte).toMatch(/sans demande de complément/);
-    expect(l[1].statuts).toEqual([]);
-    expect(l[1].suivi).toBe("apres");
-    expect(mots(l[2])).toBe("Paiement attendu");
-  });
-
-  it("dit la naissance imposée dans la case de la demande", () => {
-    const de = (depart: "a_traiter" | "confirmee") =>
-      casesDe("reservation", parcoursDeReglages({ signature: true, complement: true, depart }))[0]
-        .texte;
-    expect(de("a_traiter")).toMatch(/toute demande naît « À traiter »/);
-    expect(de("confirmee")).toMatch(/naissent confirmées/);
-  });
-
-  it("déplie une subvention, avec ou sans commission", () => {
-    const avec = casesDe("subvention");
-    expect(cles(avec)).toBe("deposee instruction avis votee versee");
-    expect(avec.find((c) => c.suivi === "avant")?.cle).toBe("avis");
-    expect(avec.find((c) => c.suivi === "apres")?.cle).toBe("votee");
-    expect(avec[3].sorties.map((s) => s.label)).toEqual(["Refusée"]);
-    const sans = casesDe("subvention", null, false);
-    expect(cles(sans)).toBe("deposee instruction votee versee");
-    expect(sans.find((c) => c.suivi === "avant")?.cle).toBe("instruction");
-  });
-
-  it("garde les trois temps d'une campagne", () => {
-    const l = casesDe("campagne");
-    expect(l.map((c) => c.titre)).toEqual([
-      CYCLES.campagne.depart.titre,
-      CYCLES.campagne.decision.titre,
-      CYCLES.campagne.fin.titre,
-    ]);
-    expect(l[0].suivi).toBe("avant");
-    expect(l.some((c) => c.suivi === "apres")).toBe(false);
+describe("icône d'un contrôle attendu", () => {
+  it("est celle de sa nature dans un circuit", () => {
+    for (const nature of ["relecture", "avis", "visa"] as const)
+      expect(pastilleControle([{ libelle: "x", nature }])?.icone).toBe(NATURES[nature].icone);
   });
 });
 
@@ -843,7 +778,7 @@ describe("avant que le dossier existe (lot 5d)", () => {
     valeur: [v],
   });
   const publicOui: Condition["tests"][number] = { champ: "public", op: "est", valeur: true };
-  const sans = parcoursDeReglages({ signature: false, complement: true, depart: "espace" });
+  const sans = parcoursDeReglages({ signature: false, depart: "espace" });
   const circuit = (
     id: number,
     condition: Condition | null,

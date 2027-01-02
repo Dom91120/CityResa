@@ -1,5 +1,5 @@
 /**
- * Processus et circuits : la partie qui touche la base.
+ * Circuits et services : la partie qui touche la base.
  *
  * - le référentiel (services, délégations, rôles) et les personnes derrière un intervenant ;
  * - les « faits » d'un dossier de réservation, sur lesquels les règles s'évaluent ;

@@ -209,7 +209,7 @@ Deux fournisseurs dans **Paramètres → SMS** :
   DDFiP, avec l'adresse de notification. La prise en compte demande 24 heures (les certificats
   sont intégrés par la DGFiP le premier jeudi du mois) ; un paiement de test avant, un autre
   après. À refaire à tout changement de nom de domaine.
-- **Régies** : un numéro client PayFiP par régie, saisi sur la fiche de son service (Processus →
+- **Régies** : un numéro client PayFiP par régie, saisi sur la fiche de son service (Circuits et services →
   Services). Une convention, des essais et une activation pour chacune.
 - **Premier contrôle** : Paramètres → Paiement en ligne → **Enregistrer et tester la connexion**
   dit si PayFiP reconnaît le numéro client de chaque régie, sans créer de paiement.

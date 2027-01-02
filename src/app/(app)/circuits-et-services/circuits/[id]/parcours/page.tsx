@@ -17,15 +17,15 @@ export default async function ParcoursPage({ params }: { params: Promise<{ id: s
   const page = await contexteModule("processus", "processus");
   if (!page.user.canEdit("processus"))
     redirigerAvecFlashDepuisRendu(
-      "/processus",
-      "Vous consultez les circuits : les modifier demande l'écriture sur « Processus et circuits ».",
+      "/circuits-et-services",
+      "Vous consultez les circuits : les modifier demande l'écriture sur « Circuits et services ».",
       "danger",
     );
   if (!page.features.processus) notFound();
   const c = await chargerCircuit(idDeRoute((await params).id));
   if (!c) notFound();
   if (c.objet === "campagne") notFound();
-  const retour = `/processus/circuits/${c.id}`;
+  const retour = `/circuits-et-services/circuits/${c.id}`;
   if (c.objet === "subvention")
     return (
       <>
@@ -84,21 +84,15 @@ export default async function ParcoursPage({ params }: { params: Promise<{ id: s
           </div>
         )}
         <SectionForm
-          titre="Convention et complément"
+          titre="Convention"
           icone="route"
-          aide="Ces deux statuts sont les seuls qu'un circuit peut retirer du cycle ; les autres figurent dans tout parcours."
+          aide="« Signée » est le seul statut qu'un circuit peut retirer du cycle ; les autres figurent dans tout parcours."
         >
           <Interrupteur
             label="Faire signer une convention"
             name="signature"
             coche={r.signature}
             aide="Désactivé : l'accord confirme le dossier sans signature. Si un acompte est attendu, le dossier devient « Paiement attendu » et son règlement le confirme."
-          />
-          <Interrupteur
-            label="Permettre de demander un complément à l'usager"
-            name="complement"
-            coche={r.complement}
-            aide="Désactivé : « J'ai besoin d'informations » est refusé sur les dossiers du circuit ; l'agent écrit à l'usager par la messagerie."
           />
         </SectionForm>
         <SectionForm

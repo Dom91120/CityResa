@@ -164,7 +164,7 @@ export default async function UtilisateurPage({ params }: { params: Promise<{ id
                     services.length ? (
                       <span className="coches">
                         {services.map((s) => (
-                          <a key={s.id} href="/processus" className="chip chip-emerald">
+                          <a key={s.id} href="/circuits-et-services" className="chip chip-emerald">
                             {s.name}
                             <span className="text-faint"> ({libelleRattachement(s)})</span>
                           </a>

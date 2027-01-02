@@ -95,7 +95,14 @@ export const ADMINISTRATION: NavDomaine = {
     { ...e("/utilisateurs", "Comptes", "user-cog"), admin: true, teinte: "sky" },
     { ...e("/roles", "Rôles & permissions", "shield"), admin: true, teinte: "red" },
     {
-      ...e("/processus", "Processus et circuits", "workflow", "processus", null, "processus"),
+      ...e(
+        "/circuits-et-services",
+        "Circuits et services",
+        "workflow",
+        "processus",
+        null,
+        "processus",
+      ),
       teinte: "sky",
     },
     { ...e("/referentiels", "Référentiels", "list"), admin: true, teinte: "amber" },
@@ -168,7 +175,7 @@ const FICHES: [RegExp, string][] = [
   [/^\/(portail\/mes-)?subventions\/\d+$/, "Subvention"],
   [/^\/campagnes\/\d+$/, "Campagne"],
   [/^\/utilisateurs\/[^/]+$/, "Compte"],
-  [/^\/processus\/circuits\/\d+$/, "Circuit"],
+  [/^\/circuits-et-services\/circuits\/\d+$/, "Circuit"],
 ];
 
 /**

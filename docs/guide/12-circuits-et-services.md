@@ -1,6 +1,6 @@
-# 12. Processus et circuits
+# 12. Circuits et services
 
-Ce chapitre présente le module **Processus et circuits** : les services de la collectivité, la règle qui confie chaque demande de réservation à l'un d'eux, le parcours que suivent ses dossiers, et les contrôles (relecture, avis, visa) que la Ville place avant une décision. La Ville décrit elle-même cette organisation et la modifie quand elle change, sans intervention technique. Le module s'active dans Administration › Paramètres › Modules (chapitre 9).
+Ce chapitre présente le module **Circuits et services** : les services de la collectivité, la règle qui confie chaque demande de réservation à l'un d'eux, le parcours que suivent ses dossiers, et les contrôles (relecture, avis, visa) que la Ville place avant une décision. La Ville décrit elle-même cette organisation et la modifie quand elle change, sans intervention technique. Le module s'active dans Administration › Paramètres › Modules (chapitre 9).
 
 Un circuit conduit le dossier de statut en statut : il règle son **parcours** (les statuts traversés) et y place des **contrôles**. Il porte sur les demandes de **réservation** (sections 12.2 à 12.4) et sur les demandes de **subvention** (section 12.7).
 
@@ -69,7 +69,7 @@ Un contrôle précède l'un de six gestes sur une réservation :
 - **Consigne et document joint** : un contrôle peut porter une consigne (ce qu'il faut regarder, la pièce à vérifier, le texte de référence), ajoutée au courriel de demande avant ce que soumet l'agent ; et joindre à ce courriel le document du dossier : la convention d'une réservation, le PDF déposé d'un dossier de subvention, s'ils existent. Le logigramme l'indique (« avec consigne », « document joint »).
 - **En copie** : un contrôle peut nommer des personnes mises en copie (un service qui suit, un responsable). Elles reçoivent par la cloche « Pour information » quand le contrôle est demandé, puis la réponse, sans avoir à répondre et sans que le contrôle figure dans leurs **Mes contrôles**. La carte Circuit du dossier les nomme. La mise en copie n'ouvre aucun droit : la personne ouvre le dossier si son rôle le lui permet déjà.
 - **Accord d'office** : un contrôle peut être réglé pour être **tenu pour accordé à l'échéance**. Si personne n'a répondu dans le délai, il est validé d'office le lendemain matin (« le silence vaut accord ») : la carte Circuit l'indique, l'historique porte « accordé d'office », l'agent qui l'a demandé et les personnes attendues sont prévenus. Le geste retenu peut alors se refaire.
-- **En retard** : quand le délai indicatif d'un contrôle est dépassé, vous êtes relancé une fois par la cloche, le responsable du service du dossier et l'agent assigné sont prévenus, et le tableau de bord vous signale « N contrôles de circuit en retard ». L'échéance reste indicative : rien n'est décidé à votre place. La relance part chaque matin (tâche **Processus : relance des contrôles de circuit en retard**, chapitre 9.20).
+- **En retard** : quand le délai indicatif d'un contrôle est dépassé, vous êtes relancé une fois par la cloche, le responsable du service du dossier et l'agent assigné sont prévenus, et le tableau de bord vous signale « N contrôles de circuit en retard ». L'échéance reste indicative : rien n'est décidé à votre place. La relance part chaque matin (tâche **Circuits et services : relance des contrôles de circuit en retard**, chapitre 9.20).
 
 ![Circuits en service](captures/etapes-circuits.webp)
 
@@ -96,7 +96,7 @@ Un contrôle précède l'un de six gestes sur une réservation :
 
 *Figure — un dossier « À traiter » dont le refus attend le visa de la responsable du service.*
 
-**Ce que l'on voit** — En tête de fiche et dans les listes, une seconde pastille, orange, suit celle du statut tant que le dossier attend un contrôle : une bulle à point d'interrogation, sans texte, dont l'infobulle dit le contrôle, le jour de la demande et la personne attendue (« Visa refus demandé le 31/12/2026 à : Responsable du service du dossier. »). Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand un contrôle retient une décision (l'acceptation, le refus…), puis chaque contrôle applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire). La personne attendue y trouve, sous le contrôle, les deux boutons de sa réponse, en toutes lettres (**Visa accordé** et **Visa refusé**, par exemple).
+**Ce que l'on voit** — En tête de fiche et dans les listes, une seconde pastille, orange, suit celle du statut tant que le dossier attend un contrôle : l'icône de sa nature (un tampon pour un visa, une bulle pour un avis, un œil pour une relecture), sans texte, dont l'infobulle dit le contrôle, le jour de la demande et la personne attendue (« Visa refus demandé le 31/12/2026 à : Responsable du service du dossier. »). Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand un contrôle retient une décision (l'acceptation, le refus…), puis chaque contrôle applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire). La personne attendue y trouve, sous le contrôle, les deux boutons de sa réponse, en toutes lettres (**Visa accordé** et **Visa refusé**, par exemple).
 
 **Comment faire**
 
@@ -151,7 +151,7 @@ Un contrôle précède l'un de six gestes sur une réservation :
 
 **À quoi ça sert** — Déclarer les services de la Ville et les délégations des élus, sur lesquels les circuits s'appuient.
 
-**Qui** — Les comptes qui ont un droit sur le domaine **Processus et circuits** (Administration › **Processus et circuits**) : la **lecture** pour consulter les services, les délégations, les circuits et la simulation, et pour exporter un circuit ; l'**écriture** pour les créer, les modifier, publier et importer ; la **suppression** pour supprimer un circuit. L'administrateur a tout ; le rôle Gestionnaire fourni a la lecture ; les autres rôles n'y ont pas accès, ce qui ne change rien à **Mes contrôles**, ouvert à tous les agents.
+**Qui** — Les comptes qui ont un droit sur le domaine **Circuits et services** (Administration › **Circuits et services**) : la **lecture** pour consulter les services, les délégations, les circuits et la simulation, et pour exporter un circuit ; l'**écriture** pour les créer, les modifier, publier et importer ; la **suppression** pour supprimer un circuit. L'administrateur a tout ; le rôle Gestionnaire fourni a la lecture ; les autres rôles n'y ont pas accès, ce qui ne change rien à **Mes contrôles**, ouvert à tous les agents.
 
 ![Services](captures/processus-services.webp)
 
@@ -201,7 +201,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 **À quoi ça sert** — Décrire, pour chaque famille de demandes, le service qui les reçoit et les contrôles qui précèdent l'acceptation.
 
-**Qui** — Les comptes qui ont l'écriture sur **Processus et circuits** (chapitre 12.5) ; la lecture suffit pour consulter.
+**Qui** — Les comptes qui ont l'écriture sur **Circuits et services** (chapitre 12.5) ; la lecture suffit pour consulter.
 
 ![Liste des circuits](captures/processus-circuits.webp)
 
@@ -211,27 +211,30 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 ![Fiche d'un circuit](captures/processus-circuit.webp)
 
-*Figure — la fiche d'un circuit : le parcours du dossier, de l'aiguillage à la clôture, chaque case avec ses boutons ; les versions en pied.*
+*Figure — la fiche d'un circuit : l'aiguillage, puis le logigramme du parcours, du « Début » à la « Fin », chaque contrôle avec ses boutons ; les versions en pied.*
 
-**Ce que l'on voit — le parcours du dossier** — La fiche tient en un seul dessin, le **logigramme** du circuit, lu de haut en bas dans l'ordre où un dossier le traverse. Il se règle sur place :
+**Ce que l'on voit — le parcours du dossier** — La fiche tient en un seul dessin, le **logigramme** du circuit, lu de haut en bas dans l'ordre où un dossier le traverse :
 
-- la case **Aiguillage** dit la règle, l'ordre d'examen et le service, avec son bouton **Modifier** ;
-- les cases pleines sont les **étapes de la frise** d'un dossier, une par une : pour une réservation **Demande**, **Signature**, **Acompte** (où un dossier ne s'arrête que si un acompte lui est dû), **Confirmée**, **Terminée** ; pour une subvention **Déposé**, **Instruction**, **Commission**, **Voté**, **Versé**. Chacune porte en pastille le ou les statuts d'un dossier à cette étape, et « Peut aussi finir : » dit par où il peut quitter le parcours (Refusée, Annulée) ;
-- les réglages du parcours se lisent dans la case qu'ils touchent, et se changent par **Modifier le parcours**, en tête ;
-- les cases en pointillé sont les **contrôles**, à l'endroit où ils s'insèrent, chacun avec ses flèches, son crayon et sa corbeille. En tête de case, une étiquette dit **qui répond**. Un contrôle demandé pour tous les dossiers reste dans l'axe du parcours ; un contrôle **sous condition** est en retrait, avec sa condition en étiquette orange (« Seulement si : Montant TTC ≥ 1000 € »), et le trait du parcours continue à sa gauche : les dossiers qu'il ne concerne pas passent tout droit ;
-- **Ajouter un contrôle avant la décision** et **après la décision** ouvrent le formulaire d'un nouveau contrôle, le moment déjà choisi.
+- en tête, la case **Aiguillage** dit la règle, l'ordre d'examen et le service, avec son bouton **Modifier** ;
+- le logigramme tient en **une colonne**, entre deux bornes arrondies, **Début** et **Fin** ;
+- un **rectangle** est une action : en tête **qui la fait** (l'usager ou l'association, ou le service auquel le circuit confie ses dossiers), puis son nom, puis en pastille le ou les **statuts** du dossier pendant cette action. Pour une réservation : *Déposer la demande*, *Instruire la demande*, *Compléter la demande*, *Accepter la demande*, *Signer la convention*, *Régler l'acompte*, *Confirmer la réservation*, *Clôturer après l'événement* ; pour une subvention : *Déposer le dossier*, *Instruire le dossier*, *Reporter l'avis de la commission*, *Enregistrer le vote du conseil*, *Verser la subvention* ;
+- un **losange** pose une question, et l'on en sort par **oui** ou par **non** : « Demande complète ? » (non : *Compléter la demande*, qui revient à l'instruction ; cette boucle est de tous les circuits et ne se règle pas), « Demande acceptée ? » (non : la borne **Refusée**), « Acompte dû ? » (oui : *Régler l'acompte*, dessiné à droite, qui rejoint ensuite la colonne). Le premier losange d'une réservation, « L'espace demande une validation ? », traduit le réglage de l'espace réservé : si non, la demande est confirmée d'office et le trait de gauche la mène droit à *Confirmer la réservation* ;
+- les rectangles en pointillé sont les **contrôles**, à l'endroit où ils s'insèrent : en tête **qui répond**, puis le nom du contrôle et sa nature, son moment, ce qu'il retient, son délai. Un contrôle demandé pour tous les dossiers est dans la colonne ; un contrôle qui ne vaut que dans un cas est à droite d'un losange (« Retenue sur caution ? », « Facture à émettre ? », « Réquisition ? », « Condition remplie ? »), et les autres dossiers descendent par « non ». Sa condition se lit en étiquette orange (« Seulement si : Montant TTC ≥ 1000 € ») ;
+- le dessin suit le parcours du circuit : sans convention à signer, la case *Signer la convention* disparaît ; naissance imposée, le premier losange aussi ; sans passage en commission, la case de l'avis ;
+- pour qui peut modifier, chaque contrôle porte ses **flèches** (monter, descendre), son **crayon** et sa **corbeille** ; sur les flèches du logigramme, un petit rond **+** en pointillé marque chaque endroit où **ajouter un contrôle** (avant la décision, avant un refus, après la décision) et ouvre le formulaire d'un nouveau contrôle, le moment déjà choisi ;
+- les sorties d'un losange sont écrites en couleur : **oui** en vert, **non** en rouge.
 
-Jusqu'en janvier 2027, la fiche montrait ces réglages deux fois : en sections à gauche, en logigramme à droite.
+Sur un écran étroit, le logigramme défile de gauche à droite dans son cadre. Jusqu'en janvier 2027, la fiche montrait le parcours en liste de cases empilées.
 
-**Ce que l'on voit — les réglages du parcours** (circuits de réservation) — Trois lignes disent le parcours des dossiers du circuit : **Naissance** (le statut où naît une demande) et **Complément** (peut être demandé à l'usager, ou non prévu) dans la case **Demande**, **Convention** (à signer, ou aucune) dans la case **Signature**. Les cases suivent ces réglages : sans convention à signer, « Signature » laisse place à une case **Acceptation**, sans statut ; sans complément, la pastille « Complément demandé » quitte la case Demande. Un parcours venu d'un import et qui ne correspond à aucun d'eux est dit « personnalisé ».
+**Ce que l'on voit — les réglages du parcours** — Les réglages du parcours ne sont pas écrits à part : ils se lisent **dans le logigramme**, là où ils agissent, et un **crayon** y ouvre **Modifier le parcours**. **Naissance** : le losange « L'espace demande une validation ? », qui porte le crayon ; si la naissance est imposée, le losange disparaît et une note, avec le crayon, se lit à côté de *Déposer la demande* (« Toute demande est instruite, quel que soit l'espace », ou « Toute demande est confirmée d'office, sans instruction »). **Convention** : la case *Signer la convention* ; sans signature, elle disparaît et *Accepter la demande* dit « Convention éditée sans signature ». Pour une subvention, de même, la case *Reporter l'avis de la commission*, ou la note « Sans passage en commission ». Un parcours venu d'un import et qui ne correspond à aucun réglage est dit « personnalisé » dans la case Aiguillage. À côté du crayon, une **corbeille** retire directement le réglage (la signature de la convention, l'avis de la commission), après confirmation ; là où il a été retiré, un **+** le remet. La naissance, qui a trois valeurs, ne se change que par le crayon. Comme toute modification, cela s'enregistre dans le brouillon.
 
 **Comment faire — créer ou modifier un circuit**
 
 1. Cliquez sur **Nouveau circuit**, ou ouvrez un circuit existant. Toute modification s'écrit dans un **brouillon** ; rien ne change pour les dossiers tant qu'il n'est pas publié.
 2. Case **Aiguillage** › **Modifier** : choisissez le **service** et réglez la **règle**. Chaque critère est « Indifférent » par défaut ; ne renseignez que ceux qui comptent, et choisissez s'ils doivent tous être vrais ou si un seul suffit.
-3. **Ajouter un contrôle**, avant ou après la décision selon le moment voulu : le **Libellé**, la **Nature**, **Qui répond**, les **Réponses attendues** (une suffit, tous, la majorité), le **Moment** (déjà choisi d'après l'endroit du clic, à préciser : avant l'acceptation, le refus, une annulation ou une réquisition), un **Délai indicatif**, qui est mis **En copie** (facultatif), une **Consigne envoyée avec la demande** et l'option **Joindre le document du dossier** (facultatives), ce qui se passe **À l'échéance, sans réponse** (relancer, ou tenir le contrôle pour accordé), ce que lit l'usager, et les critères de **Quand le contrôle s'applique**.
+3. Ajouter un contrôle, par le rond **+** placé à l'endroit voulu du logigramme : le **Libellé**, la **Nature**, **Qui répond**, les **Réponses attendues** (une suffit, tous, la majorité), le **Moment** (déjà choisi d'après l'endroit du clic, à préciser : avant l'acceptation, le refus, une annulation ou une réquisition), un **Délai indicatif**, qui est mis **En copie** (facultatif), une **Consigne envoyée avec la demande** et l'option **Joindre le document du dossier** (facultatives), ce qui se passe **À l'échéance, sans réponse** (relancer, ou tenir le contrôle pour accordé), ce que lit l'usager, et les critères de **Quand le contrôle s'applique**.
 4. Les flèches d'un contrôle le déplacent parmi ceux du même endroit du parcours ; le crayon l'ouvre, la corbeille le retire.
-5. Pour un circuit de réservation, **Modifier le parcours** : dites si le circuit **fait signer une convention**, s'il **permet de demander un complément à l'usager**, et à quel statut **naît une demande** (selon l'espace, toujours « À traiter », toujours « Confirmée »). **Enregistrer** écrit dans le brouillon.
+5. Pour un circuit de réservation, **Modifier le parcours** : dites si le circuit **fait signer une convention**, et à quel statut **naît une demande** (selon l'espace, toujours « À traiter », toujours « Confirmée »). **Enregistrer** écrit dans le brouillon.
 6. Vérifiez le **logigramme**, puis cliquez sur **Publier** et saisissez une note de version.
 
 ![Parcours d'un circuit](captures/processus-parcours.webp)
@@ -262,7 +265,7 @@ Jusqu'en janvier 2027, la fiche montrait ces réglages deux fois : en sections �
 - La publication est refusée tant qu'il reste une incohérence (contrôle sans libellé, service sans membre, délégation sans élu, circuit sans règle) : la fiche les liste.
 - Les dossiers en cours **gardent la version** de leur circuit ; la nouvelle version s'applique aux demandes créées ensuite.
 - Un dossier en cours peut **rejoindre la version en service** : quand il en suit une autre, sa carte Circuit l'indique et l'agent qui l'instruit dispose du bouton **Passer à la version N** (réservation, subvention ou campagne). Les contrôles déjà demandés qui existent encore dans la nouvelle version sont conservés avec leur réponse ; ceux en attente qui n'existent plus sont annulés ; le dossier prend le service que désigne la nouvelle version (une campagne garde le sien). Le passage est inscrit à l'historique et ne se défait pas.
-- Un circuit de réservation peut avoir un **parcours réduit** : il retire du cycle les statuts « Signée » (pas de convention à signer) ou « Complément demandé », et eux seuls. Le **logigramme** du circuit suit son parcours : sans signature, la case « Signature » devient « Acceptation » (« convention éditée sans signature ») et la case « Acompte » porte « Paiement attendu » ; sans complément, la case « Demande » précise « sans demande de complément » ; une naissance imposée s'y lit (« toute demande naît « À traiter » », « les demandes naissent confirmées »). Sans complément, la fiche d'un dossier ne propose plus **J'ai besoin d'informations**. Sans signature, l'accord confirme le dossier, ou le place en « Paiement attendu » si un acompte est dû (chapitre 2) ; l'acompte est alors dit « à l'acceptation » sur le devis et la convention, et dès le simulateur de tarif du portail quand tous les circuits que la demande pourrait recevoir s'accordent (sinon il ne précise pas le moment). Le parcours fait partie de la version : il se règle dans le brouillon, s'exporte et s'importe avec elle, et le bandeau du brouillon signale « Parcours modifié ». Avec « Toujours Confirmée », les demandes du circuit ne sont plus instruites par un agent, même sur un espace qui demande une validation ; un agent qui saisit une réservation choisit toujours son statut. Enregistrer les réglages remplace un parcours « personnalisé » venu d'un import. Dans le jeu de démonstration, « Terrain multisport · réservation simple » en est un exemple.
+- Un circuit de réservation peut avoir un **parcours réduit** : il retire du cycle le statut « Signée » (pas de convention à signer), et lui seul. Le cycle complet, celui du Circuit standard, va de « À traiter » à « Archivée » en passant par « Complément demandé » (si l'agent en demande un), « Acceptée », « Signée », « Confirmée » et « Terminée » ; « Refusée » et « Annulée » en sont les sorties. Un **complément** peut toujours être demandé à l'usager, quel que soit le circuit : ce n'est plus un réglage depuis janvier 2027, et un circuit enregistré sans lui le retrouve. Le **logigramme** du circuit suit son parcours : sans signature, la case « Signer la convention » disparaît, « Accepter la demande » dit « Convention éditée sans signature » et « Régler l'acompte » porte « Paiement attendu » ; une naissance imposée retire le premier losange (et, si les demandes naissent confirmées, toute l'instruction). Sans signature, l'accord confirme le dossier, ou le place en « Paiement attendu » si un acompte est dû (chapitre 2) ; l'acompte est alors dit « à l'acceptation » sur le devis et la convention, et dès le simulateur de tarif du portail quand tous les circuits que la demande pourrait recevoir s'accordent (sinon il ne précise pas le moment). Le parcours fait partie de la version : il se règle dans le brouillon, s'exporte et s'importe avec elle, et le bandeau du brouillon signale « Parcours modifié ». Avec « Toujours Confirmée », les demandes du circuit ne sont plus instruites par un agent, même sur un espace qui demande une validation ; un agent qui saisit une réservation choisit toujours son statut. Enregistrer les réglages remplace un parcours « personnalisé » venu d'un import. Dans le jeu de démonstration, « Terrain multisport · réservation simple » en est un exemple.
 - Un parcours incohérent (un dossier ne pourrait pas y naître, atteindre un statut ou finir archivé) empêche la publication : le message commence par « Parcours : ».
 - Une réservation ne rejoint pas une version dont le parcours ignore son statut : un dossier « Complément demandé » attend la réponse de l'usager, ou repasse « À traiter », avant de basculer.
 - **Abandonner le brouillon** revient à la version en service ; une version archivée se **reprend en brouillon**.
@@ -298,7 +301,7 @@ Jusqu'en janvier 2027, la fiche montrait ces réglages deux fois : en sections �
 
 **Comment faire**
 
-1. **Processus et circuits** › **Nouveau circuit**, type de dossier **Subventions**.
+1. **Circuits et services** › **Nouveau circuit**, type de dossier **Subventions**.
 2. Réglez l'aiguillage et le service instructeur ; dans **Parcours**, laissez ou retirez le passage en commission ; puis ajoutez les contrôles : au moment **Avant le vote de la subvention** ou **Avant le versement de la subvention**, une relecture, un visa ou un avis.
 3. Simulez sur un dossier (numéro en S…), puis publiez.
 
@@ -324,7 +327,7 @@ Jusqu'en janvier 2027, la fiche montrait ces réglages deux fois : en sections �
 
 **Marche à suivre**
 
-1. Dans **Processus et circuits**, créez un circuit de type **Campagnes de créneaux**.
+1. Dans **Circuits et services**, créez un circuit de type **Campagnes de créneaux**.
 2. Ajoutez un contrôle : son seul moment est **Avant de prévenir les demandeurs**. Un visa ou une relecture retient l'envoi ; un avis ne le retient pas.
 3. Si vous tenez plusieurs circuits, réglez l'aiguillage sur le **secteur** des espaces de la campagne. Le service n'est pas à désigner : c'est celui qui conduit la campagne.
 4. Publiez.
@@ -348,7 +351,7 @@ Jusqu'en janvier 2027, la fiche montrait ces réglages deux fois : en sections �
 
 **À quoi ça sert** — Vérifier, avant de publier, ce qui arriverait à un dossier.
 
-**Qui** — Les comptes qui ont la lecture sur **Processus et circuits**.
+**Qui** — Les comptes qui ont la lecture sur **Circuits et services**.
 
 ![Simulation](captures/processus-simulation.webp)
 

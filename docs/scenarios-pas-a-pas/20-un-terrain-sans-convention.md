@@ -1,8 +1,7 @@
 # Scénario 20 — Un terrain sans convention (parcours réduit)
 
 **Ce que l'on va faire** — Le terrain multisport se réserve à l'heure, pour une partie entre
-voisins ou une initiation. La Ville n'y fait pas signer de convention et n'y demande pas de
-complément : ses demandes suivent le circuit « Terrain multisport · réservation simple », dont
+voisins ou une initiation. La Ville n'y fait pas signer de convention : ses demandes suivent le circuit « Terrain multisport · réservation simple », dont
 le **parcours est réduit**. On dépose deux demandes, l'une gratuite, l'autre payante, et l'on
 voit ce que l'accord de l'agent produit dans chaque cas : une confirmation immédiate, ou
 l'attente de l'acompte, sans signature.
@@ -75,11 +74,9 @@ fenêtre de navigation privée pour le portail. Le jeu de démonstration doit co
 6. Dans la carte de décision, sous les boutons **Approuver** et **Décliner**, cherchez le lien
    **J'ai besoin d'informations**.
 
-   ✔ **Résultat attendu** : le lien n'y est pas. À sa place, la carte indique « Une question
-   avant de décider ? Écrivez à l'usager dans le fil de discussion : ce circuit ne prévoit pas
-   de demande de complément. » Pour poser une question, on écrit dans le **Fil de discussion**,
-   sans changer le statut. Sur un dossier d'un gymnase, qui suit le circuit « Équipements
-   sportifs », le lien est présent.
+   ✔ **Résultat attendu** : le lien est là, comme sur tout dossier. Un complément peut
+   toujours être demandé à l'usager, même sur un parcours réduit : seul le statut « Signée »
+   peut être retiré d'un circuit. Ne cliquez pas sur le lien.
 
 7. Cliquez sur **Approuver**, puis de nouveau sur **Approuver** dans le panneau qui s'ouvre.
 

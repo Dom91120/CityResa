@@ -2,8 +2,11 @@ import type { Prisma } from "@/generated/prisma/client";
 import { controler, deplacerEtape, lireDefinition, lireImportCircuit } from "@/lib/circuits";
 import { champ, champOuNull, coche, idOuNull, parseInt_ } from "@/lib/forms-util";
 import {
+  basculerReglage,
   estParcoursOrigine,
   parcoursDeReglages,
+  parcoursEffectif,
+  reglagesDeParcours,
   reglagesDuFormulaire,
   traitsParcours,
 } from "@/lib/parcours-circuit";
@@ -21,14 +24,14 @@ import { requireEdit } from "@/server/guards";
 import { idDe, pasTrouve, redirigerAvecMessage, traiterFormulaire } from "@/server/http";
 
 /**
- * POST /processus/circuits/<id> : tout ce qui modifie un circuit. Les changements de contenu
+ * POST /circuits-et-services/circuits/<id> : tout ce qui modifie un circuit. Les changements de contenu
  * (aiguillage, contrôles) s'écrivent dans le brouillon, créé au besoin depuis la version en
  * service ; rien ne s'applique aux dossiers avant la publication.
  */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const id = idDe((await params).id);
   if (!id) return pasTrouve();
-  const fiche = `/processus/circuits/${id}`;
+  const fiche = `/circuits-et-services/circuits/${id}`;
   return traiterFormulaire(
     req,
     async (form) => {
@@ -96,7 +99,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             const parcours = parcoursDeReglages(
               reglagesDuFormulaire({
                 signature: coche(form, "signature"),
-                complement: coche(form, "complement"),
                 depart: champ(form, "depart"),
               }),
             );
@@ -105,6 +107,38 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
               estParcoursOrigine(parcours) ? d : { ...d, parcours },
             );
             return ok(`Parcours enregistré dans le brouillon (${traitsParcours(parcours)}).`);
+          }
+          // Un réglage du parcours retiré ou remis d'un clic, depuis le logigramme.
+          case "parcours-bascule": {
+            const cle = champ(form, "cle");
+            if (cle === "commission") {
+              if (c.objet !== "subvention")
+                throw new UserFacingError("Seul un circuit de subvention passe par la commission.");
+              let passe = true;
+              await enregistrerBrouillon(id, admin.name, ({ commission: ancien, ...d }) => {
+                passe = ancien === false;
+                return passe ? d : { ...d, commission: false as const };
+              });
+              return ok(
+                passe
+                  ? "Parcours enregistré dans le brouillon : les dossiers passent par la commission."
+                  : "Parcours enregistré dans le brouillon : de l'instruction au vote, sans commission.",
+              );
+            }
+            if (c.objet !== "reservation" || cle !== "signature")
+              throw new UserFacingError("Ce réglage ne se change pas depuis le logigramme.");
+            let traits = "";
+            await enregistrerBrouillon(id, admin.name, ({ parcours: ancien, ...d }) => {
+              const reglages = reglagesDeParcours(parcoursEffectif(ancien));
+              if (!reglages)
+                throw new UserFacingError(
+                  "Ce parcours est personnalisé : il ne se règle pas depuis le logigramme.",
+                );
+              const parcours = parcoursDeReglages(basculerReglage(reglages, cle));
+              traits = traitsParcours(parcours);
+              return estParcoursOrigine(parcours) ? d : { ...d, parcours };
+            });
+            return ok(`Parcours enregistré dans le brouillon (${traits}).`);
           }
           case "etape": {
             const b = await brouillonDe(id, admin.name);
@@ -220,7 +254,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
           case "supprimer": {
             if (!admin.canDelete("processus"))
               throw new UserFacingError(
-                "Supprimer un circuit demande le droit de suppression sur « Processus et circuits ».",
+                "Supprimer un circuit demande le droit de suppression sur « Circuits et services ».",
               );
             const nb =
               (await prisma.reservation.count({ where: { circuitVersion: { circuitId: id } } })) +
@@ -234,7 +268,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
               throw new UserFacingError("Le circuit par défaut ne se supprime pas.");
             await prisma.circuit.delete({ where: { id } });
             await auditRecord("suppression circuit", c.name, "processus", admin.email);
-            return ok(`Circuit « ${c.name} » supprimé.`, "/processus");
+            return ok(`Circuit « ${c.name} » supprimé.`, "/circuits-et-services");
           }
           default:
             return pasTrouve();

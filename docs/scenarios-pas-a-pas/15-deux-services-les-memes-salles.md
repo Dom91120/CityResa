@@ -37,7 +37,7 @@ change la composition des services : il se termine en remettant tout en place.
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
 4. Connectez-vous avec le compte administrateur. Dans la rubrique **ADMINISTRATION** du menu de
-   gauche, cliquez sur **Processus et circuits**, puis sur l'onglet **Services**.
+   gauche, cliquez sur **Circuits et services**, puis sur l'onglet **Services**.
 
    ✔ **Résultat attendu** : les trois services du jeu de démonstration, avec leur responsable et
    leurs membres (plus le « Service d'essai » du scénario 14, si vous l'avez joué). Sophie
@@ -178,7 +178,7 @@ change la composition des services : il se termine en remettant tout en place.
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
 26. Connectez-vous avec le compte administrateur. Dans la rubrique **ADMINISTRATION**, cliquez
-    sur **Processus et circuits**, puis sur l'onglet **Services**. Sur la ligne **Vie
+    sur **Circuits et services**, puis sur l'onglet **Services**. Sur la ligne **Vie
     associative**, cliquez sur le crayon.
 
 27. Dans **Suppléé par**, choisissez Communication. Dans **Du**, saisissez la date du jour ;
@@ -204,7 +204,7 @@ change la composition des services : il se termine en remettant tout en place.
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-31. Connectez-vous avec le compte administrateur. Dans **Processus et circuits**, onglet
+31. Connectez-vous avec le compte administrateur. Dans **Circuits et services**, onglet
     **Services**, cliquez sur le crayon de **Communication**. Dans **Membres**, cochez de
     nouveau Sophie Martin, puis cliquez sur **Enregistrer**.
 
@@ -256,7 +256,7 @@ sans y décider.
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-38. Connectez-vous avec le compte administrateur. Dans **Processus et circuits**, onglet
+38. Connectez-vous avec le compte administrateur. Dans **Circuits et services**, onglet
     **Services**, cliquez sur le crayon de **Vie associative**. Cochez l'interrupteur **Consulte
     tous les espaces, tous secteurs confondus**, puis cliquez sur **Enregistrer**.
 
@@ -305,7 +305,7 @@ sans y décider.
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-47. Connectez-vous avec le compte administrateur. Dans **Processus et circuits**, onglet
+47. Connectez-vous avec le compte administrateur. Dans **Circuits et services**, onglet
     **Services**, cliquez sur le crayon de **Vie associative**. Décochez l'interrupteur
     **Consulte tous les espaces, tous secteurs confondus**, puis cliquez sur **Enregistrer**.
 

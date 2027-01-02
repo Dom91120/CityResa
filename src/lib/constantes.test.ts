@@ -220,6 +220,7 @@ describe("pastilleControle", () => {
   it("dit la nature du contrôle, son libellé restant à l'infobulle", () => {
     expect(pastilleControle([{ libelle: "Visa refus", nature: "visa" }])).toEqual({
       label: "Visa",
+      icone: "stamp",
       aide: "Visa refus demandé.",
     });
     expect(
@@ -239,6 +240,7 @@ describe("pastilleControle", () => {
       { libelle: "Avis du service", nature: "avis" },
     ]);
     expect(s?.label).toBe("Relecture (+1)");
+    expect(s?.icone).toBe("eye");
     expect(s?.aide).toBe("Relecture de la Communication demandée. Avis du service demandé.");
   });
 });

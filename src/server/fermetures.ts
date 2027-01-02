@@ -51,7 +51,7 @@ export type DossierFermeture = DossierTouche & {
   montantTtc: number;
   acompte: number;
   demandeur: string;
-  /** Le service auquel le dossier est confié (module Processus). */
+  /** Le service auquel le dossier est confié (module Circuits et services). */
   serviceId: number | null;
   service: string | null;
 };

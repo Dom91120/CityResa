@@ -400,7 +400,7 @@ export async function pdfFacture(id: number): Promise<Buffer | null> {
   const client = f.organisation ?? r?.organisation;
   const contact = r?.user;
   const paye = f.paiements.reduce((s, x) => s + x.montant, 0);
-  // Le service auquel le dossier est confié (module Processus) : l'interlocuteur du débiteur.
+  // Le service auquel le dossier est confié (module Circuits et services) : l'interlocuteur du débiteur.
   const service = enabledIn(cfg, "processus") ? r?.service : null;
   // « Facture d'acompte », « Avoir »… : le nom en toutes lettres, capitale en tête. Une caution
   // n'est pas une recette : sa pièce s'intitule « Dépôt de garantie ».

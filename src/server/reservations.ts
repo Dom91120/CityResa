@@ -863,7 +863,7 @@ export async function variablesDossier(r: ReservationComplete): Promise<Record<s
     lien: `${cfg.APP_BASE_URL}/portail/mes-reservations/${r.id}`,
     lien_bo: `${cfg.APP_BASE_URL}/reservations/${r.id}`,
     consignes: r.espace.instructions ?? "—",
-    // Le service auquel le dossier est confié (module Processus) : nom, contact, signature.
+    // Le service auquel le dossier est confié (module Circuits et services) : nom, contact, signature.
     ...variablesService(cfg.COLLECTIVITE_NOM, r.service, escapeHtml),
   };
 }

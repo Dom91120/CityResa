@@ -76,39 +76,39 @@ const MOIS_SUIVANT = (() => {
 })();
 
 const CAPTURES = [
-  // Processus et circuits
-  { nom: "processus-circuits", compte: "admin", url: "/processus", hauteur: 1100 },
-  { nom: "processus-services", compte: "admin", url: "/processus?onglet=services", hauteur: 1000 },
+  // Circuits et services
+  { nom: "processus-circuits", compte: "admin", url: "/circuits-et-services", hauteur: 1100 },
+  { nom: "processus-services", compte: "admin", url: "/circuits-et-services?onglet=services", hauteur: 1000 },
   {
     nom: "processus-delegations",
     compte: "admin",
-    url: "/processus?onglet=delegations",
+    url: "/circuits-et-services?onglet=delegations",
     hauteur: 800,
   },
-  { nom: "processus-circuit", compte: "admin", url: "/processus/circuits/3", hauteur: 1300 },
+  { nom: "processus-circuit", compte: "admin", url: "/circuits-et-services/circuits/3", hauteur: 1300 },
   {
     nom: "processus-aiguillage",
     compte: "admin",
-    url: "/processus/circuits/3/aiguillage",
+    url: "/circuits-et-services/circuits/3/aiguillage",
     hauteur: 1700,
   },
   // Le circuit au parcours réduit du jeu de démonstration (terrain multisport).
   {
     nom: "processus-parcours",
     compte: "admin",
-    url: "/processus/circuits/8/parcours",
+    url: "/circuits-et-services/circuits/8/parcours",
     hauteur: 1100,
   },
   {
     nom: "processus-etape",
     compte: "admin",
-    url: "/processus/circuits/4/etape?cle=visa-facture",
+    url: "/circuits-et-services/circuits/4/etape?cle=visa-facture",
     hauteur: 1900,
   },
   {
     nom: "processus-simulation",
     compte: "admin",
-    url: "/processus/simulation?numero=R260006",
+    url: "/circuits-et-services/simulation?numero=R260006",
     hauteur: 1400,
   },
   { nom: "etapes-attente", compte: "gestionnaire", url: "/etapes?vue=toutes", hauteur: 900 },

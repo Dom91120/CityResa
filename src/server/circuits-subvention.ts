@@ -1,5 +1,5 @@
 /**
- * Processus et circuits, côté subventions.
+ * Circuits et services, côté subventions.
  *
  * Le circuit d'un dossier de subvention dit deux choses :
  * - quel SERVICE l'instruit (les associations sportives au Service des sports, par exemple) ;
@@ -76,7 +76,7 @@ export type Consultation = {
 };
 
 /**
- * Le dossier passe-t-il par la commission ? Oui par défaut : sans circuit, ou module Processus
+ * Le dossier passe-t-il par la commission ? Oui par défaut : sans circuit, ou module Circuits et services
  * éteint, il suit le cycle complet.
  */
 export async function commissionDuDossier(s: {

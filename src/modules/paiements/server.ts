@@ -41,7 +41,7 @@ export const INCLUDE_FACTURE_LISTE = {
       espace: { select: { name: true } },
       user: { select: { id: true, firstName: true, lastName: true, email: true } },
       organisation: { select: { id: true, name: true } },
-      // Le service auquel le dossier est confié (module Processus).
+      // Le service auquel le dossier est confié (module Circuits et services).
       serviceId: true,
       service: { select: { name: true } },
     },

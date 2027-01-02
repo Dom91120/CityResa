@@ -1,7 +1,7 @@
 /**
  * Le parcours que suit un dossier : celui de la version de circuit sous laquelle il est né
  * (`circuitVersionId`), ou le cycle d'origine quand elle n'en décrit pas, que le dossier n'a pas
- * de circuit ou que le module Processus est éteint. Les règles sont dans `src/lib/parcours-circuit.ts`.
+ * de circuit ou que le module Circuits et services est éteint. Les règles sont dans `src/lib/parcours-circuit.ts`.
  * Fichier à part de `circuits.ts`, qui dépend de `reservations.ts` : celui-ci peut le lire sans boucle.
  */
 

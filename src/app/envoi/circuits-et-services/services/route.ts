@@ -7,9 +7,9 @@ import * as features from "@/server/features";
 import { requireEdit } from "@/server/guards";
 import { redirigerAvecMessage, traiterFormulaire } from "@/server/http";
 
-const RETOUR = "/processus?onglet=services";
+const RETOUR = "/circuits-et-services?onglet=services";
 
-/** POST /processus/services : création ou modification d'un service et de ses membres. */
+/** POST /circuits-et-services/services : création ou modification d'un service et de ses membres. */
 export async function POST(req: Request) {
   return traiterFormulaire(
     req,

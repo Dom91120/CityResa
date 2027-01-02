@@ -177,7 +177,7 @@ export type FiltresEvts = {
   statuts: ReservationStatus[];
   types: string[];
   q: string;
-  /** Services des dossiers (module Processus) ; absent ou vide = tous. */
+  /** Services des dossiers (module Circuits et services) ; absent ou vide = tous. */
   services?: number[];
 };
 

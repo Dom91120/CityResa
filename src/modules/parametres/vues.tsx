@@ -793,7 +793,7 @@ export function VoletPayfip({
       : !enabledIn(cfg, "portail")
         ? "le portail est fermé"
         : mode !== "simulateur" && !raccordees.length
-          ? "aucun service n'a de numéro client PayFiP (ADMINISTRATION › Processus, onglet Services)"
+          ? "aucun service n'a de numéro client PayFiP (ADMINISTRATION › Circuits et services, onglet Services)"
           : mode !== "simulateur" && !adressePayfipValide(`${base}/api/payfip/notification`)
             ? `l'adresse du site (${base}) n'est pas de celles que PayFiP accepte : en http(s), sans indication de port`
             : !payfipDisponibleIn(cfg)
@@ -839,9 +839,9 @@ export function VoletPayfip({
       <div className="form-text mt-3">
         <strong>Régies.</strong> Chaque paiement en ligne est adressé à la régie du service du
         dossier, par son numéro client PayFiP : il se saisit sur la fiche du service (
-        <a href="/processus?onglet=services">Processus, onglet Services</a>). Une facture dont le
-        dossier n'a pas de service, ou dont le service n'a pas de numéro client, ne se règle pas en
-        ligne. Sans objet pour le simulateur.
+        <a href="/circuits-et-services?onglet=services">Circuits et services, onglet Services</a>).
+        Une facture dont le dossier n'a pas de service, ou dont le service n'a pas de numéro client,
+        ne se règle pas en ligne. Sans objet pour le simulateur.
         {regies.length ? (
           <ul className="mb-0 mt-1">
             {regies.map((s) => (
