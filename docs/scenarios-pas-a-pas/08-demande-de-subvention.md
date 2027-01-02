@@ -461,8 +461,8 @@ démonstration.
     désactivez **Passer par la commission**, enregistrez, puis cliquez sur
     **Publier**.
 
-    ✔ **Résultat attendu** : le parcours du circuit ne montre plus « Avis de la commission » ;
-    sa première case de statut précise « pas de passage en commission ».
+    ✔ **Résultat attendu** : le parcours du circuit n'a plus de case « Commission » : il
+    va d'« Instruction » à « Voté ».
 
 60. Déconnectez-vous.
 

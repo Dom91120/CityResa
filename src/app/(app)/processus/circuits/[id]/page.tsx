@@ -3,7 +3,7 @@ import { BoutonOuvrir, Entete, MenuLien, MenuPost, ModalAction, Section } from "
 import { Champ, Grille, Interrupteur } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
-import { CYCLES, comparer, controler, OBJETS, passeEnCommission, voisinDe } from "@/lib/circuits";
+import { CYCLES, comparer, controler, OBJETS, voisinDe } from "@/lib/circuits";
 import { dateHeure } from "@/lib/libelles";
 import { decrireReglages, parcoursEffectif, reglagesDeParcours } from "@/lib/parcours-circuit";
 import { chargerCircuit } from "@/modules/processus/server";
@@ -58,15 +58,17 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
   const notes =
     c.objet === "reservation"
       ? reglages
-        ? { depart: [...dit("Naissance"), ...dit("Complément")], fin: dit("Convention") }
+        ? {
+            demande: [...dit("Naissance"), ...dit("Complément")],
+            signature: dit("Convention"),
+            acceptation: dit("Convention"),
+          }
         : {
-            depart: [
+            demande: [
               "Parcours personnalisé, venu d'un import : il ne correspond à aucun réglage de l'écran « Modifier le parcours ».",
             ],
           }
-      : c.objet === "subvention" && passeEnCommission(def)
-        ? { depart: ["Commission : le dossier lui est soumis avant le vote."] }
-        : undefined;
+      : undefined;
   const bouton = (action: string, cle: string, icone: string, titre: string, danger = false) =>
     !ecrit ? null : (
       <form method="POST" action={ici} className="d-inline">

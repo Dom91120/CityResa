@@ -53,10 +53,11 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 4. Cliquez sur l'onglet **Circuits**, puis sur le circuit **Salles · associations**.
 
    ✔ **Résultat attendu** : la fiche du circuit, avec le **Parcours du dossier** (la case
-   **Aiguillage**, les cases de statut, le contrôle « Visa réquisition » en pointillé) et la
+   **Aiguillage**, une case par étape de la frise, de « Demande » à « Terminée », avec ses
+   statuts en pastilles, et le contrôle « Visa réquisition » en pointillé) et la
    section **Versions**. L'en-tête porte « v1 en service ».
 
-5. Entre les cases « Demande reçue » et « Acceptée », cliquez sur **Ajouter un contrôle avant
+5. Sous la case « Demande », cliquez sur **Ajouter un contrôle avant
    la décision**.
 
    ✔ **Résultat attendu** : la page **Nouveau contrôle** s'ouvre.
@@ -74,7 +75,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
    ✔ **Résultat attendu** : de retour sur la fiche, le circuit porte la pastille **Brouillon
    v2**. Le bandeau dit « Brouillon prêt à être publié. » et, sur la ligne « Depuis la v1 »,
-   ce qui a changé. Le nouveau contrôle est dessiné sur le parcours, avant « Acceptée ».
+   ce qui a changé. Le nouveau contrôle est dessiné sur le parcours, sous la case « Demande ».
 
 ## C. Un contrôle sans personne pour y répondre
 
@@ -613,12 +614,12 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
 74. Dans **Processus et circuits**, onglet **Circuits**, ouvrez le circuit **Terrain
     multisport · réservation simple** et lisez le **Parcours du dossier**.
 
-    ✔ **Résultat attendu** : la première case de statut précise « sans demande de
-    complément » et porte deux lignes : « Naissance : selon l'espace… » et « Complément : non
-    prévu : l'agent écrit à l'usager par la messagerie. » La case « Acceptée » dit « convention
-    éditée sans signature ». La dernière s'intitule « Confirmée · Terminée » et porte
-    « Convention : aucune à signer : l'accord confirme le dossier, ou lui fait attendre son
-    acompte. »
+    ✔ **Résultat attendu** : la case « Demande » n'a qu'une pastille, « À traiter », précise
+    « sans demande de complément » et porte deux lignes : « Naissance : selon l'espace… » et
+    « Complément : non prévu : l'agent écrit à l'usager par la messagerie. » Il n'y a pas de
+    case « Signature » : une case « Acceptation », sans pastille, dit « convention éditée sans
+    signature » et porte « Convention : aucune à signer : l'accord confirme le dossier, ou lui
+    fait attendre son acompte. » La case « Acompte » porte la pastille « Paiement attendu ».
 
 75. Revenez à la liste et ouvrez le circuit **Équipements sportifs**. Cliquez sur **Modifier
     le parcours**.
@@ -631,8 +632,8 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
     ✔ **Résultat attendu** : « Parcours enregistré dans le brouillon (sans convention à
     signer). » Le circuit porte **Brouillon v2** à côté de « v1 en service ». Le bandeau indique
     « Depuis la v1 : Parcours modifié (sans convention à signer). » Le parcours, intitulé
-    « Parcours du dossier · brouillon v2 », se termine par la case « Confirmée · Terminée »,
-    qui porte « Convention : aucune à signer… ». Rien n'a changé pour les dossiers : le brouillon n'est pas
+    « Parcours du dossier · brouillon v2 », n'a plus de case « Signature » : la case
+    « Acceptation » la remplace et porte « Convention : aucune à signer… ». Rien n'a changé pour les dossiers : le brouillon n'est pas
     publié.
 
 77. Cliquez sur **Simuler**, en haut à droite de **Processus et circuits**. Saisissez le numéro
@@ -647,8 +648,8 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
     **Abandonner le brouillon**.
 
     ✔ **Résultat attendu** : « Brouillon abandonné : le circuit reste sur la version en
-    service. » La dernière case redit « Convention : à signer : le dossier accepté est signé
-    avant d'être confirmé. »
+    service. » La case « Signature » est revenue et redit « Convention : à signer : le dossier
+    accepté est signé avant d'être confirmé. »
 
 ## Ce qu'il faut retenir
 

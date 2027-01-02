@@ -2,6 +2,7 @@
  * Processus et circuits : éléments d'écran partagés (saisie d'une condition, logigramme,
  * pastilles de contrôle).
  */
+import { Fragment } from "react";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
 import {
@@ -9,8 +10,8 @@ import {
   type Condition,
   type Critere,
   CYCLES,
+  casesDe,
   criteresDe,
-  cycleDe,
   type Definition,
   decrireCondition,
   type Emplacement,
@@ -190,8 +191,8 @@ export type ReglageLogigramme = {
   entree?: string[];
   /** Le bouton de la case d'aiguillage. */
   actionsEntree?: React.ReactNode;
-  /** Réglages de parcours, dits dans la case qu'ils touchent. */
-  notes?: { depart?: string[]; decision?: string[]; fin?: string[] };
+  /** Réglages de parcours, dits dans la case qu'ils touchent (par clé de case). */
+  notes?: Record<string, string[] | undefined>;
   /** Les boutons d'un contrôle. */
   actionsEtape?: (e: Etape) => React.ReactNode;
   /** L'adresse du formulaire d'un contrôle. */
@@ -220,10 +221,7 @@ export function Logigramme({
   reglage?: ReglageLogigramme;
 }) {
   const service = definition.serviceId ? referentiel.services.get(definition.serviceId) : null;
-  const cycle = {
-    ...CYCLES[objet],
-    ...cycleDe(objet, definition.parcours, passeEnCommission(definition)),
-  };
+  const cases = casesDe(objet, definition.parcours, passeEnCommission(definition));
   // Les contrôles d'une annulation ou d'une réquisition viennent après l'acceptation.
   const avant = definition.etapes.filter((e) => emplacementDe(e.moment) === "avant");
   const apres = definition.etapes.filter((e) => emplacementDe(e.moment) === "apres");
@@ -293,36 +291,41 @@ export function Logigramme({
           <div className="logi-actions">{reglage.actionsEntree}</div>
         ) : null}
       </li>
-      <li className="logi-noeud logi-socle">
-        <Icone nom="inbox" taille={15} />
-        <div>
-          <strong>{cycle.depart.titre}</strong>
-          <span>
-            Instruction par {service ? service.name : cycle.sansService} : {cycle.depart.texte}
-          </span>
-          {notes(reglage?.notes?.depart)}
-        </div>
-      </li>
-      {avant.map(noeud)}
-      {ajout("avant")}
-      <li className="logi-noeud logi-socle">
-        <Icone nom="circle-check" taille={15} />
-        <div>
-          <strong>{cycle.decision.titre}</strong>
-          <span>{cycle.decision.texte}</span>
-          {notes(reglage?.notes?.decision)}
-        </div>
-      </li>
-      {apres.map(noeud)}
-      {ajout("apres")}
-      <li className="logi-noeud logi-socle">
-        <Icone nom="pen-line" taille={15} />
-        <div>
-          <strong>{cycle.fin.titre}</strong>
-          <span>{cycle.fin.texte}</span>
-          {notes(reglage?.notes?.fin)}
-        </div>
-      </li>
+      {cases.map((k) => (
+        <Fragment key={k.cle}>
+          <li className="logi-noeud logi-socle">
+            <Icone nom={k.icone} taille={15} />
+            <div>
+              <strong>
+                {k.titre}
+                {k.statuts.map((s) => (
+                  <Chip key={s.label} teinte={s.teinte}>
+                    {s.label}
+                  </Chip>
+                ))}
+              </strong>
+              <span>
+                {k.instruit
+                  ? `Instruction par ${service ? service.name : CYCLES[objet].sansService} : ${k.texte}`
+                  : k.texte}
+              </span>
+              {notes(reglage?.notes?.[k.cle])}
+              {k.sorties.length ? (
+                <span className="logi-sorties">
+                  Peut aussi finir :
+                  {k.sorties.map((s) => (
+                    <Chip key={s.label} teinte={s.teinte}>
+                      {s.label}
+                    </Chip>
+                  ))}
+                </span>
+              ) : null}
+            </div>
+          </li>
+          {k.suivi === "avant" ? [...avant.map(noeud), ajout("avant")] : null}
+          {k.suivi === "apres" ? [...apres.map(noeud), ajout("apres")] : null}
+        </Fragment>
+      ))}
     </ol>
   );
 }

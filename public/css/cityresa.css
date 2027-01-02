@@ -1929,6 +1929,8 @@ input[type="time"]::-webkit-datetime-edit-text { padding-top: 0; padding-bottom:
 .logi-etape { margin-left: 22px; border-style: dashed; }
 .logi-bloque { border-color: var(--amber-text); }
 .logi-condition { display: inline-flex; align-items: center; gap: 4px; }
+.logi-noeud .chip { font-size: 0.68rem; padding: 2px 8px; }
+.logi-sorties { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 /* Fiche d'un circuit : chaque case porte ses boutons, et un contrôle s'ajoute là où il s'insère. */
 .logi-noeud > div:not(.logi-actions) { flex: 1; }
 .logi-noeud > .logi-actions { flex-direction: row; align-items: center; gap: 2px; flex: none; margin-left: auto; }
