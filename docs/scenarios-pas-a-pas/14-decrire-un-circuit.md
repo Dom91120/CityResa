@@ -623,13 +623,19 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
     « Convention éditée sans signature ». La case « Régler l'acompte », à droite du losange
     « Acompte dû ? », porte la pastille « Paiement attendu ».
 
-75. Revenez à la liste et ouvrez le circuit **Équipements sportifs**. Cliquez sur **Modifier
-    le parcours**.
+75. Revenez à la liste et ouvrez le circuit **Équipements sportifs**. Cliquez sur **Naissance
+    d'une demande**, en haut du parcours.
 
-    ✔ **Résultat attendu** : le formulaire s'ouvre avec l'interrupteur **Faire signer une
-    convention** activé et la naissance « Selon l'espace » : c'est le cycle complet.
+    ✔ **Résultat attendu** : la page n'a qu'une question, **Une demande naît**, réglée sur
+    « Selon l'espace ». La signature de la convention ne s'y règle pas : elle se retire sur le
+    logigramme. Cliquez sur **Annuler**.
 
-76. Désactivez **Faire signer une convention**, puis cliquez sur **Enregistrer**.
+76. Sur le logigramme, survolez la **corbeille** de la case « Signer la convention », puis
+    cliquez dessus et confirmez.
+
+    Au survol, la corbeille dit : « Ne plus faire signer de convention : l'accord confirme le
+    dossier, ou le place en « Paiement attendu » si un acompte est dû ».
+
 
     ✔ **Résultat attendu** : « Parcours enregistré dans le brouillon (sans convention à
     signer). » Le circuit porte **Brouillon v2** à côté de « v1 en service ». Le bandeau indique
@@ -650,14 +656,14 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
     **Abandonner le brouillon**.
 
     ✔ **Résultat attendu** : « Brouillon abandonné : le circuit reste sur la version en
-    service. » La case « Signer la convention » est revenue sur le logigramme, avec son
-    crayon.
+    service. » La case « Signer la convention » est revenue sur le logigramme, avec sa
+    corbeille.
 
 ## Ce qu'il faut retenir
 
 - Un circuit se modifie en **brouillon** et ne s'applique qu'une fois **publié**.
-- Le **parcours** d'un circuit de réservation se règle par trois questions (convention,
-  complément, naissance) et fait partie de la version, comme l'aiguillage et les contrôles.
+- Le **parcours** d'un circuit de réservation se règle sur le logigramme (la convention d'un clic,
+  la naissance par son crayon) et fait partie de la version, comme l'aiguillage et les contrôles.
 - La publication vérifie que chaque contrôle a quelqu'un pour y répondre.
 - Une relecture ou un visa **retient** l'acceptation ; un avis ne retient rien.
 - Un dossier garde la **version** de son circuit, sauf si l'agent le fait passer sur la

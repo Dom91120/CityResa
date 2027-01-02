@@ -457,8 +457,8 @@ démonstration.
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
 59. Dans la rubrique **ADMINISTRATION**, cliquez sur **Circuits et services**, puis ouvrez le
-    circuit **Subventions · associations sportives**. Cliquez sur **Modifier le parcours**,
-    désactivez **Passer par la commission**, enregistrez, puis cliquez sur
+    circuit **Subventions · associations sportives**. Sur le logigramme, cliquez sur la
+    **corbeille** de la case « Reporter l'avis de la commission », confirmez, puis cliquez sur
     **Publier**.
 
     ✔ **Résultat attendu** : le parcours du circuit n'a plus de case « Commission » : il
@@ -488,8 +488,8 @@ démonstration.
     ✔ **Résultat attendu** : statut **Votée**, sans passage par la commission. La délibération,
     elle, reste demandée : c'est elle qui attribue la subvention.
 
-64. Déconnectez-vous. Avec le compte administrateur, réactivez **Passer par la commission**
-    sur le circuit et publiez, pour retrouver le jeu de démonstration tel qu'il est décrit.
+64. Déconnectez-vous. Avec le compte administrateur, remettez le passage en commission
+    (le **+** de la note « Sans passage en commission », sur le logigramme du circuit) et publiez, pour retrouver le jeu de démonstration tel qu'il est décrit.
 
 ## Ce qu'il faut retenir
 

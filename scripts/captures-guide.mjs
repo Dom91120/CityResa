@@ -78,14 +78,24 @@ const MOIS_SUIVANT = (() => {
 const CAPTURES = [
   // Circuits et services
   { nom: "processus-circuits", compte: "admin", url: "/circuits-et-services", hauteur: 1100 },
-  { nom: "processus-services", compte: "admin", url: "/circuits-et-services?onglet=services", hauteur: 1000 },
+  {
+    nom: "processus-services",
+    compte: "admin",
+    url: "/circuits-et-services?onglet=services",
+    hauteur: 1000,
+  },
   {
     nom: "processus-delegations",
     compte: "admin",
     url: "/circuits-et-services?onglet=delegations",
     hauteur: 800,
   },
-  { nom: "processus-circuit", compte: "admin", url: "/circuits-et-services/circuits/3", hauteur: 1300 },
+  {
+    nom: "processus-circuit",
+    compte: "admin",
+    url: "/circuits-et-services/circuits/3",
+    hauteur: 1300,
+  },
   {
     nom: "processus-aiguillage",
     compte: "admin",
@@ -96,7 +106,7 @@ const CAPTURES = [
   {
     nom: "processus-parcours",
     compte: "admin",
-    url: "/circuits-et-services/circuits/8/parcours",
+    url: "/circuits-et-services/circuits/8/naissance",
     hauteur: 1100,
   },
   {

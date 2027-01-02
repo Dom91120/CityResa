@@ -50,11 +50,12 @@ export const BASCULES: Record<
   { retirer: string; remettre: string }
 > = {
   signature: {
-    retirer: "Ne plus faire signer de convention",
+    retirer:
+      "Ne plus faire signer de convention : l'accord confirme le dossier, ou le place en « Paiement attendu » si un acompte est dû",
     remettre: "Faire signer une convention",
   },
   commission: {
-    retirer: "Retirer le passage en commission",
+    retirer: "Retirer le passage en commission : l'instruction mène directement au vote",
     remettre: "Passer par la commission",
   },
 };

@@ -555,7 +555,7 @@ budget.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| a | Administrateur | **Circuits et services** › **Subventions · associations sportives** › **Modifier le parcours** : désactivez **Passer par la commission**, enregistrez, **Publier** (ch. 12.7). | Le parcours du circuit n'a plus de case « Commission » : il va d'« Instruction » à « Voté ». |
+| a | Administrateur | **Circuits et services** › **Subventions · associations sportives** : sur le logigramme, **corbeille** de la case « Reporter l'avis de la commission », confirmez, **Publier** (ch. 12.7). | Le parcours du circuit n'a plus de case « Commission » : il va d'« Instruction » à « Voté ». |
 | b | Karim | Sur S270002 encore **Déposé** (rechargez le jeu si vous avez joué la variante précédente) : enregistrez le **Secteur d'instruction** « Sport », puis **Prendre en instruction**. | Le secteur enregistré fait aiguiller le dossier de nouveau : il prend la version publiée à l'instant (un dossier garde sinon celle de son dépôt). La frise n'a pas de jalon « Commission » ; le bouton est **Enregistrer le vote**, pas **Soumettre à la commission**. |
 | c | Karim | **Enregistrer le vote** avec la date de la séance. | Votée, sans passage par la commission ; la fiche n'affiche pas le bloc « Avis de la commission ». Réactivez ensuite la commission sur le circuit et publiez. |
 
@@ -754,9 +754,9 @@ le décrit, on le simule, on le publie, on le vérifie.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | a | Administrateur | Circuit **Terrain multisport · réservation simple** : lisez le **Parcours du dossier**. | Sur le logigramme : le premier losange, « L'espace demande une validation ? », porte un crayon ; la boucle « Demande complète ? » est là, comme sur tout circuit, sans crayon ; la case « Accepter la demande », sans pastille, dit « Convention éditée sans signature » ; aucune case « Signer la convention » ; la case « Régler l'acompte », à droite du losange « Acompte dû ? », porte « Paiement attendu ». |
-| b | Administrateur | Circuit **Équipements sportifs** › **Modifier le parcours** : désactivez **Faire signer une convention**, **Enregistrer**. | « Parcours enregistré dans le brouillon (sans convention à signer). » Le circuit passe en **Brouillon v2** ; le bandeau dit « Depuis la v1 : Parcours modifié (sans convention à signer). » ; sur le parcours, intitulé « Parcours du dossier · brouillon v2 », la case « Signer la convention » a disparu du logigramme. |
+| b | Administrateur | Circuit **Équipements sportifs** : sur le logigramme, **corbeille** de la case « Signer la convention », confirmez. | « Parcours enregistré dans le brouillon (sans convention à signer). » Le circuit passe en **Brouillon v2** ; le bandeau dit « Depuis la v1 : Parcours modifié (sans convention à signer). » ; sur le parcours, intitulé « Parcours du dossier · brouillon v2 », la case « Signer la convention » a disparu du logigramme. |
 | c | Administrateur | **Simuler**, numéro R260007, case **Avec les brouillons**. Puis sans la case. | Sous le circuit retenu, **Parcours** : « Parcours réduit : sans convention à signer » ; sans la case : « Cycle complet ». |
-| d | Administrateur | Sur le circuit, menu « … » › **Abandonner le brouillon**. | « Brouillon abandonné : le circuit reste sur la version en service. » La case « Signer la convention » est revenue sur le logigramme, avec son crayon. |
+| d | Administrateur | Sur le circuit, menu « … » › **Abandonner le brouillon**. | « Brouillon abandonné : le circuit reste sur la version en service. » La case « Signer la convention » est revenue sur le logigramme, avec sa corbeille. |
 
 **Règles illustrées** — un circuit se modifie en brouillon et ne s'applique qu'une fois publié ;
 le parcours d'un circuit de réservation se règle par trois questions et fait partie de la version ;

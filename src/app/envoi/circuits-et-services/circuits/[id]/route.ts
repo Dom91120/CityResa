@@ -6,6 +6,7 @@ import {
   estParcoursOrigine,
   parcoursDeReglages,
   parcoursEffectif,
+  REGLAGES_ORIGINE,
   reglagesDeParcours,
   reglagesDuFormulaire,
   traitsParcours,
@@ -81,32 +82,25 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             await enregistrerBrouillon(id, admin.name, (d) => ({ ...d, condition, serviceId }));
             return ok("Aiguillage enregistré dans le brouillon.");
           }
-          case "parcours": {
-            if (c.objet === "subvention") {
-              const commission = coche(form, "commission");
-              // Le passage en commission est la règle : seul son retrait s'enregistre.
-              await enregistrerBrouillon(id, admin.name, ({ commission: _ancien, ...d }) =>
-                commission ? d : { ...d, commission: false as const },
-              );
-              return ok(
-                commission
-                  ? "Parcours enregistré dans le brouillon : les dossiers passent par la commission."
-                  : "Parcours enregistré dans le brouillon : de l'instruction au vote, sans commission.",
-              );
-            }
+          case "naissance": {
             if (c.objet !== "reservation")
-              throw new UserFacingError("Une campagne de créneaux n'a pas de parcours à régler.");
-            const parcours = parcoursDeReglages(
-              reglagesDuFormulaire({
-                signature: coche(form, "signature"),
-                depart: champ(form, "depart"),
-              }),
-            );
-            // Le cycle d'origine ne s'enregistre pas : un circuit sans parcours propre le suit.
-            await enregistrerBrouillon(id, admin.name, ({ parcours: _ancien, ...d }) =>
-              estParcoursOrigine(parcours) ? d : { ...d, parcours },
-            );
-            return ok(`Parcours enregistré dans le brouillon (${traitsParcours(parcours)}).`);
+              throw new UserFacingError(
+                "Seul un circuit de réservation règle la naissance de ses demandes.",
+              );
+            const depart = champ(form, "depart");
+            let traits = "";
+            // La signature garde son réglage (elle se règle sur le logigramme) ; un parcours
+            // personnalisé, que les réglages ne décrivent pas, repart du cycle complet.
+            await enregistrerBrouillon(id, admin.name, ({ parcours: ancien, ...d }) => {
+              const actuels = reglagesDeParcours(parcoursEffectif(ancien)) ?? REGLAGES_ORIGINE;
+              const parcours = parcoursDeReglages(
+                reglagesDuFormulaire({ signature: actuels.signature, depart }),
+              );
+              traits = traitsParcours(parcours);
+              // Le cycle d'origine ne s'enregistre pas : un circuit sans parcours propre le suit.
+              return estParcoursOrigine(parcours) ? d : { ...d, parcours };
+            });
+            return ok(`Naissance enregistrée dans le brouillon (${traits}).`);
           }
           // Un réglage du parcours retiré ou remis d'un clic, depuis le logigramme.
           case "parcours-bascule": {

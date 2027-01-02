@@ -260,7 +260,7 @@ export function basculerReglage(r: ReglagesParcours, cle: "signature"): Reglages
   return { ...r, [cle]: !r[cle] };
 }
 
-/** Les réglages lus d'un formulaire : un interrupteur et un choix de naissance. */
+/** Les réglages après le formulaire de naissance : la signature en place, la naissance choisie. */
 export function reglagesDuFormulaire(v: {
   signature: boolean;
   depart: string | null | undefined;

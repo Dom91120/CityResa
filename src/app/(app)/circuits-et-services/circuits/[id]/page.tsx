@@ -200,9 +200,9 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
           }
           icone="workflow"
           droite={
-            ecrit && c.objet !== "campagne" ? (
-              <a href={`${ici}/parcours`} className="btn btn-sm btn-outline-secondary">
-                <Icone nom="pencil" taille={13} /> Modifier le parcours
+            ecrit && c.objet === "reservation" ? (
+              <a href={`${ici}/naissance`} className="btn btn-sm btn-outline-secondary">
+                <Icone nom="pencil" taille={13} /> Naissance d'une demande
               </a>
             ) : undefined
           }
@@ -221,7 +221,7 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
                   : `Aucun service : ${CYCLES[c.objet].sansService}`,
                 ...(personnalise
                   ? [
-                      "Parcours personnalisé, venu d'un import : il ne correspond à aucun réglage de l'écran « Modifier le parcours ».",
+                      "Parcours personnalisé, venu d'un import : il ne se règle pas sur le dessin. Enregistrer « Naissance d'une demande » le remplace par le cycle complet.",
                     ]
                   : []),
               ],
@@ -230,7 +230,7 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
                   <Icone nom="pencil" taille={13} /> Modifier
                 </a>
               ) : null,
-              lienParcours: ecrit && c.objet !== "campagne" ? `${ici}/parcours` : undefined,
+              lienNaissance: ecrit && c.objet === "reservation" ? `${ici}/naissance` : undefined,
               lienEtape: ecrit ? (e) => `${ici}/etape?cle=${e.cle}` : undefined,
               actionsEtape: ecrit
                 ? (e) => (

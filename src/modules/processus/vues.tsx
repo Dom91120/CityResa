@@ -187,8 +187,8 @@ export type ReglageLogigramme = {
   entree?: string[];
   /** Le bouton de la case d'aiguillage. */
   actionsEntree?: React.ReactNode;
-  /** L'adresse de « Modifier le parcours » : un crayon sur chaque réglage lu dans le dessin. */
-  lienParcours?: string;
+  /** L'adresse de « Naissance d'une demande » : un crayon sur ce réglage, lu dans le dessin. */
+  lienNaissance?: string;
   /** Les boutons d'un contrôle. */
   actionsEtape?: (e: Etape) => React.ReactNode;
   /** L'adresse du formulaire d'un contrôle. */
@@ -229,20 +229,22 @@ function Case({
       </a>
     ) : null;
   const r = n.reglage;
-  const crayon =
-    r && reglage?.lienParcours ? (
-      <>
-        <a
-          href={reglage.lienParcours}
-          className="btn btn-ghost btn-icone btn-sm"
-          title="Modifier ce réglage du parcours"
-          aria-label={`Modifier le parcours : ${n.titre ?? n.texte}`}
-        >
-          <Icone nom="pencil" taille={14} />
-        </a>
-        {r.cle !== "naissance" ? reglage.bascule?.(r.cle, r.actif) : null}
-      </>
-    ) : null;
+  // La naissance a trois réponses : un crayon ouvre son formulaire. Les autres réglages se
+  // retirent ou se remettent d'un clic.
+  const crayon = !r ? null : r.cle === "naissance" ? (
+    reglage?.lienNaissance ? (
+      <a
+        href={reglage.lienNaissance}
+        className="btn btn-ghost btn-icone btn-sm"
+        title="Modifier la naissance d'une demande"
+        aria-label={`Modifier la naissance d'une demande : ${n.titre ?? n.texte}`}
+      >
+        <Icone nom="pencil" taille={14} />
+      </a>
+    ) : null
+  ) : (
+    (reglage?.bascule?.(r.cle, r.actif) ?? null)
+  );
   if (n.genre === "note")
     return (
       <div className="diag-note" style={{ left: n.x, top: n.y, maxWidth: n.l, height: n.h }}>
