@@ -54,6 +54,12 @@ Base locale : conteneur Docker `cityresa-pg` (PostgreSQL 18, port 5435) ; voir `
   statut de naissance ; `src/server/parcours-circuit.ts` ; pour une subvention, le passage en
   commission, `src/lib/subventions.ts`). Les écrans lisent le parcours du dossier, ils ne
   supposent pas le cycle complet.
+- Workflow libre (cahier des charges § 9, en cours, lot 1 livré) : un circuit de réservation
+  enregistre ses statuts, ses passages et sa naissance (`src/lib/workflow.ts` ; clé `workflow`
+  de la définition, écrite par `ecrireDefinition`). Un statut appartient à une **famille** (une
+  par statut principal du socle) ou est une **attente** rattachée à un statut principal. Tant
+  que les lots 2 et 3 ne sont pas finis, le workflow du dossier est celui que décrit son
+  `Parcours` ; `changerStatut` décide déjà par la famille du statut d'arrivée.
 - Vocabulaire, à l'écran comme dans la documentation : **statut** (la pastille), **passage**
   (d'un statut à un autre), **contrôle** (relecture, avis ou visa d'un circuit : « Mes
   contrôles »), **étape** ou jalon (une position sur la frise, rien d'autre). Le code, les

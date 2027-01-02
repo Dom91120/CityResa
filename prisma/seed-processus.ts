@@ -16,6 +16,7 @@ import {
   type Condition,
   type Definition,
   type Etape,
+  ecrireDefinition,
   libelleIntervenant,
   lireDefinition,
   NATURES,
@@ -343,7 +344,7 @@ async function creerCircuitParcoursReduitDemo(): Promise<number> {
         create: {
           numero: 1,
           status: "publiee",
-          definition: def as unknown as Prisma.InputJsonValue,
+          definition: ecrireDefinition(def, "reservation") as unknown as Prisma.InputJsonValue,
           createdBy: AUTEUR,
           publiePar: AUTEUR,
           publieAt: new Date(),
@@ -694,7 +695,7 @@ export async function creerProcessusDemo(motDePasse?: string): Promise<Record<st
           create: {
             numero: 1,
             status: "publiee",
-            definition: def as unknown as Prisma.InputJsonValue,
+            definition: ecrireDefinition(def, "reservation") as unknown as Prisma.InputJsonValue,
             createdBy: AUTEUR,
             publiePar: AUTEUR,
             publieAt: new Date(),

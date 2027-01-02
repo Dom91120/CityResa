@@ -1147,6 +1147,79 @@ utilisable entre deux :
 - **La convention se règle sur le logigramme, le 2 janvier 2027** — L'interrupteur « Faire signer une convention » du formulaire doublait la corbeille et le « + » du dessin : il est retiré. Le formulaire ne garde que la naissance d'une demande, seul réglage à trois réponses ; la page s'appelle « Naissance d'une demande » (adresse `/circuits-et-services/circuits/[id]/naissance`, action `naissance` ; l'ancienne adresse `/parcours` et l'action `parcours` n'existent plus). Elle conserve la signature en place ; sur un parcours « personnalisé », elle repart du cycle complet. Pour une subvention, le formulaire ne portait que l'interrupteur « Passer par la commission », lui aussi sur le dessin : la page disparaît pour ce type de circuit. Les cases réglables ne portent plus de crayon, seulement la corbeille ou le « + », dont l'info-bulle dit ce que le retrait entraîne ; le crayon reste sur le losange de naissance.
 - **Plus de visa avant une facture, le 2 janvier 2027** — Information de la Ville : il n'y a jamais de visa avant l'émission d'une facture. Le moment « avant l'émission d'une facture » (lot 23) est retiré : un circuit de réservation n'admet plus que cinq moments. L'émission à la main (`Facturer l'acompte`, le solde, la caution) ne consulte plus le circuit, et les factures d'office (signature, confirmation, solde planifié) ne sont plus retenues (`factureRetenue` supprimée ; plus d'entrée « Facture en attente » à l'historique). Le contrôle de démonstration « Visa facturation » (à partir de 1 000 €) quitte le circuit « Salles · particuliers et entreprises ». La migration `20270102150000_retrait_visa_facturation` retire ces contrôles de toutes les versions enregistrées et supprime les contrôles de dossier qu'ils avaient ouverts ; à la lecture et à l'import, un contrôle de ce moment est écarté (`MOMENTS_RETIRES`) au lieu d'être rangé avant l'acceptation. Scénarios 3, 14 (partie M, reportée sur « Visa retenue caution ») et 16 (partie F) réécrits ; question A8 aux services mise à jour.
 
+#### Workflow libre : un circuit décrit ses propres statuts (décidé le 2 janvier 2027)
+
+**Décision** — La Ville veut un éditeur de workflow libre : un circuit doit pouvoir créer de
+vrais statuts nouveaux (pastille, boutons, courriels, place dans les listes), des passages et
+des losanges, et non plus seulement restreindre le cycle de l'application. Les circuits
+existants sont repris et convertis.
+
+**Principes retenus**
+
+- Un statut est libre (clé, nom, couleur, aide) mais appartient à une **famille**, parmi les
+  huit que l'application sait traiter, une par statut principal du socle : en instruction
+  (`a_traiter`), acceptée, paiement attendu (`a_regler`), confirmée, terminée, refusée,
+  annulée, archivée. C'est la famille qui dira au reste de l'application si le créneau est
+  occupé, si l'on peut facturer, si le dossier est clos.
+- Un statut est **principal** (sa pastille, un jalon possible sur la frise) ou d'**attente** :
+  rattaché à un statut principal de sa famille, il s'affiche en seconde pastille, sans jalon,
+  et dit qui est attendu (l'usager, un service, un tiers). « Complément demandé » est la
+  première attente.
+- Un **contrôle** (relecture, avis, visa) reste ce qu'il est : il se pose avant un passage.
+- La frise d'un dossier se construira à partir de son circuit : deux circuits, deux frises.
+- Vocabulaire : « statut », « passage », « contrôle », « étape » gardent leur sens ; s'ajoutent
+  « famille » et « attente ».
+
+**Découpage**
+
+| Lot | Contenu | Visible à l'écran |
+| --- | --- | --- |
+| 1 | Le modèle : un circuit décrit ses statuts, ses passages et sa naissance ; conversion des circuits existants | Non |
+| 2 | Le dossier lit ses boutons, ses passages et sa frise dans le circuit ; les effets (convention, facture, libération des créneaux) suivent la famille d'arrivée | Non |
+| 3 | Le reste de l'application raisonne par famille : listes, filtres, planning, paiements, statistiques, tâches | Non |
+| 4 | L'éditeur, sur le logigramme : ajouter, renommer, supprimer un statut, un passage, un losange ; contrôle de cohérence | Oui |
+| 5 | Portail de l'usager, frise et courriels des statuts créés | Oui |
+| 6 | Subventions et campagnes de créneaux | Oui |
+
+**Lot 1, livré le 2 janvier 2027** — Règles pures dans `src/lib/workflow.ts` : le type
+`Workflow` (`naissance` : où naît une demande sur un espace qui demande une validation, et
+sur les autres ; `statuts` ; `passages`), les huit `FAMILLES`, les neuf `STATUTS_SOCLE`,
+`lireWorkflow` (écarte l'illisible), `controlerWorkflow` (un statut qui clôt, une naissance en
+instruction ou confirmée, chaque statut atteignable et pouvant finir archivé, une attente
+tenue à son statut principal par un aller et un retour, rien ne part d'un statut archivé).
+La définition d'un circuit de réservation s'enregistre désormais avec sa clé `workflow`, à la
+place de `parcours` (`ecrireDefinition` : brouillon, reprise d'une version, nouveau circuit,
+amorçage, jeu de démonstration, fichier d'export) ; même le Circuit standard décrit ses neuf
+statuts et ses vingt-deux passages. La migration `20270102180000_workflow_circuits` convertit
+toutes les versions enregistrées ; elle a été comparée à la conversion TypeScript sur les
+versions de la base et sur quatorze cas fabriqués (parcours d'avant janvier 2027 sans
+complément, clé `signee`, départ impossible), sans écart.
+
+Limite voulue du lot 1 : le moteur exécute encore le `Parcours`, que `lireDefinition` tire du
+workflow (`parcoursDeWorkflow`). Un workflow qui emploie un statut hors du socle se lit et se
+contrôle, mais ne s'exécute pas : son import est refusé (« … que cette version de CityRésa ne
+sait pas encore exécuter »). Un fichier d'export d'avant le lot (clé `parcours`) s'importe
+toujours. Rien ne change à l'écran.
+
+**Lot 2, première partie, livrée le 2 janvier 2027** — Le moteur de changement de statut
+(`changerStatut`, `src/server/reservations.ts`) lit le workflow du dossier
+(`workflowDuDossier`) : le passage demandé y est cherché, et ce qu'il déclenche dépend de la
+**famille** du statut d'arrivée, non de son nom (décision et date, motif de refus ou
+d'annulation, créneaux libérés, option levée, caution attendue, frais d'annulation, affectation
+du personnel, convention, factures, courriels). Le message d'une demande de complément part
+pour toute attente de l'usager. Règles pures ajoutées à `src/lib/workflow.ts` :
+`statutDe`, `familleDe`, `principalDe`, `passagesDe`, `passagesOuverts`,
+`faitSigner`, `statutDeFamille`, `statutEffectif`, `refusDePassage` ; un test
+vérifie qu'elles décident comme l'ancien parcours pour chaque réglage, chaque statut, avec et
+sans signature, avec et sans acompte. Un statut du socle que le circuit ne décrit pas
+(l'attente d'un paiement sur un circuit sans signature) se lit dans le socle. La clé d'un
+statut tient en seize caractères, largeur de la colonne `status`.
+
+Reste à faire dans le lot 2 : les contrôles de circuit posés avant un refus ou une annulation
+(`src/modules/reservations/routes.ts`, encore sur le nom du statut), les boutons et les
+pastilles de la fiche, la frise. Le workflow du dossier est encore celui que décrit son
+parcours : il se lira tel qu'enregistré à la fin du lot 3.
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une

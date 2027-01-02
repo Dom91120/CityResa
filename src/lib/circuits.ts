@@ -19,6 +19,13 @@ import {
   permetComplement,
   traitsParcours,
 } from "@/lib/parcours-circuit";
+import {
+  controlerWorkflow,
+  lireWorkflow,
+  parcoursDeWorkflow,
+  type Workflow,
+  workflowDeParcours,
+} from "@/lib/workflow";
 
 // ── Critères ──
 
@@ -568,6 +575,7 @@ export type Definition = {
   /**
    * Les statuts et les passages propres à ce circuit de réservation. Absent : le dossier suit
    * le cycle d'origine (`parcoursEffectif`). Lu par le serveur pour décider des passages (§ 9, lot 3a).
+   * En base et dans un fichier d'export, il s'écrit en workflow (`ecrireDefinition`).
    */
   parcours?: Parcours;
   /**
@@ -583,6 +591,31 @@ export function passeEnCommission(def: Pick<Definition, "commission"> | null | u
 }
 
 export const DEFINITION_VIDE: Definition = { condition: null, serviceId: null, etapes: [] };
+
+/** Une définition telle qu'elle s'enregistre : le parcours d'une réservation y est un workflow. */
+export type DefinitionEcrite = Omit<Definition, "parcours"> & { workflow?: Workflow };
+
+/**
+ * La définition à enregistrer en base ou dans un fichier. Un circuit de réservation y décrit
+ * toujours son workflow (statuts, passages, naissance), même quand il suit le cycle d'origine :
+ * c'est le circuit qui porte ses statuts, non l'application (« Workflow libre », lot 1).
+ */
+export function ecrireDefinition(def: Definition, objet: Objet): DefinitionEcrite {
+  const { parcours, ...reste } = def;
+  return objet === "reservation"
+    ? { ...reste, workflow: workflowDeParcours(parcoursEffectif(parcours)) }
+    : reste;
+}
+
+/**
+ * Le parcours d'une définition enregistrée : celui de son workflow, ou, pour un enregistrement
+ * ou un fichier d'avant le workflow, celui de sa clé `parcours`. Un workflow que le moteur ne
+ * sait pas encore exécuter (statuts hors du socle) est ignoré : le cycle d'origine s'applique.
+ */
+function lireParcoursEnregistre(brut: { workflow?: unknown; parcours?: unknown } | null) {
+  const w = lireWorkflow(brut?.workflow);
+  return lireParcours(w ? parcoursDeWorkflow(w) : brut?.parcours);
+}
 
 function lireIntervenant(brut: unknown): Intervenant | null {
   const b = (brut ?? {}) as { type?: unknown; id?: unknown; role?: unknown };
@@ -654,7 +687,9 @@ export function lireDefinition(brut: unknown): Definition {
     });
   }
   const serviceId = Number(b.serviceId);
-  const parcours = lireParcours((brut as { parcours?: unknown } | null)?.parcours);
+  const parcours = lireParcoursEnregistre(
+    brut as { workflow?: unknown; parcours?: unknown } | null,
+  );
   return {
     condition: lireCondition(b.condition),
     serviceId: Number.isInteger(serviceId) && serviceId > 0 ? serviceId : null,
@@ -853,7 +888,13 @@ export function controler(
   if (def.serviceId && !ref.services.has(def.serviceId))
     erreurs.push("Le service désigné n'existe plus ou n'est plus actif.");
   // Un parcours incohérent laisserait des dossiers sans issue (§ 9, lot 3d).
-  if (def.parcours) erreurs.push(...controlerParcours(def.parcours).map((e) => `Parcours : ${e}`));
+  if (def.parcours) {
+    const duParcours = controlerParcours(def.parcours);
+    // Le workflow se contrôle aussi pour lui-même : ce sont ses règles qui vaudront seules
+    // quand un circuit décrira des statuts hors du socle.
+    const duWorkflow = duParcours.length ? [] : controlerWorkflow(workflowDeParcours(def.parcours));
+    erreurs.push(...[...duParcours, ...duWorkflow].map((e) => `Parcours : ${e}`));
+  }
   const dependDuService = def.etapes.some(
     (e) => e.intervenant.type === "service_dossier" || e.intervenant.type === "responsable_dossier",
   );
@@ -1094,7 +1135,7 @@ export type ExportCircuit = {
   objet: Objet;
   name: string;
   description: string | null;
-  definition: Definition;
+  definition: DefinitionEcrite;
   references: { services: Record<string, string>; delegations: Record<string, string> };
 };
 
@@ -1125,7 +1166,7 @@ export function exporterCircuit(
     objet: c.objet,
     name: c.name,
     description: c.description,
-    definition: def,
+    definition: ecrireDefinition(def, c.objet),
     references: { services, delegations },
   };
 }
@@ -1152,6 +1193,15 @@ export function lireImportCircuit(
   const lue = lireDefinition(b.definition);
   const erreurs: string[] = [];
   const avertissements: string[] = [];
+  // Un workflow aux statuts libres se lit déjà, mais ne s'exécute pas encore : l'importer
+  // ramènerait le circuit au cycle d'origine sans le dire.
+  const workflow = lireWorkflow((b.definition as { workflow?: unknown } | undefined)?.workflow);
+  if (workflow && !parcoursDeWorkflow(workflow))
+    return {
+      erreurs: [
+        "Ce fichier décrit des statuts ou des passages que cette version de CityRésa ne sait pas encore exécuter.",
+      ],
+    };
   const noms = (b.references ?? {}) as Partial<ExportCircuit["references"]>;
   const retrouver = (
     id: number,

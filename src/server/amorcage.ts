@@ -8,6 +8,8 @@
 import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import type { Prisma } from "@/generated/prisma/client";
+import { DEFINITION_VIDE, ecrireDefinition } from "@/lib/circuits";
 import { PERMISSION_CATEGORIES, REFERENTIAL_SEEDS, ROLE_SEEDS } from "@/lib/constantes";
 import { seedSaison } from "@/server/calendrier";
 import { getSettings, saveSettings, seedFromEnv } from "@/server/config-store";
@@ -215,7 +217,10 @@ export async function seedCircuitStandard(): Promise<void> {
         create: {
           numero: 1,
           status: "publiee",
-          definition: { condition: null, serviceId: null, etapes: [] },
+          definition: ecrireDefinition(
+            DEFINITION_VIDE,
+            "reservation",
+          ) as unknown as Prisma.InputJsonValue,
           createdBy: "Installation",
           publiePar: "Installation",
           publieAt: new Date(),

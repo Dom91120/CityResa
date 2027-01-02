@@ -1,5 +1,5 @@
 import type { Prisma } from "@/generated/prisma/client";
-import { DEFINITION_VIDE, lireObjet } from "@/lib/circuits";
+import { DEFINITION_VIDE, ecrireDefinition, lireObjet } from "@/lib/circuits";
 import { champ, champOuNull } from "@/lib/forms-util";
 import { auditRecord } from "@/server/audit";
 import { prisma } from "@/server/db";
@@ -36,7 +36,10 @@ export async function POST(req: Request) {
             create: {
               numero: 1,
               status: "brouillon",
-              definition: DEFINITION_VIDE as unknown as Prisma.InputJsonValue,
+              definition: ecrireDefinition(
+                DEFINITION_VIDE,
+                objet,
+              ) as unknown as Prisma.InputJsonValue,
               createdBy: admin.name,
             },
           },

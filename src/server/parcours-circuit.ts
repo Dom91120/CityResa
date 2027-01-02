@@ -13,6 +13,7 @@ import {
   type Parcours,
   parcoursEffectif,
 } from "@/lib/parcours-circuit";
+import { type Workflow, workflowDeParcours } from "@/lib/workflow";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { enabledIn } from "@/server/features";
@@ -24,6 +25,15 @@ export async function parcoursDuDossier(d: { circuitVersionId: number | null }):
     select: { definition: true },
   });
   return parcoursEffectif(version ? lireDefinition(version.definition).parcours : null);
+}
+
+/**
+ * Le workflow que suit un dossier : ses statuts, ses passages, sa naissance. Tant que le moteur
+ * n'exécute que les statuts du socle (« Workflow libre », lots 2 et 3), c'est celui que décrit
+ * son parcours ; il se lira tel qu'enregistré quand tout raisonnera par famille.
+ */
+export async function workflowDuDossier(d: { circuitVersionId: number | null }): Promise<Workflow> {
+  return workflowDeParcours(await parcoursDuDossier(d));
 }
 
 /**

@@ -40,16 +40,18 @@ import { paieDAvance, tauxGeneralAcompte } from "@/lib/facturation";
 import { dateHeure, dateMoyenne, montant, plage } from "@/lib/libelles";
 import { proposable, retenuesDossier, retenuSurCreneaux } from "@/lib/materiel-stock";
 import { STATUTS_OPTION } from "@/lib/options";
-import {
-  PARCOURS_ORIGINE,
-  type Parcours,
-  passagesOuverts,
-  refusDePassage,
-  statutDepart,
-  statutEffectif,
-} from "@/lib/parcours-circuit";
+import { PARCOURS_ORIGINE, statutDepart } from "@/lib/parcours-circuit";
 import { variablesService } from "@/lib/services";
 import { calculerDevis, type Devis } from "@/lib/tarification";
+import {
+  familleDe,
+  passagesOuverts,
+  refusDePassage,
+  statutDe,
+  statutEffectif,
+  WORKFLOW_ORIGINE,
+  type Workflow,
+} from "@/lib/workflow";
 import { auditRecord } from "@/server/audit";
 import { joursExclus } from "@/server/calendrier";
 import { getSettings } from "@/server/config-store";
@@ -63,7 +65,7 @@ import { type Attachment, envoyerDepuisModele } from "@/server/mailer";
 import { invalidateNavCounts } from "@/server/nav";
 import { notifier, notifierAgents } from "@/server/notifications";
 import { prochainNumero } from "@/server/numerotation";
-import { parcoursDuDossier } from "@/server/parcours-circuit";
+import { workflowDuDossier } from "@/server/parcours-circuit";
 import { verifierPieces } from "@/server/pieces";
 
 export const INCLUDE_RESERVATION = {
@@ -952,25 +954,27 @@ export async function historiser(
 }
 
 /**
- * Les statuts atteignables depuis l'actuel : les passages du parcours du dossier (celui de sa
+ * Les statuts atteignables depuis l'actuel : les passages du workflow du dossier (celui de sa
  * version de circuit, le cycle d'origine à défaut), avec les modules actifs.
  */
 export function transitionsPossibles(
   r: { status: string },
   settings: { SIGNATURE_ENABLED: boolean },
-  parcours: Parcours = PARCOURS_ORIGINE,
-): ReservationStatus[] {
-  return passagesOuverts(parcours, r.status, settings.SIGNATURE_ENABLED);
+  workflow: Workflow = WORKFLOW_ORIGINE,
+): string[] {
+  return passagesOuverts(workflow, r.status, settings.SIGNATURE_ENABLED);
 }
 
 /**
  * Change le statut d'un dossier : vérifie la transition, enregistre la décision, envoie
- * les courriels, pose les notifications. `motif` pour un refus ou une annulation,
+ * les courriels, pose les notifications. Le passage se lit dans le workflow du dossier ; ce
+ * qu'il déclenche dépend de la FAMILLE du statut d'arrivée, non de son nom (« Workflow
+ * libre », lot 2) : un statut que le circuit a créé agit comme ceux de sa famille. `motif` pour un refus ou une annulation,
  * `message` pour une demande d'informations.
  */
 export async function changerStatut(
   id: number,
-  nouveau: ReservationStatus,
+  nouveau: string,
   acteur: CurrentUser | { name: string; isAgent: boolean },
   opts: {
     motif?: string;
@@ -984,17 +988,22 @@ export async function changerStatut(
   const r = await chargerReservation(id);
   if (!r) throw new UserFacingError("Réservation introuvable.");
   const cfg = await getSettings();
-  const parcours = await parcoursDuDossier(r);
+  const workflow = await workflowDuDossier(r);
+  // Un passage d'office (clôture, réquisition, option échue) mène à tout statut connu.
   const admis = opts.parSysteme
-    ? Object.keys(RESERVATION_STATUS)
-    : transitionsPossibles(r, cfg, parcours);
+    ? statutDe(workflow, nouveau)
+      ? [nouveau]
+      : []
+    : transitionsPossibles(r, cfg, workflow);
   if (!admis.includes(nouveau))
-    throw new UserFacingError(refusDePassage(parcours, r.status as ReservationStatus, nouveau));
+    throw new UserFacingError(refusDePassage(workflow, r.status, nouveau));
+  const famAvant = familleDe(workflow, r.status);
+  const famVoulu = familleDe(workflow, nouveau);
   const now = new Date();
   // Une acceptation (re)vérifie la disponibilité : un autre dossier a pu être confirmé entre-temps.
   if (
-    ["acceptee", "confirmee", "a_regler"].includes(nouveau) &&
-    !["acceptee", "confirmee", "a_regler"].includes(r.status)
+    ["acceptee", "confirmee", "a_regler"].includes(famVoulu ?? "") &&
+    !["acceptee", "confirmee", "a_regler"].includes(famAvant ?? "")
   ) {
     const c = await verifierDisponibilite(
       r.espace,
@@ -1015,55 +1024,56 @@ export async function changerStatut(
   // acceptation confirme d'emblée ; et « Signée » ne se pose pas sur un parcours qui l'ignore.
   // Sur un parcours sans signature, un acompte attendu retient le dossier jusqu'à son règlement.
   const effectif = statutEffectif(
-    parcours,
+    workflow,
     nouveau,
     enabledIn(cfg, "signature"),
     acompteAttendu(r, enabledIn(cfg, "paiements")),
   );
   /** Acceptée sans convention à signer, paiement attendu : « Signée » en base, sans signature. */
-  const accepteeARegler = effectif === "a_regler" && nouveau === "acceptee";
+  const fam = familleDe(workflow, effectif);
+  const accepteeARegler = fam === "a_regler" && famVoulu === "acceptee";
   const data: Prisma.ReservationUpdateInput = { status: effectif };
   // La décision : l'acceptation (ou la confirmation directe), ou le refus, qui la remplace.
   if (
-    effectif === "refusee" ||
-    ((["acceptee", "confirmee"].includes(effectif) || accepteeARegler) && !r.decisionAt)
+    fam === "refusee" ||
+    ((["acceptee", "confirmee"].includes(fam ?? "") || accepteeARegler) && !r.decisionAt)
   ) {
     data.decisionAt = now;
     data.decisionBy = acteur.name;
   }
   // Une demande refusée puis rouverte attend une nouvelle décision.
-  if (r.status === "refusee" && effectif === "a_traiter") {
+  if (famAvant === "refusee" && fam === "a_traiter") {
     data.decisionAt = null;
     data.decisionBy = null;
     // Le motif reste dans l'historique ; sur le dossier, il dirait encore « refusé » une fois archivé.
     data.refusalReason = null;
   }
-  if (effectif === "refusee") data.refusalReason = opts.motif ?? null;
-  if (effectif === "annulee") {
+  if (fam === "refusee") data.refusalReason = opts.motif ?? null;
+  if (fam === "annulee") {
     data.cancelReason = opts.motif ?? null;
     data.cancelledAt = now;
     data.cancelledBy = acteur.name;
   }
-  if (effectif === "archivee") data.archivedAt = now;
-  if (effectif === "annulee" || effectif === "refusee")
+  if (fam === "archivee") data.archivedAt = now;
+  if (fam === "annulee" || fam === "refusee")
     data.creneaux = { updateMany: { where: {}, data: { status: "annule" } } };
   // Un dossier acquis n'est plus une option.
-  if (["a_regler", "confirmee"].includes(effectif) && r.optionExpiresAt)
+  if (["a_regler", "confirmee"].includes(fam ?? "") && r.optionExpiresAt)
     data.optionExpiresAt = null;
   // Une caution demandée entre dans son cycle dès que le dossier est acquis.
   if (
-    ["acceptee", "a_regler", "confirmee"].includes(effectif) &&
+    ["acceptee", "a_regler", "confirmee"].includes(fam ?? "") &&
     r.caution > 0 &&
     r.cautionStatus === "aucune"
   )
     data.cautionStatus = "attendue";
   // Frais d'annulation selon le barème, pour un dossier acquis ; l'agent peut y renoncer.
   const frais =
-    effectif === "annulee" && !opts.sansFrais && enabledIn(cfg, "paiements")
+    fam === "annulee" && !opts.sansFrais && enabledIn(cfg, "paiements")
       ? fraisPrevus(r, lireBareme(cfg.ANNULATION_BAREME), now)
       : null;
   await prisma.reservation.update({ where: { id }, data });
-  const libelle = RESERVATION_STATUS[accepteeARegler ? "acceptee" : effectif].label;
+  const libelle = statutDe(workflow, accepteeARegler ? nouveau : effectif)?.label ?? effectif;
   await historiser(
     id,
     libelle,
@@ -1073,7 +1083,7 @@ export async function changerStatut(
     acteur.name,
   );
   // Les créneaux libérés intéressent la liste d'attente de l'espace.
-  if (effectif === "annulee" || effectif === "refusee") {
+  if (fam === "annulee" || fam === "refusee") {
     const { cloreEtapesOuvertes } = await import("@/server/circuits");
     await cloreEtapesOuvertes(id, acteur.name).catch((e) => console.error("[circuit]", e));
     const { notifierLiberation } = await import("@/server/liste-attente");
@@ -1086,8 +1096,8 @@ export async function changerStatut(
   invalidateNavCounts();
   // Un dossier qui devient ferme : le personnel de service est affecté ou proposé.
   if (
-    STATUTS_FERMES.includes(effectif) &&
-    !STATUTS_FERMES.includes(r.status as ReservationStatus) &&
+    STATUTS_FERMES.includes(fam as ReservationStatus) &&
+    !STATUTS_FERMES.includes(famAvant as ReservationStatus) &&
     enabledIn(cfg, "personnel")
   ) {
     const { affecterDossier } = await import("@/server/affectation");
@@ -1095,7 +1105,7 @@ export async function changerStatut(
   }
   const maj = (await chargerReservation(id)) as ReservationComplete;
 
-  if (effectif === "acceptee") {
+  if (fam === "acceptee") {
     const { genererConvention } = await import("@/server/convention");
     await genererConvention(maj, acteur.name);
     const apres = (await chargerReservation(id)) as ReservationComplete;
@@ -1107,7 +1117,7 @@ export async function changerStatut(
     await courrielConventionASigner(apres);
     return apres;
   }
-  if (effectif === "confirmee") {
+  if (fam === "confirmee") {
     if (!r.conventionDocumentId) {
       const { genererConvention } = await import("@/server/convention");
       await genererConvention(maj, acteur.name).catch((e) => console.error("[convention]", e));
@@ -1122,7 +1132,7 @@ export async function changerStatut(
     await courrielUsager(apres, "reservation_confirmee");
     return (await chargerReservation(id)) as ReservationComplete;
   }
-  if (effectif === "a_regler") {
+  if (fam === "a_regler") {
     let dossier = maj;
     if (accepteeARegler) {
       // Pas de signature sur ce parcours : la convention se range au dossier, et l'usager
@@ -1141,15 +1151,15 @@ export async function changerStatut(
     if ((await sansEchec(demarrerFacturation(dossier, acteur.name))) || accepteeARegler)
       return (await chargerReservation(id)) as ReservationComplete;
   }
-  if (effectif === "terminee") {
+  if (fam === "terminee") {
     // L'événement a eu lieu : le solde part s'il n'est pas déjà émis.
     const { emettreSoldeSiDu } = await import("@/server/facturation");
     if (await sansEchec(emettreSoldeSiDu(maj, acteur.name)))
       return (await chargerReservation(id)) as ReservationComplete;
   }
-  if (effectif === "refusee")
+  if (fam === "refusee")
     await courrielUsager(maj, "reservation_refusee", { motif: opts.motif ?? "non précisé" });
-  if (effectif === "annulee") {
+  if (fam === "annulee") {
     // Les factures encore dues tombent avec la réservation ; les frais font l'objet d'une facture propre.
     // Une facture s'annule par un avoir, toujours envoyé à l'usager : c'est la pièce qui en tient
     // lieu ; une caution non réglée, d'un changement de statut.
@@ -1191,7 +1201,8 @@ export async function changerStatut(
         r.serviceId,
       );
   }
-  if (effectif === "en_traitement" && opts.message) {
+  // Une attente de l'usager (« Complément demandé ») lui porte le message de l'agent.
+  if (statutDe(workflow, effectif)?.attente?.qui === "usager" && opts.message) {
     await ajouterMessage(id, acteur, opts.message, false);
     await courrielUsager(maj, "reservation_infos", { message: opts.message });
   }

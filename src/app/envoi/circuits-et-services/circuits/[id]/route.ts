@@ -1,5 +1,11 @@
 import type { Prisma } from "@/generated/prisma/client";
-import { controler, deplacerEtape, lireDefinition, lireImportCircuit } from "@/lib/circuits";
+import {
+  controler,
+  deplacerEtape,
+  ecrireDefinition,
+  lireDefinition,
+  lireImportCircuit,
+} from "@/lib/circuits";
 import { champ, champOuNull, coche, idOuNull, parseInt_ } from "@/lib/forms-util";
 import {
   basculerReglage,
@@ -238,7 +244,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
                 circuitId: id,
                 numero: c.versions[0].numero + 1,
                 status: "brouillon",
-                definition: lireDefinition(v.definition) as unknown as Prisma.InputJsonValue,
+                definition: ecrireDefinition(
+                  lireDefinition(v.definition),
+                  c.objet,
+                ) as unknown as Prisma.InputJsonValue,
                 createdBy: admin.name,
                 note: `Reprise de la version ${v.numero}`,
               },

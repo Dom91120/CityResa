@@ -16,6 +16,7 @@ import {
   type Definition,
   type Etape,
   type EtatEtape,
+  ecrireDefinition,
   etapesApplicables,
   etapesRetenant,
   etatEtape,
@@ -25,6 +26,7 @@ import {
   type Libelles,
   libelleIntervenant,
   lireDefinition,
+  lireObjet,
   type Moment,
   NATURES,
   type Objet,
@@ -1245,6 +1247,12 @@ export async function attenduSur(
 
 // ── Versions ──
 
+/** La définition telle qu'elle s'enregistre pour ce circuit (son workflow, pour une réservation). */
+async function aEcrire(circuitId: number, definition: Definition) {
+  const c = await prisma.circuit.findUnique({ where: { id: circuitId }, select: { objet: true } });
+  return ecrireDefinition(definition, lireObjet(c?.objet));
+}
+
 /** La version en cours de rédaction d'un circuit, créée au besoin depuis la version publiée. */
 export async function brouillonDe(
   circuitId: number,
@@ -1268,7 +1276,7 @@ export async function brouillonDe(
       circuitId,
       numero: (versions[0]?.numero ?? 0) + 1,
       status: "brouillon",
-      definition: definition as unknown as Prisma.InputJsonValue,
+      definition: (await aEcrire(circuitId, definition)) as unknown as Prisma.InputJsonValue,
       createdBy: acteur,
     },
   });
@@ -1283,6 +1291,11 @@ export async function enregistrerBrouillon(
   const b = await brouillonDe(circuitId, acteur);
   await prisma.circuitVersion.update({
     where: { id: b.id },
-    data: { definition: modifier(b.definition) as unknown as Prisma.InputJsonValue },
+    data: {
+      definition: (await aEcrire(
+        circuitId,
+        modifier(b.definition),
+      )) as unknown as Prisma.InputJsonValue,
+    },
   });
 }
