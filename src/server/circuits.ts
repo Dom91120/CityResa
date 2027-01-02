@@ -4,7 +4,7 @@
  * - le référentiel (services, délégations, rôles) et les personnes derrière un intervenant ;
  * - les « faits » d'un dossier de réservation, sur lesquels les règles s'évaluent ;
  * - l'aiguillage d'un dossier à sa création (service et version de circuit) ;
- * - les étapes de contrôle : ouverture, réponse, et le verrou posé avant l'acceptation.
+ * - les contrôles : ouverture, réponse, et le verrou posé avant l'acceptation.
  *
  * Les règles elles-mêmes sont pures et vivent dans src/lib/circuits.ts.
  */
@@ -282,7 +282,7 @@ export type DossierFaits = {
 };
 
 /**
- * Le circuit qui recevra un dossier en cours de création, et ses étapes bloquantes
+ * Le circuit qui recevra un dossier en cours de création, et ses contrôles bloquants
  * applicables : un dossier que son circuit soumet à un visa ne naît pas accepté.
  */
 export async function circuitPour(d: DossierFaits): Promise<{
@@ -394,7 +394,7 @@ export async function aiguillerReservation(
   return a;
 }
 
-// ── Étapes d'un dossier ──
+// ── Contrôles d'un dossier ──
 
 export type EtapeDossier = Etape & {
   etat: EtatEtape;
@@ -403,7 +403,7 @@ export type EtapeDossier = Etape & {
   libelleIntervenant: string;
   /** Les personnes mises en copie, hors celles qui répondent. */
   enCopie: Personne[];
-  /** Dernière ouverture de l'étape sur ce dossier. */
+  /** Dernière ouverture du contrôle sur ce dossier. */
   derniere: {
     id: number;
     status: string;
@@ -432,12 +432,12 @@ export type EtatCircuit = {
   enService: { id: number; numero: number } | null;
   service: { id: number; name: string; email: string | null; phone: string | null } | null;
   etapes: EtapeDossier[];
-  /** Les étapes qui retiennent encore l'acceptation. */
+  /** Les contrôles qui retiennent encore l'acceptation. */
   retenues: EtapeDossier[];
 };
 
 /**
- * Le dossier qui porte des étapes, quel que soit son type : le moteur d'étapes ne connaît
+ * Le dossier qui porte des contrôles, quel que soit son type : le moteur de contrôles ne connaît
  * que cela. Une réservation et une demande de subvention s'y ramènent chacune.
  */
 export type Porteur = {
@@ -453,9 +453,9 @@ export type Porteur = {
   status: string;
   serviceId: number | null;
   circuitVersionId: number | null;
-  /** Les comptes à prévenir d'une réponse, en plus de celui qui a demandé l'étape. */
+  /** Les comptes à prévenir d'une réponse, en plus de celui qui a demandé le contrôle. */
   suiveurs: string[];
-  /** Le document du dossier qu'une étape peut joindre à sa demande (convention…). */
+  /** Le document du dossier qu'un contrôle peut joindre à sa demande (convention…). */
   document?: number | null;
   faits: Faits;
   historiser: (action: string, comment: string | null, acteur: string) => Promise<void>;
@@ -480,7 +480,7 @@ export function porteurReservation(r: ReservationComplete): Porteur {
   };
 }
 
-/** La cloche range une étape de campagne avec les réservations. */
+/** La cloche range un contrôle de campagne avec les réservations. */
 function typeNotif(p: Porteur): "reservation" | "subvention" {
   return p.objet === "subvention" ? "subvention" : "reservation";
 }
@@ -492,7 +492,7 @@ function porteur(d: Dossier): Porteur {
   return "objet" in d ? d : porteurReservation(d);
 }
 
-/** Charge le porteur d'une étape d'après son type et son identifiant. */
+/** Charge le porteur d'un contrôle d'après son type et son identifiant. */
 export async function chargerPorteur(objet: string, id: number): Promise<Porteur | null> {
   if (objet === "subvention") {
     const { porteurSubventionParId } = await import("@/server/circuits-subvention");
@@ -506,7 +506,7 @@ export async function chargerPorteur(objet: string, id: number): Promise<Porteur
   return r ? porteurReservation(r) : null;
 }
 
-/** Le circuit d'un dossier et l'état de ses étapes applicables. */
+/** Le circuit d'un dossier et l'état de ses contrôles applicables. */
 export async function etatCircuit(d: Dossier): Promise<EtatCircuit | null> {
   const p = porteur(d);
   if (!p.circuitVersionId || !(await processusActif())) return null;
@@ -533,7 +533,7 @@ export async function etatCircuit(d: Dossier): Promise<EtatCircuit | null> {
   const etapes: EtapeDossier[] = [];
   for (const e of def.etapes) {
     const derniere = ouvertures.find((o) => o.cle === e.cle && o.circuitVersionId === v.id) ?? null;
-    // Une étape déjà ouverte reste affichée même si sa condition n'est plus vraie.
+    // Un contrôle déjà ouvert reste affiché même si sa condition n'est plus vraie.
     const applicable = etapesApplicables({ ...def, etapes: [e] }, p.faits).length > 0;
     if (!applicable && (!derniere || derniere.status === "annulee")) continue;
     const attendus = await personnesDe(e.intervenant, p.serviceId);
@@ -570,7 +570,7 @@ export async function etatCircuit(d: Dossier): Promise<EtatCircuit | null> {
 }
 
 /**
- * Le courriel qui double la cloche d'une étape : une demande (`etape_demandee`) ou une relance
+ * Le courriel qui double la cloche d'un contrôle : une demande (`etape_demandee`) ou une relance
  * (`etape_relance`). Un échec d'envoi ne retient rien ; un modèle désactivé n'envoie rien.
  */
 export async function courrielEtape(
@@ -586,7 +586,7 @@ export async function courrielEtape(
     demandePar?: string | null;
     contexte?: string | null;
     echeance?: Date | null;
-    /** La consigne propre à l'étape. */
+    /** La consigne propre au contrôle. */
     consigne?: string | null;
     /** Le document du dossier à joindre. */
     documentId?: number | null;
@@ -643,11 +643,11 @@ export async function courrielEtape(
       );
     }
   } catch (e) {
-    console.error("[circuit] courriel d'étape :", e);
+    console.error("[circuit] courriel de contrôle :", e);
   }
 }
 
-/** Ouvre une étape sur un dossier et prévient les personnes attendues. */
+/** Ouvre un contrôle sur un dossier et prévient les personnes attendues. */
 export async function ouvrirEtape(
   d: Dossier,
   e: EtapeDossier,
@@ -658,7 +658,7 @@ export async function ouvrirEtape(
   if (!p.circuitVersionId) return;
   if (!e.attendus.length)
     throw new UserFacingError(
-      `Personne ne peut répondre à l'étape « ${e.libelle} » (${e.libelleIntervenant}) : prévenez un administrateur.`,
+      `Personne ne peut répondre au contrôle « ${e.libelle} » (${e.libelleIntervenant}) : prévenez un administrateur.`,
     );
   await prisma.dossierEtape.updateMany({
     where: { objet: p.objet, objetId: p.id, cle: e.cle, status: "ouverte" },
@@ -722,9 +722,9 @@ export async function ouvrirEtape(
 }
 
 /**
- * Fait passer un dossier en cours sur la version en service de son circuit : les étapes déjà
- * demandées qui existent encore le suivent avec leur réponse, les étapes ouvertes disparues
- * sont annulées, et le dossier prend le service que désigne la nouvelle version.
+ * Fait passer un dossier en cours sur la version en service de son circuit : les contrôles déjà
+ * demandés qui existent encore le suivent avec leur réponse, les contrôles ouverts disparues
+ * sont annulés, et le dossier prend le service que désigne la nouvelle version.
  */
 export async function basculerVersion(
   d: Dossier,
@@ -768,13 +768,13 @@ export async function basculerVersion(
   ]);
   await p.historiser(
     `Circuit : passage à la version ${cible.numero}`,
-    `${etat.circuit?.name ?? ""} · depuis la version ${etat.version.numero}${annulees.length ? ` · ${annulees.length} étape(s) en attente annulée(s)` : ""}`,
+    `${etat.circuit?.name ?? ""} · depuis la version ${etat.version.numero}${annulees.length ? ` · ${annulees.length} contrôle(s) en attente annulé(s)` : ""}`,
     acteur,
   );
   return { numero: cible.numero, reportees: reportees.length, annulees: annulees.length };
 }
 
-/** Ouvre les étapes applicables pas encore demandées ; renvoie celles qui viennent de l'être. */
+/** Ouvre les contrôles applicables pas encore demandés ; renvoie ceux qui viennent de l'être. */
 export async function ouvrirEtapesPrealables(
   r: Dossier,
   etat: EtatCircuit,
@@ -787,7 +787,7 @@ export async function ouvrirEtapesPrealables(
   return aOuvrir;
 }
 
-/** Un dossier refusé ou annulé n'attend plus personne : ses étapes ouvertes sont closes. */
+/** Un dossier refusé ou annulé n'attend plus personne : ses contrôles ouverts sont clos. */
 export async function cloreEtapesOuvertes(
   id: number,
   acteur: string,
@@ -800,8 +800,8 @@ export async function cloreEtapesOuvertes(
 }
 
 /**
- * Le verrou posé avant l'acceptation : tant qu'une étape bloquante applicable n'est pas
- * validée, le dossier ne s'accepte pas. Les étapes pas encore demandées sont ouvertes au
+ * Le verrou posé avant l'acceptation : tant qu'un contrôle bloquant applicable n'est pas
+ * validé, le dossier ne s'accepte pas. Les contrôles pas encore demandés sont ouverts au
  * passage, pour que l'agent n'ait pas à y revenir.
  */
 export async function verifierAvantAcceptation(
@@ -819,71 +819,71 @@ const VERROUS: Record<Moment, { fait: string; impossible: string; reste: string;
       fait: "Le dossier n'est pas encore accepté",
       impossible: "Acceptation impossible",
       reste: "il restera à approuver",
-      sinon: "Modifiez le dossier puis redemandez l'étape, ou déclinez la demande.",
+      sinon: "Modifiez le dossier puis redemandez le contrôle, ou déclinez la demande.",
     },
     avant_refus: {
       fait: "La demande n'est pas encore refusée",
       impossible: "Refus impossible",
       reste: "il restera à décliner",
-      sinon: "Revoyez votre décision, ou redemandez l'étape.",
+      sinon: "Revoyez votre décision, ou redemandez le contrôle.",
     },
     avant_annulation: {
       fait: "La réservation n'est pas encore annulée",
       impossible: "Annulation impossible",
       reste: "il restera à annuler",
-      sinon: "Revoyez votre décision, ou redemandez l'étape.",
+      sinon: "Revoyez votre décision, ou redemandez le contrôle.",
     },
     avant_requisition: {
       fait: "Le créneau n'est pas encore réquisitionné",
       impossible: "Réquisition impossible",
       reste: "il restera à réquisitionner",
-      sinon: "Revoyez votre décision, ou redemandez l'étape.",
+      sinon: "Revoyez votre décision, ou redemandez le contrôle.",
     },
     avant_retenue: {
       fait: "La caution n'est pas encore retenue",
       impossible: "Retenue impossible",
       reste: "il restera à enregistrer la retenue",
-      sinon: "Revoyez le montant ou restituez la caution, puis redemandez l'étape au besoin.",
+      sinon: "Revoyez le montant ou restituez la caution, puis redemandez le contrôle au besoin.",
     },
     avant_facture: {
       fait: "La facture n'est pas encore émise",
       impossible: "Émission impossible",
       reste: "il restera à émettre la facture",
-      sinon: "Revoyez les montants du dossier, puis redemandez l'étape.",
+      sinon: "Revoyez les montants du dossier, puis redemandez le contrôle.",
     },
     avant_notification: {
       fait: "Les décisions de la campagne ne sont pas encore envoyées",
       impossible: "Envoi impossible",
       reste: "il restera à prévenir les demandeurs",
-      sinon: "Revoyez l'arbitrage puis redemandez l'étape.",
+      sinon: "Revoyez l'arbitrage puis redemandez le contrôle.",
     },
     avant_vote: {
       fait: "La subvention n'est pas encore votée",
       impossible: "Vote impossible",
       reste: "il restera à voter",
-      sinon: "Revoyez le dossier puis redemandez l'étape, ou refusez la demande.",
+      sinon: "Revoyez le dossier puis redemandez le contrôle, ou refusez la demande.",
     },
     avant_versement: {
       fait: "La subvention n'est pas encore versée",
       impossible: "Versement impossible",
       reste: "il restera à enregistrer le versement",
-      sinon: "Voyez avec la personne qui a répondu, puis redemandez l'étape.",
+      sinon: "Voyez avec la personne qui a répondu, puis redemandez le contrôle.",
     },
   };
 
 /**
  * Le verrou d'un moment du cycle (acceptation, refus, annulation, réquisition) : tant qu'une
- * étape bloquante applicable à ce moment n'est pas validée, le geste est retenu. Les étapes
- * pas encore demandées sont ouvertes au passage.
+ * contrôle bloquant applicable à ce moment n'est pas validé, le geste est retenu. Les contrôles
+ * pas encore demandés sont ouverts au passage.
  */
-/** Les étapes qui retiennent encore ce geste sur le dossier (libellés), sans rien ouvrir. */
+/** Les contrôles qui retiennent encore ce geste sur le dossier (libellés), sans rien ouvrir. */
 export async function retenuesAvant(d: Dossier, moment: Moment): Promise<string[]> {
   const etat = await etatCircuit(d);
   return etat ? etat.retenues.filter((e) => e.moment === moment).map((e) => e.libelle) : [];
 }
 
 /**
- * Comme `verifierAvant`, sans lever : les étapes à demander le sont au passage, et la réponse
+ * Comme `verifierAvant`, sans lever : les contrôles à demander le sont au passage, et la réponse
  * dit ce qui retient encore le geste (vide = rien). Sert aux gestes groupés (fermeture).
  */
 export async function retenuAvant(
@@ -922,7 +922,7 @@ export async function verifierAvant(
     es.map((e) => `« ${e.libelle} » (${e.libelleIntervenant})`).join(", ");
   throw new UserFacingError(
     [
-      `${v.fait} : son circuit demande une étape préalable.`,
+      `${v.fait} : son circuit demande un contrôle préalable.`,
       nouvelles.length ? `Demandé à l'instant : ${dire(nouvelles)}.` : "",
       enCours.length ? `En attente de réponse : ${dire(enCours)}.` : "",
       `Vous serez prévenu de la réponse ; ${v.reste}.`,
@@ -932,7 +932,7 @@ export async function verifierAvant(
   );
 }
 
-/** L'utilisateur peut-il répondre à cette étape ouverte ? */
+/** L'utilisateur peut-il répondre à ce contrôle ouvert ? */
 export async function peutRepondre(
   user: CurrentUser,
   r: { serviceId: number | null },
@@ -942,7 +942,7 @@ export async function peutRepondre(
   return (await personnesDe(e.intervenant, r.serviceId)).some((p) => p.id === user.id);
 }
 
-/** Répond à une étape ouverte : accord ou refus, avec un commentaire (obligatoire au refus). */
+/** Répond à un contrôle ouvert : accord ou refus, avec un commentaire (obligatoire au refus). */
 export async function repondreEtape(
   d: Dossier,
   etapeId: number,
@@ -955,18 +955,18 @@ export async function repondreEtape(
   const e = etat?.etapes.find((x) => x.derniere?.id === etapeId);
   const ouverture = e?.derniere;
   if (!e || ouverture?.status !== "ouverte")
-    throw new UserFacingError("Cette étape n'attend plus de réponse.");
+    throw new UserFacingError("Ce contrôle n'attend plus de réponse.");
   if (!(await peutRepondre(user, p, e)))
-    throw new UserFacingError(`Cette étape s'adresse à : ${e.libelleIntervenant}.`);
+    throw new UserFacingError(`Ce contrôle s'adresse à : ${e.libelleIntervenant}.`);
   const texte = commentaire?.trim() || null;
   if (!accord && !texte)
     throw new UserFacingError("Indiquez le motif : il est lu par le service qui instruit.");
   if (ouverture.reponses.some((r) => r.userId === user.id))
-    throw new UserFacingError("Vous avez déjà répondu à cette étape.");
+    throw new UserFacingError("Vous avez déjà répondu à ce contrôle.");
   await prisma.dossierEtapeReponse.create({
     data: { etapeId, userId: user.id, userName: user.name, accord, commentaire: texte },
   });
-  // La règle de réunion de l'étape dit si cette réponse la clôt.
+  // La règle de réunion du contrôle dit si cette réponse le clôt.
   const reponses = [...ouverture.reponses, { userId: user.id, accord }];
   const conclusion = issueReunion(
     e.reunion,
@@ -998,7 +998,7 @@ export async function repondreEtape(
       user.name,
     );
   await auditRecord(`etape ${conclusion}`, `${p.numero} · ${e.libelle}`, module, user.email);
-  // Le demandeur de l'étape, ceux qui suivent le dossier et les personnes en copie sont
+  // Le demandeur du contrôle, ceux qui suivent le dossier et les personnes en copie sont
   // prévenus de la réponse.
   const aPrevenir = new Set<string>([...p.suiveurs, ...e.enCopie.map((c) => c.id)]);
   if (ouverture.ouvertPar) {
@@ -1023,7 +1023,7 @@ export async function repondreEtape(
   return issue;
 }
 
-/** Le libellé destiné à l'usager de l'étape en cours sur son dossier, s'il y en a un. */
+/** Le libellé destiné à l'usager du contrôle en cours sur son dossier, s'il y en a un. */
 export async function libelleUsagerEnCours(reservationId: number): Promise<string | null> {
   if (!(await processusActif())) return null;
   const ouvertes = await prisma.dossierEtape.findMany({
@@ -1039,7 +1039,7 @@ export async function libelleUsagerEnCours(reservationId: number): Promise<strin
 }
 
 /**
- * Relance, une fois, chaque étape dont l'échéance est dépassée : les personnes attendues sont
+ * Relance, une fois, chaque contrôle dont l'échéance est dépassée : les personnes attendues sont
  * prévenues de nouveau, ainsi que le responsable du service du dossier et ceux qui le
  * suivent. L'échéance reste indicative : rien n'est décidé d'office.
  */
@@ -1062,7 +1062,7 @@ export async function relancerEtapesEnRetard(
     const attendus = restantARepondre(await personnesDe(def.intervenant, p.serviceId), o.reponses);
     const lien = `${p.lien}#circuit`;
     const depuis = o.echeanceAt ? dateCourte(o.echeanceAt) : "";
-    // Le circuit tient l'étape pour accordée quand personne n'a répondu dans le délai.
+    // Le circuit tient le contrôle pour accordée quand personne n'a répondu dans le délai.
     if (def.aEcheance === "accord") {
       const issue = NATURES[def.nature].issues[0];
       await prisma.dossierEtape.update({
@@ -1071,7 +1071,7 @@ export async function relancerEtapesEnRetard(
           status: "validee",
           closAt: now,
           closPar: "automatique",
-          commentaire: `Sans réponse à l'échéance du ${depuis} : étape tenue pour accordée.`,
+          commentaire: `Sans réponse à l'échéance du ${depuis} : contrôle tenu pour accordé.`,
         },
       });
       await p.historiser(
@@ -1137,7 +1137,7 @@ export async function relancerEtapesEnRetard(
         notifier(
           id,
           typeNotif(p),
-          `Étape en retard · ${p.numero}`,
+          `Contrôle en retard · ${p.numero}`,
           `${o.libelle} · attendue le ${depuis} · ${attendus.map((a) => a.name).join(", ") || "personne n'est désigné"}`,
           lien,
         ),
@@ -1145,7 +1145,7 @@ export async function relancerEtapesEnRetard(
     );
     await prisma.dossierEtape.update({ where: { id: o.id }, data: { relanceAt: now } });
     await p.historiser(
-      "Étape en retard relancée",
+      "Contrôle en retard relancé",
       `${o.libelle} · attendue le ${depuis}`,
       "automatique",
     );
@@ -1154,7 +1154,7 @@ export async function relancerEtapesEnRetard(
   return { relancees, accordees };
 }
 
-// ── Mes étapes en attente ──
+// ── Mes contrôles en attente ──
 
 export type EtapeEnAttente = {
   id: number;
@@ -1180,11 +1180,11 @@ export type EtapeEnAttente = {
   pourMoi: boolean;
 };
 
-/** Les étapes ouvertes : celles qui attendent l'utilisateur, ou toutes (`toutes`). */
+/** Les contrôles ouverts : ceux qui attendent l'utilisateur, ou tous (`toutes`). */
 export async function etapesEnAttente(
   user: CurrentUser,
   toutes = false,
-  /** Garde les étapes auxquelles l'utilisateur a déjà répondu (accès à la fiche). */
+  /** Garde les contrôles auxquels l'utilisateur a déjà répondu (accès à la fiche). */
   avecRepondues = false,
 ): Promise<EtapeEnAttente[]> {
   if (!user.isAgent || !(await processusActif())) return [];
@@ -1208,7 +1208,7 @@ export async function etapesEnAttente(
     const p = porteurs.get(cle);
     if (!p) continue;
     const def = lireDefinition(o.circuitVersion.definition).etapes.find((e) => e.cle === o.cle);
-    // Une étape ne s'attend plus une fois passé le moment qu'elle précède.
+    // Un contrôle ne s'attend plus une fois passé le moment qu'il précède.
     if (!def || !STATUTS_DU_MOMENT[def.moment].includes(p.status)) continue;
     const attendu = (await personnesDe(def.intervenant, p.serviceId)).some((a) => a.id === user.id);
     const pourMoi = attendu && !o.reponses.some((r) => r.userId === user.id);
@@ -1238,7 +1238,7 @@ export async function etapesEnAttente(
   return out;
 }
 
-/** L'utilisateur est-il attendu sur une étape ouverte de ce dossier ? (accès à la fiche) */
+/** L'utilisateur est-il attendu sur un contrôle ouvert de ce dossier ? (accès à la fiche) */
 export async function attenduSur(
   user: CurrentUser,
   id: number,

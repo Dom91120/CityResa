@@ -207,7 +207,7 @@ Le financier consulte le reste de l'application en lecture seule.
    ses pièces, puis l'avis de la commission et la délibération une fois reportés par le
    service (chapitre 7). Il n'y saisit rien.
 3. Répond aux **visas** que les circuits lui adressent (une réquisition, l'attribution des
-   créneaux d'une campagne), depuis **Mes étapes** (chapitre 12).
+   créneaux d'une campagne), depuis **Mes contrôles** (chapitre 12).
 
 ![Avis de la commission et délibération sur un dossier](captures/subvention-deliberation.webp)
 *Figure — Un dossier de subvention voté : l'avis de la commission et la délibération du conseil

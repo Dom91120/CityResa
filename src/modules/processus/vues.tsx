@@ -1,6 +1,6 @@
 /**
  * Processus et circuits : éléments d'écran partagés (saisie d'une condition, logigramme,
- * pastilles d'étape).
+ * pastilles de contrôle).
  */
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
@@ -181,7 +181,7 @@ export function PastilleEtat({ etat, nature }: { etat: EtatEtape; nature: Nature
   );
 }
 
-/** Le logigramme d'un circuit : son cycle (celui de son parcours), et les étapes qu'il y insère. */
+/** Le logigramme d'un circuit : son cycle (celui de son parcours), et les contrôles qu'il y insère. */
 export function Logigramme({
   definition,
   referentiel,
@@ -200,7 +200,7 @@ export function Logigramme({
     ...CYCLES[objet],
     ...cycleDe(objet, definition.parcours, passeEnCommission(definition)),
   };
-  // Les étapes d'une annulation ou d'une réquisition viennent après l'acceptation.
+  // Les contrôles d'une annulation ou d'une réquisition viennent après l'acceptation.
   const tardifs: readonly Moment[] = [
     "avant_annulation",
     "avant_requisition",

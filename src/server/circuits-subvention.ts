@@ -6,7 +6,7 @@
  * - s'il passe par la COMMISSION avant le vote (`Definition.commission`) : sinon l'instruction
  *   mène directement à la délibération du conseil municipal.
  *
- * Il peut aussi insérer des étapes (relecture, avis, visa) avant le vote et avant le versement.
+ * Il peut aussi insérer des contrôles (relecture, avis, visa) avant le vote et avant le versement.
  */
 import { aiguiller, type Faits, lireDefinition, passeEnCommission } from "@/lib/circuits";
 import { montant } from "@/lib/libelles";
@@ -118,7 +118,7 @@ export async function consultation(s: {
   };
 }
 
-// ── Étapes du moteur (visa, relecture avant le vote) ──
+// ── Contrôles du moteur (visa, relecture avant le vote) ──
 
 type SubventionPorteur = {
   id: number;
@@ -136,7 +136,7 @@ type SubventionPorteur = {
   organisation: { name: string; sportive: boolean; conventionnee: boolean };
 };
 
-/** Une demande de subvention vue par le moteur d'étapes. */
+/** Une demande de subvention vue par le moteur de contrôles. */
 export function porteurSubvention(s: SubventionPorteur): Porteur {
   return {
     objet: "subvention",

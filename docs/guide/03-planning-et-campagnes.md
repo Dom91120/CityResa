@@ -212,7 +212,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions 
 - Chaque dossier touché garde la trace de la fermeture dans son historique.
 - Un blocage se modifie dans sa période et son motif, pas dans son espace : pour bloquer un autre espace, levez-le puis posez-en un nouveau.
 - Modifier un blocage n'annule aucune réservation et ne prévient aucun usager : si des créneaux tombent dans la nouvelle période, un message le signale et ils s'affichent sous **Réservations sur la période**, à annuler ou reporter depuis leur dossier.
-- Si le circuit d'un dossier demande une relecture ou un visa **avant une annulation** (chapitre 12), l'aperçu l'indique (« Avant l'annulation : … ») ; la fermeture laisse les créneaux de ce dossier en place et demande l'étape, avec la période et le motif. Vous les annulerez depuis la fiche du dossier une fois l'accord donné.
+- Si le circuit d'un dossier demande une relecture ou un visa **avant une annulation** (chapitre 12), l'aperçu l'indique (« Avant l'annulation : … ») ; la fermeture laisse les créneaux de ce dossier en place et demande le contrôle, avec la période et le motif. Vous les annulerez depuis la fiche du dossier une fois l'accord donné.
 - Quand des services sont décrits (chapitre 12.4), la fermeture n'annule que les créneaux des dossiers de votre service : ceux d'un autre service sont marqués « … · décide de l'annulation » dans l'aperçu, laissés en place, et ce service est prévenu.
 
 ## 3.8 Imprimer le planning et la feuille de salle
@@ -365,7 +365,7 @@ Ce chapitre présente le planning des espaces (ses quatre vues, ses impressions 
 2. Pour laisser l'application trancher, cliquez sur **Arbitrer automatiquement** et confirmez.
 3. Pour décider vous-même, sur la ligne d'un vœu : cliquez sur la coche pour l'attribuer, ou saisissez un motif et cliquez sur la croix pour le refuser.
 4. Vérifiez les vœux restés « En attente » : le motif indique le créneau déjà occupé. Décidez au cas par cas.
-5. Cliquez sur **Prévenir les demandeurs** : chaque organisation reçoit un seul courriel récapitulant ses créneaux attribués (avec le numéro de dossier) et ses vœux refusés (avec le motif). Si le circuit de la campagne prévoit un visa ou une relecture (chapitre 12.8), l'envoi est retenu : l'étape est demandée d'office, et vous prévenez les demandeurs une fois l'accord donné. La carte **Circuit**, en haut de la fiche, en montre l'état.
+5. Cliquez sur **Prévenir les demandeurs** : chaque organisation reçoit un seul courriel récapitulant ses créneaux attribués (avec le numéro de dossier) et ses vœux refusés (avec le motif). Si le circuit de la campagne prévoit un visa ou une relecture (chapitre 12.8), l'envoi est retenu : le contrôle est demandé d'office, et vous prévenez les demandeurs une fois l'accord donné. La carte **Circuit**, en haut de la fiche, en montre l'état.
 6. Ouvrez le menu « ... » et choisissez **Clôturer la campagne**.
 
 **Règles à connaître**

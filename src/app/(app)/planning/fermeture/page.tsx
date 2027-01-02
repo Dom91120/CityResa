@@ -197,7 +197,7 @@ export default async function FermeturePage({
                       ? "Les dossiers d'un autre service ne sont pas annulés : ce service est prévenu et décide."
                       : "",
                     avantAnnulation.size
-                      ? "Un dossier dont le circuit demande une étape avant l'annulation garde ses créneaux : l'étape est demandée, vous les annulerez depuis sa fiche une fois l'accord donné."
+                      ? "Un dossier dont le circuit demande un contrôle avant l'annulation garde ses créneaux : le contrôle est demandé, vous les annulerez depuis sa fiche une fois l'accord donné."
                       : "",
                   ]
                     .filter(Boolean)

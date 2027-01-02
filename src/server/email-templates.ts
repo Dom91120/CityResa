@@ -371,21 +371,21 @@ export const EMAIL_TEMPLATE_SEEDS: ModeleSeed[] = [
   },
   {
     key: "etape_demandee",
-    label: "Étape de circuit demandée (agents, élus)",
+    label: "Contrôle de circuit demandé (agents, élus)",
     subject: "Votre réponse est attendue : {{etape}} · {{numero}}",
     body:
       '<p>Bonjour {{prenom}},</p><p>{{demande_par}} vous demande : <strong>{{etape}}</strong> ({{nature}}) sur le dossier <strong>{{numero}}</strong>.</p>{{{consigne}}}<p>{{titre}}<br>{{detail}}</p><p><em>{{contexte}}</em></p><p>{{echeance}}</p><p><a href="{{lien}}">Ouvrir le dossier et répondre</a></p>' +
       SIGNATURE,
-    aide: "Module Processus : envoyé, en plus de la cloche, à chaque personne attendue quand une relecture, un avis ou un visa lui est demandé (et aux élus consultés sur une subvention). {{contexte}} reprend ce que l'agent soumet, {{echeance}} la date attendue, {{{consigne}}} la consigne propre à l'étape (vide sans consigne). Le circuit peut y joindre le document du dossier. Désactivez le modèle pour ne garder que la cloche.",
+    aide: "Module Processus : envoyé, en plus de la cloche, à chaque personne attendue quand une relecture, un avis ou un visa lui est demandé. {{contexte}} reprend ce que l'agent soumet, {{echeance}} la date attendue, {{{consigne}}} la consigne propre au contrôle (vide sans consigne). Le circuit peut y joindre le document du dossier. Désactivez le modèle pour ne garder que la cloche.",
   },
   {
     key: "etape_relance",
-    label: "Étape de circuit en retard (agents, élus)",
+    label: "Contrôle de circuit en retard (agents, élus)",
     subject: "En retard : {{etape}} · {{numero}}",
     body:
-      '<p>Bonjour {{prenom}},</p><p>Votre réponse à l\'étape <strong>{{etape}}</strong> ({{nature}}) du dossier <strong>{{numero}}</strong> était attendue le {{echeance}}.</p><p>{{titre}}<br>{{detail}}</p><p><a href="{{lien}}">Ouvrir le dossier et répondre</a></p>' +
+      '<p>Bonjour {{prenom}},</p><p>Votre réponse au contrôle <strong>{{etape}}</strong> ({{nature}}) du dossier <strong>{{numero}}</strong> était attendue le {{echeance}}.</p><p>{{titre}}<br>{{detail}}</p><p><a href="{{lien}}">Ouvrir le dossier et répondre</a></p>' +
       SIGNATURE,
-    aide: "Module Processus : envoyé une fois, en plus de la cloche, aux personnes qui n'ont pas encore répondu quand l'échéance indicative d'une étape est dépassée.",
+    aide: "Module Processus : envoyé une fois, en plus de la cloche, aux personnes qui n'ont pas encore répondu quand l'échéance indicative d'un contrôle est dépassée.",
   },
   {
     key: "paiement_en_ligne_alerte",

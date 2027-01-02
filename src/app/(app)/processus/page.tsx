@@ -70,7 +70,7 @@ export default async function ProcessusPage({
         <div>
           <h1 className="page-title">Processus et circuits</h1>
           <p className="page-subtitle">
-            Les services de la collectivité, à qui chaque demande est confiée, et les étapes de
+            Les services de la collectivité, à qui chaque demande est confiée, et les contrôles de
             relecture, d'avis ou de visa qui s'ajoutent avant une acceptation.
           </p>
         </div>
@@ -208,7 +208,7 @@ export default async function ProcessusPage({
               <VideBloc
                 icone="building-2"
                 titre="Aucun service"
-                texte="Créez les services de la collectivité (Service des sports, Vie associative, Communication…) : les circuits leur confient les demandes et leurs étapes."
+                texte="Créez les services de la collectivité (Service des sports, Vie associative, Communication…) : les circuits leur confient les demandes et leurs contrôles."
               />
             )}
           </div>
@@ -324,7 +324,7 @@ export default async function ProcessusPage({
                     .map((x) => [String(x.id), x.name] as [string, string])}
                   valeur={s?.suppleantId}
                   blank="— personne —"
-                  aide="Pendant la période, les membres du service suppléant reçoivent aussi ses étapes."
+                  aide="Pendant la période, les membres du service suppléant reçoivent aussi ses contrôles."
                 />
                 <div className="d-flex gap-2">
                   <Champ
@@ -408,7 +408,7 @@ export default async function ProcessusPage({
               <VideBloc
                 icone="landmark"
                 titre="Aucune délégation"
-                texte="Une étape d'avis ou de visa s'adresse à une délégation (sports, vie associative, fêtes…), pas à une personne : l'élu peut changer sans toucher aux circuits."
+                texte="L'avis ou le visa d'un élu s'adresse à une délégation (sports, vie associative, fêtes…), pas à une personne : l'élu peut changer sans toucher aux circuits."
               />
             )}
           </div>
@@ -478,7 +478,7 @@ export default async function ProcessusPage({
                     <th>Circuit</th>
                     <th>Reçoit</th>
                     <th>Service</th>
-                    <th>Étapes</th>
+                    <th>Contrôles</th>
                     <th>Version</th>
                     <th />
                   </tr>
@@ -555,7 +555,7 @@ export default async function ProcessusPage({
               csrf={page.csrf}
               bouton="Créer le circuit"
               icone="plus"
-              aide="Le circuit est créé en brouillon : vous réglez ensuite sa règle d'aiguillage, son service et ses étapes, puis vous le publiez."
+              aide="Le circuit est créé en brouillon : vous réglez ensuite sa règle d'aiguillage, son service et ses contrôles, puis vous le publiez."
             >
               <Grille colonnes={2}>
                 <Select

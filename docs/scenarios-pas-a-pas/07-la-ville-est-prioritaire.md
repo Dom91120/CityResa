@@ -101,7 +101,7 @@ courriels et les codes de signature y sont simulés.
 > **Vous êtes** Pierre Durand, élu (rôle Élu). Fenêtre du back-office, compte
 > `pierre.durand@exemple.fr`.
 
-14. Connectez-vous avec le compte de Pierre. Dans le menu de gauche, cliquez sur **Mes étapes**.
+14. Connectez-vous avec le compte de Pierre. Dans le menu de gauche, cliquez sur **Mes contrôles**.
 
     ✔ **Résultat attendu** : le visa demandé figure dans la liste, avec la mention
     « Réquisition envisagée : Conseil municipal ».
@@ -110,7 +110,7 @@ courriels et les codes de signature y sont simulés.
     accordé** dans la fenêtre qui s'ouvre.
 
     ✔ **Résultat attendu** : le message « Visa accordé · dossier R260003. » s'affiche et
-    l'étape quitte la liste. Sophie est prévenue par la cloche.
+    le contrôle quitte la liste. Sophie est prévenue par la cloche.
 
 16. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.
 
@@ -208,4 +208,4 @@ courriels et les codes de signature y sont simulés.
 
 > **Écart E3, traité** — Réquisitionner le créneau d'une association demande maintenant le
 > visa de l'élu, tracé dans l'historique du dossier. Le circuit des équipements sportifs n'a
-> pas cette étape : ajoutez-la au scénario 14 si la Ville la veut aussi pour les gymnases.
+> pas ce contrôle : ajoutez-le au scénario 14 si la Ville le veut aussi pour les gymnases.

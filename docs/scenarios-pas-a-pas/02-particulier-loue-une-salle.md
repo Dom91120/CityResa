@@ -101,7 +101,7 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 12. Dans la carte de décision, cliquez sur le lien **J'ai besoin d'informations**. Dans
     **Message à l'usager**, demandez l'attestation d'assurance, puis cliquez sur **Envoyer**.
 
-    ✔ **Résultat attendu** : le statut passe à **Complément demandé** (la pastille « À traiter » est alors suivie d'une seconde, bleue : « Complément »). Le message figure dans le
+    ✔ **Résultat attendu** : le statut passe à **Complément demandé** (la pastille « À traiter » est alors suivie d'une seconde, bleue : une bulle à point d'interrogation, dont l'infobulle dit « Complément demandé à l'usager le… »). Le message figure dans le
     **Fil de discussion**.
 
 > **Vous êtes** Martine Dupont, usager (particulier de la commune). Fenêtre de navigation
@@ -312,16 +312,16 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 > **Vous êtes** Pierre Durand, élu (rôle Élu). Fenêtre du back-office, compte
 > `pierre.durand@exemple.fr`.
 
-46. Connectez-vous avec le compte de Pierre. Dans le menu de gauche, cliquez sur **Mes étapes**.
+46. Connectez-vous avec le compte de Pierre. Dans le menu de gauche, cliquez sur **Mes contrôles**.
 
     ✔ **Résultat attendu** : l'onglet **Pour moi** liste le visa demandé sur le dossier de
     Martine, avec le montant et le motif de la retenue envisagée.
 
-47. Cliquez sur le dossier pour le lire, revenez à **Mes étapes**, puis cliquez sur la coche
+47. Cliquez sur le dossier pour le lire, revenez à **Mes contrôles**, puis cliquez sur la coche
     **Visa accordé** en face du dossier de Martine. Dans la fenêtre qui s'ouvre, le **Commentaire** est
     facultatif : validez avec **Visa accordé**.
 
-    ✔ **Résultat attendu** : l'étape quitte la liste de Pierre. Sophie est prévenue par la
+    ✔ **Résultat attendu** : le contrôle quitte la liste de Pierre. Sophie est prévenue par la
     cloche (vous le vérifierez à l'étape suivante).
 
 48. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.
@@ -395,10 +395,10 @@ Les dates sont données en relatif : choisissez un jour hors jours fériés.
 > back-office, compte `camille.roche@exemple.fr`.
 
 56. Déconnectez Nadia et connectez-vous avec le compte de Camille. Dans le menu de gauche,
-    cliquez sur **Mes étapes**, puis sur la coche **Visa accordé** en face de la demande de Nadia, et
+    cliquez sur **Mes contrôles**, puis sur la coche **Visa accordé** en face de la demande de Nadia, et
     validez avec **Visa accordé** dans la fenêtre qui s'ouvre.
 
-    ✔ **Résultat attendu** : l'étape quitte la liste de Camille.
+    ✔ **Résultat attendu** : le contrôle quitte la liste de Camille.
 
 > **Vous êtes** Nadia Lefèvre, agent (rôle Agent, membre de la Communication). Fenêtre du
 > back-office, compte `nadia.lefevre@exemple.fr`.

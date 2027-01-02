@@ -177,7 +177,7 @@ describe("conditions", () => {
 });
 
 describe("définition", () => {
-  it("écarte les étapes illisibles et les doublons de clé", () => {
+  it("écarte les contrôles illisibles et les doublons de clé", () => {
     const d = lireDefinition({
       serviceId: "3",
       etapes: [
@@ -193,13 +193,13 @@ describe("définition", () => {
     expect(d.etapes[0].delaiJours).toBe(10);
   });
 
-  it("fabrique des clés d'étape uniques", () => {
+  it("fabrique des clés de contrôle uniques", () => {
     expect(cleEtape("Visa de l'élu")).toBe("visa-de-l-elu");
     expect(cleEtape("Relecture", ["relecture", "relecture-2"])).toBe("relecture-3");
     expect(cleEtape("…")).toBe("etape");
   });
 
-  it("ne retient que les étapes dont la condition est vraie", () => {
+  it("ne retient que les contrôles dont la condition est vraie", () => {
     const d = def({
       etapes: [
         etape({
@@ -292,7 +292,7 @@ describe("types de dossier", () => {
     expect(STATUTS_DU_MOMENT.avant_annulation).toContain("a_traiter");
   });
 
-  it("une subvention admet des étapes avant le vote et avant le versement", () => {
+  it("une subvention admet des contrôles avant le vote et avant le versement", () => {
     expect(INSERTION.subvention.moments).toEqual(["avant_vote", "avant_versement"]);
     expect(STATUTS_DU_MOMENT.avant_versement).toEqual(["votee"]);
     expect(lireMoment("avant_versement", "subvention")).toBe("avant_versement");
@@ -312,7 +312,7 @@ describe("types de dossier", () => {
     expect(lireMoment("avant_vote")).toBe("avant_acceptation");
   });
 
-  it("une campagne n'admet que des étapes avant de prévenir les demandeurs", () => {
+  it("une campagne n'admet que des contrôles avant de prévenir les demandeurs", () => {
     expect(lireObjet("campagne")).toBe("campagne");
     expect(lireObjet("autre")).toBe("reservation");
     expect(INSERTION.campagne.moments).toEqual(["avant_notification"]);
@@ -398,7 +398,7 @@ describe("règle de réunion", () => {
     ).toBe("accord");
   });
 
-  it("date l'échéance d'une étape, sauf sans délai", () => {
+  it("date l'échéance d'un contrôle, sauf sans délai", () => {
     const d = new Date("2026-11-01T10:00:00Z");
     expect(echeanceDe(d, 15)?.toISOString()).toBe("2026-11-16T10:00:00.000Z");
     expect(echeanceDe(d, 0)).toBeNull();
@@ -495,7 +495,7 @@ describe("contrôles avant publication", () => {
     expect(erreurs[1]).toContain("Standard");
   });
 
-  it("refuse une étape sans libellé ou sans personne pour y répondre", () => {
+  it("refuse un contrôle sans libellé ou sans personne pour y répondre", () => {
     const erreurs = controler(
       { name: "A", parDefaut: true },
       def({
@@ -513,7 +513,7 @@ describe("contrôles avant publication", () => {
     expect(erreurs[1]).toContain("Communication");
   });
 
-  it("exige un service quand une étape s'adresse au service du dossier", () => {
+  it("exige un service quand un contrôle s'adresse au service du dossier", () => {
     const d = def({ etapes: [etape({ intervenant: { type: "responsable_dossier" } })] });
     expect(controler({ name: "A", parDefaut: true }, d, ref)[0]).toContain("désignez le service");
     expect(controler({ name: "A", parDefaut: true }, { ...d, serviceId: 1 }, ref)).toEqual([]);
@@ -523,7 +523,7 @@ describe("contrôles avant publication", () => {
   });
 });
 
-describe("étape tenue pour accordée à l'échéance", () => {
+describe("contrôle tenu pour accordé à l'échéance", () => {
   const ref: Referentiel = {
     services: new Map(),
     delegations: new Map([[1, { label: "Sports", personnes: 1 }]]),
@@ -539,7 +539,7 @@ describe("étape tenue pour accordée à l'échéance", () => {
   });
 });
 
-describe("état des étapes", () => {
+describe("état des contrôles", () => {
   it("lit l'état d'après la dernière ouverture", () => {
     expect(etatEtape(null)).toBe("a_demander");
     expect(etatEtape({ status: "annulee" })).toBe("a_demander");
@@ -560,7 +560,7 @@ describe("état des étapes", () => {
 });
 
 describe("bascule d'un dossier sur une autre version", () => {
-  it("reporte les étapes conservées et annule les étapes ouvertes disparues", () => {
+  it("reporte les contrôles conservés et annule les contrôles ouverts disparus", () => {
     const nouvelle = lireDefinition({ etapes: [etape({ cle: "a" }), etape({ cle: "c" })] });
     expect(
       repartirEtapes(
@@ -587,9 +587,9 @@ describe("comparaison de versions", () => {
     });
     expect(comparer(avant, apres, ref)).toEqual([
       "Service du circuit modifié.",
-      "Étape modifiée : A.",
-      "Étape ajoutée : C (Élu · Vie associative).",
-      "Étape retirée : B.",
+      "Contrôle modifié : A.",
+      "Contrôle ajouté : C (Élu · Vie associative).",
+      "Contrôle retiré : B.",
     ]);
   });
 
@@ -608,7 +608,7 @@ describe("comparaison de versions", () => {
     const a = etape({ cle: "a" });
     const b = etape({ cle: "b" });
     expect(comparer(def({ etapes: [a, b] }), def({ etapes: [b, a] }), ref)).toEqual([
-      "Ordre des étapes modifié.",
+      "Ordre des contrôles modifié.",
     ]);
   });
 });
@@ -718,7 +718,7 @@ describe("export et import d'un circuit", () => {
     ]);
   });
 
-  it("écarte, en le disant, une étape dont le moment ne convient pas au type", () => {
+  it("écarte, en le disant, un contrôle dont le moment ne convient pas au type", () => {
     const regie = { type: "role", role: "financier" };
     const campagne = exporterCircuit(
       { objet: "campagne", name: "C", description: null },

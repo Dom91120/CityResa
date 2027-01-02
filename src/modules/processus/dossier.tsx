@@ -1,6 +1,6 @@
 /**
  * La carte « Circuit » de la fiche d'un dossier : le service auquel il est confié, les
- * étapes que son circuit lui impose, où elles en sont, et les boutons de qui doit agir.
+ * contrôles que son circuit lui impose, où ils en sont, et les boutons de qui doit agir.
  */
 import { ModalAction } from "@/components/fiche";
 import { Zone } from "@/components/formulaire";
@@ -22,26 +22,26 @@ export function CarteCircuit({
   etat: EtatCircuit;
   dossier: { id: number; numero: string; status: string };
   csrf: string;
-  /** L'agent instruit ce dossier : il demande les étapes. */
+  /** L'agent instruit ce dossier : il demande les contrôles. */
   peutDecider: boolean;
   userId: string;
   /** La fiche du dossier ; par défaut celle d'une réservation. */
   base?: string;
-  /** Les étapes seules, sans titre ni service : la page les présente déjà. */
+  /** Les contrôles seuls, sans titre ni service : la page les présente déjà. */
   sansEntete?: boolean;
 }) {
   const fiche = base ?? `/reservations/${dossier.id}`;
   const maintenant = Date.now();
-  /** L'étape a-t-elle encore un sens au statut actuel du dossier ? */
+  /** Le contrôle a-t-il encore un sens au statut actuel du dossier ? */
   const vivante = (e: { moment: Moment }) => STATUTS_DU_MOMENT[e.moment].includes(dossier.status);
-  // On montre les étapes du moment présent, et celles qui ont déjà été demandées.
+  // On montre les contrôles du moment présent, et ceux qui ont déjà été demandés.
   const etapes = etat.etapes.filter((e) => vivante(e) || e.etat !== "a_demander");
   // Le bandeau annonce ce qui retient l'acceptation, et tout autre geste déjà tenté : un visa
   // de refus jamais demandé ne « retient » rien tant que personne ne veut refuser.
   const retenues = etat.retenues.filter(
     (e) => vivante(e) && (e.moment === "avant_acceptation" || e.etat !== "a_demander"),
   );
-  // Un dossier sans service ni étape n'a rien à montrer.
+  // Un dossier sans service ni contrôle n'a rien à montrer.
   if (!etapes.length && (sansEntete || !etat.service)) return null;
   return (
     <div
@@ -75,7 +75,7 @@ export function CarteCircuit({
           <button
             type="submit"
             className="btn btn-sm btn-outline-secondary"
-            data-confirm={`Faire passer ce dossier sur la version ${etat.enService.numero} du circuit ? Les étapes déjà demandées qui existent encore sont conservées ; celles en attente qui n'existent plus sont annulées.`}
+            data-confirm={`Faire passer ce dossier sur la version ${etat.enService.numero} du circuit ? Les contrôles déjà demandés qui existent encore sont conservés ; ceux en attente qui n'existent plus sont annulés.`}
           >
             <Icone nom="rotate-ccw" taille={13} /> Passer à la version {etat.enService.numero}
           </button>
@@ -201,7 +201,7 @@ export function CarteCircuit({
           })}
         </ul>
       ) : (
-        <p className="text-muted small mb-0">Ce circuit n'impose aucune étape à ce dossier.</p>
+        <p className="text-muted small mb-0">Ce circuit n'impose aucun contrôle à ce dossier.</p>
       )}
 
       {etapes.map((e) => {

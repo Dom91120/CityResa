@@ -119,10 +119,10 @@ choisissez un jour ouvré, hors jours fériés.
 > **Vous êtes** Hélène Petit, agent (rôle Financier). Fenêtre du back-office, compte
 > `helene.petit@exemple.fr`.
 
-15 bis. Dans **Mes étapes**, sur la ligne du séminaire, cliquez sur la coche **Visa accordé**
+15 bis. Dans **Mes contrôles**, sur la ligne du séminaire, cliquez sur la coche **Visa accordé**
     et validez dans la fenêtre.
 
-    ✔ **Résultat attendu** : l'étape passe « Visa accordé » ; Sophie est prévenue par la cloche.
+    ✔ **Résultat attendu** : le contrôle passe « Visa accordé » ; Sophie est prévenue par la cloche.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, membre de la Communication). Fenêtre du
 > back-office, compte `sophie.martin@exemple.fr`.

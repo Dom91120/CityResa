@@ -17,7 +17,7 @@ import { redirigerAvecFlashDepuisRendu } from "@/server/flash";
 import { idDeRoute } from "@/server/guards";
 import { contexteModule } from "@/server/module";
 
-export const metadata = { title: "Étape du circuit - CityRésa" };
+export const metadata = { title: "Contrôle du circuit - CityRésa" };
 
 export default async function EtapePage({
   params,
@@ -45,7 +45,7 @@ export default async function EtapePage({
   return (
     <>
       <EnteteForm
-        titre={e ? `Étape · ${e.libelle}` : "Nouvelle étape"}
+        titre={e ? `Contrôle · ${e.libelle}` : "Nouveau contrôle"}
         retour={retour}
         sousTitre={c.name}
       />
@@ -59,7 +59,7 @@ export default async function EtapePage({
         <input type="hidden" name="csrf_token" value={page.csrf} />
         <input type="hidden" name="action" value="etape" />
         <input type="hidden" name="cle" value={e?.cle ?? ""} />
-        <SectionForm titre="L'étape" icone="list-checks">
+        <SectionForm titre="Le contrôle" icone="list-checks">
           <Grille colonnes={2}>
             <Champ
               label="Libellé"
@@ -152,7 +152,7 @@ export default async function EtapePage({
               aide={
                 c.objet === "subvention"
                   ? "Les élus nommés sont consultés quand le dossier leur est soumis."
-                  : "Le geste que l'étape précède : une relecture ou un visa le retient tant qu'il n'est pas accordé."
+                  : "Le geste que le contrôle précède : une relecture ou un visa le retient tant qu'il n'est pas accordé."
               }
             />
             <Champ
@@ -162,7 +162,7 @@ export default async function EtapePage({
               min={0}
               max={365}
               valeur={e?.delaiJours ?? 0}
-              aide="0 = sans échéance. Passé le délai, l'étape est signalée en retard."
+              aide="0 = sans échéance. Passé le délai, le contrôle est signalé en retard."
             />
             <Select
               label="À l'échéance, sans réponse"
@@ -170,7 +170,7 @@ export default async function EtapePage({
               requis
               options={Object.entries(A_ECHEANCE).map(([k, v]) => [k, v.label])}
               valeur={e?.aEcheance ?? "relance"}
-              aide="Relancer : l'étape continue d'attendre. Tenir pour accordée : le silence vaut accord, l'étape est validée d'office et le demandeur est prévenu ; demande un délai."
+              aide="Relancer : le contrôle continue d'attendre. Tenir pour accordé : le silence vaut accord, le contrôle est validé d'office et le demandeur est prévenu ; demande un délai."
             />
             <Zone
               label="Consigne envoyée avec la demande"
@@ -180,7 +180,7 @@ export default async function EtapePage({
               maxLength={CONSIGNE_MAX}
               valeur={e?.consigne ?? ""}
               placeholder="Ce qu'il faut regarder, la pièce à vérifier, le texte de référence…"
-              aide="Ajoutée au courriel « Étape de circuit demandée », avant ce que soumet l'agent."
+              aide="Ajoutée au courriel « Contrôle de circuit demandé », avant ce que soumet l'agent."
             />
             <Interrupteur
               label="Joindre le document du dossier"
@@ -189,23 +189,23 @@ export default async function EtapePage({
               aide="La convention d'une réservation, le PDF du dossier d'une subvention, s'il existe. Rien pour une campagne."
             />
             <Champ
-              label="Ce que lit l'usager pendant l'étape"
+              label="Ce que lit l'usager pendant le contrôle"
               name="libelle_usager"
               pleine
               valeur={e?.libelleUsager}
               placeholder="Votre demande est en cours de validation"
-              aide="Laissez vide pour une étape invisible de l'usager."
+              aide="Laissez vide pour un contrôle invisible de l'usager."
             />
           </Grille>
         </SectionForm>
         <SectionForm
-          titre="Quand l'étape s'applique"
+          titre="Quand le contrôle s'applique"
           icone="filter"
-          aide="Sans aucun critère, l'étape s'applique à tous les dossiers du circuit."
+          aide="Sans aucun critère, le contrôle s'applique à tous les dossiers du circuit."
         >
           <ChampsCondition condition={e?.condition ?? null} options={options} objet={c.objet} />
         </SectionForm>
-        <PiedForm retour={retour} libelle={e ? "Enregistrer" : "Ajouter l'étape"} />
+        <PiedForm retour={retour} libelle={e ? "Enregistrer" : "Ajouter le contrôle"} />
       </form>
     </>
   );

@@ -70,7 +70,7 @@ export const FEATURES: Record<FeatureName, [string, string, string]> = {
   processus: [
     "PROCESSUS_ENABLED",
     "Processus et circuits",
-    "Services, aiguillage des demandes et étapes de relecture, d'avis ou de visa décrites par la collectivité.",
+    "Services, aiguillage des demandes et contrôles (relecture, avis, visa) décrits par la collectivité.",
   ],
   payfip: [
     "PAYFIP_ENABLED",

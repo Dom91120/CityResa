@@ -70,7 +70,7 @@ fenêtre de navigation privée pour le portail. Le jeu de démonstration doit co
 
    ✔ **Résultat attendu** : la carte **Une décision est attendue** s'affiche. Plus bas, la carte
    **Circuit** indique « Terrain multisport · réservation simple · v1 », le dossier confié au
-   Service des sports, et « Ce circuit n'impose aucune étape à ce dossier. »
+   Service des sports, et « Ce circuit n'impose aucun contrôle à ce dossier. »
 
 6. Dans la carte de décision, sous les boutons **Approuver** et **Décliner**, cherchez le lien
    **J'ai besoin d'informations**.

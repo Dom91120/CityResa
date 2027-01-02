@@ -1119,6 +1119,22 @@ utilisable entre deux :
   Reste hors du lot : la convention d'objectifs au-delà de 23 000 € et son signataire
   (question B5).
 
+- **Lot 7, livré le 2 janvier 2027** — Vocabulaire. À l'écran, dans les notifications, les
+  courriels, le guide et les scénarios, une relecture, un avis ou un visa de circuit s'appelle
+  un **contrôle** : « Mes contrôles », « Contrôles du circuit », « Ajouter le contrôle »,
+  « Contrôle en retard relancé », modèles « Contrôle de circuit demandé » et « … en retard ».
+  **Étape** ne désigne plus qu'une position sur la frise (et, dans les scénarios, une action
+  numérotée). Ne changent pas : les adresses (`/etapes`, `/processus/circuits/…/etape`), les
+  clés des modèles de courriel (`etape_demandee`, `etape_relance`) et leur variable
+  `{{etape}}`, la tâche `relances_etapes`, les tables et les identifiants du code. Une
+  migration reprend les textes déjà enregistrés. Les sections antérieures de ce chapitre
+  (« Objet » et lots livrés) gardent le mot « étape » de leur époque : lire « contrôle ».
+
+- **Seconde pastille réduite à son icône, le 2 janvier 2027** — La pastille qui suit celle du
+  statut (complément demandé, en bleu ; contrôle attendu, en orange) ne porte plus de texte :
+  la bulle à point d'interrogation seule, partout où elle apparaît. Le mot (« Complément »,
+  « Visa ») reste lu par les lecteurs d'écran, le détail à l'infobulle.
+
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la
   retient : sa nature (« Visa », « Avis », « Relecture »), en orange, suivie d'une

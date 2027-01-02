@@ -1,21 +1,25 @@
 # 12. Processus et circuits
 
-Ce chapitre présente le module **Processus et circuits** : les services de la collectivité, la règle qui confie chaque demande de réservation à l'un d'eux, et les étapes de relecture, d'avis ou de visa que la Ville ajoute avant une acceptation. La Ville décrit elle-même cette organisation et la modifie quand elle change, sans intervention technique. Le module s'active dans Administration › Paramètres › Modules (chapitre 9).
+Ce chapitre présente le module **Processus et circuits** : les services de la collectivité, la règle qui confie chaque demande de réservation à l'un d'eux, le parcours que suivent ses dossiers, et les contrôles (relecture, avis, visa) que la Ville place avant une décision. La Ville décrit elle-même cette organisation et la modifie quand elle change, sans intervention technique. Le module s'active dans Administration › Paramètres › Modules (chapitre 9).
 
-Le cycle d'un dossier ne change pas : le module y **insère** des étapes, il ne le remplace pas. Il porte sur les demandes de **réservation** (sections 12.2 à 12.4) et sur les demandes de **subvention** (section 12.7).
+Un circuit conduit le dossier de statut en statut : il règle son **parcours** (les statuts traversés) et y place des **contrôles**. Il porte sur les demandes de **réservation** (sections 12.2 à 12.4) et sur les demandes de **subvention** (section 12.7).
 
 ## 12.1 Les notions
 
 | Notion | Ce que c'est |
 | --- | --- |
 | **Service** | Un service de la Ville (Service des sports, Vie associative, Communication…), avec ses membres, son responsable et, au besoin, un service qui le supplée pendant une période. |
-| **Délégation** | Le domaine d'un élu. Une étape s'adresse à une délégation, pas à une personne : l'élu peut changer sans toucher aux circuits. |
-| **Circuit** | Pour un type de demandes : le service auquel elles sont confiées et les étapes qui précèdent leur acceptation. |
+| **Délégation** | Le domaine d'un élu. Un contrôle s'adresse à une délégation, pas à une personne : l'élu peut changer sans toucher aux circuits. |
+| **Circuit** | Pour un type de demandes : le service auquel elles sont confiées et les contrôles qui précèdent leur acceptation. |
 | **Règle d'aiguillage** | La condition qui fait qu'un circuit reçoit une demande (« une salle demandée par une association »). |
-| **Étape** | Une relecture, un avis ou un visa, demandé à un service, à un élu ou à un rôle, sous condition ou toujours, à un **moment** du dossier. |
+| **Statut** | L'état du dossier, que porte sa pastille (« À traiter », « À signer », « Confirmée »…). Les statuts viennent d'une liste commune, tenue par l'application. |
+| **Passage** | Le changement d'un statut à un autre (accepter, refuser, enregistrer le vote…). |
+| **Parcours** | Les statuts qu'un circuit fait traverser à ses dossiers : il peut en omettre (pas de convention à signer, pas de passage en commission). |
+| **Contrôle** | Une relecture, un avis ou un visa, demandé à un service, à un élu ou à un rôle, sous condition ou toujours, avant un **passage** du dossier. Ce guide disait « étape » jusqu'en janvier 2027. |
+| **Étape** (ou jalon) | Une position sur la frise d'avancement d'un dossier (« Demande », « Signature », « Confirmée »…), rien d'autre. |
 | **Version** | Un circuit se modifie en brouillon, puis se publie. Un dossier garde la version avec laquelle il a commencé, sauf si l'agent le fait passer sur la version en service. |
 
-Les trois natures d'étape :
+Les trois natures de contrôle :
 
 | Nature | Effet |
 | --- | --- |
@@ -23,92 +27,92 @@ Les trois natures d'étape :
 | **Visa** | Un accord préalable. Retient l'acceptation. |
 | **Avis** | Un avis consultatif. Ne retient rien. |
 
-Une étape précède l'un de six gestes sur une réservation :
+Un contrôle précède l'un de six gestes sur une réservation :
 
 | Moment | Le geste retenu |
 | --- | --- |
 | **Avant l'acceptation de la demande** | Approuver (ou créer directement le dossier accepté) |
 | **Avant le refus de la demande** | Décliner |
-| **Avant une annulation par la collectivité** | Annuler la réservation (l'annulation par l'usager n'est pas concernée), et annuler ses créneaux par une fermeture exceptionnelle : la fermeture laisse alors les créneaux du dossier en place et demande l'étape |
+| **Avant une annulation par la collectivité** | Annuler la réservation (l'annulation par l'usager n'est pas concernée), et annuler ses créneaux par une fermeture exceptionnelle : la fermeture laisse alors les créneaux du dossier en place et demande le contrôle |
 | **Avant une réquisition pour la Ville** | Réquisitionner un créneau |
 | **Avant l'émission d'une facture** | Émettre une facture d'acompte, de solde ou de caution depuis le dossier (les factures émises d'office, comme les frais d'annulation, ne sont pas concernées) |
 | **Avant une retenue sur caution** | Retenir tout ou partie de la caution, après l'état des lieux de sortie (la restitution n'est pas concernée) |
 
-## 12.2 Mes étapes
+## 12.2 Mes contrôles
 
 **À quoi ça sert** — Retrouver les relectures, avis et visas que l'on attend de vous, et y répondre.
 
-**Qui** — Tous les agents, élus compris. Répondre à une étape ne demande aucun droit sur les réservations : il suffit d'être la personne attendue (membre du service, élu de la délégation, compte du rôle).
+**Qui** — Tous les agents, élus compris. Répondre à un contrôle ne demande aucun droit sur les réservations : il suffit d'être la personne attendue (membre du service, élu de la délégation, compte du rôle).
 
-![Mes étapes](captures/etapes-attente.webp)
+![Mes contrôles](captures/etapes-attente.webp)
 
-*Figure — « Mes étapes », onglet « Toutes les étapes en attente » : la gestionnaire veut refuser une location, le circuit demande le visa de la responsable du service.*
+*Figure — « Mes contrôles », onglet « Tous les contrôles en attente » : la gestionnaire veut refuser une location, le circuit demande le visa de la responsable du service.*
 
 **Ce que l'on voit**
 
-- L'entrée **Mes étapes** du menu, avec le nombre d'étapes qui vous attendent.
-- Quatre onglets : **Pour moi**, **Toutes les étapes en attente** (pour suivre, sans pouvoir répondre à la place d'un autre), **Circuits en service** (le logigramme de chaque circuit) et **Délais**.
-- Pour chaque étape : son libellé et sa nature, le dossier (numéro, objet, demandeur, espace, dates), **ce qui est soumis** (ce que l'agent a écrit en la demandant), qui l'a demandée et quand, et l'échéance s'il y en a une (en rouge quand elle est dépassée). En bout de ligne, deux icônes : la coche verte de l'accord et la croix rouge du refus ; leur nom s'affiche au survol. Sur l'onglet **Toutes les étapes en attente**, une étape qui n'est pas la vôtre ne porte qu'un œil, qui ouvre le dossier.
+- L'entrée **Mes contrôles** du menu, avec le nombre de contrôles qui vous attendent.
+- Quatre onglets : **Pour moi**, **Tous les contrôles en attente** (pour suivre, sans pouvoir répondre à la place d'un autre), **Circuits en service** (le logigramme de chaque circuit) et **Délais**.
+- Pour chaque contrôle : son libellé et sa nature, le dossier (numéro, objet, demandeur, espace, dates), **ce qui est soumis** (ce que l'agent a écrit en la demandant), qui l'a demandée et quand, et l'échéance s'il y en a une (en rouge quand elle est dépassée). En bout de ligne, deux icônes : la coche verte de l'accord et la croix rouge du refus ; leur nom s'affiche au survol. Sur l'onglet **Tous les contrôles en attente**, un contrôle qui n'est pas le vôtre ne porte qu'un œil, qui ouvre le dossier.
 
 **Comment faire**
 
 1. Cliquez sur le dossier pour le lire : vous y accédez même s'il ne relève pas de vos espaces.
-2. Cliquez sur la coche de l'accord (au survol : **Visa accordé**, **Relu, bon pour envoi** ou **Avis favorable**, selon la nature de l'étape) ; une fenêtre s'ouvre, un commentaire est possible, et le bouton qui valide porte ce même nom.
+2. Cliquez sur la coche de l'accord (au survol : **Visa accordé**, **Relu, bon pour envoi** ou **Avis favorable**, selon la nature du contrôle) ; une fenêtre s'ouvre, un commentaire est possible, et le bouton qui valide porte ce même nom.
 3. Ou cliquez sur la croix du refus (**Visa refusé**, **À revoir**, **Avis défavorable**) et indiquez le **Motif** : il est obligatoire et le service le lira sur le dossier.
 
 **Règles à connaître**
 
-- Quand une étape s'adresse à plusieurs personnes (un service, un rôle), sa **règle de réunion** dit combien doivent répondre : **Une réponse suffit** (la première clôt l'étape, réglage par défaut), **Tous doivent répondre** (chacun accorde, un seul refus refuse) ou **La majorité** (plus de la moitié des personnes désignées ; à égalité, l'étape est refusée). Tant qu'il manque des réponses, l'étape reste en attente et la carte Circuit liste celles reçues. Chacun ne répond qu'une fois ; l'étape quitte alors ses **Mes étapes**.
-- Un **courriel** double la cloche : il part à chaque personne attendue quand une étape lui est demandée (avec ce que l'agent soumet, l'échéance et un lien vers le dossier), puis une fois si l'échéance est dépassée, à ceux qui n'ont pas encore répondu. Les élus consultés sur une subvention le reçoivent aussi. Un administrateur règle le texte, ou coupe l'envoi, dans **Modèles de courriel** (chapitre 9.17) : « Étape de circuit demandée » et « Étape de circuit en retard ».
-- Vous êtes prévenu par la cloche quand une étape vous est demandée ; l'agent qui l'a demandée l'est quand vous répondez.
-- Une étape ne s'attend plus sur un dossier refusé ou annulé.
-- **Consigne et document joint** : une étape peut porter une consigne (ce qu'il faut regarder, la pièce à vérifier, le texte de référence), ajoutée au courriel de demande avant ce que soumet l'agent ; et joindre à ce courriel le document du dossier : la convention d'une réservation, le PDF déposé d'un dossier de subvention, s'ils existent. Le logigramme l'indique (« avec consigne », « document joint »).
-- **En copie** : une étape peut nommer des personnes mises en copie (un service qui suit, un responsable). Elles reçoivent par la cloche « Pour information » quand l'étape est demandée, puis la réponse, sans avoir à répondre et sans que l'étape figure dans leurs **Mes étapes**. La carte Circuit du dossier les nomme. La mise en copie n'ouvre aucun droit : la personne ouvre le dossier si son rôle le lui permet déjà.
-- **Accord d'office** : une étape peut être réglée pour être **tenue pour accordée à l'échéance**. Si personne n'a répondu dans le délai, elle est validée d'office le lendemain matin (« le silence vaut accord ») : la carte Circuit l'indique, l'historique porte « accordé d'office », l'agent qui l'a demandée et les personnes attendues sont prévenus. Le geste retenu peut alors se refaire.
-- **En retard** : quand le délai indicatif d'une étape est dépassé, vous êtes relancé une fois par la cloche, le responsable du service du dossier et l'agent assigné sont prévenus, et le tableau de bord vous signale « N étapes de circuit en retard ». L'échéance reste indicative : rien n'est décidé à votre place. La relance part chaque matin (tâche **Processus : relance des étapes de circuit en retard**, chapitre 9.20).
+- Quand un contrôle s'adresse à plusieurs personnes (un service, un rôle), sa **règle de réunion** dit combien doivent répondre : **Une réponse suffit** (la première clôt le contrôle, réglage par défaut), **Tous doivent répondre** (chacun accorde, un seul refus refuse) ou **La majorité** (plus de la moitié des personnes désignées ; à égalité, le contrôle est refusé). Tant qu'il manque des réponses, le contrôle reste en attente et la carte Circuit liste celles reçues. Chacun ne répond qu'une fois ; le contrôle quitte alors ses **Mes contrôles**.
+- Un **courriel** double la cloche : il part à chaque personne attendue quand un contrôle lui est demandé (avec ce que l'agent soumet, l'échéance et un lien vers le dossier), puis une fois si l'échéance est dépassée, à ceux qui n'ont pas encore répondu. Les élus consultés sur une subvention le reçoivent aussi. Un administrateur règle le texte, ou coupe l'envoi, dans **Modèles de courriel** (chapitre 9.17) : « Contrôle de circuit demandé » et « Contrôle de circuit en retard ».
+- Vous êtes prévenu par la cloche quand un contrôle vous est demandé ; l'agent qui l'a demandé l'est quand vous répondez.
+- Un contrôle ne s'attend plus sur un dossier refusé ou annulé.
+- **Consigne et document joint** : un contrôle peut porter une consigne (ce qu'il faut regarder, la pièce à vérifier, le texte de référence), ajoutée au courriel de demande avant ce que soumet l'agent ; et joindre à ce courriel le document du dossier : la convention d'une réservation, le PDF déposé d'un dossier de subvention, s'ils existent. Le logigramme l'indique (« avec consigne », « document joint »).
+- **En copie** : un contrôle peut nommer des personnes mises en copie (un service qui suit, un responsable). Elles reçoivent par la cloche « Pour information » quand le contrôle est demandé, puis la réponse, sans avoir à répondre et sans que le contrôle figure dans leurs **Mes contrôles**. La carte Circuit du dossier les nomme. La mise en copie n'ouvre aucun droit : la personne ouvre le dossier si son rôle le lui permet déjà.
+- **Accord d'office** : un contrôle peut être réglé pour être **tenu pour accordé à l'échéance**. Si personne n'a répondu dans le délai, il est validé d'office le lendemain matin (« le silence vaut accord ») : la carte Circuit l'indique, l'historique porte « accordé d'office », l'agent qui l'a demandé et les personnes attendues sont prévenus. Le geste retenu peut alors se refaire.
+- **En retard** : quand le délai indicatif d'un contrôle est dépassé, vous êtes relancé une fois par la cloche, le responsable du service du dossier et l'agent assigné sont prévenus, et le tableau de bord vous signale « N contrôles de circuit en retard ». L'échéance reste indicative : rien n'est décidé à votre place. La relance part chaque matin (tâche **Processus : relance des contrôles de circuit en retard**, chapitre 9.20).
 
 ![Circuits en service](captures/etapes-circuits.webp)
 
 *Figure — l'onglet « Circuits en service » : chaque circuit, à déplier pour voir son logigramme, consultable par tous les agents.*
 
-**L'onglet Délais** — Il mesure le temps que mettent les relectures, avis et visas à recevoir leur réponse, sur les étapes demandées depuis 3, 6 ou 12 mois.
+**L'onglet Délais** — Il mesure le temps que mettent les relectures, avis et visas à recevoir leur réponse, sur les contrôles demandés depuis 3, 6 ou 12 mois.
 
-![Délais des étapes](captures/etapes-delais.webp)
+![Délais des contrôles](captures/etapes-delais.webp)
 
-*Figure — l'onglet « Délais » : les réponses reçues et leur délai, par étape et par service.*
+*Figure — l'onglet « Délais » : les réponses reçues et leur délai, par contrôle et par service.*
 
-- Quatre cartes résument la période : réponses reçues (accords et refus), délai médian, réponses arrivées **hors délai** (après l'échéance indicative de l'étape), étapes encore en attente et, parmi elles, celles en retard.
-- Deux tableaux détaillent les mêmes chiffres **par étape** et **par service du dossier** : délai médian, délai moyen, délai le plus long.
-- Le délai court de la demande de l'étape à la réponse qui la clôt, jours non ouvrés compris. Une étape redemandée compte pour chaque demande ; une étape annulée ne compte pas. L'avis de la commission sur une subvention, reporté sur le dossier, n'est pas une étape : il n'y figure pas.
-- L'onglet est ouvert à tous les agents, comme « Toutes les étapes en attente ».
+- Quatre cartes résument la période : réponses reçues (accords et refus), délai médian, réponses arrivées **hors délai** (après l'échéance indicative du contrôle), contrôles encore en attente et, parmi eux, ceux en retard.
+- Deux tableaux détaillent les mêmes chiffres **par contrôle** et **par service du dossier** : délai médian, délai moyen, délai le plus long.
+- Le délai court de la demande du contrôle à la réponse qui le clôt, jours non ouvrés compris. Un contrôle redemandé compte pour chaque demande ; un contrôle annulé ne compte pas. L'avis de la commission sur une subvention, reporté sur le dossier, n'est pas un contrôle : il n'y figure pas.
+- L'onglet est ouvert à tous les agents, comme « Tous les contrôles en attente ».
 
 ## 12.3 Le circuit sur la fiche d'un dossier
 
-**À quoi ça sert** — Savoir à quel service le dossier est confié, quelles étapes son circuit lui impose et où elles en sont.
+**À quoi ça sert** — Savoir à quel service le dossier est confié, quels contrôles son circuit lui impose et où ils en sont.
 
-**Qui** — Tous les agents qui voient le dossier ; l'agent qui l'instruit demande les étapes.
+**Qui** — Tous les agents qui voient le dossier ; l'agent qui l'instruit demande les contrôles.
 
 ![Carte Circuit d'un dossier](captures/reservation-circuit.webp)
 
 *Figure — un dossier « À traiter » dont le refus attend le visa de la responsable du service.*
 
-**Ce que l'on voit** — En tête de fiche et dans les listes, une seconde pastille, orange, suit celle du statut tant que le dossier attend un contrôle : « Visa » (« Avis », « Relecture ») suivi d'une bulle à point d'interrogation, dont l'infobulle dit le contrôle, le jour de la demande et la personne attendue (« Visa refus demandé le 31/12/2026 à : Responsable du service du dossier. »). Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand une étape retient une décision (l'acceptation, le refus…), puis chaque étape applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire). La personne attendue y trouve, sous l'étape, les deux boutons de sa réponse, en toutes lettres (**Visa accordé** et **Visa refusé**, par exemple).
+**Ce que l'on voit** — En tête de fiche et dans les listes, une seconde pastille, orange, suit celle du statut tant que le dossier attend un contrôle : une bulle à point d'interrogation, sans texte, dont l'infobulle dit le contrôle, le jour de la demande et la personne attendue (« Visa refus demandé le 31/12/2026 à : Responsable du service du dossier. »). Sous la carte de décision, la carte **Circuit** : le nom du circuit et sa version, le service auquel le dossier est confié, un bandeau jaune quand un contrôle retient une décision (l'acceptation, le refus…), puis chaque contrôle applicable avec sa nature, son état (**À demander**, **En attente**, accordé, refusé), les personnes attendues, et le suivi (qui a demandé, quand, la réponse et son commentaire). La personne attendue y trouve, sous le contrôle, les deux boutons de sa réponse, en toutes lettres (**Visa accordé** et **Visa refusé**, par exemple).
 
 **Comment faire**
 
 1. Instruisez le dossier comme d'habitude, puis cliquez sur **Approuver**.
-2. Si le circuit prévoit une relecture ou un visa, le dossier **n'est pas accepté** : l'étape est demandée d'office, les personnes attendues sont prévenues et un message jaune vous le dit. Vous pouvez aussi demander une étape à l'avance avec son bouton **Demander**, en précisant ce que vous soumettez.
+2. Si le circuit prévoit une relecture ou un visa, le dossier **n'est pas accepté** : le contrôle est demandé d'office, les personnes attendues sont prévenues et un message jaune vous le dit. Vous pouvez aussi demander un contrôle à l'avance avec son bouton **Demander**, en précisant ce que vous soumettez.
 3. Quand la réponse arrive (cloche), rouvrez le dossier et cliquez de nouveau sur **Approuver**.
-4. Si l'étape est refusée : corrigez le dossier puis **Redemander**, ou déclinez la demande.
+4. Si le contrôle est refusé : corrigez le dossier puis **Redemander**, ou déclinez la demande.
 
 **Règles à connaître**
 
-- Une étape ne s'applique que si sa condition est vraie. Exemple du jeu de démonstration : le visa de la régie n'est demandé que pour une facture d'au moins 1 000 € ; facturer un dossier plus modeste ne déclenche rien.
+- Un contrôle ne s'applique que si sa condition est vraie. Exemple du jeu de démonstration : le visa de la régie n'est demandé que pour une facture d'au moins 1 000 € ; facturer un dossier plus modeste ne déclenche rien.
 - Un avis part avec la première approbation mais ne la retient pas.
-- Il en va de même des autres gestes : **Décliner**, **Annuler** ou **Réquisitionner** est retenu si le circuit prévoit une relecture ou un visa à ce moment-là. L'étape est demandée d'office, avec le motif que vous avez saisi, et le geste se refait une fois l'accord donné. Le jeu de démonstration en a deux exemples : le visa du responsable avant le refus d'une location, et le visa de l'élu avant la réquisition du créneau d'une association.
-- La carte n'affiche que les étapes du moment présent : un visa de refus ne s'attend plus sur un dossier accepté, un visa de réquisition n'apparaît que sur un dossier acquis.
+- Il en va de même des autres gestes : **Décliner**, **Annuler** ou **Réquisitionner** est retenu si le circuit prévoit une relecture ou un visa à ce moment-là. Le contrôle est demandé d'office, avec le motif que vous avez saisi, et le geste se refait une fois l'accord donné. Le jeu de démonstration en a deux exemples : le visa du responsable avant le refus d'une location, et le visa de l'élu avant la réquisition du créneau d'une association.
+- La carte n'affiche que les contrôles du moment présent : un visa de refus ne s'attend plus sur un dossier accepté, un visa de réquisition n'apparaît que sur un dossier acquis.
 - Une réservation saisie directement « Acceptée » ou « Confirmée » par un agent, sur un espace sans validation ou par une campagne, naît « À traiter » si son circuit lui impose une relecture ou un visa.
-- L'usager ne voit une étape que si elle porte un libellé qui lui est destiné (« Votre demande est en cours de validation »).
+- L'usager ne voit un contrôle que s'il porte un libellé qui lui est destiné (« Votre demande est en cours de validation »).
 - Chaque demande et chaque réponse sont inscrites à l'historique du dossier.
 
 ## 12.4 Ce que le service change pour un agent
@@ -147,7 +151,7 @@ Une étape précède l'un de six gestes sur une réservation :
 
 **À quoi ça sert** — Déclarer les services de la Ville et les délégations des élus, sur lesquels les circuits s'appuient.
 
-**Qui** — Les comptes qui ont un droit sur le domaine **Processus et circuits** (Administration › **Processus et circuits**) : la **lecture** pour consulter les services, les délégations, les circuits et la simulation, et pour exporter un circuit ; l'**écriture** pour les créer, les modifier, publier et importer ; la **suppression** pour supprimer un circuit. L'administrateur a tout ; le rôle Gestionnaire fourni a la lecture ; les autres rôles n'y ont pas accès, ce qui ne change rien à **Mes étapes**, ouvert à tous les agents.
+**Qui** — Les comptes qui ont un droit sur le domaine **Processus et circuits** (Administration › **Processus et circuits**) : la **lecture** pour consulter les services, les délégations, les circuits et la simulation, et pour exporter un circuit ; l'**écriture** pour les créer, les modifier, publier et importer ; la **suppression** pour supprimer un circuit. L'administrateur a tout ; le rôle Gestionnaire fourni a la lecture ; les autres rôles n'y ont pas accès, ce qui ne change rien à **Mes contrôles**, ouvert à tous les agents.
 
 ![Services](captures/processus-services.webp)
 
@@ -159,7 +163,7 @@ Une étape précède l'un de six gestes sur une réservation :
 2. Saisissez le **Nom**, le **Courriel**, le **Téléphone**, choisissez le **Responsable** et cochez les **Membres** parmi les comptes du back-office. Un agent peut appartenir à plusieurs services.
 3. Si une personne signe les conventions du service à la place du signataire de la collectivité, saisissez-la dans **Signataire des conventions** (prénom et nom) et sa **Qualité du signataire** (par exemple « Directeur de la communication »). Laissés vides, le signataire de Paramètres › Collectivité signe ; son nom est rappelé sous le champ.
 4. Si le service a une régie raccordée au paiement en ligne, saisissez son **Numéro client PayFiP de la régie** (six chiffres, remis par la DGFiP à la signature de la convention PayFiP de cette régie) : les paiements en ligne des dossiers du service lui sont adressés. Laissez vide pour un service qui ne fait pas payer ; ses factures ne se règlent alors pas en ligne (ch. 9.23).
-5. Pour une **suppléance**, choisissez le service dans **Suppléé par** et indiquez les dates **Du** et **Au** : pendant la période, les membres du service suppléant reçoivent aussi ses étapes.
+5. Pour une **suppléance**, choisissez le service dans **Suppléé par** et indiquez les dates **Du** et **Au** : pendant la période, les membres du service suppléant reçoivent aussi ses contrôles.
 5. Cliquez sur **Enregistrer**.
 
 ![Délégations](captures/processus-delegations.webp)
@@ -190,12 +194,12 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 **Règles à connaître**
 
-- Un service sans membre ou une délégation sans élu ne peut pas recevoir d'étape : la publication d'un circuit qui s'adresse à lui est refusée.
-- Appartenir à un service détermine les étapes qu'un agent reçoit et les dossiers sur lesquels il décide (12.4) ; son rôle, son secteur et ses espaces continuent de s'appliquer.
+- Un service sans membre ou une délégation sans élu ne peut pas recevoir de contrôle : la publication d'un circuit qui s'adresse à lui est refusée.
+- Appartenir à un service détermine les contrôles qu'un agent reçoit et les dossiers sur lesquels il décide (12.4) ; son rôle, son secteur et ses espaces continuent de s'appliquer.
 
 ## 12.6 Les circuits
 
-**À quoi ça sert** — Décrire, pour chaque famille de demandes, le service qui les reçoit et les étapes qui précèdent l'acceptation.
+**À quoi ça sert** — Décrire, pour chaque famille de demandes, le service qui les reçoit et les contrôles qui précèdent l'acceptation.
 
 **Qui** — Les comptes qui ont l'écriture sur **Processus et circuits** (chapitre 12.5) ; la lecture suffit pour consulter.
 
@@ -203,11 +207,11 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 *Figure — les circuits du jeu de démonstration, dans leur ordre d'examen, avec le circuit par défaut de chaque type de dossier.*
 
-**Ce que l'on voit** — Pour chaque circuit : son **Ordre**, son nom, ce qu'il **Reçoit** (sa règle d'aiguillage en clair), le **Service**, ses **Étapes** et sa **Version** (en service, brouillon en cours).
+**Ce que l'on voit** — Pour chaque circuit : son **Ordre**, son nom, ce qu'il **Reçoit** (sa règle d'aiguillage en clair), le **Service**, ses **Contrôles** et sa **Version** (en service, brouillon en cours).
 
 ![Fiche d'un circuit](captures/processus-circuit.webp)
 
-*Figure — la fiche d'un circuit : aiguillage, parcours, étapes, versions, et le logigramme à droite.*
+*Figure — la fiche d'un circuit : aiguillage, parcours, contrôles, versions, et le logigramme à droite.*
 
 **Ce que l'on voit — la section Parcours** (circuits de réservation) — Trois lignes disent le parcours des dossiers du circuit : **Convention** (à signer, ou aucune), **Complément** (peut être demandé à l'usager, ou non prévu) et **Naissance** (le statut où naît une demande). Dessous, les pastilles des statuts qu'un dossier de ce circuit peut prendre, et la mention « Cycle complet » ou « Parcours réduit ». Un parcours venu d'un import et qui ne correspond à aucun de ces réglages est dit « personnalisé ».
 
@@ -215,8 +219,8 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 1. Cliquez sur **Nouveau circuit**, ou ouvrez un circuit existant. Toute modification s'écrit dans un **brouillon** ; rien ne change pour les dossiers tant qu'il n'est pas publié.
 2. Section **Aiguillage** › **Modifier** : choisissez le **service** et réglez la **règle**. Chaque critère est « Indifférent » par défaut ; ne renseignez que ceux qui comptent, et choisissez s'ils doivent tous être vrais ou si un seul suffit.
-3. Section **Étapes du circuit** › **Ajouter** : le **Libellé**, la **Nature**, **Qui répond**, les **Réponses attendues** (une suffit, tous, la majorité), le **Moment** (avant l'acceptation, le refus, une annulation ou une réquisition), un **Délai indicatif**, qui est mis **En copie** (facultatif), une **Consigne envoyée avec la demande** et l'option **Joindre le document du dossier** (facultatives), ce qui se passe **À l'échéance, sans réponse** (relancer, ou tenir l'étape pour accordée), ce que lit l'usager, et les critères de **Quand l'étape s'applique**.
-4. Ordonnez les étapes avec les flèches ; la corbeille en retire une.
+3. Section **Contrôles du circuit** › **Ajouter** : le **Libellé**, la **Nature**, **Qui répond**, les **Réponses attendues** (une suffit, tous, la majorité), le **Moment** (avant l'acceptation, le refus, une annulation ou une réquisition), un **Délai indicatif**, qui est mis **En copie** (facultatif), une **Consigne envoyée avec la demande** et l'option **Joindre le document du dossier** (facultatives), ce qui se passe **À l'échéance, sans réponse** (relancer, ou tenir le contrôle pour accordé), ce que lit l'usager, et les critères de **Quand le contrôle s'applique**.
+4. Ordonnez les contrôles avec les flèches ; la corbeille en retire un.
 5. Pour un circuit de réservation, section **Parcours** › **Modifier** : dites si le circuit **fait signer une convention**, s'il **permet de demander un complément à l'usager**, et à quel statut **naît une demande** (selon l'espace, toujours « À traiter », toujours « Confirmée »). **Enregistrer** écrit dans le brouillon.
 6. Vérifiez le **logigramme**, puis cliquez sur **Publier** et saisissez une note de version.
 
@@ -228,9 +232,9 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 *Figure — la règle d'aiguillage : un réglage par critère, regroupés par espace, demandeur et dossier.*
 
-![Une étape](captures/processus-etape.webp)
+![Un contrôle](captures/processus-etape.webp)
 
-*Figure — l'étape « Visa facturation » : un visa demandé à la régie avant l'émission d'une facture, seulement si le montant atteint 1 000 €.*
+*Figure — le contrôle « Visa facturation » : un visa demandé à la régie avant l'émission d'une facture, seulement si le montant atteint 1 000 €.*
 
 **Les critères disponibles**
 
@@ -240,21 +244,21 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 | Demandeur | Type de demandeur, profil tarifaire, association sportive, association conventionnée, fiche validée |
 | Dossier | Demande hors du délai de l'espace, événement ouvert au public, réservation récurrente, matériel demandé, origine (portail ou back-office), montant, participants, jours avant l'événement |
 
-**Qui peut répondre à une étape** — un service ; le service du dossier ; le responsable du service du dossier ; l'élu d'une délégation ; les comptes d'un rôle.
+**Qui peut répondre à un contrôle** — un service ; le service du dossier ; le responsable du service du dossier ; l'élu d'une délégation ; les comptes d'un rôle.
 
 **Règles à connaître**
 
 - À la création d'un dossier, les circuits de son type (réservations, campagnes de créneaux, subventions) sont examinés dans l'**ordre** : le premier dont la règle est vraie le reçoit ; le **circuit par défaut** de ce type prend le reste. Il y en a un par type de dossier, sans règle. Un circuit n'est donc jamais en concurrence avec celui d'un autre type.
-- La publication est refusée tant qu'il reste une incohérence (étape sans libellé, service sans membre, délégation sans élu, circuit sans règle) : la fiche les liste.
+- La publication est refusée tant qu'il reste une incohérence (contrôle sans libellé, service sans membre, délégation sans élu, circuit sans règle) : la fiche les liste.
 - Les dossiers en cours **gardent la version** de leur circuit ; la nouvelle version s'applique aux demandes créées ensuite.
-- Un dossier en cours peut **rejoindre la version en service** : quand il en suit une autre, sa carte Circuit l'indique et l'agent qui l'instruit dispose du bouton **Passer à la version N** (réservation, subvention ou campagne). Les étapes déjà demandées qui existent encore dans la nouvelle version sont conservées avec leur réponse ; celles en attente qui n'existent plus sont annulées ; le dossier prend le service que désigne la nouvelle version (une campagne garde le sien). Le passage est inscrit à l'historique et ne se défait pas.
+- Un dossier en cours peut **rejoindre la version en service** : quand il en suit une autre, sa carte Circuit l'indique et l'agent qui l'instruit dispose du bouton **Passer à la version N** (réservation, subvention ou campagne). Les contrôles déjà demandés qui existent encore dans la nouvelle version sont conservés avec leur réponse ; ceux en attente qui n'existent plus sont annulés ; le dossier prend le service que désigne la nouvelle version (une campagne garde le sien). Le passage est inscrit à l'historique et ne se défait pas.
 - Un circuit de réservation peut avoir un **parcours réduit** : il retire du cycle les statuts « Signée » (pas de convention à signer) ou « Complément demandé », et eux seuls. Le **logigramme** du circuit suit son parcours : sans signature, sa dernière case devient « Confirmée · Terminée » ; sans complément, la première précise « sans demande de complément » ; une naissance imposée s'y lit (« toujours À traiter », « Confirmée d'emblée »). Sans complément, la fiche d'un dossier ne propose plus **J'ai besoin d'informations**. Sans signature, l'accord confirme le dossier, ou le place en « Paiement attendu » si un acompte est dû (chapitre 2) ; l'acompte est alors dit « à l'acceptation » sur le devis et la convention, et dès le simulateur de tarif du portail quand tous les circuits que la demande pourrait recevoir s'accordent (sinon il ne précise pas le moment). Le parcours fait partie de la version : il se règle dans le brouillon, s'exporte et s'importe avec elle, et le bandeau du brouillon signale « Parcours modifié ». Avec « Toujours Confirmée », les demandes du circuit ne sont plus instruites par un agent, même sur un espace qui demande une validation ; un agent qui saisit une réservation choisit toujours son statut. Enregistrer les réglages remplace un parcours « personnalisé » venu d'un import. Dans le jeu de démonstration, « Terrain multisport · réservation simple » en est un exemple.
 - Un parcours incohérent (un dossier ne pourrait pas y naître, atteindre un statut ou finir archivé) empêche la publication : le message commence par « Parcours : ».
 - Une réservation ne rejoint pas une version dont le parcours ignore son statut : un dossier « Complément demandé » attend la réponse de l'usager, ou repasse « À traiter », avant de basculer.
 - **Abandonner le brouillon** revient à la version en service ; une version archivée se **reprend en brouillon**.
-- **Exporter (fichier)**, dans le menu « ... » d'un circuit, télécharge sa définition en JSON : le brouillon s'il y en a un, sinon la version en service. **Importer un fichier…** la recharge dans le brouillon d'un circuit du même type (réservations, subventions ou campagnes) : aiguillage et étapes sont remplacés, rien ne s'applique avant la publication. Services et délégations sont retrouvés par leur **nom** ; s'il en manque un, ou un rôle, l'import est refusé en le nommant. Les critères qui citent un espace, un site ou un profil gardent leurs identifiants : relisez-les après un import venu d'une autre base. L'export sert de sauvegarde avant une refonte, de modèle pour un circuit voisin, ou à passer d'une base d'essai à la base réelle.
+- **Exporter (fichier)**, dans le menu « ... » d'un circuit, télécharge sa définition en JSON : le brouillon s'il y en a un, sinon la version en service. **Importer un fichier…** la recharge dans le brouillon d'un circuit du même type (réservations, subventions ou campagnes) : aiguillage et contrôles sont remplacés, rien ne s'applique avant la publication. Services et délégations sont retrouvés par leur **nom** ; s'il en manque un, ou un rôle, l'import est refusé en le nommant. Les critères qui citent un espace, un site ou un profil gardent leurs identifiants : relisez-les après un import venu d'une autre base. L'export sert de sauvegarde avant une refonte, de modèle pour un circuit voisin, ou à passer d'une base d'essai à la base réelle.
 - Un circuit qu'un dossier a suivi ne se supprime pas : désactivez-le.
-- À l'installation, un seul circuit existe, le **Circuit standard**, sans service ni étape : les demandes se traitent comme avant le module.
+- À l'installation, un seul circuit existe, le **Circuit standard**, sans service ni contrôle : les demandes se traitent comme avant le module.
 
 ## 12.7 Les circuits des subventions
 
@@ -271,8 +275,8 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 - son **aiguillage**, sur des critères propres aux subventions : association sportive, association conventionnée, type de subvention, première demande ou renouvellement, secteur d'instruction, montant demandé ;
 - le **service instructeur** ;
 - son **parcours** : le dossier passe-t-il par la **commission** avant le vote ? (section **Parcours** du circuit, bouton **Modifier**, interrupteur **Passer par la commission**) ;
-- des **étapes avant le versement** : un visa ou une relecture qui retient l'enregistrement du versement d'une subvention votée ;
-- des **étapes avant le vote** : une relecture ou un visa qui retient le vote, ou un avis qui ne le retient pas, comme pour une réservation.
+- des **contrôles avant le versement** : un visa ou une relecture qui retient l'enregistrement du versement d'une subvention votée ;
+- des **contrôles avant le vote** : une relecture ou un visa qui retient le vote, ou un avis qui ne le retient pas, comme pour une réservation.
 
 **Ce qui change sur un dossier**
 
@@ -280,12 +284,12 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 - **Instruire** le dossier (le prendre en instruction, le renvoyer comme incomplet, le compléter, le soumettre à la commission, reporter son avis, enregistrer le vote, refuser, marquer versée) revient aux personnes du service instructeur et aux administrateurs. Il faut les deux clés : le **rôle** donne le droit (écriture sur « Subventions »), le **service** désigne les dossiers. Les agents d'un autre service lisent « Ce dossier est instruit par … » ; un membre du service dont le rôle n'a que la lecture lit « votre rôle n'a pas l'écriture sur les subventions ».
 - **Les pièces du dossier** (dépôt, retrait, date de validité) se gèrent elles aussi dans le service instructeur : un agent d'un autre service les consulte, sans pouvoir en déposer ni en retirer.
 - **Avec la commission**, l'instruction mène au statut « Avis de la commission » : le service reporte l'avis rendu, puis enregistre le vote. **Sans elle**, le bouton **Soumettre à la commission** disparaît et l'instruction mène directement à **Enregistrer le vote** ; la frise du dossier n'a pas de jalon « Commission ».
-- La carte **Circuit** du dossier dit en une phrase si son circuit passe par la commission, puis liste les étapes avant le vote et avant le versement.
+- La carte **Circuit** du dossier dit en une phrase si son circuit passe par la commission, puis liste les contrôles avant le vote et avant le versement.
 
 **Comment faire**
 
 1. **Processus et circuits** › **Nouveau circuit**, type de dossier **Subventions**.
-2. Réglez l'aiguillage et le service instructeur ; dans **Parcours**, laissez ou retirez le passage en commission ; puis ajoutez les étapes : au moment **Avant le vote de la subvention** ou **Avant le versement de la subvention**, une relecture, un visa ou un avis.
+2. Réglez l'aiguillage et le service instructeur ; dans **Parcours**, laissez ou retirez le passage en commission ; puis ajoutez les contrôles : au moment **Avant le vote de la subvention** ou **Avant le versement de la subvention**, une relecture, un visa ou un avis.
 3. Simulez sur un dossier (numéro en S…), puis publiez.
 
 **Règles à connaître**
@@ -294,10 +298,10 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 - Le passage en commission est la règle : un circuit ne fait que le retirer. La délibération du conseil municipal ne se retire pas : c'est elle qui attribue la subvention.
 - Un dossier garde le circuit de son dépôt ; il n'en change plus une fois soumis à la commission. Retirer la commission d'un circuit ne touche pas les dossiers en cours, qui gardent le parcours de leur version ; un dossier déjà soumis à la commission se vote normalement.
 - Aucun élu n'est consulté dans l'application : la commission et le conseil municipal se réunissent hors de CityRésa, et le service reporte leur avis et leur délibération (chapitre 7.3 et 7.4).
-- Une étape **avant le versement** retient **Marquer versée** de la même façon, sur une subvention votée : l'étape est demandée d'office avec le montant accordé, et le versement s'enregistre une fois l'accord donné. Dans le jeu de démonstration, la régie (rôle Financier) vise le versement des « autres associations ».
-- Une étape **avant le vote** se comporte comme sur une réservation : si une relecture ou un visa s'applique, **Enregistrer le vote** est retenu, l'étape est demandée d'office avec le montant envisagé, et le vote se refait une fois l'accord donné. Elle se demande aussi à l'avance depuis la carte Circuit, se retrouve dans **Mes étapes** de la personne attendue et se relance en cas de retard. Un refus de la demande clôt les étapes encore ouvertes. Dans le jeu de démonstration, la Communication relit avant le vote toute demande d'au moins 2 500 €.
+- Un contrôle **avant le versement** retient **Marquer versée** de la même façon, sur une subvention votée : le contrôle est demandé d'office avec le montant accordé, et le versement s'enregistre une fois l'accord donné. Dans le jeu de démonstration, la régie (rôle Financier) vise le versement des « autres associations ».
+- Un contrôle **avant le vote** se comporte comme sur une réservation : si une relecture ou un visa s'applique, **Enregistrer le vote** est retenu, le contrôle est demandé d'office avec le montant envisagé, et le vote se refait une fois l'accord donné. Il se demande aussi à l'avance depuis la carte Circuit, se retrouve dans **Mes contrôles** de la personne attendue et se relance en cas de retard. Un refus de la demande clôt les contrôles encore ouvertes. Dans le jeu de démonstration, la Communication relit avant le vote toute demande d'au moins 2 500 €.
 - L'association connaît son interlocuteur : les courriels du dossier (accusé de réception, dossier à compléter, décision) sont signés du service instructeur, avec son courriel et son téléphone ; le bandeau du dossier sur le portail indique « Votre interlocuteur » ; le PDF du dossier et la notice sur les données personnelles nomment ce service. Une coordonnée que le service n'a pas reprend celle des réglages des subventions. Un dossier encore en rédaction n'a pas de service : le contact général s'affiche.
-- Un élu n'instruit jamais, même membre d'un service : son rôle n'a que la lecture sur les subventions. Il peut en revanche répondre à une étape (un visa avant le vote, par exemple) si un circuit la lui adresse.
+- Un élu n'instruit jamais, même membre d'un service : son rôle n'a que la lecture sur les subventions. Il peut en revanche répondre à un contrôle (un visa avant le vote, par exemple) si un circuit le lui adresse.
 - Appartenir au service instructeur ne donne aucun droit que le rôle n'a pas. Le rôle Agent fourni n'a que la lecture sur les subventions : pour qu'un agent instruise, donnez-lui un rôle qui a l'écriture. Le jeu de démonstration le fait avec un rôle **Agent instructeur** (celui de l'agent, plus l'écriture sur les subventions), attribué à Karim Benali.
 - La liste des subventions se filtre par **service instructeur** (chapitre 7), le planning par **service du dossier** (chapitre 3.5), les paiements par **service du dossier** (chapitre 6.1) ; le PDF d'une facture nomme ce service.
 - Le compteur **Subventions** du menu suit la file de travail de l'agent : les dossiers de ses services et ceux sans service.
@@ -311,21 +315,21 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 **Marche à suivre**
 
 1. Dans **Processus et circuits**, créez un circuit de type **Campagnes de créneaux**.
-2. Ajoutez une étape : son seul moment est **Avant de prévenir les demandeurs**. Un visa ou une relecture retient l'envoi ; un avis ne le retient pas.
+2. Ajoutez un contrôle : son seul moment est **Avant de prévenir les demandeurs**. Un visa ou une relecture retient l'envoi ; un avis ne le retient pas.
 3. Si vous tenez plusieurs circuits, réglez l'aiguillage sur le **secteur** des espaces de la campagne. Le service n'est pas à désigner : c'est celui qui conduit la campagne.
 4. Publiez.
 
 **Ce que voit le service**
 
-- Dès que le dépôt est clos, la fiche de la campagne porte une carte **Circuit** : le circuit suivi, les étapes et leur état, le bouton **Demander**.
-- **Prévenir les demandeurs** est retenu tant qu'un visa ou une relecture manque : l'étape est demandée d'office, avec le bilan de l'arbitrage (vœux attribués, refusés, en attente). L'envoi se refait une fois l'accord donné.
-- La personne sollicitée retrouve la campagne dans **Mes étapes**, l'ouvre en lecture et répond ; un retard est relancé comme pour un dossier.
+- Dès que le dépôt est clos, la fiche de la campagne porte une carte **Circuit** : le circuit suivi, les contrôles et leur état, le bouton **Demander**.
+- **Prévenir les demandeurs** est retenu tant qu'un visa ou une relecture manque : le contrôle est demandé d'office, avec le bilan de l'arbitrage (vœux attribués, refusés, en attente). L'envoi se refait une fois l'accord donné.
+- La personne sollicitée retrouve la campagne dans **Mes contrôles**, l'ouvre en lecture et répond ; un retard est relancé comme pour un dossier.
 
 **Règles à connaître**
 
 - Une campagne rejoint son circuit à la clôture du dépôt et garde la version alors publiée.
-- Le visa retient l'**annonce** des décisions, pas l'arbitrage : un vœu attribué crée son dossier aussitôt, mais l'association n'en est prévenue qu'après l'accord. En cas de refus du visa, revoyez l'arbitrage (un vœu décidé se remet en attente) puis redemandez l'étape.
-- Un visa accordé vaut pour la suite de la campagne : les décisions prises ensuite s'envoient sans nouvelle demande. Redemandez l'étape vous-même si l'arbitrage a beaucoup changé.
+- Le visa retient l'**annonce** des décisions, pas l'arbitrage : un vœu attribué crée son dossier aussitôt, mais l'association n'en est prévenue qu'après l'accord. En cas de refus du visa, revoyez l'arbitrage (un vœu décidé se remet en attente) puis redemandez le contrôle.
+- Un visa accordé vaut pour la suite de la campagne : les décisions prises ensuite s'envoient sans nouvelle demande. Redemandez le contrôle vous-même si l'arbitrage a beaucoup changé.
 - Les réponses sont tracées dans le journal d'audit, la campagne n'ayant pas d'historique propre.
 - La simulation (12.9) accepte aussi une campagne.
 - Dans le jeu de démonstration, le circuit « Campagnes de créneaux » demande le visa de l'élu délégué sur toute campagne.
@@ -338,12 +342,12 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 ![Simulation](captures/processus-simulation.webp)
 
-*Figure — la simulation sur un dossier de location : le circuit retenu, les circuits écartés et pourquoi, l'étape qui s'ouvrirait et la personne sollicitée.*
+*Figure — la simulation sur un dossier de location : le circuit retenu, les circuits écartés et pourquoi, le contrôle qui s'ouvrirait et la personne sollicitée.*
 
 **Comment faire**
 
 1. Cliquez sur **Simuler** et saisissez le numéro d'un dossier existant : une réservation (R…) ou une demande de subvention (S…). Pour une campagne de créneaux, laissez le numéro vide et choisissez-la dans la liste **ou une campagne de créneaux**.
 2. Cochez **Avec les brouillons** pour tester ce que vous n'avez pas encore publié.
-3. Lisez le résultat : le circuit retenu, son parcours pour une réservation (« Cycle complet », ou ce qu'il retire) et le service, chaque circuit examiné avec la raison de son sort, les étapes qui s'ouvriraient et les personnes sollicitées, et à droite tout ce que les règles lisent du dossier.
+3. Lisez le résultat : le circuit retenu, son parcours pour une réservation (« Cycle complet », ou ce qu'il retire) et le service, chaque circuit examiné avec la raison de son sort, les contrôles qui s'ouvriraient et les personnes sollicitées, et à droite tout ce que les règles lisent du dossier.
 
-**Règles à connaître** — La simulation n'enregistre rien et n'envoie rien. Pour une subvention, elle liste les étapes avant le vote et avant le versement. Pour une campagne, le service affiché est celui qui la conduit, et le seul fait lu est le secteur de ses espaces.
+**Règles à connaître** — La simulation n'enregistre rien et n'envoie rien. Pour une subvention, elle liste les contrôles avant le vote et avant le versement. Pour une campagne, le service affiché est celui qui la conduit, et le seul fait lu est le secteur de ses espaces.

@@ -1,6 +1,6 @@
 /**
- * L'onglet « Délais » de Mes étapes : le temps que mettent les relectures, avis et visas à
- * recevoir leur réponse, par étape et par service.
+ * L'onglet « Délais » de Mes contrôles : le temps que mettent les relectures, avis et visas à
+ * recevoir leur réponse, par contrôle et par service.
  */
 import { VideBloc } from "@/components/liste";
 import { Chip } from "@/components/macros";
@@ -76,7 +76,7 @@ export async function VueDelais({ mois }: { mois: number }) {
     <>
       <div className="d-flex align-items-center gap-2 flex-wrap mb-3">
         <span className="text-muted small">
-          Étapes demandées depuis le {dateCourte(d.depuis)} :
+          Contrôles demandés depuis le {dateCourte(d.depuis)} :
         </span>
         {PERIODES_DELAIS.map((m) => (
           <a
@@ -121,11 +121,11 @@ export async function VueDelais({ mois }: { mois: number }) {
               detail={e.enRetard ? `dont ${e.enRetard} en retard` : undefined}
             />
           </div>
-          <Tableau titre="Par étape" colonne="Étape" lignes={d.parEtape} />
+          <Tableau titre="Par contrôle" colonne="Contrôle" lignes={d.parEtape} />
           <Tableau titre="Par service du dossier" colonne="Service" lignes={d.parService} />
           <p className="text-muted small">
-            Le délai court de la demande de l'étape à la réponse qui la clôt, jours non ouvrés
-            compris. Une étape redemandée compte pour chaque demande ; une étape annulée ne compte
+            Le délai court de la demande du contrôle à la réponse qui le clôt, jours non ouvrés
+            compris. Un contrôle redemandé compte pour chaque demande ; un contrôle annulé ne compte
             pas.
           </p>
         </>
@@ -133,7 +133,7 @@ export async function VueDelais({ mois }: { mois: number }) {
         <div className="data-card">
           <VideBloc
             icone="clock"
-            titre="Aucune étape sur la période"
+            titre="Aucun contrôle sur la période"
             texte="Les délais apparaissent dès qu'un circuit a demandé une relecture, un avis ou un visa."
           />
         </div>

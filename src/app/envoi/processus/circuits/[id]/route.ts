@@ -22,7 +22,7 @@ import { idDe, pasTrouve, redirigerAvecMessage, traiterFormulaire } from "@/serv
 
 /**
  * POST /processus/circuits/<id> : tout ce qui modifie un circuit. Les changements de contenu
- * (aiguillage, étapes) s'écrivent dans le brouillon, créé au besoin depuis la version en
+ * (aiguillage, contrôles) s'écrivent dans le brouillon, créé au besoin depuis la version en
  * service ; rien ne s'applique aux dossiers avant la publication.
  */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -115,7 +115,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
               etapes: existe ? d.etapes.map((x) => (x.cle === e.cle ? e : x)) : [...d.etapes, e],
             }));
             return ok(
-              existe ? `Étape « ${e.libelle} » modifiée.` : `Étape « ${e.libelle} » ajoutée.`,
+              existe ? `Contrôle « ${e.libelle} » modifié.` : `Contrôle « ${e.libelle} » ajouté.`,
             );
           }
           case "etape-supprimer":
@@ -123,7 +123,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
               ...d,
               etapes: d.etapes.filter((x) => x.cle !== cle),
             }));
-            return ok("Étape retirée du brouillon.");
+            return ok("Contrôle retiré du brouillon.");
           case "monter":
           case "descendre": {
             await enregistrerBrouillon(id, admin.name, (d) => {
@@ -134,7 +134,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
               [etapes[i], etapes[j]] = [etapes[j], etapes[i]];
               return { ...d, etapes };
             });
-            return ok("Ordre des étapes modifié.");
+            return ok("Ordre des contrôles modifié.");
           }
           case "publier": {
             if (!c.brouillon) throw new UserFacingError("Aucun brouillon à publier.");
@@ -188,12 +188,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             await enregistrerBrouillon(id, admin.name, () => lu.definition);
             await auditRecord(
               "circuit importe",
-              `${c.name} · ${fichier.name} · ${lu.definition.etapes.length} étape(s)`,
+              `${c.name} · ${fichier.name} · ${lu.definition.etapes.length} contrôle(s)`,
               "admin",
               admin.email,
             );
             return ok(
-              `Fichier importé dans le brouillon : ${lu.definition.etapes.length} étape(s). ${lu.avertissements.join(" ")} Relisez l'aiguillage et les critères, puis publiez.`
+              `Fichier importé dans le brouillon : ${lu.definition.etapes.length} contrôle(s). ${lu.avertissements.join(" ")} Relisez l'aiguillage et les critères, puis publiez.`
                 .replace(/\s+/g, " ")
                 .trim(),
             );

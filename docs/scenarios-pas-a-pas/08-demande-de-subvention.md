@@ -139,7 +139,7 @@ des comptes de démonstration est dans le `README.md`.
     ✔ **Résultat attendu** : à gauche, le **Cadre réservé à l'administration**, la **Synthèse
     de la demande**, les fiches en lecture et le bloc **Pièces** ; à droite, le bloc
     **Instruction** avec la frise des étapes (**Rédaction**, **Déposé**, **Instruction**,
-    **Avis des élus**, **Voté**, **Versé**).
+    **Commission**, **Voté**, **Versé**).
 
 17. En haut à droite, cliquez sur **Renvoyer comme incomplet**. Dans le champ **Ce qui manque ou
     est à corriger**, saisissez une remarque, puis cliquez sur **Renvoyer à l'association**.
@@ -256,16 +256,16 @@ des comptes de démonstration est dans le `README.md`.
 > **Vous êtes** Hélène Petit, agent (rôle Financier, régisseuse, sans service). Fenêtre du
 > back-office, compte `helene.petit@exemple.fr`.
 
-32. Connectez-vous avec le compte d'Hélène. Dans le menu de gauche, cliquez sur **Mes étapes**.
+32. Connectez-vous avec le compte d'Hélène. Dans le menu de gauche, cliquez sur **Mes contrôles**.
     Dans l'onglet **Pour moi**, cliquez sur le dossier pour l'ouvrir et le lire.
 
     ✔ **Résultat attendu** : elle lit le dossier en entier, sans pouvoir l'instruire : aucun
     bouton d'instruction ne lui est proposé.
 
-33. Revenez à **Mes étapes**. Sur la ligne du dossier, cliquez sur la coche **Visa accordé**, ajoutez un
+33. Revenez à **Mes contrôles**. Sur la ligne du dossier, cliquez sur la coche **Visa accordé**, ajoutez un
     commentaire si vous le souhaitez, puis validez avec **Visa accordé**.
 
-    ✔ **Résultat attendu** : l'étape quitte la liste d'Hélène. Sophie est prévenue par la
+    ✔ **Résultat attendu** : le contrôle quitte la liste d'Hélène. Sophie est prévenue par la
     cloche.
 
 34. Déconnectez-vous.
@@ -350,14 +350,14 @@ Cette variante se joue sur le dossier S270001 d'Around dance (3 000 € demandé
 > back-office, compte `camille.roche@exemple.fr`.
 
 42. Connectez-vous avec le compte de Camille. Dans le menu de gauche, cliquez sur **Mes
-    étapes**, puis sur le dossier S270001 pour le lire.
+    contrôles**, puis sur le dossier S270001 pour le lire.
 
     ✔ **Résultat attendu** : elle lit le dossier sans pouvoir l'instruire.
 
-43. Revenez à **Mes étapes**. Sur la ligne du dossier, cliquez sur la coche **Relu, bon pour envoi**,
+43. Revenez à **Mes contrôles**. Sur la ligne du dossier, cliquez sur la coche **Relu, bon pour envoi**,
     puis validez avec **Relu, bon pour envoi**.
 
-    ✔ **Résultat attendu** : l'étape quitte sa liste ; Sophie est prévenue par la cloche.
+    ✔ **Résultat attendu** : le contrôle quitte sa liste ; Sophie est prévenue par la cloche.
 
 44. Déconnectez-vous.
 

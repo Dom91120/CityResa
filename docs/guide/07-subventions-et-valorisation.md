@@ -141,7 +141,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 **Comment faire — enregistrer le vote**
 
-1. Sur une demande au statut **Avis de la commission** (ou **En instruction** si son circuit ne passe pas par la commission), cliquez sur **Enregistrer le vote**. Si le circuit du dossier prévoit une relecture ou un visa avant le vote (chapitre 12.7), le vote est retenu : l'étape est demandée d'office, et vous votez de nouveau une fois l'accord donné.
+1. Sur une demande au statut **Avis de la commission** (ou **En instruction** si son circuit ne passe pas par la commission), cliquez sur **Enregistrer le vote**. Si le circuit du dossier prévoit une relecture ou un visa avant le vote (chapitre 12.7), le vote est retenu : le contrôle est demandé d'office, et vous votez de nouveau une fois l'accord donné.
 2. Le **Montant accordé (€)** est pré-rempli avec le montant proposé par la commission (ou le montant demandé s'il n'y a pas de proposition) ; corrigez-le si besoin. Saisissez 0 pour un vote sans attribution.
 3. Indiquez la date de la **Séance du conseil municipal** (obligatoire, jamais dans le futur) et, si vous l'avez déjà, le **Numéro de la délibération**.
 4. Ajoutez une **Note (conditions, motifs…)** si besoin.
@@ -161,7 +161,7 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 **Comment faire — enregistrer le versement**
 
-1. Sur une demande **Votée**, cliquez sur **Marquer versée**. Si le circuit du dossier prévoit un visa avant le versement (chapitre 12.7), il est retenu : l'étape est demandée d'office, et vous enregistrez le versement une fois l'accord donné.
+1. Sur une demande **Votée**, cliquez sur **Marquer versée**. Si le circuit du dossier prévoit un visa avant le versement (chapitre 12.7), il est retenu : le contrôle est demandé d'office, et vous enregistrez le versement une fois l'accord donné.
 2. Indiquez la **Date du versement** (par défaut aujourd'hui, jamais dans le futur).
 3. Cliquez sur **Marquer versée**. Le dossier est clos.
 

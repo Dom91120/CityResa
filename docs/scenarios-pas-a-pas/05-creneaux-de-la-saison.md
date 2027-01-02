@@ -153,20 +153,20 @@ les courriels y sont simulés (lignes « Courriel (simulé) → … »). Si vous
 > **Vous êtes** Pierre Durand, élu (rôle Élu). Fenêtre du back-office, compte
 > `pierre.durand@exemple.fr`.
 
-23. Connectez-vous avec le compte de Pierre. Dans le menu de gauche, cliquez sur **Mes étapes**.
+23. Connectez-vous avec le compte de Pierre. Dans le menu de gauche, cliquez sur **Mes contrôles**.
 
     ✔ **Résultat attendu** : le visa demandé sur la campagne figure dans l'onglet **Pour moi**.
 
-24. Ouvrez la campagne depuis cette étape.
+24. Ouvrez la campagne depuis ce contrôle.
 
     ✔ **Résultat attendu** : Pierre lit la campagne sans pouvoir l'arbitrer.
 
-25. Revenez à **Mes étapes** et, sur la ligne de la campagne, cliquez sur la coche **Visa accordé**. Une
+25. Revenez à **Mes contrôles** et, sur la ligne de la campagne, cliquez sur la coche **Visa accordé**. Une
     fenêtre s'ouvre : laissez le **Commentaire (facultatif)** vide et cliquez de nouveau sur
     **Visa accordé**.
 
     ✔ **Résultat attendu** : le message « Visa accordé · campagne « Créneaux gymnases (test) ». »
-    s'affiche et l'étape quitte la liste de Pierre. Karim est prévenu par la cloche.
+    s'affiche et le contrôle quitte la liste de Pierre. Karim est prévenu par la cloche.
 
 26. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.
 

@@ -2,7 +2,7 @@
 
 **Ce que l'on va faire** — Sans rien régler, on prend tour à tour les comptes de Nadia, de
 Camille et d'Hélène pour voir ce que chaque service peut faire, et ce que l'usager en perçoit.
-On regarde ensuite ce qui se passe quand une étape de circuit dépasse son échéance. Une
+On regarde ensuite ce qui se passe quand un contrôle de circuit dépasse son échéance. Une
 variante prolonge ce dernier point : le silence qui vaut accord.
 
 **Durée** — 20 minutes.
@@ -165,11 +165,11 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 > compte `helene.petit@exemple.fr`.
 
 16. Déconnectez Sophie et connectez-vous avec le compte d'Hélène. Dans le menu de gauche,
-    cliquez sur **Mes étapes**. Sur l'étape du dossier R260015, cliquez sur la coche **Visa accordé**,
+    cliquez sur **Mes contrôles**. Sur le contrôle du dossier R260015, cliquez sur la coche **Visa accordé**,
     puis de nouveau sur **Visa accordé** dans la fenêtre qui s'ouvre.
 
     ✔ **Résultat attendu** : le message « Visa accordé · dossier R260015. » s'affiche et
-    l'étape quitte **Mes étapes** d'Hélène.
+    le contrôle quitte **Mes contrôles** d'Hélène.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
@@ -282,7 +282,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
 31. En haut à droite, cliquez sur le prénom **Jean-Luc**, puis sur **Déconnexion**.
 
-## J. Une étape en retard
+## J. Un contrôle en retard
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
@@ -302,11 +302,11 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     pnpm tsx scripts/executer-tache.ts relances_etapes
     ```
 
-    ✔ **Résultat attendu** : le terminal affiche « 1 étape(s) en retard relancée(s) ».
+    ✔ **Résultat attendu** : le terminal affiche « 1 contrôle(s) en retard relancé(s) ».
 
 34. Lancez la même commande une seconde fois.
 
-    ✔ **Résultat attendu** : « 0 étape(s) en retard relancée(s) ». Une étape en retard n'est
+    ✔ **Résultat attendu** : « 0 contrôle(s) en retard relancé(s) ». Un contrôle en retard n'est
     relancée qu'une fois.
 
 > **Vous êtes** Camille Roche, agent (rôle Agent, responsable de la Communication). Fenêtre du
@@ -314,15 +314,15 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
 35. Déconnectez Sophie et connectez-vous avec le compte de Camille. Lisez le **Tableau de bord**.
 
-    ✔ **Résultat attendu** : une alerte « 1 étape de circuit en retard ».
+    ✔ **Résultat attendu** : une alerte « 1 contrôle de circuit en retard ».
 
 36. Cliquez sur la cloche.
 
     ✔ **Résultat attendu** : une notification « En retard · Visa refus · R260006 ».
 
-37. Dans le menu de gauche, cliquez sur **Mes étapes**.
+37. Dans le menu de gauche, cliquez sur **Mes contrôles**.
 
-    ✔ **Résultat attendu** : l'échéance de l'étape est en rouge. Dans la console du serveur, à
+    ✔ **Résultat attendu** : l'échéance du contrôle est en rouge. Dans la console du serveur, à
     la suite de la commande de l'étape 33, le courriel « En retard : Visa refus · R260006 » est adressé à Camille.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
@@ -335,7 +335,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
 39. Ouvrez le dossier R260006 et dépliez la section **Historique**.
 
-    ✔ **Résultat attendu** : l'historique porte « Étape en retard relancée ».
+    ✔ **Résultat attendu** : l'historique porte « Contrôle en retard relancé ».
 
 ## K. Variante : le silence vaut accord (dossier R260006)
 
@@ -343,10 +343,10 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
 40. Déconnectez Sophie et connectez-vous avec le compte administrateur. Dans la rubrique
     **ADMINISTRATION**, cliquez sur **Processus et circuits** et ouvrez le circuit **Salles ·
-    particuliers et entreprises**. Dans la section **Étapes du circuit**, cliquez sur l'étape
+    particuliers et entreprises**. Dans la section **Contrôles du circuit**, cliquez sur le contrôle
     « Visa refus » (son nom, suivi d'un crayon).
 
-41. Dans **À l'échéance, sans réponse**, choisissez **Tenir l'étape pour accordée**, puis
+41. Dans **À l'échéance, sans réponse**, choisissez **Tenir le contrôle pour accordé**, puis
     cliquez sur **Enregistrer**.
 
     ✔ **Résultat attendu** : le circuit porte un **Brouillon** de la version suivante, « prêt
@@ -354,8 +354,8 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
 42. Cliquez sur **Publier**, saisissez une **Note de version** et validez avec **Publier**.
 
-    ✔ **Résultat attendu** : le logigramme porte « accord d'office à l'échéance » sur l'étape.
-    Si l'étape n'avait pas de délai, la publication serait refusée.
+    ✔ **Résultat attendu** : le logigramme porte « accord d'office à l'échéance » sur le contrôle.
+    Si le contrôle n'avait pas de délai, la publication serait refusée.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
@@ -378,7 +378,7 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     pnpm tsx scripts/executer-tache.ts relances_etapes
     ```
 
-    ✔ **Résultat attendu** : le terminal affiche « 1 tenue(s) pour accordée(s) ».
+    ✔ **Résultat attendu** : le terminal affiche « 1 tenu(s) pour accordé(s) ».
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
@@ -402,5 +402,5 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 - Un agent sans service garde la vue d'ensemble et encaisse, mais ne décide pas.
 - L'usager connaît le service qui suit son dossier : courriels, dossier du portail, convention
   et facture le nomment.
-- Une échéance dépassée relance sans rien décider. Seule une étape réglée pour être tenue pour
-  accordée se valide d'office à l'échéance.
+- Une échéance dépassée relance sans rien décider. Seul un contrôle réglé pour être tenu pour
+  accordé se valide d'office à l'échéance.

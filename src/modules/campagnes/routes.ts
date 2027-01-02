@@ -178,12 +178,10 @@ export async function actionCampagne(
         const e = p
           ? (await etatCircuit(p))?.etapes.find((x) => x.cle === champ(form, "cle"))
           : null;
-        if (!p || !e) throw new UserFacingError("Cette étape ne s'applique pas à cette campagne.");
-        if (e.etat === "ouverte") throw new UserFacingError("Cette étape attend déjà une réponse.");
+        if (!p || !e) throw new UserFacingError("Ce contrôle ne s'applique pas à cette campagne.");
+        if (e.etat === "ouverte") throw new UserFacingError("Ce contrôle attend déjà une réponse.");
         if (!STATUTS_DU_MOMENT[e.moment].includes(p.status))
-          throw new UserFacingError(
-            "Le moment de cette étape est passé : elle ne se demande plus.",
-          );
+          throw new UserFacingError("Le moment de ce contrôle est passé : il ne se demande plus.");
         await ouvrirEtape(p, e, user.name, champOuNull(form, "contexte"));
         return redirigerAvecMessage(
           `${fiche}#circuit`,

@@ -72,7 +72,7 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 **Ce que l'on voit**
 
 - **En-tête** : lien de retour (vers l'écran d'où vous venez : liste filtrée, planning, tableau de bord, fiche d'un usager…) et numéro du dossier, titre de l'événement, statut, espace et date ; bouton **Modifier** et menu « ... » (**Convention (PDF)**, **Planning de l'espace**, **Fiche de l'usager**, et pour un administrateur **Supprimer le dossier**).
-- **Colonne de gauche** : la carte de décision (son titre, la frise d'avancement du dossier, puis un texte et des boutons qui changent selon le statut, voir 2.4), la carte **Circuit** quand des processus sont décrits (le circuit suivi, le service à qui le dossier est confié et les étapes à demander, voir le chapitre 12), puis le fil de discussion (voir 2.7).
+- **Colonne de gauche** : la carte de décision (son titre, la frise d'avancement du dossier, puis un texte et des boutons qui changent selon le statut, voir 2.4), la carte **Circuit** quand des processus sont décrits (le circuit suivi, le service à qui le dossier est confié et les contrôles à demander, voir le chapitre 12), puis le fil de discussion (voir 2.7).
 - **Colonne de droite**, en sections que l'on replie ou déplie d'un clic sur leur titre :
   - **Événement** : date de création et origine (Portail ou Back-office), espace, site, nature, participants, événement public ou non, récurrence, option, heures d'arrivée et de départ (temps de montage et de démontage compris), description, liste des créneaux, agent assigné, notes internes.
   - **Demandeur** : organisation et son type, profil tarifaire, contact, courriel, téléphone, adresse. Un compte pas encore validé par la Ville porte la mention « Compte non validé ».
@@ -112,10 +112,10 @@ Ce chapitre décrit le traitement des dossiers de réservation par les agents : 
 
 « À signer » est le mot affiché pour une demande acceptée, le même que sur le portail : la collectivité s'est engagée en acceptant, il ne manque que la signature de l'usager. La décision, elle, garde son mot : le bouton **Approuver**, le statut initial « Acceptée » d'une saisie directe et la ligne « acceptée » de l'historique.
 
-Un dossier qui attend une réponse porte une seconde pastille à côté de celle du statut. Elle se termine par une bulle à point d'interrogation, qui se lit « demandé », et sa couleur dit de qui la réponse est attendue :
+Un dossier qui attend une réponse porte une seconde pastille à côté de celle du statut : une simple bulle à point d'interrogation, sans texte, qui se lit « demandé ». Sa couleur dit de qui la réponse est attendue, et le détail se lit au survol :
 
-- **En bleu, « Complément »** : des précisions ont été demandées à l'usager. Le dossier est au statut « Complément demandé », que la première pastille écrit « À traiter » : il reste à traiter, et reprend son cours dès que l'usager a répondu. Au survol : « Complément demandé à l'usager le 13/12/2026. »
-- **En orange, « Visa »** (ou « Avis », « Relecture ») : un contrôle de son circuit retient le dossier (chapitre 12). Le statut ne change pas. Passez la souris sur la pastille pour lire de quel contrôle il s'agit, quand il a été demandé et à qui (« Visa refus demandé le 31/12/2026 à : Responsable du service du dossier. »). S'il y en a plusieurs, elle dit la nature du premier demandé et compte les autres (« +1 »), l'infobulle les détaillant tous.
+- **En bleu** : un complément, des précisions ont été demandées à l'usager. Le dossier est au statut « Complément demandé », que la première pastille écrit « À traiter » : il reste à traiter, et reprend son cours dès que l'usager a répondu. Au survol : « Complément demandé à l'usager le 13/12/2026. »
+- **En orange** : un contrôle de son circuit (visa, avis ou relecture) retient le dossier (chapitre 12). Le statut ne change pas. Passez la souris sur la pastille pour lire de quel contrôle il s'agit, quand il a été demandé et à qui (« Visa refus demandé le 31/12/2026 à : Responsable du service du dossier. »). S'il y en a plusieurs, l'infobulle les détaille tous.
 
 Sur le portail, l'usager ne voit que le statut de sa demande (« Complément à fournir », « À l'étude »).
 
@@ -182,7 +182,7 @@ La carte de décision propose, selon le statut :
 
 - L'approbation passe outre le délai minimal et l'horizon de réservation de l'espace : c'est l'agent qui décide.
 - Un dossier refusé peut être rouvert avec **Rouvrir** : il repasse « À traiter ».
-- Si le circuit du dossier prévoit une relecture ou un visa avant l'acceptation ou avant le refus (chapitre 12), votre décision est retenue : l'étape est demandée d'office et un message jaune vous le dit. Refaites le geste une fois l'accord donné. Il en va de même d'une annulation et d'une réquisition.
+- Si le circuit du dossier prévoit une relecture ou un visa avant l'acceptation ou avant le refus (chapitre 12), votre décision est retenue : le contrôle est demandé d'office et un message jaune vous le dit. Refaites le geste une fois l'accord donné. Il en va de même d'une annulation et d'une réquisition.
 
 ## 2.6 Convention, signature, caution et factures
 
@@ -223,7 +223,7 @@ La carte de décision propose, selon le statut :
 
 - La caution entre dans son cycle dès que le dossier est accepté : attendue, puis encaissée, puis restituée ou retenue.
 - La restitution n'est possible qu'après l'état des lieux de sortie. Une retenue doit être motivée.
-- Si le circuit du dossier prévoit un visa avant une retenue sur caution (chapitre 12), la retenue est suspendue : une fois le montant et le motif contrôlés, l'étape est demandée d'office avec la retenue envisagée, et vous l'enregistrez de nouveau après l'accord. L'usager n'est prévenu qu'à ce moment-là.
+- Si le circuit du dossier prévoit un visa avant une retenue sur caution (chapitre 12), la retenue est suspendue : une fois le montant et le motif contrôlés, le contrôle est demandé d'office avec la retenue envisagée, et vous l'enregistrez de nouveau après l'accord. L'usager n'est prévenu qu'à ce moment-là.
 - Au-delà du seuil fixé dans les paramètres, une retenue attend la validation d'un administrateur (bouton **Valider la retenue**) avant que l'usager soit prévenu.
 - Les photos des états des lieux sont visibles par l'usager depuis son dossier.
 - Les factures ne s'émettent que pour un dossier signé, confirmé ou terminé, et jamais pour une mise à disposition gratuite.

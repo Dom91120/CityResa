@@ -169,7 +169,7 @@ export default async function SimulationPage({
           <h1 className="page-title">Simulation</h1>
           <p className="page-subtitle">
             Ce qui arriverait à un dossier s'il était créé maintenant : le circuit retenu, le
-            service, les étapes et les personnes sollicitées. Rien n'est enregistré.
+            service, les contrôles et les personnes sollicitées. Rien n'est enregistré.
           </p>
         </div>
       </div>
@@ -264,7 +264,7 @@ export default async function SimulationPage({
                       <Chip teinte="slate">Aucun circuit : le dossier s'instruit comme avant</Chip>
                     ) : campagne ? (
                       <Chip teinte="slate">
-                        Aucun circuit : les demandeurs sont prévenus sans étape
+                        Aucun circuit : les demandeurs sont prévenus sans contrôle
                       </Chip>
                     ) : (
                       <Chip teinte="red">Aucun circuit : publiez un circuit par défaut</Chip>
@@ -311,9 +311,7 @@ export default async function SimulationPage({
             </Section>
 
             <Section
-              titre={
-                subvention ? "Élus consultés et étapes du circuit" : "Étapes que prévoit le circuit"
-              }
+              titre="Contrôles que prévoit le circuit"
               icone="list-checks"
               nb={etapes.length}
             >
@@ -329,7 +327,7 @@ export default async function SimulationPage({
                           {libelleIntervenant(e.intervenant, ref)} :{" "}
                           {attendus[i].length
                             ? attendus[i].map((p) => p.name).join(", ")
-                            : "personne — l'étape resterait sans réponse"}
+                            : "personne — le contrôle resterait sans réponse"}
                         </small>
                         <small>
                           {`${MOMENTS[e.moment]} · ${
@@ -345,15 +343,15 @@ export default async function SimulationPage({
               ) : (
                 <p className="text-muted small mb-0">
                   {subvention
-                    ? "Aucun élu nommé : tout compte qui a l'écriture sur les subventions pourrait donner un avis."
+                    ? "Aucun : le vote et le versement s'enregistreraient sans contrôle préalable."
                     : campagne
-                      ? "Aucune : les demandeurs seraient prévenus dès l'arbitrage fait."
-                      : "Aucune : la demande se traiterait sans étape préalable."}
+                      ? "Aucun : les demandeurs seraient prévenus dès l'arbitrage fait."
+                      : "Aucun : la demande se traiterait sans contrôle préalable."}
                 </p>
               )}
               {ecartees.length ? (
                 <p className="text-muted small mt-2 mb-0">
-                  Étapes du circuit qui ne s'appliquent pas à ce dossier :{" "}
+                  Contrôles du circuit qui ne s'appliquent pas à ce dossier :{" "}
                   {ecartees
                     .map((e) => `${e.libelle} (${decrireCondition(e.condition, libelles)})`)
                     .join(" ; ")}

@@ -1,7 +1,7 @@
 /**
  * Processus et circuits, côté campagnes de créneaux.
  *
- * Une campagne suit un circuit à partir de la clôture du dépôt : ses étapes (visa d'un élu,
+ * Une campagne suit un circuit à partir de la clôture du dépôt : ses contrôles (visa d'un élu,
  * relecture) précèdent l'envoi des décisions aux demandeurs. Les dossiers des créneaux
  * attribués existent déjà à ce moment-là ; c'est la communication des décisions qui attend.
  */
@@ -40,7 +40,7 @@ export function faitsCampagne(c: Pick<CampagnePorteur, "espaces">): Faits {
   return { secteur: secteurDe(c.espaces.map((e) => e.espace.secteur)) };
 }
 
-/** Une campagne de créneaux vue par le moteur d'étapes. */
+/** Une campagne de créneaux vue par le moteur de contrôles. */
 export function porteurCampagne(c: CampagnePorteur): Porteur {
   const nb = (s: string) => c.voeux.filter((v) => v.status === s).length;
   return {

@@ -45,7 +45,7 @@ export function conditionDuFormulaire(form: FormData, prefixe = ""): Condition |
   return lireCondition({ mode: champ(form, `${prefixe}mode`) === "un" ? "un" : "tous", tests });
 }
 
-/** Lit l'intervenant d'une étape : « service:3 », « delegation:1 », « role:elu », « service_dossier »… */
+/** Lit l'intervenant d'un contrôle : « service:3 », « delegation:1 », « role:elu », « service_dossier »… */
 export function intervenantDuFormulaire(form: FormData): Intervenant {
   const [type, valeur] = champ(form, "intervenant").split(":");
   const id = Number(valeur);
@@ -53,10 +53,10 @@ export function intervenantDuFormulaire(form: FormData): Intervenant {
   if (type === "delegation" && id > 0) return { type, id };
   if (type === "role" && valeur) return { type, role: valeur };
   if (type === "service_dossier" || type === "responsable_dossier") return { type };
-  throw new UserFacingError("Choisissez qui répond à cette étape.");
+  throw new UserFacingError("Choisissez qui répond à ce contrôle.");
 }
 
-/** Lit la mise en copie d'une étape (même forme que « qui répond ») ; vide = personne. */
+/** Lit la mise en copie d'un contrôle (même forme que « qui répond ») ; vide = personne. */
 export function copieDuFormulaire(form: FormData): Intervenant | null {
   const [type, valeur] = champ(form, "copie").split(":");
   const id = Number(valeur);
@@ -73,17 +73,17 @@ export function valeurIntervenant(i: Intervenant): string {
   return i.type;
 }
 
-/** Lit une étape saisie ; `existantes` sert à lui donner une clé unique si elle est nouvelle. */
+/** Lit un contrôle saisi ; `existantes` sert à lui donner une clé unique s'il est nouveau. */
 export function etapeDuFormulaire(
   form: FormData,
   existantes: readonly Etape[],
   objet: Objet = "reservation",
 ): Etape {
   const libelle = champ(form, "libelle").slice(0, 120);
-  if (!libelle) throw new UserFacingError("Donnez un libellé à l'étape.");
+  if (!libelle) throw new UserFacingError("Donnez un libellé au contrôle.");
   const nature = champ(form, "nature") as Nature;
   if (!(nature in NATURES) || !INSERTION[objet].natures.includes(nature))
-    throw new UserFacingError("Choisissez la nature de l'étape.");
+    throw new UserFacingError("Choisissez la nature du contrôle.");
   const cleSaisie = champ(form, "cle");
   const connue = existantes.find((e) => e.cle === cleSaisie);
   return {
@@ -134,7 +134,7 @@ export async function chargerCircuit(id: number) {
 
 export type CircuitCharge = NonNullable<Awaited<ReturnType<typeof chargerCircuit>>>;
 
-/** Les choix d'intervenant proposés dans le formulaire d'une étape. */
+/** Les choix d'intervenant proposés dans le formulaire d'un contrôle. */
 export async function choixIntervenants(): Promise<
   { groupe: string; options: [string, string][] }[]
 > {

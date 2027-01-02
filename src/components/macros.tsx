@@ -111,16 +111,18 @@ export async function StatutResa({
   return (
     <span className="pastilles">
       {statut}
+      {/* Seconde pastille : l'icône seule, à la couleur de ce qui est attendu ; le mot se lit au
+          survol et par un lecteur d'écran. */}
       {attente && (
-        <Chip teinte={attente.teinte} lg={lg} titre={attente.aide} classes="chip-long">
-          {attente.label}
+        <Chip teinte={attente.teinte} lg={lg} titre={attente.aide} classes="chip-icone">
           <Icone nom="message-circle-question" taille={12} />
+          <span className="visually-hidden">{attente.label}</span>
         </Chip>
       )}
       {controle && (
-        <Chip teinte="orange" lg={lg} titre={controle.aide} classes="chip-long">
-          {controle.label}
+        <Chip teinte="orange" lg={lg} titre={controle.aide} classes="chip-icone">
           <Icone nom="message-circle-question" taille={12} />
+          <span className="visually-hidden">{controle.label}</span>
         </Chip>
       )}
     </span>

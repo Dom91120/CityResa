@@ -253,7 +253,7 @@ async function statut({ user, r, fiche }: Contexte, form: FormData): Promise<Res
   if (nouveau === "acceptee" || (nouveau === "confirmee" && coche(form, "appliquer_choix"))) {
     await appliquerChoix(r, lireChoix(form, "option"), lireChoix(form, "materiel"));
   }
-  // Processus : une étape préalable du circuit (relecture, visa) retient l'acceptation.
+  // Processus : un contrôle préalable du circuit (relecture, visa) retient l'acceptation.
   if (
     (nouveau === "acceptee" || nouveau === "confirmee") &&
     (r.status === "a_traiter" || r.status === "en_traitement")
@@ -273,7 +273,7 @@ async function statut({ user, r, fiche }: Contexte, form: FormData): Promise<Res
       throw e;
     }
   }
-  // Un refus ou une annulation peuvent aussi attendre une étape du circuit (visa, relecture).
+  // Un refus ou une annulation peuvent aussi attendre un contrôle du circuit (visa, relecture).
   if (nouveau === "refusee" || nouveau === "annulee") {
     const { verifierAvant } = await import("@/server/circuits");
     try {
@@ -722,15 +722,15 @@ async function supprimer({ user, r, fiche }: Contexte): Promise<Response> {
   return redirigerAvecMessage("/reservations", `Dossier ${r.numero} supprimé.`, "success");
 }
 
-/** Demande (ou redemande) une étape du circuit : relecture, avis ou visa. */
+/** Demande (ou redemande) un contrôle du circuit : relecture, avis ou visa. */
 async function demanderEtape({ user, r, fiche }: Contexte, form: FormData): Promise<Response> {
   const { etatCircuit, ouvrirEtape } = await import("@/server/circuits");
   const etat = await etatCircuit(r);
   const e = etat?.etapes.find((x) => x.cle === champ(form, "cle"));
-  if (!e) throw new UserFacingError("Cette étape ne s'applique pas à ce dossier.");
-  if (e.etat === "ouverte") throw new UserFacingError("Cette étape attend déjà une réponse.");
+  if (!e) throw new UserFacingError("Ce contrôle ne s'applique pas à ce dossier.");
+  if (e.etat === "ouverte") throw new UserFacingError("Ce contrôle attend déjà une réponse.");
   if (!STATUTS_DU_MOMENT[e.moment].includes(r.status))
-    throw new UserFacingError("Le moment de cette étape est passé : elle ne se demande plus.");
+    throw new UserFacingError("Le moment de ce contrôle est passé : il ne se demande plus.");
   await ouvrirEtape(r, e, user.name, champOuNull(form, "contexte"));
   return redirigerAvecMessage(
     `${fiche}#circuit`,
@@ -793,7 +793,7 @@ export async function actionReservation(
         const b = await basculerVersion(ctx.r, ctx.user.name);
         return redirigerAvecMessage(
           `${ctx.fiche}#circuit`,
-          `Le dossier suit maintenant la version ${b.numero} de son circuit${b.annulees ? ` ; ${b.annulees} étape(s) en attente annulée(s)` : ""}.`,
+          `Le dossier suit maintenant la version ${b.numero} de son circuit${b.annulees ? ` ; ${b.annulees} contrôle(s) en attente annulé(s)` : ""}.`,
           "success",
         );
       }

@@ -11,7 +11,7 @@ const H = 3_600_000;
 const T0 = new Date("2026-11-02T08:00:00Z");
 const NOW = new Date("2026-11-20T08:00:00Z");
 
-/** Une étape ouverte à T0 + `debut` heures, close `duree` heures plus tard (ou ouverte). */
+/** Un contrôle ouvert à T0 + `debut` heures, clos `duree` heures plus tard (ou ouvert). */
 function ligne(
   groupe: string,
   status: string,
@@ -29,7 +29,7 @@ function ligne(
   };
 }
 
-describe("délais des étapes", () => {
+describe("délais des contrôles", () => {
   it("calcule la médiane", () => {
     expect(mediane([])).toBeNull();
     expect(mediane([5])).toBe(5);
@@ -57,7 +57,7 @@ describe("délais des étapes", () => {
     expect(d.ouvertes).toBe(0);
   });
 
-  it("compte les étapes ouvertes et celles en retard", () => {
+  it("compte les contrôles ouverts et ceux en retard", () => {
     const d = delaiDe(
       "Visa",
       [ligne("Visa", "ouverte", null, 24), ligne("Visa", "ouverte", null, 24 * 60)],
@@ -69,7 +69,7 @@ describe("délais des étapes", () => {
     expect(d.enRetard).toBe(1);
   });
 
-  it("regroupe, écarte les étapes annulées et trie par volume", () => {
+  it("regroupe, écarte les contrôles annulés et trie par volume", () => {
     const r = delaisParGroupe(
       [
         ligne("Sports", "validee", 10),

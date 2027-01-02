@@ -7,7 +7,7 @@ import { requireAgent } from "@/server/guards";
 import { idDe, pasTrouve, redirigerAvecMessage, suite, traiterFormulaire } from "@/server/http";
 
 /**
- * POST /etapes/<id> : la réponse à une étape de circuit (relecture, avis, visa). Elle
+ * POST /etapes/<id> : la réponse à un contrôle de circuit (relecture, avis, visa). Elle
  * n'exige aucun droit d'écriture sur les réservations : seul compte le fait d'être la
  * personne attendue (service, délégation, rôle), vérifié par `repondreEtape`.
  */

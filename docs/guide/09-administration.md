@@ -222,7 +222,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 - **Demandes de subvention (module ASSO)** : les associations déposent leurs demandes ; les élus donnent un avis.
 - **Campagnes annuelles de créneaux** : les usagers déposent leurs vœux de créneaux hebdomadaires sur une saison ; la Ville arbitre et attribue en lot.
 - **Planning du personnel de service** : gardiens, agents d'accueil et vacataires planifiés par vacations sur les sites ; créneaux réservés sans personne de service signalés (chapitre 11). Coupé, le menu **Personnel de service** disparaît et la colonne **Service** des fiches de réservation avec lui ; les personnes et vacations déjà saisies restent en base.
-- **Processus et circuits** : services, aiguillage des demandes et étapes de relecture, d'avis ou de visa décrites par la collectivité (chapitre 12). Coupé, les menus **Mes étapes** et **Processus et circuits** disparaissent, la carte **Circuit** des dossiers aussi, et plus aucune étape ne retient une acceptation ; services et circuits restent en base.
+- **Processus et circuits** : services, aiguillage des demandes et contrôles (relecture, avis, visa) décrits par la collectivité (chapitre 12). Coupé, les menus **Mes contrôles** et **Processus et circuits** disparaissent, la carte **Circuit** des dossiers aussi, et plus aucun contrôle ne retient une acceptation ; services et circuits restent en base.
 
 **Comment faire**
 
@@ -613,7 +613,7 @@ Le jeu de démonstration ajoute un rôle **Agent instructeur** : celui de l'agen
 | Planning de service envoyé au personnel | 6 h 45, le jour choisi | Envoie à chaque personne de service ayant une adresse ses vacations de la semaine en PDF | module Personnel de service et planning de service par courriel activés |
 | Personnel de service : affectation ou proposition | 6 h 50 | Sur les créneaux réservés des 30 prochains jours sans personne de service, affecte d'office (sites en affectation automatique) ou propose au gestionnaire une personne disponible | module Personnel de service activé |
 | Alertes d'expiration des pièces justificatives | 7 h 50 | Prévient les usagers dont une pièce expire bientôt ou aujourd'hui | module Pièces jointes activé |
-| Processus : relance des étapes de circuit en retard | 8 h | Relance de même les élus dont l'avis sur une subvention est en retard. Relance une fois les personnes attendues sur une étape dont le délai est dépassé, et prévient le responsable du service | module Processus et circuits activé |
+| Processus : relance des contrôles de circuit en retard | 8 h | Relance une fois les personnes attendues sur un contrôle dont le délai est dépassé, et prévient le responsable du service ; valide d'office un contrôle réglé pour être tenu pour accordé à l'échéance | module Processus et circuits activé |
 
 **Comment faire**
 

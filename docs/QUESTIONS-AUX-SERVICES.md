@@ -69,7 +69,7 @@ l'usager) sont déjà rédigées dans `docs/PAYFIP-COURRIELS.md` ; elles ne sont
 | E1 | Quelles décisions doivent passer par un élu : gratuité hors règle, demande hors délai, refus, annulation par la Ville, réquisition d'une salle déjà réservée, attribution des créneaux de la saison ? | Toutes peuvent recevoir un avis ou un visa ; la liste réelle n'est pas arrêtée. | |
 | E2 | Pour chacune : un **avis** (qui ne retient rien) ou un **visa** (qui retient la décision tant qu'il n'est pas donné) ? | Les deux existent. | |
 | E3 | Quelles sont les délégations (sports, vie associative, fêtes, finances…) et quel élu les porte ? Qui est son suppléant ? | Délégations de démonstration, avec un titulaire et un suppléant. | |
-| E4 | Sans réponse d'un élu dans le délai : relance, ou accord tenu pour acquis ? | Réglable étape par étape. | |
+| E4 | Sans réponse d'un élu dans le délai : relance, ou accord tenu pour acquis ? | Réglable contrôle par contrôle. | |
 | E5 | Qui est le signataire de la collectivité, par défaut, quand un service n'a pas le sien ? | Réglé dans les paramètres ; nom de démonstration. | |
 
 ## F. Tous les services : mise en route

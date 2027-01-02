@@ -47,7 +47,7 @@ export const GENERAL: NavDomaine = {
   entries: [
     t("sky", e("/", "Tableau de bord", "layout-dashboard")),
     t("emerald", e("/reservations", "Réservations", "clipboard-list", "reservations", "a_traiter")),
-    t("amber", e("/etapes", "Mes étapes", "list-checks", null, "etapes", "processus")),
+    t("amber", e("/etapes", "Mes contrôles", "list-checks", null, "etapes", "processus")),
     t("violet", e("/planning", "Planning", "calendar-days", "planning")),
     t("rose", e("/campagnes", "Campagnes", "calendar-check", "reservations", null, "campagnes")),
     t("red", e("/sites", "Sites", "map-pin", "espaces")),

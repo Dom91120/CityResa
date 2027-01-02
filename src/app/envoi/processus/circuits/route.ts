@@ -40,7 +40,7 @@ export async function POST(req: Request) {
       await auditRecord("creation circuit", name, "processus", admin.email);
       return redirigerAvecMessage(
         `/processus/circuits/${c.id}`,
-        `Circuit « ${name} » créé en brouillon : réglez son aiguillage et ses étapes, puis publiez-le.`,
+        `Circuit « ${name} » créé en brouillon : réglez son aiguillage et ses contrôles, puis publiez-le.`,
         "success",
       );
     },

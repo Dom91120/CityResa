@@ -1,6 +1,6 @@
 /**
- * Délais des étapes de circuit, lus en base : les étapes demandées sur la période, rangées
- * par étape et par service du dossier.
+ * Délais des contrôles de circuit, lus en base : les contrôles demandés sur la période, rangés
+ * par contrôle et par service du dossier.
  */
 import { type Delai, delaiDe, delaisParGroupe, type LigneEtape } from "@/lib/circuits-delais";
 import { processusActif } from "@/server/circuits";
@@ -15,7 +15,7 @@ export type DelaisEtapes = {
 
 const SANS_SERVICE = "Sans service";
 
-/** Les délais des étapes demandées depuis `mois` mois. */
+/** Les délais des contrôles demandés depuis `mois` mois. */
 export async function delaisEtapes(mois: number, now = new Date()): Promise<DelaisEtapes | null> {
   if (!(await processusActif())) return null;
   const depuis = new Date(now);

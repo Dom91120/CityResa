@@ -18,7 +18,7 @@ import {
 } from "@/server/circuits";
 import { contextePage } from "@/server/page";
 
-export const metadata = { title: "Mes étapes - CityRésa" };
+export const metadata = { title: "Mes contrôles - CityRésa" };
 
 export default async function EtapesPage({
   searchParams,
@@ -59,7 +59,7 @@ export default async function EtapesPage({
       <div className="page-header">
         <div>
           <h1 className="page-title">
-            Mes étapes <span className="page-count">{nbPourMoi}</span>
+            Mes contrôles <span className="page-count">{nbPourMoi}</span>
           </h1>
           <p className="page-subtitle">
             Les relectures, avis et visas que les circuits vous demandent avant qu'une demande soit
@@ -73,7 +73,7 @@ export default async function EtapesPage({
           { href: "/etapes", label: "Pour moi", count: nbPourMoi, active: vue === "miennes" },
           {
             href: "/etapes?vue=toutes",
-            label: "Toutes les étapes en attente",
+            label: "Tous les contrôles en attente",
             count: toutes.length,
             active: vue === "toutes",
             teinte: "muted",
@@ -122,7 +122,7 @@ export default async function EtapesPage({
               <table className="table table-hover align-middle mb-0">
                 <thead>
                   <tr>
-                    <th>Étape</th>
+                    <th>Contrôle</th>
                     <th>Dossier</th>
                     <th>Ce qui est soumis</th>
                     <th>Demandée</th>
@@ -216,7 +216,7 @@ export default async function EtapesPage({
           ) : (
             <VideBloc
               icone="list-checks"
-              titre={vue === "toutes" ? "Aucune étape en attente" : "Rien ne vous attend"}
+              titre={vue === "toutes" ? "Aucun contrôle en attente" : "Rien ne vous attend"}
               texte="Quand le circuit d'une demande prévoit une relecture, un avis ou un visa qui vous revient, il apparaît ici et vous êtes prévenu par la cloche."
             />
           )}

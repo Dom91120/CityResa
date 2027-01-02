@@ -111,7 +111,7 @@ describe("plan d'une fermeture", () => {
     expect(p.creneauxAAnnuler).toEqual([]);
     expect(p.bilan.retenus).toBe(1);
     expect(phraseBilan(p.bilan, "Salle A", "P")).toMatch(
-      /1 dossier attend une étape de son circuit avant l'annulation/,
+      /1 dossier attend un contrôle de son circuit avant l'annulation/,
     );
   });
 

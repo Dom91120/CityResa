@@ -142,7 +142,7 @@ export async function poserFermeture(opts: {
   const horsService = new Set(autres.map((t) => t.reservationId));
   const periode = libellePeriode(startAt, endAt);
   // Le circuit d'un dossier peut retenir l'annulation (visa avant annulation) : la fermeture
-  // la respecte, laisse ses créneaux en place et demande l'étape.
+  // la respecte, laisse ses créneaux en place et demande le contrôle.
   const enAttente = new Set<number>();
   if (opts.annuler) {
     const { chargerPorteur, retenuAvant } = await import("@/server/circuits");

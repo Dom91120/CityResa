@@ -1,10 +1,10 @@
 /**
- * Délais des étapes de circuit : combien de temps une relecture, un avis ou un visa met à
- * recevoir sa réponse, par étape et par service. Règles pures, sans base.
+ * Délais des contrôles de circuit : combien de temps une relecture, un avis ou un visa met à
+ * recevoir sa réponse, par contrôle et par service. Règles pures, sans base.
  */
 
 export type LigneEtape = {
-  /** Ce qui regroupe : le libellé de l'étape, ou le nom du service. */
+  /** Ce qui regroupe : le libellé du contrôle, ou le nom du service. */
   groupe: string;
   status: string;
   ouvertAt: Date;
@@ -14,17 +14,17 @@ export type LigneEtape = {
 
 export type Delai = {
   groupe: string;
-  /** Étapes qui ont reçu leur réponse sur la période. */
+  /** Contrôles qui ont reçu leur réponse sur la période. */
   closes: number;
   accords: number;
   refus: number;
-  /** Durées de réponse, en minutes ; `null` sans étape close. */
+  /** Durées de réponse, en minutes ; `null` sans contrôle clos. */
   moyenne: number | null;
   mediane: number | null;
   max: number | null;
   /** Réponses arrivées après l'échéance indicative. */
   horsDelai: number;
-  /** Étapes encore ouvertes, dont celles dont l'échéance est passée. */
+  /** Contrôles encore ouverts, dont ceux dont l'échéance est passée. */
   ouvertes: number;
   enRetard: number;
 };
@@ -38,12 +38,12 @@ export function mediane(valeurs: readonly number[]): number | null {
   return t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2;
 }
 
-/** Une étape annulée (redemandée, ou dossier clos avant la réponse) ne compte pas. */
+/** Un contrôle annulé (redemandé, ou dossier clos avant la réponse) ne compte pas. */
 export function compte(l: Pick<LigneEtape, "status">): boolean {
   return l.status === "ouverte" || l.status === "validee" || l.status === "refusee";
 }
 
-/** Les délais d'un ensemble d'étapes, en un seul agrégat. */
+/** Les délais d'un ensemble de contrôles, en un seul agrégat. */
 export function delaiDe(groupe: string, lignes: readonly LigneEtape[], now = new Date()): Delai {
   const closes = lignes.filter((l) => l.status !== "ouverte" && l.closAt);
   const ouvertes = lignes.filter((l) => l.status === "ouverte");

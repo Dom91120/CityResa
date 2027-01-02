@@ -48,11 +48,16 @@ Base locale : conteneur Docker `cityresa-pg` (PostgreSQL 18, port 5435) ; voir `
 - Toute règle métier (créneaux, récurrences, tarifs, transitions de statut) vit dans `src/lib`
   (pure, testée) ou `src/server/reservations.ts` ; les pages n'en réimplémentent aucune.
 - Processus et circuits : règles pures dans `src/lib/circuits.ts` (critères, conditions,
-  aiguillage, contrôles), base dans `src/server/circuits.ts` ; un circuit insère des
-  étapes (relecture, avis, visa) dans le cycle de statuts, et règle le parcours de ses dossiers
-  (`src/lib/parcours-circuit.ts` : convention à signer, demande de complément, statut de
-  naissance ; `src/server/parcours-circuit.ts`). Les écrans lisent le parcours du dossier, ils
-  ne supposent pas le cycle complet.
+  aiguillage, contrôles), base dans `src/server/circuits.ts` ; un circuit place des
+  contrôles (relecture, avis, visa) avant les passages du cycle de statuts, et règle le parcours
+  de ses dossiers (`src/lib/parcours-circuit.ts` : convention à signer, demande de complément,
+  statut de naissance ; `src/server/parcours-circuit.ts` ; pour une subvention, le passage en
+  commission, `src/lib/subventions.ts`). Les écrans lisent le parcours du dossier, ils ne
+  supposent pas le cycle complet.
+- Vocabulaire, à l'écran comme dans la documentation : **statut** (la pastille), **passage**
+  (d'un statut à un autre), **contrôle** (relecture, avis ou visa d'un circuit : « Mes
+  contrôles »), **étape** ou jalon (une position sur la frise, rien d'autre). Le code, les
+  adresses (`/etapes`) et la base gardent `etape` dans leurs identifiants.
 - Un module entier se déclare dans `src/server/features.ts` ; un réglage dans
   `src/server/config-store.ts` (clé `MANAGED`, repli `.env`).
 - Paiement en ligne PayFiP (mode web service) : règles pures dans `src/lib/payfip.ts`, appels et

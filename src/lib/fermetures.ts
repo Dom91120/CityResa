@@ -53,7 +53,7 @@ export type BilanFermeture = {
   entiers: number;
   /** Dossiers d'un autre service : non annulés, laissés à sa décision. */
   laisses?: number;
-  /** Dossiers dont le circuit demande une étape avant l'annulation : non annulés, en attente. */
+  /** Dossiers dont le circuit demande un contrôle avant l'annulation : non annulés, en attente. */
   retenus?: number;
 };
 
@@ -99,7 +99,7 @@ export function phraseBilan(b: BilanFermeture, espace: string, periode: string):
     b.prevenus ? pluriel(b.prevenus, "usager prévenu", "usagers prévenus") : null,
   ].filter(Boolean);
   const retenus = b.retenus
-    ? ` ${pluriel(b.retenus, "dossier attend", "dossiers attendent")} une étape de son circuit avant l'annulation : créneaux laissés en place, l'étape est demandée.`
+    ? ` ${pluriel(b.retenus, "dossier attend", "dossiers attendent")} un contrôle de son circuit avant l'annulation : créneaux laissés en place, le contrôle est demandé.`
     : "";
   const laisses = b.laisses
     ? ` ${pluriel(b.laisses, "dossier d'un autre service", "dossiers d'un autre service")} : non annulé${b.laisses > 1 ? "s" : ""}, son service est prévenu.`

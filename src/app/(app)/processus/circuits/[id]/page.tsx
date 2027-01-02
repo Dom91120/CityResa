@@ -498,7 +498,7 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
             bouton="Importer dans le brouillon"
             icone="upload"
             multipart
-            aide="Le fichier remplace l'aiguillage et les étapes du brouillon (créé au besoin). Rien ne s'applique aux dossiers avant la publication ; services et délégations sont retrouvés par leur nom."
+            aide="Le fichier remplace l'aiguillage et les contrôles du brouillon (créé au besoin). Rien ne s'applique aux dossiers avant la publication ; services et délégations sont retrouvés par leur nom."
           >
             <input type="hidden" name="action" value="importer" />
             <div>

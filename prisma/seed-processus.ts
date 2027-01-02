@@ -38,7 +38,7 @@ const regle = (...tests: Condition["tests"]): Condition => ({ mode: "tous", test
 const DOSSIER_VISA = "Anniversaire 50 ans";
 const RESPONSABLE = "camille.roche@exemple.fr";
 
-/** Une étape en attente, pour que « Mes étapes » ne soit pas vide. */
+/** Un contrôle en attente, pour que « Mes contrôles » ne soit pas vide. */
 async function creerEtapeDemo(): Promise<number> {
   if ((await prisma.dossierEtape.count()) > 0) return 0;
   const r = await prisma.reservation.findFirst({
@@ -95,7 +95,7 @@ async function creerEtapeDemo(): Promise<number> {
 }
 
 /**
- * Des étapes déjà répondues, pour l'onglet « Délais » : deux visas du responsable sur des refus
+ * Des contrôles déjà répondus, pour l'onglet « Délais » : deux visas du responsable sur des refus
  * de location (dont un hors délai). Chacune
  * se loge entre le dépôt du dossier et sa décision, déjà inscrits à l'historique.
  */
@@ -571,7 +571,7 @@ async function fusionnerServiceDesFetes(): Promise<boolean> {
     }),
   ]);
   // Les circuits qui confiaient les dossiers au Service des fêtes les confient à la Communication.
-  // Il en va de même des étapes (relecture, avis) qui lui étaient adressées.
+  // Il en va de même des contrôles (relecture, avis) qui lui étaient adressés.
   type Brut = {
     serviceId?: number | null;
     etapes?: { intervenant?: { type?: string; id?: number } }[];

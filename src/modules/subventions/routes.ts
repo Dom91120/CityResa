@@ -182,7 +182,7 @@ export async function basculerCircuit(user: CurrentUser, id: number): Promise<Re
     const b = await basculerVersion(p, user.name);
     return redirigerAvecMessage(
       `${fiche}#circuit`,
-      `Le dossier suit maintenant la version ${b.numero} de son circuit${b.annulees ? ` ; ${b.annulees} étape(s) en attente annulée(s)` : ""}.`,
+      `Le dossier suit maintenant la version ${b.numero} de son circuit${b.annulees ? ` ; ${b.annulees} contrôle(s) en attente annulé(s)` : ""}.`,
       "success",
     );
   } catch (e) {
@@ -479,7 +479,7 @@ export async function portailDeposer(user: CurrentUser, id: number): Promise<Res
   }
 }
 
-/** POST /subventions/[id]/etapes/demander : demande (ou redemande) une étape du circuit. */
+/** POST /subventions/[id]/etapes/demander : demande (ou redemande) un contrôle du circuit. */
 export async function demanderEtape(
   user: CurrentUser,
   id: number,
@@ -493,10 +493,10 @@ export async function demanderEtape(
     const p = await porteurSubventionParId(id);
     if (!p) return pasTrouve();
     const e = (await etatCircuit(p))?.etapes.find((x) => x.cle === champ(form, "cle"));
-    if (!e) throw new UserFacingError("Cette étape ne s'applique pas à ce dossier.");
-    if (e.etat === "ouverte") throw new UserFacingError("Cette étape attend déjà une réponse.");
+    if (!e) throw new UserFacingError("Ce contrôle ne s'applique pas à ce dossier.");
+    if (e.etat === "ouverte") throw new UserFacingError("Ce contrôle attend déjà une réponse.");
     if (!STATUTS_DU_MOMENT[e.moment].includes(p.status))
-      throw new UserFacingError("Le moment de cette étape est passé : elle ne se demande plus.");
+      throw new UserFacingError("Le moment de ce contrôle est passé : il ne se demande plus.");
     await ouvrirEtape(p, e, user.name, champOuNull(form, "contexte"));
     return redirigerAvecMessage(
       `${fiche}#circuit`,

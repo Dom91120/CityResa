@@ -2,7 +2,7 @@
  * Processus et circuits : la partie PURE.
  *
  * Un circuit décrit, pour un type de dossier, à quel service il revient (règle
- * d'aiguillage) et quelles étapes de contrôle s'ajoutent au cycle de fond (relecture,
+ * d'aiguillage) et quels contrôles s'ajoutent au cycle de fond (relecture,
  * avis, visa), à quelles conditions et par qui. Rien ici ne touche la base : les
  * conditions s'évaluent sur des « faits » calculés ailleurs (src/server/circuits.ts).
  *
@@ -279,7 +279,7 @@ export function decrireCondition(
   return c.tests.map((t) => decrireTest(t, libelles)).join(c.mode === "un" ? " ou " : " et ");
 }
 
-// ── Étapes ──
+// ── Contrôles ──
 
 export const NATURES = {
   relecture: {
@@ -310,7 +310,7 @@ export const NATURES = {
 
 export type Nature = keyof typeof NATURES;
 
-/** Le moment du cycle de fond où l'étape s'insère. */
+/** Le moment du cycle de fond où le contrôle s'insère. */
 export const MOMENTS = {
   avant_acceptation: "Avant l'acceptation de la demande",
   avant_refus: "Avant le refus de la demande",
@@ -324,7 +324,7 @@ export const MOMENTS = {
 } as const;
 export type Moment = keyof typeof MOMENTS;
 
-/** Ce qu'une étape bloquante retient, selon son moment (« retient l'acceptation »). */
+/** Ce qu'un contrôle bloquant retient, selon son moment (« retient l'acceptation »). */
 export const RETENU: Record<Moment, string> = {
   avant_acceptation: "l'acceptation",
   avant_refus: "le refus",
@@ -338,7 +338,7 @@ export const RETENU: Record<Moment, string> = {
 };
 
 /**
- * Les statuts d'une réservation pendant lesquels une étape de ce moment a un sens : on
+ * Les statuts d'une réservation pendant lesquels un contrôle de ce moment a un sens : on
  * n'attend plus un visa de refus sur un dossier accepté, ni un visa d'annulation sur un
  * dossier clos.
  */
@@ -362,7 +362,7 @@ export function lireMoment(v: unknown, objet: Objet = "reservation"): Moment {
   return moments.includes(v as Moment) ? (v as Moment) : moments[0];
 }
 
-/** Le moment où s'insèrent les étapes d'un type de dossier, et les natures qu'il admet. */
+/** Le moment où s'insèrent les contrôles d'un type de dossier, et les natures qu'il admet. */
 export const INSERTION: Record<
   Objet,
   { moments: readonly Moment[]; natures: readonly Nature[]; titre: string }
@@ -377,17 +377,17 @@ export const INSERTION: Record<
       "avant_facture",
     ],
     natures: ["relecture", "avis", "visa"],
-    titre: "Étapes du circuit",
+    titre: "Contrôles du circuit",
   },
   subvention: {
     moments: ["avant_vote", "avant_versement"],
     natures: ["relecture", "avis", "visa"],
-    titre: "Étapes avant le vote et avant le versement",
+    titre: "Contrôles avant le vote et avant le versement",
   },
   campagne: {
     moments: ["avant_notification"],
     natures: ["relecture", "avis", "visa"],
-    titre: "Étapes avant de prévenir les demandeurs",
+    titre: "Contrôles avant de prévenir les demandeurs",
   },
 };
 
@@ -412,17 +412,17 @@ export const REUNIONS = {
   un: {
     label: "Une réponse suffit",
     court: "une réponse suffit",
-    aide: "La première personne qui répond clôt l'étape.",
+    aide: "La première personne qui répond clôt le contrôle.",
   },
   tous: {
     label: "Tous doivent répondre",
     court: "accord de tous",
-    aide: "L'étape est validée quand chacun a donné son accord ; un seul refus la refuse.",
+    aide: "Le contrôle est validé quand chacun a donné son accord ; un seul refus le refuse.",
   },
   majorite: {
     label: "La majorité",
     court: "à la majorité",
-    aide: "L'étape est validée dès que plus de la moitié a donné son accord ; elle est refusée quand cette majorité n'est plus atteignable.",
+    aide: "Le contrôle est validé dès que plus de la moitié a donné son accord ; il est refusé quand cette majorité n'est plus atteignable.",
   },
 } as const;
 export type Reunion = keyof typeof REUNIONS;
@@ -432,7 +432,7 @@ export function lireReunion(v: unknown): Reunion {
 }
 
 /**
- * L'issue d'une étape d'après les réponses reçues : validée, refusée, ou `null` tant qu'il en
+ * L'issue d'un contrôle d'après les réponses reçues : validé, refusée, ou `null` tant qu'il en
  * manque. Une personne qui a répondu compte, même si elle n'est plus attendue depuis.
  */
 export function issueReunion(
@@ -453,17 +453,17 @@ export function issueReunion(
   return refus * 2 >= n ? "refusee" : null;
 }
 
-/** Ce qui se passe quand personne n'a répondu à l'échéance d'une étape. */
+/** Ce qui se passe quand personne n'a répondu à l'échéance d'un contrôle. */
 export const A_ECHEANCE = {
   relance: {
     label: "Relancer",
     court: "",
-    aide: "Les personnes attendues sont relancées une fois ; l'étape continue d'attendre.",
+    aide: "Les personnes attendues sont relancées une fois ; le contrôle continue d'attendre.",
   },
   accord: {
-    label: "Tenir l'étape pour accordée",
+    label: "Tenir le contrôle pour accordé",
     court: "accord d'office à l'échéance",
-    aide: "Sans réponse dans le délai, l'étape est validée d'office : le silence vaut accord.",
+    aide: "Sans réponse dans le délai, le contrôle est validé d'office : le silence vaut accord.",
   },
 } as const;
 export type AEcheance = keyof typeof A_ECHEANCE;
@@ -472,7 +472,7 @@ export function lireAEcheance(v: unknown): AEcheance {
   return v === "accord" ? "accord" : "relance";
 }
 
-/** L'échéance indicative d'une étape demandée à `depuis` ; null sans délai. */
+/** L'échéance indicative d'un contrôle demandé à `depuis` ; null sans délai. */
 export function echeanceDe(depuis: Date, delaiJours: number): Date | null {
   return delaiJours > 0 ? new Date(depuis.getTime() + delaiJours * 86_400_000) : null;
 }
@@ -488,7 +488,7 @@ export function restantARepondre<T extends { id: string }>(
 export type Etape = {
   cle: string;
   libelle: string;
-  /** Ce que l'usager lit pendant l'étape ; vide = étape invisible de l'usager. */
+  /** Ce que l'usager lit pendant le contrôle ; vide = contrôle invisible de l'usager. */
   libelleUsager: string;
   nature: Nature;
   moment: Moment;
@@ -496,13 +496,13 @@ export type Etape = {
   condition: Condition | null;
   /** Délai indicatif, en jours ; 0 = sans échéance. */
   delaiJours: number;
-  /** Combien de réponses closent l'étape quand elle s'adresse à plusieurs personnes. */
+  /** Combien de réponses closent le contrôle quand il s'adresse à plusieurs personnes. */
   reunion: Reunion;
-  /** À l'échéance sans réponse : une relance, ou l'étape tenue pour accordée. */
+  /** À l'échéance sans réponse : une relance, ou le contrôle tenu pour accordé. */
   aEcheance: AEcheance;
   /** Mis en copie : prévenus de la demande et de la réponse, sans avoir à répondre. */
   copie?: Intervenant | null;
-  /** Consigne propre à l'étape, ajoutée au courriel de demande (ce qu'il faut regarder…). */
+  /** Consigne propre au contrôle, ajoutée au courriel de demande (ce qu'il faut regarder…). */
   consigne?: string;
   /** Joindre au courriel de demande le document du dossier (convention, dossier de subvention). */
   joindre?: boolean;
@@ -554,7 +554,7 @@ function lireIntervenant(brut: unknown): Intervenant | null {
   }
 }
 
-/** Clé d'étape : minuscules, chiffres et tirets. */
+/** Clé de contrôle : minuscules, chiffres et tirets. */
 export function cleEtape(libelle: string, prises: readonly string[] = []): string {
   const base =
     libelle
@@ -614,7 +614,7 @@ export function lireDefinition(brut: unknown): Definition {
   };
 }
 
-/** Les étapes d'un circuit qui s'appliquent à un dossier, dans l'ordre du circuit. */
+/** Les contrôles d'un circuit qui s'appliquent à un dossier, dans l'ordre du circuit. */
 export function etapesApplicables(def: Definition, faits: Faits, moment?: Moment): Etape[] {
   return def.etapes.filter(
     (e) => (!moment || e.moment === moment) && conditionVraie(e.condition, faits),
@@ -807,11 +807,11 @@ export function controler(
   );
   if (dependDuService && !def.serviceId)
     erreurs.push(
-      "Une étape s'adresse au service du dossier : désignez le service auquel ce circuit confie les dossiers.",
+      "Un contrôle s'adresse au service du dossier : désignez le service auquel ce circuit confie les dossiers.",
     );
   const service = def.serviceId ? ref.services.get(def.serviceId) : undefined;
   for (const e of def.etapes) {
-    const nom = `Étape « ${e.libelle || e.cle} »`;
+    const nom = `Contrôle « ${e.libelle || e.cle} »`;
     if (!e.libelle.trim()) erreurs.push(`${nom} : donnez-lui un libellé.`);
     if (e.aEcheance === "accord" && !e.delaiJours)
       erreurs.push(`${nom} : pour la tenir pour accordée à l'échéance, donnez-lui un délai.`);
@@ -840,11 +840,11 @@ export function controler(
   return erreurs;
 }
 
-// ── État des étapes d'un dossier ──
+// ── État des contrôles d'un dossier ──
 
 export type EtatEtape = "a_demander" | "ouverte" | "validee" | "refusee";
 
-/** L'état d'une étape applicable, d'après sa dernière ouverture sur le dossier. */
+/** L'état d'un contrôle applicable, d'après sa dernière ouverture sur le dossier. */
 export function etatEtape(derniere: { status: string } | null | undefined): EtatEtape {
   if (!derniere || derniere.status === "annulee") return "a_demander";
   if (derniere.status === "validee") return "validee";
@@ -853,7 +853,7 @@ export function etatEtape(derniere: { status: string } | null | undefined): Etat
 }
 
 /**
- * Les étapes qui retiennent encore la décision : bloquantes, applicables, et pas validées.
+ * Les contrôles qui retiennent encore la décision : bloquants, applicables, et pas validés.
  * Un avis ne retient jamais rien.
  */
 export function etapesRetenant<T extends { nature: Nature }>(
@@ -863,9 +863,9 @@ export function etapesRetenant<T extends { nature: Nature }>(
 }
 
 /**
- * Un dossier qui passe sur une autre version de son circuit : les étapes déjà demandées dont
- * la clé existe encore sont reportées (avec leur réponse), les étapes ouvertes qui n'existent
- * plus sont annulées ; une étape close qui n'existe plus reste à l'historique, sans effet.
+ * Un dossier qui passe sur une autre version de son circuit : les contrôles déjà demandés dont
+ * la clé existe encore sont reportés (avec leur réponse), les contrôles ouverts qui n'existent
+ * plus sont annulés ; un contrôle clos qui n'existe plus reste à l'historique, sans effet.
  */
 export function repartirEtapes(
   etapes: readonly { id: number; cle: string; status: string }[],
@@ -896,21 +896,21 @@ export function comparer(avant: Definition, apres: Definition, ref: Referentiel)
   const cles = (d: Definition) => d.etapes.map((e) => e.cle);
   for (const e of apres.etapes) {
     const a = avant.etapes.find((x) => x.cle === e.cle);
-    if (!a) out.push(`Étape ajoutée : ${e.libelle} (${libelleIntervenant(e.intervenant, ref)}).`);
+    if (!a) out.push(`Contrôle ajouté : ${e.libelle} (${libelleIntervenant(e.intervenant, ref)}).`);
     else if (
       JSON.stringify({ ...a, copie: a.copie ?? null }) !==
       JSON.stringify({ ...e, copie: e.copie ?? null })
     )
-      out.push(`Étape modifiée : ${e.libelle}.`);
+      out.push(`Contrôle modifié : ${e.libelle}.`);
   }
   for (const a of avant.etapes)
-    if (!apres.etapes.some((e) => e.cle === a.cle)) out.push(`Étape retirée : ${a.libelle}.`);
+    if (!apres.etapes.some((e) => e.cle === a.cle)) out.push(`Contrôle retiré : ${a.libelle}.`);
   if (
-    !out.some((l) => l.startsWith("Étape")) &&
+    !out.some((l) => l.startsWith("Contrôle")) &&
     cles(avant).join() !== cles(apres).join() &&
     cles(avant).length === cles(apres).length
   )
-    out.push("Ordre des étapes modifié.");
+    out.push("Ordre des contrôles modifié.");
   return out;
 }
 
@@ -918,7 +918,7 @@ export function comparer(avant: Definition, apres: Definition, ref: Referentiel)
 
 /**
  * Les libellés propres à chaque type de dossier : le cycle fixe autour duquel un circuit
- * insère ses étapes (logigramme), et les phrases de l'éditeur.
+ * insère ses contrôles (logigramme), et les phrases de l'éditeur.
  */
 export const CYCLES: Record<
   Objet,
@@ -935,7 +935,7 @@ export const CYCLES: Record<
   reservation: {
     sousTitre: "Circuit des demandes de réservation",
     sansService: "les agents chargés de l'espace",
-    sansEtape: "Aucune étape : une demande se traite sans relecture, avis ni visa.",
+    sansEtape: "Aucun contrôle : une demande se traite sans relecture, avis ni visa.",
     depart: {
       titre: "Demande reçue · À traiter",
       texte: "échanges avec l'usager, demande d'informations",
@@ -952,7 +952,7 @@ export const CYCLES: Record<
   subvention: {
     sousTitre: "Circuit des demandes de subvention",
     sansService: "les agents qui ont l'écriture sur les subventions",
-    sansEtape: "Aucune étape : le service instructeur enregistre le vote sans contrôle préalable.",
+    sansEtape: "Aucun contrôle : le service instructeur enregistre le vote directement.",
     depart: {
       titre: "Dossier déposé · Instruction · Avis de la commission",
       texte: "pièces, renvoi comme incomplet, avis de la commission reporté par le service",
@@ -966,7 +966,7 @@ export const CYCLES: Record<
   campagne: {
     sousTitre: "Circuit des campagnes de créneaux",
     sansService: "le service qui conduit la campagne",
-    sansEtape: "Aucune étape : les demandeurs sont prévenus dès que les vœux sont arbitrés.",
+    sansEtape: "Aucun contrôle : les demandeurs sont prévenus dès que les vœux sont arbitrés.",
     depart: {
       titre: "Dépôt clos · Instruction",
       texte: "arbitrage des vœux, attribution des créneaux",
@@ -1123,7 +1123,9 @@ export function lireImportCircuit(
   const etapes: Etape[] = [];
   for (const e of lue.etapes) {
     if (!INSERTION[objet].moments.includes(e.moment)) {
-      avertissements.push(`Étape « ${e.libelle} » écartée : son moment ne convient pas à ce type.`);
+      avertissements.push(
+        `Contrôle « ${e.libelle} » écarté : son moment ne convient pas à ce type.`,
+      );
       continue;
     }
     const ici = (i: Intervenant): Intervenant | null => {
@@ -1146,7 +1148,7 @@ export function lireImportCircuit(
   const brutes = Array.isArray(b.definition?.etapes) ? b.definition.etapes.length : 0;
   if (brutes > lue.etapes.length)
     avertissements.push(
-      `${brutes - lue.etapes.length} étape(s) illisible(s) du fichier ont été écartées.`,
+      `${brutes - lue.etapes.length} contrôle(s) illisible(s) du fichier ont été écartés.`,
     );
   if (erreurs.length) return { erreurs: [...new Set(erreurs)] };
   return {

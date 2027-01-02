@@ -56,7 +56,7 @@ l'application avec son compte pour voir ce qu'un élu lit, la seule chose qu'il 
    reporté. Dans les deux cas aucun formulaire : « Vous consultez ce dossier en lecture
    seule. » Les élus se prononcent en commission et au conseil, pas dans l'application.
 
-7. Dans le menu de gauche, cliquez sur **Mes étapes**.
+7. Dans le menu de gauche, cliquez sur **Mes contrôles**.
 
    ✔ **Résultat attendu** : l'onglet **Pour moi** indique « Rien ne vous attend ». Sur le jeu de
    démonstration, aucun circuit ne demande le visa de l'élu avant une acceptation. Un visa lui
@@ -65,7 +65,7 @@ l'application avec son compte pour voir ce qu'un élu lit, la seule chose qu'il 
    **Visa accordé** ou **Visa refusé**, que cette page présente sous forme de coche et de
    croix ; le refus exige un motif.
 
-8. Cliquez sur l'onglet **Toutes les étapes en attente**, puis sur le dossier R260006.
+8. Cliquez sur l'onglet **Tous les contrôles en attente**, puis sur le dossier R260006.
 
    ✔ **Résultat attendu** : Pierre voit le visa attendu d'une autre personne (un refus de
    location soumis à la responsable de la Communication) et lit tout le dossier, sans aucun
@@ -84,4 +84,4 @@ l'application avec son compte pour voir ce qu'un élu lit, la seule chose qu'il 
   réquisition du créneau d'une association (scénario 7). L'attribution des créneaux d'une
   campagne est visée par l'élu au scénario 5.
 - Notez les autres décisions où vous attendriez un élu : dérogation au délai, refus,
-  annulation. Vous pouvez ajouter l'étape vous-même au scénario 14.
+  annulation. Vous pouvez ajouter le contrôle vous-même au scénario 14.

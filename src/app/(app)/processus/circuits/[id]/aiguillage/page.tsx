@@ -50,7 +50,7 @@ export default async function AiguillagePage({ params }: { params: Promise<{ id:
         <SectionForm
           titre={c.objet === "campagne" ? "Service (sans objet pour une campagne)" : "Service"}
           icone="building-2"
-          aide="Le service auquel les dossiers de ce circuit sont confiés. Il figure sur le dossier et reçoit les étapes adressées « au service du dossier »."
+          aide="Le service auquel les dossiers de ce circuit sont confiés. Il figure sur le dossier et reçoit les contrôles adressés « au service du dossier »."
         >
           <Select
             label="Confier les dossiers à"

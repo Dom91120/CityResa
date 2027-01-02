@@ -388,7 +388,8 @@ details.sidebar-section--repliable[open] > summary .lucide { transform: rotate(9
 /* Cellule qui prend la place restante et coupe son texte plutôt que d'élargir le tableau. */
 .table td.cellule-motif { width: 100%; max-width: 0; padding-right: 6px; }
 .table td.cellule-motif .text-truncate { min-width: 0; }
-.pastilles { display: inline-flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
+/* Le statut et, à sa suite sur la même ligne, l'icône de ce qui est attendu. */
+.pastilles { display: inline-flex; flex-wrap: nowrap; gap: .25rem; align-items: center; }
 .chip-rose { background: var(--rose-dim); color: var(--rose-text); }
 .chip-primary { background: var(--primary-soft); color: var(--primary-text); }
 /* Texte de la pastille jaune : un jaune foncé plutôt que le brun orangé des autres usages de
@@ -843,6 +844,10 @@ textarea.form-control { min-height: 90px; }
 /* Tableau de bord : la pastille sur deux lignes (27,5 px) mord sur ses marges pour que la ligne
    garde la hauteur d'une ligne à pastille simple (22,1 px). */
 .statut-date .chip-long { margin-block: -2.7px; }
+/* Tableau de bord : le statut et l'icône de ce qui est attendu, resserrés pour tenir dans la colonne. */
+.statut-date .pastilles { gap: 3px; }
+.statut-date .chip { padding-inline: 7px; }
+.statut-date .pastilles .chip.chip-icone { padding: 3px 4px; }
 .liste-lignes .pastille .chip-long, .statut-date .chip-long, .statut-deux-lignes .chip-long, .chip-deux-lignes { width: min-content; max-width: 84px; white-space: normal; justify-content: center; text-align: center; font-size: 0.64rem; line-height: 1.05; padding: 3px 10px; border-radius: 10px; }
 /* Pastille de la colonne Organisation (Valorisation) : le type, sur deux lignes quand il se complète
    de « conventionnée ». Le corps, les coins et les marges des pastilles de la colonne Seuils. */

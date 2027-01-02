@@ -187,7 +187,7 @@ export default async function DashboardPage({
                     <col style={{ width: "21%" }} />
                     <col style={{ width: "21%" }} />
                     <col style={{ width: 128 }} />
-                    <col style={{ width: 92 }} />
+                    <col style={{ width: 96 }} />
                     <col style={{ width: 48 }} />
                   </colgroup>
                   <thead>

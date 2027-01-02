@@ -378,7 +378,7 @@ export async function alertes(
         cle: "etapes_en_retard",
         niveau: "warning",
         icone: "list-checks",
-        titre: `${n} étape${n > 1 ? "s" : ""} de circuit en retard`,
+        titre: `${n} contrôle${n > 1 ? "s" : ""} de circuit en retard`,
         detail: "Un service attend votre relecture, votre avis ou votre visa.",
         nb: n,
         href: "/etapes",

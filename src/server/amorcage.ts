@@ -198,7 +198,7 @@ export async function amorcer(opts: { annoncer?: boolean } = {}): Promise<void> 
 }
 
 /**
- * Le circuit par défaut des réservations : aucune étape, aucun service. Tant que la
+ * Le circuit par défaut des réservations : aucun contrôle, aucun service. Tant que la
  * collectivité ne décrit rien d'autre, les demandes se traitent comme avant le module.
  */
 export async function seedCircuitStandard(): Promise<void> {
@@ -207,7 +207,8 @@ export async function seedCircuitStandard(): Promise<void> {
     data: {
       objet: "reservation",
       name: "Circuit standard",
-      description: "Reçoit toute demande qu'aucun autre circuit ne prend ; aucune étape préalable.",
+      description:
+        "Reçoit toute demande qu'aucun autre circuit ne prend ; aucun contrôle préalable.",
       position: 0,
       parDefaut: true,
       versions: {

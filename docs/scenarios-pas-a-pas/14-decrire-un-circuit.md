@@ -3,8 +3,8 @@
 **Ce que l'on va faire** — La Ville décide que la Communication relit l'acceptation de tout
 événement ouvert au public dans une salle, et qu'elle supplée la Vie associative pendant ses
 congés. On le décrit dans le module Processus et circuits, on le simule, on le publie, puis on
-le vérifie sur de vrais dossiers. On ajoute ensuite d'autres étapes (visa de l'élu, mise en
-copie, consigne), on mesure les délais de réponse et l'on essaie une étape à plusieurs voix.
+le vérifie sur de vrais dossiers. On ajoute ensuite d'autres contrôles (visa de l'élu, mise en
+copie, consigne), on mesure les délais de réponse et l'on essaie un contrôle à plusieurs voix.
 
 **Durée** — 30 minutes.
 
@@ -33,7 +33,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
    (« Terrain multisport · réservation simple », « Équipements sportifs », « Salles ·
    associations », « Salles · particuliers et entreprises »), puis le « Circuit standard », qui reçoit par défaut tout le reste ; les deux
    circuits de subvention suivent. Pour chacun : son ordre, ce qu'il reçoit, son service, ses
-   étapes et sa version.
+   contrôles et sa version.
 
 2. Cliquez sur l'onglet **Services**, puis sur le crayon de la ligne **Communication**.
 
@@ -52,29 +52,29 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 4. Cliquez sur l'onglet **Circuits**, puis sur le circuit **Salles · associations**.
 
-   ✔ **Résultat attendu** : la fiche du circuit, avec les sections **Aiguillage**, **Étapes du
+   ✔ **Résultat attendu** : la fiche du circuit, avec les sections **Aiguillage**, **Contrôles du
    circuit** et **Versions**, et le **Logigramme**. L'en-tête porte « v1 en service ».
 
-5. Dans la section **Étapes du circuit**, cliquez sur **Ajouter**.
+5. Dans la section **Contrôles du circuit**, cliquez sur **Ajouter**.
 
-   ✔ **Résultat attendu** : la page **Nouvelle étape** s'ouvre.
+   ✔ **Résultat attendu** : la page **Nouveau contrôle** s'ouvre.
 
-6. Renseignez l'étape :
+6. Renseignez le contrôle :
 
    - **Libellé** : `Relecture par la Communication` ;
    - **Nature** : Relecture ;
    - **Qui répond** : dans le groupe « Un service », Communication ;
    - **Délai indicatif (jours)** : `3` ;
-   - dans la section **Quand l'étape s'applique**, critère **Événement ouvert au public** :
+   - dans la section **Quand le contrôle s'applique**, critère **Événement ouvert au public** :
      **Oui**.
 
-   Laissez le reste tel quel et cliquez sur **Ajouter l'étape**, en bas de la page.
+   Laissez le reste tel quel et cliquez sur **Ajouter le contrôle**, en bas de la page.
 
    ✔ **Résultat attendu** : de retour sur la fiche, le circuit porte la pastille **Brouillon
    v2**. Le bandeau dit « Brouillon prêt à être publié. » et, sur la ligne « Depuis la v1 »,
-   ce qui a changé. Le logigramme montre la nouvelle étape.
+   ce qui a changé. Le logigramme montre le nouveau contrôle.
 
-## C. Une étape sans personne pour y répondre
+## C. Un contrôle sans personne pour y répondre
 
 7. Revenez à **Processus et circuits**, onglet **Services**, et cliquez sur **Nouveau
    service**. Saisissez le **Nom** `Service d'essai`, ne cochez aucun membre, puis cliquez sur
@@ -82,9 +82,9 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
    ✔ **Résultat attendu** : le service d'essai figure dans la liste, avec « Aucun membre ».
 
-8. Revenez sur le circuit **Salles · associations** et ajoutez une seconde étape : **Libellé**
+8. Revenez sur le circuit **Salles · associations** et ajoutez un second contrôle : **Libellé**
    `Relecture d'essai`, **Nature** Relecture et, dans **Qui répond**, le service d'essai.
-   Cliquez sur **Ajouter l'étape**.
+   Cliquez sur **Ajouter le contrôle**.
 
    ✔ **Résultat attendu** : le bandeau du brouillon passe en alerte : « Ce brouillon ne peut
    pas encore être publié. », avec la raison : le service « Service d'essai » n'a aucun
@@ -95,10 +95,10 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
    ✔ **Résultat attendu** : le message « Publication impossible. » rappelle que le service n'a
    aucun membre. Le circuit reste en « v1 en service ».
 
-10. Dans la section **Étapes du circuit**, cliquez sur la corbeille de l'étape « Relecture
+10. Dans la section **Contrôles du circuit**, cliquez sur la corbeille du contrôle « Relecture
     d'essai » et confirmez.
 
-    ✔ **Résultat attendu** : l'étape d'essai est retirée ; le bandeau redevient « Brouillon
+    ✔ **Résultat attendu** : le contrôle d'essai est retiré ; le bandeau redevient « Brouillon
     prêt à être publié. »
 
 ## D. Simuler avant de publier
@@ -117,21 +117,21 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
     ✔ **Résultat attendu** : le bloc **Résultat** donne le **Circuit retenu**, « Salles ·
     associations » ; le bloc **Circuits examinés** donne pour chacun des autres la raison de
-    son écart ; le bloc **Étapes que prévoit le circuit** montre l'étape « Relecture par la
+    son écart ; le bloc **Contrôles que prévoit le circuit** montre le contrôle « Relecture par la
     Communication » et les personnes sollicitées. Plus bas, **Ce que les règles lisent du
     dossier** indique « Événement ouvert au public : Oui ».
 
 14. Décochez **Avec les brouillons (avant publication)** et cliquez de nouveau sur
     **Simuler**.
 
-    ✔ **Résultat attendu** : l'étape de relecture n'apparaît plus, puisqu'elle n'est pas
+    ✔ **Résultat attendu** : le contrôle de relecture n'apparaît plus, puisqu'il n'est pas
     encore publiée.
 
 15. Toujours dans la simulation, videz le numéro. Dans la liste **ou une campagne de créneaux**,
     choisissez « Créneaux annuels 2026-2027 », puis cliquez sur **Simuler**.
 
     ✔ **Résultat attendu** : circuit retenu « Campagnes de créneaux » ; la campagne est
-    conduite par la Vie associative ; l'étape prévue est le visa de l'élu, avant de prévenir
+    conduite par la Vie associative ; le contrôle prévu est le visa de l'élu, avant de prévenir
     les demandeurs.
 
 ## E. Publier
@@ -173,14 +173,14 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     **Réservations**, ouvrez le dossier que Sandra vient de déposer.
 
     ✔ **Résultat attendu** : sous la carte de décision, la carte **Circuit** indique « Salles ·
-    associations · v2 » ; l'étape « Relecture par la Communication » y est **À demander**.
+    associations · v2 » ; le contrôle « Relecture par la Communication » y est **À demander**.
 
 21. Cliquez sur **Approuver** : le panneau **Approuver la demande** s'ouvre. Validez-le par
     son bouton **Approuver**.
 
     ✔ **Résultat attendu** : l'acceptation est retenue : le dossier reste « À traiter », un
     message jaune vous le dit, et la relecture a été demandée d'office. Sur la carte
-    **Circuit**, l'étape est **En attente**.
+    **Circuit**, le contrôle est **En attente**.
 
 22. Déconnectez-vous : cliquez sur **Sophie Martin** en bas à gauche, puis sur
     **Déconnexion**.
@@ -188,17 +188,17 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 > **Vous êtes** le compte « Communication Suppléance » créé au scénario 10, agent. Fenêtre du
 > back-office, compte créé au scénario 10.
 
-23. Connectez-vous avec ce compte. Dans le menu de gauche, cliquez sur **Mes étapes**.
+23. Connectez-vous avec ce compte. Dans le menu de gauche, cliquez sur **Mes contrôles**.
 
     ✔ **Résultat attendu** : sur l'onglet **Pour moi**, la relecture demandée par Sophie, avec
     le dossier et ce qui est soumis.
 
-24. Cliquez sur le dossier pour le lire, puis revenez à **Mes étapes** et cliquez sur la coche
+24. Cliquez sur le dossier pour le lire, puis revenez à **Mes contrôles** et cliquez sur la coche
     **Relu, bon pour envoi**. Dans la fenêtre, validez par le bouton **Relu, bon pour envoi** (le
     commentaire est facultatif).
 
-    ✔ **Résultat attendu** : le compte a pu lire le dossier, sans bouton de décision ; l'étape
-    quitte ses **Mes étapes** ; Sophie est prévenue par la cloche.
+    ✔ **Résultat attendu** : le compte a pu lire le dossier, sans bouton de décision ; le contrôle
+    quitte ses **Mes contrôles** ; Sophie est prévenue par la cloche.
 
 25. Déconnectez-vous.
 
@@ -225,14 +225,14 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     circuit**. Dans **Type de dossier**, gardez les réservations ; dans **Nom**, saisissez
     `Salles · essai` ; cliquez sur **Créer le circuit**.
 
-    ✔ **Résultat attendu** : le circuit d'essai est créé, sans étape, jamais publié.
+    ✔ **Résultat attendu** : le circuit d'essai est créé, sans contrôle, jamais publié.
 
 29. Sur la fiche de ce circuit, ouvrez le menu « … » et cliquez sur **Importer un fichier…**.
     Dans **Fichier exporté (JSON)**, choisissez le fichier téléchargé à l'étape 27, puis
     cliquez sur **Importer dans le brouillon**.
 
     ✔ **Résultat attendu** : le nouveau circuit reçoit en **brouillon** l'aiguillage et les
-    étapes du premier. Rien n'est en service tant qu'il n'est pas publié.
+    contrôles du premier. Rien n'est en service tant qu'il n'est pas publié.
 
 30. Ouvrez maintenant un circuit de subvention (dans la liste des circuits), puis son menu
     « … » › **Importer un fichier…**, et tentez d'y importer le même fichier.
@@ -258,7 +258,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 33. Sur cette carte, cliquez sur **Passer à la version 2** et confirmez.
 
-    ✔ **Résultat attendu** : la carte affiche **v2** ; une étape déjà demandée y figure
+    ✔ **Résultat attendu** : la carte affiche **v2** ; un contrôle déjà demandé y figure
     toujours avec sa réponse ; l'historique porte « Circuit : passage à la version 2 ». La
     relecture ajoutée à l'étape 6 s'applique désormais à ce dossier s'il est ouvert au public.
 
@@ -273,31 +273,31 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     ✔ **Résultat attendu** : la colonne **Suppléance** de la Vie associative indique la
     Communication et la période.
 
-35. Ouvrez le circuit **Salles · associations**, section **Étapes du circuit** › **Ajouter**.
+35. Ouvrez le circuit **Salles · associations**, section **Contrôles du circuit** › **Ajouter**.
     Saisissez un **Libellé** (par exemple `Relecture par le service`), la **Nature**
     Relecture et, dans **Qui répond**, groupe « D'après le dossier », **Le service du
-    dossier**. Cliquez sur **Ajouter l'étape**, puis sur **Publier** et validez.
+    dossier**. Cliquez sur **Ajouter le contrôle**, puis sur **Publier** et validez.
 
     ✔ **Résultat attendu** : une nouvelle version du circuit est en service.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
-36. Provoquez l'étape : approuvez une nouvelle demande de salle d'une association (ou un
+36. Provoquez le contrôle : approuvez une nouvelle demande de salle d'une association (ou un
     dossier « À traiter » passé sur la nouvelle version, comme à l'étape 33). Si l'approbation
     est refusée pour une autre raison (créneau hors des horaires de l'espace, par exemple),
     prenez un autre dossier.
 
-    ✔ **Résultat attendu** : l'acceptation est retenue et l'étape est demandée au service du
+    ✔ **Résultat attendu** : l'acceptation est retenue et le contrôle est demandé au service du
     dossier, la Vie associative. La carte **Circuit** nomme Sophie Martin et, avec elle, les
     membres de la Communication.
 
 > **Vous êtes** le compte « Communication Suppléance » créé au scénario 10, agent. Fenêtre du
 > back-office, compte créé au scénario 10.
 
-37. Déconnectez Sophie, connectez-vous avec ce compte et cliquez sur **Mes étapes**.
+37. Déconnectez Sophie, connectez-vous avec ce compte et cliquez sur **Mes contrôles**.
 
-    ✔ **Résultat attendu** : le compte de la Communication reçoit l'étape de la Vie
+    ✔ **Résultat attendu** : le compte de la Communication reçoit le contrôle de la Vie
     associative, parce que l'on est dans la période de suppléance. Après la date de fin, il ne
     la recevrait plus.
 
@@ -305,10 +305,10 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-38. Sur le circuit **Salles · associations**, ajoutez une étape : **Libellé** `Visa de l'élu`,
+38. Sur le circuit **Salles · associations**, ajoutez un contrôle : **Libellé** `Visa de l'élu`,
     **Nature** Visa, **Qui répond** : dans le groupe « L'élu d'une délégation », la délégation
-    « Sports, vie associative et fêtes » ; dans **Quand l'étape s'applique**, critère
-    **Demande hors du délai de l'espace** : **Oui**. Cliquez sur **Ajouter l'étape**, puis sur
+    « Sports, vie associative et fêtes » ; dans **Quand le contrôle s'applique**, critère
+    **Demande hors du délai de l'espace** : **Oui**. Cliquez sur **Ajouter le contrôle**, puis sur
     **Publier** et validez.
 
     ✔ **Résultat attendu** : la nouvelle version est en service, avec le visa de l'élu.
@@ -330,7 +330,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-41. Sur le circuit **Salles · particuliers et entreprises**, cliquez sur l'étape « Visa refus ».
+41. Sur le circuit **Salles · particuliers et entreprises**, cliquez sur le contrôle « Visa refus ».
     Dans **En copie**, choisissez Vie associative (groupe « Un service »). Cliquez
     sur **Enregistrer**, puis sur **Publier** et validez.
 
@@ -343,35 +343,35 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     le bouton **Passer à la version…** (il porte le numéro de la version en service) et
     confirmez.
 
-    ✔ **Résultat attendu** : sur la carte **Circuit**, l'étape du visa nomme, après « en
+    ✔ **Résultat attendu** : sur la carte **Circuit**, le contrôle du visa nomme, après « en
     copie : », les membres de la Vie associative.
 
 > **Vous êtes** Camille Roche, agent (rôle Agent, responsable de la Communication). Fenêtre du
 > back-office, compte `camille.roche@exemple.fr`.
 
-43. Déconnectez Sophie et connectez-vous avec le compte de Camille. Dans **Mes étapes**,
+43. Déconnectez Sophie et connectez-vous avec le compte de Camille. Dans **Mes contrôles**,
     répondez au visa du dossier R260006 par la coche **Visa accordé**, et validez dans la fenêtre.
 
-    ✔ **Résultat attendu** : l'étape quitte les **Mes étapes** de Camille.
+    ✔ **Résultat attendu** : le contrôle quitte les **Mes contrôles** de Camille.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, membre de la Vie associative). Fenêtre
 > du back-office, compte `sophie.martin@exemple.fr`.
 
 44. Déconnectez Camille et connectez-vous avec le compte de Sophie. Ouvrez la cloche des
-    notifications, puis **Mes étapes**.
+    notifications, puis **Mes contrôles**.
 
     ✔ **Résultat attendu** : Sophie a reçu la réponse de Camille par la cloche (« Visa
-    accordé · R260006 »). Quand une étape en copie est demandée ou redemandée, elle reçoit
-    « Pour information ». Ce visa n'apparaît pas dans ses **Mes étapes** : être en copie
+    accordé · R260006 »). Quand un contrôle en copie est demandé ou redemandé, elle reçoit
+    « Pour information ». Ce visa n'apparaît pas dans ses **Mes contrôles** : être en copie
     n'oblige pas à répondre.
 
 ## L. Un visa avant une annulation par la collectivité
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-45. Sur le circuit **Salles · associations**, ajoutez une étape : **Libellé** `Visa de l'élu
+45. Sur le circuit **Salles · associations**, ajoutez un contrôle : **Libellé** `Visa de l'élu
     avant d'annuler`, **Nature** Visa, **Qui répond** : l'élu de la délégation, **Moment** :
-    **Avant une annulation par la collectivité**. Cliquez sur **Ajouter l'étape**, puis sur
+    **Avant une annulation par la collectivité**. Cliquez sur **Ajouter le contrôle**, puis sur
     **Publier** et validez.
 
     ✔ **Résultat attendu** : la nouvelle version est en service.
@@ -398,20 +398,20 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
     ✔ **Résultat attendu** : le créneau du Conseil municipal (R260022), s'il tombe sur ces
     deux jours, est annulé ; celui de R260003 reste en place : le message précise qu'un dossier
-    attend une étape de son circuit. Pierre Durand reçoit le visa dans ses **Mes étapes**,
+    attend un contrôle de son circuit. Pierre Durand reçoit le visa dans ses **Mes contrôles**,
     avec la période et le motif.
 
 ## M. Une consigne et un document joint
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-49. Ouvrez le circuit **Salles · particuliers et entreprises** et cliquez sur l'étape « Visa facturation ». Dans **Consigne envoyée avec la demande**, saisissez
+49. Ouvrez le circuit **Salles · particuliers et entreprises** et cliquez sur le contrôle « Visa facturation ». Dans **Consigne envoyée avec la demande**, saisissez
     `Vérifier le RIB et le devis signé` ; activez **Joindre le document du dossier**. Cliquez
     sur **Enregistrer**, puis sur **Publier** et validez.
 
     ✔ **Résultat attendu** : le message « Version 2 publiée : elle s'applique aux nouvelles
-    demandes. » ; dans le logigramme, l'étape porte « Rôle Financier · sous 3 j · avec
-    consigne · document joint · retient l'émission de la facture ». En rouvrant l'étape,
+    demandes. » ; dans le logigramme, le contrôle porte « Rôle Financier · sous 3 j · avec
+    consigne · document joint · retient l'émission de la facture ». En rouvrant le contrôle,
     l'interrupteur est resté activé. Elle ne s'applique qu'aux dossiers d'au moins 1 000 € TTC.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
@@ -445,7 +445,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     (342,30 €)**.
 
     ✔ **Résultat attendu** : aucune facture n'est émise ; le message dit « La facture n'est
-    pas encore émise : son circuit demande une étape préalable. En attente de réponse :
+    pas encore émise : son circuit demande un contrôle préalable. En attente de réponse :
     « Visa facturation » (Rôle Financier). Vous serez prévenu de la
     réponse ; il restera à émettre la facture. »
 
@@ -456,13 +456,13 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 54. Dans la rubrique **ADMINISTRATION**, cliquez sur **Paramètres**, puis sur l'onglet
     **Modules**. Désactivez **Processus et circuits** et cliquez sur **Enregistrer**.
 
-    ✔ **Résultat attendu** : **Mes étapes** disparaît du menu, ainsi que **Processus et
+    ✔ **Résultat attendu** : **Mes contrôles** disparaît du menu, ainsi que **Processus et
     circuits**.
 
 55. Ouvrez un dossier de réservation « À traiter ».
 
     ✔ **Résultat attendu** : la carte **Circuit** a disparu ; une demande s'accepte sans
-    étape.
+    contrôle.
 
 56. Revenez dans **Paramètres**, onglet **Modules**, réactivez **Processus et circuits** et
     cliquez sur **Enregistrer**.
@@ -477,12 +477,12 @@ Cette variante se lit dans le guide au chapitre 12.2.
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
-57. Dans le menu de gauche, cliquez sur **Mes étapes**, puis sur l'onglet **Délais**.
+57. Dans le menu de gauche, cliquez sur **Mes contrôles**, puis sur l'onglet **Délais**.
 
     ✔ **Résultat attendu** : sur le jeu de démonstration seul, deux réponses reçues, un délai
-    médian, une réponse hors délai, une étape en attente. Le tableau **Par étape** cite le
+    médian, une réponse hors délai, un contrôle en attente. Le tableau **Par contrôle** cite le
     visa sur le refus ; le tableau **Par service du dossier** cite la Communication. Les scénarios déjà joués y
-    ajoutent leurs propres étapes.
+    ajoutent leurs propres contrôles.
 
 58. Si vous avez joué les étapes 20 à 26 ci-dessus, relisez les deux tableaux.
 
@@ -491,10 +491,10 @@ Cette variante se lit dans le guide au chapitre 12.2.
 
 59. Cliquez sur **3 mois**, puis sur **6 mois**.
 
-    ✔ **Résultat attendu** : la ligne « Étapes demandées depuis le… » change de date : la
-    période se resserre sur les étapes demandées depuis cette date.
+    ✔ **Résultat attendu** : la ligne « Contrôles demandés depuis le… » change de date : la
+    période se resserre sur les contrôles demandés depuis cette date.
 
-## P. Variante : une étape à plusieurs voix
+## P. Variante : un contrôle à plusieurs voix
 
 La Communication compte trois membres dans le jeu de démonstration : Camille Roche, Nadia
 Lefèvre et Sophie Martin. Le scénario 10 lui a ajouté le compte de suppléance : on le retire le
@@ -508,11 +508,11 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
     ✔ **Résultat attendu** : la colonne **Membres** n'affiche plus que Nadia Lefèvre, Sophie
     Martin et Camille Roche.
 
-61. Ouvrez le circuit **Salles · particuliers et entreprises** et cliquez sur l'étape « Visa refus ». Dans **Qui répond**, choisissez le service Communication
+61. Ouvrez le circuit **Salles · particuliers et entreprises** et cliquez sur le contrôle « Visa refus ». Dans **Qui répond**, choisissez le service Communication
     (groupe « Un service ») ; dans **Réponses attendues**, choisissez **Tous doivent
     répondre**. Cliquez sur **Enregistrer**, puis sur **Publier** et validez.
 
-    ✔ **Résultat attendu** : le logigramme porte « accord de tous » sur l'étape.
+    ✔ **Résultat attendu** : le logigramme porte « accord de tous » sur le contrôle.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
@@ -532,8 +532,8 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
 64. Sur la carte **Circuit**, cliquez sur **Visa accordé** et validez dans la fenêtre.
 
     ✔ **Résultat attendu** : le message « Visa accordé · accord de tous : 2 réponses encore
-    attendues ». L'étape reste **En attente** ; la carte liste « Réponses (1 sur 3) » ; les
-    boutons de réponse de Sophie ont disparu et l'étape a quitté ses **Mes étapes**.
+    attendues ». Le contrôle reste **En attente** ; la carte liste « Réponses (1 sur 3) » ; les
+    boutons de réponse de Sophie ont disparu et le contrôle a quitté ses **Mes contrôles**.
 
 65. Cliquez de nouveau sur **Décliner**, avec le motif.
 
@@ -542,18 +542,18 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
 > **Vous êtes** Nadia Lefèvre, agent (rôle Agent). Fenêtre du back-office, compte
 > `nadia.lefevre@exemple.fr`.
 
-66. Déconnectez Sophie et connectez-vous avec le compte de Nadia. Dans **Mes étapes**, cliquez
+66. Déconnectez Sophie et connectez-vous avec le compte de Nadia. Dans **Mes contrôles**, cliquez
     sur la coche **Visa accordé** et validez.
 
-    ✔ **Résultat attendu** : une réponse est encore attendue ; l'étape reste en attente.
+    ✔ **Résultat attendu** : une réponse est encore attendue ; le contrôle reste en attente.
 
 > **Vous êtes** Camille Roche, agent (rôle Agent). Fenêtre du back-office, compte
 > `camille.roche@exemple.fr`.
 
-67. Déconnectez Nadia et connectez-vous avec le compte de Camille. Dans **Mes étapes**, cliquez
+67. Déconnectez Nadia et connectez-vous avec le compte de Camille. Dans **Mes contrôles**, cliquez
     sur la coche **Visa accordé** et validez.
 
-    ✔ **Résultat attendu** : l'étape est validée et Sophie est prévenue par la cloche.
+    ✔ **Résultat attendu** : le contrôle est validé et Sophie est prévenue par la cloche.
     L'historique du dossier porte les trois réponses, puis « Visa accordé (accord de tous) ».
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
@@ -566,12 +566,12 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-69. Rouvrez l'étape « Visa refus » du circuit **Salles · particuliers et
+69. Rouvrez le contrôle « Visa refus » du circuit **Salles · particuliers et
     entreprises**. Dans **Réponses attendues**, choisissez **La majorité**. Cliquez sur
     **Enregistrer**, puis sur **Publier** et validez.
 
     ✔ **Résultat attendu** : la nouvelle version est en service ; le logigramme porte « à la
-    majorité » sur l'étape.
+    majorité » sur le contrôle.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
@@ -585,9 +585,9 @@ temps de la variante, pour compter trois voix, et on le remet à la fin.
     obligatoire) et validez.
 
     ✔ **Résultat attendu** : avec trois membres, il faut deux accords ou deux refus : le
-    message dit « Visa refusé · à la majorité : 2 réponses encore attendues » et l'étape attend
+    message dit « Visa refusé · à la majorité : 2 réponses encore attendues » et le contrôle attend
     une seconde réponse. Quand deux personnes seulement sont attendues, un refus suffit : la
-    majorité n'est plus atteignable et l'étape est refusée sans attendre l'autre réponse.
+    majorité n'est plus atteignable et le contrôle est refusé sans attendre l'autre réponse.
 
 72. Déconnectez-vous : cliquez sur **Sophie Martin** en bas à gauche, puis sur
     **Déconnexion**.
@@ -653,13 +653,13 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
 
 - Un circuit se modifie en **brouillon** et ne s'applique qu'une fois **publié**.
 - Le **parcours** d'un circuit de réservation se règle par trois questions (convention,
-  complément, naissance) et fait partie de la version, comme l'aiguillage et les étapes.
-- La publication contrôle que chaque étape a quelqu'un pour y répondre.
+  complément, naissance) et fait partie de la version, comme l'aiguillage et les contrôles.
+- La publication vérifie que chaque contrôle a quelqu'un pour y répondre.
 - Une relecture ou un visa **retient** l'acceptation ; un avis ne retient rien.
 - Un dossier garde la **version** de son circuit, sauf si l'agent le fait passer sur la
   version en service.
 - La suppléance est **datée**.
-- La règle de réunion d'une étape dit combien de réponses la closent (une, toutes, la
+- La règle de réunion d'un contrôle dit combien de réponses le closent (une, toutes, la
   majorité), chacun ne répondant qu'une fois.
-- Couper le module retire « Mes étapes » et la carte Circuit sans rien effacer : services et
+- Couper le module retire « Mes contrôles » et la carte Circuit sans rien effacer : services et
   circuits reviennent quand on le réactive.

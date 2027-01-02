@@ -449,7 +449,7 @@ async function relancesEtapes(): Promise<Resultat> {
   const { relancees: n, accordees } = await relancerEtapesEnRetard();
   return {
     ok: true,
-    message: `${n} étape(s) en retard relancée(s)${accordees ? `, ${accordees} tenue(s) pour accordée(s)` : ""}`,
+    message: `${n} contrôle(s) en retard relancé(s)${accordees ? `, ${accordees} tenu(s) pour accordé(s)` : ""}`,
   };
 }
 

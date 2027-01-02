@@ -200,4 +200,4 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
   réponse dans le fil ni sur la convention en tant que telle.
 - Seconde limite : le compte de suivi voit **tout** le secteur Salles, sans distinguer les
   dossiers de la Vie associative de ceux de la Communication (écart E1).
-- Notez ce que la Communication relit réellement : c'est ce qui dira quelles étapes ajouter.
+- Notez ce que la Communication relit réellement : c'est ce qui dira quels contrôles ajouter.
