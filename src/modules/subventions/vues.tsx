@@ -7,7 +7,7 @@ import { Chip } from "@/components/macros";
 import { CarteStat } from "@/components/stats";
 import { AVIS_LABELS, SUBVENTION_TYPES } from "@/lib/constantes";
 import { montant, pluriel } from "@/lib/libelles";
-import { compterAvis, type SyntheseExercice } from "@/modules/subventions/server";
+import type { SyntheseExercice } from "@/modules/subventions/server";
 
 const TYPE_TEINTES: Record<string, string> = {
   fonctionnement: "sky",
@@ -23,25 +23,6 @@ export function TypeSubvention({ type }: { type: string }) {
 export function ChipAvis({ avis }: { avis: string }) {
   const a = AVIS_LABELS[avis];
   return <Chip teinte={a?.teinte ?? "slate"}>{a?.label ?? avis}</Chip>;
-}
-
-/** « 2 · 1 · 0 » : favorables, avec réserve, défavorables. */
-export function CompteurAvis({ avis }: { avis: { avis: string }[] }) {
-  if (!avis.length) return <span className="text-faint small">aucun avis</span>;
-  const c = compterAvis(avis);
-  return (
-    <span className="d-inline-flex gap-1" title="Favorables · avec réserve · défavorables">
-      {(["favorable", "reserve", "defavorable"] as const).map((k) => (
-        <span
-          key={k}
-          className={`chip chip-${c[k] ? AVIS_LABELS[k].teinte : "slate"}`}
-          title={AVIS_LABELS[k].label}
-        >
-          {c[k]}
-        </span>
-      ))}
-    </span>
-  );
 }
 
 /** Les quatre cartes d'un exercice : des indicateurs à lire, sans lien — les onglets et le filtre d'exercice filtrent la liste. */

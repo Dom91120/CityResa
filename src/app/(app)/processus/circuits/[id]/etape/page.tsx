@@ -141,7 +141,7 @@ export default async function EtapePage({
               requis
               options={Object.entries(REUNIONS).map(([k, r]) => [k, r.label])}
               valeur={e?.reunion ?? "un"}
-              aide="Tous : chacun doit accorder, un refus suffit à refuser. Majorité : plus de la moitié des personnes désignées. Sans effet sur l'avis des élus d'une subvention, donné par chacun."
+              aide="Tous : chacun doit accorder, un refus suffit à refuser. Majorité : plus de la moitié des personnes désignées."
             />
             <Select
               label="Moment"

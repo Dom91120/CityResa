@@ -24,7 +24,13 @@ import { Prisma } from "@/generated/prisma/client";
 import { saisonDe } from "@/lib/calendrier";
 import { datesParDefaut, labelCampagne } from "@/lib/campagne-subvention";
 import type { ReservationStatus } from "@/lib/constantes";
-import { COULEURS_ESPACE, FACTURE_TYPES, RESERVATION_STATUS, ROLE_SEEDS } from "@/lib/constantes";
+import {
+  AVIS_LABELS,
+  COULEURS_ESPACE,
+  FACTURE_TYPES,
+  RESERVATION_STATUS,
+  ROLE_SEEDS,
+} from "@/lib/constantes";
 import {
   bornes,
   developperRecurrence,
@@ -34,7 +40,7 @@ import {
 } from "@/lib/creneaux";
 import { parseYmdUtc } from "@/lib/date-utc";
 import { type DossierSubvention, dossierVide } from "@/lib/dossier-subvention";
-import { montant, plage } from "@/lib/libelles";
+import { dateCourte, montant, plage } from "@/lib/libelles";
 import {
   addParisDays,
   minutesDe,
@@ -378,7 +384,7 @@ async function remettreAZero(): Promise<void> {
   // TRUNCATE sans CASCADE : la table `user` référence `organisation`, un CASCADE la viderait
   // (administrateur compris). Toutes les tables qui se référencent entre elles sont listées.
   await prisma.$executeRawUnsafe(
-    `TRUNCATE TABLE dossier_etape_reponse, dossier_etape, service_membre, delegation, circuit_version, circuit, service, paiement_en_ligne, paiement, facture, subvention_history, subvention_avis, subvention, campagne_subvention, message, reservation_history,
+    `TRUNCATE TABLE dossier_etape_reponse, dossier_etape, service_membre, delegation, circuit_version, circuit, service, paiement_en_ligne, paiement, facture, subvention_history, subvention, campagne_subvention, message, reservation_history,
      reservation_option, reservation_materiel, mouvement_materiel, avenant, etat_des_lieux, voeu,
      campagne_espace, campagne, liste_attente, brouillon_demande, valorisation, creneau,
      document_content, document, reservation, notification, mail_log, action_log, scheduler_run,
@@ -3421,7 +3427,6 @@ async function cyclerCautions(): Promise<void> {
 
 async function creerSubventions(ctx: Contexte): Promise<void> {
   console.log("→ Demandes de subvention…");
-  const pierre = ctx.agents.get("pierre");
   const sophie = ctx.agents.get("sophie");
   const annee = toParisWall(now).y;
   const specs = [
@@ -3563,6 +3568,7 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
    * l'adresse de signature et la nature sans rien tirer au hasard : un dossier ajouté ainsi ne
    * décale pas le reste du jeu.
    */
+  let nbDeliberations = 0;
   const deposer = async (
     s: SpecDepot,
     fixe?: { heure: string; ip: string; nature: "premiere" | "renouvellement" },
@@ -3580,6 +3586,19 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
       : null;
     const nature = fixe?.nature ?? NATURES[s.org] ?? "renouvellement";
     const dossier = dossierDemo(s, org, nature);
+    // L'avis de la commission, reporté par le service : absent d'un dossier qui l'attend encore.
+    const commission = s.status === "avis" ? null : (s.avis[0] ?? null);
+    const soumisAt = plusTot(new Date(createdAt.getTime() + 15 * 86_400_000));
+    const seanceAt = plusTot(new Date(createdAt.getTime() + 20 * 86_400_000));
+    const votee = s.status === "votee" || s.status === "versee";
+    // La délibération du conseil municipal : numérotée dans l'année de la séance.
+    const deliberation =
+      votee && decision
+        ? {
+            date: decision,
+            numero: `${toParisWall(decision).y}-${String(11 + 3 * ++nbDeliberations).padStart(3, "0")}`,
+          }
+        : null;
     const signeAt = new Date(createdAt.getTime() - 3_600_000);
     const sub = await prisma.subvention.create({
       data: {
@@ -3598,6 +3617,12 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
         beneficiaires: s.beneficiaires,
         decisionAt: decision,
         decisionNote: s.note,
+        commissionAvis: commission?.avis ?? null,
+        commissionMontant: commission?.montant ?? null,
+        commissionDate: commission ? seanceAt : null,
+        commissionNote: commission?.commentaire ?? null,
+        deliberationDate: deliberation?.date ?? null,
+        deliberationNumero: deliberation?.numero ?? null,
         verseAt:
           s.status === "versee" && decision ? new Date(decision.getTime() + 30 * 86_400_000) : null,
         instructeur: s.status === "deposee" ? null : (sophie?.nom ?? null),
@@ -3634,12 +3659,33 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
                   },
                 ]
               : []),
+            ...(commission || s.status === "avis"
+              ? [
+                  {
+                    action: "Avis de la commission",
+                    performedBy: sophie?.nom ?? "agent",
+                    performedAt: soumisAt,
+                  },
+                ]
+              : []),
+            ...(commission
+              ? [
+                  {
+                    action: "Avis de la commission enregistré",
+                    comment: `${AVIS_LABELS[commission.avis]?.label ?? commission.avis} · ${montant(commission.montant)} · séance du ${dateCourte(seanceAt)}`,
+                    performedBy: sophie?.nom ?? "agent",
+                    performedAt: seanceAt,
+                  },
+                ]
+              : []),
             ...(decision
               ? [
                   {
-                    action:
-                      s.status === "versee" ? "Votée" : s.status === "votee" ? "Votée" : "Refusée",
-                    comment: s.accorde !== null ? montant(s.accorde) : null,
+                    action: votee ? "Votée" : "Refusée",
+                    comment:
+                      s.accorde !== null
+                        ? `${montant(s.accorde)}${deliberation ? ` · délibération n° ${deliberation.numero} du ${dateCourte(deliberation.date)}` : ""}`
+                        : null,
                     performedBy: sophie?.nom ?? "agent",
                     performedAt: decision,
                   },
@@ -3650,19 +3696,6 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
       },
     });
     compter("subventions");
-    for (const av of s.avis) {
-      await prisma.subventionAvis.create({
-        data: {
-          subventionId: sub.id,
-          authorId: pierre?.id ?? null,
-          avis: av.avis,
-          montant: av.montant,
-          commentaire: av.commentaire,
-          createdAt: plusTot(new Date(createdAt.getTime() + 20 * 86_400_000)),
-        },
-      });
-      compter("avis");
-    }
     // Les pièces : complètes pour les dossiers instruits, partielles pour le dossier tout juste déposé.
     const pieces: [string, string, string][] = [
       ["pv_ag", "pv-assemblee-generale.pdf", "Procès-verbal de l'assemblée générale"],
@@ -3924,7 +3957,10 @@ async function creerSubventions(ctx: Contexte): Promise<void> {
     await prisma.organisation.update({ where: { id: omeps.id }, data: { conventionnee: true } });
 }
 
-/** Un dossier déposé : la demande, sa décision, les avis et l'ancienneté du dépôt en jours. */
+/**
+ * Un dossier déposé : la demande, sa décision, l'avis de la commission (le premier de `avis`)
+ * et l'ancienneté du dépôt en jours.
+ */
 type SpecDepot = SpecDossier & {
   accorde: number | null;
   status: string;

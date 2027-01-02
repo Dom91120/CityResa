@@ -318,7 +318,6 @@ export const MOMENTS = {
   avant_requisition: "Avant une réquisition pour la Ville",
   avant_retenue: "Avant une retenue sur caution",
   avant_facture: "Avant l'émission d'une facture",
-  avis_elus: "À l'avis des élus",
   avant_vote: "Avant le vote de la subvention",
   avant_versement: "Avant le versement de la subvention",
   avant_notification: "Avant de prévenir les demandeurs",
@@ -333,7 +332,6 @@ export const RETENU: Record<Moment, string> = {
   avant_requisition: "la réquisition",
   avant_retenue: "la retenue sur caution",
   avant_facture: "l'émission de la facture",
-  avis_elus: "le vote",
   avant_vote: "le vote",
   avant_versement: "le versement",
   avant_notification: "l'envoi des décisions",
@@ -353,7 +351,6 @@ export const STATUTS_DU_MOMENT: Record<Moment, readonly string[]> = {
   avant_retenue: ["confirmee", "terminee"],
   // Une facture s'émet d'un dossier accepté jusqu'à sa clôture.
   avant_facture: ["acceptee", "a_regler", "confirmee", "terminee"],
-  avis_elus: [],
   avant_vote: ["deposee", "instruction", "avis"],
   avant_versement: ["votee"],
   // Une campagne se nomme « instruction » pendant l'arbitrage ; les décisions partent ensuite.
@@ -383,9 +380,9 @@ export const INSERTION: Record<
     titre: "Étapes du circuit",
   },
   subvention: {
-    moments: ["avis_elus", "avant_vote", "avant_versement"],
-    natures: ["avis", "relecture", "visa"],
-    titre: "Avis des élus, étapes avant le vote et avant le versement",
+    moments: ["avant_vote", "avant_versement"],
+    natures: ["relecture", "avis", "visa"],
+    titre: "Étapes avant le vote et avant le versement",
   },
   campagne: {
     moments: ["avant_notification"],
@@ -524,7 +521,17 @@ export type Definition = {
    * le cycle d'origine (`parcoursEffectif`). Lu par le serveur pour décider des passages (§ 9, lot 3a).
    */
   parcours?: Parcours;
+  /**
+   * Circuit de subvention : `false` quand ses dossiers ne passent pas par la commission (de
+   * l'instruction directement au vote). Absent : ils y passent (`passeEnCommission`).
+   */
+  commission?: false;
 };
+
+/** Les dossiers de ce circuit de subvention passent-ils par la commission avant le vote ? */
+export function passeEnCommission(def: Pick<Definition, "commission"> | null | undefined): boolean {
+  return def?.commission !== false;
+}
 
 export const DEFINITION_VIDE: Definition = { condition: null, serviceId: null, etapes: [] };
 
@@ -572,12 +579,10 @@ export function lireDefinition(brut: unknown): Definition {
     const cle = String(x?.cle ?? "");
     if (!intervenant || !(nature in NATURES) || !/^[a-z0-9-]{1,40}$/.test(cle)) continue;
     if (etapes.some((e) => e.cle === cle)) continue;
-    // L'avis des élus sur une subvention est un avis, quoi que dise la donnée.
     const moment: Moment =
       typeof x.moment === "string" && x.moment in MOMENTS
         ? (x.moment as Moment)
         : "avant_acceptation";
-    if (moment === "avis_elus" && nature !== "avis") continue;
     etapes.push({
       cle,
       libelle: String(x.libelle ?? "").slice(0, 120),
@@ -603,6 +608,9 @@ export function lireDefinition(brut: unknown): Definition {
     serviceId: Number.isInteger(serviceId) && serviceId > 0 ? serviceId : null,
     etapes,
     ...(parcours ? { parcours } : {}),
+    ...((brut as { commission?: unknown } | null)?.commission === false
+      ? { commission: false as const }
+      : {}),
   };
 }
 
@@ -807,8 +815,6 @@ export function controler(
     if (!e.libelle.trim()) erreurs.push(`${nom} : donnez-lui un libellé.`);
     if (e.aEcheance === "accord" && !e.delaiJours)
       erreurs.push(`${nom} : pour la tenir pour accordée à l'échéance, donnez-lui un délai.`);
-    if (e.aEcheance === "accord" && e.moment === "avis_elus")
-      erreurs.push(`${nom} : l'avis des élus d'une subvention ne se donne pas d'office.`);
     const i = e.intervenant;
     if (i.type === "service") {
       const s = ref.services.get(i.id);
@@ -881,6 +887,12 @@ export function comparer(avant: Definition, apres: Definition, ref: Referentiel)
   const parcours = parcoursEffectif(apres.parcours);
   if (!memeParcours(parcoursEffectif(avant.parcours), parcours))
     out.push(`Parcours modifié (${traitsParcours(parcours)}).`);
+  if (passeEnCommission(avant) !== passeEnCommission(apres))
+    out.push(
+      passeEnCommission(apres)
+        ? "Les dossiers passent par la commission avant le vote."
+        : "Les dossiers ne passent plus par la commission : de l'instruction au vote.",
+    );
   const cles = (d: Definition) => d.etapes.map((e) => e.cle);
   for (const e of apres.etapes) {
     const a = avant.etapes.find((x) => x.cle === e.cle);
@@ -940,15 +952,14 @@ export const CYCLES: Record<
   subvention: {
     sousTitre: "Circuit des demandes de subvention",
     sansService: "les agents qui ont l'écriture sur les subventions",
-    sansEtape:
-      "Aucun élu nommé : tout compte qui a l'écriture sur les subventions peut donner un avis.",
+    sansEtape: "Aucune étape : le service instructeur enregistre le vote sans contrôle préalable.",
     depart: {
-      titre: "Dossier déposé · Instruction",
-      texte: "pièces, renvoi comme incomplet, soumission aux élus",
+      titre: "Dossier déposé · Instruction · Avis de la commission",
+      texte: "pièces, renvoi comme incomplet, avis de la commission reporté par le service",
     },
     decision: {
       titre: "Votée ou refusée",
-      texte: "Décision enregistrée par le service instructeur, association prévenue",
+      texte: "Délibération du conseil municipal enregistrée par le service, association prévenue",
     },
     fin: { titre: "Versée", texte: "Versement daté : cycle de fond, non paramétrable" },
   },
@@ -975,8 +986,17 @@ export const CYCLES: Record<
 export function cycleDe(
   objet: Objet,
   parcours?: Parcours | null,
+  commission = true,
 ): Pick<(typeof CYCLES)[Objet], "depart" | "decision" | "fin"> {
   const fond = CYCLES[objet];
+  if (objet === "subvention" && !commission)
+    return {
+      ...fond,
+      depart: {
+        titre: "Dossier déposé · Instruction",
+        texte: "pièces, renvoi comme incomplet ; pas de passage en commission",
+      },
+    };
   if (objet !== "reservation") return fond;
   const p = parcoursEffectif(parcours);
   const signe = faitSigner(p);
@@ -1135,6 +1155,7 @@ export function lireImportCircuit(
       serviceId,
       etapes,
       ...(lue.parcours ? { parcours: lue.parcours } : {}),
+      ...(lue.commission === false ? { commission: false as const } : {}),
     },
     avertissements,
   };

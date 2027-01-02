@@ -412,7 +412,7 @@ Ce chapitre décrit les écrans réservés aux administrateurs : réglages gén�
 | Gestionnaire | Suppression partout, sauf Processus et circuits en lecture. |
 | Agent | Écriture partout, sauf Subventions en lecture, Mon équipe et Processus et circuits sans accès. |
 | Financier | Suppression sur Paiements, lecture ailleurs, sauf Mon équipe et Processus et circuits sans accès. |
-| Élu | Écriture sur Subventions (pour donner un avis), lecture ailleurs, sauf Mon équipe et Processus et circuits sans accès. |
+| Élu | Lecture partout, sauf Mon équipe et Processus et circuits sans accès. Il répond aux visas que les circuits lui adressent (chapitre 12), ce qui ne demande aucun droit d'écriture. |
 | Lecteur | Lecture partout, sauf Mon équipe et Processus et circuits sans accès. |
 | Usager | Aucun accès au back-office (portail seulement). |
 

@@ -1,7 +1,8 @@
 /**
  * Module ASSO : demandes de subvention des associations. Lecture des formulaires, cycle
- * de vie (déposée → instruction → avis → votée / refusée → versée), avis des élus,
- * filtres de la liste, synthèse par exercice, export.
+ * de vie (déposée → instruction → avis de la commission → votée / refusée → versée ; règles
+ * dans `src/lib/subventions.ts`), avis de la commission, délibération, filtres de la liste,
+ * synthèse par exercice, export.
  */
 
 import type { Prisma } from "@/generated/prisma/client";
@@ -9,6 +10,14 @@ import { AVIS_LABELS, SUBVENTION_STATUS, SUBVENTION_TYPES } from "@/lib/constant
 import { champ, champOuNull, idOuNull, parseDate, parseFloat_, parseInt_ } from "@/lib/forms-util";
 import { dateCourte, montant } from "@/lib/libelles";
 import { toParisWall } from "@/lib/paris-time";
+import {
+  avisCommissionOuvert,
+  referenceDeliberation,
+  refusDePassage,
+  STATUTS_CLOS,
+  STATUTS_EN_COURS,
+  transitionsSubvention,
+} from "@/lib/subventions";
 import { auditRecord } from "@/server/audit";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
@@ -24,7 +33,6 @@ import { invaliderCacheValorisation } from "@/server/valorisation";
 
 export const INCLUDE_SUBVENTION_LISTE = {
   organisation: { select: { id: true, name: true, type: true, sportive: true } },
-  avis: { select: { avis: true } },
   campagne: { select: { id: true, label: true } },
 } satisfies Prisma.SubventionInclude;
 
@@ -40,10 +48,6 @@ export const INCLUDE_SUBVENTION = {
         select: { id: true, firstName: true, lastName: true, email: true },
       },
     },
-  },
-  avis: {
-    include: { author: { select: { id: true, firstName: true, lastName: true, role: true } } },
-    orderBy: { createdAt: "desc" as const },
   },
   campagne: true,
   secteur: true,
@@ -69,17 +73,6 @@ export async function chargerSubventions(): Promise<SubventionLigne[]> {
 
 // ── Cycle de vie ──
 
-/** Transitions admises depuis chaque statut. */
-export const TRANSITIONS_SUBVENTION: Record<string, string[]> = {
-  brouillon: ["deposee"],
-  deposee: ["instruction", "refusee"],
-  instruction: ["avis", "refusee"],
-  avis: ["votee", "refusee"],
-  votee: ["versee"],
-  refusee: [],
-  versee: [],
-};
-
 /** Libellé du bouton de chaque transition. */
 export const TRANSITION_LIBELLES: Record<string, { label: string; icone: string; aide: string }> = {
   deposee: { label: "Déposer", icone: "send", aide: "Enregistre le dossier." },
@@ -89,28 +82,28 @@ export const TRANSITION_LIBELLES: Record<string, { label: string; icone: string;
     aide: "Vous devenez l'instructeur du dossier.",
   },
   avis: {
-    label: "Soumettre aux élus",
+    label: "Soumettre à la commission",
     icone: "users",
-    aide: "Le dossier est ouvert aux avis des élus.",
+    aide: "Le dossier attend l'avis de la commission.",
   },
-  votee: { label: "Voter la subvention", icone: "gavel", aide: "Fixe le montant accordé." },
+  votee: {
+    label: "Enregistrer le vote",
+    icone: "gavel",
+    aide: "Délibération du conseil municipal : fixe le montant accordé.",
+  },
   refusee: { label: "Refuser", icone: "ban", aide: "Clôt la demande avec un motif." },
   versee: { label: "Marquer versée", icone: "banknote", aide: "La subvention a été payée." },
 };
 
-/** Statuts qui figent la demande (plus de modification ni d'avis). */
-export const STATUTS_CLOS = ["votee", "refusee", "versee"];
+export { STATUTS_CLOS };
 
 export function estModifiable(s: { status: string }): boolean {
   return !STATUTS_CLOS.includes(s.status);
 }
 
-/**
- * Les élus donnent un avis ; instruire, modifier, voter, refuser et verser reviennent aux
- * agents qui ont l'écriture sur les subventions.
- */
-export function peutDecider(user: Pick<CurrentUser, "canEdit" | "role">): boolean {
-  return user.canEdit("subventions") && user.role !== "elu";
+/** Instruire, modifier, voter, refuser et verser demandent l'écriture sur les subventions. */
+export function peutDecider(user: Pick<CurrentUser, "canEdit">): boolean {
+  return user.canEdit("subventions");
 }
 
 /**
@@ -121,10 +114,10 @@ export function peutDecider(user: Pick<CurrentUser, "canEdit" | "role">): boolea
  * rôle n'a pas.
  */
 export function peutInstruire(
-  user: Pick<CurrentUser, "canEdit" | "role" | "agitPour">,
+  user: Pick<CurrentUser, "canEdit" | "agitPour">,
   s: { serviceId: number | null },
 ): boolean {
-  return user.role !== "elu" && user.canEdit("subventions") && user.agitPour(s.serviceId);
+  return user.canEdit("subventions") && user.agitPour(s.serviceId);
 }
 
 export const REFUS_SERVICE =
@@ -132,10 +125,9 @@ export const REFUS_SERVICE =
 
 /** Le motif pour lequel l'utilisateur ne peut pas instruire ce dossier. */
 export function refusInstruction(
-  user: Pick<CurrentUser, "role" | "canEdit">,
+  user: Pick<CurrentUser, "canEdit">,
   s: { serviceId: number | null },
 ): string {
-  if (user.role === "elu") return REFUS_ELU;
   if (!user.canEdit("subventions")) return REFUS_ROLE;
   return s.serviceId ? REFUS_SERVICE : "Modification non autorisée.";
 }
@@ -143,24 +135,10 @@ export function refusInstruction(
 export const REFUS_ROLE =
   "Votre rôle n'a pas l'écriture sur les subventions : demandez-la à un administrateur.";
 
-export const REFUS_ELU =
-  "Les élus donnent un avis ; la décision et le suivi sont enregistrés par les agents.";
-
-export function avisOuvert(s: { status: string }): boolean {
-  return ["deposee", "instruction", "avis"].includes(s.status);
-}
-
 /** L'exercice proposé par défaut : l'année suivante dès octobre. */
 export function exerciceParDefaut(now = new Date()): number {
   const w = toParisWall(now);
   return w.mo >= 10 ? w.y + 1 : w.y;
-}
-
-/** Compte les avis : favorables / avec réserve / défavorables. */
-export function compterAvis(avis: { avis: string }[]): Record<string, number> {
-  const out: Record<string, number> = { favorable: 0, reserve: 0, defavorable: 0 };
-  for (const a of avis) out[a.avis] = (out[a.avis] ?? 0) + 1;
-  return out;
 }
 
 // ── Liste ──
@@ -289,7 +267,7 @@ export function syntheseExercice(rows: SubventionLigne[], exercice: number): Syn
       s.verse += r.montantAccorde ?? 0;
       s.nbVersees += 1;
     }
-    if (["deposee", "instruction", "avis"].includes(r.status)) s.enCours += 1;
+    if (STATUTS_EN_COURS.includes(r.status)) s.enCours += 1;
   }
   s.demande = Math.round(s.demande * 100) / 100;
   s.accorde = Math.round(s.accorde * 100) / 100;
@@ -310,18 +288,19 @@ export function lignesCsv(rows: SubventionLigne[]): (string | number)[][] {
       "Statut",
       "Budget total",
       "Bénéficiaires",
-      "Avis favorables",
-      "Avis avec réserve",
-      "Avis défavorables",
+      "Avis de la commission",
+      "Montant proposé par la commission",
+      "Séance de la commission",
       "Déposée le",
       "Déposée par",
       "Instructeur",
       "Décision le",
+      "Séance du conseil municipal",
+      "Délibération n°",
       "Note de décision",
     ],
   ];
   for (const r of rows) {
-    const c = compterAvis(r.avis);
     out.push([
       r.numero,
       r.exercice,
@@ -333,13 +312,15 @@ export function lignesCsv(rows: SubventionLigne[]): (string | number)[][] {
       SUBVENTION_STATUS[r.status]?.label ?? r.status,
       r.budgetTotal ?? "",
       r.beneficiaires ?? "",
-      c.favorable,
-      c.reserve,
-      c.defavorable,
+      r.commissionAvis ? (AVIS_LABELS[r.commissionAvis]?.label ?? r.commissionAvis) : "",
+      r.commissionMontant ?? "",
+      r.commissionDate ? dateCourte(r.commissionDate) : "",
       dateCourte(r.createdAt),
       r.depositedBy ?? "",
       r.instructeur ?? "",
       r.decisionAt ? dateCourte(r.decisionAt) : "",
+      r.deliberationDate ? dateCourte(r.deliberationDate) : "",
+      r.deliberationNumero ?? "",
       r.decisionNote ?? "",
     ]);
   }
@@ -486,68 +467,113 @@ export async function modifierSubvention(
   await auditRecord("modification subvention", s.numero, "subventions", acteur.email);
 }
 
-export type AvisEntree = { avis: string; montant: number | null; commentaire: string | null };
+export type AvisCommissionEntree = {
+  avis: string;
+  montant: number | null;
+  date: Date | null;
+  note: string | null;
+};
 
-export function lireAvis(form: FormData): AvisEntree {
+export function lireAvisCommission(form: FormData): AvisCommissionEntree {
   const avis = champ(form, "avis");
-  if (!(avis in AVIS_LABELS)) throw new UserFacingError("Choisissez un avis.");
+  if (!(avis in AVIS_LABELS)) throw new UserFacingError("Choisissez l'avis de la commission.");
   const m = parseFloat_(form.get("montant"), null);
+  const date = parseDate(form.get("date"));
+  if (!date) throw new UserFacingError("Indiquez la date de la séance de la commission.");
   return {
     avis,
     montant: m !== null && m >= 0 ? Math.round(m * 100) / 100 : null,
-    commentaire: champOuNull(form, "commentaire"),
+    date,
+    note: champOuNull(form, "note"),
   };
 }
 
-/** Pose (ou remplace) l'avis de l'agent connecté. */
-export async function donnerAvis(id: number, e: AvisEntree, acteur: CurrentUser): Promise<void> {
-  const s = await prisma.subvention.findUnique({
-    where: { id },
-    include: { organisation: { select: { sportive: true, conventionnee: true } } },
-  });
+/**
+ * Enregistre (ou corrige) l'avis de la commission, reporté par le service instructeur. Un seul
+ * avis par dossier : celui de l'instance, pas celui d'une personne.
+ */
+export async function enregistrerAvisCommission(
+  id: number,
+  e: AvisCommissionEntree,
+  acteur: CurrentUser,
+): Promise<void> {
+  const s = await prisma.subvention.findUnique({ where: { id } });
   if (!s) throw new UserFacingError("Demande introuvable.");
-  if (!avisOuvert(s))
-    throw new UserFacingError("Les avis ne sont plus recueillis sur cette demande.");
-  // Quand le circuit nomme les élus consultés, l'avis leur est réservé.
-  const { consultation } = await import("@/server/circuits-subvention");
-  const c = await consultation(s);
-  // Le rôle d'abord : donner un avis demande l'écriture sur les subventions.
-  if (!acteur.canEdit("subventions"))
-    throw new UserFacingError("Vous n'avez pas le droit de donner un avis sur les subventions.");
-  if (c?.restreinte && !acteur.isAdmin && !c.consultes.some((p) => p.id === acteur.id))
+  if (!avisCommissionOuvert(s))
     throw new UserFacingError(
-      `L'avis sur ce dossier est demandé à : ${c.etapes.map((e) => e.libelleIntervenant).join(", ")}.`,
+      "L'avis de la commission s'enregistre sur un dossier qui lui est soumis.",
     );
-  const existant = await prisma.subventionAvis.findFirst({
-    where: { subventionId: id, authorId: acteur.id },
+  await prisma.subvention.update({
+    where: { id },
+    data: {
+      commissionAvis: e.avis,
+      commissionMontant: e.montant,
+      commissionDate: e.date,
+      commissionNote: e.note,
+    },
   });
-  if (existant)
-    await prisma.subventionAvis.update({
-      where: { id: existant.id },
-      data: { avis: e.avis, montant: e.montant, commentaire: e.commentaire, createdAt: new Date() },
-    });
-  else
-    await prisma.subventionAvis.create({
-      data: {
-        subventionId: id,
-        authorId: acteur.id,
-        avis: e.avis,
-        montant: e.montant,
-        commentaire: e.commentaire,
-      },
-    });
-  await auditRecord(
-    "avis subvention",
-    `${s.numero} · ${AVIS_LABELS[e.avis].label}${e.montant !== null ? ` · ${montant(e.montant)}` : ""}`,
-    "subventions",
-    acteur.email,
-  );
+  const detail = [
+    AVIS_LABELS[e.avis].label,
+    e.montant !== null ? montant(e.montant) : "",
+    e.date ? `séance du ${dateCourte(e.date)}` : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  await prisma.subventionHistory.create({
+    data: {
+      subventionId: id,
+      action: s.commissionAvis
+        ? "Avis de la commission corrigé"
+        : "Avis de la commission enregistré",
+      comment: detail,
+      performedBy: acteur.name,
+    },
+  });
+  await auditRecord("avis commission", `${s.numero} · ${detail}`, "subventions", acteur.email);
+}
+
+export type DeliberationEntree = { date: Date | null; numero: string | null };
+
+export function lireDeliberation(form: FormData): DeliberationEntree {
+  return {
+    date: parseDate(form.get("deliberation_date")),
+    numero: champOuNull(form, "deliberation_numero")?.slice(0, 40) ?? null,
+  };
+}
+
+/** Complète ou corrige la référence de la délibération d'un dossier voté. */
+export async function enregistrerDeliberation(
+  id: number,
+  e: DeliberationEntree,
+  acteur: CurrentUser,
+): Promise<void> {
+  const s = await prisma.subvention.findUnique({ where: { id } });
+  if (!s) throw new UserFacingError("Demande introuvable.");
+  if (s.status !== "votee" && s.status !== "versee")
+    throw new UserFacingError("La délibération se renseigne sur un dossier voté.");
+  if (!e.date) throw new UserFacingError("Indiquez la date de la séance du conseil municipal.");
+  await prisma.subvention.update({
+    where: { id },
+    data: { deliberationDate: e.date, deliberationNumero: e.numero },
+  });
+  const ref = referenceDeliberation({ numero: e.numero, date: dateCourte(e.date) });
+  await prisma.subventionHistory.create({
+    data: {
+      subventionId: id,
+      action: "Délibération renseignée",
+      comment: ref,
+      performedBy: acteur.name,
+    },
+  });
+  await auditRecord("deliberation subvention", `${s.numero} · ${ref}`, "subventions", acteur.email);
 }
 
 export type TransitionOpts = {
   montantAccorde?: number | null;
   note?: string | null;
   dateVersement?: Date | null;
+  deliberationDate?: Date | null;
+  deliberationNumero?: string | null;
 };
 
 export function lireTransition(form: FormData): { statut: string; opts: TransitionOpts } {
@@ -557,8 +583,35 @@ export function lireTransition(form: FormData): { statut: string; opts: Transiti
       montantAccorde: parseFloat_(form.get("montant_accorde"), null),
       note: champOuNull(form, "note"),
       dateVersement: parseDate(form.get("date_versement")),
+      ...lireDeliberationVote(form),
     },
   };
+}
+
+function lireDeliberationVote(
+  form: FormData,
+): Pick<TransitionOpts, "deliberationDate" | "deliberationNumero"> {
+  const d = lireDeliberation(form);
+  return { deliberationDate: d.date, deliberationNumero: d.numero };
+}
+
+/**
+ * Ce qu'il faut pour enregistrer un vote : un montant, l'avis de la commission quand le dossier
+ * lui a été soumis, la date de la séance du conseil municipal. Vérifié avant de solliciter une
+ * étape du circuit, pour ne déranger personne sur un vote qui ne peut pas s'enregistrer.
+ */
+export function controlerVote(
+  s: { status: string; commissionAvis: string | null },
+  opts: TransitionOpts,
+): { montant: number; date: Date } {
+  const m = opts.montantAccorde;
+  if (m === null || m === undefined || !(m >= 0))
+    throw new UserFacingError("Indiquez le montant accordé (0 pour un vote sans attribution).");
+  if (s.status === "avis" && !s.commissionAvis)
+    throw new UserFacingError("Reportez d'abord l'avis de la commission sur ce dossier.");
+  if (!opts.deliberationDate)
+    throw new UserFacingError("Indiquez la date de la séance du conseil municipal.");
+  return { montant: m, date: opts.deliberationDate };
 }
 
 /**
@@ -573,24 +626,29 @@ export async function changerStatutSubvention(
 ): Promise<SubventionComplete> {
   const s = await chargerSubvention(id);
   if (!s) throw new UserFacingError("Demande introuvable.");
-  const admis = TRANSITIONS_SUBVENTION[s.status] ?? [];
-  if (!admis.includes(nouveau))
-    throw new UserFacingError(
-      `Passage de « ${SUBVENTION_STATUS[s.status]?.label ?? s.status} » à « ${SUBVENTION_STATUS[nouveau]?.label ?? nouveau} » impossible.`,
-    );
+  const { commissionDuDossier } = await import("@/server/circuits-subvention");
+  const commission = await commissionDuDossier(s);
+  if (!transitionsSubvention(s.status, commission).includes(nouveau))
+    throw new UserFacingError(refusDePassage(s.status, nouveau, commission));
   const now = new Date();
   const data: Prisma.SubventionUpdateInput = { status: nouveau };
   let detail = "";
   if (nouveau === "instruction") {
     data.instructeur = acteur.name;
   } else if (nouveau === "votee") {
-    const m = opts.montantAccorde;
-    if (m === null || m === undefined || !(m >= 0))
-      throw new UserFacingError("Indiquez le montant accordé (0 pour un vote sans attribution).");
+    const { montant: m, date } = controlerVote(s, opts);
     data.montantAccorde = Math.round(m * 100) / 100;
     data.decisionAt = now;
     data.decisionNote = opts.note ?? null;
-    detail = montant(data.montantAccorde);
+    data.deliberationDate = date;
+    data.deliberationNumero = opts.deliberationNumero ?? null;
+    detail = [
+      montant(data.montantAccorde),
+      referenceDeliberation(
+        { numero: opts.deliberationNumero ?? null, date: dateCourte(date) },
+        "délibération",
+      ),
+    ].join(" · ");
   } else if (nouveau === "refusee") {
     if (!opts.note) throw new UserFacingError("Indiquez le motif du refus.");
     data.decisionAt = now;
@@ -623,11 +681,6 @@ export async function changerStatutSubvention(
   );
   const maj = (await chargerSubvention(id)) as SubventionComplete;
   const org = maj.organisation;
-  // Soumis aux élus : ceux que le circuit consulte sont prévenus.
-  if (nouveau === "avis") {
-    const { notifierConsultes } = await import("@/server/circuits-subvention");
-    await notifierConsultes(maj).catch((e) => console.error("[circuit subvention]", e));
-  }
   if (nouveau === "votee" || nouveau === "refusee") {
     const accordee = nouveau === "votee";
     const cfg = await getSettings();
@@ -638,7 +691,15 @@ export async function changerStatutSubvention(
         objet: maj.objet,
         decision: accordee ? "subvention accordée" : "demande refusée",
         montant_accorde: accordee ? `Montant accordé : ${montant(maj.montantAccorde ?? 0)}.` : "",
-        note: opts.note ?? "",
+        // La référence de la délibération précède la note libre du service.
+        note: [
+          accordee && maj.deliberationDate
+            ? `${referenceDeliberation({ numero: maj.deliberationNumero, date: dateCourte(maj.deliberationDate) })} du conseil municipal.`
+            : "",
+          opts.note ?? "",
+        ]
+          .filter(Boolean)
+          .join(" "),
         exercice: maj.exercice,
         lien: `${cfg.APP_BASE_URL}/portail/mes-subventions/${maj.id}`,
         ...(await variablesServiceSubvention(maj.id)),
@@ -666,17 +727,12 @@ export async function changerStatutSubvention(
   return maj;
 }
 
-/** Supprime une demande (seulement déposée, sans avis). */
+/** Supprime une demande (seulement déposée). */
 export async function supprimerSubvention(id: number, acteur: CurrentUser): Promise<string> {
-  const s = await prisma.subvention.findUnique({
-    where: { id },
-    include: { _count: { select: { avis: true } } },
-  });
+  const s = await prisma.subvention.findUnique({ where: { id } });
   if (!s) throw new UserFacingError("Demande introuvable.");
   if (s.status !== "deposee" && s.status !== "brouillon")
     throw new UserFacingError("Seule une demande simplement déposée peut être supprimée.");
-  if (s._count.avis)
-    throw new UserFacingError("Cette demande a déjà reçu des avis : refusez-la plutôt.");
   await prisma.subvention.delete({ where: { id } });
   invalidateNavCounts();
   await auditRecord("suppression subvention", s.numero, "subventions", acteur.email);

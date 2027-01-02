@@ -85,7 +85,7 @@ Le parcours d'une association suit le rythme de la saison sportive et culturelle
 | Convention | Signe la convention de la saison | Dossier | — | 1 |
 | Au fil de l'année | Demande des créneaux ponctuels (gala, spectacle), souvent à titre gracieux ; échange avec la Ville dans le fil du dossier | Demande, Mes messages | Instruit | 1, 2, 3 |
 | Imprévus | Est prévenue en cas de fermeture exceptionnelle ou de réquisition d'un créneau pour un événement de la Ville, avec une proposition de report | Courriel, dossier | Fermeture, réquisition | 2, 3 |
-| Subvention | Remplit pendant la campagne le dossier de demande de subvention (fiches, budget par postes, pièces, attestation signée par code), le dépose et en suit l'avancement | Mes subventions | Instruction, avis des élus, vote, versement | 1, 7 |
+| Subvention | Remplit pendant la campagne le dossier de demande de subvention (fiches, budget par postes, pièces, attestation signée par code), le dépose et en suit l'avancement | Mes subventions | Instruction, avis de la commission, vote du conseil municipal, versement | 1, 7 |
 | Fin d'exercice | Reçoit l'attestation de valorisation des avantages en nature (mises à disposition gratuites) | Mes subventions | Valorisation | 7 |
 
 ![Les vœux de créneaux d'une association et leur sort](captures/asso-mes-voeux.webp)
@@ -197,20 +197,21 @@ Le financier consulte le reste de l'application en lecture seule.
 
 ---
 
-## 10.9 Élu : suivre l'activité et donner un avis
+## 10.9 Élu : suivre l'activité
 
 *Exemple : Pierre Durand, adjoint au maire.*
 
-1. Consulte le **tableau de bord** et les **statistiques** : taux d'occupation, recettes,
-   valeur des mises à disposition gratuites (chapitre 8).
-2. Ouvre les demandes de subvention au statut « Avis des élus » et donne un **avis**
-   (favorable, avec réserve, défavorable), un montant proposé et un commentaire (chapitre 7).
-3. Après le vote, la décision et le montant accordé sont enregistrés par les agents ;
-   l'association est prévenue.
+1. Consulte le **tableau de bord** et les **statistiques** : taux d'occupation, recettes
+   (chapitre 8).
+2. Lit les demandes de subvention avant la commission ou le conseil municipal : le dossier,
+   ses pièces, puis l'avis de la commission et la délibération une fois reportés par le
+   service (chapitre 7). Il n'y saisit rien.
+3. Répond aux **visas** que les circuits lui adressent (une réquisition, l'attribution des
+   créneaux d'une campagne), depuis **Mes étapes** (chapitre 12).
 
-![Demande de subvention vue par un élu](captures/subvention-elu.webp)
-*Figure — Une demande de subvention au stade « Avis des élus », vue par Pierre Durand : son avis
-(avec réserve, 2 000 € proposés) peut être modifié tant que la décision n'est pas prise.*
+![Avis de la commission et délibération sur un dossier](captures/subvention-deliberation.webp)
+*Figure — Un dossier de subvention voté : l'avis de la commission et la délibération du conseil
+municipal, reportés par le service instructeur.*
 
 ---
 

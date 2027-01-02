@@ -25,7 +25,7 @@ import {
   SANS_SERVICE,
   syntheseExercice,
 } from "@/modules/subventions/server";
-import { CartesExercice, CompteurAvis, TypeSubvention } from "@/modules/subventions/vues";
+import { CartesExercice, ChipAvis, TypeSubvention } from "@/modules/subventions/vues";
 import {
   campagneCourante,
   chargerCampagnes,
@@ -85,7 +85,8 @@ export default async function SubventionsPage({ searchParams }: { searchParams: 
             Subventions <span className="page-count">{pg.total}</span>
           </h1>
           <p className="page-subtitle">
-            Demandes de subvention des associations : instruction, avis des élus, vote, versement.
+            Demandes de subvention des associations : instruction, avis de la commission, vote,
+            versement.
           </p>
         </div>
         <div className="page-actions">
@@ -219,7 +220,7 @@ export default async function SubventionsPage({ searchParams }: { searchParams: 
                 {th("demande", "Demandé", "text-end")}
                 {th("accorde", "Accordé", "text-end")}
                 {th("statut", "Statut")}
-                <th>Avis</th>
+                <th>Commission</th>
                 <th />
               </tr>
             </thead>
@@ -273,7 +274,11 @@ export default async function SubventionsPage({ searchParams }: { searchParams: 
                       <StatutSubvention status={s.status} />
                     </td>
                     <td>
-                      <CompteurAvis avis={s.avis} />
+                      {s.commissionAvis ? (
+                        <ChipAvis avis={s.commissionAvis} />
+                      ) : (
+                        <span className="text-faint small">—</span>
+                      )}
                     </td>
                     <td className="actions">
                       <span className="row-actions">

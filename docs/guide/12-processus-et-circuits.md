@@ -79,7 +79,7 @@ Une étape précède l'un de six gestes sur une réservation :
 
 - Quatre cartes résument la période : réponses reçues (accords et refus), délai médian, réponses arrivées **hors délai** (après l'échéance indicative de l'étape), étapes encore en attente et, parmi elles, celles en retard.
 - Deux tableaux détaillent les mêmes chiffres **par étape** et **par service du dossier** : délai médian, délai moyen, délai le plus long.
-- Le délai court de la demande de l'étape à la réponse qui la clôt, jours non ouvrés compris. Une étape redemandée compte pour chaque demande ; une étape annulée ne compte pas. L'avis des élus sur une subvention, donné sur le dossier, n'y figure pas.
+- Le délai court de la demande de l'étape à la réponse qui la clôt, jours non ouvrés compris. Une étape redemandée compte pour chaque demande ; une étape annulée ne compte pas. L'avis de la commission sur une subvention, reporté sur le dossier, n'est pas une étape : il n'y figure pas.
 - L'onglet est ouvert à tous les agents, comme « Toutes les étapes en attente ».
 
 ## 12.3 Le circuit sur la fiche d'un dossier
@@ -258,47 +258,46 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 ## 12.7 Les circuits des subventions
 
-**À quoi ça sert** — Dire quel service instruit une demande de subvention et à quels élus son avis est demandé. Le cycle du dossier (déposé, instruction, avis des élus, voté, versé) reste celui du chapitre 7.
+**À quoi ça sert** — Dire quel service instruit une demande de subvention, si elle passe par la commission avant le vote, et quels contrôles précèdent le vote et le versement. Le reste du cycle (déposé, instruction, voté, versé) est celui du chapitre 7.
 
-**Qui** — Administrateurs pour décrire les circuits ; le service instructeur et les élus consultés pour s'en servir.
+**Qui** — Administrateurs pour décrire les circuits ; le service instructeur pour s'en servir.
 
 ![Dossier de subvention instruit par le Service des sports](captures/subvention-circuit.webp)
 
-*Figure — la demande d'une association sportive vue par Karim Benali, agent instructeur du Service des sports : il l'instruit, et l'avis sera demandé à l'élu de la délégation.*
+*Figure — la demande d'une association sportive vue par Karim Benali, agent instructeur du Service des sports : il l'instruit, et la carte Circuit dit que le dossier passera par la commission.*
 
 **Ce que décrit un circuit de subvention**
 
 - son **aiguillage**, sur des critères propres aux subventions : association sportive, association conventionnée, type de subvention, première demande ou renouvellement, secteur d'instruction, montant demandé ;
 - le **service instructeur** ;
-- les **avis demandés aux élus** : une ou plusieurs étapes d'avis, chacune adressée à une délégation (ou à un service, à un rôle), sous condition ou toujours ;
+- son **parcours** : le dossier passe-t-il par la **commission** avant le vote ? (section **Parcours** du circuit, bouton **Modifier**, interrupteur **Passer par la commission**) ;
 - des **étapes avant le versement** : un visa ou une relecture qui retient l'enregistrement du versement d'une subvention votée ;
 - des **étapes avant le vote** : une relecture ou un visa qui retient le vote, ou un avis qui ne le retient pas, comme pour une réservation.
 
 **Ce qui change sur un dossier**
 
-- **Au dépôt**, le dossier rejoint son circuit et son service instructeur, qui est prévenu. Si l'agent renseigne ensuite le **secteur d'instruction**, le dossier est aiguillé de nouveau tant qu'il n'est pas soumis aux élus.
-- **Instruire** le dossier (le prendre en instruction, le renvoyer comme incomplet, le compléter, le soumettre aux élus, voter, refuser, marquer versée) revient aux personnes du service instructeur et aux administrateurs. Il faut les deux clés : le **rôle** donne le droit (écriture sur « Subventions »), le **service** désigne les dossiers. Les agents d'un autre service lisent « Ce dossier est instruit par … » ; un membre du service dont le rôle n'a que la lecture lit « votre rôle n'a pas l'écriture sur les subventions ».
+- **Au dépôt**, le dossier rejoint son circuit et son service instructeur, qui est prévenu. Si l'agent renseigne ensuite le **secteur d'instruction**, le dossier est aiguillé de nouveau tant qu'il n'est pas soumis à la commission.
+- **Instruire** le dossier (le prendre en instruction, le renvoyer comme incomplet, le compléter, le soumettre à la commission, reporter son avis, enregistrer le vote, refuser, marquer versée) revient aux personnes du service instructeur et aux administrateurs. Il faut les deux clés : le **rôle** donne le droit (écriture sur « Subventions »), le **service** désigne les dossiers. Les agents d'un autre service lisent « Ce dossier est instruit par … » ; un membre du service dont le rôle n'a que la lecture lit « votre rôle n'a pas l'écriture sur les subventions ».
 - **Les pièces du dossier** (dépôt, retrait, date de validité) se gèrent elles aussi dans le service instructeur : un agent d'un autre service les consulte, sans pouvoir en déposer ni en retirer.
-- **À la soumission aux élus**, les élus que le circuit consulte sont prévenus par la cloche et retrouvent le dossier dans **Mes étapes**, jusqu'à ce qu'ils aient donné leur avis.
-- **Donner un avis** est alors réservé aux personnes consultées (et aux administrateurs), qui doivent avoir l'écriture sur « Subventions », comme le rôle Élu. La carte **Circuit** du dossier indique pour chaque avis demandé s'il est attendu ou donné.
+- **Avec la commission**, l'instruction mène au statut « Avis de la commission » : le service reporte l'avis rendu, puis enregistre le vote. **Sans elle**, le bouton **Soumettre à la commission** disparaît et l'instruction mène directement à **Enregistrer le vote** ; la frise du dossier n'a pas de jalon « Commission ».
+- La carte **Circuit** du dossier dit en une phrase si son circuit passe par la commission, puis liste les étapes avant le vote et avant le versement.
 
 **Comment faire**
 
 1. **Processus et circuits** › **Nouveau circuit**, type de dossier **Subventions**.
-2. Réglez l'aiguillage et le service instructeur, puis ajoutez les étapes : au moment **À l'avis des élus**, un avis ; au moment **Avant le vote de la subvention**, une relecture, un visa ou un avis.
+2. Réglez l'aiguillage et le service instructeur ; dans **Parcours**, laissez ou retirez le passage en commission ; puis ajoutez les étapes : au moment **Avant le vote de la subvention** ou **Avant le versement de la subvention**, une relecture, un visa ou un avis.
 3. Simulez sur un dossier (numéro en S…), puis publiez.
 
 **Règles à connaître**
 
-- Sans circuit de subvention publié, rien ne change : l'instruction demande l'écriture sur les subventions et tout compte qui l'a peut donner un avis.
-- Un circuit sans avis nommé confie l'instruction à un service, mais laisse l'avis ouvert comme avant.
-- Un dossier garde le circuit de son dépôt ; il n'en change plus une fois soumis aux élus.
-- L'avis d'un élu a une **échéance** quand son étape porte un délai : elle se compte à partir de la soumission aux élus et s'affiche dans **Mes étapes** (« Attendu le », puis « En retard »). Passé ce délai, l'élu est relancé une fois par la cloche et par courriel, le responsable du service instructeur est prévenu, et l'historique du dossier porte « Avis en retard relancé ». Un dossier soumis de nouveau aux élus repart d'une échéance neuve.
-- Les avis des élus ne retiennent pas le vote : le service instructeur vote quand il l'estime utile, la carte Circuit lui montre les avis encore attendus.
+- Sans circuit de subvention publié, l'instruction demande l'écriture sur les subventions et tout dossier passe par la commission.
+- Le passage en commission est la règle : un circuit ne fait que le retirer. La délibération du conseil municipal ne se retire pas : c'est elle qui attribue la subvention.
+- Un dossier garde le circuit de son dépôt ; il n'en change plus une fois soumis à la commission. Retirer la commission d'un circuit ne touche pas les dossiers en cours, qui gardent le parcours de leur version ; un dossier déjà soumis à la commission se vote normalement.
+- Aucun élu n'est consulté dans l'application : la commission et le conseil municipal se réunissent hors de CityRésa, et le service reporte leur avis et leur délibération (chapitre 7.3 et 7.4).
 - Une étape **avant le versement** retient **Marquer versée** de la même façon, sur une subvention votée : l'étape est demandée d'office avec le montant accordé, et le versement s'enregistre une fois l'accord donné. Dans le jeu de démonstration, la régie (rôle Financier) vise le versement des « autres associations ».
-- Une étape **avant le vote** se comporte comme sur une réservation : si une relecture ou un visa s'applique, **Voter la subvention** est retenu, l'étape est demandée d'office avec le montant envisagé, et le vote se refait une fois l'accord donné. Elle se demande aussi à l'avance depuis la carte Circuit, se retrouve dans **Mes étapes** de la personne attendue et se relance en cas de retard. Un refus de la demande clôt les étapes encore ouvertes. Dans le jeu de démonstration, la Communication relit avant le vote toute demande d'au moins 2 500 €.
+- Une étape **avant le vote** se comporte comme sur une réservation : si une relecture ou un visa s'applique, **Enregistrer le vote** est retenu, l'étape est demandée d'office avec le montant envisagé, et le vote se refait une fois l'accord donné. Elle se demande aussi à l'avance depuis la carte Circuit, se retrouve dans **Mes étapes** de la personne attendue et se relance en cas de retard. Un refus de la demande clôt les étapes encore ouvertes. Dans le jeu de démonstration, la Communication relit avant le vote toute demande d'au moins 2 500 €.
 - L'association connaît son interlocuteur : les courriels du dossier (accusé de réception, dossier à compléter, décision) sont signés du service instructeur, avec son courriel et son téléphone ; le bandeau du dossier sur le portail indique « Votre interlocuteur » ; le PDF du dossier et la notice sur les données personnelles nomment ce service. Une coordonnée que le service n'a pas reprend celle des réglages des subventions. Un dossier encore en rédaction n'a pas de service : le contact général s'affiche.
-- Un élu donne un avis, il n'instruit jamais, même membre d'un service.
+- Un élu n'instruit jamais, même membre d'un service : son rôle n'a que la lecture sur les subventions. Il peut en revanche répondre à une étape (un visa avant le vote, par exemple) si un circuit la lui adresse.
 - Appartenir au service instructeur ne donne aucun droit que le rôle n'a pas. Le rôle Agent fourni n'a que la lecture sur les subventions : pour qu'un agent instruise, donnez-lui un rôle qui a l'écriture. Le jeu de démonstration le fait avec un rôle **Agent instructeur** (celui de l'agent, plus l'écriture sur les subventions), attribué à Karim Benali.
 - La liste des subventions se filtre par **service instructeur** (chapitre 7), le planning par **service du dossier** (chapitre 3.5), les paiements par **service du dossier** (chapitre 6.1) ; le PDF d'une facture nomme ce service.
 - Le compteur **Subventions** du menu suit la file de travail de l'agent : les dossiers de ses services et ceux sans service.
@@ -347,4 +346,4 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 2. Cochez **Avec les brouillons** pour tester ce que vous n'avez pas encore publié.
 3. Lisez le résultat : le circuit retenu, son parcours pour une réservation (« Cycle complet », ou ce qu'il retire) et le service, chaque circuit examiné avec la raison de son sort, les étapes qui s'ouvriraient et les personnes sollicitées, et à droite tout ce que les règles lisent du dossier.
 
-**Règles à connaître** — La simulation n'enregistre rien et n'envoie rien. Pour une subvention, elle distingue l'avis des élus des étapes avant le vote et avant le versement. Pour une campagne, le service affiché est celui qui la conduit, et le seul fait lu est le secteur de ses espaces.
+**Règles à connaître** — La simulation n'enregistre rien et n'envoie rien. Pour une subvention, elle liste les étapes avant le vote et avant le versement. Pour une campagne, le service affiché est celui qui la conduit, et le seul fait lu est le secteur de ses espaces.

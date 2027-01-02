@@ -156,10 +156,7 @@ export async function navCounts(user: CurrentUser): Promise<Record<string, numbe
       : c.subventions_a_traiter;
   if (enabledIn(user.settings, "processus")) {
     const { etapesEnAttente } = await import("@/server/circuits");
-    const { avisAttendus } = await import("@/server/circuits-subvention");
-    counts.etapes =
-      (await etapesEnAttente(user).catch(() => [])).length +
-      (await avisAttendus(user).catch(() => [])).length;
+    counts.etapes = (await etapesEnAttente(user).catch(() => [])).length;
   }
   if (user.canView("personnel")) {
     const { nbPropositions } = await import("@/server/affectation");

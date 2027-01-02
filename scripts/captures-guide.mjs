@@ -530,7 +530,7 @@ const CAPTURES = [
     hauteur: 2400,
   },
   { nom: "subvention-instruction", compte: "gestionnaire", url: "/subventions/3", hauteur: 3200 },
-  { nom: "subvention-elu", compte: "elu", url: "/subventions/3", hauteur: 2600 },
+  { nom: "subvention-deliberation", compte: "gestionnaire", url: "/subventions/2", hauteur: 3000 },
   { nom: "subvention-circuit", compte: "agent", url: "/subventions/4", hauteur: 2200 },
   { nom: "valorisation", compte: "gestionnaire", url: "/valorisation", hauteur: 1600 },
 

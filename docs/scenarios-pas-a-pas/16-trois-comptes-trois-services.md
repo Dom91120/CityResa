@@ -2,9 +2,8 @@
 
 **Ce que l'on va faire** — Sans rien régler, on prend tour à tour les comptes de Nadia, de
 Camille et d'Hélène pour voir ce que chaque service peut faire, et ce que l'usager en perçoit.
-On regarde ensuite ce qui se passe quand une étape de circuit dépasse son échéance. Deux
-variantes prolongent ce dernier point : le silence qui vaut accord, et un avis de subvention en
-retard.
+On regarde ensuite ce qui se passe quand une étape de circuit dépasse son échéance. Une
+variante prolonge ce dernier point : le silence qui vaut accord.
 
 **Durée** — 20 minutes.
 
@@ -396,63 +395,6 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 47. Cliquez sur **Décliner**, saisissez un motif et validez.
 
     ✔ **Résultat attendu** : le refus aboutit, le visa ne le retient plus.
-
-## L. Variante : un avis de subvention en retard (dossier S270002 du TTMC)
-
-> **Vous êtes** Karim Benali, agent (rôle Agent instructeur). Fenêtre du back-office, compte
-> `karim.benali@exemple.fr`.
-
-48. Déconnectez Sophie et connectez-vous avec le compte de Karim. Dans **Subventions**, ouvrez
-    le dossier S270002 et cliquez sur **Prendre en instruction**.
-
-49. Cliquez sur **Soumettre aux élus**.
-
-    ✔ **Résultat attendu** : Pierre reçoit la cloche et, dans la console du serveur, le courriel
-    « Votre réponse est attendue ». Dans ses **Mes étapes**, l'avis porte « Attendu le », quinze
-    jours plus tard (à vérifier avec son compte à l'étape 54).
-
-> **Vous êtes** vous-même, devant un terminal ouvert dans le dossier du projet. Aucun compte.
-
-50. Laissez passer l'échéance, ou faites reculer en base la ligne « Avis des élus » de
-    l'historique par une personne qui sait le faire. Lancez ensuite la commande :
-
-    ```powershell
-    pnpm tsx scripts/executer-tache.ts relances_etapes
-    ```
-
-    ✔ **Résultat attendu** : le terminal affiche « 1 avis de subvention relancé(s) ».
-
-51. Lancez la même commande une seconde fois.
-
-    ✔ **Résultat attendu** : rien de plus n'est relancé.
-
-> **Vous êtes** Pierre Durand, élu (rôle Élu). Fenêtre du back-office, compte
-> `pierre.durand@exemple.fr`.
-
-52. Déconnectez Karim et connectez-vous avec le compte de Pierre. Lisez le **Tableau de bord**.
-
-    ✔ **Résultat attendu** : une alerte « 1 étape de circuit en retard ».
-
-53. Cliquez sur la cloche.
-
-    ✔ **Résultat attendu** : une notification « En retard · Avis de l'élu délégué · S270002 ».
-
-54. Dans le menu de gauche, cliquez sur **Mes étapes**.
-
-    ✔ **Résultat attendu** : l'échéance de l'avis est en rouge.
-
-> **Vous êtes** Karim Benali, agent (rôle Agent instructeur). Fenêtre du back-office, compte
-> `karim.benali@exemple.fr`.
-
-55. Déconnectez Pierre et connectez-vous avec le compte de Karim. Cliquez sur la cloche.
-
-    ✔ **Résultat attendu** : une notification « Avis en retard · S270002 ». Karim la reçoit
-    parce qu'il est responsable du service.
-
-56. Ouvrez le dossier S270002 et lisez son historique.
-
-    ✔ **Résultat attendu** : l'historique porte « Avis en retard relancé ». Le vote reste
-    possible : un avis ne retient rien.
 
 ## Ce qu'il faut retenir
 

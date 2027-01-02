@@ -84,7 +84,7 @@ export function noticeDonnees(
     },
     {
       titre: "Destinataires",
-      texte: `Elles sont communiquées uniquement au service instructeur (${service.nom}) et aux élus appelés à donner un avis. Elles ne sont ni cédées, ni échangées, ni revendues à des tiers.`,
+      texte: `Elles sont communiquées uniquement au service instructeur (${service.nom}) , aux membres de la commission qui l'examine et au conseil municipal qui en délibère. Elles ne sont ni cédées, ni échangées, ni revendues à des tiers.`,
     },
     {
       titre: "Durée de conservation",

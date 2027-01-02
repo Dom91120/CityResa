@@ -1,6 +1,6 @@
 # 7. Subventions et valorisation
 
-Ce chapitre couvre le module destiné aux associations : le circuit des demandes de subvention, de leur dépôt à leur versement en passant par l'avis des élus, puis la valorisation annuelle des mises à disposition de salles, qui alimente les attestations remises aux associations et le suivi des seuils réglementaires.
+Ce chapitre couvre le module destiné aux associations : le circuit des demandes de subvention, de leur dépôt à leur versement en passant par l'avis de la commission et la délibération du conseil municipal, puis la valorisation annuelle des mises à disposition de salles, qui alimente les attestations remises aux associations et le suivi des seuils réglementaires.
 
 ## 7.1 La liste des dossiers et la campagne en cours
 
@@ -55,20 +55,20 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 **À quoi ça sert** — Lire le dossier reçu fiche par fiche, vérifier ses pièces, le renvoyer s'il est incomplet, puis le faire avancer étape par étape en gardant la trace de chaque décision.
 
-**Qui** — Les utilisateurs qui ont le droit d'écriture sur « Subventions » (gestionnaires et élus par défaut). Si la Ville a décrit des circuits de subvention (chapitre 12.7), l'instruction revient au **service instructeur** du dossier, indiqué dans la carte **Circuit**.
+**Qui** — Les utilisateurs qui ont le droit d'écriture sur « Subventions » (gestionnaires par défaut ; les élus consultent). Si la Ville a décrit des circuits de subvention (chapitre 12.7), l'instruction revient au **service instructeur** du dossier, indiqué dans la carte **Circuit**.
 
 ![Fiche d'un dossier en cours d'instruction](captures/subvention-instruction.webp)
 
-*Figure — le dossier S270001 d'Around dance, ouvert aux avis des élus, vu par la gestionnaire qui l'instruit.*
+*Figure — le dossier S270001 d'Around dance, soumis à la commission, vu par la gestionnaire qui l'instruit.*
 
 **Ce que l'on voit**
 
 - En haut : le numéro, le type, le statut, les pastilles « Sportive » (pour une association sportive) et de campagne, l'association, l'exercice, la nature et le montant demandé ; les boutons **Renvoyer comme incomplet** (tant que le dossier est déposé ou en instruction ; absent de la figure) et **PDF** ; le menu « … » (fiche de l'association, parcourir les fiches, campagnes, modifier l'objet et le montant, export, suppression).
-- Le **Cadre réservé à l'administration** : numéro, date de réception, campagne et date limite, auteur du dépôt, instructeur, signature électronique (ou « Dossier papier signé »), montant accordé, dates de décision et de versement, note, et le **Secteur d'instruction** (Sport, Culture, Solidarité, Jeunesse et éducation, Cadre de vie, Autre) à enregistrer.
+- Le **Cadre réservé à l'administration** : numéro, date de réception, campagne et date limite, auteur du dépôt, instructeur, signature électronique (ou « Dossier papier signé »), montant accordé, dates de décision et de versement, délibération, note, et le **Secteur d'instruction** (Sport, Culture, Solidarité, Jeunesse et éducation, Cadre de vie, Autre) à enregistrer.
 - La **Synthèse de la demande** : objet, type, montant demandé, total des produits prévus et part de la subvention, subvention de l'an dernier, adhérents, bénévoles et salariés.
 - Les neuf fiches du dossier, repliées, en lecture : **Présentation**, **Bureau**, **Effectifs**, **Rayonnement**, **Budget prévisionnel** (charges et produits par poste avec totaux), **Demande et actions**, **Trésorerie**, **Bilan N-1** (budget, réalisé et écart par poste), **Attestation**. Une pastille « incomplète » signale une fiche à compléter.
 - Le bloc **Association** (replié) et le bloc **Pièces** : chaque pièce attendue, précédée d'une coche verte si elle est **fournie** ou d'un signal orange si elle est **manquante**, avec dessous le fichier déposé (les pièces déposées en plus viennent sous « Autres pièces »), et le formulaire de dépôt (**Fichier**, **Nature**, **Catégorie**, **Intitulé**, bouton **Déposer**).
-- À droite, le bloc **Instruction** avec la frise des étapes (**Rédaction**, **Déposé**, **Instruction**, **Avis des élus**, **Voté**, **Versé**), une phrase qui dit ce qu'il reste à faire et les boutons de l'étape suivante ; le bloc **Avis** (7.3) ; l'**Historique** du dossier (dépôt, signature, renvoi, dérogation, étapes).
+- À droite, le bloc **Instruction** avec la frise des étapes (**Rédaction**, **Déposé**, **Instruction**, **Commission**, **Voté**, **Versé** ; sans « Commission » quand le circuit du dossier n'y passe pas), une phrase qui dit ce qu'il reste à faire et les boutons de l'étape suivante ; le bloc **Avis de la commission** (7.3) ; sur un dossier voté, le bloc **Délibération du conseil municipal** (7.4) ; l'**Historique** du dossier (dépôt, signature, renvoi, dérogation, étapes).
 
 ![Fiche Budget d'un dossier en rédaction](captures/subvention-dossier-fiche.webp)
 
@@ -88,61 +88,70 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 **Comment faire — faire avancer le dossier**
 
 1. **Déposé** : vérifiez les pièces et le cadre réservé, puis cliquez sur **Prendre en instruction**. Vous devenez l'instructeur du dossier.
-2. **En instruction** : examinez le dossier, demandez les compléments à l'association, puis cliquez sur **Soumettre aux élus**.
-3. **Avis des élus** : recueillez les avis (7.3), puis votez ou refusez (7.4).
+2. **En instruction** : examinez le dossier, demandez les compléments à l'association, puis cliquez sur **Soumettre à la commission**. Si le circuit du dossier ne passe pas par la commission (chapitre 12.7), ce bouton est remplacé par **Enregistrer le vote** : passez directement au 7.4.
+3. **Avis de la commission** : reportez l'avis qu'elle a rendu (7.3), puis enregistrez le vote ou refusez (7.4).
 4. **Voté** : une fois le paiement effectué, enregistrez le versement (7.4).
 
 À chaque étape, **Refuser** reste possible jusqu'au vote.
 
 **Règles à connaître**
 
-- Les étapes s'enchaînent toujours dans cet ordre : Rédaction → Déposé → En instruction → Avis des élus → Voté → Versé. Le refus clôt le dossier depuis les trois premières étapes ; le renvoi comme incomplet ramène en rédaction.
-- Un dossier voté, refusé ou versé est clos : il ne peut plus être modifié et ne reçoit plus d'avis.
-- Seul un dossier en rédaction ou simplement déposé, sans aucun avis, peut être supprimé ; sinon, refusez-le.
+- Les étapes s'enchaînent dans cet ordre : Rédaction → Déposé → En instruction → Avis de la commission → Voté → Versé. Le passage en commission est la seule étape facultative : le circuit du dossier dit s'il y passe ; sans circuit, il y passe. Le refus clôt le dossier tant qu'il n'est pas voté ; le renvoi comme incomplet ramène en rédaction.
+- Ce que la loi impose est la **délibération du conseil municipal** : c'est elle qui attribue la subvention. L'avis de la commission prépare cette décision, il ne la remplace pas.
+- Un dossier voté, refusé ou versé est clos : il ne peut plus être modifié.
+- Seul un dossier en rédaction ou simplement déposé peut être supprimé ; sinon, refusez-le.
 - Le PDF du dossier est généré au dépôt et accroché aux pièces ; le bouton **PDF** l'affiche dans une page d'aperçu, sans quitter l'application, avec de quoi l'ouvrir dans un onglet ou le télécharger. Il est présenté comme le formulaire papier de la Ville, dans sa variante sportive ou non : page de garde avec le cadre réservé, fiches 1-1 à 8, pièces, attestation signée et contrat d'engagement républicain ; les réponses de l'association y sont en bleu.
 
-## 7.3 L'avis des élus
+## 7.3 L'avis de la commission
 
-**À quoi ça sert** — Permettre aux élus de se prononcer sur une demande et de proposer un montant avant le vote.
+**À quoi ça sert** — Garder sur le dossier l'avis que la commission a rendu avant le vote : son sens, le montant qu'elle propose, la date de sa séance, ses observations.
 
-**Qui** — Les élus, et plus généralement tout utilisateur qui a le droit d'écriture sur « Subventions ». Quand le circuit du dossier nomme les élus consultés (chapitre 12.7), l'avis leur est réservé : ils sont prévenus à la soumission et retrouvent le dossier dans **Mes étapes**.
+**Qui** — Le service qui instruit le dossier : il reporte ce que la commission a dit. La commission se réunit hors de CityRésa ; aucun élu ne saisit d'avis dans l'application. Les élus, comme tout lecteur, lisent l'avis reporté.
 
-![Fiche d'une demande vue par un élu](captures/subvention-elu.webp)
+![L'avis de la commission et la délibération sur un dossier voté](captures/subvention-deliberation.webp)
 
-*Figure — la même demande vue par l'élu Pierre Durand : son avis « Avec réserve » proposant 2 000 € est déjà enregistré et peut être modifié.*
+*Figure — un dossier voté puis versé : l'avis de la commission tel qu'il a été reporté, et la délibération du conseil municipal avec son numéro.*
 
 **Ce que l'on voit**
 
-- Le bloc **Avis** affiche le décompte des avis (« 1 avec réserve ») et chaque avis avec son auteur, son rôle, sa pastille (**Favorable**, **Avec réserve**, **Défavorable**), le montant proposé, le commentaire et sa date.
-- Sous la liste, **Donner mon avis**, ou **Modifier mon avis** si vous en avez déjà donné un : **Avis**, **Montant proposé (€)** et **Commentaire**.
+- Le bloc **Avis de la commission** porte en tête la pastille de l'avis (**Favorable**, **Avec réserve**, **Défavorable**), puis la date de la séance, le montant proposé et les observations.
+- Tant que le dossier est soumis à la commission, le formulaire **Reporter l'avis de la commission** (ou **Corriger l'avis reporté**) est affiché dessous.
+- Dans la liste des subventions, la colonne **Commission** montre la pastille de l'avis, ou un tiret tant qu'il n'y en a pas.
 
 **Comment faire**
 
-1. Ouvrez la demande depuis la page Subventions (onglet **Avis**).
-2. Lisez la demande, ses pièces et les avis déjà donnés.
-3. Choisissez votre **Avis** : Favorable, Avec réserve ou Défavorable.
-4. Si vous le souhaitez, indiquez un **Montant proposé (€)** et un **Commentaire**.
-5. Cliquez sur **Enregistrer mon avis** (ou **Mettre à jour** pour modifier un avis déjà donné).
+1. Sur un dossier **En instruction**, cliquez sur **Soumettre à la commission**. Le dossier prend le statut **Avis de la commission**.
+2. Après la séance, rouvrez le dossier : dans le bloc **Avis de la commission**, choisissez l'**Avis**, indiquez la date de la séance (**Séance du**), le **Montant proposé (€)** s'il y en a un, et les **Observations de la commission**.
+3. Cliquez sur **Enregistrer l'avis**. Il reste modifiable (**Corriger l'avis**) jusqu'au vote.
 
 **Règles à connaître**
 
-- Chaque utilisateur ne donne qu'un avis par demande ; un nouvel enregistrement remplace le précédent.
-- Les avis sont recueillis tant que la demande est déposée, en instruction ou soumise aux élus ; ils se ferment au vote ou au refus.
+- Un dossier porte un seul avis : celui de la commission, pas celui d'une personne. Une correction remplace l'avis reporté et laisse une ligne dans l'historique.
+- L'avis ne lie pas le conseil municipal : le montant voté peut différer du montant proposé.
+- Le vote n'est enregistré qu'une fois l'avis reporté : sans lui, **Enregistrer le vote** répond « Reportez d'abord l'avis de la commission sur ce dossier. ». Le refus, lui, reste possible sans avis.
+- Un circuit peut retirer cette étape (chapitre 12.7) : ses dossiers passent de l'instruction au vote, et leur fiche n'affiche pas le bloc.
 
-> **Attention** — Un élu donne un avis mais ne décide pas : il ne voit ni **Voter la subvention**, ni **Refuser**, ni **Modifier**. La carte Instruction le lui rappelle (« la décision est enregistrée par les agents »). Le vote, le refus et le versement sont saisis par les agents qui instruisent les subventions.
+> **Attention** — Les élus ne saisissent rien sur une subvention : le rôle Élu a la lecture. Ils se prononcent en commission et au conseil municipal ; le service reporte ce qui y a été dit.
 
 ## 7.4 La décision et le versement
 
-**À quoi ça sert** — Enregistrer le vote (montant accordé) ou le refus, prévenir l'association, puis constater le versement.
+**À quoi ça sert** — Enregistrer le vote du conseil municipal (montant accordé, séance, numéro et PDF de la délibération) ou le refus, prévenir l'association, puis constater le versement.
 
 **Qui** — Les utilisateurs qui ont le droit d'écriture sur « Subventions ».
 
-**Comment faire — voter la subvention**
+**Comment faire — enregistrer le vote**
 
-1. Sur une demande au statut **Avis des élus**, cliquez sur **Voter la subvention**. Si le circuit du dossier prévoit une relecture ou un visa avant le vote (chapitre 12.7), le vote est retenu : l'étape est demandée d'office, et vous votez de nouveau une fois l'accord donné.
-2. Le **Montant accordé (€)** est pré-rempli avec la moyenne des montants proposés par les élus (ou le montant demandé s'il n'y a pas de proposition) ; corrigez-le si besoin. Saisissez 0 pour un vote sans attribution.
-3. Ajoutez une **Note (délibération, conditions…)**.
-4. Cliquez sur **Enregistrer le vote**.
+1. Sur une demande au statut **Avis de la commission** (ou **En instruction** si son circuit ne passe pas par la commission), cliquez sur **Enregistrer le vote**. Si le circuit du dossier prévoit une relecture ou un visa avant le vote (chapitre 12.7), le vote est retenu : l'étape est demandée d'office, et vous votez de nouveau une fois l'accord donné.
+2. Le **Montant accordé (€)** est pré-rempli avec le montant proposé par la commission (ou le montant demandé s'il n'y a pas de proposition) ; corrigez-le si besoin. Saisissez 0 pour un vote sans attribution.
+3. Indiquez la date de la **Séance du conseil municipal** (obligatoire, jamais dans le futur) et, si vous l'avez déjà, le **Numéro de la délibération**.
+4. Ajoutez une **Note (conditions, motifs…)** si besoin.
+5. Cliquez sur **Enregistrer le vote**.
+
+**Comment faire — compléter la délibération et joindre son PDF**
+
+1. Sur le dossier voté, allez au bloc **Délibération du conseil municipal**.
+2. Corrigez la date de la séance ou ajoutez le **Numéro de la délibération**, puis cliquez sur **Enregistrer**.
+3. Sous **Joindre le PDF de la délibération**, choisissez le fichier, puis cliquez sur **Joindre**. Le document s'ouvre ensuite d'un clic depuis le bloc, et l'association le retrouve sur le portail.
 
 **Comment faire — refuser**
 
@@ -158,7 +167,8 @@ L'association remplit normalement son dossier elle-même depuis « Mes subventio
 
 **Règles à connaître**
 
-- Le vote et le refus envoient un courriel à l'association et une notification à chacun de ses membres ; l'association suit sa demande dans « Mes subventions ».
+- Le vote et le refus envoient un courriel à l'association et une notification à chacun de ses membres ; l'association suit sa demande dans « Mes subventions ». Le courriel du vote cite la délibération (« Délibération n° 2026-118 du 30/12/2026 du conseil municipal. »), que le portail affiche aussi dans le bloc **Décision**, avec un lien vers le PDF quand il est joint.
+- La délibération se complète après coup (numéro, PDF) tant que l'on instruit le dossier : chaque correction laisse une ligne dans l'historique. Le PDF n'est pas compté parmi les pièces du dossier.
 - Le versement prévient les membres de l'association par une notification ; la date du versement est enregistrée dans le cadre réservé du dossier et affichée à l'association.
 - Les subventions votées ou versées sont reprises dans la valorisation des aides (7.5).
 

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { EnteteForm, Interrupteur, PiedForm, SectionForm, Select } from "@/components/formulaire";
+import { passeEnCommission } from "@/lib/circuits";
 import { parcoursEffectif, REGLAGES_ORIGINE, reglagesDeParcours } from "@/lib/parcours-circuit";
 import { chargerCircuit } from "@/modules/processus/server";
 import { redirigerAvecFlashDepuisRendu } from "@/server/flash";
@@ -8,7 +9,10 @@ import { contexteModule } from "@/server/module";
 
 export const metadata = { title: "Parcours du circuit - CityRésa" };
 
-/** Le parcours d'un circuit de réservation, réglé par trois questions (cahier des charges § 9). */
+/**
+ * Le parcours d'un circuit : trois questions pour une réservation (cahier des charges § 9), une
+ * seule pour une subvention (passe-t-elle par la commission avant le vote ?).
+ */
 export default async function ParcoursPage({ params }: { params: Promise<{ id: string }> }) {
   const page = await contexteModule("processus", "processus");
   if (!page.user.canEdit("processus"))
@@ -20,8 +24,41 @@ export default async function ParcoursPage({ params }: { params: Promise<{ id: s
   if (!page.features.processus) notFound();
   const c = await chargerCircuit(idDeRoute((await params).id));
   if (!c) notFound();
-  if (c.objet !== "reservation") notFound();
+  if (c.objet === "campagne") notFound();
   const retour = `/processus/circuits/${c.id}`;
+  if (c.objet === "subvention")
+    return (
+      <>
+        <EnteteForm
+          titre={`Parcours · ${c.name}`}
+          retour={retour}
+          sousTitre="Les statuts que traversent les dossiers de ce circuit. Les dossiers en cours gardent le parcours de leur version."
+        />
+        <form
+          method="POST"
+          action={retour}
+          id="form-principal"
+          className="form-seul"
+          data-double-envoi
+        >
+          <input type="hidden" name="csrf_token" value={page.csrf} />
+          <input type="hidden" name="action" value="parcours" />
+          <SectionForm
+            titre="Avant le vote"
+            icone="route"
+            aide="La seule étape qu'un circuit de subvention peut retirer. La délibération du conseil municipal, elle, figure dans tout parcours : c'est elle qui attribue la subvention."
+          >
+            <Interrupteur
+              label="Passer par la commission"
+              name="commission"
+              coche={passeEnCommission(c.definition)}
+              aide="Activé : après l'instruction, le dossier est soumis à la commission, dont le service reporte l'avis (sens, montant proposé, date de la séance). Désactivé : l'instruction mène directement au vote."
+            />
+          </SectionForm>
+          <PiedForm retour={retour} />
+        </form>
+      </>
+    );
   const lus = reglagesDeParcours(parcoursEffectif(c.definition.parcours));
   const r = lus ?? REGLAGES_ORIGINE;
   return (

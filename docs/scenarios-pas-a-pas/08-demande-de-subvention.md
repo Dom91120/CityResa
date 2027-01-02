@@ -1,9 +1,10 @@
-# Scénario 8 — Vie associative et élus : une demande de subvention
+# Scénario 8 — Vie associative : une demande de subvention
 
 **Ce que l'on va faire** — Espace Yoga termine son dossier de subvention pour l'exercice
-suivant. La Vie associative l'instruit, le renvoie une fois, puis le soumet aux élus ; l'élu
-donne son avis ; le vote puis le versement sont enregistrés. Trois variantes montrent ensuite
-la relecture avant le vote et le dossier d'une association sportive.
+suivant. La Vie associative l'instruit, le renvoie une fois, le soumet à la commission et
+reporte son avis ; le vote du conseil municipal (sa délibération, avec son PDF) puis le
+versement sont enregistrés. Des variantes montrent ensuite la relecture avant le vote, le
+dossier d'une association sportive et un circuit qui ne passe pas par la commission.
 
 **Durée** — 40 minutes (sans les variantes).
 
@@ -171,11 +172,13 @@ des comptes de démonstration est dans le `README.md`.
     réservé porte le nom de Sophie. Dans la fenêtre de Madeleine, le dossier indique « Dossier
     en cours d'instruction. »
 
-21. Cliquez sur **Soumettre aux élus** et confirmez.
+21. Cliquez sur **Soumettre à la commission** et confirmez.
 
-    ✔ **Résultat attendu** : statut **Avis des élus**.
+    ✔ **Résultat attendu** : statut **Avis de la commission** ; la frise du bloc
+    **Instruction** est au jalon « Commission ». Dans la fenêtre de Madeleine : « Dossier
+    soumis à l'avis de la commission, avant le vote du conseil municipal. »
 
-## C. L'avis, le vote, le versement
+## C. L'avis de la commission, la délibération, le versement
 
 > **Vous êtes** Pierre Durand, élu (rôle Élu). Fenêtre du back-office, compte
 > `pierre.durand@exemple.fr`. Déconnectez d'abord Sophie : clic sur son nom en bas à gauche,
@@ -184,55 +187,63 @@ des comptes de démonstration est dans le `README.md`.
 22. Connectez-vous avec le compte de Pierre. Dans le menu de gauche, cliquez sur
     **Subventions**, puis sur l'onglet **Avis**. Ouvrez le dossier d'Espace Yoga.
 
-    ✔ **Résultat attendu** : il lit tout le dossier. Il a le formulaire **Donner mon avis**,
-    mais ni **Voter la subvention**, ni **Refuser**. Le bloc **Instruction** le lui rappelle :
-    « Donnez votre avis ci-dessous : la décision est enregistrée par les agents. »
+    ✔ **Résultat attendu** : il lit tout le dossier, sans aucun formulaire ni bouton
+    d'instruction. Le bloc **Instruction** indique « Vous consultez ce dossier en lecture
+    seule. » Les élus se prononcent en commission puis au conseil municipal, pas dans
+    l'application : c'est le service qui reporte ce qui y a été dit.
 
-23. Dans le bloc **Avis**, sous **Donner mon avis**, choisissez **Avec réserve** dans la liste
-    **Avis**, saisissez un **Montant proposé (€)** inférieur au montant demandé et un
-    **Commentaire**, puis cliquez sur **Enregistrer mon avis**.
-
-    ✔ **Résultat attendu** : le message « Votre avis est enregistré. » s'affiche ; l'avis
-    figure dans le bloc avec le nom de Pierre, sa pastille et le montant proposé.
-
-24. Le formulaire s'intitule maintenant **Modifier mon avis**. Changez le montant ou le
-    commentaire, puis cliquez sur **Mettre à jour**.
-
-    ✔ **Résultat attendu** : un seul avis par personne. Le second remplace le premier : le bloc
-    ne compte toujours qu'un avis.
-
-25. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.
+23. Déconnectez-vous : cliquez sur **Pierre Durand** en bas à gauche, puis sur **Déconnexion**.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, responsable de la Vie associative).
 > Fenêtre du back-office, compte `sophie.martin@exemple.fr`.
 
-26. Reconnectez-vous avec le compte de Sophie et rouvrez le dossier (**Subventions** › onglet
-    **Avis**). Dans le bloc **Instruction**, cliquez sur **Voter la subvention**.
+24. Reconnectez-vous avec le compte de Sophie et rouvrez le dossier (**Subventions** › onglet
+    **Avis**). Dans le bloc **Instruction**, cliquez sur **Enregistrer le vote**, laissez la
+    fenêtre telle quelle et validez avec **Enregistrer le vote**.
 
-    ✔ **Résultat attendu** : une fenêtre s'ouvre. Le champ **Montant accordé (€)** est
-    pré-rempli avec la moyenne des montants proposés par les élus.
+    ✔ **Résultat attendu** : le vote est refusé, « Reportez d'abord l'avis de la commission sur
+    ce dossier. »
 
-27. Ajoutez une **Note (délibération, conditions…)**, puis cliquez sur **Enregistrer le vote**.
+25. Dans le bloc **Avis de la commission**, sous **Reporter l'avis de la commission**,
+    choisissez **Avec réserve** dans la liste **Avis**, indiquez la date de la séance dans
+    **Séance du**, saisissez un **Montant proposé (€)** inférieur au montant demandé et des
+    **Observations de la commission**, puis cliquez sur **Enregistrer l'avis**.
 
-    ✔ **Résultat attendu** : statut **Votée**. Dans la console, le courriel adressé à
-    l'association ; ses membres reçoivent aussi une notification. Si la demande atteint
+    ✔ **Résultat attendu** : le message « L'avis de la commission est enregistré. »
+    s'affiche ; le bloc porte la pastille « Avec réserve », la date de la séance, le montant
+    proposé et les observations.
+
+26. Le formulaire s'intitule maintenant **Corriger l'avis reporté**. Changez le montant ou les
+    observations, puis cliquez sur **Corriger l'avis**.
+
+    ✔ **Résultat attendu** : un seul avis par dossier, celui de la commission. La correction
+    remplace le premier ; l'**Historique** en garde une ligne (« Avis de la commission
+    corrigé »).
+
+27. Dans le bloc **Instruction**, cliquez de nouveau sur **Enregistrer le vote**. Vérifiez le
+    **Montant accordé (€)**, indiquez la date de la **Séance du conseil municipal** et un
+    **Numéro de la délibération** (par exemple `2027-021`), puis cliquez sur **Enregistrer le
+    vote**.
+
+    ✔ **Résultat attendu** : le montant était pré-rempli avec celui que la commission propose.
+    Statut **Votée**. Dans la console, le courriel adressé à l'association cite la
+    délibération ; ses membres reçoivent aussi une notification. Si la demande atteint
     2 500 €, le vote est retenu : voyez la variante « relecture avant le vote » (partie E).
 
-> **Vous êtes** Pierre Durand, élu (rôle Élu). Fenêtre du back-office, compte
-> `pierre.durand@exemple.fr`.
+28. Descendez au bloc **Délibération du conseil municipal**. Corrigez le **Numéro de la
+    délibération**, puis cliquez sur **Enregistrer**.
 
-28. Déconnectez Sophie, connectez-vous avec le compte de Pierre et rouvrez le dossier
-    (**Subventions** › onglet **Votées**).
+    ✔ **Résultat attendu** : « La délibération est enregistrée. » ; l'historique porte
+    « Délibération renseignée ». Le bloc **Avis de la commission** n'a plus de formulaire :
+    l'avis ne se corrige plus après le vote.
 
-    ✔ **Résultat attendu** : les avis sont clos. Le formulaire **Modifier mon avis** n'est plus
-    proposé.
+29. Toujours dans ce bloc, sous **Joindre le PDF de la délibération**, choisissez un PDF
+    quelconque, puis cliquez sur **Joindre**.
 
-29. Déconnectez-vous.
+    ✔ **Résultat attendu** : le document apparaît dans le bloc et s'ouvre d'un clic. Il n'est
+    pas compté dans le bloc **Pièces** du dossier.
 
-> **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, responsable de la Vie associative).
-> Fenêtre du back-office, compte `sophie.martin@exemple.fr`.
-
-30. Reconnectez-vous avec le compte de Sophie et rouvrez le dossier. Dans le bloc
+30. Dans le bloc
     **Instruction**, cliquez sur **Marquer versée**. Laissez la **Date du versement** à la date
     du jour, puis cliquez sur **Marquer versée**.
 
@@ -276,7 +287,8 @@ des comptes de démonstration est dans le `README.md`.
 
     ✔ **Résultat attendu** : dans la liste, la pastille « Versée le … ». Dans le dossier, un
     bandeau « Subvention versée le … : montant », suivi du parcours du dossier ; le bloc
-    **Décision** (montant accordé, dates, note).
+    **Décision** (montant accordé, dates, note, et la ligne **Délibération** avec le lien
+    « voir le document »).
 
 37. En haut à droite du dossier, cliquez sur **Dossier PDF**.
 
@@ -311,7 +323,7 @@ Ces trois variantes sont libres : jouez-les sur d'autres dossiers que celui d'Es
 ## E. Variante : la relecture avant le vote
 
 Cette variante se joue sur le dossier S270001 d'Around dance (3 000 € demandés), déjà soumis
-aux élus.
+à la commission.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire, responsable de la Vie associative).
 > Fenêtre du back-office, compte `sophie.martin@exemple.fr`.
@@ -319,15 +331,18 @@ aux élus.
 39. Dans **Subventions**, onglet **Avis**, ouvrez le dossier S270001. Lisez la carte
     **Circuit**, à droite.
 
-    ✔ **Résultat attendu** : « Avis de l'élu délégué : avis donné », puis « Relecture par la
-    Communication : à demander ».
+    ✔ **Résultat attendu** : « Ce circuit passe par la commission : son avis est reporté sur
+    le dossier avant le vote du conseil municipal. », puis « Relecture par la Communication :
+    à demander ».
 
-40. Dans le bloc **Instruction**, cliquez sur **Voter la subvention**. Saisissez `2500` dans
-    **Montant accordé (€)**, ajoutez une note, puis cliquez sur **Enregistrer le vote**.
+40. Dans le bloc **Avis de la commission**, reportez un avis (**Favorable**, la date de la
+    séance, `2500` proposés) et cliquez sur **Enregistrer l'avis**. Puis, dans le bloc
+    **Instruction**, cliquez sur **Enregistrer le vote** : laissez `2500` dans **Montant
+    accordé (€)**, indiquez la date de la séance du conseil, ajoutez une note, puis validez.
 
     ✔ **Résultat attendu** : le vote est **retenu**. Un message jaune l'annonce : la relecture
     est demandée d'office, avec la mention « Vote envisagé : 2500 € accordés », suivie de
-    votre note. Le dossier reste « Avis des élus ».
+    votre note. Le dossier reste « Avis de la commission ».
 
 41. Déconnectez-vous.
 
@@ -350,7 +365,7 @@ aux élus.
 > Fenêtre du back-office, compte `sophie.martin@exemple.fr`.
 
 45. Reconnectez-vous avec le compte de Sophie, rouvrez S270001 et cliquez de nouveau sur
-    **Voter la subvention**, `2500`, une note, **Enregistrer le vote**.
+    **Enregistrer le vote** : `2500`, la date de la séance, une note, puis validez.
 
     ✔ **Résultat attendu** : statut **Votée**. Dépliez l'**Historique** du dossier : il porte la
     relecture demandée, la relecture faite et le vote.
@@ -374,11 +389,11 @@ déjà déposé.
 > back-office, compte `karim.benali@exemple.fr`.
 
 48. Connectez-vous avec le compte de Karim. Dans **Subventions**, ouvrez S270002. Cliquez sur
-    **Prendre en instruction** et confirmez, puis sur **Soumettre aux élus** et confirmez.
+    **Prendre en instruction** et confirmez, puis sur **Soumettre à la commission** et confirmez.
 
     ✔ **Résultat attendu** : il instruit. Son rôle « Agent instructeur » a l'écriture sur les
     subventions, et le circuit confie ce dossier à son service. Le dossier est au statut **Avis
-    des élus**.
+    de la commission**.
 
 49. Déconnectez-vous.
 
@@ -409,49 +424,85 @@ déjà déposé.
 > Fenêtre du back-office, compte `sophie.martin@exemple.fr`.
 
 54. Connectez-vous avec le compte de Sophie, rouvrez S270002 (onglet **Avis**) et regardez le
-    bloc **Avis**.
+    bloc **Avis de la commission**.
 
-    ✔ **Résultat attendu** : le bloc indique « Aucun avis pour l'instant. » et ne propose pas
-    le formulaire **Donner mon avis**. L'avis sur ce dossier est demandé à la délégation, pas
-    aux agents.
+    ✔ **Résultat attendu** : le bloc indique que la commission n'a pas encore rendu son avis,
+    et ne propose pas le formulaire : reporter l'avis revient au service instructeur.
 
 55. Déconnectez-vous.
-
-> **Vous êtes** Pierre Durand, élu (rôle Élu). Fenêtre du back-office, compte
-> `pierre.durand@exemple.fr`.
-
-56. Connectez-vous avec le compte de Pierre. Dans le menu de gauche, cliquez sur **Mes étapes**.
-    Sur la ligne du dossier S270002, cliquez sur **Donner mon avis**.
-
-    ✔ **Résultat attendu** : le dossier s'ouvre sur son bloc **Avis**.
-
-57. Choisissez un **Avis**, ajoutez si vous le souhaitez un **Montant proposé (€)** et un
-    **Commentaire**, puis cliquez sur **Enregistrer mon avis**. Revenez à **Mes étapes**.
-
-    ✔ **Résultat attendu** : le dossier a quitté ses étapes. Sur le dossier, la carte
-    **Circuit** affiche « Avis donné ».
-
-58. Déconnectez-vous.
 
 > **Vous êtes** Karim Benali, agent (rôle Agent instructeur, Service des sports). Fenêtre du
 > back-office, compte `karim.benali@exemple.fr`.
 
-59. Connectez-vous avec le compte de Karim, rouvrez S270002 et cliquez sur **Voter la
-    subvention**. Vérifiez le **Montant accordé (€)**, ajoutez une note, puis cliquez sur
-    **Enregistrer le vote**.
+56. Connectez-vous avec le compte de Karim et rouvrez S270002. Dans le bloc **Avis de la
+    commission**, choisissez un **Avis**, indiquez la date de la séance, ajoutez si vous le
+    souhaitez un **Montant proposé (€)**, puis cliquez sur **Enregistrer l'avis**.
+
+    ✔ **Résultat attendu** : « L'avis de la commission est enregistré. »
+
+57. Cliquez sur **Enregistrer le vote**. Vérifiez le **Montant accordé (€)**, indiquez la date
+    de la **Séance du conseil municipal**, puis validez.
 
     ✔ **Résultat attendu** : statut **Votée** ; l'association est prévenue (courriel dans la
     console).
 
+58. Déconnectez-vous.
+
+## G. Variante : un circuit sans commission
+
+Le passage en commission se règle circuit par circuit. Cette variante se joue sur S270002 tant
+qu'il est **Déposé** : si vous avez joué la partie F, rechargez d'abord le jeu de
+démonstration.
+
+> **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
+
+59. Dans la rubrique **ADMINISTRATION**, cliquez sur **Processus et circuits**, puis ouvrez le
+    circuit **Subventions · associations sportives**. Dans la section **Parcours**, cliquez sur
+    **Modifier**, désactivez **Passer par la commission**, enregistrez, puis cliquez sur
+    **Publier**.
+
+    ✔ **Résultat attendu** : la section **Parcours** indique « Pas de passage en commission » ;
+    le logigramme du circuit ne montre plus « Avis de la commission ».
+
 60. Déconnectez-vous.
+
+> **Vous êtes** Karim Benali, agent (rôle Agent instructeur, Service des sports). Fenêtre du
+> back-office, compte `karim.benali@exemple.fr`.
+
+61. Connectez-vous avec le compte de Karim et ouvrez S270002. Dans le **Cadre réservé à
+    l'administration**, choisissez le **Secteur d'instruction** « Sport » et enregistrez.
+
+    ✔ **Résultat attendu** : le dossier est aiguillé de nouveau et prend la version publiée à
+    l'instant (un dossier garde sinon la version de son dépôt). La carte **Circuit** indique
+    que ce circuit ne passe pas par la commission.
+
+62. Cliquez sur **Prendre en instruction** et confirmez.
+
+    ✔ **Résultat attendu** : la frise n'a pas de jalon « Commission » ; le bouton proposé est
+    **Enregistrer le vote**, pas **Soumettre à la commission**. La fiche n'affiche pas le bloc
+    **Avis de la commission**.
+
+63. Cliquez sur **Enregistrer le vote**, indiquez la date de la **Séance du conseil
+    municipal**, puis validez.
+
+    ✔ **Résultat attendu** : statut **Votée**, sans passage par la commission. La délibération,
+    elle, reste demandée : c'est elle qui attribue la subvention.
+
+64. Déconnectez-vous. Avec le compte administrateur, réactivez **Passer par la commission**
+    sur le circuit et publiez, pour retrouver le jeu de démonstration tel qu'il est décrit.
 
 ## Ce qu'il faut retenir
 
 - Un dossier par association et par exercice.
 - Le dépôt n'est possible que campagne ouverte et dans ses dates.
 - Un dossier incomplet ne se dépose pas.
-- L'ordre des étapes est fixe : Rédaction › Déposé › Instruction › Avis › Voté › Versé.
-- L'élu donne un avis, il ne décide pas.
-- **Écarts E4 et E5, traités** : le dossier d'Espace Yoga est instruit par la Vie associative
-  (carte **Circuit** du dossier). À l'étape 21, Pierre est prévenu par la cloche et retrouve le
-  dossier dans **Mes étapes**. La variante de la partie F montre le Service des sports.
+- L'ordre des étapes est fixe : Rédaction › Déposé › Instruction › Commission › Voté › Versé.
+  Seul le passage en commission est facultatif, selon le circuit du dossier.
+- C'est la délibération du conseil municipal qui attribue la subvention : sa date est
+  demandée au vote, son numéro et son PDF se complètent ensuite.
+- Un dossier porte un seul avis, celui de la commission, reporté par le service instructeur.
+  Les élus lisent tout et ne saisissent rien.
+- **Écart E5, traité** : le dossier d'Espace Yoga est instruit par la Vie associative (carte
+  **Circuit** du dossier). La variante de la partie F montre le Service des sports.
+- **Écart E4, sans objet** : l'avis individuel d'un élu de délégation a été retiré, au profit
+  de l'avis de la commission et de la délibération.

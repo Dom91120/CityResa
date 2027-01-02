@@ -473,7 +473,7 @@ Pendant le dépôt (la figure montre la page après sa clôture) :
 **Qui** — Les membres d'une association, si la Ville a activé le module des subventions.
 
 ![Mes subventions](captures/asso-mes-subventions.webp)
-*Figure — « Mes subventions » d'Around dance : la campagne 2027, le dossier S270001 au stade « Avis des élus » et, dessous, les dossiers versés des trois exercices précédents.*
+*Figure — « Mes subventions » d'Around dance : la campagne 2027, le dossier S270001 au stade « Avis de la commission » et, dessous, les dossiers versés des trois exercices précédents.*
 
 **Ce que l'on voit**
 - La carte de la **campagne** : son intitulé, la pastille « Dépôt ouvert », « Ouvre bientôt » ou « Dépôt clos », les dates de dépôt, les consignes de la Ville et, selon le cas, le bouton **Commencer mon dossier**, **Reprendre mon dossier** ou **Voir mon dossier**.
@@ -486,7 +486,7 @@ Pendant le dépôt (la figure montre la page après sa clôture) :
 **Règles à connaître**
 - Le dépôt n'est possible qu'entre les dates de la campagne (en général du 1er octobre au 20 novembre pour l'exercice suivant). Hors période, la carte l'indique et le bouton disparaît.
 - Un seul dossier par exercice ; un dossier renvoyé par la Ville comme incomplet repasse en rédaction et se redépose avant la clôture.
-- Les statuts d'un dossier : Brouillon, Déposée, En instruction, Avis des élus, Votée, Refusée, Versée.
+- Les statuts d'un dossier : Brouillon, Déposée, En instruction, Avis de la commission, Votée, Refusée, Versée.
 
 ## 1.19 Remplir et déposer le dossier de demande
 
@@ -534,7 +534,7 @@ Pendant le dépôt (la figure montre la page après sa clôture) :
 **Qui** — Les membres de l'association.
 
 ![Dossier de subvention](captures/asso-subvention.webp)
-*Figure — le dossier S270001 au statut « Avis des élus » : bandeau d'étape, fiches en lecture, pièces et historique.*
+*Figure — le dossier S270001 au statut « Avis de la commission » : bandeau d'étape, fiches en lecture, pièces et historique.*
 
 Une fois le dossier déposé, le bandeau indique **Votre interlocuteur** : le service qui l'instruit, avec son courriel et, s'il est renseigné, son téléphone. Les courriels reçus au sujet du dossier sont signés de ce service.
 
@@ -548,7 +548,7 @@ Une fois le dossier déposé, le bandeau indique **Votre interlocuteur** : le se
 - Les phrases d'étape selon le statut :
   - « Votre dossier est enregistré ; il sera instruit après la clôture de la campagne » ;
   - « en cours d'instruction » ;
-  - « soumis à l'avis des élus » ;
+  - « soumis à l'avis de la commission, avant le vote du conseil municipal » ;
   - « La subvention a été votée » ;
   - « La collectivité n'a pas retenu cette demande » ;
   - « La subvention a été versée ».

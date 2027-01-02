@@ -52,7 +52,7 @@ la convention par code SMS**, factures, annulation, flux ICS personnel, demandes
 Traitement des demandes (statuts, motifs, notes internes, historique), planning multi-espaces,
 sites / espaces / sous-espaces modulables / tarifs par profil / options / indisponibilités,
 matériel et stocks, organisations et comptes, conventions PDF et signature, factures
-(acompte, solde, caution) et paiements, module ASSO (instruction, avis des élus, vote,
+(acompte, solde, caution) et paiements, module ASSO (instruction, avis de la commission, délibération,
 versement), notifications et modèles de courriel, statistiques et export Excel, rôles et
 permissions par catégorie, référentiels, audit, tâches planifiées, sauvegardes.
 

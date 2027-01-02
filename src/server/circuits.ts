@@ -532,8 +532,6 @@ export async function etatCircuit(d: Dossier): Promise<EtatCircuit | null> {
   const def = lireDefinition(v.definition);
   const etapes: EtapeDossier[] = [];
   for (const e of def.etapes) {
-    // L'avis des élus sur une subvention a son propre circuit (avis donnés sur le dossier).
-    if (e.moment === "avis_elus") continue;
     const derniere = ouvertures.find((o) => o.cle === e.cle && o.circuitVersionId === v.id) ?? null;
     // Une étape déjà ouverte reste affichée même si sa condition n'est plus vraie.
     const applicable = etapesApplicables({ ...def, etapes: [e] }, p.faits).length > 0;
@@ -853,7 +851,6 @@ const VERROUS: Record<Moment, { fait: string; impossible: string; reste: string;
       reste: "il restera à émettre la facture",
       sinon: "Revoyez les montants du dossier, puis redemandez l'étape.",
     },
-    avis_elus: { fait: "", impossible: "", reste: "", sinon: "" },
     avant_notification: {
       fait: "Les décisions de la campagne ne sont pas encore envoyées",
       impossible: "Envoi impossible",

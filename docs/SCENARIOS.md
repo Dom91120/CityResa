@@ -108,7 +108,7 @@ envisage de le refuser.
 
 Deux circuits de subvention complètent le jeu : les demandes des **associations sportives** sont
 instruites par le Service des sports (Karim), les **autres** par la Vie associative (Sophie) ;
-dans les deux cas l'avis est demandé à l'élu de la délégation. Pour les « autres associations »,
+dans les deux cas le dossier passe par la commission avant le vote du conseil municipal. Pour les « autres associations »,
 la Communication relit en plus, avant le vote, toute demande d'au moins 2 500 €, et la régie
 (Hélène, rôle Financier) vise le versement.
 
@@ -148,8 +148,8 @@ R260039, dont un hors délai) : elles alimentent l'onglet
 | 5 | Les créneaux de la saison | Service des sports | 35 min | Campagne de vœux, arbitrage, dossier récurrent |
 | 6 | Le personnel de service | Service des sports | 30 min | Vacations, couverture, absences, propositions |
 | 7 | La Ville est prioritaire | Tous | 20 min | Service interne, réquisition, fermeture |
-| 8 | Une demande de subvention | Vie associative, élu | 40 min | Dépôt, instruction, avis, vote, versement |
-| 9 | Ce que voit et fait un élu | Élu | 10 min | Lecture, avis, limites |
+| 8 | Une demande de subvention | Vie associative, élu | 40 min | Dépôt, instruction, avis de la commission, délibération, versement |
+| 9 | Ce que voit et fait un élu | Élu | 10 min | Lecture, visa, limites |
 | 10 | La Communication suit et remplace | Communication | 20 min | Création de comptes, suivi, suppléance |
 | 11 | Encaisser, relancer, corriger | Communication | 20 min | Paiements, avoirs, export |
 | 12 | La fin de l'année | Vie associative | 15 min | Valorisation, statistiques |
@@ -470,13 +470,13 @@ traite en une fois tous les dossiers touchés.
 
 ---
 
-## Scénario 8 — Vie associative et élus : une demande de subvention
+## Scénario 8 — Vie associative : une demande de subvention
 
 **Situation** — Espace Yoga termine son dossier de subvention pour l'exercice suivant. La Vie
-associative l'instruit, le renvoie une fois, le soumet aux élus ; l'élu donne son avis ; le
-vote puis le versement sont enregistrés.
+associative l'instruit, le renvoie une fois, le soumet à la commission et reporte son avis ;
+le vote du conseil municipal (sa délibération) puis le versement sont enregistrés.
 
-**Comptes** — Madeleine Legouez (Espace Yoga), Sophie, Pierre.
+**Comptes** — Madeleine Legouez (Espace Yoga), Sophie, Pierre, Hélène.
 
 ### A. Le dépôt
 
@@ -497,55 +497,67 @@ vote puis le versement sont enregistrés.
 | 8 | Sophie | **Renvoyer comme incomplet**, avec une remarque. | Le dossier repasse en **rédaction** en gardant son numéro ; la signature de l'attestation tombe, l'association devra la refaire ; courriel à l'association. |
 | 9 | Madeleine | Corrigez, resignez, redéposez. | De nouveau **Déposée**. |
 | 10 | Sophie | Enregistrez le **Secteur d'instruction**, puis **Prendre en instruction**. | Statut **En instruction** ; Sophie est l'instructrice. Côté portail : « Dossier en cours d'instruction ». |
-| 11 | Sophie | **Soumettre aux élus**. | Statut **Avis des élus**. |
+| 11 | Sophie | **Soumettre à la commission**. | Statut **Avis de la commission** ; la frise est au jalon « Commission ». Côté portail : « Dossier soumis à l'avis de la commission, avant le vote du conseil municipal. » |
 
-### C. L'avis, le vote, le versement
+### C. L'avis de la commission, la délibération, le versement
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| 12 | Pierre | **Subventions** › onglet **Avis** › le dossier (ch. 7.3). | Il lit tout le dossier ; il a **Donner mon avis** mais ni **Voter**, ni **Refuser**. La carte Instruction rappelle que la décision est enregistrée par les agents. |
-| 13 | Pierre | Avis « Avec réserve », montant proposé inférieur au montant demandé, commentaire. Puis **Modifier mon avis**. | Un seul avis par personne : le second remplace le premier. |
-| 14 | Sophie | **Voter la subvention**. | Le montant accordé est pré-rempli avec la moyenne des montants proposés. Ajoutez une note (délibération). Statut **Votée** ; courriel et notification à l'association. Si la demande atteint 2 500 €, voir la variante « relecture avant le vote » ci-dessous. |
-| 15 | Pierre | Rouvrez le dossier. | Les avis sont clos. |
+| 12 | Pierre | **Subventions** › onglet **Avis** › le dossier. | Il lit tout le dossier, sans aucun formulaire : « Vous consultez ce dossier en lecture seule. » Les élus se prononcent en commission et au conseil, pas dans l'application. |
+| 13 | Sophie | Bloc **Avis de la commission** (ch. 7.3) : avis « Avec réserve », date de la séance, montant proposé inférieur au montant demandé, observations ; **Enregistrer l'avis**. Puis **Corriger l'avis**. | Un seul avis par dossier : la correction remplace le premier et laisse une ligne dans l'historique. Tentez d'abord **Enregistrer le vote** sans avis : « Reportez d'abord l'avis de la commission sur ce dossier. » |
+| 14 | Sophie | **Enregistrer le vote** (ch. 7.4) : date de la séance du conseil municipal, numéro de la délibération. | Le montant accordé est pré-rempli avec le montant proposé par la commission. Statut **Votée** ; courriel (il cite la délibération) et notification à l'association. Si la demande atteint 2 500 €, voir la variante « relecture avant le vote » ci-dessous. |
+| 15 | Sophie | Bloc **Délibération du conseil municipal** : corrigez le numéro, puis **Joindre le PDF de la délibération** (un PDF quelconque). | Le document s'ouvre depuis le bloc ; il ne compte pas parmi les pièces du dossier. L'avis de la commission ne se corrige plus. |
 | 16 | Sophie | **Marquer versée**, date du jour. | Versement **retenu** : message jaune, le « Visa versement » est demandé d'office avec le montant accordé. |
 | 16a | Hélène | **Mes étapes** : ouvrez le dossier, puis **Visa accordé**. | Elle lit le dossier sans pouvoir l'instruire ; Sophie est prévenue par la cloche. |
 | 16b | Sophie | **Marquer versée** de nouveau. | Statut **Versée**, dossier clos. |
-| 17 | Madeleine | **Mes subventions**, puis le dossier (ch. 1.20). | Pastille « Versée le … » ; bandeau « Subvention versée le … : montant » puis le parcours ; bloc Décision ; **Dossier PDF** en aperçu. |
+| 17 | Madeleine | **Mes subventions**, puis le dossier (ch. 1.20). | Pastille « Versée le … » ; bandeau « Subvention versée le … : montant » puis le parcours ; bloc Décision, avec la délibération et un lien « voir le document » ; **Dossier PDF** en aperçu. |
 | 18 | Sophie | **Valorisation**, exercice concerné. | La subvention votée s'ajoute aux avantages en nature dans le **total des aides**. |
 
 **Règles illustrées** — un dossier par association et par exercice ; le dépôt n'est possible
 que campagne ouverte et dans ses dates ; un dossier incomplet ne se dépose pas ; l'ordre des
-étapes est fixe (Rédaction › Déposé › Instruction › Avis › Voté › Versé) ; l'élu donne un avis,
-il ne décide pas.
+étapes est fixe (Rédaction › Déposé › Instruction › Commission › Voté › Versé), seule la commission
+étant facultative selon le circuit ; c'est la délibération du conseil municipal qui attribue la
+subvention ; les élus ne saisissent rien dans l'application.
 
 **Variantes** — **Refuser** un dossier avec un motif ; déposer un dossier **au nom d'une
 association** depuis le back-office (**Commencer un dossier**), hors période, avec un motif de
 dérogation ; ouvrir le dossier d'une association **sportive** (ASCB) pour voir l'autre plan de
 budget.
 
-> **Écarts E4 et E5, traités** — Le dossier d'Espace Yoga est instruit par la Vie associative
-> (carte **Circuit** du dossier) ; à l'étape 11, Pierre est prévenu par la cloche et retrouve le
-> dossier dans **Mes étapes**. La variante ci-dessous montre le Service des sports.
+> **Écart E5, traité** — Le dossier d'Espace Yoga est instruit par la Vie associative (carte
+> **Circuit** du dossier). La variante ci-dessous montre le Service des sports.
+>
+> **Écart E4, sans objet depuis le 1er janvier 2027** — L'avis individuel d'un élu de délégation
+> a été retiré : quel élu, au titre de quoi, avec quel risque de conflit d'intérêts ? Il est
+> remplacé par l'avis de la commission, reporté par le service, puis par la délibération.
 
-**Variante — relecture avant le vote** (dossier S270001 d'Around dance, 3 000 € demandés, déjà soumis aux élus)
+**Variante — relecture avant le vote** (dossier S270001 d'Around dance, 3 000 € demandés, déjà soumis à la commission)
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| a | Sophie | Ouvrez S270001 : carte **Circuit**. | « Avis de l'élu délégué : avis donné », puis « Relecture par la Communication : à demander ». |
-| b | Sophie | **Voter la subvention**, 2 500 €, une note. | Vote **retenu** : message jaune, la relecture est demandée d'office avec « Vote envisagé : 2500 € accordés ». Le dossier reste « Avis des élus ». |
+| a | Sophie | Ouvrez S270001 : carte **Circuit**. | « Ce circuit passe par la commission… », puis « Relecture par la Communication : à demander ». |
+| a bis | Sophie | Bloc **Avis de la commission** : reportez un avis (favorable, 2 500 €, date de la séance). | Avis enregistré. |
+| b | Sophie | **Enregistrer le vote**, 2 500 €, date de la séance du conseil. | Vote **retenu** : message jaune, la relecture est demandée d'office avec « Vote envisagé : 2500 € accordés ». Le dossier reste « Avis de la commission ». |
 | c | Camille | **Mes étapes** : ouvrez le dossier, puis **Relu, bon pour envoi**. | Elle lit le dossier sans pouvoir l'instruire ; Sophie est prévenue par la cloche. |
-| d | Sophie | **Voter la subvention** de nouveau. | **Votée** ; l'historique porte la relecture demandée, la relecture faite et le vote. |
+| d | Sophie | **Enregistrer le vote** de nouveau. | **Votée** ; l'historique porte la relecture demandée, la relecture faite et le vote. |
 
 **Variante — une association sportive** (dossier S270002 du TTMC, déjà déposé)
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | a | Sophie | Ouvrez S270002. | Elle le lit, sans bouton : « Ce dossier est instruit par Service des sports ». |
-| b | Karim | Ouvrez S270002 : **Prendre en instruction**, puis **Soumettre aux élus**. | Il instruit : son rôle « Agent instructeur » a l'écriture sur les subventions, et le circuit confie ce dossier à son service. |
+| b | Karim | Ouvrez S270002 : **Prendre en instruction**, puis **Soumettre à la commission**. | Il instruit : son rôle « Agent instructeur » a l'écriture sur les subventions, et le circuit confie ce dossier à son service. |
 | b bis | Administrateur | **Comptes** › Karim : repassez-le au rôle **Agent**, puis rouvrez S270002 avec son compte. | Plus de bouton : « Votre service instruit ce dossier, mais votre rôle n'a pas l'écriture sur les subventions ». Le service ne donne aucun droit que le rôle n'a pas. Remettez « Agent instructeur ». |
-| c | Sophie | Regardez le bloc **Avis**. | Pas de formulaire **Donner mon avis** : l'avis est demandé à la délégation. |
-| d | Pierre | **Mes étapes** › **Donner mon avis**. | Le dossier quitte ses étapes ; la carte Circuit affiche « Avis donné ». |
-| e | Karim | **Voter la subvention**. | Votée ; l'association est prévenue. |
+| c | Sophie | Regardez le bloc **Avis de la commission**. | Pas de formulaire : reporter l'avis revient au service instructeur. |
+| d | Karim | Reportez l'avis de la commission, puis **Enregistrer le vote** avec la date de la séance. | Votée ; l'association est prévenue. |
+
+**Variante — un circuit sans commission**
+
+| # | Qui | Action | Constat |
+| --- | --- | --- | --- |
+| a | Administrateur | **Processus et circuits** › **Subventions · associations sportives** › section **Parcours** › **Modifier** : désactivez **Passer par la commission**, enregistrez, **Publier** (ch. 12.7). | Le logigramme ne montre plus « Avis de la commission » ; la section Parcours indique « Pas de passage en commission ». |
+| b | Karim | Sur S270002 encore **Déposé** (rechargez le jeu si vous avez joué la variante précédente) : enregistrez le **Secteur d'instruction** « Sport », puis **Prendre en instruction**. | Le secteur enregistré fait aiguiller le dossier de nouveau : il prend la version publiée à l'instant (un dossier garde sinon celle de son dépôt). La frise n'a pas de jalon « Commission » ; le bouton est **Enregistrer le vote**, pas **Soumettre à la commission**. |
+| c | Karim | **Enregistrer le vote** avec la date de la séance. | Votée, sans passage par la commission ; la fiche n'affiche pas le bloc « Avis de la commission ». Réactivez ensuite la commission sur le circuit et publiez. |
 
 ---
 
@@ -556,10 +568,10 @@ budget.
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
 | 1 | Pierre | Tableau de bord (ch. 8.4). | Indicateurs, alertes, demandes à traiter de toute la Ville. |
-| 2 | Pierre | **Statistiques** (ch. 8.5) : changez de période, exportez en Excel. | Volume de demandes, taux d'acceptation, taux d'occupation par espace, recettes, valeur des mises à disposition gratuites. |
+| 2 | Pierre | **Statistiques** (ch. 8.5) : changez de période, exportez en Excel. | Volume de demandes, taux d'acceptation, taux d'occupation par espace, recettes. |
 | 3 | Pierre | **Planning**, **Réservations**, **Usagers**, **Paiements**. | Tout se lit ; aucun bouton de création, de décision ou de modification. |
-| 4 | Pierre | **Valorisation**. | Le total des aides par association. Il a aussi le bouton **Figer l'exercice et déposer les attestations**, parce que le rôle Élu a l'écriture sur les subventions : à noter « À revoir », ce geste revient au service. |
-| 5 | Pierre | **Subventions** : donnez un avis (scénario 8). | Avec le visa, la seule autre action de l'élu. |
+| 4 | Pierre | **Valorisation**. | Le total des aides par association, en lecture : il n'a plus le bouton **Figer l'exercice et déposer les attestations**, son rôle n'ayant que la lecture sur les subventions. |
+| 5 | Pierre | **Subventions** : ouvrez un dossier voté, puis S270001. | Il lit tout : fiches, pièces, avis de la commission, délibération. Aucun formulaire : « Vous consultez ce dossier en lecture seule. » |
 | 6 | Pierre | **Mes étapes**. | « Rien ne vous attend » sur le jeu de démonstration : aucun circuit ne lui demande de visa avant une acceptation. Un visa lui parvient quand un circuit le prévoit : la réquisition du créneau d'une association (scénario 7), l'attribution d'une campagne (scénario 5). Il lit alors tout le dossier sans bouton de décision et répond **Visa accordé** ou **Visa refusé** (le refus exige un motif). L'onglet **Toutes les étapes en attente** lui montre le visa attendu d'une autre personne (R260006), sans bouton. |
 
 > **Écart E3, traité en partie** — Le module Processus et circuits permet de soumettre une
@@ -843,15 +855,6 @@ en version 1 : après le scénario 14, rechargez le jeu de démonstration avant 
 | c | Vous | Laissez passer l'échéance, ou avancez-la en base, puis lancez `pnpm tsx scripts/executer-tache.ts relances_etapes`. | « 1 tenue(s) pour accordée(s) ». |
 | d | Sophie | Cloche, puis R260006. | « Visa accordé d'office · R260006 » ; la carte Circuit indique « Visa accordé … d'office : sans réponse à l'échéance » ; **Décliner** aboutit. |
 
-**Variante — un avis de subvention en retard** (dossier S270002 du TTMC)
-
-| # | Qui | Action | Constat |
-| --- | --- | --- | --- |
-| a | Karim | Sur S270002 : **Prendre en instruction**, puis **Soumettre aux élus**. | Pierre reçoit la cloche et le courriel « Votre réponse est attendue ». Dans ses **Mes étapes**, l'avis porte « Attendu le », quinze jours plus tard. |
-| b | Vous | Laissez passer l'échéance, ou reculez en base la ligne « Avis des élus » de l'historique, puis lancez `pnpm tsx scripts/executer-tache.ts relances_etapes`. | « 1 avis de subvention relancé(s) » ; relancée une seconde fois : rien de plus. |
-| c | Pierre | Tableau de bord, cloche, **Mes étapes**. | Alerte « 1 étape de circuit en retard », notification « En retard · Avis de l'élu délégué · S270002 », échéance en rouge. |
-| d | Karim | Cloche, puis historique de S270002. | « Avis en retard · S270002 » (il est responsable du service) ; l'historique porte « Avis en retard relancé ». Le vote reste possible : un avis ne retient rien. |
-
 **Règles illustrées** — la file de travail suit les services de l'agent ; un agent sans service
 garde la vue d'ensemble, encaisse, mais ne décide pas ; l'usager connaît le service qui suit son
 dossier ; une échéance dépassée relance sans rien décider.
@@ -1048,7 +1051,7 @@ signature ; les dossiers des autres circuits gardent le cycle complet.
 | E1 — Vie associative et location des salles (Communication, ex-Service des fêtes) non séparées | Scénarios 1, 4, 10 | | |
 | E2 — Communication : relecture d'un message à l'usager et de la convention (le reste est traité) | Scénario 10 | | |
 | E3 — Élus absents des circuits de réservation | Scénarios 5, 7, 9 | | |
-| E4 — Élu de délégation, notification de l'avis attendu | Scénario 8 | | |
+| E4 — Avis sur une subvention : celui de la commission, reporté par le service | Scénario 8 | | |
 | E5 — Service instructeur des subventions | Scénario 8 | | |
 | E6 — Service de référence des usagers | Scénario 4 | | |
 | E7 — Services non nommés dans les écrans et les documents | Tous | | |

@@ -8,6 +8,7 @@ import { SUBVENTION_NATURES, SUBVENTION_STATUS } from "@/lib/constantes";
 import { etatPieces, FICHES, numeroFiche } from "@/lib/dossier-subvention";
 import { dateCourte, dateHeure, montant } from "@/lib/libelles";
 import { planDe } from "@/lib/plan-budget";
+import { referenceDeliberation } from "@/lib/subventions";
 import { organisationDe } from "@/modules/portail/catalogue";
 import { LectureFiche, PiecesDossier } from "@/modules/subventions/dossier-vues";
 import { chargerSubvention } from "@/modules/subventions/server";
@@ -39,7 +40,7 @@ function bandeau(s: DossierBandeau): { situation: string; parcours: string[] } {
   const situations: Record<string, string> = {
     deposee: "Dossier déposé : il sera instruit après la clôture de la campagne.",
     instruction: "Dossier en cours d'instruction.",
-    avis: "Dossier soumis à l'avis des élus.",
+    avis: "Dossier soumis à l'avis de la commission, avant le vote du conseil municipal.",
     votee: `Subvention votée${le(s.decisionAt)}${accorde ? ` : ${accorde} accordés` : ""}.`,
     refusee: `Demande non retenue${le(s.decisionAt)}.`,
     versee: `Subvention versée${le(s.verseAt)}${accorde ? ` : ${accorde}` : ""}.`,
@@ -72,7 +73,8 @@ export default async function SubventionPortailPage({
   if (!s || s.organisationId !== org.id) notFound();
   if (s.status === "brouillon") redirect(`/portail/mes-subventions/${s.id}/dossier/presentation`);
   const documents = await forParent("subvention", s.id);
-  const pieces = documents.filter((d) => d.kind !== "dossier");
+  const pieces = documents.filter((d) => d.kind !== "dossier" && d.kind !== "deliberation");
+  const deliberations = documents.filter((d) => d.kind === "deliberation");
   const d = dossierDe(s);
   const seuilCertification = (await getSettings()).VALORISATION_SEUIL_CERTIFICATION;
   const ctx = { s, d, sportive: org.sportive, plan: planDe(org.sportive), seuilCertification };
@@ -144,6 +146,29 @@ export default async function SubventionPortailPage({
                 tiret
               />
               <Lu label="Date" valeur={s.decisionAt ? dateHeure(s.decisionAt) : null} />
+              <Lu
+                label="Délibération"
+                pleine
+                valeur={
+                  s.deliberationDate ? (
+                    <>
+                      {referenceDeliberation({
+                        numero: s.deliberationNumero,
+                        date: dateCourte(s.deliberationDate),
+                      })}{" "}
+                      du conseil municipal
+                      {deliberations.map((doc) => (
+                        <span key={doc.id}>
+                          {" · "}
+                          <a href={lienApercu(`/documents/${doc.id}/view`, "Délibération", ici)}>
+                            voir le document
+                          </a>
+                        </span>
+                      ))}
+                    </>
+                  ) : null
+                }
+              />
               <Lu label="Versée le" valeur={s.verseAt ? dateCourte(s.verseAt) : null} />
               <Lu label="Note" valeur={s.decisionNote} pleine pre />
             </Lus>

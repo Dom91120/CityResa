@@ -86,6 +86,22 @@ export async function deposer(user: CurrentUser, form: FormData): Promise<Respon
       "danger",
     );
   const docKind = champ(form, "kind") || undefined;
+  // La délibération est un acte de la Ville : seul un agent la joint, à une subvention votée.
+  if (docKind === "deliberation") {
+    const votee =
+      user.isAgent && kind === "subvention"
+        ? await prisma.subvention.findFirst({
+            where: { id: pid, status: { in: ["votee", "versee"] } },
+            select: { id: true },
+          })
+        : null;
+    if (!votee)
+      return redirigerAvecMessage(
+        ou,
+        "La délibération se joint par le service, à une subvention votée.",
+        "danger",
+      );
+  }
   const lu = await lireFichier(user.settings, form.get("file"), {
     imagesSeulement: docKind === "photo",
   });
@@ -114,7 +130,11 @@ export async function deposer(user: CurrentUser, form: FormData): Promise<Respon
   }
   return redirigerAvecMessage(
     ou,
-    docKind === "photo" ? "Photo ajoutée" : "Pièce jointe ajoutée",
+    docKind === "photo"
+      ? "Photo ajoutée"
+      : docKind === "deliberation"
+        ? "Délibération jointe"
+        : "Pièce jointe ajoutée",
     "success",
   );
 }

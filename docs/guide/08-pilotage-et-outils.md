@@ -147,7 +147,7 @@ Les alertes liées à un module (pièces jointes, matériel, paiements, signatur
 **Comment faire**
 
 1. Cliquez sur une demande ou une alerte pour consulter le dossier en lecture.
-2. Pour donner un avis sur une demande de subvention, ouvrez **Subventions** dans la barre latérale (voir le chapitre consacré aux subventions).
+2. Pour lire une demande de subvention, l'avis de la commission et la délibération, ouvrez **Subventions** dans la barre latérale (chapitre 7) : l'élu y consulte tout, sans rien saisir.
 
 ## 8.5 Statistiques et export Excel
 

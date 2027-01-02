@@ -21,8 +21,9 @@ import {
   libelleIntervenant,
   MOMENTS,
   OBJETS,
+  passeEnCommission,
 } from "@/lib/circuits";
-import { RESERVATION_STATUS } from "@/lib/constantes";
+import { RESERVATION_STATUS, SUBVENTION_STATUS } from "@/lib/constantes";
 import { dateHeure } from "@/lib/libelles";
 import {
   decrireReglages,
@@ -31,6 +32,7 @@ import {
   reglagesDeParcours,
   statutsDe,
 } from "@/lib/parcours-circuit";
+import { jalonsSubvention } from "@/lib/subventions";
 import { chargerCircuit } from "@/modules/processus/server";
 import { Logigramme, PastilleNature } from "@/modules/processus/vues";
 import { libellesDe, optionsCriteres, referentiel } from "@/server/circuits";
@@ -279,6 +281,45 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
                 {estParcoursOrigine(parcours)
                   ? "Cycle complet : les statuts qu'un dossier de ce circuit peut prendre."
                   : "Parcours réduit : les statuts qu'un dossier de ce circuit peut prendre."}
+              </p>
+            </Section>
+          ) : null}
+
+          {c.objet === "subvention" ? (
+            <Section
+              titre="Parcours"
+              icone="route"
+              droite={
+                ecrit ? (
+                  <a href={`${ici}/parcours`} className="btn btn-sm btn-outline-secondary">
+                    <Icone nom="pencil" taille={13} /> Modifier
+                  </a>
+                ) : undefined
+              }
+            >
+              <Lus colonnes={1} intitule="110px">
+                <Lu
+                  label="Commission"
+                  valeur={
+                    passeEnCommission(def)
+                      ? "Le dossier lui est soumis avant le vote"
+                      : "Pas de passage en commission"
+                  }
+                />
+              </Lus>
+              <div className="pastilles mt-2">
+                {jalonsSubvention(passeEnCommission(def))
+                  .filter((j) => j.cle !== "brouillon")
+                  .map((j) => (
+                    <Chip key={j.cle} teinte={SUBVENTION_STATUS[j.cle].teinte}>
+                      {SUBVENTION_STATUS[j.cle].label}
+                    </Chip>
+                  ))}
+              </div>
+              <p className="text-muted small mb-0 mt-2">
+                {passeEnCommission(def)
+                  ? "Cycle complet : les statuts qu'un dossier de ce circuit peut prendre (ou « Refusée »)."
+                  : "Parcours réduit : de l'instruction au vote du conseil municipal (ou « Refusée »)."}
               </p>
             </Section>
           ) : null}

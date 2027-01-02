@@ -31,6 +31,7 @@ import {
   lireMoment,
   lireObjet,
   lireReunion,
+  passeEnCommission,
   type Referentiel,
   repartirEtapes,
   restantARepondre,
@@ -235,18 +236,30 @@ describe("types de dossier", () => {
     ]);
   });
 
-  it("l'avis des élus n'admet que des avis", () => {
+  it("un moment inconnu retombe sur le premier", () => {
     const d = lireDefinition({
-      etapes: [
-        { ...etape({ cle: "a", nature: "avis" }), moment: "avis_elus" },
-        { ...etape({ cle: "b", nature: "visa" }), moment: "avis_elus" },
-        { ...etape({ cle: "c", nature: "visa" }), moment: "inconnu" },
-      ],
+      etapes: [{ ...etape({ cle: "c", nature: "visa" }), moment: "inconnu" }],
     });
-    expect(d.etapes.map((e) => [e.cle, e.moment])).toEqual([
-      ["a", "avis_elus"],
-      ["c", "avant_acceptation"],
-    ]);
+    expect(d.etapes.map((e) => [e.cle, e.moment])).toEqual([["c", "avant_acceptation"]]);
+  });
+
+  it("l'ancien moment « avis des élus » n'existe plus", () => {
+    const d = lireDefinition({
+      etapes: [{ ...etape({ cle: "a", nature: "avis" }), moment: "avis_elus" }],
+    });
+    expect(d.etapes.map((e) => e.moment)).toEqual(["avant_acceptation"]);
+    expect(lireMoment("avis_elus", "subvention")).toBe("avant_vote");
+  });
+
+  it("un circuit de subvention dit s'il passe par la commission", () => {
+    expect(passeEnCommission(lireDefinition({}))).toBe(true);
+    expect(passeEnCommission(lireDefinition({ commission: true }))).toBe(true);
+    const sans = lireDefinition({ commission: false });
+    expect(sans.commission).toBe(false);
+    expect(passeEnCommission(sans)).toBe(false);
+    expect(passeEnCommission(null)).toBe(true);
+    expect(cycleDe("subvention", null, false).depart.texte).toMatch(/pas de passage en commission/);
+    expect(cycleDe("subvention").depart.titre).toMatch(/Avis de la commission/);
   });
 
   it("une réservation admet quatre moments, que la lecture conserve", () => {
@@ -270,8 +283,7 @@ describe("types de dossier", () => {
     expect(d.etapes.map((e) => e.moment)).toEqual(["avant_refus", "avant_requisition"]);
     expect(etapesApplicables(d, asso, "avant_refus").map((e) => e.cle)).toEqual(["a"]);
     expect(lireMoment("avant_annulation")).toBe("avant_annulation");
-    expect(lireMoment("avis_elus")).toBe("avant_acceptation");
-    expect(lireMoment("n'importe quoi", "subvention")).toBe("avis_elus");
+    expect(lireMoment("n'importe quoi", "subvention")).toBe("avant_vote");
   });
 
   it("un visa de refus ne s'attend plus sur un dossier accepté", () => {
@@ -280,21 +292,20 @@ describe("types de dossier", () => {
     expect(STATUTS_DU_MOMENT.avant_annulation).toContain("a_traiter");
   });
 
-  it("une subvention admet l'avis des élus et des étapes avant le vote", () => {
-    expect(INSERTION.subvention.moments).toEqual(["avis_elus", "avant_vote", "avant_versement"]);
+  it("une subvention admet des étapes avant le vote et avant le versement", () => {
+    expect(INSERTION.subvention.moments).toEqual(["avant_vote", "avant_versement"]);
     expect(STATUTS_DU_MOMENT.avant_versement).toEqual(["votee"]);
     expect(lireMoment("avant_versement", "subvention")).toBe("avant_versement");
     expect(lireMoment("avant_versement")).toBe("avant_acceptation");
     const d = lireDefinition({
       etapes: [
-        { ...etape({ cle: "a", nature: "avis" }), moment: "avis_elus" },
         { ...etape({ cle: "b", nature: "relecture" }), moment: "avant_vote" },
-        { ...etape({ cle: "c", nature: "visa" }), moment: "avis_elus" },
+        { ...etape({ cle: "c", nature: "visa" }), moment: "avant_versement" },
       ],
     });
     expect(d.etapes.map((e) => [e.cle, e.moment])).toEqual([
-      ["a", "avis_elus"],
       ["b", "avant_vote"],
+      ["c", "avant_versement"],
     ]);
     expect(STATUTS_DU_MOMENT.avant_vote).toEqual(["deposee", "instruction", "avis"]);
     expect(lireMoment("avant_vote", "subvention")).toBe("avant_vote");
@@ -520,17 +531,11 @@ describe("étape tenue pour accordée à l'échéance", () => {
   };
   const circuit = { parDefaut: true, name: "C" };
 
-  it("exige un délai, et ne s'applique pas à l'avis des élus", () => {
+  it("exige un délai", () => {
     const sansDelai = def({ etapes: [etape({ aEcheance: "accord", delaiJours: 0 })] });
     expect(controler(circuit, sansDelai, ref).join(" ")).toMatch(/donnez-lui un délai/);
     const avecDelai = def({ etapes: [etape({ aEcheance: "accord", delaiJours: 5 })] });
     expect(controler(circuit, avecDelai, ref).join(" ")).not.toMatch(/délai/);
-    const avis = def({
-      etapes: [
-        { ...etape({ aEcheance: "accord", delaiJours: 5, nature: "avis" }), moment: "avis_elus" },
-      ],
-    });
-    expect(controler(circuit, avis, ref).join(" ")).toMatch(/ne se donne pas d'office/);
   });
 });
 

@@ -332,13 +332,11 @@ export default async function SimulationPage({
                             : "personne — l'étape resterait sans réponse"}
                         </small>
                         <small>
-                          {e.moment === "avis_elus"
-                            ? "Prévenu à la soumission aux élus ; l'avis lui est réservé."
-                            : `${MOMENTS[e.moment]} · ${
-                                NATURES[e.nature].bloquante
-                                  ? `retient ${RETENU[e.moment]} jusqu'à la réponse.`
-                                  : "ne retient rien."
-                              }`}
+                          {`${MOMENTS[e.moment]} · ${
+                            NATURES[e.nature].bloquante
+                              ? `retient ${RETENU[e.moment]} jusqu'à la réponse.`
+                              : "ne retient rien."
+                          }`}
                         </small>
                       </span>
                     </li>

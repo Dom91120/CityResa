@@ -31,8 +31,8 @@ CityRésa centralise l'ensemble :
   crée son compte et où l'on dépose et suit ses demandes ;
 - un **back-office** pour les agents : traitement des demandes, planning, conventions, signature
   électronique, facturation, usagers, matériel, statistiques, paramétrage ;
-- un **module ASSO** : dépôt et instruction des demandes de subvention, avis des élus, vote,
-  versement.
+- un **module ASSO** : dépôt et instruction des demandes de subvention, avis de la commission,
+  délibération du conseil municipal, versement.
 
 Les règles de la collectivité (horaires, délais, tarifs par profil, caution, acompte, textes
 des courriels et de la convention) sont **paramétrables** sans intervention technique.
@@ -473,8 +473,10 @@ disposition gracieuses accordées aux associations, top organisations ; export *
 - **Instruction** : cadre réservé (numéro, réception, secteur d'instruction, campagne), lecture du
   dossier par fiches, état des pièces, **renvoi comme incomplet** (motif, retour en rédaction,
   courriel à l'association, numéro conservé), complément du dossier par un agent, instructeur,
-  **avis des élus** (favorable, avec réserve, défavorable, montant proposé, commentaire),
-  décision (votée / refusée) avec montant accordé et note, versement daté. Historique de chaque
+  **avis de la commission** (favorable, avec réserve, défavorable, montant proposé, séance,
+  observations ; reporté par le service, facultatif selon le circuit), décision (votée /
+  refusée) avec montant accordé, **délibération du conseil municipal** (séance, numéro, PDF)
+  et note, versement daté. Historique de chaque
   dossier. Courriels de réception, de renvoi, de code de signature et de décision.
 - Suivi par l'association (« Mes subventions » : campagne en cours, dossier à commencer ou à
   reprendre, dossiers déposés, PDF), liste filtrable par campagne, compteurs par exercice et
@@ -764,7 +766,7 @@ rencontre.
 | Personnel de service du Service des sports | Module **Personnel de service** : vacations par site, couverture des créneaux, affectation automatique ou proposée, absences, contrats, planning PDF et courriel hebdomadaire. Le module vaut aussi pour les salles. |
 | Vie associative : gratuité pour les associations | Profil tarifaire **Association de la commune** au tarif nul sur chaque espace : le devis affiche « Gratuit » et aucune facture n'est émise. La **gratuité accordée** à la main, avec son fondement, couvre les cas hors grille. Les mises à disposition gratuites sont chiffrées dans la **valorisation** annuelle. |
 | Communication (ancien Service des fêtes) : location payante | Grilles tarifaires **Particulier** (commune / extérieur) et **Entreprise**, devis, convention signée par code, factures d'acompte, de solde et de caution, états des lieux, frais d'annulation. |
-| Subventions des associations | Module **Subventions** : campagne, dossier en ligne, instruction, avis des élus, vote, versement. |
+| Subventions des associations | Module **Subventions** : campagne, dossier en ligne, instruction, avis de la commission, délibération, versement. |
 | Élus : avis sur les subventions | Rôle **Élu** : écriture sur les subventions (avis, montant proposé, commentaire), lecture sur tout le reste, tableau de bord. |
 | Distinguer les associations sportives | Case **Association sportive** de la fiche de l'organisation (variante du dossier de subvention et du plan de budget). |
 | Suivre sans traiter, ou traiter à la place d'un service | Un compte au rôle **Lecteur** (suivi) ou **Agent** / **Gestionnaire** (remplacement) du secteur Salles. |
@@ -781,7 +783,7 @@ rencontre.
 | --- | --- | --- | --- |
 | E1 *(traité, § 9 lot 2)* | **Séparer Vie associative et Service des fêtes**, qui partagent les mêmes salles et se distinguent par le type de demandeur. | Un seul secteur **Salles** : tout agent du secteur voit et traite toutes les demandes des salles, associations comme particuliers et entreprises. Le périmètre d'un agent se règle par espace, jamais par type d'usager. Seuls le filtre « type d'usager » des listes et du planning et l'« agent assigné », choisi à la main, permettent à chacun de retrouver ses dossiers. | Notion de **service** portée par l'agent (au-delà du secteur) ; aiguillage d'une demande vers un service selon l'espace **et** le type de demandeur ; notifications, tableau de bord, compteurs et droits de décision limités au service. |
 | E2 *(traité en partie, § 9 lots 1, 6, 23 et 24)* | **Communication** : suivre, relire, remplacer. | Aucun compte ni rôle prévu. Le suivi et le remplacement s'obtiennent en donnant à ses agents un compte du secteur Salles (Lecteur, Agent ou Gestionnaire). La **relecture** n'existe pas : aucune étape ne soumet un dossier, une convention ou un message à un second regard avant envoi. | Préciser avec la Ville ce qui est relu (réponse à l'usager, convention, événement ouvert au public, facture) et à quel moment ; selon la réponse, étape « à relire » dans le circuit ou simple mise en copie. Suppléance déclarée (dates, service remplacé) plutôt qu'un compte permanent. |
-| E3 *(traité, § 9 lots 1, 6 et 8)* | **Élus dans les circuits** de réservation. | L'élu n'agit que sur les subventions. Sur les réservations, les campagnes de créneaux, la gratuité, les dérogations et les réquisitions, il lit sans pouvoir donner d'avis ni valider. | Arrêter la liste des décisions soumises à un élu ; **avis ou visa d'un élu** sur un dossier de réservation (comme l'avis de subvention), demandé par l'agent, tracé dans l'historique, bloquant ou non selon le cas. |
+| E3 *(traité, § 9 lots 1, 6 et 8)* | **Élus dans les circuits** de réservation. | (Constat d'origine) L'élu n'agissait que sur les subventions, par un avis individuel retiré depuis (§ 9, lot 6 du 1er janvier 2027). Sur les réservations, les campagnes de créneaux, la gratuité, les dérogations et les réquisitions, il lit sans pouvoir donner d'avis ni valider. | Arrêter la liste des décisions soumises à un élu ; **avis ou visa d'un élu** sur un dossier de réservation, demandé par l'agent, tracé dans l'historique, bloquant ou non selon le cas. |
 | E4 *(traité, § 9 lots 1 et 3)* | **Élu de délégation** (sports, vie associative, fêtes…). | Un élu est transversal : il voit tout et peut donner un avis sur toute demande de subvention. Le « secteur d'instruction » d'un dossier de subvention (Sport, Culture, Solidarité…) est une étiquette, sans effet sur qui est sollicité ; l'élu n'est pas notifié quand un dossier attend son avis. | Délégation portée par le compte de l'élu ; avis demandé aux seuls élus concernés ; notification à l'élu. |
 | E5 *(traité, § 9 lot 3)* | **Subventions : quel service instruit ?** Les associations sportives relèvent du Service des sports, les autres de la Vie associative. | Les droits sur les subventions tiennent au **rôle** (Gestionnaire : tout ; Agent : lecture), pas au service. Un seul service de contact se règle dans les paramètres (« Service de la vie associative »). | Répartition de l'instruction par service selon la case « association sportive » ou le secteur d'instruction ; contact du service instructeur sur le dossier. |
 | E6 *(traité, § 9 lot 4)* | **Usagers : service de référence.** | Le fichier des usagers est commun à tous les agents : tout agent en écriture valide une fiche, vérifie des pièces ou modifie une organisation, quel que soit son secteur. | Service de référence déduit du type (et de la case « sportive ») ; fiches à valider et pièces à vérifier présentées au bon service. |
@@ -1089,6 +1091,33 @@ utilisable entre deux :
   pour les subventions, ce qui rend douteux un circuit sans avis. Le lot 6 attend les réponses
   des services : les questions en suspens, celles-ci comprises, sont réunies dans
   `docs/QUESTIONS-AUX-SERVICES.md` (et son PDF).
+
+- **Lot 6, livré le 1er janvier 2027** — Décision : plus d'avis individuel d'un élu dans
+  CityRésa (quel élu, au titre de quoi, avec quel risque de conflit d'intérêts ?). Ce que la
+  loi impose est la délibération du conseil municipal ; la commission prépare la décision.
+  Les entrées antérieures de ce chapitre qui décrivent l'« avis des élus » d'une subvention
+  (élus consultés par délégation, échéance et relance de l'avis, moment « À l'avis des élus »)
+  décrivent un état **remplacé** par celui-ci :
+  - un dossier porte **un avis, celui de la commission** : sens, montant proposé, date de
+    séance, observations, reportés par le service instructeur tant que le dossier est au
+    statut `avis` (libellé « Avis de la commission ») ; les avis d'élus déjà saisis sont
+    supprimés (table `subvention_avis` retirée par la migration) ;
+  - le **passage en commission est facultatif par circuit** (section « Parcours » d'un circuit
+    de subvention, `commission: false` dans sa définition) : sans lui, « En instruction »
+    mène au vote. Sans circuit, le dossier y passe. Table des passages et jalons dans
+    `src/lib/subventions.ts` ;
+  - le **vote porte la délibération** : date de la séance obligatoire, numéro, PDF joint
+    (document de nature `deliberation`) ; elle se complète après le vote, figure dans le
+    courriel de décision, sur le portail et dans l'export ;
+  - le vote exige l'avis de la commission quand le dossier lui a été soumis ; il est vérifié
+    avant de solliciter une étape du circuit ;
+  - le moment d'insertion « À l'avis des élus » disparaît : un circuit de subvention insère
+    ses étapes **avant le vote** et **avant le versement** ; la relance des avis en retard
+    et le tableau « Avis sur une subvention » de « Mes étapes » disparaissent avec lui ;
+  - le rôle **Élu** passe en **lecture** sur les subventions (il ne fige donc plus la
+    valorisation) ; il répond toujours aux visas que les circuits lui adressent.
+  Reste hors du lot : la convention d'objectifs au-delà de 23 000 € et son signataire
+  (question B5).
 
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la

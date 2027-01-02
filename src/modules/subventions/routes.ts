@@ -1,6 +1,6 @@
 /**
  * Les gestes du module ASSO (routes POST sous src/app/envoi/subventions) : dépôt,
- * modification, avis, transitions de statut, suppression.
+ * modification, avis de la commission, délibération, transitions de statut, suppression.
  */
 import { STATUTS_DU_MOMENT } from "@/lib/circuits";
 import { SUBVENTION_STATUS } from "@/lib/constantes";
@@ -9,14 +9,17 @@ import { champ, champOuNull, idOuNull, parseInt_ } from "@/lib/forms-util";
 import { montant } from "@/lib/libelles";
 import {
   changerStatutSubvention,
-  donnerAvis,
-  lireAvis,
+  controlerVote,
+  enregistrerAvisCommission,
+  enregistrerDeliberation,
+  lireAvisCommission,
+  lireDeliberation,
   lireSubvention,
   lireTransition,
   modifierSubvention,
   peutDecider,
   peutInstruire,
-  REFUS_ELU,
+  REFUS_ROLE,
   refusInstruction,
   supprimerSubvention,
 } from "@/modules/subventions/server";
@@ -66,12 +69,29 @@ export async function modifier(user: CurrentUser, id: number, form: FormData): P
   }
 }
 
-/** POST /subventions/[id]/avis */
+/** POST /subventions/[id]/avis : l'avis de la commission, reporté par le service instructeur. */
 export async function avis(user: CurrentUser, id: number, form: FormData): Promise<Response> {
-  const retour = suite(form, `/subventions/${id}#avis`);
+  const retour = suite(form, `/subventions/${id}#commission`);
   try {
-    await donnerAvis(id, lireAvis(form), user);
-    return redirigerAvecMessage(retour, "Votre avis est enregistré.", "success");
+    await exigerInstruction(user, id);
+    await enregistrerAvisCommission(id, lireAvisCommission(form), user);
+    return redirigerAvecMessage(retour, "L'avis de la commission est enregistré.", "success");
+  } catch (e) {
+    return erreur(e, retour);
+  }
+}
+
+/** POST /subventions/[id]/deliberation : la référence de la délibération d'un dossier voté. */
+export async function deliberation(
+  user: CurrentUser,
+  id: number,
+  form: FormData,
+): Promise<Response> {
+  const retour = suite(form, `/subventions/${id}#deliberation`);
+  try {
+    await exigerInstruction(user, id);
+    await enregistrerDeliberation(id, lireDeliberation(form), user);
+    return redirigerAvecMessage(retour, "La délibération est enregistrée.", "success");
   } catch (e) {
     return erreur(e, retour);
   }
@@ -86,6 +106,11 @@ export async function statut(user: CurrentUser, id: number, form: FormData): Pro
     if (nouveau === "votee" || nouveau === "refusee") {
       const { cloreEtapesOuvertes, verifierAvant } = await import("@/server/circuits");
       if (nouveau === "votee") {
+        const dossier = await prisma.subvention.findUnique({
+          where: { id },
+          select: { status: true, commissionAvis: true },
+        });
+        if (dossier) controlerVote(dossier, opts);
         const { porteurSubventionParId } = await import("@/server/circuits-subvention");
         const p = await porteurSubventionParId(id);
         try {
@@ -130,8 +155,8 @@ export async function statut(user: CurrentUser, id: number, form: FormData): Pro
     const s = await changerStatutSubvention(id, nouveau, user, opts);
     const messages: Record<string, string> = {
       instruction: `Demande ${s.numero} prise en instruction par ${user.name}.`,
-      avis: `Demande ${s.numero} soumise aux avis des élus.`,
-      votee: `Subvention ${s.numero} votée : l'association est prévenue.`,
+      avis: `Demande ${s.numero} soumise à la commission : reportez son avis sur le dossier.`,
+      votee: `Vote de la subvention ${s.numero} enregistré : l'association est prévenue.`,
       refusee: `Demande ${s.numero} refusée : l'association est prévenue.`,
       versee: `Subvention ${s.numero} marquée versée.`,
     };
@@ -180,7 +205,7 @@ export async function supprimer(user: CurrentUser, id: number): Promise<Response
 /** POST /subventions/nouvelle : commence le dossier d'une association (agent). */
 export async function commencerDossier(user: CurrentUser, form: FormData): Promise<Response> {
   try {
-    if (!peutDecider(user)) throw new UserFacingError(REFUS_ELU);
+    if (!peutDecider(user)) throw new UserFacingError(REFUS_ROLE);
     const organisationId = idOuNull(form, "organisation_id");
     if (!organisationId) throw new UserFacingError("Choisissez l'association demandeuse.");
     const exercice = parseInt_(form.get("exercice"), null);
@@ -292,7 +317,7 @@ export async function secteur(user: CurrentUser, id: number, form: FormData): Pr
 /** POST /subventions/campagnes/nouvelle */
 export async function campagneNouvelle(user: CurrentUser, form: FormData): Promise<Response> {
   try {
-    if (!peutDecider(user)) throw new UserFacingError(REFUS_ELU);
+    if (!peutDecider(user)) throw new UserFacingError(REFUS_ROLE);
     const c = await creerCampagne(lireCampagne(form), user);
     return redirigerAvecMessage("/subventions/campagnes", `${c.label} créée.`, "success");
   } catch (e) {
@@ -309,7 +334,7 @@ export async function campagneAction(
 ): Promise<Response> {
   const retour = "/subventions/campagnes";
   try {
-    if (!peutDecider(user)) throw new UserFacingError(REFUS_ELU);
+    if (!peutDecider(user)) throw new UserFacingError(REFUS_ROLE);
     if (action === "modifier") {
       await modifierCampagne(id, lireCampagne(form), user);
       return redirigerAvecMessage(retour, "Campagne modifiée.", "success");

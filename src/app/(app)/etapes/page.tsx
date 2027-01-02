@@ -6,7 +6,7 @@ import { SegTabs, VideBloc } from "@/components/liste";
 import { Chip } from "@/components/macros";
 import { NATURES, OBJETS } from "@/lib/circuits";
 import { lirePeriodeDelais } from "@/lib/circuits-delais";
-import { dateCourte, depuis, montant } from "@/lib/libelles";
+import { dateCourte, depuis } from "@/lib/libelles";
 import { VueDelais } from "@/modules/processus/delais";
 import { Logigramme, PastilleNature } from "@/modules/processus/vues";
 import {
@@ -16,7 +16,6 @@ import {
   optionsCriteres,
   referentiel,
 } from "@/server/circuits";
-import { avisAttendus } from "@/server/circuits-subvention";
 import { contextePage } from "@/server/page";
 
 export const metadata = { title: "Mes étapes - CityRésa" };
@@ -33,11 +32,7 @@ export default async function EtapesPage({
   const toutes = await etapesEnAttente(page.user, true);
   const miennes = toutes.filter((e) => e.pourMoi);
   const liste = vue === "toutes" ? toutes : miennes;
-  // Les avis que les circuits des subventions demandent aux élus.
-  const tousAvis = page.features.subventions ? await avisAttendus(page.user, true) : [];
-  const mesAvis = tousAvis.filter((a) => a.pourMoi);
-  const avis = vue === "toutes" ? tousAvis : mesAvis;
-  const nbPourMoi = miennes.length + mesAvis.length;
+  const nbPourMoi = miennes.length;
   const circuits =
     vue === "circuits"
       ? [
@@ -79,7 +74,7 @@ export default async function EtapesPage({
           {
             href: "/etapes?vue=toutes",
             label: "Toutes les étapes en attente",
-            count: toutes.length + tousAvis.length,
+            count: toutes.length,
             active: vue === "toutes",
             teinte: "muted",
           },
@@ -218,73 +213,13 @@ export default async function EtapesPage({
                 </tbody>
               </table>
             </div>
-          ) : avis.length ? null : (
+          ) : (
             <VideBloc
               icone="list-checks"
               titre={vue === "toutes" ? "Aucune étape en attente" : "Rien ne vous attend"}
               texte="Quand le circuit d'une demande prévoit une relecture, un avis ou un visa qui vous revient, il apparaît ici et vous êtes prévenu par la cloche."
             />
           )}
-          {avis.length ? (
-            <div className="table-responsive">
-              <table className="table table-hover align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th>Avis sur une subvention</th>
-                    <th>Dossier</th>
-                    <th className="text-end">Demandé</th>
-                    <th>Soumis aux élus</th>
-                    <th />
-                  </tr>
-                </thead>
-                <tbody>
-                  {avis.map((a) => (
-                    <tr key={`${a.id}-${a.libelle}`}>
-                      <td>
-                        <span className="cell2">
-                          <span>
-                            <strong>{a.libelle}</strong> <PastilleNature nature="avis" />
-                          </span>
-                          <small>{a.intervenant}</small>
-                        </span>
-                      </td>
-                      <td className="col-souple col-souple--large">
-                        <span className="cell2" style={{ whiteSpace: "normal" }}>
-                          <a href={`/subventions/${a.id}#avis`} className="fw-semibold">
-                            {a.numero} · {a.objet}
-                          </a>
-                          <small>
-                            {a.association} · exercice {a.exercice}
-                            {a.service ? ` · instruit par ${a.service}` : ""}
-                          </small>
-                        </span>
-                      </td>
-                      <td className="text-end tabular">{montant(a.montantDemande)}</td>
-                      <td>
-                        <span className="cell2">
-                          <span>{depuis(a.depuis)}</span>
-                          {a.echeanceAt ? (
-                            <Chip teinte={a.echeanceAt.getTime() < maintenant ? "red" : "slate"}>
-                              {a.echeanceAt.getTime() < maintenant ? "En retard · " : "Attendu le "}
-                              {dateCourte(a.echeanceAt)}
-                            </Chip>
-                          ) : null}
-                        </span>
-                      </td>
-                      <td className="text-end text-nowrap">
-                        <a
-                          href={`/subventions/${a.id}#avis`}
-                          className={`btn btn-sm ${a.pourMoi ? "btn-primary" : "btn-outline-secondary"}`}
-                        >
-                          {a.pourMoi ? "Donner mon avis" : "Voir"}
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
         </div>
       )}
 

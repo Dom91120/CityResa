@@ -22,6 +22,7 @@ import {
   NATURES,
   type Nature,
   type Objet,
+  passeEnCommission,
   RETENU,
   REUNIONS,
   type Referentiel,
@@ -195,7 +196,10 @@ export function Logigramme({
   objet?: Objet;
 }) {
   const service = definition.serviceId ? referentiel.services.get(definition.serviceId) : null;
-  const cycle = { ...CYCLES[objet], ...cycleDe(objet, definition.parcours) };
+  const cycle = {
+    ...CYCLES[objet],
+    ...cycleDe(objet, definition.parcours, passeEnCommission(definition)),
+  };
   // Les étapes d'une annulation ou d'une réquisition viennent après l'acceptation.
   const tardifs: readonly Moment[] = [
     "avant_annulation",
@@ -217,21 +221,15 @@ export function Logigramme({
           </strong>
           <span>
             {libelleIntervenant(e.intervenant, referentiel)}
-            {e.reunion !== "un" && e.moment !== "avis_elus"
-              ? ` · ${REUNIONS[e.reunion].court}`
-              : ""}
+            {e.reunion !== "un" ? ` · ${REUNIONS[e.reunion].court}` : ""}
             {e.delaiJours ? ` · sous ${e.delaiJours} j` : ""}
             {e.aEcheance === "accord" ? ` · ${A_ECHEANCE.accord.court}` : ""}
             {e.copie ? ` · en copie : ${libelleIntervenant(e.copie, referentiel)}` : ""}
             {e.consigne ? " · avec consigne" : ""}
             {e.joindre ? " · document joint" : ""}
-            {e.moment === "avis_elus"
-              ? " · consulté à la soumission aux élus"
-              : n.bloquante
-                ? ` · retient ${RETENU[e.moment]}`
-                : " · ne retient rien"}
+            {n.bloquante ? ` · retient ${RETENU[e.moment]}` : " · ne retient rien"}
           </span>
-          {e.moment === "avis_elus" ? null : <span>{MOMENTS[e.moment]}</span>}
+          <span>{MOMENTS[e.moment]}</span>
           <span className="logi-condition">
             <Icone nom="filter" taille={12} /> {decrireCondition(e.condition, libelles)}
           </span>

@@ -12,20 +12,25 @@ import {
   Section,
 } from "@/components/fiche";
 import { Icone } from "@/components/icones";
-import { Avatar, Chip, OuiNon, StatutSubvention, TypeOrganisation } from "@/components/macros";
+import { Chip, OuiNon, StatutSubvention, TypeOrganisation } from "@/components/macros";
 import { lienApercu } from "@/lib/apercu-pdf";
 import {
   AVIS_LABELS,
-  ROLE_LABELS,
   SUBVENTION_NATURES,
   SUBVENTION_STATUS,
   SUBVENTION_TYPES,
 } from "@/lib/constantes";
 import { etatPieces, FICHES, fichesIncompletes, numeroFiche } from "@/lib/dossier-subvention";
 import { nomRepresentant } from "@/lib/dossier-usager";
-import { dateCourte, dateHeure, depuis, montant, pluriel } from "@/lib/libelles";
+import { dateCourte, dateHeure, depuis, montant } from "@/lib/libelles";
 import { todayParisISO } from "@/lib/paris-time";
 import { planDe, ratioDemande, totaux } from "@/lib/plan-budget";
+import {
+  avisCommissionOuvert,
+  jalonsSubvention,
+  referenceDeliberation,
+  transitionsSubvention,
+} from "@/lib/subventions";
 import { CarteCircuit } from "@/modules/processus/dossier";
 import {
   ChipCampagne,
@@ -34,16 +39,13 @@ import {
   PiecesDossier,
 } from "@/modules/subventions/dossier-vues";
 import {
-  avisOuvert,
   chargerSubvention,
-  compterAvis,
   peutInstruire,
   TRANSITION_LIBELLES,
-  TRANSITIONS_SUBVENTION,
 } from "@/modules/subventions/server";
 import { ChipAvis, TypeSubvention } from "@/modules/subventions/vues";
 import { etatCircuit } from "@/server/circuits";
-import { consultation, porteurSubvention } from "@/server/circuits-subvention";
+import { commissionDuDossier, consultation, porteurSubvention } from "@/server/circuits-subvention";
 import { getSettings } from "@/server/config-store";
 import { prisma } from "@/server/db";
 import { docCategories, forParent } from "@/server/documents";
@@ -54,16 +56,8 @@ import { dossierDe, enRedaction, manquesDe, pourManques } from "@/server/subvent
 
 export const metadata = { title: "Dossier de subvention - CityRésa" };
 
-const ETAPES: { cle: string; label: string }[] = [
-  { cle: "brouillon", label: "Rédaction" },
-  { cle: "deposee", label: "Déposé" },
-  { cle: "instruction", label: "Instruction" },
-  { cle: "avis", label: "Avis des élus" },
-  { cle: "votee", label: "Voté" },
-  { cle: "versee", label: "Versé" },
-];
-
-function Frise({ status }: { status: string }) {
+function Frise({ status, commission }: { status: string; commission: boolean }) {
+  const ETAPES = jalonsSubvention(commission);
   if (status === "refusee")
     return (
       <div className="frise frise--grande">
@@ -121,12 +115,8 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
   const peutEditer = user.canEdit("subventions");
   const decide = peutInstruire(user, s);
   const circuit = page.features.processus ? await consultation(s) : null;
-  // Donner un avis : l'écriture sur les subventions et, si le circuit nomme les personnes
-  // consultées, en faire partie.
-  const peutAvis =
-    peutEditer &&
-    (!circuit?.restreinte || user.isAdmin || circuit.consultes.some((p) => p.id === user.id));
-  const donnes = new Set(s.avis.map((a) => a.authorId));
+  // Le circuit dit si le dossier passe par la commission avant le vote.
+  const commission = await commissionDuDossier(s);
   // Les étapes que le circuit place avant le vote (visa, relecture).
   const etapesVote = circuit ? await etatCircuit(porteurSubvention(s)) : null;
   const ici = `/subventions/${id}`;
@@ -135,18 +125,19 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
   const plan = planDe(org.sportive);
   const seuilCertification = (await getSettings()).VALORISATION_SEUIL_CERTIFICATION;
   const ctx = { s, d, sportive: org.sportive, plan, seuilCertification };
-  const pieces = documents.filter((x) => x.kind !== "dossier");
+  const pieces = documents.filter((x) => x.kind !== "dossier" && x.kind !== "deliberation");
+  const deliberations = documents.filter((x) => x.kind === "deliberation");
+  const votee = s.status === "votee" || s.status === "versee";
+  const refDeliberation = referenceDeliberation({
+    numero: s.deliberationNumero,
+    date: s.deliberationDate ? dateCourte(s.deliberationDate) : null,
+  });
   const pdfId = s.dossierDocumentId ?? documents.find((x) => x.kind === "dossier")?.id ?? null;
   const redaction = enRedaction(s);
   const incompletes = fichesIncompletes(manques);
-  const transitions = decide && !redaction ? (TRANSITIONS_SUBVENTION[s.status] ?? []) : [];
-  const monAvis = s.avis.find((a) => a.authorId === user.id) ?? null;
-  const compte = compterAvis(s.avis);
-  const montantsProposes = s.avis.map((a) => a.montant).filter((m): m is number => m !== null);
-  const montantSuggere = montantsProposes.length
-    ? Math.round((montantsProposes.reduce((a, b) => a + b, 0) / montantsProposes.length) * 100) /
-      100
-    : s.montantDemande;
+  const transitions = decide && !redaction ? transitionsSubvention(s.status, commission) : [];
+  // Le vote part du montant proposé par la commission, à défaut du montant demandé.
+  const montantSuggere = s.commissionMontant ?? s.montantDemande;
   const t = totaux(plan, { ...d.budget.charges, ...d.budget.produits });
   const ratio = ratioDemande(s.montantDemande, t.produitsDirects);
   const contactOrg = [nomRepresentant(org), org.email, org.phone].filter(Boolean).join(" · ");
@@ -235,14 +226,10 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
             libelle={`Export CSV de l'exercice ${s.exercice}`}
             icone="download"
           />,
-          user.canDelete("subventions") &&
-          ["brouillon", "deposee"].includes(s.status) &&
-          !s.avis.length ? (
+          user.canDelete("subventions") && ["brouillon", "deposee"].includes(s.status) ? (
             <MenuSep key="sep" />
           ) : null,
-          user.canDelete("subventions") &&
-          ["brouillon", "deposee"].includes(s.status) &&
-          !s.avis.length ? (
+          user.canDelete("subventions") && ["brouillon", "deposee"].includes(s.status) ? (
             <MenuPost
               key="supprimer"
               url={`${ici}/supprimer`}
@@ -291,6 +278,7 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
                 }
               />
               <Lu label="Décision le" valeur={s.decisionAt ? dateHeure(s.decisionAt) : null} />
+              <Lu label="Délibération" valeur={votee ? refDeliberation || null : null} />
               <Lu label="Versée le" valeur={s.verseAt ? dateCourte(s.verseAt) : null} />
               <Lu label="Note de décision" valeur={s.decisionNote} pleine pre />
             </Lus>
@@ -488,7 +476,7 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
           <div className="data-card">
             <Section titre="Instruction" icone="gavel">
               <div className="mb-3">
-                <Frise status={s.status} />
+                <Frise status={s.status} commission={commission || s.status === "avis"} />
               </div>
               <p className="text-muted small mb-3">
                 {redaction
@@ -496,9 +484,11 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
                   : s.status === "deposee"
                     ? "Dossier reçu : vérifiez les pièces, renvoyez-le s'il est incomplet, sinon prenez-le en instruction."
                     : s.status === "instruction"
-                      ? `En instruction${s.instructeur ? ` par ${s.instructeur}` : ""} : vérifiez le dossier puis soumettez-le aux élus.`
+                      ? `En instruction${s.instructeur ? ` par ${s.instructeur}` : ""} : vérifiez le dossier puis ${commission ? "soumettez-le à la commission" : "enregistrez le vote du conseil municipal (ce circuit ne passe pas par la commission)"}.`
                       : s.status === "avis"
-                        ? `Ouvert aux avis des élus (${pluriel(s.avis.length, "avis reçu", "avis reçus")}). Votez le montant ou refusez.`
+                        ? s.commissionAvis
+                          ? "La commission a rendu son avis : enregistrez le vote du conseil municipal, ou refusez."
+                          : "Soumis à la commission : reportez son avis ci-dessous, puis enregistrez le vote du conseil municipal."
                         : s.status === "votee"
                           ? `Voté${s.decisionAt ? ` le ${dateCourte(s.decisionAt)}` : ""} pour ${montant(s.montantAccorde ?? 0)} : marquez-le versé une fois le paiement effectué.`
                           : s.status === "versee"
@@ -546,17 +536,13 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
                   <Icone nom="lock" taille={13} /> Votre service instruit ce dossier, mais votre
                   rôle n'a pas l'écriture sur les subventions : demandez-la à un administrateur.
                 </p>
-              ) : !decide && s.serviceId && user.role !== "elu" ? (
+              ) : !decide && s.serviceId && peutEditer ? (
                 <p className="text-faint small mb-0">
                   <Icone nom="lock" taille={13} /> Ce dossier est instruit par{" "}
                   {s.service?.name ?? "un autre service"} : vous le consultez.
                 </p>
-              ) : !peutAvis ? (
+              ) : !decide ? (
                 <p className="text-faint small mb-0">Vous consultez ce dossier en lecture seule.</p>
-              ) : !decide && !redaction ? (
-                <p className="text-faint small mb-0">
-                  Donnez votre avis ci-dessous : la décision est enregistrée par les agents.
-                </p>
               ) : null}
             </Section>
           </div>
@@ -579,43 +565,11 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
                     : ""}
                 </p>
               ) : null}
-              {circuit.etapes.length ? (
-                <ul className="circuit-etapes">
-                  {circuit.etapes.map((e) => {
-                    const recu = e.attendus.some((p) => donnes.has(p.id));
-                    return (
-                      <li key={e.cle}>
-                        <div className="circuit-etape-titre">
-                          <strong>{e.libelle}</strong>
-                          <Chip
-                            teinte={recu ? "emerald" : s.status === "avis" ? "amber" : "slate"}
-                            dot
-                          >
-                            {recu
-                              ? "Avis donné"
-                              : s.status === "avis"
-                                ? "Avis attendu"
-                                : avisOuvert(s)
-                                  ? "À la soumission aux élus"
-                                  : "Sans avis"}
-                          </Chip>
-                        </div>
-                        <div className="circuit-etape-qui">
-                          {e.libelleIntervenant}
-                          {e.attendus.length
-                            ? ` : ${e.attendus.map((p) => p.name).join(", ")}`
-                            : " : personne n'est désigné"}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : (
-                <p className="text-muted small mb-0">
-                  Ce circuit ne nomme aucun élu : tout compte qui a l'écriture sur les subventions
-                  peut donner un avis.
-                </p>
-              )}
+              <p className="text-muted small mb-0">
+                {circuit.commission
+                  ? "Ce circuit passe par la commission : son avis est reporté sur le dossier avant le vote du conseil municipal."
+                  : "Ce circuit ne passe pas par la commission : de l'instruction au vote du conseil municipal."}
+              </p>
               {etapesVote ? (
                 <CarteCircuit
                   etat={etapesVote}
@@ -629,134 +583,243 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
               ) : null}
             </div>
           ) : null}
-          <div className="data-card" id="avis">
-            <Section
-              titre="Avis"
-              icone="users"
-              nb={s.avis.length}
-              droite={
-                s.avis.length
-                  ? (["favorable", "reserve", "defavorable"] as const).map((k) =>
-                      compte[k] ? (
-                        <Chip key={k} teinte={AVIS_LABELS[k].teinte}>
-                          {compte[k]} {AVIS_LABELS[k].label.toLowerCase()}
-                        </Chip>
-                      ) : null,
-                    )
-                  : undefined
-              }
-            >
-              {s.avis.length ? (
-                <ul className="liste-simple mb-3" style={{ margin: "0 -18px" }}>
-                  {s.avis.map((a) => {
-                    const nom = a.author
-                      ? `${a.author.firstName} ${a.author.lastName}`.trim()
-                      : "Auteur inconnu";
-                    return (
-                      <li key={a.id} style={{ alignItems: "flex-start" }}>
-                        <Avatar nom={nom} agent />
-                        <span className="cell2" style={{ flex: 1, whiteSpace: "normal" }}>
-                          <span className="d-flex align-items-center gap-2 flex-wrap">
-                            <strong>{nom}</strong>
-                            {a.author ? (
-                              <small>{ROLE_LABELS[a.author.role] ?? a.author.role}</small>
-                            ) : null}
-                            <ChipAvis avis={a.avis} />
-                            {a.montant !== null ? (
-                              <Chip teinte="slate">propose {montant(a.montant)}</Chip>
-                            ) : null}
-                          </span>
-                          {a.commentaire ? (
-                            <span
-                              className="mt-1"
-                              style={{ whiteSpace: "pre-wrap", color: "var(--body)" }}
-                            >
-                              {a.commentaire}
-                            </span>
-                          ) : null}
-                        </span>
-                        <span className="quand" title={dateHeure(a.createdAt)}>
-                          {depuis(a.createdAt)}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : (
-                <p className="text-muted small">
-                  {avisOuvert(s)
-                    ? "Aucun avis pour l'instant."
-                    : "Aucun avis n'a été donné sur ce dossier."}
-                </p>
-              )}
-              {peutAvis && avisOuvert(s) ? (
-                <form method="POST" action={`${ici}/avis`} className="mt-2" data-double-envoi>
-                  <input type="hidden" name="csrf_token" value={page.csrf} />
-                  <input type="hidden" name="next" value={`${ici}#avis`} />
-                  <div className="form-label">
-                    {monAvis ? "Modifier mon avis" : "Donner mon avis"}
-                  </div>
-                  <div className="grille grille-3">
-                    <div>
-                      <label className="form-label" htmlFor="a-avis">
-                        Avis <span className="req">*</span>
-                      </label>
-                      <select
-                        name="avis"
-                        id="a-avis"
-                        className="form-select form-select-sm"
-                        defaultValue={monAvis?.avis ?? ""}
-                        required
-                      >
-                        <option value="" disabled>
-                          Choisir…
-                        </option>
-                        {Object.entries(AVIS_LABELS).map(([v, l]) => (
-                          <option key={v} value={v}>
-                            {l.label}
+          {commission || s.commissionAvis || s.status === "avis" ? (
+            <div className="data-card" id="commission">
+              <Section
+                titre="Avis de la commission"
+                icone="users"
+                droite={s.commissionAvis ? <ChipAvis avis={s.commissionAvis} /> : undefined}
+              >
+                {s.commissionAvis ? (
+                  <Lus intitule="90px">
+                    <Lu
+                      label="Séance du"
+                      valeur={s.commissionDate ? dateCourte(s.commissionDate) : null}
+                      tiret
+                    />
+                    <Lu
+                      label="Montant proposé"
+                      valeur={s.commissionMontant !== null ? montant(s.commissionMontant) : null}
+                      tiret
+                    />
+                    <Lu label="Observations" valeur={s.commissionNote} pleine pre />
+                  </Lus>
+                ) : (
+                  <p className="text-muted small">
+                    {s.status === "avis"
+                      ? "La commission n'a pas encore rendu son avis, ou il n'est pas encore reporté ici."
+                      : votee || s.status === "refusee"
+                        ? "Aucun avis de la commission n'a été reporté sur ce dossier."
+                        : "L'avis se reporte une fois le dossier soumis à la commission."}
+                  </p>
+                )}
+                {decide && avisCommissionOuvert(s) ? (
+                  <form method="POST" action={`${ici}/avis`} className="mt-2" data-double-envoi>
+                    <input type="hidden" name="csrf_token" value={page.csrf} />
+                    <input type="hidden" name="next" value={`${ici}#commission`} />
+                    <div className="form-label">
+                      {s.commissionAvis
+                        ? "Corriger l'avis reporté"
+                        : "Reporter l'avis de la commission"}
+                    </div>
+                    <div className="grille grille-3">
+                      <div>
+                        <label className="form-label" htmlFor="a-avis">
+                          Avis <span className="req">*</span>
+                        </label>
+                        <select
+                          name="avis"
+                          id="a-avis"
+                          className="form-select form-select-sm"
+                          defaultValue={s.commissionAvis ?? ""}
+                          required
+                        >
+                          <option value="" disabled>
+                            Choisir…
                           </option>
-                        ))}
-                      </select>
+                          {Object.entries(AVIS_LABELS).map(([v, l]) => (
+                            <option key={v} value={v}>
+                              {l.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="form-label" htmlFor="a-date">
+                          Séance du <span className="req">*</span>
+                        </label>
+                        <input
+                          type="date"
+                          name="date"
+                          id="a-date"
+                          className="form-control form-control-sm"
+                          defaultValue={
+                            s.commissionDate
+                              ? s.commissionDate.toISOString().slice(0, 10)
+                              : todayParisISO()
+                          }
+                          max={todayParisISO()}
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="form-label" htmlFor="a-montant">
+                          Montant proposé (€)
+                        </label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          name="montant"
+                          id="a-montant"
+                          className="form-control form-control-sm"
+                          defaultValue={s.commissionMontant ?? ""}
+                          placeholder={String(s.montantDemande)}
+                        />
+                      </div>
+                      <div style={{ gridColumn: "1 / -1" }}>
+                        <label className="form-label" htmlFor="a-note">
+                          Observations de la commission
+                        </label>
+                        <textarea
+                          name="note"
+                          id="a-note"
+                          className="form-control form-control-sm"
+                          rows={3}
+                          defaultValue={s.commissionNote ?? ""}
+                          style={{ minHeight: 64 }}
+                        />
+                      </div>
                     </div>
-                    <div>
-                      <label className="form-label" htmlFor="a-montant">
-                        Montant proposé (€)
-                      </label>
-                      <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        name="montant"
-                        id="a-montant"
-                        className="form-control form-control-sm"
-                        defaultValue={monAvis?.montant ?? ""}
-                        placeholder={String(s.montantDemande)}
-                      />
+                    <div className="d-flex justify-content-end">
+                      <button type="submit" className="btn btn-sm btn-primary">
+                        <Icone nom="check" taille={14} />{" "}
+                        {s.commissionAvis ? "Corriger l'avis" : "Enregistrer l'avis"}
+                      </button>
                     </div>
-                    <div style={{ gridColumn: "1 / -1" }}>
-                      <label className="form-label" htmlFor="a-commentaire">
-                        Commentaire
-                      </label>
-                      <textarea
-                        name="commentaire"
-                        id="a-commentaire"
-                        className="form-control form-control-sm"
-                        rows={3}
-                        defaultValue={monAvis?.commentaire ?? ""}
-                        style={{ minHeight: 64 }}
-                      />
-                    </div>
-                  </div>
-                  <div className="d-flex justify-content-end">
-                    <button type="submit" className="btn btn-sm btn-primary">
-                      <Icone nom="check" taille={14} />{" "}
-                      {monAvis ? "Mettre à jour" : "Enregistrer mon avis"}
-                    </button>
-                  </div>
-                </form>
-              ) : null}
-            </Section>
-          </div>
+                  </form>
+                ) : null}
+              </Section>
+            </div>
+          ) : null}
+
+          {votee ? (
+            <div className="data-card" id="deliberation">
+              <Section titre="Délibération du conseil municipal" icone="gavel">
+                <Lus intitule="90px">
+                  <Lu
+                    label="Séance du"
+                    valeur={s.deliberationDate ? dateCourte(s.deliberationDate) : null}
+                    tiret
+                  />
+                  <Lu label="Numéro" valeur={s.deliberationNumero} tiret />
+                  <Lu
+                    label="Montant accordé"
+                    valeur={s.montantAccorde !== null ? montant(s.montantAccorde) : null}
+                  />
+                  <Lu
+                    label="Document"
+                    pleine
+                    valeur={
+                      deliberations.length ? (
+                        <span className="d-flex flex-column gap-1">
+                          {deliberations.map((doc) => (
+                            <a
+                              key={doc.id}
+                              href={lienApercu(
+                                `/documents/${doc.id}/view`,
+                                refDeliberation || "Délibération",
+                                ici,
+                              )}
+                            >
+                              <Icone nom="file-text" taille={13} /> {doc.filename}
+                            </a>
+                          ))}
+                        </span>
+                      ) : (
+                        <span className="text-faint">aucun PDF joint</span>
+                      )
+                    }
+                  />
+                </Lus>
+                {decide ? (
+                  <>
+                    <form
+                      method="POST"
+                      action={`${ici}/deliberation`}
+                      className="d-flex gap-2 align-items-end flex-wrap mt-3"
+                      data-double-envoi
+                    >
+                      <input type="hidden" name="csrf_token" value={page.csrf} />
+                      <input type="hidden" name="next" value={`${ici}#deliberation`} />
+                      <div>
+                        <label className="form-label" htmlFor="d-date">
+                          Séance du <span className="req">*</span>
+                        </label>
+                        <input
+                          type="date"
+                          name="deliberation_date"
+                          id="d-date"
+                          className="form-control form-control-sm"
+                          defaultValue={
+                            s.deliberationDate ? s.deliberationDate.toISOString().slice(0, 10) : ""
+                          }
+                          required
+                        />
+                      </div>
+                      <div style={{ flex: "1 1 140px" }}>
+                        <label className="form-label" htmlFor="d-numero">
+                          Numéro de la délibération
+                        </label>
+                        <input
+                          type="text"
+                          name="deliberation_numero"
+                          id="d-numero"
+                          className="form-control form-control-sm"
+                          maxLength={40}
+                          defaultValue={s.deliberationNumero ?? ""}
+                        />
+                      </div>
+                      <button type="submit" className="btn btn-sm btn-outline-secondary">
+                        <Icone nom="check" taille={14} /> Enregistrer
+                      </button>
+                    </form>
+                    {page.features.documents ? (
+                      <form
+                        method="POST"
+                        action="/documents/upload"
+                        encType="multipart/form-data"
+                        className="d-flex gap-2 align-items-end flex-wrap mt-3"
+                        data-double-envoi
+                      >
+                        <input type="hidden" name="csrf_token" value={page.csrf} />
+                        <input type="hidden" name="parent_kind" value="subvention" />
+                        <input type="hidden" name="parent_id" value={id} />
+                        <input type="hidden" name="kind" value="deliberation" />
+                        <input type="hidden" name="next" value={`${ici}#deliberation`} />
+                        <div style={{ flex: "1 1 200px" }}>
+                          <label className="form-label" htmlFor="d-fichier">
+                            Joindre le PDF de la délibération
+                          </label>
+                          <input
+                            type="file"
+                            name="file"
+                            id="d-fichier"
+                            accept="application/pdf"
+                            className="form-control form-control-sm"
+                            required
+                          />
+                        </div>
+                        <button type="submit" className="btn btn-sm btn-outline-secondary">
+                          <Icone nom="paperclip" taille={14} /> Joindre
+                        </button>
+                      </form>
+                    ) : null}
+                  </>
+                ) : null}
+              </Section>
+            </div>
+          ) : null}
 
           <div className="data-card">
             <Section
@@ -813,12 +876,12 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
       {transitions.includes("votee") ? (
         <ModalAction
           id="modal-votee"
-          titre={`Voter la subvention ${s.numero}`}
+          titre={`Vote de la subvention ${s.numero}`}
           action={`${ici}/statut`}
           csrf={page.csrf}
           bouton="Enregistrer le vote"
           icone="gavel"
-          aide={`Montant demandé : ${montant(s.montantDemande)}${montantsProposes.length ? ` · moyenne des montants proposés par les élus : ${montant(montantSuggere)}` : ""}. L'association recevra un courriel.`}
+          aide={`Reportez la délibération du conseil municipal. Montant demandé : ${montant(s.montantDemande)}${s.commissionMontant !== null ? ` · proposé par la commission : ${montant(s.commissionMontant)}` : ""}. L'association recevra un courriel.`}
         >
           <input type="hidden" name="statut" value="votee" />
           <input type="hidden" name="next" value={ici} />
@@ -838,9 +901,40 @@ export default async function SubventionPage({ params }: { params: Promise<{ id:
             />
             <div className="form-text">0 pour un vote sans attribution.</div>
           </div>
+          <div className="grille grille-2 mb-3">
+            <div>
+              <label className="form-label" htmlFor="v-date">
+                Séance du conseil municipal <span className="req">*</span>
+              </label>
+              <input
+                type="date"
+                name="deliberation_date"
+                id="v-date"
+                className="form-control"
+                defaultValue={todayParisISO()}
+                max={todayParisISO()}
+                required
+              />
+            </div>
+            <div>
+              <label className="form-label" htmlFor="v-numero">
+                Numéro de la délibération
+              </label>
+              <input
+                type="text"
+                name="deliberation_numero"
+                id="v-numero"
+                className="form-control"
+                maxLength={40}
+              />
+              <div className="form-text">
+                Peut se compléter plus tard, avec le PDF, sur le dossier voté.
+              </div>
+            </div>
+          </div>
           <div>
             <label className="form-label" htmlFor="v-note">
-              Note (délibération, conditions…)
+              Note (conditions, motifs…)
             </label>
             <textarea name="note" id="v-note" className="form-control" rows={3} />
           </div>

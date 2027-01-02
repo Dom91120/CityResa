@@ -1,8 +1,8 @@
 # Scénario 9 — Ce que voit et fait un élu
 
 **Ce que l'on va faire** — Pierre Durand, adjoint au maire, prépare une commission. On parcourt
-l'application avec son compte pour voir ce qu'un élu lit, les deux seules choses qu'il fait
-(donner un avis, répondre à un visa) et ce qu'il ne peut pas faire.
+l'application avec son compte pour voir ce qu'un élu lit, la seule chose qu'il fait
+(répondre à un visa qu'un circuit lui adresse) et ce qu'il ne peut pas faire.
 
 **Durée** — 10 minutes.
 
@@ -26,8 +26,7 @@ l'application avec son compte pour voir ce qu'un élu lit, les deux seules chose
 
    ✔ **Résultat attendu** : la page se recharge d'elle-même (le bouton **Appliquer** ne sert
    qu'aux **Bornes libres…**) et donne le volume de demandes, le taux d'acceptation, le taux
-   d'occupation par espace, les recettes et la valeur des mises à disposition gratuites pour la
-   période choisie.
+   d'occupation par espace et les recettes pour la période choisie.
 
 3. En haut à droite, cliquez sur **Classeur Excel**.
 
@@ -42,22 +41,20 @@ l'application avec son compte pour voir ce qu'un élu lit, les deux seules chose
 
 5. Dans le menu de gauche, cliquez sur **Valorisation**.
 
-   ✔ **Résultat attendu** : le total des aides par association. Pierre a aussi le bouton
-   **Figer l'exercice et déposer les attestations**, parce que le rôle Élu a l'écriture sur les
-   subventions. Ne cliquez pas dessus et notez ce point « À revoir » dans la grille de suivi :
-   ce geste revient au service.
+   ✔ **Résultat attendu** : le total des aides par association, en lecture. Pierre n'a pas
+   le bouton **Figer l'exercice et déposer les attestations** : le rôle Élu n'a que la lecture
+   sur les subventions, ce geste revient au service.
 
-## B. Agir : l'avis et le visa
+## B. Lire une subvention, répondre à un visa
 
-6. Dans le menu de gauche, cliquez sur **Subventions**, puis sur l'onglet **Avis**. Ouvrez un
-   dossier. Dans le bloc **Avis**, sous **Modifier mon avis** (le jeu de démonstration porte
-   déjà un avis de Pierre sur S270001 ; sur un dossier sans avis, le bloc s'appelle **Donner mon
-   avis**), choisissez un **Avis**, puis cliquez sur **Mettre à jour** (ou **Enregistrer mon
-   avis**). Si vous avez joué le scénario 8 jusqu'au vote, l'onglet **Avis** est
-   vide : ouvrez alors un dossier **Votée** de l'onglet **Toutes** et lisez son bloc **Avis**.
+6. Dans le menu de gauche, cliquez sur **Subventions**. Ouvrez un dossier **Versée** de
+   l'onglet **Toutes** (S260001, par exemple), puis le dossier S270001 de l'onglet **Avis**.
 
-   ✔ **Résultat attendu** : l'avis est enregistré. Avec le visa, c'est la seule autre action
-   de l'élu. Sur un dossier déjà voté, l'avis donné se lit mais ne se modifie plus.
+   ✔ **Résultat attendu** : sur le premier, Pierre lit l'**Avis de la commission** (sens,
+   séance, montant proposé, observations) et la **Délibération du conseil municipal** (séance,
+   numéro, montant accordé). Sur le second, soumis à la commission, l'avis n'est pas encore
+   reporté. Dans les deux cas aucun formulaire : « Vous consultez ce dossier en lecture
+   seule. » Les élus se prononcent en commission et au conseil, pas dans l'application.
 
 7. Dans le menu de gauche, cliquez sur **Mes étapes**.
 
@@ -79,8 +76,8 @@ l'application avec son compte pour voir ce qu'un élu lit, les deux seules chose
 ## Ce qu'il faut retenir
 
 - Un élu lit tout, partout ; il ne crée, ne décide et ne modifie rien.
-- Ses deux seules actions sont l'**avis** sur une subvention et le **visa** demandé par un
-  circuit.
+- Sa seule action est le **visa** qu'un circuit lui demande. Sur une subvention, il lit
+  l'avis de la commission et la délibération, reportés par le service ; il n'y saisit rien.
 - **Écart E3, traité en partie** : le module Processus et circuits permet de soumettre une
   acceptation, un refus, une annulation ou une réquisition à un avis ou à un visa d'élu. Le jeu
   de démonstration le fait pour la

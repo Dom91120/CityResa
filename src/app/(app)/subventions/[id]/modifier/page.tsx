@@ -71,7 +71,7 @@ export default async function ModifierSubventionPage({
         <PiedForm
           retour={retour}
           supprimer={
-            page.user.canDelete("subventions") && s.status === "deposee" && !s.avis.length
+            page.user.canDelete("subventions") && s.status === "deposee"
               ? `/subventions/${id}/supprimer`
               : null
           }

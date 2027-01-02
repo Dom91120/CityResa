@@ -121,12 +121,11 @@ export async function envoyerLienReinitialisation(email: string): Promise<void> 
 
 /** Ce qui retient un compte en base (0 partout = suppression possible). */
 export async function donneesLiees(userId: string): Promise<{ label: string; n: number }[]> {
-  const [reservations, assignees, messages, documents, avis, paiements] = await Promise.all([
+  const [reservations, assignees, messages, documents, paiements] = await Promise.all([
     prisma.reservation.count({ where: { userId } }),
     prisma.reservation.count({ where: { agentId: userId } }),
     prisma.message.count({ where: { authorId: userId } }),
     prisma.document.count({ where: { uploadedById: userId } }),
-    prisma.subventionAvis.count({ where: { authorId: userId } }),
     prisma.paiement.count({ where: { recordedById: userId } }),
   ]);
   return [
@@ -134,7 +133,6 @@ export async function donneesLiees(userId: string): Promise<{ label: string; n: 
     { label: "réservation(s) assignée(s)", n: assignees },
     { label: "message(s)", n: messages },
     { label: "pièce(s) déposée(s)", n: documents },
-    { label: "avis sur subvention", n: avis },
     { label: "paiement(s) enregistré(s)", n: paiements },
   ].filter((x) => x.n > 0);
 }

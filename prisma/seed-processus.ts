@@ -194,30 +194,17 @@ async function creerEtapesPasseesDemo(): Promise<number> {
 
 /**
  * Les circuits des subventions : les associations sportives sont instruites par le Service des
- * sports, les autres par la Vie associative ; l'avis est demandé à l'élu de la délégation.
+ * sports, les autres par la Vie associative ; tous passent par la commission avant le vote.
  * Les dossiers déjà déposés rejoignent leur circuit, sans trace dans leur historique.
  */
 async function creerCircuitsSubventionDemo(): Promise<number> {
   if ((await prisma.circuit.count({ where: { objet: "subvention" } })) > 0) return 0;
-  const [sports, vieAsso, communication, delegation] = await Promise.all([
+  const [sports, vieAsso, communication] = await Promise.all([
     prisma.service.findUnique({ where: { name: "Service des sports" } }),
     prisma.service.findUnique({ where: { name: "Vie associative" } }),
     prisma.service.findUnique({ where: { name: "Communication" } }),
-    prisma.delegation.findFirst({ orderBy: { id: "asc" } }),
   ]);
-  if (!sports || !vieAsso || !delegation) return 0;
-  const avisElu: Etape = {
-    cle: "avis-elu",
-    libelle: "Avis de l'élu délégué",
-    libelleUsager: "",
-    nature: "avis",
-    moment: "avis_elus",
-    intervenant: { type: "delegation", id: delegation.id },
-    condition: null,
-    delaiJours: 15,
-    reunion: "un",
-    aEcheance: "relance",
-  };
+  if (!sports || !vieAsso) return 0;
   // Avant de verser, la régie vise : le rôle Financier (Hélène Petit dans le jeu).
   const visaVersement: Etape = {
     cle: "visa-versement",
@@ -266,7 +253,7 @@ async function creerCircuitsSubventionDemo(): Promise<number> {
     {
       condition: regle({ champ: "sportive", op: "est", valeur: true }),
       serviceId: sports.id,
-      etapes: [avisElu],
+      etapes: [],
     },
   );
   await circuit(
@@ -280,7 +267,6 @@ async function creerCircuitsSubventionDemo(): Promise<number> {
       // Au-delà de 2 500 € demandés, la Communication relit le dossier avant le vote.
       etapes: communication
         ? [
-            avisElu,
             {
               cle: "relecture-vote",
               libelle: "Relecture par la Communication",
@@ -298,7 +284,7 @@ async function creerCircuitsSubventionDemo(): Promise<number> {
             },
             visaVersement,
           ]
-        : [avisElu, visaVersement],
+        : [visaVersement],
     },
   );
   const circuits = await circuitsEnService("subvention");

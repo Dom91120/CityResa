@@ -79,8 +79,20 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             return ok("Aiguillage enregistré dans le brouillon.");
           }
           case "parcours": {
+            if (c.objet === "subvention") {
+              const commission = coche(form, "commission");
+              // Le passage en commission est la règle : seul son retrait s'enregistre.
+              await enregistrerBrouillon(id, admin.name, ({ commission: _ancien, ...d }) =>
+                commission ? d : { ...d, commission: false as const },
+              );
+              return ok(
+                commission
+                  ? "Parcours enregistré dans le brouillon : les dossiers passent par la commission."
+                  : "Parcours enregistré dans le brouillon : de l'instruction au vote, sans commission.",
+              );
+            }
             if (c.objet !== "reservation")
-              throw new UserFacingError("Seul un circuit de réservation a un parcours.");
+              throw new UserFacingError("Une campagne de créneaux n'a pas de parcours à régler.");
             const parcours = parcoursDeReglages(
               reglagesDuFormulaire({
                 signature: coche(form, "signature"),

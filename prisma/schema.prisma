@@ -91,7 +91,6 @@ model User {
   notifications Notification[]
   espaces       EspaceGestionnaire[]
   documents     Document[]
-  avis          SubventionAvis[]
   paiements     Paiement[]
   paiementsEnLigne PaiementEnLigne[]
 
@@ -1318,7 +1317,7 @@ model Subvention {
   type           String       @default("fonctionnement") @db.VarChar(20)
   montantDemande Float        @default(0) @map("montant_demande")
   montantAccorde Float?       @map("montant_accorde")
-  /// brouillon | deposee | instruction | avis | votee | refusee | versee
+  /// brouillon | deposee | instruction | avis (avis de la commission) | votee | refusee | versee
   status         String       @default("deposee") @db.VarChar(12)
   budgetTotal    Float?       @map("budget_total")
   beneficiaires  Int?
@@ -1360,11 +1359,20 @@ model Subvention {
   /// Service instructeur, désigné par le circuit au dépôt du dossier.
   serviceId        Int?            @map("service_id")
   service          Service?        @relation(fields: [serviceId], references: [id], onDelete: SetNull)
-  /// Version du circuit suivie par le dossier (élus consultés).
+  /// Version du circuit suivie par le dossier (service instructeur, passage en commission).
   circuitVersionId Int?            @map("circuit_version_id")
   circuitVersion   CircuitVersion? @relation(fields: [circuitVersionId], references: [id], onDelete: SetNull)
 
-  avis      SubventionAvis[]
+  // ── Avis de la commission (quand le circuit du dossier y passe) ──
+  /// favorable | reserve | defavorable ; reporté par le service instructeur.
+  commissionAvis    String?   @map("commission_avis") @db.VarChar(12)
+  commissionMontant Float?    @map("commission_montant")
+  commissionDate    DateTime? @map("commission_date") @db.Date
+  commissionNote    String?   @map("commission_note")
+  // ── Délibération du conseil municipal qui attribue la subvention ──
+  deliberationDate   DateTime? @map("deliberation_date") @db.Date
+  deliberationNumero String?   @map("deliberation_numero") @db.VarChar(40)
+
   documents Document[]
   histories SubventionHistory[]
 
@@ -1405,23 +1413,6 @@ model SubventionHistory {
 
   @@index([subventionId])
   @@map("subvention_history")
-}
-
-/// Avis d'un élu ou d'un instructeur sur une demande de subvention.
-model SubventionAvis {
-  id           Int        @id @default(autoincrement())
-  subventionId Int        @map("subvention_id")
-  subvention   Subvention @relation(fields: [subventionId], references: [id], onDelete: Cascade)
-  authorId     String?    @map("author_id")
-  author       User?      @relation(fields: [authorId], references: [id])
-  /// favorable | defavorable | reserve
-  avis         String     @db.VarChar(12)
-  montant      Float?
-  commentaire  String?
-  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz
-
-  @@index([subventionId])
-  @@map("subvention_avis")
 }
 
 // ============================================================
