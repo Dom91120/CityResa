@@ -457,12 +457,12 @@ démonstration.
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
 59. Dans la rubrique **ADMINISTRATION**, cliquez sur **Processus et circuits**, puis ouvrez le
-    circuit **Subventions · associations sportives**. Dans la section **Parcours**, cliquez sur
-    **Modifier**, désactivez **Passer par la commission**, enregistrez, puis cliquez sur
+    circuit **Subventions · associations sportives**. Cliquez sur **Modifier le parcours**,
+    désactivez **Passer par la commission**, enregistrez, puis cliquez sur
     **Publier**.
 
-    ✔ **Résultat attendu** : la section **Parcours** indique « Pas de passage en commission » ;
-    le logigramme du circuit ne montre plus « Avis de la commission ».
+    ✔ **Résultat attendu** : le parcours du circuit ne montre plus « Avis de la commission » ;
+    sa première case de statut précise « pas de passage en commission ».
 
 60. Déconnectez-vous.
 

@@ -357,6 +357,55 @@ export const STATUTS_DU_MOMENT: Record<Moment, readonly string[]> = {
   avant_notification: ["instruction"],
 };
 
+/**
+ * Où un contrôle se dessine sur le parcours : avant la décision du dossier, ou après elle
+ * (annulation, réquisition, retenue, facture, versement).
+ */
+export type Emplacement = "avant" | "apres";
+const TARDIFS: readonly Moment[] = [
+  "avant_annulation",
+  "avant_requisition",
+  "avant_retenue",
+  "avant_facture",
+  "avant_versement",
+];
+export function emplacementDe(moment: Moment): Emplacement {
+  return TARDIFS.includes(moment) ? "apres" : "avant";
+}
+
+/** Les moments qu'un type de dossier admet à un emplacement du parcours. */
+export function momentsDe(objet: Objet, emplacement: Emplacement): Moment[] {
+  return INSERTION[objet].moments.filter((m) => emplacementDe(m) === emplacement);
+}
+
+/**
+ * Le voisin avec lequel un contrôle échange sa place : le précédent ou le suivant du même
+ * emplacement, puisque c'est là qu'ils se lisent l'un sous l'autre. Rien s'il est au bout.
+ */
+export function voisinDe(etapes: readonly Etape[], cle: string, sens: "monter" | "descendre") {
+  const i = etapes.findIndex((e) => e.cle === cle);
+  if (i < 0) return -1;
+  const ou = emplacementDe(etapes[i].moment);
+  const pas = sens === "monter" ? -1 : 1;
+  for (let j = i + pas; j >= 0 && j < etapes.length; j += pas)
+    if (emplacementDe(etapes[j].moment) === ou) return j;
+  return -1;
+}
+
+/** Les contrôles, celui-ci déplacé d'un rang parmi ceux de son emplacement. */
+export function deplacerEtape(
+  etapes: readonly Etape[],
+  cle: string,
+  sens: "monter" | "descendre",
+): Etape[] {
+  const i = etapes.findIndex((e) => e.cle === cle);
+  const j = voisinDe(etapes, cle, sens);
+  const suite = [...etapes];
+  if (j < 0) return suite;
+  [suite[i], suite[j]] = [suite[j], suite[i]];
+  return suite;
+}
+
 export function lireMoment(v: unknown, objet: Objet = "reservation"): Moment {
   const moments = INSERTION[objet].moments;
   return moments.includes(v as Moment) ? (v as Moment) : moments[0];

@@ -1929,6 +1929,14 @@ input[type="time"]::-webkit-datetime-edit-text { padding-top: 0; padding-bottom:
 .logi-etape { margin-left: 22px; border-style: dashed; }
 .logi-bloque { border-color: var(--amber-text); }
 .logi-condition { display: inline-flex; align-items: center; gap: 4px; }
+/* Fiche d'un circuit : chaque case porte ses boutons, et un contrôle s'ajoute là où il s'insère. */
+.logi-noeud > div:not(.logi-actions) { flex: 1; }
+.logi-noeud > .logi-actions { flex-direction: row; align-items: center; gap: 2px; flex: none; margin-left: auto; }
+.logi-noeud strong a { color: inherit; }
+.logi-noeud strong a:hover { color: var(--primary); }
+.logi-ajout { padding: 0; border-color: var(--line); background: transparent; }
+.logi-ajout a { display: flex; align-items: center; gap: 6px; flex: 1; padding: 7px 14px; border-radius: 12px; color: var(--muted); font-size: 0.8rem; font-weight: 500; }
+.logi-ajout a:hover { color: var(--primary); background: var(--primary-soft); }
 
 .condition-mode { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.84rem; margin-bottom: 12px; }
 .condition-groupe { border: 0; padding: 0; margin: 0 0 14px; }

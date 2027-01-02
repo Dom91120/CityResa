@@ -14,8 +14,10 @@ import {
   cycleDe,
   type Definition,
   decrireCondition,
+  deplacerEtape,
   type Etape,
   echeanceDe,
+  emplacementDe,
   etapesApplicables,
   etapesRetenant,
   etatEtape,
@@ -31,6 +33,7 @@ import {
   lireMoment,
   lireObjet,
   lireReunion,
+  momentsDe,
   passeEnCommission,
   type Referentiel,
   repartirEtapes,
@@ -38,6 +41,7 @@ import {
   STATUTS_DU_MOMENT,
   signaturePrevue,
   type Test,
+  voisinDe,
 } from "@/lib/circuits";
 import { PARCOURS_ORIGINE, parcoursDeReglages } from "@/lib/parcours-circuit";
 
@@ -833,5 +837,41 @@ describe("avant que le dossier existe (lot 5d)", () => {
     expect(signaturePrevue([circuit(2, regle("tous", espace("9")), sans)], { espace: "3" })).toBe(
       true,
     );
+  });
+});
+
+describe("emplacement des contrôles sur le parcours", () => {
+  const suite = [
+    etape({ cle: "a", moment: "avant_acceptation" }),
+    etape({ cle: "f", moment: "avant_facture" }),
+    etape({ cle: "r", moment: "avant_refus" }),
+    etape({ cle: "q", moment: "avant_requisition" }),
+  ];
+  const cles = (l: Etape[]) => l.map((e) => e.cle).join("");
+
+  it("place les contrôles avant ou après la décision", () => {
+    expect(emplacementDe("avant_acceptation")).toBe("avant");
+    expect(emplacementDe("avant_vote")).toBe("avant");
+    expect(emplacementDe("avant_facture")).toBe("apres");
+    expect(emplacementDe("avant_versement")).toBe("apres");
+  });
+
+  it("donne les moments qu'un type de dossier admet à chaque emplacement", () => {
+    expect(momentsDe("reservation", "avant")).toEqual(["avant_acceptation", "avant_refus"]);
+    expect(momentsDe("subvention", "avant")).toEqual(["avant_vote"]);
+    expect(momentsDe("subvention", "apres")).toEqual(["avant_versement"]);
+    expect(momentsDe("campagne", "apres")).toEqual([]);
+  });
+
+  it("déplace un contrôle parmi ceux de son emplacement, en sautant les autres", () => {
+    expect(cles(deplacerEtape(suite, "r", "monter"))).toBe("rfaq");
+    expect(cles(deplacerEtape(suite, "f", "descendre"))).toBe("aqrf");
+  });
+
+  it("laisse en place un contrôle au bout de son emplacement, ou inconnu", () => {
+    expect(voisinDe(suite, "a", "monter")).toBe(-1);
+    expect(voisinDe(suite, "q", "descendre")).toBe(-1);
+    expect(cles(deplacerEtape(suite, "a", "monter"))).toBe("afrq");
+    expect(cles(deplacerEtape(suite, "x", "monter"))).toBe("afrq");
   });
 });

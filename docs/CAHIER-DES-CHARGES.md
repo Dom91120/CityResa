@@ -1131,6 +1131,7 @@ utilisable entre deux :
   (« Objet » et lots livrés) gardent le mot « étape » de leur époque : lire « contrôle ».
 
 - **Seconde pastille réduite à son icône, le 2 janvier 2027** — La pastille qui suit celle du
+- **Fiche d'un circuit fusionnée, le 2 janvier 2027** — La fiche montrait les mêmes réglages deux fois : en sections (aiguillage, parcours, contrôles) et en logigramme. Elle n'a plus qu'un dessin, le parcours du dossier, qui se règle sur place : bouton de l'aiguillage dans sa case, réglages du parcours dits dans la case de statut qu'ils touchent, flèches, crayon et corbeille sur chaque contrôle, et un bouton d'ajout avant et après la décision, qui ouvre le formulaire avec le moment déjà choisi. Les flèches déplacent un contrôle parmi ceux du même endroit du parcours (`deplacerEtape`, `src/lib/circuits.ts`). L'onglet « Circuits en service » garde le même dessin, sans boutons.
   statut (complément demandé, en bleu ; contrôle attendu, en orange) ne porte plus de texte :
   la bulle à point d'interrogation seule, partout où elle apparaît. Le mot (« Complément »,
   « Visa ») reste lu par les lecteurs d'écran, le détail à l'infobulle.

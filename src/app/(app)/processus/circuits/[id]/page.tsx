@@ -1,40 +1,13 @@
 import { notFound } from "next/navigation";
-import {
-  BoutonOuvrir,
-  Entete,
-  Lu,
-  Lus,
-  MenuLien,
-  MenuPost,
-  ModalAction,
-  Section,
-} from "@/components/fiche";
+import { BoutonOuvrir, Entete, MenuLien, MenuPost, ModalAction, Section } from "@/components/fiche";
 import { Champ, Grille, Interrupteur } from "@/components/formulaire";
 import { Icone } from "@/components/icones";
 import { Chip } from "@/components/macros";
-import {
-  CYCLES,
-  comparer,
-  controler,
-  decrireCondition,
-  INSERTION,
-  libelleIntervenant,
-  MOMENTS,
-  OBJETS,
-  passeEnCommission,
-} from "@/lib/circuits";
-import { RESERVATION_STATUS, SUBVENTION_STATUS } from "@/lib/constantes";
+import { CYCLES, comparer, controler, OBJETS, passeEnCommission, voisinDe } from "@/lib/circuits";
 import { dateHeure } from "@/lib/libelles";
-import {
-  decrireReglages,
-  estParcoursOrigine,
-  parcoursEffectif,
-  reglagesDeParcours,
-  statutsDe,
-} from "@/lib/parcours-circuit";
-import { jalonsSubvention } from "@/lib/subventions";
+import { decrireReglages, parcoursEffectif, reglagesDeParcours } from "@/lib/parcours-circuit";
 import { chargerCircuit } from "@/modules/processus/server";
-import { Logigramme, PastilleNature } from "@/modules/processus/vues";
+import { Logigramme } from "@/modules/processus/vues";
 import { libellesDe, optionsCriteres, referentiel } from "@/server/circuits";
 import { prisma } from "@/server/db";
 import { idDeRoute } from "@/server/guards";
@@ -77,6 +50,23 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
   const changements =
     c.brouillon && c.definitionPubliee ? comparer(c.definitionPubliee, def, ref) : [];
   const service = def.serviceId ? ref.services.get(def.serviceId) : null;
+  // Les réglages du parcours se lisent dans la case du logigramme qu'ils touchent.
+  const dit = (label: string) => {
+    const l = reglages ? decrireReglages(reglages).find((x) => x.label === label) : null;
+    return l ? [`${l.label} : ${l.valeur.charAt(0).toLowerCase()}${l.valeur.slice(1)}`] : [];
+  };
+  const notes =
+    c.objet === "reservation"
+      ? reglages
+        ? { depart: [...dit("Naissance"), ...dit("Complément")], fin: dit("Convention") }
+        : {
+            depart: [
+              "Parcours personnalisé, venu d'un import : il ne correspond à aucun réglage de l'écran « Modifier le parcours ».",
+            ],
+          }
+      : c.objet === "subvention" && passeEnCommission(def)
+        ? { depart: ["Commission : le dossier lui est soumis avant le vote."] }
+        : undefined;
   const bouton = (action: string, cle: string, icone: string, titre: string, danger = false) =>
     !ecrit ? null : (
       <form method="POST" action={ici} className="d-inline">
@@ -215,151 +205,59 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
         </div>
       ) : null}
 
-      <div className="fiche-colonnes">
-        <div className="data-card">
-          <Section
-            titre="Aiguillage"
-            icone="git-fork"
-            droite={
-              ecrit ? (
+      <div className="data-card">
+        <Section
+          titre={
+            c.brouillon
+              ? `Parcours du dossier · brouillon v${c.brouillon.numero}`
+              : "Parcours du dossier"
+          }
+          icone="workflow"
+          droite={
+            ecrit && c.objet !== "campagne" ? (
+              <a href={`${ici}/parcours`} className="btn btn-sm btn-outline-secondary">
+                <Icone nom="pencil" taille={13} /> Modifier le parcours
+              </a>
+            ) : undefined
+          }
+        >
+          <Logigramme
+            definition={def}
+            referentiel={ref}
+            libelles={libelles}
+            parDefaut={c.parDefaut}
+            objet={c.objet}
+            reglage={{
+              entree: [
+                ...(c.parDefaut ? [] : [`Ordre d'examen : ${c.position}`]),
+                service
+                  ? `Confié à : ${service.name}`
+                  : `Aucun service : ${CYCLES[c.objet].sansService}`,
+              ],
+              actionsEntree: ecrit ? (
                 <a href={`${ici}/aiguillage`} className="btn btn-sm btn-outline-secondary">
                   <Icone nom="pencil" taille={13} /> Modifier
                 </a>
-              ) : undefined
-            }
-          >
-            <Lus colonnes={1} intitule="110px">
-              <Lu
-                label="Reçoit"
-                valeur={
-                  c.parDefaut
-                    ? "Tout dossier qu'aucun autre circuit ne prend"
-                    : decrireCondition(def.condition, libelles, "Aucune règle pour l'instant")
-                }
-              />
-              {c.parDefaut ? null : <Lu label="Ordre d'examen" valeur={String(c.position)} />}
-              <Lu
-                label="Confié à"
-                valeur={service ? service.name : `Aucun service : ${CYCLES[c.objet].sansService}`}
-              />
-              <Lu label="Dossiers" valeur={`${nbDossiers} dossier(s) ont suivi ce circuit`} />
-            </Lus>
-          </Section>
-
-          {c.objet === "reservation" ? (
-            <Section
-              titre="Parcours"
-              icone="route"
-              droite={
-                ecrit ? (
-                  <a href={`${ici}/parcours`} className="btn btn-sm btn-outline-secondary">
-                    <Icone nom="pencil" taille={13} /> Modifier
-                  </a>
-                ) : undefined
-              }
-            >
-              {reglages ? (
-                <Lus colonnes={1} intitule="110px">
-                  {decrireReglages(reglages).map((l) => (
-                    <Lu key={l.label} label={l.label} valeur={l.valeur} />
-                  ))}
-                </Lus>
-              ) : (
-                <p className="small mb-2">
-                  Parcours <strong>personnalisé</strong>, venu d'un import : il ne correspond à
-                  aucun réglage de cet écran.
-                </p>
-              )}
-              <div className="pastilles mt-2">
-                {statutsDe(parcours).map((s) => (
-                  <Chip key={s} teinte={RESERVATION_STATUS[s].teinte}>
-                    {RESERVATION_STATUS[s].label}
-                  </Chip>
-                ))}
-              </div>
-              <p className="text-muted small mb-0 mt-2">
-                {estParcoursOrigine(parcours)
-                  ? "Cycle complet : les statuts qu'un dossier de ce circuit peut prendre."
-                  : "Parcours réduit : les statuts qu'un dossier de ce circuit peut prendre."}
-              </p>
-            </Section>
-          ) : null}
-
-          {c.objet === "subvention" ? (
-            <Section
-              titre="Parcours"
-              icone="route"
-              droite={
-                ecrit ? (
-                  <a href={`${ici}/parcours`} className="btn btn-sm btn-outline-secondary">
-                    <Icone nom="pencil" taille={13} /> Modifier
-                  </a>
-                ) : undefined
-              }
-            >
-              <Lus colonnes={1} intitule="110px">
-                <Lu
-                  label="Commission"
-                  valeur={
-                    passeEnCommission(def)
-                      ? "Le dossier lui est soumis avant le vote"
-                      : "Pas de passage en commission"
-                  }
-                />
-              </Lus>
-              <div className="pastilles mt-2">
-                {jalonsSubvention(passeEnCommission(def))
-                  .filter((j) => j.cle !== "brouillon")
-                  .map((j) => (
-                    <Chip key={j.cle} teinte={SUBVENTION_STATUS[j.cle].teinte}>
-                      {SUBVENTION_STATUS[j.cle].label}
-                    </Chip>
-                  ))}
-              </div>
-              <p className="text-muted small mb-0 mt-2">
-                {passeEnCommission(def)
-                  ? "Cycle complet : les statuts qu'un dossier de ce circuit peut prendre (ou « Refusée »)."
-                  : "Parcours réduit : de l'instruction au vote du conseil municipal (ou « Refusée »)."}
-              </p>
-            </Section>
-          ) : null}
-
-          <Section
-            titre={INSERTION[c.objet].titre}
-            icone="list-checks"
-            nb={def.etapes.length}
-            droite={
-              ecrit ? (
-                <a href={`${ici}/etape`} className="btn btn-sm btn-outline-secondary">
-                  <Icone nom="plus" taille={13} /> Ajouter
-                </a>
-              ) : undefined
-            }
-          >
-            {def.etapes.length ? (
-              <ul className="liste-simple mb-0" style={{ margin: "0 -18px" }}>
-                {def.etapes.map((e, i) => (
-                  <li key={e.cle}>
-                    <span className="cell2" style={{ flex: 1, whiteSpace: "normal" }}>
-                      <span>
-                        <a href={`${ici}/etape?cle=${e.cle}`} className="fw-semibold">
-                          {e.libelle}
-                        </a>{" "}
-                        <PastilleNature nature={e.nature} />
-                      </span>
-                      <small>
-                        {MOMENTS[e.moment]} · {libelleIntervenant(e.intervenant, ref)} · si :{" "}
-                        {decrireCondition(e.condition, libelles, "toujours").toLowerCase()}
-                        {e.delaiJours ? ` · sous ${e.delaiJours} j` : ""}
-                      </small>
-                    </span>
-                    <span className="row-actions">
-                      {i > 0
+              ) : null,
+              notes,
+              lienEtape: ecrit ? (e) => `${ici}/etape?cle=${e.cle}` : undefined,
+              actionsEtape: ecrit
+                ? (e) => (
+                    <>
+                      {voisinDe(def.etapes, e.cle, "monter") >= 0
                         ? bouton("monter", e.cle, "chevron-up", `Monter « ${e.libelle} »`)
                         : null}
-                      {i < def.etapes.length - 1
+                      {voisinDe(def.etapes, e.cle, "descendre") >= 0
                         ? bouton("descendre", e.cle, "chevron-down", `Descendre « ${e.libelle} »`)
                         : null}
+                      <a
+                        href={`${ici}/etape?cle=${e.cle}`}
+                        className="btn btn-ghost btn-icone btn-sm"
+                        title={`Modifier « ${e.libelle} »`}
+                        aria-label={`Modifier « ${e.libelle} »`}
+                      >
+                        <Icone nom="pencil" taille={14} />
+                      </a>
                       {bouton(
                         "etape-supprimer",
                         e.cle,
@@ -367,63 +265,50 @@ export default async function CircuitPage({ params }: { params: Promise<{ id: st
                         `Retirer « ${e.libelle} »`,
                         true,
                       )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-muted small mb-0">{CYCLES[c.objet].sansEtape}</p>
-            )}
-          </Section>
+                    </>
+                  )
+                : undefined,
+              ajout: ecrit ? (m) => `${ici}/etape?moment=${m}` : undefined,
+            }}
+          />
+          <p className="text-muted small mb-0 mt-3">
+            {def.etapes.length ? "" : `${CYCLES[c.objet].sansEtape} `}
+            {nbDossiers} dossier(s) ont suivi ce circuit.
+          </p>
+        </Section>
 
-          <Section titre="Versions" icone="history" nb={c.versions.length} ouverte={false}>
-            <ul className="liste-simple mb-0" style={{ margin: "0 -18px" }}>
-              {c.versions.map((v) => (
-                <li key={v.id}>
-                  <span className="cell2" style={{ flex: 1, whiteSpace: "normal" }}>
-                    <span>
-                      Version {v.numero}{" "}
-                      <Chip teinte={STATUTS[v.status]?.[1] ?? "slate"}>
-                        {STATUTS[v.status]?.[0] ?? v.status}
-                      </Chip>
-                    </span>
-                    <small>
-                      {v.publieAt
-                        ? `publiée le ${dateHeure(v.publieAt)} par ${v.publiePar ?? "—"}`
-                        : `créée le ${dateHeure(v.createdAt)} par ${v.createdBy ?? "—"}`}
-                      {v.note ? ` · ${v.note}` : ""}
-                    </small>
+        <Section titre="Versions" icone="history" nb={c.versions.length} ouverte={false}>
+          <ul className="liste-simple mb-0" style={{ margin: "0 -18px" }}>
+            {c.versions.map((v) => (
+              <li key={v.id}>
+                <span className="cell2" style={{ flex: 1, whiteSpace: "normal" }}>
+                  <span>
+                    Version {v.numero}{" "}
+                    <Chip teinte={STATUTS[v.status]?.[1] ?? "slate"}>
+                      {STATUTS[v.status]?.[0] ?? v.status}
+                    </Chip>
                   </span>
-                  {ecrit && v.status === "archivee" && !c.brouillon ? (
-                    <form method="POST" action={ici}>
-                      <input type="hidden" name="csrf_token" value={page.csrf} />
-                      <input type="hidden" name="action" value="reprendre" />
-                      <input type="hidden" name="version" value={v.id} />
-                      <button type="submit" className="btn btn-sm btn-outline-secondary">
-                        Reprendre en brouillon
-                      </button>
-                    </form>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </Section>
-        </div>
-
-        <div className="data-card">
-          <Section
-            titre={c.brouillon ? `Logigramme · brouillon v${c.brouillon.numero}` : "Logigramme"}
-            icone="workflow"
-          >
-            <Logigramme
-              definition={def}
-              referentiel={ref}
-              libelles={libelles}
-              parDefaut={c.parDefaut}
-              objet={c.objet}
-            />
-          </Section>
-        </div>
+                  <small>
+                    {v.publieAt
+                      ? `publiée le ${dateHeure(v.publieAt)} par ${v.publiePar ?? "—"}`
+                      : `créée le ${dateHeure(v.createdAt)} par ${v.createdBy ?? "—"}`}
+                    {v.note ? ` · ${v.note}` : ""}
+                  </small>
+                </span>
+                {ecrit && v.status === "archivee" && !c.brouillon ? (
+                  <form method="POST" action={ici}>
+                    <input type="hidden" name="csrf_token" value={page.csrf} />
+                    <input type="hidden" name="action" value="reprendre" />
+                    <input type="hidden" name="version" value={v.id} />
+                    <button type="submit" className="btn btn-sm btn-outline-secondary">
+                      Reprendre en brouillon
+                    </button>
+                  </form>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </Section>
       </div>
 
       {ecrit ? (

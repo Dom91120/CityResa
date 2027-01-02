@@ -555,7 +555,7 @@ budget.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| a | Administrateur | **Processus et circuits** › **Subventions · associations sportives** › section **Parcours** › **Modifier** : désactivez **Passer par la commission**, enregistrez, **Publier** (ch. 12.7). | Le logigramme ne montre plus « Avis de la commission » ; la section Parcours indique « Pas de passage en commission ». |
+| a | Administrateur | **Processus et circuits** › **Subventions · associations sportives** › **Modifier le parcours** : désactivez **Passer par la commission**, enregistrez, **Publier** (ch. 12.7). | Le parcours du circuit ne montre plus « Avis de la commission » ; sa première case de statut précise « pas de passage en commission ». |
 | b | Karim | Sur S270002 encore **Déposé** (rechargez le jeu si vous avez joué la variante précédente) : enregistrez le **Secteur d'instruction** « Sport », puis **Prendre en instruction**. | Le secteur enregistré fait aiguiller le dossier de nouveau : il prend la version publiée à l'instant (un dossier garde sinon celle de son dépôt). La frise n'a pas de jalon « Commission » ; le bouton est **Enregistrer le vote**, pas **Soumettre à la commission**. |
 | c | Karim | **Enregistrer le vote** avec la date de la séance. | Votée, sans passage par la commission ; la fiche n'affiche pas le bloc « Avis de la commission ». Réactivez ensuite la commission sur le circuit et publiez. |
 
@@ -711,7 +711,7 @@ le décrit, on le simule, on le publie, on le vérifie.
 | --- | --- | --- | --- |
 | 1 | Administrateur | **Processus et circuits** (ch. 12.6) : lisez les cinq circuits de réservation et leur ordre (la liste en compte huit, avec celui des campagnes de créneaux et les deux des subventions). | Quatre circuits à règle, « Terrain multisport · réservation simple » en tête, puis le Circuit standard « par défaut ». |
 | 2 | Administrateur | Onglet **Services** › crayon de **Communication** : vérifiez que le compte de suppléance du scénario 10 est coché ; laissez « Communication Suivi » hors du service. | Quatre membres : Camille, Nadia, Sophie et le compte de suppléance (colonne des membres : « … +1 »). |
-| 3 | Administrateur | Circuit **Salles · associations** › **Contrôles** › **Ajouter** : « Relecture par la Communication », nature Relecture, qui répond : le service Communication, délai 3 jours ; critère « Événement ouvert au public » : Oui. | Le circuit passe en **Brouillon v2** ; le bandeau dit « prêt à être publié » et ce qui a changé ; le logigramme montre le nouveau contrôle. |
+| 3 | Administrateur | Circuit **Salles · associations** › **Ajouter un contrôle avant la décision** : « Relecture par la Communication », nature Relecture, qui répond : le service Communication, délai 3 jours ; critère « Événement ouvert au public » : Oui. | Le circuit passe en **Brouillon v2** ; le bandeau dit « prêt à être publié » et ce qui a changé ; le nouveau contrôle est dessiné sur le parcours, avant « Acceptée ». |
 | 4 | Administrateur | Créez un service d'essai sans membre, tentez le même contrôle avec lui, puis **Publier**. Supprimez ensuite le contrôle d'essai. | Publication refusée : « le service n'a aucun membre ». |
 | 5 | Administrateur | **Simuler**, numéro d'un dossier d'association ouvert au public, case **Avec les brouillons**. | Circuit retenu, raison de l'écart des autres, contrôle « Relecture » qui s'ouvrirait et personnes sollicitées. Sans la case : le contrôle n'apparaît pas. |
 | 5a | Administrateur | Toujours dans **Simuler** : videz le numéro et choisissez la campagne « Créneaux annuels 2026-2027 ». | Circuit « Campagnes de créneaux », conduite par la Vie associative, visa de l'élu avant de prévenir les demandeurs. |
@@ -753,10 +753,10 @@ le décrit, on le simule, on le publie, on le vérifie.
 
 | # | Qui | Action | Constat |
 | --- | --- | --- | --- |
-| a | Administrateur | Circuit **Terrain multisport · réservation simple** : lisez la section **Parcours**. | Convention : « Aucune à signer… » ; Complément : « Non prévu… » ; Naissance : « Selon l'espace… ». Sept pastilles de statut, sans « Complément demandé » ni « Signée » ; « Parcours réduit ». Le **logigramme** se termine par « Confirmée · Terminée » et sa première case précise « sans demande de complément ». |
-| b | Administrateur | Circuit **Équipements sportifs** › **Parcours** › **Modifier** : désactivez **Faire signer une convention**, **Enregistrer**. | « Parcours enregistré dans le brouillon (sans convention à signer). » Le circuit passe en **Brouillon v2** ; le bandeau dit « Depuis la v1 : Parcours modifié (sans convention à signer). » ; la pastille « Signée » a quitté la section ; le logigramme du brouillon se termine par « Confirmée · Terminée ». |
+| a | Administrateur | Circuit **Terrain multisport · réservation simple** : lisez le **Parcours du dossier**. | Première case de statut : « sans demande de complément », « Naissance : selon l'espace… », « Complément : non prévu… ». Dernière case : « Confirmée · Terminée », « Convention : aucune à signer… ». |
+| b | Administrateur | Circuit **Équipements sportifs** › **Modifier le parcours** : désactivez **Faire signer une convention**, **Enregistrer**. | « Parcours enregistré dans le brouillon (sans convention à signer). » Le circuit passe en **Brouillon v2** ; le bandeau dit « Depuis la v1 : Parcours modifié (sans convention à signer). » ; le parcours, intitulé « Parcours du dossier · brouillon v2 », se termine par « Confirmée · Terminée ». |
 | c | Administrateur | **Simuler**, numéro R260007, case **Avec les brouillons**. Puis sans la case. | Sous le circuit retenu, **Parcours** : « Parcours réduit : sans convention à signer » ; sans la case : « Cycle complet ». |
-| d | Administrateur | Sur le circuit, menu « … » › **Abandonner le brouillon**. | « Brouillon abandonné : le circuit reste sur la version en service. » La section Parcours redit « À signer… ». |
+| d | Administrateur | Sur le circuit, menu « … » › **Abandonner le brouillon**. | « Brouillon abandonné : le circuit reste sur la version en service. » La dernière case redit « Convention : à signer… ». |
 
 **Règles illustrées** — un circuit se modifie en brouillon et ne s'applique qu'une fois publié ;
 le parcours d'un circuit de réservation se règle par trois questions et fait partie de la version ;

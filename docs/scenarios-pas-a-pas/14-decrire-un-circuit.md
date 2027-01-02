@@ -52,10 +52,12 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 4. Cliquez sur l'onglet **Circuits**, puis sur le circuit **Salles · associations**.
 
-   ✔ **Résultat attendu** : la fiche du circuit, avec les sections **Aiguillage**, **Contrôles du
-   circuit** et **Versions**, et le **Logigramme**. L'en-tête porte « v1 en service ».
+   ✔ **Résultat attendu** : la fiche du circuit, avec le **Parcours du dossier** (la case
+   **Aiguillage**, les cases de statut, le contrôle « Visa réquisition » en pointillé) et la
+   section **Versions**. L'en-tête porte « v1 en service ».
 
-5. Dans la section **Contrôles du circuit**, cliquez sur **Ajouter**.
+5. Entre les cases « Demande reçue » et « Acceptée », cliquez sur **Ajouter un contrôle avant
+   la décision**.
 
    ✔ **Résultat attendu** : la page **Nouveau contrôle** s'ouvre.
 
@@ -72,7 +74,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
    ✔ **Résultat attendu** : de retour sur la fiche, le circuit porte la pastille **Brouillon
    v2**. Le bandeau dit « Brouillon prêt à être publié. » et, sur la ligne « Depuis la v1 »,
-   ce qui a changé. Le logigramme montre le nouveau contrôle.
+   ce qui a changé. Le nouveau contrôle est dessiné sur le parcours, avant « Acceptée ».
 
 ## C. Un contrôle sans personne pour y répondre
 
@@ -95,7 +97,7 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
    ✔ **Résultat attendu** : le message « Publication impossible. » rappelle que le service n'a
    aucun membre. Le circuit reste en « v1 en service ».
 
-10. Dans la section **Contrôles du circuit**, cliquez sur la corbeille du contrôle « Relecture
+10. Sur le parcours, cliquez sur la corbeille du contrôle « Relecture
     d'essai » et confirmez.
 
     ✔ **Résultat attendu** : le contrôle d'essai est retiré ; le bandeau redevient « Brouillon
@@ -273,7 +275,8 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     ✔ **Résultat attendu** : la colonne **Suppléance** de la Vie associative indique la
     Communication et la période.
 
-35. Ouvrez le circuit **Salles · associations**, section **Contrôles du circuit** › **Ajouter**.
+35. Ouvrez le circuit **Salles · associations** et cliquez sur **Ajouter un contrôle avant la
+    décision**.
     Saisissez un **Libellé** (par exemple `Relecture par le service`), la **Nature**
     Relecture et, dans **Qui répond**, groupe « D'après le dossier », **Le service du
     dossier**. Cliquez sur **Ajouter le contrôle**, puis sur **Publier** et validez.
@@ -608,18 +611,17 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
 74. Dans **Processus et circuits**, onglet **Circuits**, ouvrez le circuit **Terrain
-    multisport · réservation simple** et lisez la section **Parcours**.
+    multisport · réservation simple** et lisez le **Parcours du dossier**.
 
-    ✔ **Résultat attendu** : trois lignes. **Convention** : « Aucune à signer : l'accord
-    confirme le dossier, ou lui fait attendre son acompte. » **Complément** : « Non prévu :
-    l'agent écrit à l'usager par la messagerie. » **Naissance** : « Selon l'espace… ». Dessous,
-    sept pastilles de statut, sans « Complément demandé » ni « Signée », et la mention
-    « Parcours réduit ». À droite, le **Logigramme** suit ce parcours : sa première case
-    précise « sans demande de complément », la case « Acceptée » dit « convention éditée sans
-    signature », et la dernière s'intitule « Confirmée · Terminée ».
+    ✔ **Résultat attendu** : la première case de statut précise « sans demande de
+    complément » et porte deux lignes : « Naissance : selon l'espace… » et « Complément : non
+    prévu : l'agent écrit à l'usager par la messagerie. » La case « Acceptée » dit « convention
+    éditée sans signature ». La dernière s'intitule « Confirmée · Terminée » et porte
+    « Convention : aucune à signer : l'accord confirme le dossier, ou lui fait attendre son
+    acompte. »
 
-75. Revenez à la liste et ouvrez le circuit **Équipements sportifs**. Dans la section
-    **Parcours**, cliquez sur **Modifier**.
+75. Revenez à la liste et ouvrez le circuit **Équipements sportifs**. Cliquez sur **Modifier
+    le parcours**.
 
     ✔ **Résultat attendu** : le formulaire s'ouvre avec les deux interrupteurs activés et la
     naissance « Selon l'espace » : c'est le cycle complet.
@@ -628,10 +630,9 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
 
     ✔ **Résultat attendu** : « Parcours enregistré dans le brouillon (sans convention à
     signer). » Le circuit porte **Brouillon v2** à côté de « v1 en service ». Le bandeau indique
-    « Depuis la v1 : Parcours modifié (sans convention à signer). » Dans la section
-    **Parcours**, la ligne Convention dit « Aucune à signer… » et la pastille « Signée » a
-    disparu. Le logigramme, intitulé « Logigramme · brouillon v2 », se termine par
-    « Confirmée · Terminée ». Rien n'a changé pour les dossiers : le brouillon n'est pas
+    « Depuis la v1 : Parcours modifié (sans convention à signer). » Le parcours, intitulé
+    « Parcours du dossier · brouillon v2 », se termine par la case « Confirmée · Terminée »,
+    qui porte « Convention : aucune à signer… ». Rien n'a changé pour les dossiers : le brouillon n'est pas
     publié.
 
 77. Cliquez sur **Simuler**, en haut à droite de **Processus et circuits**. Saisissez le numéro
@@ -646,8 +647,8 @@ se règle au chapitre 12.6 du guide ; le scénario 20 en montre l'effet sur des 
     **Abandonner le brouillon**.
 
     ✔ **Résultat attendu** : « Brouillon abandonné : le circuit reste sur la version en
-    service. » La section **Parcours** redit « À signer : le dossier accepté est signé avant
-    d'être confirmé. »
+    service. » La dernière case redit « Convention : à signer : le dossier accepté est signé
+    avant d'être confirmé. »
 
 ## Ce qu'il faut retenir
 

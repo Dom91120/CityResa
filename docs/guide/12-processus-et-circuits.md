@@ -211,17 +211,26 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 ![Fiche d'un circuit](captures/processus-circuit.webp)
 
-*Figure — la fiche d'un circuit : aiguillage, parcours, contrôles, versions, et le logigramme à droite.*
+*Figure — la fiche d'un circuit : le parcours du dossier, de l'aiguillage à la clôture, chaque case avec ses boutons ; les versions en pied.*
 
-**Ce que l'on voit — la section Parcours** (circuits de réservation) — Trois lignes disent le parcours des dossiers du circuit : **Convention** (à signer, ou aucune), **Complément** (peut être demandé à l'usager, ou non prévu) et **Naissance** (le statut où naît une demande). Dessous, les pastilles des statuts qu'un dossier de ce circuit peut prendre, et la mention « Cycle complet » ou « Parcours réduit ». Un parcours venu d'un import et qui ne correspond à aucun de ces réglages est dit « personnalisé ».
+**Ce que l'on voit — le parcours du dossier** — La fiche tient en un seul dessin, le **logigramme** du circuit, lu de haut en bas dans l'ordre où un dossier le traverse. Il se règle sur place :
+
+- la case **Aiguillage** dit la règle, l'ordre d'examen et le service, avec son bouton **Modifier** ;
+- les cases pleines sont les statuts du cycle ; les réglages du parcours se lisent dans la case qu'ils touchent, et se changent par **Modifier le parcours**, en tête ;
+- les cases en pointillé sont les **contrôles**, à l'endroit où ils s'insèrent, chacun avec ses flèches, son crayon et sa corbeille ;
+- **Ajouter un contrôle avant la décision** et **après la décision** ouvrent le formulaire d'un nouveau contrôle, le moment déjà choisi.
+
+Jusqu'en janvier 2027, la fiche montrait ces réglages deux fois : en sections à gauche, en logigramme à droite.
+
+**Ce que l'on voit — les réglages du parcours** (circuits de réservation) — Trois lignes disent le parcours des dossiers du circuit : **Naissance** (le statut où naît une demande) et **Complément** (peut être demandé à l'usager, ou non prévu) dans la première case de statut, **Convention** (à signer, ou aucune) dans la dernière. Les titres des cases suivent ces réglages. Un parcours venu d'un import et qui ne correspond à aucun d'eux est dit « personnalisé ».
 
 **Comment faire — créer ou modifier un circuit**
 
 1. Cliquez sur **Nouveau circuit**, ou ouvrez un circuit existant. Toute modification s'écrit dans un **brouillon** ; rien ne change pour les dossiers tant qu'il n'est pas publié.
-2. Section **Aiguillage** › **Modifier** : choisissez le **service** et réglez la **règle**. Chaque critère est « Indifférent » par défaut ; ne renseignez que ceux qui comptent, et choisissez s'ils doivent tous être vrais ou si un seul suffit.
-3. Section **Contrôles du circuit** › **Ajouter** : le **Libellé**, la **Nature**, **Qui répond**, les **Réponses attendues** (une suffit, tous, la majorité), le **Moment** (avant l'acceptation, le refus, une annulation ou une réquisition), un **Délai indicatif**, qui est mis **En copie** (facultatif), une **Consigne envoyée avec la demande** et l'option **Joindre le document du dossier** (facultatives), ce qui se passe **À l'échéance, sans réponse** (relancer, ou tenir le contrôle pour accordé), ce que lit l'usager, et les critères de **Quand le contrôle s'applique**.
-4. Ordonnez les contrôles avec les flèches ; la corbeille en retire un.
-5. Pour un circuit de réservation, section **Parcours** › **Modifier** : dites si le circuit **fait signer une convention**, s'il **permet de demander un complément à l'usager**, et à quel statut **naît une demande** (selon l'espace, toujours « À traiter », toujours « Confirmée »). **Enregistrer** écrit dans le brouillon.
+2. Case **Aiguillage** › **Modifier** : choisissez le **service** et réglez la **règle**. Chaque critère est « Indifférent » par défaut ; ne renseignez que ceux qui comptent, et choisissez s'ils doivent tous être vrais ou si un seul suffit.
+3. **Ajouter un contrôle**, avant ou après la décision selon le moment voulu : le **Libellé**, la **Nature**, **Qui répond**, les **Réponses attendues** (une suffit, tous, la majorité), le **Moment** (déjà choisi d'après l'endroit du clic, à préciser : avant l'acceptation, le refus, une annulation ou une réquisition), un **Délai indicatif**, qui est mis **En copie** (facultatif), une **Consigne envoyée avec la demande** et l'option **Joindre le document du dossier** (facultatives), ce qui se passe **À l'échéance, sans réponse** (relancer, ou tenir le contrôle pour accordé), ce que lit l'usager, et les critères de **Quand le contrôle s'applique**.
+4. Les flèches d'un contrôle le déplacent parmi ceux du même endroit du parcours ; le crayon l'ouvre, la corbeille le retire.
+5. Pour un circuit de réservation, **Modifier le parcours** : dites si le circuit **fait signer une convention**, s'il **permet de demander un complément à l'usager**, et à quel statut **naît une demande** (selon l'espace, toujours « À traiter », toujours « Confirmée »). **Enregistrer** écrit dans le brouillon.
 6. Vérifiez le **logigramme**, puis cliquez sur **Publier** et saisissez une note de version.
 
 ![Parcours d'un circuit](captures/processus-parcours.webp)
@@ -274,7 +283,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 
 - son **aiguillage**, sur des critères propres aux subventions : association sportive, association conventionnée, type de subvention, première demande ou renouvellement, secteur d'instruction, montant demandé ;
 - le **service instructeur** ;
-- son **parcours** : le dossier passe-t-il par la **commission** avant le vote ? (section **Parcours** du circuit, bouton **Modifier**, interrupteur **Passer par la commission**) ;
+- son **parcours** : le dossier passe-t-il par la **commission** avant le vote ? (bouton **Modifier le parcours** du circuit, interrupteur **Passer par la commission**) ;
 - des **contrôles avant le versement** : un visa ou une relecture qui retient l'enregistrement du versement d'une subvention votée ;
 - des **contrôles avant le vote** : une relecture ou un visa qui retient le vote, ou un avis qui ne le retient pas, comme pour une réservation.
 

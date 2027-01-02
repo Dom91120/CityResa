@@ -9,7 +9,15 @@ import {
   Select,
   Zone,
 } from "@/components/formulaire";
-import { A_ECHEANCE, CONSIGNE_MAX, INSERTION, MOMENTS, NATURES, REUNIONS } from "@/lib/circuits";
+import {
+  A_ECHEANCE,
+  CONSIGNE_MAX,
+  INSERTION,
+  lireMoment,
+  MOMENTS,
+  NATURES,
+  REUNIONS,
+} from "@/lib/circuits";
 import { chargerCircuit, choixIntervenants, valeurIntervenant } from "@/modules/processus/server";
 import { ChampsCondition } from "@/modules/processus/vues";
 import { optionsCriteres } from "@/server/circuits";
@@ -24,7 +32,7 @@ export default async function EtapePage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ cle?: string }>;
+  searchParams: Promise<{ cle?: string; moment?: string }>;
 }) {
   const page = await contexteModule("processus", "processus");
   if (!page.user.canEdit("processus"))
@@ -36,7 +44,7 @@ export default async function EtapePage({
   if (!page.features.processus) notFound();
   const c = await chargerCircuit(idDeRoute((await params).id));
   if (!c) notFound();
-  const cle = (await searchParams).cle ?? "";
+  const { cle = "", moment } = await searchParams;
   const e = c.definition.etapes.find((x) => x.cle === cle) ?? null;
   if (cle && !e) notFound();
   const [options, intervenants] = await Promise.all([optionsCriteres(), choixIntervenants()]);
@@ -148,7 +156,7 @@ export default async function EtapePage({
               name="moment"
               requis
               options={INSERTION[c.objet].moments.map((m) => [m, MOMENTS[m]])}
-              valeur={e?.moment ?? INSERTION[c.objet].moments[0]}
+              valeur={e?.moment ?? lireMoment(moment, c.objet)}
               aide={
                 c.objet === "subvention"
                   ? "Les élus nommés sont consultés quand le dossier leur est soumis."

@@ -13,12 +13,15 @@ import {
   cycleDe,
   type Definition,
   decrireCondition,
+  type Emplacement,
   type Etape,
   type EtatEtape,
+  emplacementDe,
   type Libelles,
   libelleIntervenant,
   MOMENTS,
   type Moment,
+  momentsDe,
   NATURES,
   type Nature,
   type Objet,
@@ -181,19 +184,40 @@ export function PastilleEtat({ etat, nature }: { etat: EtatEtape; nature: Nature
   );
 }
 
-/** Le logigramme d'un circuit : son cycle (celui de son parcours), et les contrôles qu'il y insère. */
+/** Ce que la fiche d'un circuit ajoute au logigramme pour qu'il se règle sur place. */
+export type ReglageLogigramme = {
+  /** Lignes ajoutées à la case d'aiguillage (ordre d'examen, service). */
+  entree?: string[];
+  /** Le bouton de la case d'aiguillage. */
+  actionsEntree?: React.ReactNode;
+  /** Réglages de parcours, dits dans la case qu'ils touchent. */
+  notes?: { depart?: string[]; decision?: string[]; fin?: string[] };
+  /** Les boutons d'un contrôle. */
+  actionsEtape?: (e: Etape) => React.ReactNode;
+  /** L'adresse du formulaire d'un contrôle. */
+  lienEtape?: (e: Etape) => string;
+  /** L'adresse d'un nouveau contrôle à ce moment : un bouton d'ajout par emplacement. */
+  ajout?: (moment: Moment) => string;
+};
+
+/**
+ * Le logigramme d'un circuit : son cycle (celui de son parcours), et les contrôles qu'il y
+ * insère. Avec `reglage`, chaque case porte ses boutons : c'est la fiche du circuit.
+ */
 export function Logigramme({
   definition,
   referentiel,
   libelles,
   parDefaut,
   objet = "reservation",
+  reglage,
 }: {
   definition: Definition;
   referentiel: Referentiel;
   libelles: Libelles;
   parDefaut: boolean;
   objet?: Objet;
+  reglage?: ReglageLogigramme;
 }) {
   const service = definition.serviceId ? referentiel.services.get(definition.serviceId) : null;
   const cycle = {
@@ -201,15 +225,26 @@ export function Logigramme({
     ...cycleDe(objet, definition.parcours, passeEnCommission(definition)),
   };
   // Les contrôles d'une annulation ou d'une réquisition viennent après l'acceptation.
-  const tardifs: readonly Moment[] = [
-    "avant_annulation",
-    "avant_requisition",
-    "avant_retenue",
-    "avant_facture",
-    "avant_versement",
-  ];
-  const avant = definition.etapes.filter((e) => !tardifs.includes(e.moment));
-  const apres = definition.etapes.filter((e) => tardifs.includes(e.moment));
+  const avant = definition.etapes.filter((e) => emplacementDe(e.moment) === "avant");
+  const apres = definition.etapes.filter((e) => emplacementDe(e.moment) === "apres");
+  const notes = (l?: string[]) => l?.map((n) => <span key={n}>{n}</span>);
+  const ajout = (ou: Emplacement) => {
+    const moments = momentsDe(objet, ou);
+    if (!reglage?.ajout || !moments.length) return null;
+    const quand =
+      moments.length === 1
+        ? MOMENTS[moments[0]].toLowerCase()
+        : ou === "avant"
+          ? "avant la décision"
+          : "après la décision";
+    return (
+      <li key={`ajout-${ou}`} className="logi-noeud logi-etape logi-ajout">
+        <a href={reglage.ajout(moments[0])}>
+          <Icone nom="plus" taille={14} /> Ajouter un contrôle {quand}
+        </a>
+      </li>
+    );
+  };
   const noeud = (e: Etape) => {
     const n = NATURES[e.nature];
     return (
@@ -217,7 +252,8 @@ export function Logigramme({
         <Icone nom={n.icone} taille={15} />
         <div>
           <strong>
-            {e.libelle} <PastilleNature nature={e.nature} />
+            {reglage?.lienEtape ? <a href={reglage.lienEtape(e)}>{e.libelle}</a> : e.libelle}{" "}
+            <PastilleNature nature={e.nature} />
           </strong>
           <span>
             {libelleIntervenant(e.intervenant, referentiel)}
@@ -234,6 +270,9 @@ export function Logigramme({
             <Icone nom="filter" taille={12} /> {decrireCondition(e.condition, libelles)}
           </span>
         </div>
+        {reglage?.actionsEtape ? (
+          <div className="logi-actions">{reglage.actionsEtape(e)}</div>
+        ) : null}
       </li>
     );
   };
@@ -248,7 +287,11 @@ export function Logigramme({
               ? "Tout dossier qu'aucun autre circuit ne prend"
               : decrireCondition(definition.condition, libelles, "Aucune règle : aucun dossier")}
           </span>
+          {notes(reglage?.entree)}
         </div>
+        {reglage?.actionsEntree ? (
+          <div className="logi-actions">{reglage.actionsEntree}</div>
+        ) : null}
       </li>
       <li className="logi-noeud logi-socle">
         <Icone nom="inbox" taille={15} />
@@ -257,22 +300,27 @@ export function Logigramme({
           <span>
             Instruction par {service ? service.name : cycle.sansService} : {cycle.depart.texte}
           </span>
+          {notes(reglage?.notes?.depart)}
         </div>
       </li>
       {avant.map(noeud)}
+      {ajout("avant")}
       <li className="logi-noeud logi-socle">
         <Icone nom="circle-check" taille={15} />
         <div>
           <strong>{cycle.decision.titre}</strong>
           <span>{cycle.decision.texte}</span>
+          {notes(reglage?.notes?.decision)}
         </div>
       </li>
       {apres.map(noeud)}
+      {ajout("apres")}
       <li className="logi-noeud logi-socle">
         <Icone nom="pen-line" taille={15} />
         <div>
           <strong>{cycle.fin.titre}</strong>
           <span>{cycle.fin.texte}</span>
+          {notes(reglage?.notes?.fin)}
         </div>
       </li>
     </ol>

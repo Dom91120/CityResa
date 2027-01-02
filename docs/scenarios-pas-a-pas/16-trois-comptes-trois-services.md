@@ -343,8 +343,8 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
 
 40. Déconnectez Sophie et connectez-vous avec le compte administrateur. Dans la rubrique
     **ADMINISTRATION**, cliquez sur **Processus et circuits** et ouvrez le circuit **Salles ·
-    particuliers et entreprises**. Dans la section **Contrôles du circuit**, cliquez sur le contrôle
-    « Visa refus » (son nom, suivi d'un crayon).
+    particuliers et entreprises**. Sur le parcours, cliquez sur le contrôle « Visa refus » (son
+    nom, ou le crayon à droite de sa case).
 
 41. Dans **À l'échéance, sans réponse**, choisissez **Tenir le contrôle pour accordé**, puis
     cliquez sur **Enregistrer**.

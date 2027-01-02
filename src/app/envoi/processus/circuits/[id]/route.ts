@@ -1,5 +1,5 @@
 import type { Prisma } from "@/generated/prisma/client";
-import { controler, lireDefinition, lireImportCircuit } from "@/lib/circuits";
+import { controler, deplacerEtape, lireDefinition, lireImportCircuit } from "@/lib/circuits";
 import { champ, champOuNull, coche, idOuNull, parseInt_ } from "@/lib/forms-util";
 import {
   estParcoursOrigine,
@@ -126,14 +126,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             return ok("Contrôle retiré du brouillon.");
           case "monter":
           case "descendre": {
-            await enregistrerBrouillon(id, admin.name, (d) => {
-              const i = d.etapes.findIndex((x) => x.cle === cle);
-              const j = action === "monter" ? i - 1 : i + 1;
-              if (i < 0 || j < 0 || j >= d.etapes.length) return d;
-              const etapes = [...d.etapes];
-              [etapes[i], etapes[j]] = [etapes[j], etapes[i]];
-              return { ...d, etapes };
-            });
+            await enregistrerBrouillon(id, admin.name, (d) => ({
+              ...d,
+              etapes: deplacerEtape(d.etapes, cle, action),
+            }));
             return ok("Ordre des contrôles modifié.");
           }
           case "publier": {
