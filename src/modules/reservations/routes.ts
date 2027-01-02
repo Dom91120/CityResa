@@ -5,7 +5,7 @@
  * (`user.gereEspace`) et transforme toute UserFacingError en message flash.
  */
 import { STATUTS_DU_MOMENT } from "@/lib/circuits";
-import { FACTURE_TYPES, RESERVATION_STATUS, type ReservationStatus } from "@/lib/constantes";
+import { RESERVATION_STATUS, type ReservationStatus } from "@/lib/constantes";
 import { occupationDossier, reglesAuCreneau, verifierRegles } from "@/lib/creneaux";
 import { ecartFacturation, montantsFiges, paieDAvance, piecesDeDepart } from "@/lib/facturation";
 import { champ, champOuNull, coche, idOuNull, parseFloat_, parseInt_ } from "@/lib/forms-util";
@@ -663,20 +663,6 @@ async function facturer({ user, r, fiche }: Contexte, form: FormData): Promise<R
     throw new UserFacingError("Le dossier ne présente rien de plus à facturer.");
   if (type === "avoir" && !(ecart < 0))
     throw new UserFacingError("Rien n'a été facturé en trop sur ce dossier.");
-  // Le circuit du dossier peut soumettre l'émission d'une facture à un visa (régie, élu…).
-  const { verifierAvant } = await import("@/server/circuits");
-  try {
-    await verifierAvant(
-      r,
-      "avant_facture",
-      user,
-      `Facture envisagée : ${(FACTURE_TYPES[type] ?? type).toLowerCase()} · dossier de ${montant(r.montantTtc)} TTC`,
-    );
-  } catch (e) {
-    if (e instanceof UserFacingError)
-      return redirigerAvecMessage(`${fiche}#circuit`, e.message, "warning");
-    throw e;
-  }
   // Les pièces de départ partent ensemble, dans un seul courriel : la facture d'acompte (ou la
   // totalité) demandée à la main emmène la caution que le circuit avait retenue avec elle.
   const depart = piecesDeDepart(r);

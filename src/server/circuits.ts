@@ -845,12 +845,6 @@ const VERROUS: Record<Moment, { fait: string; impossible: string; reste: string;
       reste: "il restera à enregistrer la retenue",
       sinon: "Revoyez le montant ou restituez la caution, puis redemandez le contrôle au besoin.",
     },
-    avant_facture: {
-      fait: "La facture n'est pas encore émise",
-      impossible: "Émission impossible",
-      reste: "il restera à émettre la facture",
-      sinon: "Revoyez les montants du dossier, puis redemandez le contrôle.",
-    },
     avant_notification: {
       fait: "Les décisions de la campagne ne sont pas encore envoyées",
       impossible: "Envoi impossible",

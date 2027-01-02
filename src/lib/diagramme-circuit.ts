@@ -119,7 +119,6 @@ const QUESTIONS: Partial<Record<Moment, string>> = {
   avant_annulation: "Annulation par la Ville ?",
   avant_requisition: "Réquisition ?",
   avant_retenue: "Retenue sur caution ?",
-  avant_facture: "Facture à émettre ?",
 };
 
 /**

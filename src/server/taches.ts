@@ -164,7 +164,7 @@ async function soldes(): Promise<Resultat> {
   const { emis, vus } = await emettreSoldesDus();
   return {
     ok: true,
-    message: `${emis} facture(s) de solde émise(s)${vus > emis ? ` ; ${vus - emis} retenue(s) (visa du circuit ou rien à facturer)` : ""}`,
+    message: `${emis} facture(s) de solde émise(s)${vus > emis ? ` ; ${vus - emis} sans rien à facturer` : ""}`,
   };
 }
 

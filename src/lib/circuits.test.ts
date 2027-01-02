@@ -33,6 +33,8 @@ import {
   lireMoment,
   lireObjet,
   lireReunion,
+  MOMENTS,
+  MOMENTS_RETIRES,
   momentsDe,
   NATURES,
   passeEnCommission,
@@ -275,10 +277,7 @@ describe("types de dossier", () => {
       "avant_annulation",
       "avant_requisition",
       "avant_retenue",
-      "avant_facture",
     ]);
-    expect(STATUTS_DU_MOMENT.avant_facture).toContain("acceptee");
-    expect(STATUTS_DU_MOMENT.avant_facture).not.toContain("a_traiter");
     expect(STATUTS_DU_MOMENT.avant_retenue).toEqual(["confirmee", "terminee"]);
     const d = lireDefinition({
       etapes: [
@@ -844,10 +843,26 @@ describe("avant que le dossier existe (lot 5d)", () => {
   });
 });
 
+describe("moment retiré", () => {
+  it("écarte les contrôles « avant l'émission d'une facture » au lieu de les déplacer", () => {
+    const brut = (moment: string) => ({
+      cle: moment.replace("_", "-"),
+      libelle: "Visa",
+      nature: "visa",
+      moment,
+      intervenant: { type: "role", role: "financier" },
+    });
+    const d = lireDefinition({ etapes: [brut("avant_facture"), brut("avant_refus")] });
+    expect(d.etapes.map((e) => e.moment)).toEqual(["avant_refus"]);
+    expect(MOMENTS_RETIRES).toContain("avant_facture");
+    expect(MOMENTS).not.toHaveProperty("avant_facture");
+  });
+});
+
 describe("emplacement des contrôles sur le parcours", () => {
   const suite = [
     etape({ cle: "a", moment: "avant_acceptation" }),
-    etape({ cle: "f", moment: "avant_facture" }),
+    etape({ cle: "f", moment: "avant_retenue" }),
     etape({ cle: "r", moment: "avant_refus" }),
     etape({ cle: "q", moment: "avant_requisition" }),
   ];
@@ -856,7 +871,7 @@ describe("emplacement des contrôles sur le parcours", () => {
   it("place les contrôles avant ou après la décision", () => {
     expect(emplacementDe("avant_acceptation")).toBe("avant");
     expect(emplacementDe("avant_vote")).toBe("avant");
-    expect(emplacementDe("avant_facture")).toBe("apres");
+    expect(emplacementDe("avant_retenue")).toBe("apres");
     expect(emplacementDe("avant_versement")).toBe("apres");
   });
 

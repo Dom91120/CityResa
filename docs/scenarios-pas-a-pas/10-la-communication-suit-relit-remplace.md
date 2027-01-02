@@ -196,7 +196,7 @@ mots de passe provisoires : ils ne s'affichent qu'une fois.
   dans le module Circuits et services ; le scénario 14 les met en place. Deux limites
   demeurent.
 - Première limite : la relecture se place avant l'acceptation, le refus, une annulation, une
-  réquisition, une retenue sur caution ou l'émission d'une facture, mais pas encore sur une
+  réquisition ou une retenue sur caution, mais pas encore sur une
   réponse dans le fil ni sur la convention en tant que telle.
 - Seconde limite : le compte de suivi voit **tout** le secteur Salles, sans distinguer les
   dossiers de la Vie associative de ceux de la Communication (écart E1).

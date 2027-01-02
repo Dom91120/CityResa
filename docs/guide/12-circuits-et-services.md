@@ -27,7 +27,7 @@ Les trois natures de contrôle :
 | **Visa** | Un accord préalable. Retient l'acceptation. |
 | **Avis** | Un avis consultatif. Ne retient rien. |
 
-Un contrôle précède l'un de six gestes sur une réservation :
+Un contrôle précède l'un de cinq gestes sur une réservation :
 
 | Moment | Le geste retenu |
 | --- | --- |
@@ -35,7 +35,6 @@ Un contrôle précède l'un de six gestes sur une réservation :
 | **Avant le refus de la demande** | Décliner |
 | **Avant une annulation par la collectivité** | Annuler la réservation (l'annulation par l'usager n'est pas concernée), et annuler ses créneaux par une fermeture exceptionnelle : la fermeture laisse alors les créneaux du dossier en place et demande le contrôle |
 | **Avant une réquisition pour la Ville** | Réquisitionner un créneau |
-| **Avant l'émission d'une facture** | Émettre une facture d'acompte, de solde ou de caution depuis le dossier (les factures émises d'office, comme les frais d'annulation, ne sont pas concernées) |
 | **Avant une retenue sur caution** | Retenir tout ou partie de la caution, après l'état des lieux de sortie (la restitution n'est pas concernée) |
 
 ## 12.2 Mes contrôles
@@ -107,7 +106,7 @@ Un contrôle précède l'un de six gestes sur une réservation :
 
 **Règles à connaître**
 
-- Un contrôle ne s'applique que si sa condition est vraie. Exemple du jeu de démonstration : le visa de la régie n'est demandé que pour une facture d'au moins 1 000 € ; facturer un dossier plus modeste ne déclenche rien.
+- Un contrôle ne s'applique que si sa condition est vraie. Exemple : un visa réservé aux dossiers d'au moins 1 000 € n'est pas demandé pour un dossier plus modeste.
 - Un avis part avec la première approbation mais ne la retient pas.
 - Il en va de même des autres gestes : **Décliner**, **Annuler** ou **Réquisitionner** est retenu si le circuit prévoit une relecture ou un visa à ce moment-là. Le contrôle est demandé d'office, avec le motif que vous avez saisi, et le geste se refait une fois l'accord donné. Le jeu de démonstration en a deux exemples : le visa du responsable avant le refus d'une location, et le visa de l'élu avant la réquisition du créneau d'une association.
 - La carte n'affiche que les contrôles du moment présent : un visa de refus ne s'attend plus sur un dossier accepté, un visa de réquisition n'apparaît que sur un dossier acquis.
@@ -219,7 +218,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 - le logigramme tient en **une colonne**, entre deux bornes arrondies, **Début** et **Fin** ;
 - un **rectangle** est une action : en tête **qui la fait** (l'usager ou l'association, ou le service auquel le circuit confie ses dossiers), puis son nom, puis en pastille le ou les **statuts** du dossier pendant cette action. Pour une réservation : *Déposer la demande*, *Instruire la demande*, *Compléter la demande*, *Accepter la demande*, *Signer la convention*, *Régler l'acompte*, *Confirmer la réservation*, *Clôturer après l'événement* ; pour une subvention : *Déposer le dossier*, *Instruire le dossier*, *Reporter l'avis de la commission*, *Enregistrer le vote du conseil*, *Verser la subvention* ;
 - un **losange** pose une question, et l'on en sort par **oui** ou par **non** : « Demande complète ? » (non : *Compléter la demande*, qui revient à l'instruction ; cette boucle est de tous les circuits et ne se règle pas), « Demande acceptée ? » (non : la borne **Refusée**), « Acompte dû ? » (oui : *Régler l'acompte*, dessiné à droite, qui rejoint ensuite la colonne). Le premier losange d'une réservation, « L'espace demande une validation ? », traduit le réglage de l'espace réservé : si non, la demande est confirmée d'office et le trait de gauche la mène droit à *Confirmer la réservation* ;
-- les rectangles en pointillé sont les **contrôles**, à l'endroit où ils s'insèrent : en tête **qui répond**, puis le nom du contrôle et sa nature, son moment, ce qu'il retient, son délai. Un contrôle demandé pour tous les dossiers est dans la colonne ; un contrôle qui ne vaut que dans un cas est à droite d'un losange (« Retenue sur caution ? », « Facture à émettre ? », « Réquisition ? », « Condition remplie ? »), et les autres dossiers descendent par « non ». Sa condition se lit en étiquette orange (« Seulement si : Montant TTC ≥ 1000 € ») ;
+- les rectangles en pointillé sont les **contrôles**, à l'endroit où ils s'insèrent : en tête **qui répond**, puis le nom du contrôle et sa nature, son moment, ce qu'il retient, son délai. Un contrôle demandé pour tous les dossiers est dans la colonne ; un contrôle qui ne vaut que dans un cas est à droite d'un losange (« Retenue sur caution ? », « Réquisition ? », « Condition remplie ? »), et les autres dossiers descendent par « non ». Sa condition se lit en étiquette orange (« Seulement si : Montant TTC ≥ 1000 € ») ;
 - le dessin suit le parcours du circuit : sans convention à signer, la case *Signer la convention* disparaît ; naissance imposée, le premier losange aussi ; sans passage en commission, la case de l'avis ;
 - pour qui peut modifier, chaque contrôle porte ses **flèches** (monter, descendre), son **crayon** et sa **corbeille** ; sur les flèches du logigramme, un petit rond **+** en pointillé marque chaque endroit où **ajouter un contrôle** (avant la décision, avant un refus, après la décision) et ouvre le formulaire d'un nouveau contrôle, le moment déjà choisi ;
 - les sorties d'un losange sont écrites en couleur : **oui** en vert, **non** en rouge.
@@ -247,7 +246,9 @@ Sur un écran étroit, le logigramme défile de gauche à droite dans son cadre.
 
 ![Un contrôle](captures/processus-etape.webp)
 
-*Figure — le contrôle « Visa facturation » : un visa demandé à la régie avant l'émission d'une facture, seulement si le montant atteint 1 000 €.*
+*Figure — le contrôle « Visa retenue caution » : un visa demandé avant une retenue sur caution.*
+
+L'émission d'une facture, elle, ne passe par aucun contrôle : une facture part d'office ou d'un clic de l'agent, sans visa préalable.
 
 **Les critères disponibles**
 

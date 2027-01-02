@@ -72,10 +72,10 @@ describe("questionDe", () => {
     expect(questionDe(etape({ moment: "avant_vote" }))).toBeNull();
   });
   it("demande ce qui déclenche le contrôle, ou si sa condition est remplie", () => {
-    expect(questionDe(etape({ moment: "avant_facture" }))).toBe("Facture à émettre ?");
+    expect(questionDe(etape({ moment: "avant_requisition" }))).toBe("Réquisition ?");
     expect(questionDe(etape({ moment: "avant_retenue" }))).toBe("Retenue sur caution ?");
-    expect(questionDe(etape({ moment: "avant_facture", condition: sousCondition }))).toBe(
-      "Facture à émettre ?",
+    expect(questionDe(etape({ moment: "avant_requisition", condition: sousCondition }))).toBe(
+      "Réquisition ?",
     );
     expect(questionDe(etape({ condition: sousCondition }))).toBe("Condition remplie ?");
   });
@@ -205,8 +205,8 @@ describe("diagrammeDe : une réservation", () => {
           etape({ cle: "c", libelle: "Visa retenue", moment: "avant_retenue" }),
           etape({
             cle: "f",
-            libelle: "Visa facturation",
-            moment: "avant_facture",
+            libelle: "Visa réquisition",
+            moment: "avant_requisition",
             condition: sousCondition,
           }),
         ],
@@ -216,18 +216,18 @@ describe("diagrammeDe : une réservation", () => {
       "Relecture",
       "Visa refus",
       "Visa retenue",
-      "Visa facturation",
+      "Visa réquisition",
     ]);
     const colonne = axe(d, "Déposer la demande");
     expect(axe(d, "Relecture")).toBe(colonne);
-    for (const titre of ["Visa refus", "Visa retenue", "Visa facturation"])
+    for (const titre of ["Visa refus", "Visa retenue", "Visa réquisition"])
       expect(axe(d, titre)).toBeGreaterThan(colonne);
     const y = (titre: string) => noeud(d, titre).y;
     expect(y("Relecture")).toBeLessThan(y("Accepter la demande"));
     expect(y("Visa retenue")).toBeGreaterThan(y("Accepter la demande"));
-    expect(y("Visa facturation")).toBeLessThan(y("Confirmer la réservation"));
+    expect(y("Visa réquisition")).toBeLessThan(y("Confirmer la réservation"));
     expect(questions(d)).toEqual(
-      expect.arrayContaining(["Retenue sur caution ?", "Facture à émettre ?"]),
+      expect.arrayContaining(["Retenue sur caution ?", "Réquisition ?"]),
     );
     sain(d);
   });

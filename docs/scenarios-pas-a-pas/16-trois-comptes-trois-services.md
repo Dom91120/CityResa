@@ -145,48 +145,42 @@ Pour changer de compte dans le back-office : cliquez sur le nom en bas à gauche
     aussi les dossiers des associations : elle n'y décide pas (« Ce dossier est confié à Vie
     associative : la décision lui revient. »), mais elle peut écrire dans leur fil.
 
-## F. Le visa de la régie avant de facturer
+## F. Une facture part sans visa
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
 15. Déconnectez Camille et connectez-vous avec le compte de Sophie. Dans **Réservations**,
-    ouvrez le dossier R260015 (« Repas de famille (baptême) », 1 141 €). Une facture ne
-    s'émet qu'une fois la convention signée : si le dossier est encore « À signer », marquez-le
-    signé comme au scénario 14 (**Marquer signée (papier)**). Sur un dossier ordinaire,
-    l'acompte part d'office à la signature ; ici, il attend le visa de la régie. Dans la
-    section **Factures & caution**, cliquez sur **Facturer l'acompte**.
+    ouvrez le dossier R260015 (« Repas de famille (baptême) », 1 141 €). Si le dossier est
+    encore « À signer », marquez-le signé comme au scénario 14 (**Marquer signée (papier)**).
+    Dépliez la section **Factures & caution**.
 
-    ✔ **Résultat attendu** : l'émission est **retenue**. La carte **Circuit** indique
-    « L'émission de la facture attend : Visa facturation. » : le visa est
-    demandé d'office (il l'est déjà si vous avez joué le scénario 14) et porte « attendu le … ».
+    ✔ **Résultat attendu** : la facture d'acompte y figure : elle est partie d'office à la
+    signature. La carte **Circuit** ne demande aucun contrôle : aucun circuit ne retient
+    l'émission d'une facture, quel que soit le montant du dossier.
 
 > **Vous êtes** Hélène Petit, agent (rôle Financier, sans service). Fenêtre du back-office,
 > compte `helene.petit@exemple.fr`.
 
 16. Déconnectez Sophie et connectez-vous avec le compte d'Hélène. Dans le menu de gauche,
-    cliquez sur **Mes contrôles**. Sur le contrôle du dossier R260015, cliquez sur la coche **Visa accordé**,
-    puis de nouveau sur **Visa accordé** dans la fenêtre qui s'ouvre.
+    cliquez sur **Mes contrôles**.
 
-    ✔ **Résultat attendu** : le message « Visa accordé · dossier R260015. » s'affiche et
-    le contrôle quitte **Mes contrôles** d'Hélène.
+    ✔ **Résultat attendu** : aucune ligne ne porte sur le dossier R260015 : la régie n'a rien
+    à viser avant une facture. Elle encaisse ensuite (partie G).
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
 
-17. Déconnectez Hélène et connectez-vous avec le compte de Sophie. Rouvrez le dossier R260015
-    et, dans la section **Factures & caution**, cliquez de nouveau sur **Facturer l'acompte**.
+17. Déconnectez Hélène et connectez-vous avec le compte de Sophie. Dans **Réservations**,
+    ouvrez le dossier R260020 (« Baby shower », 285 €, déjà signé, acompte de 85,50 € encore
+    à payer).
 
-    ✔ **Résultat attendu** : après l'accord, la facture d'acompte et la caution partent
-    ensemble, dans un seul courriel.
+    ✔ **Résultat attendu** : la section **Factures & caution** propose **Facturer le solde**.
 
-18. Ouvrez le dossier R260020 (« Baby shower », 285 €, déjà signé, acompte de 85,50 € encore
-    à payer) et, dans la section **Factures & caution**, cliquez sur **Facturer le solde**,
-    puis sur **Confirmer** dans la fenêtre qui s'ouvre.
+18. Cliquez sur **Facturer le solde**, puis sur **Confirmer** dans la fenêtre qui s'ouvre.
 
     ✔ **Résultat attendu** : le message « Facture F… émise (199,50 €) et envoyée à
-    l'usager. » s'affiche : la facture de solde part sans visa, le dossier étant sous le seuil
-    de 1 000 €.
+    l'usager. » s'affiche : la facture est émise aussitôt.
 
 ## G. Hélène Petit, régisseuse sans service
 

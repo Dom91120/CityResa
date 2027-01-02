@@ -19,7 +19,7 @@ développement en cours ; les autres peuvent attendre.
 | A5 | Quand la Vie associative est absente (congés), la Communication traite-t-elle ses dossiers à sa place ? Sur quelles périodes ? | Possible : une suppléance datée d'un service par un autre. | |
 | A6 | Pour une location payante, demande-t-on toujours un **acompte à la signature** ? De quel pourcentage ? Et la caution, à quel moment ? | Acompte (taux réglable) et caution partent ensemble à la signature ; le solde après l'événement. | |
 | A7 | Y a-t-il des locations de salle **sans convention à signer** (réunion courte, salle prêtée une heure) ? | Toutes les salles font signer une convention. | |
-| A8 | Au-delà de quel montant, ou dans quels cas, un élu ou la direction doit-il viser avant d'émettre une facture, de retenir une caution ou de refuser une demande ? | Des visas de démonstration existent (facture de plus de 1 000 €, refus) : ils sont inventés. | |
+| A8 | Dans quels cas un élu ou la direction doit-il viser avant de retenir une caution ou de refuser une demande ? | Des visas de démonstration existent (refus, retenue sur caution) : ils sont inventés. Pour les factures, la réponse est connue depuis le 2 janvier 2027 : aucun visa avant l'émission d'une facture ; ce contrôle a été retiré de l'application. | |
 
 ## B. Vie associative (salles pour les associations, subventions)
 

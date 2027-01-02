@@ -317,12 +317,17 @@ export const MOMENTS = {
   avant_annulation: "Avant une annulation par la collectivité",
   avant_requisition: "Avant une réquisition pour la Ville",
   avant_retenue: "Avant une retenue sur caution",
-  avant_facture: "Avant l'émission d'une facture",
   avant_vote: "Avant le vote de la subvention",
   avant_versement: "Avant le versement de la subvention",
   avant_notification: "Avant de prévenir les demandeurs",
 } as const;
 export type Moment = keyof typeof MOMENTS;
+
+/**
+ * Les moments qui ont existé et n'existent plus. « Avant l'émission d'une facture » a été retiré
+ * en janvier 2027 : la Ville ne fait jamais viser une facture avant de l'émettre.
+ */
+export const MOMENTS_RETIRES: readonly string[] = ["avant_facture"];
 
 /** Ce qu'un contrôle bloquant retient, selon son moment (« retient l'acceptation »). */
 export const RETENU: Record<Moment, string> = {
@@ -331,7 +336,6 @@ export const RETENU: Record<Moment, string> = {
   avant_annulation: "l'annulation",
   avant_requisition: "la réquisition",
   avant_retenue: "la retenue sur caution",
-  avant_facture: "l'émission de la facture",
   avant_vote: "le vote",
   avant_versement: "le versement",
   avant_notification: "l'envoi des décisions",
@@ -349,8 +353,6 @@ export const STATUTS_DU_MOMENT: Record<Moment, readonly string[]> = {
   avant_requisition: ["acceptee", "a_regler", "confirmee"],
   // La caution se retient après l'événement, tant que le dossier n'est pas archivé.
   avant_retenue: ["confirmee", "terminee"],
-  // Une facture s'émet d'un dossier accepté jusqu'à sa clôture.
-  avant_facture: ["acceptee", "a_regler", "confirmee", "terminee"],
   avant_vote: ["deposee", "instruction", "avis"],
   avant_versement: ["votee"],
   // Une campagne se nomme « instruction » pendant l'arbitrage ; les décisions partent ensuite.
@@ -359,14 +361,13 @@ export const STATUTS_DU_MOMENT: Record<Moment, readonly string[]> = {
 
 /**
  * Où un contrôle se dessine sur le parcours : avant la décision du dossier, ou après elle
- * (annulation, réquisition, retenue, facture, versement).
+ * (annulation, réquisition, retenue, versement).
  */
 export type Emplacement = "avant" | "apres";
 const TARDIFS: readonly Moment[] = [
   "avant_annulation",
   "avant_requisition",
   "avant_retenue",
-  "avant_facture",
   "avant_versement",
 ];
 export function emplacementDe(moment: Moment): Emplacement {
@@ -423,7 +424,6 @@ export const INSERTION: Record<
       "avant_annulation",
       "avant_requisition",
       "avant_retenue",
-      "avant_facture",
     ],
     natures: ["relecture", "avis", "visa"],
     titre: "Contrôles du circuit",
@@ -628,6 +628,9 @@ export function lireDefinition(brut: unknown): Definition {
     const cle = String(x?.cle ?? "");
     if (!intervenant || !(nature in NATURES) || !/^[a-z0-9-]{1,40}$/.test(cle)) continue;
     if (etapes.some((e) => e.cle === cle)) continue;
+    // Un moment retiré de l'application emporte ses contrôles : ils ne deviennent pas des
+    // contrôles d'un autre moment.
+    if (MOMENTS_RETIRES.includes(String(x.moment))) continue;
     const moment: Moment =
       typeof x.moment === "string" && x.moment in MOMENTS
         ? (x.moment as Moment)

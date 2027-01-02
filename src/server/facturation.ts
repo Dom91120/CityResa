@@ -14,7 +14,6 @@ import type { Attachment } from "@/server/mailer";
 import {
   chargerReservation,
   courrielUsager,
-  factureRetenue,
   type ReservationComplete,
 } from "@/server/reservations";
 import { numcliPayfipDe } from "@/server/services";
@@ -84,8 +83,6 @@ export async function demarrerFacturation(
   if (!enabledIn(cfg, "paiements")) return false;
   const pieces: ("acompte" | "totale" | "solde" | "caution")[] = piecesDeDepart(r);
   if (!pieces.length) return false;
-  const redevance = pieces.find((p) => p !== "caution");
-  if (await factureRetenue(r, redevance ?? "caution", acteur)) return false;
   return (await emettrePieces(r, pieces, acteur)) > 0;
 }
 
@@ -95,7 +92,6 @@ export async function emettreSoldeSiDu(r: ReservationComplete, acteur: string): 
   if (!enabledIn(cfg, "paiements")) return false;
   const regle = { moment: lireMomentSolde(cfg.SOLDE_MOMENT), jours: cfg.SOLDE_JOURS_AVANT };
   if (!soldeAEmettre(r, regle, new Date())) return false;
-  if (await factureRetenue(r, "solde", acteur)) return false;
   return (await emettrePieces(r, ["solde"], acteur)) > 0;
 }
 

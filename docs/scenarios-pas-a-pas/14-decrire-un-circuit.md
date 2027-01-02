@@ -410,15 +410,16 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 
 > **Vous êtes** l'administrateur. Fenêtre du back-office, compte affiché par `pnpm db:init`.
 
-49. Ouvrez le circuit **Salles · particuliers et entreprises** et cliquez sur le contrôle « Visa facturation ». Dans **Consigne envoyée avec la demande**, saisissez
-    `Vérifier le RIB et le devis signé` ; activez **Joindre le document du dossier**. Cliquez
+49. Ouvrez le circuit **Salles · particuliers et entreprises** et cliquez sur le crayon du
+    contrôle « Visa retenue caution ». Dans **Consigne envoyée avec la demande**, saisissez
+    `Vérifier l'état des lieux de sortie` ; activez **Joindre le document du dossier**. Cliquez
     sur **Enregistrer**, puis sur **Publier** et validez.
 
     ✔ **Résultat attendu** : le message « Version 2 publiée : elle s'applique aux nouvelles
-    demandes. » ; sur le parcours, le contrôle porte en tête l'étiquette « Rôle Financier »
-    et la garde « Seulement si : Montant TTC ≥ 1000 € », puis « sous 3 j · avec consigne ·
-    document joint ». En rouvrant le contrôle,
-    l'interrupteur est resté activé. Elle ne s'applique qu'aux dossiers d'au moins 1 000 € TTC.
+    demandes. » ; sur le parcours, le contrôle porte « sous 5 j · avec consigne · document
+    joint ». En rouvrant le contrôle, l'interrupteur est resté activé. La consigne et la
+    convention du dossier partiront avec la demande de visa, le jour où un agent voudra retenir
+    une caution.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte
 > `sophie.martin@exemple.fr`.
@@ -440,20 +441,14 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
 52. En haut de la fiche, cliquez sur **Marquer signée (papier)**, puis validez la fenêtre par
     **Marquer signée**.
 
-    ✔ **Résultat attendu** : le dossier passe à **Paiement attendu**, mais la facture d'acompte ne part
-    pas d'office comme sur un dossier ordinaire : le visa de la régie est demandé (« En
-    attente » dans la carte **Circuit**), la section **Documents** porte la « Convention
-    signée », et l'**Historique** porte « Facture en attente ». Dans la console, le courriel
-    adressé à Hélène Petit porte la consigne et la ligne
-    « [pièce jointe] convention-R260015-signee.pdf ».
+    ✔ **Résultat attendu** : le dossier passe à **Paiement attendu** et la facture d'acompte
+    part d'office, comme sur tout dossier : la section **Documents** porte la « Convention
+    signée ». Aucun contrôle n'est demandé.
 
-53. Dépliez la section **Factures & caution** (elle est vide) et cliquez sur **Facturer l'acompte
-    (342,30 €)**.
+53. Dépliez la section **Factures & caution**.
 
-    ✔ **Résultat attendu** : aucune facture n'est émise ; le message dit « La facture n'est
-    pas encore émise : son circuit demande un contrôle préalable. En attente de réponse :
-    « Visa facturation » (Rôle Financier). Vous serez prévenu de la
-    réponse ; il restera à émettre la facture. »
+    ✔ **Résultat attendu** : la facture d'acompte (342,30 €) y figure. L'émission d'une
+    facture ne passe par aucun contrôle de circuit : la carte **Circuit** n'en demande aucun.
 
 ## N. Couper le module
 

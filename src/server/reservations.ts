@@ -807,44 +807,6 @@ function sansEchec(p: Promise<boolean>): Promise<boolean> {
   });
 }
 
-/**
- * Une facture émise d'office (à la signature, à la confirmation) respecte le circuit du dossier :
- * s'il soumet toute facture à un visa, le visa est demandé et la facture attend ; l'agent
- * l'émettra depuis la fiche une fois la réponse reçue.
- */
-export async function factureRetenue(
-  r: ReservationComplete,
-  type: "acompte" | "totale" | "solde" | "caution",
-  acteur: string,
-): Promise<boolean> {
-  const { retenuAvant } = await import("@/server/circuits");
-  // L'étape peut joindre le document du dossier : un dossier signé sur papier sans convention
-  // éditée (reprise de données) reçoit la sienne avant que le visa soit demandé.
-  let dossier = r;
-  if (!dossier.conventionDocumentId) {
-    const { genererConvention } = await import("@/server/convention");
-    await genererConvention(dossier, acteur).catch((e) => console.error("[convention]", e));
-    dossier = ((await chargerReservation(r.id)) as ReservationComplete | null) ?? r;
-  }
-  const libelles = await retenuAvant(
-    dossier,
-    "avant_facture",
-    acteur,
-    `Facture envisagée : ${type} · dossier ${r.numero}`,
-  ).catch((e) => {
-    console.error("[circuit]", e);
-    return [] as string[];
-  });
-  if (!libelles.length) return false;
-  await historiser(
-    r.id,
-    "Facture en attente",
-    `${{ acompte: "La facture d'acompte", totale: "La facture", solde: "La facture du solde", caution: "La caution" }[type]} sera émise après : ${libelles.join(", ")}`,
-    acteur,
-  );
-  return true;
-}
-
 /** Les variables communes aux courriels d'un dossier. */
 export async function variablesDossier(r: ReservationComplete): Promise<Record<string, string>> {
   const cfg = await getSettings();
