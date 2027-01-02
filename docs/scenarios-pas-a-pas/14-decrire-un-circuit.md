@@ -414,8 +414,9 @@ sur le nom en bas à gauche, puis **Déconnexion**) et connectez celui de l'enca
     sur **Enregistrer**, puis sur **Publier** et validez.
 
     ✔ **Résultat attendu** : le message « Version 2 publiée : elle s'applique aux nouvelles
-    demandes. » ; dans le logigramme, le contrôle porte « Rôle Financier · sous 3 j · avec
-    consigne · document joint · retient l'émission de la facture ». En rouvrant le contrôle,
+    demandes. » ; sur le parcours, le contrôle porte en tête l'étiquette « Rôle Financier »
+    et la garde « Seulement si : Montant TTC ≥ 1000 € », puis « sous 3 j · avec consigne ·
+    document joint ». En rouvrant le contrôle,
     l'interrupteur est resté activé. Elle ne s'applique qu'aux dossiers d'au moins 1 000 € TTC.
 
 > **Vous êtes** Sophie Martin, agent (rôle Gestionnaire). Fenêtre du back-office, compte

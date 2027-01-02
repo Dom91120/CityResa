@@ -245,28 +245,47 @@ export function Logigramme({
   };
   const noeud = (e: Etape) => {
     const n = NATURES[e.nature];
+    // Un contrôle sous condition est un détour : les autres dossiers passent tout droit.
+    const detour = (e.condition?.tests.length ?? 0) > 0;
+    const details = [
+      e.reunion !== "un" ? REUNIONS[e.reunion].court : "",
+      e.delaiJours ? `sous ${e.delaiJours} j` : "",
+      e.aEcheance === "accord" ? A_ECHEANCE.accord.court : "",
+      e.copie ? `en copie : ${libelleIntervenant(e.copie, referentiel)}` : "",
+      e.consigne ? "avec consigne" : "",
+      e.joindre ? "document joint" : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
     return (
-      <li key={e.cle} className={`logi-noeud logi-etape logi-${n.bloquante ? "bloque" : "libre"}`}>
+      <li
+        key={e.cle}
+        className={`logi-noeud logi-etape logi-${n.bloquante ? "bloque" : "libre"}${detour ? " logi-detour" : ""}`}
+      >
         <Icone nom={n.icone} taille={15} />
         <div>
+          <span className="logi-tete">
+            <span className="logi-acteur">
+              <Icone nom="user-round" taille={12} />
+              {libelleIntervenant(e.intervenant, referentiel)}
+            </span>
+            {detour ? (
+              <span className="logi-garde">
+                <Icone nom="filter" taille={12} />
+                Seulement si : {decrireCondition(e.condition, libelles)}
+              </span>
+            ) : null}
+          </span>
           <strong>
             {reglage?.lienEtape ? <a href={reglage.lienEtape(e)}>{e.libelle}</a> : e.libelle}{" "}
             <PastilleNature nature={e.nature} />
           </strong>
           <span>
-            {libelleIntervenant(e.intervenant, referentiel)}
-            {e.reunion !== "un" ? ` · ${REUNIONS[e.reunion].court}` : ""}
-            {e.delaiJours ? ` · sous ${e.delaiJours} j` : ""}
-            {e.aEcheance === "accord" ? ` · ${A_ECHEANCE.accord.court}` : ""}
-            {e.copie ? ` · en copie : ${libelleIntervenant(e.copie, referentiel)}` : ""}
-            {e.consigne ? " · avec consigne" : ""}
-            {e.joindre ? " · document joint" : ""}
+            {MOMENTS[e.moment]}
+            {detour ? "" : " · pour tous les dossiers"}
             {n.bloquante ? ` · retient ${RETENU[e.moment]}` : " · ne retient rien"}
           </span>
-          <span>{MOMENTS[e.moment]}</span>
-          <span className="logi-condition">
-            <Icone nom="filter" taille={12} /> {decrireCondition(e.condition, libelles)}
-          </span>
+          {details ? <span>{details}</span> : null}
         </div>
         {reglage?.actionsEtape ? (
           <div className="logi-actions">{reglage.actionsEtape(e)}</div>

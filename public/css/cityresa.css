@@ -1926,7 +1926,16 @@ input[type="time"]::-webkit-datetime-edit-text { padding-top: 0; padding-bottom:
 .logi-noeud strong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .logi-entree { background: var(--primary-soft); border-color: transparent; }
 .logi-entree > .lucide { color: var(--primary); }
-.logi-etape { margin-left: 22px; border-style: dashed; }
+/* Un contrôle pour tous les dossiers reste dans l'axe ; un contrôle sous condition est en
+   retrait, et l'axe continue à sa gauche : les dossiers qu'il ne concerne pas passent tout droit. */
+.logi-etape { border-style: dashed; }
+.logi-detour { margin-left: 44px; }
+.logi-detour:not(:last-child)::after { left: -22px; top: 0; bottom: -22px; height: auto; }
+.logi-detour::before { content: ""; position: absolute; left: -22px; top: 22px; width: 22px; border-top: 2px dashed var(--line); }
+.logi-tete { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
+.logi-noeud .logi-acteur, .logi-noeud .logi-garde { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 500; }
+.logi-noeud .logi-acteur { background: var(--inset); color: var(--strong); }
+.logi-noeud .logi-garde { background: var(--amber-dim); color: var(--amber-text); }
 .logi-bloque { border-color: var(--amber-text); }
 .logi-condition { display: inline-flex; align-items: center; gap: 4px; }
 .logi-noeud .chip { font-size: 0.68rem; padding: 2px 8px; }

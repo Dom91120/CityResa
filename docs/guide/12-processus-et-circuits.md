@@ -218,7 +218,7 @@ Sur la liste des services, la mention « Consulte tous les espaces » est rappel
 - la case **Aiguillage** dit la règle, l'ordre d'examen et le service, avec son bouton **Modifier** ;
 - les cases pleines sont les **étapes de la frise** d'un dossier, une par une : pour une réservation **Demande**, **Signature**, **Acompte** (où un dossier ne s'arrête que si un acompte lui est dû), **Confirmée**, **Terminée** ; pour une subvention **Déposé**, **Instruction**, **Commission**, **Voté**, **Versé**. Chacune porte en pastille le ou les statuts d'un dossier à cette étape, et « Peut aussi finir : » dit par où il peut quitter le parcours (Refusée, Annulée) ;
 - les réglages du parcours se lisent dans la case qu'ils touchent, et se changent par **Modifier le parcours**, en tête ;
-- les cases en pointillé sont les **contrôles**, à l'endroit où ils s'insèrent, chacun avec ses flèches, son crayon et sa corbeille ;
+- les cases en pointillé sont les **contrôles**, à l'endroit où ils s'insèrent, chacun avec ses flèches, son crayon et sa corbeille. En tête de case, une étiquette dit **qui répond**. Un contrôle demandé pour tous les dossiers reste dans l'axe du parcours ; un contrôle **sous condition** est en retrait, avec sa condition en étiquette orange (« Seulement si : Montant TTC ≥ 1000 € »), et le trait du parcours continue à sa gauche : les dossiers qu'il ne concerne pas passent tout droit ;
 - **Ajouter un contrôle avant la décision** et **après la décision** ouvrent le formulaire d'un nouveau contrôle, le moment déjà choisi.
 
 Jusqu'en janvier 2027, la fiche montrait ces réglages deux fois : en sections à gauche, en logigramme à droite.
