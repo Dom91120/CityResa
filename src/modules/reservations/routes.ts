@@ -12,6 +12,7 @@ import { champ, champOuNull, coche, idOuNull, parseFloat_, parseInt_ } from "@/l
 import { dateHeure, montant, plage } from "@/lib/libelles";
 import { lienSaisieVille, lireChoixRequisition, phraseBilan } from "@/lib/priorite";
 import { lirePortee, phraseDeplacement } from "@/lib/serie";
+import { familleDe, statutDe } from "@/lib/workflow";
 import {
   lireChoix,
   lireCreneau,
@@ -42,6 +43,7 @@ import { notifierLiberation } from "@/server/liste-attente";
 import { retournerMateriel, sortirMateriel } from "@/server/materiel-stock";
 import { invalidateNavCounts } from "@/server/nav";
 import { notifier } from "@/server/notifications";
+import { workflowDuDossier } from "@/server/parcours-circuit";
 import { requisitionner } from "@/server/priorite";
 import {
   ajouterMessage,
@@ -235,29 +237,41 @@ async function modifier({ user, r, fiche }: Contexte, form: FormData): Promise<R
 }
 
 async function statut({ user, r, fiche }: Contexte, form: FormData): Promise<Response> {
-  const nouveau = champ(form, "statut") as ReservationStatus;
-  if (!(nouveau in RESERVATION_STATUS)) throw new UserFacingError("Statut inconnu.");
+  // Le statut demandé se lit dans le workflow du dossier ; ce que la décision exige (motif,
+  // message, contrôle du circuit) dépend de sa FAMILLE, non de son nom (« Workflow libre », lot 2).
+  const workflow = await workflowDuDossier(r);
+  const nouveau = champ(form, "statut");
+  const cible = statutDe(workflow, nouveau);
+  if (!cible) throw new UserFacingError("Statut inconnu.");
+  const fam = cible.famille;
+  const famAvant = familleDe(workflow, r.status);
+  /** Le dossier attend l'usager (« Complément demandé ») : le message de l'agent lui est dû. */
+  const attendUsager = cible.attente?.qui === "usager";
+  /** L'accord : un statut principal des familles « Acceptée » ou « Confirmée ». */
+  const accord = !cible.attente && (fam === "acceptee" || fam === "confirmee");
   const motif = champOuNull(form, "motif");
   const message = champOuNull(form, "message");
-  if (nouveau === "refusee" && !motif)
+  if (fam === "refusee" && !motif)
     throw new UserFacingError("Indiquez le motif du refus : il est transmis à l'usager.");
-  if (nouveau === "annulee" && !motif)
-    throw new UserFacingError("Indiquez le motif de l'annulation.");
-  if (nouveau === "en_traitement") {
+  if (fam === "annulee" && !motif) throw new UserFacingError("Indiquez le motif de l'annulation.");
+  if (attendUsager) {
     if (!message) throw new UserFacingError("Précisez les informations attendues de l'usager.");
-    if (r.status === "en_traitement") {
+    if (r.status === nouveau) {
       await ajouterMessage(r.id, user, message, false);
       return redirigerAvecMessage(`${fiche}#discussion`, "Message envoyé à l'usager.", "success");
     }
   }
-  if (nouveau === "acceptee" || (nouveau === "confirmee" && coche(form, "appliquer_choix"))) {
+  // Un bouton simple (passage vers ou depuis un statut créé par le circuit) ne porte pas le
+  // choix des options et du matériel : celui du dossier est gardé.
+  if (
+    accord &&
+    !coche(form, "garder_choix") &&
+    (fam === "acceptee" || coche(form, "appliquer_choix"))
+  ) {
     await appliquerChoix(r, lireChoix(form, "option"), lireChoix(form, "materiel"));
   }
   // Processus : un contrôle préalable du circuit (relecture, visa) retient l'acceptation.
-  if (
-    (nouveau === "acceptee" || nouveau === "confirmee") &&
-    (r.status === "a_traiter" || r.status === "en_traitement")
-  ) {
+  if (accord && famAvant === "a_traiter") {
     const { verifierAvantAcceptation } = await import("@/server/circuits");
     const aJour = await chargerReservation(r.id);
     try {
@@ -274,14 +288,14 @@ async function statut({ user, r, fiche }: Contexte, form: FormData): Promise<Res
     }
   }
   // Un refus ou une annulation peuvent aussi attendre un contrôle du circuit (visa, relecture).
-  if (nouveau === "refusee" || nouveau === "annulee") {
+  if (fam === "refusee" || fam === "annulee") {
     const { verifierAvant } = await import("@/server/circuits");
     try {
       await verifierAvant(
         r,
-        nouveau === "refusee" ? "avant_refus" : "avant_annulation",
+        fam === "refusee" ? "avant_refus" : "avant_annulation",
         user,
-        `${nouveau === "refusee" ? "Refus envisagé" : "Annulation envisagée"} : ${motif ?? ""}`,
+        `${fam === "refusee" ? "Refus envisagé" : "Annulation envisagée"} : ${motif ?? ""}`,
       );
     } catch (e) {
       if (e instanceof UserFacingError)
@@ -294,20 +308,21 @@ async function statut({ user, r, fiche }: Contexte, form: FormData): Promise<Res
     message: message ?? undefined,
     sansFrais: coche(form, "sans_frais"),
   });
-  if (nouveau === "acceptee" && message) await ajouterMessage(r.id, user, message, false);
+  if (accord && fam === "acceptee" && message) await ajouterMessage(r.id, user, message, false);
+  const famApres = familleDe(workflow, maj.status);
   // Sans convention à signer, l'accord (« Approuver », ou « Confirmer » demandé d'emblée) mène à
   // l'attente du paiement : le statut « a_regler », dont le message ne parle pas de signature.
-  const aRegler = (nouveau === "acceptee" || nouveau === "confirmee") && maj.status === "a_regler";
+  const aRegler = accord && famApres === "a_regler";
   const label = aRegler
     ? "Paiement attendu"
-    : RESERVATION_STATUS[maj.status as ReservationStatus].label;
+    : (statutDe(workflow, maj.status)?.label ?? maj.status);
   const suite = aRegler
     ? " Le règlement de l'usager confirmera la réservation."
-    : maj.status === "acceptee"
+    : famApres === "acceptee"
       ? " La convention a été générée et l'usager invité à la signer."
-      : maj.status === "confirmee"
+      : famApres === "confirmee"
         ? " L'espace est réservé ; l'usager est prévenu."
-        : maj.status === "refusee"
+        : famApres === "refusee"
           ? " L'usager est prévenu du refus."
           : "";
   return redirigerAvecMessage(fiche, `Dossier ${r.numero} : ${label}.${suite}`, "success");

@@ -22,9 +22,10 @@ import {
   statutUsager,
 } from "@/lib/constantes";
 import { initiales } from "@/lib/libelles";
+import { faitSigner, jalonsDe } from "@/lib/workflow";
 import { complementDemandeLe, controlesAttendus } from "@/server/controles";
 import { paiementsSuivis, suiviStatuts } from "@/server/features";
-import { versionFaitSigner } from "@/server/parcours-circuit";
+import { workflowDeVersion } from "@/server/parcours-circuit";
 
 /** Une pastille colorée : `<Chip teinte="rose">À traiter</Chip>`. */
 export function Chip({
@@ -213,15 +214,18 @@ export async function Frise({
       </div>
     );
   }
-  // Un circuit dont le parcours ne fait pas signer n'a pas d'étape « Signature ».
-  const sansSignature = dossier?.circuitVersionId
-    ? !(await versionFaitSigner(dossier.circuitVersionId))
-    : false;
-  const etapes = etapesFrise(
-    acompte || (dossier ? acompteAttendu(dossier, await paiementsSuivis()) : false),
-    sansSignature,
+  // La frise se construit à partir du circuit du dossier : sans convention à signer, pas de
+  // jalon « Signature » ; un statut que le circuit a créé y prend le sien, à sa place.
+  const workflow = await workflowDeVersion(dossier?.circuitVersionId ?? null);
+  const etapes = jalonsDe(
+    workflow,
+    etapesFrise(
+      acompte || (dossier ? acompteAttendu(dossier, await paiementsSuivis()) : false),
+      !faitSigner(workflow),
+    ),
+    status,
   );
-  const index = etapes.findIndex((e) => e.statuts.includes(st));
+  const index = etapes.findIndex((e) => e.statuts.includes(st) || e.statuts.includes(status));
   return (
     <div
       className={`frise frise--parcours${etapes.length === 4 ? " frise--quatre" : ""}${grande ? " frise--grande" : ""}`}

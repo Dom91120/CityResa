@@ -33,8 +33,14 @@ export async function parcoursDuDossier(d: { circuitVersionId: number | null }):
  * son parcours ; il se lira tel qu'enregistré quand tout raisonnera par famille.
  */
 export async function workflowDuDossier(d: { circuitVersionId: number | null }): Promise<Workflow> {
-  return workflowDeParcours(await parcoursDuDossier(d));
+  return workflowDeVersion(d.circuitVersionId);
 }
+
+/** Le même, par version de circuit : lu une fois par page (la frise, la fiche, les boutons). */
+export const workflowDeVersion = cache(
+  async (circuitVersionId: number | null): Promise<Workflow> =>
+    workflowDeParcours(await parcoursDuDossier({ circuitVersionId })),
+);
 
 /**
  * La version de circuit fait-elle signer une convention ? Pour l'affichage (frise) : une lecture

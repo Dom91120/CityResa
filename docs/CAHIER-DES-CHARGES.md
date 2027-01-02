@@ -1215,10 +1215,26 @@ sans signature, avec et sans acompte. Un statut du socle que le circuit ne décr
 (l'attente d'un paiement sur un circuit sans signature) se lit dans le socle. La clé d'un
 statut tient en seize caractères, largeur de la colonne `status`.
 
-Reste à faire dans le lot 2 : les contrôles de circuit posés avant un refus ou une annulation
-(`src/modules/reservations/routes.ts`, encore sur le nom du statut), les boutons et les
-pastilles de la fiche, la frise. Le workflow du dossier est encore celui que décrit son
-parcours : il se lira tel qu'enregistré à la fin du lot 3.
+**Lot 2, seconde partie, livrée le 2 janvier 2027** — La route de décision
+(`src/modules/reservations/routes.ts`) lit le statut demandé dans le workflow du dossier : le
+motif exigé d'un refus ou d'une annulation, le message d'une attente de l'usager, les contrôles
+du circuit avant l'acceptation, le refus ou l'annulation, et le message rendu à l'agent suivent
+la **famille**. La **frise** se construit à partir du circuit (`cheminPrincipal`,
+`jalonsDe`) : les jalons du socle, plus celui de chaque statut principal que le circuit a
+créé sur son chemin principal, à sa place ; une attente se lit au jalon de son statut
+principal ; une branche n'a de jalon que pour le dossier qui s'y trouve. La **carte de
+décision** de la fiche reçoit le workflow : depuis un statut du socle, un bouton à son nom pour
+chaque passage ouvert vers un statut créé (`passagesCrees`) ; sur un statut créé, son nom,
+son explication et un bouton par passage ouvert. Un tel bouton garde les options et le matériel
+du dossier (`garder_choix`). Un test vérifie que la frise est celle d'avant pour tout
+circuit aux statuts du socle.
+
+Limites connues, à lever avec l'éditeur (lot 4), faute de circuit à statuts créés pour les
+essayer à l'écran : les cartes des statuts du socle montrent encore leurs boutons habituels sans
+regarder si le circuit a retiré le passage (le moteur le refuse alors avec un message clair) ;
+depuis un statut créé, refuser, annuler ou demander un complément n'ont pas encore de bouton
+dans la carte ; la pastille d'un statut créé s'écrit sans couleur ni infobulle (lot 5). Le
+workflow du dossier est encore celui que décrit son parcours : il se lira tel qu'enregistré à la fin du lot 3.
 
 - **Pastille du contrôle attendu, livrée le 1er janvier 2027** — Dans le back-office, la
   pastille du statut d'une réservation est suivie d'une seconde tant qu'un contrôle ouvert la

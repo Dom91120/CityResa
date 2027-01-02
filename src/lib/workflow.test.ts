@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ecrireDefinition, lireDefinition, lireImportCircuit } from "@/lib/circuits";
-import { TRANSITIONS } from "@/lib/constantes";
+import { etapesFrise, TRANSITIONS } from "@/lib/constantes";
 import * as ancien from "@/lib/parcours-circuit";
 import {
   controlerParcours,
@@ -330,5 +330,100 @@ describe("le workflow lu par le moteur (lot 2)", () => {
   });
   it("tient le cycle d'origine pour le workflow d'un dossier sans circuit", () => {
     expect(wf.WORKFLOW_ORIGINE).toEqual(ORIGINE);
+  });
+});
+
+describe("frise construite à partir du circuit", () => {
+  it("suit le chemin principal du cycle d'origine, et celui d'un circuit sans signature", () => {
+    expect(wf.cheminPrincipal(ORIGINE)).toEqual([
+      "a_traiter",
+      "acceptee",
+      "a_regler",
+      "confirmee",
+      "terminee",
+      "archivee",
+    ]);
+    const court = workflowDeParcours(parcoursDeReglages({ signature: false, depart: "espace" }));
+    expect(wf.cheminPrincipal(court)).toEqual([
+      "a_traiter",
+      "acceptee",
+      "confirmee",
+      "terminee",
+      "archivee",
+    ]);
+  });
+  it("rend la frise d'aujourd'hui pour tout circuit aux statuts du socle", () => {
+    for (const r of REGLAGES) {
+      const w = workflowDeParcours(parcoursDeReglages(r));
+      for (const acompte of [true, false])
+        for (const statut of Object.keys(TRANSITIONS)) {
+          const socle = etapesFrise(acompte, !r.signature);
+          expect(wf.jalonsDe(w, socle, statut)).toEqual(socle);
+        }
+    }
+  });
+  it("ajoute à sa place le jalon d'un statut que le circuit a créé", () => {
+    const w = avecCommission();
+    expect(wf.cheminPrincipal(w).slice(0, 3)).toEqual(["a_traiter", "securite", "acceptee"]);
+    const jalons = wf.jalonsDe(w, etapesFrise(false));
+    expect(jalons.map((j) => j.label)).toEqual([
+      "Demande",
+      "En commission de sécurité",
+      "Signature",
+      "Confirmée",
+      "Terminée",
+    ]);
+    // L'attente se lit au jalon de son statut principal.
+    expect(jalons[1].statuts).toEqual(["securite", "attente_tech"]);
+    expect(jalons[0].statuts).toEqual(["a_traiter", "en_traitement"]);
+  });
+  it("ne montre une branche qu'au dossier qui s'y trouve", () => {
+    const w = avecCommission();
+    w.statuts.push({
+      cle: "cles",
+      label: "Clés remises",
+      teinte: "emerald",
+      aide: "",
+      famille: "confirmee",
+    });
+    w.passages.push({ de: "confirmee", vers: "cles" }, { de: "cles", vers: "terminee" });
+    // « Clés remises » est sur le chemin (même famille que « Confirmée », pris ensuite).
+    expect(wf.jalonsDe(w, etapesFrise(false)).map((j) => j.label)).toContain("Clés remises");
+    const branche = avecCommission();
+    branche.statuts.push({
+      cle: "expertise",
+      label: "Expertise",
+      teinte: "sky",
+      aide: "",
+      famille: "a_traiter",
+    });
+    branche.passages.push(
+      { de: "securite", vers: "expertise" },
+      { de: "expertise", vers: "refusee" },
+    );
+    const sans = wf.jalonsDe(branche, etapesFrise(false), "securite").map((j) => j.label);
+    expect(sans).not.toContain("Expertise");
+    const avec = wf.jalonsDe(branche, etapesFrise(false), "expertise").map((j) => j.label);
+    expect(avec).toEqual([
+      "Demande",
+      "En commission de sécurité",
+      "Expertise",
+      "Signature",
+      "Confirmée",
+      "Terminée",
+    ]);
+  });
+});
+
+describe("boutons de la fiche", () => {
+  it("ne donne de bouton à son nom qu'à un passage vers un statut créé par le circuit", () => {
+    expect(wf.passagesCrees(ORIGINE, "a_traiter", true)).toEqual([]);
+    const w = avecCommission();
+    expect(wf.passagesCrees(w, "a_traiter", true).map((s) => s.label)).toEqual([
+      "En commission de sécurité",
+    ]);
+    expect(wf.passagesCrees(w, "securite", true).map((s) => s.cle)).toEqual(["attente_tech"]);
+    expect(wf.estDuSocle("a_regler")).toBe(true);
+    expect(wf.estDuSocle("securite")).toBe(false);
   });
 });

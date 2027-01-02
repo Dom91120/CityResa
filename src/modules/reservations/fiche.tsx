@@ -57,6 +57,16 @@ import {
 import { decrireOption, estOption, STATUTS_OPTION } from "@/lib/options";
 import { ETATS_COUVERTURE } from "@/lib/personnel";
 import type { Devis } from "@/lib/tarification";
+import {
+  estDuSocle,
+  FAMILLES,
+  passagesCrees,
+  passagesOuverts,
+  type StatutWorkflow,
+  statutDe,
+  WORKFLOW_ORIGINE,
+  type Workflow,
+} from "@/lib/workflow";
 import { ChoixMateriel, ChoixOptions } from "@/modules/reservations/champs";
 import { contactDe } from "@/modules/reservations/requetes";
 import type { MaterielDispo } from "@/modules/reservations/saisie";
@@ -175,19 +185,23 @@ function BoutonStatut({
   classe,
   csrf,
   confirm,
+  garder = false,
 }: {
   id: number;
-  statut: ReservationStatus;
+  statut: string;
   libelle: string;
   icone: string;
   classe: string;
   csrf: string;
   confirm?: string;
+  /** Le bouton ne porte pas le choix des options et du matériel : celui du dossier est gardé. */
+  garder?: boolean;
 }) {
   return (
     <form method="POST" action={`/reservations/${id}/statut`} className="d-grid">
       <input type="hidden" name="csrf_token" value={csrf} />
       <input type="hidden" name="statut" value={statut} />
+      {garder ? <input type="hidden" name="garder_choix" value="1" /> : null}
       <button type="submit" className={`btn ${classe}`} data-confirm={confirm}>
         <Icone nom={icone} taille={14} /> {libelle}
       </button>
@@ -240,11 +254,14 @@ export function CarteDecision({
   features,
   autreService = null,
   complement = true,
+  workflow = WORKFLOW_ORIGINE,
 }: {
   r: ReservationComplete;
   csrf: string;
   peutDecider: boolean;
   features: FeatureFlags;
+  /** Le workflow du dossier : ses statuts et ses passages, lus dans son circuit. */
+  workflow?: Workflow;
   /** Le parcours du dossier permet-il de demander un complément à l'usager ? */
   complement?: boolean;
   /** Le dossier est confié à un service pour lequel l'agent n'agit pas : son nom. */
@@ -562,6 +579,34 @@ export function CarteDecision({
       texte = `Archivé le ${r.archivedAt ? dateHeure(r.archivedAt) : "—"}. Plus aucune action possible.`;
   }
 
+  // Un statut que le circuit a créé : la carte porte son nom et son explication, et un bouton
+  // par passage ouvert. Refuser, annuler ou demander un complément gardent leurs propres
+  // fenêtres (motif, message) ; elles viendront avec l'éditeur de workflow.
+  const cree = estDuSocle(r.status) ? null : statutDe(workflow, r.status);
+  const boutonDe = (s: StatutWorkflow) => (
+    <BoutonStatut
+      key={s.cle}
+      id={r.id}
+      statut={s.cle}
+      libelle={s.label}
+      icone="arrow-right"
+      classe="btn-outline-primary"
+      csrf={csrf}
+      confirm={`Passer le dossier au statut « ${s.label} » ?`}
+      garder
+    />
+  );
+  if (cree) {
+    titre = cree.label;
+    texte = cree.aide || FAMILLES[cree.famille].aide;
+    boutons = passagesOuverts(workflow, r.status, features.signature)
+      .flatMap((c) => statutDe(workflow, c) ?? [])
+      .filter((s) => !s.attente && !["refusee", "annulee"].includes(s.famille))
+      .map(boutonDe);
+  }
+  /** Depuis un statut du socle, les passages vers un statut créé par le circuit. */
+  const crees = cree ? [] : passagesCrees(workflow, r.status, features.signature);
+
   return (
     <div className="data-card decision">
       {/* Le statut est dans l'en-tête de la fiche : la carte situe le dossier dans son parcours
@@ -592,7 +637,10 @@ export function CarteDecision({
       </p>
       {peutDecider ? (
         <>
-          <div className="decision-boutons">{boutons}</div>
+          <div className="decision-boutons">
+            {boutons}
+            {crees.map(boutonDe)}
+          </div>
           {aide}
         </>
       ) : (

@@ -34,7 +34,7 @@ import { redirigerAvecFlashDepuisRendu } from "@/server/flash";
 import { idDeRoute } from "@/server/guards";
 import { contexteModule } from "@/server/module";
 import { invalidateNavCounts } from "@/server/nav";
-import { parcoursDuDossier } from "@/server/parcours-circuit";
+import { parcoursDuDossier, workflowDuDossier } from "@/server/parcours-circuit";
 import { serviceDossier } from "@/server/personnel";
 import { chargerReservation, deviser } from "@/server/reservations";
 import { retourFiche } from "@/server/retour";
@@ -124,6 +124,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
   const parcours = await parcoursDuDossier(r);
   const complement = permetComplement(parcours);
   const signe = faitSigner(parcours);
+  const workflow = await workflowDuDossier(r);
 
   // Les messages de l'usager sont lus dès que l'agent ouvre le dossier.
   if (messages.some((m) => m.authorKind === "usager" && !m.readAt)) {
@@ -231,6 +232,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
             peutDecider={peutDecider}
             features={features}
             complement={complement}
+            workflow={workflow}
             autreService={
               user.gereEspace(r.espaceId) && !user.agitPour(r.serviceId)
                 ? (circuit?.service?.name ?? "un autre service")

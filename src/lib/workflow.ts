@@ -385,3 +385,111 @@ export function refusDePassage(w: Workflow, de: string, vers: string): string {
     return `Le circuit de ce dossier ne prévoit pas le statut ${nom(vers)}.`;
   return `Passage de ${nom(de)} à ${nom(vers)} impossible.`;
 }
+
+// ── La frise d'un dossier, construite à partir de son circuit ──
+
+/** Un jalon de la frise : son nom, et les statuts pendant lesquels le dossier s'y trouve. */
+export type Jalon = { cle: string; label: string; statuts: string[] };
+
+/** L'ordre des familles le long d'un dossier qui aboutit ; un refus ou une annulation en sort. */
+const RANG: Record<Famille, number> = {
+  a_traiter: 0,
+  acceptee: 1,
+  a_regler: 2,
+  confirmee: 3,
+  terminee: 4,
+  archivee: 5,
+  refusee: 9,
+  annulee: 9,
+};
+
+/**
+ * Le chemin principal d'un workflow : de la naissance d'une demande instruite à la clôture, de
+ * statut principal en statut principal, sans revenir en arrière ni passer par un refus ou une
+ * annulation. Là où plusieurs passages s'offrent, le plus proche dans l'ordre des familles.
+ */
+export function cheminPrincipal(w: Workflow): string[] {
+  const rangDe = (cle: string): number => RANG[familleDe(w, cle) ?? "annulee"];
+  /** Les statuts principaux où l'on peut aller depuis `cle` sans refus ni annulation. */
+  const suites = (cle: string): string[] =>
+    passagesDe(w, cle).filter((v) => !statutDe(w, v)?.attente && rangDe(v) < 9);
+  /** Le dossier peut-il encore finir archivé en partant de `cle` ? */
+  const aboutit = (cle: string, vus: string[]): boolean =>
+    familleDe(w, cle) === "archivee" ||
+    suites(cle).some((v) => !vus.includes(v) && aboutit(v, [...vus, v]));
+  const chemin: string[] = [];
+  let courant: string | undefined = w.naissance.validation;
+  while (courant && !chemin.includes(courant)) {
+    chemin.push(courant);
+    const ici: string = courant;
+    courant = suites(ici)
+      .filter((v) => !chemin.includes(v) && rangDe(v) >= rangDe(ici) && aboutit(v, [...chemin, v]))
+      .sort((x, y) => rangDe(x) - rangDe(y))[0];
+  }
+  return chemin;
+}
+
+/**
+ * Les jalons de la frise d'un dossier. `socle` donne ceux des statuts du socle (« Demande »,
+ * « Signature », « Acompte »…, selon les modules et le dossier) ; chaque statut principal que
+ * le circuit a créé sur son chemin principal y ajoute le sien, à sa place. Une attente se lit
+ * au jalon de son statut principal. Un statut créé hors du chemin principal (une branche) n'a
+ * de jalon que pour le dossier qui s'y trouve (`courant`).
+ */
+export function jalonsDe(w: Workflow, socle: readonly Jalon[], courant?: string): Jalon[] {
+  const jalons = socle.map((j) => ({ ...j, statuts: [...j.statuts] }));
+  const place = (cle: string) => jalons.findIndex((j) => j.statuts.includes(cle));
+  const duSocle = (cle: string) => STATUTS_SOCLE.some((s) => s.cle === cle);
+  const inserer = (s: StatutWorkflow, avant: number) =>
+    jalons.splice(avant < 0 ? jalons.length : avant, 0, {
+      cle: s.cle,
+      label: s.court ?? s.label,
+      statuts: [s.cle],
+    });
+  const chemin = cheminPrincipal(w);
+  chemin.forEach((cle, i) => {
+    // Un statut du socle n'a que le jalon que le socle lui donne (« Acceptée » n'en a pas sur
+    // un circuit sans signature).
+    if (place(cle) >= 0 || duSocle(cle)) return;
+    const s = statutDe(w, cle);
+    if (!s) return;
+    // Devant le jalon du prochain statut du chemin qui en a déjà un.
+    const suivant = chemin.slice(i + 1).find((c) => place(c) >= 0);
+    inserer(s, suivant ? place(suivant) : -1);
+  });
+  // Le dossier sur une branche : son statut prend place avant le premier jalon d'une famille
+  // plus avancée.
+  const ici = courant ? statutDe(w, principalDe(w, courant)) : null;
+  if (ici && place(ici.cle) < 0 && !duSocle(ici.cle) && RANG[ici.famille] < 9)
+    inserer(
+      ici,
+      jalons.findIndex((j) =>
+        j.statuts.some((c) => RANG[familleDe(w, c) ?? "annulee"] > RANG[ici.famille]),
+      ),
+    );
+  for (const s of w.statuts) {
+    if (!s.attente || place(s.cle) >= 0 || duSocle(s.cle)) continue;
+    const j = jalons[place(s.attente.de)];
+    if (j) j.statuts.push(s.cle);
+  }
+  return jalons;
+}
+
+/** Le statut est-il l'un de ceux du socle, que toute l'application connaît par son nom ? */
+export function estDuSocle(cle: string): boolean {
+  return STATUTS_SOCLE.some((s) => s.cle === cle);
+}
+
+/**
+ * Parmi les passages ouverts à un dossier, ceux qui mènent à un statut que le circuit a créé :
+ * la fiche leur donne un bouton à leur nom, à côté des gestes du socle.
+ */
+export function passagesCrees(
+  w: Workflow,
+  statut: string,
+  signatureSuivie: boolean,
+): StatutWorkflow[] {
+  return passagesOuverts(w, statut, signatureSuivie)
+    .filter((c) => !estDuSocle(c))
+    .flatMap((c) => statutDe(w, c) ?? []);
+}
